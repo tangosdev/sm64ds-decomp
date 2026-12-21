@@ -46,7 +46,7 @@ void func_02012694(u32 id, const Vector3 *pos);
 /* Indexed by mState: [0] StateFly, [1] StateShotDown.
    Defined at the end of this file so it does not insert a function into .text. */
 typedef void (daKlr_c::*KlrStateFunc)();
-extern KlrStateFunc data_ov079_021282e0[2];
+extern KlrStateFunc sKlrStateTable[2];
 
 enum {
     kPlayerActorID = 0xbf,
@@ -90,7 +90,7 @@ s32 daKlr_c::Behavior() {
     UpdatePos(0);
 
     which = mState;
-    (this->*data_ov079_021282e0[which])();
+    (this->*sKlrStateTable[which])();
 
     id = mCylClsn.otherOwner;
     if (id != 0) {
@@ -247,7 +247,7 @@ int daKlr_c::OnAimedAtWithEgg() {
 
 /* Behavior indexes this by mState. The compiler copies the two
    pointer-to-member descriptors into it at overlay load. */
-KlrStateFunc data_ov079_021282e0[2] = {
+KlrStateFunc sKlrStateTable[2] = {
     &daKlr_c::StateFly,
     &daKlr_c::StateShotDown,
 };

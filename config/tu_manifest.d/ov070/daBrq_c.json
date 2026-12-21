@@ -402,7 +402,7 @@
       "evidence": "Original initializer destination and exact resource, Vector3 or three-row PMF table extent."
     },
     {
-      "symbol": "data_ov070_02123668",
+      "symbol": "sBrqStateTable",
       "address": "0x02123668",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1015,7 +1015,7 @@
       "source": "0x02122f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123668",
+      "symbol": "sBrqStateTable",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123668"

@@ -149,7 +149,7 @@ data_ov085_0212fe48 kind:data(any) addr:0x0212fe48
 _ZTI11daKinopio_c kind:data(any) addr:0x0212fe50
 _ZTS11daKinopio_c kind:data(any) addr:0x0212fe5c
 g_profile_KINOPIO kind:data(any) addr:0x0212fe6c
-data_ov085_0212fe88 kind:data(any) addr:0x0212fe88
+sKinopioStateTable kind:data(any) addr:0x0212fe88
 _ZTV11daKinopio_c kind:data(any) addr:0x0212feb8
 data_ov085_0212ff34 kind:data(any) addr:0x0212ff34
 data_ov085_0212ff3c kind:data(any) addr:0x0212ff3c
@@ -245,7 +245,7 @@ data_ov085_0213052c kind:bss addr:0x0213052c
 data_ov085_02130538 kind:bss addr:0x02130538
 data_ov085_02130544 kind:bss addr:0x02130544
 data_ov085_02130550 kind:bss addr:0x02130550
-data_ov085_0213055c kind:bss addr:0x0213055c
+sPeachStateTable kind:bss addr:0x0213055c
 data_ov085_021305ac kind:bss addr:0x021305ac
 gMipRunEdAnimationFile kind:bss addr:0x021305b0
 gMipHoldAnimationFile kind:bss addr:0x021305b8

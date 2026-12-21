@@ -340,7 +340,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x490 collision handle"
     },
     {
-      "symbol": "data_ov002_0210e00c",
+      "symbol": "sObjSwitchStateTable",
       "address": "0x0210e00c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -1073,7 +1073,7 @@
       "source": "0x0210170c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210e00c",
+      "symbol": "sObjSwitchStateTable",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210e00c"

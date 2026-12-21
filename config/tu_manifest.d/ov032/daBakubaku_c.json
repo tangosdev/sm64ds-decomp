@@ -383,35 +383,35 @@
       "evidence": "compiler-generated destructor-registration node for the 0x297 animation handle"
     },
     {
-      "symbol": "data_ov032_02113a7c",
+      "symbol": "sBakubakuSurfaceState",
       "address": "0x02113a7c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "surface state record; the initializer copies the surface enter/main PMF descriptors into it"
     },
     {
-      "symbol": "data_ov032_02113a8c",
+      "symbol": "sBakubakuWanderState",
       "address": "0x02113a8c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "wander state record; the initializer copies the wander enter/main PMF descriptors into it"
     },
     {
-      "symbol": "data_ov032_02113a9c",
+      "symbol": "sBakubakuPauseState",
       "address": "0x02113a9c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "pause state record; the initializer copies the pause enter/main PMF descriptors into it"
     },
     {
-      "symbol": "data_ov032_02113aac",
+      "symbol": "sBakubakuChaseState",
       "address": "0x02113aac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "chase state record; the initializer copies the chase enter/main PMF descriptors into it"
     },
     {
-      "symbol": "data_ov032_02113abc",
+      "symbol": "sBakubakuDiveState",
       "address": "0x02113abc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -668,7 +668,7 @@
       "source": "0x02112d80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov032_02113a8c",
+      "symbol": "sBakubakuWanderState",
       "addend": 0,
       "target_module": "ov032",
       "target_address": "0x02113a8c"
@@ -698,7 +698,7 @@
       "source": "0x02112d8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov032_02113a9c",
+      "symbol": "sBakubakuPauseState",
       "addend": 0,
       "target_module": "ov032",
       "target_address": "0x02113a9c"
@@ -728,7 +728,7 @@
       "source": "0x02112d98",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov032_02113aac",
+      "symbol": "sBakubakuChaseState",
       "addend": 0,
       "target_module": "ov032",
       "target_address": "0x02113aac"
@@ -758,7 +758,7 @@
       "source": "0x02112da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov032_02113abc",
+      "symbol": "sBakubakuDiveState",
       "addend": 0,
       "target_module": "ov032",
       "target_address": "0x02113abc"
@@ -788,7 +788,7 @@
       "source": "0x02112db0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov032_02113a7c",
+      "symbol": "sBakubakuSurfaceState",
       "addend": 0,
       "target_module": "ov032",
       "target_address": "0x02113a7c"

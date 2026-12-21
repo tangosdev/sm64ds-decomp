@@ -357,7 +357,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x2d2 animation handle"
     },
     {
-      "symbol": "data_ov080_02128438",
+      "symbol": "sChoropuStateTable",
       "address": "0x02128438",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1213,7 +1213,7 @@
       "source": "0x02127a44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_02128438",
+      "symbol": "sChoropuStateTable",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02128438"

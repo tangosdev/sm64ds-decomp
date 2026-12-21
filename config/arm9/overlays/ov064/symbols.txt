@@ -316,7 +316,7 @@ gFlAmiliftCollisionFile kind:bss addr:0x0211c728
 gFlAmiliftModelFile kind:bss addr:0x0211c730
 @106 kind:bss addr:0x0211c738
 @557 kind:bss addr:0x0211c744
-data_ov064_0211c750 kind:bss addr:0x0211c750
+sObjFlAmiliftStateTable kind:bss addr:0x0211c750
 gFlGuraModelFile kind:bss addr:0x0211c768
 gFlGuraCollisionFile kind:bss addr:0x0211c770
 @95 kind:bss addr:0x0211c778
@@ -325,8 +325,8 @@ gFlKomaUModelFile kind:bss addr:0x0211c790
 gFlKomaUCollisionFile kind:bss addr:0x0211c798
 @167 kind:bss addr:0x0211c7a0
 @168 kind:bss addr:0x0211c7ac
-data_ov064_0211c7b8 kind:bss addr:0x0211c7b8
-data_ov064_0211c7c8 kind:bss addr:0x0211c7c8
+sBblFountainState kind:bss addr:0x0211c7b8
+sBblJumpState kind:bss addr:0x0211c7c8
 gFl1408ModelFile kind:bss addr:0x0211c7d8
 gFl1406ModelFile kind:bss addr:0x0211c7e0
 gFl1402ModelFile kind:bss addr:0x0211c7e8
@@ -359,8 +359,8 @@ gFl1413ModelFile kind:bss addr:0x0211c848
 @2 kind:bss addr:0x0211c8f8
 data_ov064_0211c904 kind:bss addr:0x0211c904
 data_ov064_0211c934 kind:bss addr:0x0211c934
-data_ov064_0211c944 kind:bss addr:0x0211c944
-data_ov064_0211c954 kind:bss addr:0x0211c954
+sWaterRingPassedState kind:bss addr:0x0211c944
+sWaterRingActiveState kind:bss addr:0x0211c954
 gTBoxOpenAnimationFile kind:bss addr:0x0211c964
 gTBoxModelFile kind:bss addr:0x0211c96c
 @618 kind:bss addr:0x0211c974

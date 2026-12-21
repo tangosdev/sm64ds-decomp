@@ -76,7 +76,7 @@ extern SharedFilePtr *const data_ov027_02112ca4[3] = {
     &gPenguinWalk2AnimationFile,
     &gPenguinBackAnimationFile,
 };
-extern DfdrStateTable data_ov027_02113ce4[2];
+extern DfdrStateTable sPgDfdrStateTable[2];
 struct PatrolStep {
     s32 distance;
     s32 speed;
@@ -179,7 +179,7 @@ s32 daPgDfdr_c::CleanupResources() {
 
 /* Select state idx and run its enter function. */
 void daPgDfdr_c::SetState(int idx) {
-    mStateTable = &data_ov027_02113ce4[idx];
+    mStateTable = &sPgDfdrStateTable[idx];
     CallStateInit();
 }
 
@@ -310,6 +310,6 @@ TexSeqFile data_ov027_02113c94(ASSET_PENGUIN_WAIT1_BTP);
 ClsnFile gPenguinCollisionFile(ASSET_PENGUIN_KCL);
 /* turn-enter, turn, walk-enter, walk; mwcc writes the four member images
    this initializer copies as the .data words at 0x021139c4..0x021139dc. */
-DfdrStateTable data_ov027_02113ce4[2] = {
+DfdrStateTable sPgDfdrStateTable[2] = {
     (DfdrStateFunc)&daPgDfdr_c::InitStateTurn, (DfdrStateFunc)&daPgDfdr_c::StateTurn,
     (DfdrStateFunc)&daPgDfdr_c::InitStateWalk, (DfdrStateFunc)&daPgDfdr_c::StateWalk};

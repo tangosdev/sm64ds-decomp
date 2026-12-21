@@ -344,28 +344,28 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov065_0211d650",
+      "symbol": "sYureiMuchoShootState",
       "address": "0x0211d650",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, main} State record the initializer fills from two literals; ChangeState installs it"
     },
     {
-      "symbol": "data_ov065_0211d660",
+      "symbol": "sYureiMuchoBumpedState",
       "address": "0x0211d660",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, main} State record the initializer fills from two literals; ChangeState installs it"
     },
     {
-      "symbol": "data_ov065_0211d670",
+      "symbol": "sYureiMuchoIdleState",
       "address": "0x0211d670",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter, main} State record the initializer fills from two literals; ChangeState installs it"
     },
     {
-      "symbol": "data_ov065_0211d680",
+      "symbol": "sYureiMuchoChaseState",
       "address": "0x0211d680",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -392,7 +392,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ChangeState' differs between the legacy file that used to hold HandleCollision and the one that held _ZN15daYurei_Mucho_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov065_0211d600' differs between the legacy file that used to hold UpdateShoot and the one that held _ZN15daYurei_Mucho_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov065_0211d608' differs between the legacy file that used to hold EnterShoot and the one that held _ZN15daYurei_Mucho_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov065_0211d670' differs between the legacy file that used to hold UpdateShoot and the one that held _ZN15daYurei_Mucho_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sYureiMuchoIdleState' differs between the legacy file that used to hold UpdateShoot and the one that held _ZN15daYurei_Mucho_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ChangeState' differs between the legacy file that used to hold HandleCollision and the one that held _ZN15daYurei_Mucho_c13InitResourcesEv; kept the first, the other is commented out for review",
     "Static initializer folded: the two model handles (ids 0x42f/0x42d), the two animation handles (0x430/0x42e) and the four {enter, main} State records are real definitions in d_a_yurei_mucho.cpp, replacing the handwritten src/unnamed/ov065/__sinit_ov065_0211c110.cpp. mwcc emits __sinit_d_a_yurei_mucho.cpp (0x198), its .ctor word, the eight PMF literals and the four registration nodes itself; all are byte- and relocation-identical to retail. Ownership: ov065 .init, .ctor and .bss run in .text TU order; this initializer is the .ctor word at 0x0211cae0 directly ahead of d_a_basabasa's 0x0211cae4, its .bss 0x0211d600..0x0211d690 ends where basabasa's begins, and the eight literals name only daYurei_Mucho_c members. The same change licenses the TU's whole .data run 0x0211cb20..0x0211cc20 (PMF literals, _ZTI/_ZTS, the new typed g_profile_YUREI_MUCHO and the vtable, whose 0x84-byte storage starts at 0x0211cb9c, two words ahead of the configured address point) and makes the TU intact-object. d_a_propeller_heyho_fire.cpp keeps reading the shot model through an extern.",
     "Collision property member calls replace local helper declarations. Reconciled 12 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (59 sections, 242 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -1047,7 +1047,7 @@
       "source": "0x0211c278",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d670",
+      "symbol": "sYureiMuchoIdleState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d670"
@@ -1077,7 +1077,7 @@
       "source": "0x0211c284",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d680",
+      "symbol": "sYureiMuchoChaseState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d680"
@@ -1107,7 +1107,7 @@
       "source": "0x0211c290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d650",
+      "symbol": "sYureiMuchoShootState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d650"
@@ -1137,7 +1137,7 @@
       "source": "0x0211c29c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d660",
+      "symbol": "sYureiMuchoBumpedState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d660"

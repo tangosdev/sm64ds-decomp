@@ -57,7 +57,7 @@ enum {
 };
 
 /* The state machine is a pointer (mState) to one of five 16-byte records built at
- * startup by __sinit_ov077_021275fc into data_ov077_02127cd8..02127d18. Each record
+ * startup by __sinit_ov077_021275fc into sPopoiGrabState..02127d18. Each record
  * is two pointer-to-member words: an ENTER handler (run once by ChangeState as
  * the state is installed) then an UPDATE handler (run each frame by Behavior). The
  * names below describe what each pair does; they are not labels from the cartridge.

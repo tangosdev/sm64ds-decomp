@@ -196,7 +196,7 @@ gRedBombheiWaitAnimFile kind:bss addr:0x02130d9c
 gRedBombheiModelFile kind:bss addr:0x02130da4
 data_ov084_02130dac kind:bss addr:0x02130dac
 data_ov084_02130db8 kind:bss addr:0x02130db8
-data_ov084_02130dc4 kind:bss addr:0x02130dc4
+sRedBombheiStateTable kind:bss addr:0x02130dc4
 data_ov084_02130df4 kind:bss addr:0x02130df4
 data_ov084_02130dfc kind:bss addr:0x02130dfc
 data_ov084_02130e04 kind:bss addr:0x02130e04
@@ -211,5 +211,5 @@ data_ov084_02130e50 kind:bss addr:0x02130e50
 data_ov084_02130e5c kind:bss addr:0x02130e5c
 data_ov084_02130e68 kind:bss addr:0x02130e68
 data_ov084_02130e74 kind:bss addr:0x02130e74
-data_ov084_02130e80 kind:bss addr:0x02130e80
+sPknStateTable kind:bss addr:0x02130e80
 data_ov084_02130ec8 kind:bss addr:0x02130ec8

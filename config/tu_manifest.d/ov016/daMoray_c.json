@@ -363,35 +363,35 @@
       "evidence": "compiler-local destructor-registration node for gMoraySwimAnimationFile"
     },
     {
-      "symbol": "data_ov016_02114d7c",
+      "symbol": "sMorayRetreatState",
       "address": "0x02114d7c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "retreat state: init StateRetreatInit, execute StateRetreatMain"
     },
     {
-      "symbol": "data_ov016_02114d8c",
+      "symbol": "sMorayDenWaitState",
       "address": "0x02114d8c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "den-wait state: init StateDenWaitInit, execute StateDenWaitMain"
     },
     {
-      "symbol": "data_ov016_02114d9c",
+      "symbol": "sMorayLungeState",
       "address": "0x02114d9c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "lunge state: init StateLungeInit, execute StateLungeMain"
     },
     {
-      "symbol": "data_ov016_02114dac",
+      "symbol": "sMoraySwimOutState",
       "address": "0x02114dac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "swim-out state: init StateSwimOutInit, execute StateSwimOutMain"
     },
     {
-      "symbol": "data_ov016_02114dbc",
+      "symbol": "sMorayPathSwimState",
       "address": "0x02114dbc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1194,7 +1194,7 @@
       "source": "0x02113880",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114d8c",
+      "symbol": "sMorayDenWaitState",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114d8c"
@@ -1224,7 +1224,7 @@
       "source": "0x0211388c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114d9c",
+      "symbol": "sMorayLungeState",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114d9c"
@@ -1254,7 +1254,7 @@
       "source": "0x02113898",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114dac",
+      "symbol": "sMoraySwimOutState",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114dac"
@@ -1284,7 +1284,7 @@
       "source": "0x021138a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114dbc",
+      "symbol": "sMorayPathSwimState",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114dbc"
@@ -1314,7 +1314,7 @@
       "source": "0x021138b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114d7c",
+      "symbol": "sMorayRetreatState",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114d7c"

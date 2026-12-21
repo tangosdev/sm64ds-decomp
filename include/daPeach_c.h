@@ -17,7 +17,7 @@ struct daPly_c;
  *
  * The five state pairs below are not inferred from address adjacency. Ten
  * eight-byte ROM PMF constants at 0x0212ff34..0x0212ff83 are copied into
- * data_ov085_0213055c. SetState selects one pair and calls its first member;
+ * sPeachStateTable. SetState selects one pair and calls its first member;
  * Behavior calls the second member. The descriptive helper names are useful
  * source names, not names authenticated by the cartridge.
  *

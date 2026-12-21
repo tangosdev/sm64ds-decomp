@@ -3,7 +3,7 @@
 //
 // The state handlers and their helpers are daObjSwitch_c members, and the
 // .data records at 0x0210987c.. store {init, exec} pointer-to-member pairs
-// over them (data_ov002_0210e00c). Reverse source order preserves the retail
+// over them (sObjSwitchStateTable). Reverse source order preserves the retail
 // text order.
 //
 // The unit spans ov002 .text 0x020b9e64..0x020bab0c, 24 functions. The run
@@ -36,7 +36,7 @@ extern u32 gNextActorUpdateMask;
 extern signed char gCurrentSublevel;
 extern ModelFile data_ov002_0211092c;
 extern daObjSwitch_c::Resources data_ov002_021098e8[];
-extern daObjSwitch_c::StateEntry data_ov002_0210e00c[];
+extern daObjSwitch_c::StateEntry sObjSwitchStateTable[];
 extern ModelFile gObjBoxSwitchModelFile;
 extern ClsnFile gObjBoxSwitchCollisionFile;
 extern ModelFile gObjStarSwitchModelFile;
@@ -258,13 +258,13 @@ int daObjSwitch_c::CleanupResources()
 
 void daObjSwitch_c::CallStateBehavior() {
     int state = mState;
-    (this->*data_ov002_0210e00c[state].exec)();
+    (this->*sObjSwitchStateTable[state].exec)();
 }
 
 void daObjSwitch_c::SetState(int nextState) {
     mState = nextState;
     int state = mState;
-    (this->*data_ov002_0210e00c[state].init)();
+    (this->*sObjSwitchStateTable[state].init)();
 }
 
 void daObjSwitch_c::ResetTimers() {
@@ -434,7 +434,7 @@ ClsnFile gObjBoxSwitchCollisionFile(ASSET_OBJ_BOX_SWITCH_KCL);
 ModelFile gObjStarSwitchModelFile(ASSET_OBJ_STAR_SWITCH_BMD);
 ClsnFile gObjStarSwitchCollisionFile(ASSET_OBJ_STAR_SWITCH_KCL);
 
-daObjSwitch_c::StateEntry data_ov002_0210e00c[5] = {
+daObjSwitch_c::StateEntry sObjSwitchStateTable[5] = {
     {&daObjSwitch_c::StateIdleInit, &daObjSwitch_c::StateIdleMain},
     {&daObjSwitch_c::ResetTimers, &daObjSwitch_c::StatePressedMain},
     {&daObjSwitch_c::StateTickingInit, &daObjSwitch_c::StateTickingMain},

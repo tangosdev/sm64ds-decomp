@@ -5,7 +5,7 @@
  * the hit points and most tunings.
  *
  * Behavior runs one handler per mState out of the pointer-to-member table
- * data_ov079_02128280, which the static initializer fills at load:
+ * sBtnStateTable, which the static initializer fills at load:
  *    0 UpdateWaiting  waiting (the king's introduction talk)
  *    1 UpdateWalking  walking
  *    2 UpdateKingWalking  the king walking
@@ -179,7 +179,7 @@ int data_ov079_02127cfc[96] = {
 };
 
 /* Twelve state handlers. The initializer copies each member pointer into this table. */
-daBtn_c::StateFunc data_ov079_02128280[12] = {
+daBtn_c::StateFunc sBtnStateTable[12] = {
     &daBtn_c::UpdateWaiting,    &daBtn_c::UpdateWalking,       &daBtn_c::UpdateKingWalking,
     &daBtn_c::UpdateLeaningIn,  &daBtn_c::UpdateFallingOnFace, &daBtn_c::UpdateSlammingDown,
     &daBtn_c::UpdateGettingUp,  &daBtn_c::UpdateTurningBack,   &daBtn_c::UpdateDefeated,
@@ -388,7 +388,7 @@ int daBtn_c::Behavior() {
 
     {
         int idx = mState;
-        StateFunc *step = &data_ov079_02128280[idx];
+        StateFunc *step = &sBtnStateTable[idx];
         (this->**step)();
 
         {

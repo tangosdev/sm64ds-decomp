@@ -336,28 +336,28 @@
       "evidence": "compiler-generated destructor-registration node for the 0x298 model handle"
     },
     {
-      "symbol": "data_ov065_0211d6e0",
+      "symbol": "sBasabasaChaseState",
       "address": "0x0211d6e0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter,main} State record for the chase state; SetState dispatches it, initializer copies the EnterChase/ExecuteChase descriptors"
     },
     {
-      "symbol": "data_ov065_0211d6f0",
+      "symbol": "sBasabasaReturnState",
       "address": "0x0211d6f0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter,main} State record for the return state; initializer copies the EnterReturn/ExecuteReturn descriptors"
     },
     {
-      "symbol": "data_ov065_0211d700",
+      "symbol": "sBasabasaPerchState",
       "address": "0x0211d700",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter,main} State record for the perch state; initializer copies the EnterPerch/ExecutePerch descriptors"
     },
     {
-      "symbol": "data_ov065_0211d710",
+      "symbol": "sBasabasaDropState",
       "address": "0x0211d710",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1068,7 +1068,7 @@
       "source": "0x0211c410",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d700",
+      "symbol": "sBasabasaPerchState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d700"
@@ -1098,7 +1098,7 @@
       "source": "0x0211c41c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d710",
+      "symbol": "sBasabasaDropState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d710"
@@ -1128,7 +1128,7 @@
       "source": "0x0211c428",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6e0",
+      "symbol": "sBasabasaChaseState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6e0"
@@ -1158,7 +1158,7 @@
       "source": "0x0211c434",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6f0",
+      "symbol": "sBasabasaReturnState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6f0"

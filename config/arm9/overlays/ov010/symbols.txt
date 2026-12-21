@@ -142,7 +142,7 @@ gC1TrapCollisionFile kind:bss addr:0x02112d00
 gC1TrapModelFile kind:bss addr:0x02112d08
 @744 kind:bss addr:0x02112d10
 @993 kind:bss addr:0x02112d1c
-data_ov010_02112d28 kind:bss addr:0x02112d28
+sObjC1TrapStateTable kind:bss addr:0x02112d28
 gC1HikariModelFile kind:bss addr:0x02112d50
 @555 kind:bss addr:0x02112d58
 gC1PeachModelFile kind:bss addr:0x02112d64

@@ -53,7 +53,7 @@ TexSeqFile gBirikyuElecTextureSequenceFile(0x02b4); // BIRIKYU_ELEC_BTP
 /* Retail stores the six member-pointer constants in .data.brqPmf.
  * Definition order is the initializer's copy order; the manifest reorders
  * the equal-sized .data sections to address order. */
-daBrq_c::State data_ov070_02123668[3] = {
+daBrq_c::State sBrqStateTable[3] = {
     {&daBrq_c::EnterCooldownState, &daBrq_c::UpdateCooldownState},
     {&daBrq_c::EnterActiveState, &daBrq_c::UpdateActiveState},
     {&daBrq_c::EnterDefeatedState, &daBrq_c::UpdateDefeatedState},
@@ -187,7 +187,7 @@ int daBrq_c::CleanupResources() {
 }
 
 void daBrq_c::SetState(s32 state) {
-    mStateHandlers = &data_ov070_02123668[state];
+    mStateHandlers = &sBrqStateTable[state];
     EnterState();
 }
 

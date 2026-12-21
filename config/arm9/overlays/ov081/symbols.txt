@@ -222,7 +222,7 @@ data_ov081_02128ef8 kind:bss addr:0x02128ef8
 @1072 kind:bss addr:0x02128f1c
 @1089 kind:bss addr:0x02128f28
 @1074 kind:bss addr:0x02128f34
-data_ov081_02128f40 kind:bss addr:0x02128f40
+sGmchStateTable kind:bss addr:0x02128f40
 gIceBlockLlCollisionFile kind:bss addr:0x02128fd0
 gIceBlockLlModelFile kind:bss addr:0x02128fd8
 @786 kind:bss addr:0x02128fe0

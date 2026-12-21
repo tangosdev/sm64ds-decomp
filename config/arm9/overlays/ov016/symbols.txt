@@ -195,11 +195,11 @@ data_ov016_02114d4c kind:bss addr:0x02114d4c
 @1090 kind:bss addr:0x02114d58
 @1091 kind:bss addr:0x02114d64
 @1092 kind:bss addr:0x02114d70
-data_ov016_02114d7c kind:bss addr:0x02114d7c
-data_ov016_02114d8c kind:bss addr:0x02114d8c
-data_ov016_02114d9c kind:bss addr:0x02114d9c
-data_ov016_02114dac kind:bss addr:0x02114dac
-data_ov016_02114dbc kind:bss addr:0x02114dbc
+sMorayRetreatState kind:bss addr:0x02114d7c
+sMorayDenWaitState kind:bss addr:0x02114d8c
+sMorayLungeState kind:bss addr:0x02114d9c
+sMoraySwimOutState kind:bss addr:0x02114dac
+sMorayPathSwimState kind:bss addr:0x02114dbc
 gKiFuneDownACollisionFile kind:bss addr:0x02114dcc
 gKiFuneUpModelFile kind:bss addr:0x02114dd4
 gKiFuneUpCollisionFile kind:bss addr:0x02114ddc

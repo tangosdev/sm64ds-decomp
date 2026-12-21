@@ -212,7 +212,7 @@ so they stay `unk_`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x3cc | `mStateTable` | `func_ov027_02111d70` writes `&data_ov027_02113ce4[idx]` into it and `func_ov027_02111d38` / `func_ov027_02111cfc` read `*(p)` and `*(p + 1)` as function pointers and call them through `this`. All three are members of [src/game/actors/d_a_pg_dfdr.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. Left a raw `void *` — the callee's exact function-pointer type is not proven. |
+| 0x3cc | `mStateTable` | `func_ov027_02111d70` writes `&sPgDfdrStateTable[idx]` into it and `func_ov027_02111d38` / `func_ov027_02111cfc` read `*(p)` and `*(p + 1)` as function pointers and call them through `this`. All three are members of [src/game/actors/d_a_pg_dfdr.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. Left a raw `void *` — the callee's exact function-pointer type is not proven. |
 | 0x3d8 | `mTimer` | `func_ov027_02111ca8` sets `0x14`; `func_ov027_02111c48` runs it down through `DecIfAbove0_Byte`. Both are members of [src/game/actors/d_a_pg_dfdr.cpp](../src/game/actors/d_a_pg_dfdr.cpp) since the ov027 TU promotion. |
 
 Left `unk_`: `0x3d0` (set to 0 or 1, no reader identified), `0x3d4` (an index into
@@ -520,7 +520,7 @@ The promoted header derives from `dBgActor_c` directly and owns two complete
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x320 | `mState` | `Behavior` ([src/game/actors/d_a_obj_ewb_ice.cpp](../src/game/actors/d_a_obj_ewb_ice.cpp)) reads the WORD here as a pointer, tests `*(p + 8)` and calls the pointer-to-member pair at `p + 8` through `this`. The same shape `daIwante_c`'s own 0x48c has. `InitResources` installs it through `func_ov073_021223a4(this, &data_ov073_021234b0)`. Declared type left `u8`. |
+| 0x320 | `mState` | `Behavior` ([src/game/actors/d_a_obj_ewb_ice.cpp](../src/game/actors/d_a_obj_ewb_ice.cpp)) reads the WORD here as a pointer, tests `*(p + 8)` and calls the pointer-to-member pair at `p + 8` through `this`. The same shape `daIwante_c`'s own 0x48c has. `InitResources` installs it through `func_ov073_021223a4(this, &sObjEwbIceReportState)`. Declared type left `u8`. |
 | 0x32c | `mVariant` | `InitResources` sets `0`/`1`/`2` for actorID `0xaa`/`0xab`/`0xac` and then uses it as the row index into all three 0xc-stride ov073 tables — `data_ov073_021231bc` (model), `...1c0` (KCL), `...1c4` (CLPS). `CleanupResources` indexes the first two again to `Release()` them. Was inside `pad_321`. |
 | 0x32d | `mSpawnIndex` | `InitResources` copies the value of a per-variant global counter (`data_ov073_02123424` for `0xab`, `...3420` for `0xac`) and then increments that counter — a serial number among the arena pieces of this variant. Was inside `pad_321`. |
 

@@ -143,7 +143,7 @@ calls at `0x20/0x3c/0x58`.  Calls are type 1/addend -8.  The pool entries at
 as C++ destructors, but their placement as the second argument to three
 `func_020731dc` calls is direct registration evidence.
 
-The second half copies four PMFs into [data_ov063_0211efbc](../config/arm9/overlays/ov063/symbols.txt) in this order:
+The second half copies four PMFs into [sPianoStateTable](../config/arm9/overlays/ov063/symbols.txt) in this order:
 
 | destination slot | descriptor | target |
 |---:|---:|---:|

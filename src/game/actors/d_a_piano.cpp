@@ -125,7 +125,7 @@ int daPiano_c::CleanupResources() {
     return 1;
 }
 
-/* The piano's two-state dispatch table (data_ov063_0211efbc, filled by
+/* The piano's two-state dispatch table (sPianoStateTable, filled by
  * __sinit_d_a_piano.cpp from the four ROM {ptr, adj} records): per state,
  * an entry routine and a body routine. Bound to daPiano_c itself. An earlier
  * draft routed this through a non-polymorphic shadow layout on the theory
@@ -136,7 +136,7 @@ typedef void (daPiano_c::*PianoPMF)();
 struct PianoStateEntry {
     PianoPMF pmf[2];
 };
-extern PianoStateEntry data_ov063_0211efbc[2];
+extern PianoStateEntry sPianoStateTable[2];
 /* State 0 searches (InitStateSearch, then StateSearch every frame); state 1
  * attacks (InitStateAttack, then StateAttack). Proven by who calls SetState
  * with what and which routine runs per-frame. */
@@ -145,7 +145,7 @@ enum PianoState { kStateSearch = 0, kStateAttack = 1 };
 /* Run the current state's body routine (pmf[1]) every frame. */
 void daPiano_c::CallStateBehavior() {
     int cur = mStateIdx;
-    (this->*data_ov063_0211efbc[cur].pmf[1])();
+    (this->*sPianoStateTable[cur].pmf[1])();
 }
 
 /* Switch to `state` and run its entry routine (pmf[0]) once. The idx
@@ -153,7 +153,7 @@ void daPiano_c::CallStateBehavior() {
 void daPiano_c::SetState(int state) {
     mStateIdx = state;
     int cur = mStateIdx;
-    (this->*data_ov063_0211efbc[cur].pmf[0])();
+    (this->*sPianoStateTable[cur].pmf[0])();
 }
 
 /* True when the candidate target is moving (either speed above 20.0). The
@@ -386,7 +386,7 @@ ModelFile sPianoModelFile(MAD_PIANO_MODEL_ASSET);
 ClsnFile sPianoCollisionFile(MAD_PIANO_COLLISION_ASSET);
 AnimFile sPianoAttackAnimationFile(MAD_PIANO_ATTACK_ANIMATION_ASSET);
 
-PianoStateEntry data_ov063_0211efbc[2] = {
+PianoStateEntry sPianoStateTable[2] = {
     {&daPiano_c::InitStateSearch, &daPiano_c::StateSearch},
     {&daPiano_c::InitStateAttack, &daPiano_c::StateAttack},
 };

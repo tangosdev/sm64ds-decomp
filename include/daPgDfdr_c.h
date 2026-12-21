@@ -22,7 +22,7 @@
  * in that order; D1 tears them down in reverse. 0x398 + 0x34 = 0x3cc, and
  * 0x3cc..0x3dc is POD this TU writes:
  *
- *   0x3cc  mStateTable -- SetState writes &data_ov027_02113ce4[idx];
+ *   0x3cc  mStateTable -- SetState writes &sPgDfdrStateTable[idx];
  *                     CallStateInit / CallStateBehavior call through entry
  *                     [0] / [1] as this-call PMFs.
  *   0x3d0  mIsWalking -- InitStateTurn stores 0, InitStateWalk stores 1.

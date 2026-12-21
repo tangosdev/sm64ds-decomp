@@ -381,7 +381,7 @@ gKb3EModelFile kind:bss addr:0x0211b0b4
 data_ov060_0211b1ac kind:bss addr:0x0211b1ac
 gKoopaBombModelFile kind:bss addr:0x0211b1c4
 @705 kind:bss addr:0x0211b1cc
-data_ov060_0211b1d8 kind:bss addr:0x0211b1d8
+sKiraiStateTable kind:bss addr:0x0211b1d8
 gKpaShwaveAnimationFile kind:bss addr:0x0211b1f8
 gKpaShwaveTextureSequenceFile kind:bss addr:0x0211b200
 gKpaShwaveModelFile kind:bss addr:0x0211b208

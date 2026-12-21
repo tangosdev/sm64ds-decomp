@@ -488,7 +488,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x34f animation handle"
     },
     {
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStateTable",
       "address": "0x02127bc4",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -943,7 +943,7 @@
       "source": "0x02127464",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStateTable",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127bc4"

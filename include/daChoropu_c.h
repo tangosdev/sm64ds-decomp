@@ -40,7 +40,7 @@ enum {
                                            mTimesHit plus up to four partners') already at 7 */
 };
 
-/* mState indexes the six-row table data_ov080_02128438, which __sinit_ov080_021278c0
+/* mState indexes the six-row table sChoropuStateTable, which __sinit_ov080_021278c0
  * fills from six pointer-to-member records in .data (rows in this order:
  * data_ov080_02127fa0, 02127f88, 02127fa8, 02127f80, 02127f98, 02127f90). Each record
  * holds the update handler's address and a zero word. The names say what the

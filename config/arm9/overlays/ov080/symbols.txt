@@ -154,10 +154,10 @@ gChoropuEndAnimationFile kind:bss addr:0x021283e8
 @1013 kind:bss addr:0x02128414
 @1011 kind:bss addr:0x02128420
 @1012 kind:bss addr:0x0212842c
-data_ov080_02128438 kind:bss addr:0x02128438
+sChoropuStateTable kind:bss addr:0x02128438
 gBattaBlockModelFile kind:bss addr:0x02128468
 @848 kind:bss addr:0x02128470
-data_ov080_0212847c kind:bss addr:0x0212847c
+sBttBkStateTable kind:bss addr:0x0212847c
 gForKiModelFile kind:bss addr:0x021284ac
 gForDlModelFile kind:bss addr:0x021284b4
 gForCtModelFile kind:bss addr:0x021284bc

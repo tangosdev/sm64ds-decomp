@@ -65,7 +65,7 @@ extern SharedFilePtr *const data_ov084_021302f4[6];
    table, indexed by state. */
 typedef void (daPkn_c::*PknStatePMF)();
 
-PknStatePMF data_ov084_02130e80[9] = {
+PknStatePMF sPknStateTable[9] = {
     &daPkn_c::StateWait,   &daPkn_c::StateSleep, &daPkn_c::StateBite,
     &daPkn_c::StateWake,   &daPkn_c::StateDoze,  &daPkn_c::StateDie,
     &daPkn_c::StateShrink, &daPkn_c::StateGone,  &daPkn_c::StateRegrow,
@@ -205,7 +205,7 @@ int daPkn_c::Behavior()
     mAnmModel.Advance();
     TrackClosestPlayer();
     old = mState;
-    (this->*data_ov084_02130e80[old])();
+    (this->*sPknStateTable[old])();
     mStateTimer++;
     cur = mState;
     if (old != cur) {

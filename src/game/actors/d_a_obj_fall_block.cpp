@@ -105,7 +105,7 @@ void daObjFallBlock_c::LinkGroup() {
     mGroupLinked = 1;
 }
 
-/* mState is daStar_c's state index into data_ov002_021109d8.
+/* mState is daStar_c's state index into sStarStateTable.
    Slot 4 is StateIdle. Reaching it clears mSuppressed so
    this FL_KUZURE block renders and runs. A missing star destroys it. */
 void daObjFallBlock_c::PollLinkedStar() {

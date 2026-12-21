@@ -11,7 +11,7 @@
  * to the still model.
  *
  * mState IS A DISPATCH INDEX, NOT A MOOD. daBtfly_c::Behavior reads it, looks
- * data_ov100_02148628[mState] up as a pointer-to-member-function and calls
+ * sBtflyStateTable[mState] up as a pointer-to-member-function and calls
  * it, so State0 through State7 -- all of them inside this
  * class's own address range, between _ZN9daBtfly_cD0Ev and
  * _ZN9daBtfly_c16CleanupResourcesEv -- is one of its states. Those eight are
@@ -76,7 +76,7 @@ struct daBtfly_c : dActor_c {
                                  State7 adds a sine-table wobble
                                  driven by mFlutterPhase. */
     s32 mState;             /* 0x3e4 -- index into the pointer-to-member table
-                                 data_ov100_02148628 that Behavior dispatches
+                                 sBtflyStateTable that Behavior dispatches
                                  through; see the header comment. 4 is the
                                  inert state -- Behavior skips the matrix work
                                  and Render draws nothing. */

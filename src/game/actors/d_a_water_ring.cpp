@@ -6,9 +6,9 @@
  * `#pragma defer_codegen off` lays .text down in source order.
  *
  * Two states, each a daWater_Ring_c::State of member-function pointers:
- * active (InitStateActive / StateActive, data_ov064_0211c954), installed by
+ * active (InitStateActive / StateActive, sWaterRingActiveState), installed by
  * InitResources, and passed (InitStatePassed / StatePassed,
- * data_ov064_0211c944), installed by CheckPlayerPass once the player swims
+ * sWaterRingPassedState), installed by CheckPlayerPass once the player swims
  * through. SetState installs a state; UpdateModel poses the model each frame.
  *
  * What stays:
@@ -34,8 +34,8 @@
    file fill them from .data rows holding these methods' addresses. Each
    table is one State (init + execute); the descriptors below are the
    single-handler constants it copies. */
-extern daWater_Ring_c::State data_ov064_0211c944; /* passed */
-extern daWater_Ring_c::State data_ov064_0211c954; /* active */
+extern daWater_Ring_c::State sWaterRingPassedState; /* passed */
+extern daWater_Ring_c::State sWaterRingActiveState; /* active */
 extern Vector3 data_ov064_0211c3d0; /* the collider offset */
 extern BTA_File data_ov002_0210d6dc; /* the ring's BTA */
 
@@ -83,7 +83,7 @@ void daWater_Ring_c::CheckPlayerPass() {
         if (mRingType == 1)
             static_cast<daPly_c *>(other)->Heal(0x100);
         mTextureTransformer.speed = 0x4000;
-        SetState(&data_ov064_0211c944);
+        SetState(&sWaterRingPassedState);
     } else {
         mPrevPlayerAngle = HorzAngleToCPlayer();
     }
@@ -226,7 +226,7 @@ int daWater_Ring_c::InitResources() {
     mdCcAcPos_c.Init(this, v, 0x88000, 0xe8000, 0x800006, 0);
 
     mOpacity = 0x1f;
-    SetState(&data_ov064_0211c954);
+    SetState(&sWaterRingActiveState);
     return 1;
 }
 
@@ -241,11 +241,11 @@ daWater_Ring_c *daWater_Ring_c_classInit() {
 /* Static-init globals (was the handwritten __sinit_ov064_0211b518 shard):
  * active, then passed. Retail stores the constants in a different order;
  * the manifest reorders those equal-sized .data sections. */
-daWater_Ring_c::State data_ov064_0211c954 = {
+daWater_Ring_c::State sWaterRingActiveState = {
     &daWater_Ring_c::InitStateActive,
     &daWater_Ring_c::StateActive,
 };
-daWater_Ring_c::State data_ov064_0211c944 = {
+daWater_Ring_c::State sWaterRingPassedState = {
     &daWater_Ring_c::InitStatePassed,
     &daWater_Ring_c::StatePassed,
 };

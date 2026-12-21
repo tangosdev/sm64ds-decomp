@@ -230,7 +230,7 @@
       "evidence": "compiler-generated destructor-registration node for gFlAmiliftCollisionFile"
     },
     {
-      "symbol": "data_ov064_0211c750",
+      "symbol": "sObjFlAmiliftStateTable",
       "address": "0x0211c750",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -841,7 +841,7 @@
       "source": "0x0211b074",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c750",
+      "symbol": "sObjFlAmiliftStateTable",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c750"

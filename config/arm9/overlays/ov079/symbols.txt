@@ -150,8 +150,8 @@ gBattanKingWalkstartAnimationFile kind:bss addr:0x021281b8
 @699 kind:bss addr:0x0212825c
 @687 kind:bss addr:0x02128268
 @643 kind:bss addr:0x02128274
-data_ov079_02128280 kind:bss addr:0x02128280
-data_ov079_021282e0 kind:bss addr:0x021282e0
+sBtnStateTable kind:bss addr:0x02128280
+sKlrStateTable kind:bss addr:0x021282e0
 gKillerFaceModelFile kind:bss addr:0x021282f0
 gBkKillerDaiCollisionFile kind:bss addr:0x021282f8
 gKillerBodyModelFile kind:bss addr:0x02128300

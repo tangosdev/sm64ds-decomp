@@ -64,7 +64,7 @@ extern SharedFilePtr *const data_ov085_0212f280[7] = {
 /* SetState indexes this by state. Each record is {init, behavior} as SetState
    and Behavior call it; the member names predate this table and do not
    follow the record order. */
-daPeach_c::StateEntry data_ov085_0213055c[5] = {
+daPeach_c::StateEntry sPeachStateTable[5] = {
     {&daPeach_c::State4, &daPeach_c::InitState3}, {&daPeach_c::InitState1, &daPeach_c::State3},
     {&daPeach_c::State1, &daPeach_c::InitState4}, {&daPeach_c::InitState2, &daPeach_c::State2},
     {&daPeach_c::State0, &daPeach_c::InitState0},
@@ -301,7 +301,7 @@ void daPeach_c::CallStateInit() {
 }
 
 void daPeach_c::SetState(int state) {
-    mState = &data_ov085_0213055c[state];
+    mState = &sPeachStateTable[state];
     CallStateInit();
 }
 

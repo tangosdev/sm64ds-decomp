@@ -2224,7 +2224,7 @@ s_pathName kind:data(any) addr:0x0210aec8
 data_ov002_0210af00 kind:data(any) addr:0x0210af00
 _ZTI16dPathLiftActor_c kind:data(any) addr:0x0210af0c
 _ZTS16dPathLiftActor_c kind:data(any) addr:0x0210af18
-data_ov002_0210af2c kind:data(any) addr:0x0210af2c
+sPathLiftActorStateTable kind:data(any) addr:0x0210af2c
 data_ov002_0210af68 kind:data(any) addr:0x0210af68
 _ZTV16dPathLiftActor_c kind:data(any) addr:0x0210af70
 _ZTS9daSCoin_c kind:data(any) addr:0x0210aff4
@@ -2779,7 +2779,7 @@ gObjBoxSwitchModelFile kind:bss addr:0x0210dfd4
 @823 kind:bss addr:0x0210dfe8
 @824 kind:bss addr:0x0210dff4
 @825 kind:bss addr:0x0210e000
-data_ov002_0210e00c kind:bss addr:0x0210e00c
+sObjSwitchStateTable kind:bss addr:0x0210e00c
 SignPost_ClsnFile kind:bss addr:0x0210e05c
 SignPost_ModelFile kind:bss addr:0x0210e064
 @1128 kind:bss addr:0x0210e06c
@@ -3684,7 +3684,7 @@ data_ov002_02110964 kind:bss addr:0x02110964
 @2229 kind:bss addr:0x021109b4
 @2230 kind:bss addr:0x021109c0
 @2231 kind:bss addr:0x021109cc
-data_ov002_021109d8 kind:bss addr:0x021109d8
+sStarStateTable kind:bss addr:0x021109d8
 data_ov002_02110a48 kind:bss addr:0x02110a48
 data_ov002_02110a5c kind:bss addr:0x02110a5c
 gBig1upNumberTextureSequenceFile kind:bss addr:0x02110a9c

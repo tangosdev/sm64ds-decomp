@@ -560,7 +560,7 @@
       "evidence": "compiler-local destructor-registration node for gGamaguchiJumpEndAnimationFile"
     },
     {
-      "symbol": "data_ov081_02128f40",
+      "symbol": "sGmchStateTable",
       "address": "0x02128f40",
       "size": "0x90",
       "binding": "STB_GLOBAL",
@@ -1827,7 +1827,7 @@
       "source": "0x02128760",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128f40",
+      "symbol": "sGmchStateTable",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128f40"

@@ -38,7 +38,7 @@ struct daPgMthr_c : dActor_c {
     dCcAc_c mdCcAc_c;                /* 0x174 */
     dBgCh_Actr mWithMeshClsn;        /* 0x1a8 */
     Vector3 mHomePos;                /* 0x364 */
-    /* ChangeState writes data_ov018_02113c4c + (i<<4) here; CallStateEnter
+    /* ChangeState writes sPgMthrStateTable + (i<<4) here; CallStateEnter
        and CallStateUpdate call through it as a PMF pair. */
     State *mState; /* 0x370 */
     /* ClosestPlayer / FindWithID result. StartTalk, ShowMessage,

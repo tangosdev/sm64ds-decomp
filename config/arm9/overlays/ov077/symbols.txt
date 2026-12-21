@@ -155,7 +155,7 @@ data_ov077_02127b88 kind:bss addr:0x02127b88
 @961 kind:bss addr:0x02127ba0
 @739 kind:bss addr:0x02127bac
 @740 kind:bss addr:0x02127bb8
-data_ov077_02127bc4 kind:bss addr:0x02127bc4
+sJgmStateTable kind:bss addr:0x02127bc4
 gTgzWalkAnimFile kind:bss addr:0x02127c14
 data_ov077_02127c1c kind:bss addr:0x02127c1c
 gTgzStates kind:bss addr:0x02127c28
@@ -169,8 +169,8 @@ gPopoiAttackAnimationFile kind:bss addr:0x02127ca0
 @805 kind:bss addr:0x02127cb4
 @738 kind:bss addr:0x02127cc0
 @803 kind:bss addr:0x02127ccc
-data_ov077_02127cd8 kind:bss addr:0x02127cd8
-data_ov077_02127ce8 kind:bss addr:0x02127ce8
-data_ov077_02127cf8 kind:bss addr:0x02127cf8
-data_ov077_02127d08 kind:bss addr:0x02127d08
+sPopoiGrabState kind:bss addr:0x02127cd8
+sPopoiWanderState kind:bss addr:0x02127ce8
+sPopoiPauseState kind:bss addr:0x02127cf8
+sPopoiChaseState kind:bss addr:0x02127d08
 data_ov077_02127d18 kind:bss addr:0x02127d18

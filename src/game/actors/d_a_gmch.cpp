@@ -713,9 +713,9 @@ void daGmch_c::CallStateEnter()
    mirror at 0x02128f40 and tail-calls the enter half. */
 void daGmch_c::SetState(int n)
 {
-    extern StatePair data_ov081_02128f40[9];
+    extern StatePair sGmchStateTable[9];
 
-    mStatePmfPair = (void *)((int)&data_ov081_02128f40 + (n << 4));
+    mStatePmfPair = (void *)((int)&sGmchStateTable + (n << 4));
     CallStateEnter();
 }
 
@@ -858,7 +858,7 @@ SharedFilePtr *const data_ov081_021280d8[4] = {
     &gGamaguchiJumpEndAnimationFile,
 };
 
-StatePair data_ov081_02128f40[9] = {
+StatePair sGmchStateTable[9] = {
     { &daGmch_c::EnterState0, &daGmch_c::UpdateState0 },
     { (StatePmf)&daGmch_c::EnterState1, &daGmch_c::UpdateState1 },
     { &daGmch_c::EnterState2, &daGmch_c::UpdateState2 },

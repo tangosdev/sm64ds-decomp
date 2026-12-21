@@ -26,7 +26,7 @@
  *
  * Source order is the reverse of the ROM. The factory is written first.
  */
-/* leftovers: data_ov084_02130dc4 keeps its address name.
+/* leftovers: sRedBombheiStateTable keeps its address name.
  */
 
 #include "daRedBombhei_c.h"
@@ -88,7 +88,7 @@ enum daRedBombhei_c_AssetId { ASSET_RED_BOMBHEI_BMD = 0x02b9, ASSET_RED_WAIT_BCA
 ModelFile gRedBombheiModelFile(ASSET_RED_BOMBHEI_BMD);
 AnimFile gRedBombheiWaitAnimFile(ASSET_RED_WAIT_BCA);
 
-RedBombheiState data_ov084_02130dc4[3] = {
+RedBombheiState sRedBombheiStateTable[3] = {
     {&daRedBombhei_c::EnterIdle, &daRedBombhei_c::UpdateIdle},
     {&daRedBombhei_c::EnterTalk, &daRedBombhei_c::UpdateTalk},
     {&daRedBombhei_c::EnterCannonOpening, &daRedBombhei_c::UpdateCannonOpening},
@@ -388,13 +388,13 @@ void daRedBombhei_c::ShowTalkMessage(int msgID, u8 msgFlag) {
 
 void daRedBombhei_c::UpdateState() {
     int j = this->mState;
-    (this->*data_ov084_02130dc4[j].update)();
+    (this->*sRedBombheiStateTable[j].update)();
 }
 
 void daRedBombhei_c::ChangeState(int state) {
     this->mState = state;
     int j = this->mState;
-    (this->*data_ov084_02130dc4[j].enter)();
+    (this->*sRedBombheiStateTable[j].enter)();
 }
 
 void daRedBombhei_c::EnterIdle() {

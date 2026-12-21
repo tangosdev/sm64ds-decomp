@@ -226,7 +226,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x382 model handle"
     },
     {
-      "symbol": "data_ov060_0211b1d8",
+      "symbol": "sKiraiStateTable",
       "address": "0x0211b1d8",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -717,7 +717,7 @@
       "source": "0x0211a424",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b1d8",
+      "symbol": "sKiraiStateTable",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b1d8"

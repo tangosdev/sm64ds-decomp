@@ -3,7 +3,7 @@
  * The mole stays underground until the nearest daPly_c is 250..1500 units
  * away and it holds the turn, then emerges, throws, leaps, and dives,
  * passing the turn on. A group's knock-backs (mTimesHit) spawn a 1-Up
- * (actor 0x114) at 7. Behavior indexes data_ov080_02128438 by mState.
+ * (actor 0x114) at 7. Behavior indexes sChoropuStateTable by mState.
  *
  * daChoropu_c _ZTI 0x02127fbc, _ZTS 0x02127fc8, _ZTV 0x021280b0.
  * daChoro_Rock_c _ZTI 0x02127fb0, _ZTS 0x02127fd8, _ZTV 0x0212802c
@@ -76,7 +76,7 @@ extern AnimFile gChoropuEndAnimationFile;
 extern AnimFile gChoropuSearchAnimationFile;
 extern AnimFile gChoropuStartAnimationFile;
 extern AnimFile gChoropuThrowAnimationFile;
-extern ChoropuStateRow data_ov080_02128438[6];
+extern ChoropuStateRow sChoropuStateTable[6];
 
 #define LAUND(p) ((void*)(p))
 
@@ -652,7 +652,7 @@ s32 daChoro_Rock_c::Render()
 s32 daChoropu_c::Behavior()
 {
     MakeVanishLuigiWork(mdCcAc_c);
-    (this->*data_ov080_02128438[mState].fn[0])();
+    (this->*sChoropuStateTable[mState].fn[0])();
     HandleCollision();
     UpdateModelMatrix();
     mdCcAc_c.Clear();
@@ -811,7 +811,7 @@ AnimFile gChoropuSearchAnimationFile(ASSET_CHOROPU_SEARCH_BCA);
 AnimFile gChoropuStartAnimationFile(ASSET_CHOROPU_START_BCA);
 AnimFile gChoropuThrowAnimationFile(ASSET_CHOROPU_THROW_BCA);
 
-ChoropuStateRow data_ov080_02128438[6] = {
+ChoropuStateRow sChoropuStateTable[6] = {
     {{&daChoropu_c::UpdateSetup}},     /* 0 daChoropu_ST_SETUP,      data_ov080_02127fa0 */
     {{&daChoropu_c::UpdateHidden}},    /* 1 daChoropu_ST_HIDDEN,     data_ov080_02127f88 */
     {{&daChoropu_c::UpdateEmerge}},    /* 2 daChoropu_ST_EMERGE,     data_ov080_02127fa8 */

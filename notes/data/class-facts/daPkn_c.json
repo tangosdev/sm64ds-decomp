@@ -201,7 +201,7 @@
 
   "state_machine": {
     "what": "Behavior (slot 6) dispatches through a 9-entry array of pointers-to-member-function held in ov084 .bss at 0x02130e80, indexed by mState (this+0x458). The array is NOT statically initialised: mwccarm emitted a dynamic initialiser.",
-    "dispatch_site": "_ZN12PiranhaPlant8BehaviorEv reads mState into `old`, calls (this->*data_ov084_02130e80[old])(), then compares mState again and resets mStateTimer and unk_478 when it changed.",
+    "dispatch_site": "_ZN12PiranhaPlant8BehaviorEv reads mState into `old`, calls (this->*sPknStateTable[old])(), then compares mState again and resets mStateTimer and unk_478 when it changed.",
     "pmf_records": {
       "band": "0x02130ba4..0x02130bec in ov084 .data",
       "count": 9,
@@ -214,7 +214,7 @@
       "function": "__sinit_ov084_02130654",
       "shard": "src/unnamed/ov084/__sinit_ov084_02130654.c",
       "ctor_entry": "0x02130868 in ov084 .ctor (3 words at 0x02130860..0x0213086c, one per sinit)",
-      "what_it_does": "copies the nine .data PMF constants into data_ov084_02130e80[0..8], and also constructs the shared static objects at .bss 0x02130df4..0x02130e74"
+      "what_it_does": "copies the nine .data PMF constants into sPknStateTable[0..8], and also constructs the shared static objects at .bss 0x02130df4..0x02130e74"
     },
     "table": [
       {"state": 0, "pmf_record": "0x02130bb4", "handler": "0x0212fc10", "shard": "src/func_ov084_0212fc10.c"},
@@ -303,7 +303,7 @@
     {"offset": "0x44c", "width": 4, "name": "mHomePos.x",    "evidence": "ldr+str x2 at 0x44c"},
     {"offset": "0x450", "width": 4, "name": "mHomePos.y",    "evidence": "ldr+str x2 at 0x450"},
     {"offset": "0x454", "width": 4, "name": "mHomePos.z",    "evidence": "ldr+str x2 at 0x454"},
-    {"offset": "0x458", "width": 4, "name": "mState",        "evidence": "ldr/str x18 -- the most-touched field in the class; it is the index Behavior uses into data_ov084_02130e80[9], so its range is 0..8"},
+    {"offset": "0x458", "width": 4, "name": "mState",        "evidence": "ldr/str x18 -- the most-touched field in the class; it is the index Behavior uses into sPknStateTable[9], so its range is 0..8"},
     {"offset": "0x45c", "width": 1, "name": "mClsnEnabled",  "evidence": "ldrb/strb x10; Behavior gates the three dCc_c::Update calls on it"},
     {"offset": "0x45d", "width": 1, "name": "unk_45d",       "evidence": "ldrb/strb x4"},
     {"offset": "0x45e", "width": 2, "name": "pad_45e",       "evidence": "never accessed at any width"},

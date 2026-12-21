@@ -374,28 +374,28 @@
       "evidence": "compiler-generated destructor-registration node for the water-chase anim handle"
     },
     {
-      "symbol": "data_ov090_021344e4",
+      "symbol": "sMenboIdleState",
       "address": "0x021344e4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "idle state node; the initializer copies the 0x021340f0/0x02134100 descriptors into it"
     },
     {
-      "symbol": "data_ov090_021344f4",
+      "symbol": "sMenboWaterChaseState",
       "address": "0x021344f4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "water-chase state node; the initializer copies the 0x02134110/0x02134108 descriptors into it"
     },
     {
-      "symbol": "data_ov090_02134504",
+      "symbol": "sMenboWaterRestState",
       "address": "0x02134504",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "water-rest state node; the initializer copies the 0x02134118/0x021340f8 descriptors into it"
     },
     {
-      "symbol": "data_ov090_02134514",
+      "symbol": "sMenboPatrolState",
       "address": "0x02134514",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -720,7 +720,7 @@
       "source": "0x02133e78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021344f4",
+      "symbol": "sMenboWaterChaseState",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021344f4"
@@ -750,7 +750,7 @@
       "source": "0x02133e84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134504",
+      "symbol": "sMenboWaterRestState",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134504"
@@ -780,7 +780,7 @@
       "source": "0x02133e90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134514",
+      "symbol": "sMenboPatrolState",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134514"
@@ -810,7 +810,7 @@
       "source": "0x02133e9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021344e4",
+      "symbol": "sMenboIdleState",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021344e4"

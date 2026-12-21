@@ -85,7 +85,7 @@ extern TexSeqFile gJugemWaitTextureSequenceFile;
 extern TexSeqFile gJugemThrowTextureSequenceFile;
 extern SharedFilePtr *const data_ov077_02127238[];
 extern TexSeqFile *const data_ov077_02127230[];
-extern DaJgmStateHandlers data_ov077_02127bc4[];
+extern DaJgmStateHandlers sJgmStateTable[];
 extern Vector3 data_ov077_02127b88;
 
 }
@@ -187,7 +187,7 @@ s32 daJgm_c::CleanupResources()
 
 void daJgm_c::SetState(int state)
 {
-    mStateHandlers = &data_ov077_02127bc4[state];
+    mStateHandlers = &sJgmStateTable[state];
     EnterState();
 }
 
@@ -623,7 +623,7 @@ AnimFile gJugemWaitAnimationFile(ASSET_JUGEM_WAIT_BCA);
 AnimFile gJugemThrowAnimationFile(ASSET_JUGEM_THROW_BCA);
 TexSeqFile gJugemWaitTextureSequenceFile(ASSET_JUGEM_WAIT_BTP);
 TexSeqFile gJugemThrowTextureSequenceFile(ASSET_JUGEM_THROW_BTP);
-DaJgmStateHandlers data_ov077_02127bc4[5] = {
+DaJgmStateHandlers sJgmStateTable[5] = {
     {&daJgm_c::EnterHoverState, &daJgm_c::UpdateHoverState},
     {&daJgm_c::EnterThrowState, &daJgm_c::UpdateThrowState},
     {&daJgm_c::EnterYoshiMouthState, &daJgm_c::UpdateYoshiMouthState},

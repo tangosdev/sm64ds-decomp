@@ -66,10 +66,10 @@ AnimFile gYureiMuchoWaitAnimFile(ASSET_YUREI_MUCHO_WAIT_BCA);
 AnimFile gYureiMuchoAttackAnimFile(ASSET_YUREI_MUCHO_ATTACK_BCA);
 
 /* The four State records, defined at the end of this file. */
-extern daYurei_Mucho_c::State data_ov065_0211d670;
-extern daYurei_Mucho_c::State data_ov065_0211d680;
-extern daYurei_Mucho_c::State data_ov065_0211d650;
-extern daYurei_Mucho_c::State data_ov065_0211d660;
+extern daYurei_Mucho_c::State sYureiMuchoIdleState;
+extern daYurei_Mucho_c::State sYureiMuchoChaseState;
+extern daYurei_Mucho_c::State sYureiMuchoShootState;
+extern daYurei_Mucho_c::State sYureiMuchoBumpedState;
 
 /* -------------------------------------------------------------------------- */
 /* The registry factory behind the YUREI_MUCHO / SNUFIT profile. `return new
@@ -127,7 +127,7 @@ int daYurei_Mucho_c::InitResources()
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mAnmModel.speed = 0x1000;
-    ChangeState(&data_ov065_0211d670);
+    ChangeState(&sYureiMuchoIdleState);
     return 1;
 }
 
@@ -146,7 +146,7 @@ int daYurei_Mucho_c::Behavior()
         mHomePos.x = mPos.x;
         mHomePos.y = mPos.y;
         mHomePos.z = mPos.z;
-        ChangeState(&data_ov065_0211d670);
+        ChangeState(&sYureiMuchoIdleState);
         return 1;
     }
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3) != 0) {
@@ -177,7 +177,7 @@ int daYurei_Mucho_c::Behavior()
         mSpeed.y = clamped;
         mSpeed.z = keep;
     }
-    if (mCurrentState != &data_ov065_0211d650) {
+    if (mCurrentState != &sYureiMuchoShootState) {
         int ang;
         fx16 sine;
         int result;
@@ -192,7 +192,7 @@ int daYurei_Mucho_c::Behavior()
     UpdatePosWithOnlySpeed(&mdCcAc_c);
     UpdateWMClsn(mWithMeshClsn, 0);
     UpdateModelTransform();
-    if (mCurrentState != &data_ov065_0211d660) {
+    if (mCurrentState != &sYureiMuchoBumpedState) {
         mAngle.x = mPrevAngle.x;
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;
@@ -334,7 +334,7 @@ int daYurei_Mucho_c::UpdateIdle() {
     MTX_MultVec43(&in, &gScratchMtx, &mSpeed);
 
     if (mStateTimer == 0) {
-        ChangeState(&data_ov065_0211d670);
+        ChangeState(&sYureiMuchoIdleState);
         return 1;
     }
 
@@ -347,7 +347,7 @@ int daYurei_Mucho_c::UpdateIdle() {
 
         if (Vec3_Dist(&mPos, &dp) < 0x3e8000) {
             mStateTimer = 20;
-            ChangeState(&data_ov065_0211d680);
+            ChangeState(&sYureiMuchoChaseState);
         }
     }
 
@@ -406,7 +406,7 @@ int daYurei_Mucho_c::UpdateChase() {
     ApproachAngle(&mPrevAngle.y, mTargetAngle, 1, 0x500, 0x500);
     ApproachAngle(&mPrevAngle.x, pitch, 1, 0x500, 0x500);
     if (mStateTimer == 0)
-        ChangeState(&data_ov065_0211d650);
+        ChangeState(&sYureiMuchoShootState);
     return 1;
 }
 
@@ -464,15 +464,15 @@ int daYurei_Mucho_c::UpdateShoot() {
             shotPos.z = dsrc->z;
             if (Vec3_Dist(&mPos, &shotPos) > 0x3e8000) {
                 mStateTimer = 0;
-                ChangeState(&data_ov065_0211d670);
+                ChangeState(&sYureiMuchoIdleState);
             } else {
                 mStateTimer = 50;
                 mAnmModel.SetAnim((BCA_File *)gYureiMuchoWaitAnimFile.filePtr, 0, 0x1000, 0);
-                ChangeState(&data_ov065_0211d680);
+                ChangeState(&sYureiMuchoChaseState);
             }
         } else {
             mStateTimer = 0;
-            ChangeState(&data_ov065_0211d670);
+            ChangeState(&sYureiMuchoIdleState);
         }
     }
     return 1;
@@ -547,7 +547,7 @@ void daYurei_Mucho_c::HandleCollision() {
     }
     if (BumpedUnderneathByPlayer(*p) == 1) {
         func_02012694(0x11e, &mCamSpacePos);
-        ChangeState(&data_ov065_0211d660);
+        ChangeState(&sYureiMuchoBumpedState);
         return;
     }
     if (flags & 0x10) {
@@ -621,13 +621,13 @@ void daYurei_Mucho_c::KillWithCoins() {
  * the record's int-returning type. */
 typedef int (daYurei_Mucho_c::*YureiMuchoStateFn)();
 
-daYurei_Mucho_c::State data_ov065_0211d670 = {&daYurei_Mucho_c::EnterIdle,
+daYurei_Mucho_c::State sYureiMuchoIdleState = {&daYurei_Mucho_c::EnterIdle,
                                               &daYurei_Mucho_c::UpdateIdle};
-daYurei_Mucho_c::State data_ov065_0211d680 = {&daYurei_Mucho_c::EnterChase,
+daYurei_Mucho_c::State sYureiMuchoChaseState = {&daYurei_Mucho_c::EnterChase,
                                               &daYurei_Mucho_c::UpdateChase};
-daYurei_Mucho_c::State data_ov065_0211d650 = {(YureiMuchoStateFn)&daYurei_Mucho_c::EnterShoot,
+daYurei_Mucho_c::State sYureiMuchoShootState = {(YureiMuchoStateFn)&daYurei_Mucho_c::EnterShoot,
                                               &daYurei_Mucho_c::UpdateShoot};
-daYurei_Mucho_c::State data_ov065_0211d660 = {&daYurei_Mucho_c::EnterBumped,
+daYurei_Mucho_c::State sYureiMuchoBumpedState = {&daYurei_Mucho_c::EnterBumped,
                                               &daYurei_Mucho_c::UpdateBumped};
 
 /* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h). The

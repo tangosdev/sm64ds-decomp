@@ -5,7 +5,7 @@
  * nearest the player can re-arm.
  *
  * Behavior dispatches mStateIndex through a table of member pointers at
- * data_ov060_0211b1d8, filled at static-init time from {fn, 0} records in
+ * sKiraiStateTable, filled at static-init time from {fn, 0} records in
  * .data: StateArmed, StateSwelling, StateExploding, StateSpent.
  * The registry factory daKirai_c_classInit closes the file.
  */
@@ -42,7 +42,7 @@ extern "C" int AddSpikeBomb(dActor_c *p);
 void func_02012694(unsigned int a, const Vector3 *b);
 
 extern ModelFile gKoopaBombModelFile;
-extern KiraiState data_ov060_0211b1d8[4];
+extern KiraiState sKiraiStateTable[4];
 
 /* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
 static inline int IsOffScreen(dActor_c *actor) {
@@ -258,7 +258,7 @@ int daKirai_c::Render() {
 }
 
 int daKirai_c::Behavior() {
-    (this->*data_ov060_0211b1d8[mStateIndex])();
+    (this->*sKiraiStateTable[mStateIndex])();
     UpdateModelTransform();
     mdCcAcPos_c.Clear();
     Vector3 v;
@@ -303,7 +303,7 @@ int daKirai_c::InitResources() {
  * registers its destructor, and copies the four pointer-to-member records. */
 ModelFile gKoopaBombModelFile(ASSET_KOOPA_BOMB_BMD);
 
-KiraiState data_ov060_0211b1d8[4] = {
+KiraiState sKiraiStateTable[4] = {
     &daKirai_c::StateArmed,
     &daKirai_c::StateSwelling,
     &daKirai_c::StateExploding,

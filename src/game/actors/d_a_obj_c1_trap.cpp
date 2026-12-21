@@ -15,7 +15,7 @@
  * - InitResources adds to mAngle.y through a pointer local (plain
  *   `mAngle.y += 0x8000` CSE/size-DIFFs)
  * - gC1TrapModelFile / 02112d00 are this file's resource handles;
- *   data_ov010_02112d28 is the state record the compiler copies into .bss;
+ *   sObjC1TrapStateTable is the state record the compiler copies into .bss;
  *   data_ov010_021122f8 is CLPS
  * - StoodOnCallback three-argument C ABI collider adapter
  */
@@ -50,7 +50,7 @@ struct TrapStateRec {
 extern CLPS_Block data_ov010_021122f8;
 extern ModelFile gC1TrapModelFile;
 extern ClsnFile gC1TrapCollisionFile;
-extern TrapStateRec data_ov010_02112d28;
+extern TrapStateRec sObjC1TrapStateTable;
 
 /* Reconstructed source-style name: SM64DS proves daObjC1_Trap_c through RTTI,
  * allocation size, vtable identity, and the C1_TRAP registry profile;
@@ -181,7 +181,7 @@ int daObjC1_Trap_c::Behavior() {
         return 1;
     }
 
-    TrapState *states = &data_ov010_02112d28.state0;
+    TrapState *states = &sObjC1TrapStateTable.state0;
     (this->*states[mState])();
     UpdateModelTransform();
     UpdateCollisionTransform();
@@ -296,7 +296,7 @@ void daObjC1_Trap_c::StateHeldOpen() {
 /* mwcc copies these descriptors in __sinit_d_a_obj_c1_trap.cpp. */
 ModelFile gC1TrapModelFile(ASSET_C1_TRAP_BMD);
 ClsnFile gC1TrapCollisionFile(ASSET_C1_TRAP_KCL);
-TrapStateRec data_ov010_02112d28 = {
+TrapStateRec sObjC1TrapStateTable = {
     &daObjC1_Trap_c::StateClosed,  &daObjC1_Trap_c::StateOpening,  &daObjC1_Trap_c::StateOpen,
     &daObjC1_Trap_c::StateClosing, &daObjC1_Trap_c::StateHeldOpen,
 };

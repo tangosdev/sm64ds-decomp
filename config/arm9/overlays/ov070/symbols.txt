@@ -201,9 +201,9 @@ data_ov070_0212360c kind:bss addr:0x0212360c
 @233 kind:bss addr:0x02123644
 @234 kind:bss addr:0x02123650
 data_ov070_0212365c kind:bss addr:0x0212365c
-data_ov070_02123668 kind:bss addr:0x02123668
+sBrqStateTable kind:bss addr:0x02123668
 gKeronpaModelFile kind:bss addr:0x02123698
 @676 kind:bss addr:0x021236a0
-data_ov070_021236ac kind:bss addr:0x021236ac
+sKrpaStateTable kind:bss addr:0x021236ac
 data_ov070_021236ec kind:bss addr:0x021236ec
 data_ov070_0212370c kind:bss addr:0x0212370c

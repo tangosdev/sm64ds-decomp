@@ -9,7 +9,7 @@
  * daObjFl_Amilift_c_classInit.
  *
  * STATES: mState indexes a three-entry table of pointers-to-member at
- * data_ov064_0211c750, filled by ov064's __sinit from the constants at
+ * sObjFlAmiliftStateTable, filled by ov064's __sinit from the constants at
  * 0x0211bc0c, 0x0211bc14 and 0x0211bc1c (the ROM words are, in order,
  * 0x02117c24, 0x02117bdc, 0x02117b8c):
  *
@@ -63,7 +63,7 @@ extern "C" {
 /* local extern: d_bg_w.cpp defines these and no header declares them. */
 }
 
-extern LiftState data_ov064_0211c750[];
+extern LiftState sObjFlAmiliftStateTable[];
 extern ModelFile gFlAmiliftModelFile;
 extern ClsnFile gFlAmiliftCollisionFile;
 
@@ -200,7 +200,7 @@ s32 daObjFl_Amilift_c::Render() {
  * the model and collider update and restored afterwards. */
 s32 daObjFl_Amilift_c::Behavior() {
     int idx = mState;
-    (this->*data_ov064_0211c750[idx].pmf)();
+    (this->*sObjFlAmiliftStateTable[idx].pmf)();
     mStateFrames++;
     if (idx != mState) {
         mStateFrames = 0;
@@ -281,7 +281,7 @@ ClsnFile gFlAmiliftCollisionFile(ASSET_FL_AMILIFT_KCL);
 /* The three-entry state dispatch table: wait, forward, backward. mwcc cannot
  * link-time-initialize pointer-to-member records, so the initializer copies
  * the descriptor records in. */
-LiftState data_ov064_0211c750[3] = {
+LiftState sObjFlAmiliftStateTable[3] = {
     {&daObjFl_Amilift_c::StateWait},
     {(LiftStateFn)&daObjFl_Amilift_c::StateForward},
     {&daObjFl_Amilift_c::StateBackward},

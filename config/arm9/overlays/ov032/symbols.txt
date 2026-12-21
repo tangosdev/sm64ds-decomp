@@ -146,11 +146,11 @@ gBakubakuSwimAnimationFile kind:bss addr:0x02113a50
 @838 kind:bss addr:0x02113a58
 @834 kind:bss addr:0x02113a64
 @836 kind:bss addr:0x02113a70
-data_ov032_02113a7c kind:bss addr:0x02113a7c
-data_ov032_02113a8c kind:bss addr:0x02113a8c
-data_ov032_02113a9c kind:bss addr:0x02113a9c
-data_ov032_02113aac kind:bss addr:0x02113aac
-data_ov032_02113abc kind:bss addr:0x02113abc
+sBakubakuSurfaceState kind:bss addr:0x02113a7c
+sBakubakuWanderState kind:bss addr:0x02113a8c
+sBakubakuPauseState kind:bss addr:0x02113a9c
+sBakubakuChaseState kind:bss addr:0x02113aac
+sBakubakuDiveState kind:bss addr:0x02113abc
 gTdObjFutaCollisionFile kind:bss addr:0x02113acc
 gTdObjFutaModelFile kind:bss addr:0x02113ad4
 @372 kind:bss addr:0x02113adc
