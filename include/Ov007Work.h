@@ -45,7 +45,7 @@ typedef struct Ov007Work {
     /* both built by Camera_Create; func_ov007_020b2160 loads [0] into
      * the hardware projection and computes [1] into its own matrices */
     struct Ov007Camera *cameras[2]; /* 0x030 */
-    /* func_ov007_020c241c(0/1); func_ov007_020c232c writes them to
+    /* func_ov007_020c241c(0/1); Light_Load writes them to
      * LIGHT_VECTOR / LIGHT_COLOR */
     struct Ov007Light *lights[2]; /* 0x038 */
     /* func_ov007_020bce70 requests palette n on it and blends over its stateTicks */
@@ -54,8 +54,8 @@ typedef struct Ov007Work {
      * them; func_ov007_020bce70 blends palettes through them;
      * func_ov007_020b65e0 releases them with func_ov007_020c9460 */
     struct Ov007PaletteBuf *paletteBufs[3]; /* 0x044 */
-    /* func_ov007_020c2068's 0x44-byte touch-panel record, updated by
-     * func_ov007_020c1db0 */
+    /* Touch_Create's 0x44-byte touch-panel record, updated by
+     * Touch_Update */
     struct Ov007Touch *touch; /* 0x050 */
     struct Ov007Pad *pad;     /* 0x054 */
     /* medium confidence: the tapped slot and its target, -1 = none;

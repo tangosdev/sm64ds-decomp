@@ -953,26 +953,26 @@ src/unnamed/ov007/func_ov007_020c076c.cpp:
     .text start:0x020c076c end:0x020c0a44
 
 
-src/unnamed/ov007/func_ov007_020c0a44.c:
+src/BgLayer_Init.c:
     complete
     .text start:0x020c0a44 end:0x020c0af4
 
-src/unnamed/ov007/func_ov007_020c0af4.c:
+src/OamList_Append.c:
     complete
     .text start:0x020c0af4 end:0x020c0b20
 
 
-src/unnamed/ov007/func_ov007_020c0b20.c:
+src/OamList_Draw.c:
     complete
     .text start:0x020c0b20 end:0x020c0b78
 
 
-src/unnamed/ov007/func_ov007_020c0b78.c:
+src/OamNode_Draw.c:
     complete
     .text start:0x020c0b78 end:0x020c0d70
 
 
-src/unnamed/ov007/func_ov007_020c0d70.c:
+src/OamNode_UpdateAnimation.c:
     complete
     .text start:0x020c0d70 end:0x020c0eb0
 
@@ -982,7 +982,7 @@ src/unnamed/ov007/func_ov007_020c0eb0.cpp:
     .text start:0x020c0eb0 end:0x020c1048
 
 
-src/unnamed/ov007/func_ov007_020c1048.c:
+src/OamList_Init.c:
     complete
     .text start:0x020c1048 end:0x020c108c
 
@@ -996,12 +996,12 @@ src/unnamed/ov007/func_ov007_020c10b0.c:
     .text start:0x020c10b0 end:0x020c10ec
 
 
-src/unnamed/ov007/func_ov007_020c10ec.c:
+src/OamNode_Init.c:
     complete
     .text start:0x020c10ec end:0x020c1180
 
 
-src/unnamed/ov007/func_ov007_020c1180.cpp:
+src/OamNode_Destroy.cpp:
     complete
     .text start:0x020c1180 end:0x020c11ac
 
@@ -1011,7 +1011,7 @@ src/unnamed/ov007/func_ov007_020c11ac.c:
     .text start:0x020c11ac end:0x020c121c
 
 
-src/unnamed/ov007/func_ov007_020c121c.c:
+src/SpriteBank_Destroy.c:
     complete
     .text start:0x020c121c end:0x020c12ac
 
@@ -1021,7 +1021,7 @@ src/unnamed/ov007/func_ov007_020c12ac.c:
     .text start:0x020c12ac end:0x020c1384
 
 
-src/unnamed/ov007/func_ov007_020c1384.cpp:
+src/CellAnim_FreeTables.cpp:
     complete
     .text start:0x020c1384 end:0x020c13a4
 
@@ -1031,7 +1031,7 @@ src/unnamed/ov007/func_ov007_020c13a4.c:
     .text start:0x020c13a4 end:0x020c13f4
 
 
-src/unnamed/ov007/func_ov007_020c13f4.c:
+src/Cell_FreeEntries.c:
     complete
     .text start:0x020c13f4 end:0x020c1404
 
@@ -1058,7 +1058,7 @@ src/ui/menus/unit020c1db0.c:
     .data start:0x02103240 end:0x0210324c
 
 
-src/unnamed/ov007/func_ov007_020c2090.c:
+src/Pad_ClearFrameCounts.c:
     complete
     .text start:0x020c2090 end:0x020c20b8
 
@@ -1068,7 +1068,7 @@ src/Pad_Update.c:
     .text start:0x020c20b8 end:0x020c22a0
 
 
-src/unnamed/ov007/func_ov007_020c22a0.c:
+src/Pad_Init.c:
     complete
     .text start:0x020c22a0 end:0x020c232c
 
@@ -1077,7 +1077,7 @@ src/unnamed/ov007/data_ov007_0210324c.c:
     .data start:0x0210324c end:0x02103254
 
 
-src/unnamed/ov007/func_ov007_020c232c.c:
+src/Light_Load.c:
     complete
     .text start:0x020c232c end:0x020c2390
 
@@ -1087,7 +1087,7 @@ src/unnamed/ov007/func_ov007_020c2390.c:
     .text start:0x020c2390 end:0x020c2410
 
 
-src/unnamed/ov007/func_ov007_020c2410.c:
+src/Light_Destroy.c:
     complete
     .text start:0x020c2410 end:0x020c241c
 
@@ -1097,32 +1097,32 @@ src/unnamed/ov007/func_ov007_020c241c.c:
     .text start:0x020c241c end:0x020c249c
 
 
-src/unnamed/ov007/func_ov007_020c249c.c:
+src/StrokePath_GetLength.c:
     complete
     .text start:0x020c249c end:0x020c24d0
 
 
-src/unnamed/ov007/func_ov007_020c24d0.c:
+src/StrokePath_RemovePoint.c:
     complete
     .text start:0x020c24d0 end:0x020c25fc
 
 
-src/unnamed/ov007/func_ov007_020c25fc.c:
+src/StrokePath_AddPoint.c:
     complete
     .text start:0x020c25fc end:0x020c26fc
 
 
-src/unnamed/ov007/func_ov007_020c26fc.c:
+src/StrokePath_UpdateExtrema.c:
     complete
     .text start:0x020c26fc end:0x020c27b4
 
 
-src/unnamed/ov007/func_ov007_020c27b4.c:
+src/StrokePath_UpdateSegments.c:
     complete
     .text start:0x020c27b4 end:0x020c281c
 
 
-src/unnamed/ov007/func_ov007_020c281c.cpp:
+src/StrokePath_Simplify.cpp:
     complete
     .text start:0x020c281c end:0x020c28ac
 
@@ -1132,41 +1132,41 @@ src/unnamed/ov007/func_ov007_020c28ac.c:
     .text start:0x020c28ac end:0x020c29b4
 
 
-src/unnamed/ov007/func_ov007_020c29b4.c:
+src/StrokePath_Init.c:
     complete
     .text start:0x020c29b4 end:0x020c2a04
 
 
-src/unnamed/ov007/func_ov007_020c2a04.c:
+src/StrokePath_CopyRange.c:
     complete
     .text start:0x020c2a04 end:0x020c2acc
 
 
-src/unnamed/ov007/func_ov007_020c2acc.c:
+src/StrokePath_CreateFromBytes.c:
     complete
     .text start:0x020c2acc end:0x020c2bf8
 
-src/unnamed/ov007/func_ov007_020c2bf8.c:
+src/StrokePath_Destroy.c:
     complete
     .text start:0x020c2bf8 end:0x020c2c68
 
 
-src/unnamed/ov007/func_ov007_020c2c68.c:
+src/StrokePath_Create.c:
     complete
     .text start:0x020c2c68 end:0x020c2d44
 
 
-src/unnamed/ov007/func_ov007_020c2d44.c:
+src/StrokePath_UpdateSegment.c:
     complete
     .text start:0x020c2d44 end:0x020c2dfc
 
 
-src/unnamed/ov007/func_ov007_020c2dfc.cpp:
+src/StrokePath_IsStraightAt.cpp:
     complete
     .text start:0x020c2dfc end:0x020c2e90
 
 
-src/unnamed/ov007/func_ov007_020c2e90.c:
+src/StrokePath_CanAddPoint.c:
     complete
     .text start:0x020c2e90 end:0x020c2f14
 

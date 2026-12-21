@@ -82,7 +82,7 @@ extern void func_ov007_020be50c(void);
 extern void ScreenFade_Update(void);
 extern void ScreenFade_Destroy(void);
 extern void ScreenFade_Create(void);
-extern "C" void func_ov007_020c1db0(Ov007Touch *touch, TPData *sample);
+extern "C" void Touch_Update(Ov007Touch *touch, TPData *sample);
 extern "C" void Pad_Update(struct Ov007Pad *pad, void *src);
 extern void func_ov007_020c3bc8(void);
 
@@ -136,7 +136,7 @@ int func_ov007_020b7090(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     sample.touch = touch;
     sample.validity = validity;
     func_ov007_020b2e64(&sample);
-    func_ov007_020c1db0(gMenuWork->touch, &sample);
+    Touch_Update(gMenuWork->touch, &sample);
     MenuSound_UpdateLoops();
     func_ov007_020aed98();
     if (gMenuWork->choiceReady != 0 || gMenuWork->pendingChoice == 1)

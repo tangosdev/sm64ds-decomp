@@ -5,8 +5,8 @@
 
 /* A reconstructed layout and name, not recovered class identity. */
 
-/* The 0x70-byte pad record func_ov007_020c2304 allocates and
- * func_ov007_020c22a0 clears; Ov007Work::pad points at it and
+/* The 0x70-byte pad record Pad_Create allocates and
+ * Pad_Init clears; Ov007Work::pad points at it and
  * Pad_Update updates it each frame. heldFrames and releasedFrames
  * keep one counter per button, in the order Pad_Update tests the
  * key bits: up, down, right, left, A, B, X, Y, L, R, START, SELECT. */

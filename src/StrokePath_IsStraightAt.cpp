@@ -8,7 +8,7 @@ extern "C" {
  * (2 <= idx < pointCount): the change between the angles of segments idx - 1
  * and idx, squared, against v's binary angle squared. A negative v never
  * merges. */
-int func_ov007_020c2dfc(Ov007StrokePath *path, int idx, int v) {
+int StrokePath_IsStraightAt(Ov007StrokePath *path, int idx, int v) {
     int q;
     unsigned short *s;
     int d;

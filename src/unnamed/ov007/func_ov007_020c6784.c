@@ -6,8 +6,8 @@ extern int func_ov007_020c5db0(void *c);
 
 /* Loads a whole drawing into the picker as count committed strokes: resets
  * it (func_ov007_020c6724), builds stroke i from the coordinate tables
- * (mode 0 int coordinates, func_ov007_020c2b38; mode 1 byte coordinates,
- * func_ov007_020c2acc) and its spring chain (func_ov007_020c6e68), then
+ * (mode 0 int coordinates, StrokePath_CreateFromFx32; mode 1 byte coordinates,
+ * StrokePath_CreateFromBytes) and its spring chain (func_ov007_020c6e68), then
  * sets groupCount and totalPoints. */
 void func_ov007_020c6784(Ov007Picker *self, int count, const int *pointCounts, const void *xCoords,
                          const void *yCoords, const int *const *progressThresholds, int mode) {
@@ -19,11 +19,11 @@ void func_ov007_020c6784(Ov007Picker *self, int count, const int *pointCounts, c
         switch (mode) {
         case 0:
             self->groups[i] =
-                func_ov007_020c2b38(pointCounts[i], ((const int *const *)xCoords)[i],
-                                    ((const int *const *)yCoords)[i], progressThresholds[i]);
+                StrokePath_CreateFromFx32(pointCounts[i], ((const int *const *)xCoords)[i],
+                                          ((const int *const *)yCoords)[i], progressThresholds[i]);
             break;
         case 1:
-            self->groups[i] = func_ov007_020c2acc(
+            self->groups[i] = StrokePath_CreateFromBytes(
                 pointCounts[i], ((const unsigned char *const *)xCoords)[i],
                 ((const unsigned char *const *)yCoords)[i], progressThresholds[i]);
             break;

@@ -2,7 +2,7 @@
  *
  * The title menu's touch-panel record: once-per-frame sampling and button-like
  * press/release/drag state, plus its create, clear and destroy entry points.
- * The allocation tag "touch_panel" belongs to this unit. func_ov007_020c2090
+ * The allocation tag "touch_panel" belongs to this unit. Pad_ClearFrameCounts
  * begins the pad-record unit and is the end edge.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -15,17 +15,17 @@
 #include "Ov007MenuMem.h"
 
 extern char data_ov007_02103240[];
-void func_ov007_020c2024(Ov007Touch *t);
+void Touch_Init(Ov007Touch *t);
 
-// @symbol func_ov007_020c2068
-Ov007Touch *func_ov007_020c2068(void) {
+// @symbol Touch_Create
+Ov007Touch *Touch_Create(void) {
     Ov007Touch *t = func_ov007_020c3df4(data_ov007_02103240, sizeof(Ov007Touch));
-    func_ov007_020c2024(t);
+    Touch_Init(t);
     return t;
 }
 
-// @symbol func_ov007_020c2024
-void func_ov007_020c2024(Ov007Touch *t) {
+// @symbol Touch_Init
+void Touch_Init(Ov007Touch *t) {
     t->heldFrames = 0;
     t->releasedFrames = 0;
     t->countdown = 0;
@@ -39,13 +39,13 @@ void func_ov007_020c2024(Ov007Touch *t) {
     t->pad_40 = -1;
 }
 
-// @symbol func_ov007_020c2018
-void func_ov007_020c2018(void *p) {
+// @symbol Touch_Destroy
+void Touch_Destroy(void *p) {
     func_ov007_020c3d1c(p);
 }
 
-// @symbol func_ov007_020c1db0
-void func_ov007_020c1db0(Ov007Touch *a, TPData *b) {
+// @symbol Touch_Update
+void Touch_Update(Ov007Touch *a, TPData *b) {
     a->prev = a->cur;
     a->cur = a->raw;
     if (b == 0) {

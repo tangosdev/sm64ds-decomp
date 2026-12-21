@@ -2,7 +2,7 @@
 
 /* The path's length: the sum of its segment lengths, taken over all
  * pointCount entries. */
-int func_ov007_020c249c(Ov007StrokePath *path) {
+int StrokePath_GetLength(Ov007StrokePath *path) {
     int i;
     int sum = 0;
     unsigned short n = path->pointCount;

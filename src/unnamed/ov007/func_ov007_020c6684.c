@@ -5,7 +5,7 @@
 
 void func_ov007_020c8440(void* p);
 void func_ov007_020c8098(void* p);
-void func_ov007_020c2bf8(void* p);
+void StrokePath_Destroy(void *p);
 
 /* Frees the picker func_ov007_020c690c built: its per-group tables, the two
  * points and the link between them, the stroke path, and the picker. */
@@ -25,7 +25,7 @@ void func_ov007_020c6684(Ov007Picker *p) {
     func_ov007_020c8440(p->posPoint);
     func_ov007_020c8440(p->anchorPoint);
     func_ov007_020c8098(p->link);
-    func_ov007_020c2bf8(p->path);
+    StrokePath_Destroy(p->path);
     func_ov007_020c3d1c(p->pathPoints);
     func_ov007_020c3d1c(p);
 }

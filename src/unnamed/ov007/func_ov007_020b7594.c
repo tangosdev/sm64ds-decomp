@@ -2,7 +2,7 @@
 #include "Ov007MenuMem.h"
 
 extern void func_ov007_020c0354(int (*words)[2], unsigned count);
-extern Ov007OamList *func_ov007_020c1068(void);
+extern Ov007OamList *OamList_Create(void);
 extern Ov007BgList *BgList_Create(int engines, int mask);
 
 /* Builds the display record: two OAM node lists, a BG layer list per
@@ -14,8 +14,8 @@ Ov007Display *func_ov007_020b7594(int maskMain, int maskSub) {
     d->oamSub = func_ov007_020c3df4(0, 0x400);
     func_ov007_020c0354((int(*)[2])d->oamMain, 128);
     func_ov007_020c0354((int(*)[2])d->oamSub, 128);
-    d->oamListMain = func_ov007_020c1068();
-    d->oamListSub = func_ov007_020c1068();
+    d->oamListMain = OamList_Create();
+    d->oamListSub = OamList_Create();
     d->bgListMain = BgList_Create(1, maskMain);
     d->bgListSub = BgList_Create(2, maskSub);
     d->transitionCount = 0;

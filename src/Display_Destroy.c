@@ -1,18 +1,18 @@
 #include "Ov007Display.h"
 #include "Ov007MenuMem.h"
 
-/* The per-record frees; the long-branch veneers (func_ov007_020c105c,
+/* The per-record frees; the long-branch veneers (OamList_Destroy,
  * BgList_Destroy, Transition_Destroy, func_ov007_020c3544,
- * func_ov007_020c338c, func_ov007_020c0a9c) all tail-call the menu's free
+ * func_ov007_020c338c, BgLayer_Destroy) all tail-call the menu's free
  * hook, func_ov007_020c3d1c. */
-extern void func_ov007_020c105c(void *p);
+extern void OamList_Destroy(void *p);
 extern void BgList_Destroy(void *p);
 extern void Transition_Destroy(void *p);
 extern void func_ov007_020c3544(void *p);
 extern void func_ov007_020c338c(void *p);
-extern void func_ov007_020c121c(void *p);
-extern void func_ov007_020c1180(Ov007OamNode *node);
-extern void func_ov007_020c0a9c(void *p);
+extern void SpriteBank_Destroy(void *p);
+extern void OamNode_Destroy(Ov007OamNode *node);
+extern void BgLayer_Destroy(void *p);
 
 /* Frees the display record and everything its tables hold. One untyped
  * `arr` walks all six tables: a typed local per table compiles to different
@@ -23,8 +23,8 @@ void Display_Destroy(Ov007Display *d) {
 
     func_ov007_020c3d1c(d->oamMain);
     func_ov007_020c3d1c(d->oamSub);
-    func_ov007_020c105c(d->oamListMain);
-    func_ov007_020c105c(d->oamListSub);
+    OamList_Destroy(d->oamListMain);
+    OamList_Destroy(d->oamListSub);
     BgList_Destroy(d->bgListMain);
     BgList_Destroy(d->bgListSub);
 
@@ -56,7 +56,7 @@ void Display_Destroy(Ov007Display *d) {
         arr = (void **)d->spriteBanks;
         for (i = 0; i < d->spriteBankCount; i++)
             if (arr[i])
-                func_ov007_020c121c(arr[i]);
+                SpriteBank_Destroy(arr[i]);
         func_ov007_020c3d1c(arr);
     }
 
@@ -64,7 +64,7 @@ void Display_Destroy(Ov007Display *d) {
         arr = (void **)d->oamNodes;
         for (i = 0; i < d->oamNodeCount; i++)
             if (arr[i])
-                func_ov007_020c1180(arr[i]);
+                OamNode_Destroy(arr[i]);
         func_ov007_020c3d1c(arr);
     }
 
@@ -72,7 +72,7 @@ void Display_Destroy(Ov007Display *d) {
         arr = (void **)d->bgLayers;
         for (i = 0; i < d->bgLayerCount; i++)
             if (arr[i])
-                func_ov007_020c0a9c(arr[i]);
+                BgLayer_Destroy(arr[i]);
         func_ov007_020c3d1c(arr);
     }
 

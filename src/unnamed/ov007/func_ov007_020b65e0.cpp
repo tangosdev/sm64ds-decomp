@@ -5,9 +5,9 @@
 
 extern "C" void func_ov007_020c937c(void *state);
 extern "C" void Camera_Destroy(struct Ov007Camera *cam);
-extern "C" void func_ov007_020c2410(void *p);
-extern "C" void func_ov007_020c2018(void *p);
-extern "C" void func_ov007_020c22f8(void *p);
+extern "C" void Light_Destroy(void *p);
+extern "C" void Touch_Destroy(void *p);
+extern "C" void Pad_Destroy(void *p);
 extern "C" void func_ov007_020c9080(void *p);
 extern "C" void func_ov007_020b3edc(int a);
 extern "C" void func_ov007_020c9460(void *p);
@@ -42,19 +42,19 @@ extern "C" void func_ov007_020b65e0(void) {
         gMenuWork->cameras[1] = 0;
     }
     if (gMenuWork->lights[0] != 0) {
-        func_ov007_020c2410(gMenuWork->lights[0]);
+        Light_Destroy(gMenuWork->lights[0]);
         gMenuWork->lights[0] = 0;
     }
     if (gMenuWork->lights[1] != 0) {
-        func_ov007_020c2410(gMenuWork->lights[1]);
+        Light_Destroy(gMenuWork->lights[1]);
         gMenuWork->lights[1] = 0;
     }
     if (gMenuWork->touch != 0) {
-        func_ov007_020c2018(gMenuWork->touch);
+        Touch_Destroy(gMenuWork->touch);
         gMenuWork->touch = 0;
     }
     if (gMenuWork->pad != 0) {
-        func_ov007_020c22f8(gMenuWork->pad);
+        Pad_Destroy(gMenuWork->pad);
         gMenuWork->pad = 0;
     }
     if (gMenuWork->tweens[0] != 0) {
@@ -72,7 +72,7 @@ extern "C" void func_ov007_020b65e0(void) {
 
     for (i = 0; i < 11; i++) {
         if (gMenuWork->textures[i] != 0) {
-            ((Ov007Texture *)gMenuWork->textures[i])->func_ov007_020c1620();
+            ((Ov007Texture *)gMenuWork->textures[i])->Destroy();
             gMenuWork->textures[i] = 0;
         }
     }

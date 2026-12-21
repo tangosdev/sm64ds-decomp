@@ -2,7 +2,7 @@
 
 /* Resets an OAM node: at the origin, shown, no animation playing, linked
  * to nothing. */
-void func_ov007_020c10ec(Ov007OamNode *n) {
+void OamNode_Init(Ov007OamNode *n) {
     int i;
     n->y = 0;
     n->x = n->y;

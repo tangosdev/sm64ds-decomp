@@ -9,7 +9,7 @@ extern const u8 data_ov007_020ccb7d[];
 extern Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
 extern Ov007OamNode *func_ov007_020c11ac(int n);
 extern void func_ov007_020c10b0(Ov007OamNode *parent, Ov007OamNode *child);
-extern void func_ov007_020c0af4(Ov007OamList *list, Ov007OamNode *node);
+extern void OamList_Append(Ov007OamList *list, Ov007OamNode *node);
 extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
 /* data_ov007_020ccb7c: one 8-byte row per item. data_ov007_020ccb7d is
@@ -35,12 +35,12 @@ Ov007ItemNode *func_ov007_020ade58(int index) {
     switch (s->item->id) {
     case 0:
         func_ov007_020c10b0(r4, func_ov007_020c11ac(1));
-        func_ov007_020c0af4(r6->oamListSub, r4);
+        OamList_Append(r6->oamListSub, r4);
         r4->head->x = 0xe8000;
         r4->priority = 1;
         break;
     case 1:
-        func_ov007_020c0af4(r6->oamListSub, r4);
+        OamList_Append(r6->oamListSub, r4);
         r4->priority = 0;
         break;
     case 2:
@@ -49,15 +49,15 @@ Ov007ItemNode *func_ov007_020ade58(int index) {
     case 3:
     case 4:
     case 5:
-        func_ov007_020c0af4(r6->oamListSub, r4);
+        OamList_Append(r6->oamListSub, r4);
         r4->priority = 2;
         break;
     case 7:
-        func_ov007_020c0af4(r6->oamListMain, r4);
+        OamList_Append(r6->oamListMain, r4);
         r4->priority = 1;
         break;
     case 8:
-        func_ov007_020c0af4(r6->oamListMain, r4);
+        OamList_Append(r6->oamListMain, r4);
         r4->priority = 0;
         break;
     }

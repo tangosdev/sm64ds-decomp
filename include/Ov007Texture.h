@@ -24,7 +24,7 @@ typedef struct Ov007Texture {
     u16 plttColorCount;  /* 0x28 */
 #ifdef __cplusplus
     void func_ov007_020c15ec();
-    void func_ov007_020c1620();
+    void Destroy();
     void func_ov007_020c14b8();
     void func_ov007_020c1448(u32 texGen, u32 repeat, u32 flip, u32 color0);
 #endif

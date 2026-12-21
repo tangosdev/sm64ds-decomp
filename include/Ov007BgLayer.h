@@ -5,13 +5,13 @@
 
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
  * vtable; plain C helpers). The 0x38-byte BG layer record that
- * func_ov007_020c0aa8 allocates and func_ov007_020c0a44 resets. Field roles
+ * func_ov007_020c0aa8 allocates and BgLayer_Init resets. Field roles
  * come from its readers: func_ov007_020c03b0 (shows the list's layers),
  * func_ov007_020c076c (screen upload and scroll), func_ov007_020c0638
  * (rebuilds screen from source) and BgList_Append (list append). */
 typedef struct Ov007BgLayer {
     /* 0x00: BG 0..3; picks the BGnCNT/BGnHOFS registers and the screen loader
-     * (func_ov007_020c0a44 resets it to -1, which no list shows) */
+     * (BgLayer_Init resets it to -1, which no list shows) */
     int bg;
     int priority; /* 0x04: written into BGnCNT bits 0-1 */
     int visible;  /* 0x08: func_ov007_020c03b0 shows the layer only while it is 1 */
