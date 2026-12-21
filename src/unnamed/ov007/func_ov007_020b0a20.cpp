@@ -19,7 +19,7 @@ extern "C" void func_ov007_020b0da0(Ov007Figure *figure);
 extern "C" void func_ov007_020c0638(void *layer, int x, int y, unsigned short tile);
 extern void MenuText_ClearMainPlane(void);
 extern "C" int func_ov007_020bdeb0(int idx);
-extern void func_ov007_020bde70(int idx, int arg);
+extern void MenuSound_Stop(int idx, int arg);
 extern "C" void func_ov007_020b131c(void);
 
 /* states[1]'s state 11 (func_ov007_020b0548), the figure's opening
@@ -92,9 +92,9 @@ extern "C" void func_ov007_020b0a20(void) {
         done = 1;
         startFade = 1;
         if (noSaveFiles != 0) {
-            func_ov007_020bde70(0x32, 0x1E);
+            MenuSound_Stop(0x32, 0x1E);
         } else {
-            func_ov007_020bde70(0x33, 0x1E);
+            MenuSound_Stop(0x33, 0x1E);
         }
         gMenuWork->figure->func_ov007_020be964();
         model->boneAnim->framePos = (model->boneAnim->frameCount - 1) << 12;

@@ -6,7 +6,7 @@
 extern const Ov007ItemLayout data_ov007_020ccbc4[];
 extern const u8 data_ov007_020ccb7d[];
 
-extern Ov007Item *func_ov007_020aea6c(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
+extern Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
 extern Ov007OamNode *func_ov007_020c11ac(int n);
 extern void func_ov007_020c10b0(Ov007OamNode *parent, Ov007OamNode *child);
 extern void func_ov007_020c0af4(Ov007OamList *list, Ov007OamNode *node);
@@ -28,7 +28,7 @@ Ov007ItemNode *func_ov007_020ade58(int index) {
     Ov007SpriteBank **sl;
     int sb;
 
-    s->item = func_ov007_020aea6c(index, (Ov007ItemLayout *)&data_ov007_020ccbc4[index], 0);
+    s->item = Item_Create(index, (Ov007ItemLayout *)&data_ov007_020ccbc4[index], 0);
     r4 = func_ov007_020c11ac(data_ov007_020ccb7d[index * 8]);
     s->node = r4;
 

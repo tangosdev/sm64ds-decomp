@@ -414,7 +414,7 @@ extern "C" const Ov007NodeSprites data_ov007_020ccb7c[9] = {
 };
 
 /* The nine item placement rows func_ov007_020ade58 hands
- * func_ov007_020aea6c: kind, home position and slide distance. */
+ * Item_Create: kind, home position and slide distance. */
 extern "C" const Ov007ItemLayout data_ov007_020ccbc4[9] = {
     {1, 12, 176, 0, 64}, {1, 128, 164, 0, 64}, {1, 232, 11, 0, -32},
     {5, 33, 93, 0, 0},   {5, 162, 61, 0, 0},   {5, 230, 78, 0, 0},

@@ -11,13 +11,13 @@ extern int func_ov007_020b79e4(void);
 extern int func_ov007_020b4438(void);
 extern void func_ov007_020c1d8c(int i);
 extern int func_ov007_020b79c8(void);
-extern void func_ov007_020aec00(void);
+extern void Settings_CountStars(void);
 
 /* states[1]'s erase states (func_ov007_020af390): 9 waits for a slot to
  * be picked (an unused one opens message 3, a used one opens the two-way
  * choice with message 0xc, func_ov007_020b43dc; answer 2 goes on, 3
  * cancels), 10 erases it through the owner's command 8 + slot, re-sums the
- * star totals (func_ov007_020aec00) and shows the outcome. */
+ * star totals (Settings_CountStars) and shows the outcome. */
 void func_ov007_020af59c(void) {
     Ov007Work *w = gMenuWork;
     Ov007MenuState *menu = w->states[1];
@@ -80,7 +80,7 @@ void func_ov007_020af59c(void) {
             gMenuWork->selectedSlot = -1;
             switch (r) {
             case 0:
-                func_ov007_020aec00();
+                Settings_CountStars();
                 menu->stateWork = 1;
                 return;
             case 1:

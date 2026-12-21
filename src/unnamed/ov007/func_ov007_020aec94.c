@@ -2,7 +2,7 @@
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
 
-extern void func_ov007_020bd9e4(int);
+extern void MenuSound_StopAll(int);
 
 /* Records the menu choice and routes it: choice 9 after either read
  * failure, or 7 after the minigame one, first opens window 1 or 2 through
@@ -12,7 +12,7 @@ void func_ov007_020aec94(int choice) {
     int filesFailed = (settings->filesFailed == 1);
     int minigamesFailed = (settings->minigamesFailed == 1);
     gMenuWork->pendingChoice = choice;
-    func_ov007_020bd9e4(80);
+    MenuSound_StopAll(80);
     if (choice == 9) {
         if (filesFailed != 0 || minigamesFailed != 0) {
             gMenuWork->settings->dialogKind = 1;

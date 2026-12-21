@@ -42,7 +42,7 @@ typedef struct Ov007Work {
      * minigame data, 0x16 erases the files not in use, 0x17 saves the
      * minigame data; it returns 1 when a save read or copy failed */
     int (*callback)(int id); /* 0x02c */
-    /* both built by func_ov007_020c023c; func_ov007_020b2160 loads [0] into
+    /* both built by Camera_Create; func_ov007_020b2160 loads [0] into
      * the hardware projection and computes [1] into its own matrices */
     struct Ov007Camera *cameras[2]; /* 0x030 */
     /* func_ov007_020c241c(0/1); func_ov007_020c232c writes them to

@@ -5,7 +5,7 @@
 
 /* How far a timed step has run: ticks over frames as a Q12 fraction, held
  * to [0, 1]. The file-select overlay (ov007) drives its slides, fades and
- * bounces from this; func_ov007_020aeaec is the out-of-line form for an
+ * bounces from this; Item_GetStateProgress is the out-of-line form for an
  * item's state ticks.
  *
  * Only the files that call it include this header. A function body in a

@@ -6,7 +6,7 @@
  * class name is claimed and the file keeps the unit<addr> name.
  *
  * What the code does. Each menu item is an Ov007ItemView: the 0x2c-byte item
- * record func_ov007_020aea6c allocates and the sprite that places it.
+ * record Item_Create allocates and the sprite that places it.
  * ItemView_Create builds a view for an item id from the item tables
  * (layout row, hit box, texture cell) and ItemView_Destroy frees one.
  * ItemView_Update runs a view's frame: it ticks the item's state and
@@ -108,9 +108,9 @@ extern const u8 data_ov007_020d75e4[];
 /* each digit's width in pixels */
 extern const unsigned char data_ov007_020d7610[];
 
-extern "C" void func_ov007_020ae834(Ov007Item *item);
-extern "C" Ov007Item *func_ov007_020aea6c(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
-extern "C" void func_ov007_020aea4c(Ov007Item *item);
+extern "C" void Item_Update(Ov007Item *item);
+extern "C" Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
+extern "C" void Item_Destroy(Ov007Item *item);
 extern "C" void func_ov007_020aec94(int choice);
 extern "C" int func_ov007_020b58e4(Ov007ItemView *view);
 extern void func_ov007_020b5bf0(Ov007ItemView *view);
@@ -398,7 +398,7 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
 
     view = (Ov007ItemView *)func_ov007_020c3df4(0, 0x1c);
     hitBoxIndex = data_ov007_020d77d8[id].hitBoxIndex;
-    view->item = func_ov007_020aea6c(id, (Ov007ItemLayout *)&data_ov007_020d76e8[id],
+    view->item = Item_Create(id, (Ov007ItemLayout *)&data_ov007_020d76e8[id],
                                      (Ov007HitBox *)&data_ov007_020d78f8[hitBoxIndex]);
     view->sprite = func_ov007_020c44e4(data_ov007_020d77d8[view->item->id].spriteMode);
     sprite = view->sprite;
@@ -499,7 +499,7 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
  * its sprite, then the view itself. */
 extern "C" void ItemView_Destroy(Ov007ItemView *view) {
     func_ov007_020c9080(view->slideTween);
-    func_ov007_020aea4c(view->item);
+    Item_Destroy(view->item);
     func_ov007_020c44c4(view->sprite);
     func_ov007_020c3d1c(view);
 }
@@ -748,7 +748,7 @@ void ItemView_Update(Ov007ItemView *view) {
     short r = (short)func_ov007_020b58e4(view);
     menu = o->state;
     menu->requestedState = r;
-    func_ov007_020ae834(o);
+    Item_Update(o);
     menu = o->state;
     switch (menu->currentState) {
     case 0:

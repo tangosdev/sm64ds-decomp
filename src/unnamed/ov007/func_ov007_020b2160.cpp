@@ -5,8 +5,8 @@
 #include "nitro/fx/fx_trig.h"
 
 
-extern "C" void func_ov007_020bff38(Ov007Camera *cam);
-extern "C" void func_ov007_020bffb8(Ov007Camera *cam);
+extern "C" void Camera_UpdateTweens(Ov007Camera *cam);
+extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 
 void func_ov007_020b2160(int mode) {
     int a;
@@ -24,8 +24,8 @@ void func_ov007_020b2160(int mode) {
         a = gMenuWork->cameras[0]->fovy >> 4;
         G3i_PerspectiveW_(FX_SinIdx(a), FX_CosIdx(a), (gMenuWork->cameras[0]->aspect >> 20),
                           gMenuWork->cameras[0]->nearZ, gMenuWork->cameras[0]->farZ, 0x1000, 1, 0);
-        func_ov007_020bff38(gMenuWork->cameras[0]);
-        func_ov007_020bffb8(gMenuWork->cameras[0]);
+        Camera_UpdateTweens(gMenuWork->cameras[0]);
+        Camera_PlaceEyeOnOrbit(gMenuWork->cameras[0]);
         G3i_LookAt_(&gMenuWork->cameras[0]->eye, &gMenuWork->cameras[0]->up,
                     &gMenuWork->cameras[0]->target, true, &gMenuWork->cameras[0]->viewMatrix);
         break;

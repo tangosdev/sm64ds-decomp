@@ -7,7 +7,7 @@ extern void func_ov007_020bcba8(int i);
 extern void func_ov007_020bca40(int i);
 extern void func_ov007_020bd1c0(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern void func_ov007_020aec00(void);
+extern void Settings_CountStars(void);
 extern void func_ov007_020c1d78(int i);
 
 void func_ov007_020af434(void) {
@@ -20,7 +20,7 @@ void func_ov007_020af434(void) {
     func_ov007_020bca40(3);
     func_ov007_020bd1c0(2);
     RequestScreenFade(1, 2, 0);
-    func_ov007_020aec00();
+    Settings_CountStars();
     layers = gMenuWork->display->bgLayers;
     a = layers[6];
     a->scrollX = 0;

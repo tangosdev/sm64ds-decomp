@@ -30,7 +30,7 @@
   ],
   "functions": [
     {
-      "symbol": "func_ov007_020bd9e4",
+      "symbol": "MenuSound_StopAll",
       "address": "0x020bd9e4",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bd9e4.cpp",
@@ -58,14 +58,14 @@
       "ordinal": 3
     },
     {
-      "symbol": "_Z19func_ov007_020bde2ci",
+      "symbol": "_Z21MenuSound_RequestLoopi",
       "address": "0x020bde2c",
       "size": "0x00000044",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bde2c.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_Z19func_ov007_020bde70ii",
+      "symbol": "_Z14MenuSound_Stopii",
       "address": "0x020bde70",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bde70.cpp",

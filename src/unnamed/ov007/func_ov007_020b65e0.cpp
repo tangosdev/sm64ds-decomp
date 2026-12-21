@@ -4,7 +4,7 @@
 #include "Ov007Texture.h"
 
 extern "C" void func_ov007_020c937c(void *state);
-extern "C" void func_ov007_020c020c(struct Ov007Camera *cam);
+extern "C" void Camera_Destroy(struct Ov007Camera *cam);
 extern "C" void func_ov007_020c2410(void *p);
 extern "C" void func_ov007_020c2018(void *p);
 extern "C" void func_ov007_020c22f8(void *p);
@@ -34,11 +34,11 @@ extern "C" void func_ov007_020b65e0(void) {
         gMenuWork->states[2] = 0;
     }
     if (gMenuWork->cameras[0] != 0) {
-        func_ov007_020c020c(gMenuWork->cameras[0]);
+        Camera_Destroy(gMenuWork->cameras[0]);
         gMenuWork->cameras[0] = 0;
     }
     if (gMenuWork->cameras[1] != 0) {
-        func_ov007_020c020c(gMenuWork->cameras[1]);
+        Camera_Destroy(gMenuWork->cameras[1]);
         gMenuWork->cameras[1] = 0;
     }
     if (gMenuWork->lights[0] != 0) {

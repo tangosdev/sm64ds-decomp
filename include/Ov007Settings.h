@@ -54,7 +54,7 @@ typedef char Ov007BootArgs_size_must_be_0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 :
 typedef struct Ov007Settings {
     Ov007BootArgs *bootArgs; /* 0x00: func_ov007_020b7138's second argument */
     /* 0x04: per save file, its star total, -1 for an unused file
-     * (func_ov007_020aec00) */
+     * (Settings_CountStars) */
     s16 starCounts[3];
     char pad_0a[0x2d];
     /* 0x37 / 0x38: 1 when the owner's dispatcher (func_ov007_020cc600)
