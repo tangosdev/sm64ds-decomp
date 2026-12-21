@@ -15,7 +15,6 @@ void func_ov007_020c0638(Ov007BgLayer *self, int x, int y, u16 tile) {
     int ry;
     int sw;
     int sx;
-    volatile u16 v;
 
     tx = x >> 3;
     ty = y >> 3;
@@ -41,8 +40,7 @@ void func_ov007_020c0638(Ov007BgLayer *self, int x, int y, u16 tile) {
     } else if (ty > 0) {
         sh -= ty;
     }
-    v = tile;
-    MI_CpuFill16(dst, v, self->width * self->height * 2);
+    MI_CpuFill16(dst, tile, self->width * self->height * 2);
     self->fineScrollX = -rx << 12;
     self->fineScrollY = -ry << 12;
     if (sw > 0 && sh > 0) {

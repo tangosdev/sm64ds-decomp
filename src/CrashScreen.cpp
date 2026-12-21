@@ -199,9 +199,7 @@ void ShowCrashScreen(void) {
 }
 
 void ResetCrashScreen(void) {
-    void *ptr = G2_GetBG1ScrPtr();
-    volatile unsigned short val = 0xff;
-    MI_CpuFill16(ptr, val, 0x800);
+    MI_CpuFill16(G2_GetBG1ScrPtr(), 0xff, 0x800);
 }
 
 void InitCrashScreen(void) {

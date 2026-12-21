@@ -707,11 +707,10 @@ void Message::LayoutLineVS() {
     data_0209fccc = data_0209fc7c & 7;
     flag = 0;
     if (data_0209fc90 == 0) {
-        volatile int zero = 0;
         data_0209fd1c = 0;
         data_0209fcd8 = 0;
         data_0209fc88 = 0;
-        MI_CpuFill32(data_0209fd5c, zero, 0xf00);
+        MI_CpuClear32(data_0209fd5c, 0xf00);
     }
 
     for (;;) {
@@ -1127,10 +1126,7 @@ void Message::UpdateOpenMessageVS(void) {
    dScEntry_c::InitResultResources, passes the round winner TallyRoundWinners
    found (the local player if he won) and clears the layer when there is none. */
 void Message::DisplayWinnerTextVS(int a) {
-    volatile int li;
-    volatile unsigned short ls;
     int idx;
-    int p, s;
     int v;
     int i;
     u16 *q;
@@ -1152,13 +1148,9 @@ void Message::DisplayWinnerTextVS(int a) {
                            ((MessageInfoSection *)data_0209fcf8)->sectionSize +
                            ((MessageEntry *)((char *)data_0209fd08 + idx * 8))->textOffset);
 
-    p = (int)G2_GetBG3CharPtr() + 0x4000;
-    li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuClear32((u8 *)G2_GetBG3CharPtr() + 0x4000, 0x2000);
 
-    s = (int)G2_GetBG3ScrPtr();
-    ls = 0x2ff;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16(G2_GetBG3ScrPtr(), 0x2ff, 0x800);
 
     if (a < 0) {
         return;
@@ -1205,7 +1197,6 @@ void Message::DisplayWinnerTextVS(int a) {
  * local player's id
  */
 void Message::DisplayPlayerNameVS(int a0, int a1, int a2) {
-    volatile int li;
     short *scr;
     int base;
     int cnt;
@@ -1221,8 +1212,7 @@ void Message::DisplayPlayerNameVS(int a0, int a1, int a2) {
 
     {
         int cp = (u32)G2S_GetBG0CharPtr() + 0x4000;
-        li = 0;
-        MI_CpuFill32((void *)(cp + (data_0209fc78 << 5)), li, 0x800);
+        MI_CpuClear32((void *)(cp + (data_0209fc78 << 5)), 0x800);
     }
     scr = (short *)((u32)G2S_GetBG0ScrPtr() + a0 * 2);
     LoadPlayerNameVS(1);
@@ -1270,19 +1260,11 @@ void Message::ClearTextLayerVS(int sub) {
     data_0209fc78 = 0;
 
     if (sub != 0) {
-        volatile u16 fill;
-        volatile s32 v;
-        int *dst = (int *)((int)G2_GetBG3CharPtr() + 0x4000);
-        v = 0;
-        MI_CpuFill32(dst, v, 0x2000);
-        MI_CpuFill16(G2_GetBG3ScrPtr(), fill = 0x2ff, 0x800);
+        MI_CpuClear32((u8 *)G2_GetBG3CharPtr() + 0x4000, 0x2000);
+        MI_CpuFill16(G2_GetBG3ScrPtr(), 0x2ff, 0x800);
     } else {
-        volatile u16 fill;
-        volatile s32 v;
-        int *dst = (int *)((int)G2S_GetBG0CharPtr() + 0x4000);
-        v = 0;
-        MI_CpuFill32(dst, v, 0x2000);
-        MI_CpuFill16(G2S_GetBG0ScrPtr(), fill = 0x2ff, 0x800);
+        MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
+        MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
     }
 }
 
@@ -1300,11 +1282,6 @@ void Message::ClearTextLayerVS(int sub) {
    Kept (#821 r80): getter tried -> a u8 or int accessor on the three reads is 0x380, as plain. */
 #define data_0209fc78 (*(u8 *)&data_0209fc78)
 void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
-    volatile unsigned short sv0;
-    volatile unsigned short sv2;
-    volatile int li4;
-    volatile int li8;
-    volatile int liC;
     u32 t;
     char *d;
     u16 *base;
@@ -1314,7 +1291,6 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
     u8 *p;
     int v1;
 
-    li4 = 0;
     data_0209fd1c = 0;
     data_0209fcb0 = 1;
     data_0209fc9c = 0;
@@ -1322,15 +1298,14 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
     data_0209fcd8 = 0;
     data_0209fc84 = arg1;
 
-    MI_CpuFill32(data_0209fd5c, li4, 0xf00);
+    MI_CpuClear32(data_0209fd5c, 0xf00);
 
     if (arg2 == 0) {
         x = (arg0 * 2 + 8) << 0x15;
         data_0209fc94 = 1;
         t = x >> 16;
         d = (char *)((u32)G2S_GetBG0ScrPtr() + (((x >> 16) & 0xffe0) << 1));
-        sv0 = 0x2ff;
-        MI_CpuFill16(d, sv0, 0x80);
+        MI_CpuFill16(d, 0x2ff, 0x80);
         if (arg1 < 0)
             return;
         LoadPlayerNameVS(0);
@@ -1352,8 +1327,7 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
         {
             int cp = (u32)G2S_GetBG0CharPtr() + 0x4000;
             int *dst = (int *)(cp + (data_0209fc78 << 5));
-            li8 = 0;
-            MI_CpuFill32(dst, li8, 0x300);
+            MI_CpuClear32(dst, 0x300);
         }
         base = (u16 *)((u32)G2S_GetBG0ScrPtr() + ((t + (data_0209fc7c >> 3)) << 1));
         {
@@ -1376,8 +1350,7 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
     } else {
         data_0209fc94 = 0;
         d = (char *)G2_GetBG3ScrPtr() + (arg0 << 1);
-        sv2 = 0x2ff;
-        MI_CpuFill16(d, sv2, 0x80);
+        MI_CpuFill16(d, 0x2ff, 0x80);
         LoadPlayerNameVS(0);
         n = data_0209fca0;
         data_0209fc7c = 4;
@@ -1397,8 +1370,7 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
         {
             int cp = (int)G2_GetBG3CharPtr() + 0x4000;
             int *dst = (int *)(cp + (data_0209fc78 << 5));
-            liC = 0;
-            MI_CpuFill32(dst, liC, 0x300);
+            MI_CpuClear32(dst, 0x300);
         }
         base = (u16 *)((char *)G2_GetBG3ScrPtr() + ((arg0 + (data_0209fc7c >> 3)) << 1));
         {
@@ -1426,22 +1398,12 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
  * name in the first list row (DrawPlayerNameVS); sole caller is dScEntry_c::EnterRecruit
  */
 void Message::DisplayRecruitTextVS(void) {
-    volatile unsigned short v;
-    volatile int z;
     data_0209fc9c = 0;
     ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
-    {
-        int *dst = (int *)((u32)G2S_GetBG0CharPtr() + 0x4000);
-        z = 0;
-        MI_CpuFill32(dst, z, 0x2000);
-    }
-    {
-        char *dst = (char *)G2S_GetBG0ScrPtr();
-        v = 0x2ff;
-        MI_CpuFill16(dst, v, 0x800);
-    }
+    MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
+    MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
     data_0209fce8 = 0x18;
     Message_DrawCenteredLineVS(0x280, 0x20);
     data_0209fcdc = data_0209fc78;
@@ -1453,9 +1415,6 @@ void Message::DisplayRecruitTextVS(void) {
  * quit, rematch and course-select entries
  */
 void Message::DisplayMessageVS(int a, int b, short c, int d) {
-    int p, s;
-    volatile int li0, li1;
-    volatile unsigned short ls0, ls1;
     data_0209fce8 = c;
     data_0209fc9c = 0;
     ResetGlobalsVS();
@@ -1466,41 +1425,26 @@ void Message::DisplayMessageVS(int a, int b, short c, int d) {
     switch (data_0209fce8) {
     case 0x13:
     case 0x15:
-        p = (u32)G2S_GetBG0CharPtr() + 0x4000;
-        li0 = 0;
-        MI_CpuFill32((void *)p, li0, 0x3000);
-        s = (u32)G2S_GetBG0ScrPtr();
-        ls0 = 0x37f;
-        MI_CpuFill16((void *)s, ls0, 0x800);
+        MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x3000);
+        MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x37f, 0x800);
         break;
     default:
-        p = (u32)G2S_GetBG0CharPtr() + 0x4000;
-        li1 = 0;
-        MI_CpuFill32((void *)p, li1, 0x2000);
-        s = (u32)G2S_GetBG0ScrPtr();
-        ls1 = 0x2ff;
-        MI_CpuFill16((void *)s, ls1, 0x800);
+        MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
+        MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
         break;
     }
     DrawCenteredLinesVS(a, b);
 }
 
 void Message::DisplayVsExitText(unsigned short n) {
-    volatile int li;
-    volatile unsigned short ls;
-    int p, s;
     data_0209fce8 = n;
     data_0209fc9c = 0;
     ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
     data_0209fcdc = 0;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
-    li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
-    s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
+    MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
     Message_DrawCenteredLineVS(0x100, 0x20);
     data_0209fce8 = 0x22;
     Message_DrawCenteredLineVS(0x1c0, 0x20);
@@ -1522,15 +1466,8 @@ void Message::DisplayCenteredMessageVS(int msgID) {
 /* The VS twin of Message::DisplayOptionsMenuText: the same two option lines and
    centred footer, drawn from the VS text tables. */
 void Message::DisplayOptionsMenuTextVS(s16 arg) {
-    volatile int li;
-    volatile unsigned short ls;
-    int p, s;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
-    li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
-    s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
+    MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
     DisplayCenteredMessageVS(arg);
     data_0209fce8 = 0xc;
     data_0209fcb0 = 1;
@@ -1547,8 +1484,6 @@ void Message::DisplayOptionsMenuTextVS(s16 arg) {
  */
 /* n holds the line's character count, a u8 like data_0209fc88 it is read from. */
 void Message::DisplayControlSettingsTextVS(int param0) {
-    volatile int li;
-    volatile unsigned short sv;
     u8 n;
     int m, i;
     short *scr;
@@ -1561,17 +1496,9 @@ void Message::DisplayControlSettingsTextVS(int param0) {
     data_0209fc78 = 0;
     data_0209fcdc = 0;
 
-    {
-        int *chr = (int *)((char *)G2S_GetBG0CharPtr() + 0x4000);
-        li = 0;
-        MI_CpuFill32(chr, li, 0x2000);
-    }
+    MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
 
-    {
-        char *scr0 = (char *)G2S_GetBG0ScrPtr();
-        sv = 0x2ff;
-        MI_CpuFill16(scr0, sv, 0x800);
-    }
+    MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
 
     Message_DrawLineBG2VS();
     n = data_0209fc88;
@@ -1653,13 +1580,11 @@ void Message::DrawCenteredLinesVS(int p0, int p1) {
         MeasureLineVS(0);
         idx = data_0209fce8;
         if (idx == 0x13 || idx == 0x15) {
-            volatile int li;
             data_0209fc7c = 0xc;
             n = ((data_0209fc88 + 0x13) >> 3) & 0xff;
             {
                 int cp = (u32)G2S_GetBG0CharPtr() + 0x4000;
-                li = 0;
-                MI_CpuFill32((void *)(cp + (data_0209fc78 << 6)), li, n << 6);
+                MI_CpuClear32((void *)(cp + (data_0209fc78 << 6)), n << 6);
             }
             {
                 short *scr = (short *)((u32)G2S_GetBG0ScrPtr() + p0 * 2);
@@ -1682,12 +1607,10 @@ void Message::DrawCenteredLinesVS(int p0, int p1) {
             data_0209fc78 = data_0209fc78 + n;
             p0 = (unsigned short)(p0 + 0x40);
         } else {
-            volatile int li;
             data_0209fc7c = ((p1 - data_0209fc88) >> 1);
             {
                 int cp = (u32)G2S_GetBG0CharPtr() + 0x4000;
-                li = 0;
-                MI_CpuFill32((void *)(cp + (data_0209fc78 << 6)), li, n << 6);
+                MI_CpuClear32((void *)(cp + (data_0209fc78 << 6)), n << 6);
             }
             {
                 int v1, v2;
@@ -1716,7 +1639,6 @@ void Message::DrawCenteredLinesVS(int p0, int p1) {
 }
 
 void Message_DrawLineBG2VS(void) {
-    volatile int li;
     int n;
     int idx = data_0209fce8;
     char *base = (char *)data_0209fd08;
@@ -1730,15 +1652,13 @@ void Message_DrawLineBG2VS(void) {
     n = ((data_0209fc88 + 7) / 8) << 6;
     {
         int p = (int)G2_GetBG2CharPtr() + ((data_0209fcdc + 0x280) << 5);
-        li = 0;
-        MI_CpuFill32((void *)p, li, n);
+        MI_CpuClear32((void *)p, n);
     }
     Message::DrawGlyphRunVS(1);
     data_0209fcdc = data_0209fcdc + (u8)(((data_0209fc88 + 7) / 8) << 1);
 }
 
 extern "C" void Message_DrawCenteredLineVS(int mapPos, int width) {
-    volatile int li;
     int n, i, oldc;
     short *scr;
     int idx = data_0209fce8;
@@ -1755,8 +1675,7 @@ extern "C" void Message_DrawCenteredLineVS(int mapPos, int width) {
     n = ((data_0209fc88 + 7) / 8) << 6;
     {
         int p = (u32)G2S_GetBG0CharPtr() + 0x4000 + (data_0209fc78 << 5);
-        li = 0;
-        MI_CpuFill32((void *)p, li, n);
+        MI_CpuClear32((void *)p, n);
     }
     {
         int mapAddr = (u32)G2S_GetBG0ScrPtr() + mapPos * 2;
@@ -1771,18 +1690,11 @@ extern "C" void Message_DrawCenteredLineVS(int mapPos, int width) {
 }
 
 void Message::DisplayPauseTextVS(unsigned short n) {
-    volatile int li;
-    volatile unsigned short ls;
-    int p, s;
     data_0209fce8 = n;
     data_0209fc78 = 0;
     data_0209fc94 = 1;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
-    li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
-    s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
+    MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
     Message_DrawCenteredLineVS(0xc0, 0x20);
     data_0209fce8 = data_0209fce8 + 1;
     Message_DrawCenteredLineVS(0x160, 0x20);
@@ -1793,19 +1705,12 @@ void Message::DisplayPauseTextVS(unsigned short n) {
 /* The VS twin of Message::DisplayDontSaveText: message `n` in the box, then the
    two centred answer lines. */
 void Message::DisplayDontSaveTextVS(unsigned short n) {
-    volatile int li;
-    volatile unsigned short ls;
-    int p, s;
     data_0209fc9c = 0;
     ResetGlobalsVS();
     data_0209fc94 = 1;
     data_0209fc78 = 0;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
-    li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
-    s = (u32)G2S_GetBG0ScrPtr();
-    ls = 0x2ff;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuClear32((u8 *)G2S_GetBG0CharPtr() + 0x4000, 0x2000);
+    MI_CpuFill16(G2S_GetBG0ScrPtr(), 0x2ff, 0x800);
     data_0209fce8 = n;
     DrawCenteredLinesVS(0x105, 0xb0);
     data_0209fce8 = 0xf;
@@ -1836,8 +1741,6 @@ void Message::OpenMessageVS(int msgID) {
     s32 cols;
     s32 last;
     u8 t;
-    volatile s32 li;
-    volatile u16 ls;
 
     if (((MessageInfoSection *)data_0209fcf8)->messageCount <= (u16)msgID) {
         return;
@@ -1866,17 +1769,9 @@ void Message::OpenMessageVS(int msgID) {
     data_0209fc7c = 0;
     gNextActorUpdateMask |= 0x800000;
 
-    {
-        void *p = (char *)G2_GetBG3CharPtr() + 0x4000;
-        li = 0;
-        MI_CpuFill32(p, li, 0x3000);
-    }
+    MI_CpuClear32((u8 *)G2_GetBG3CharPtr() + 0x4000, 0x3000);
 
-    {
-        void *s = G2_GetBG3ScrPtr();
-        ls = 0x37f;
-        MI_CpuFill16(s, ls, 0x800);
-    }
+    MI_CpuFill16(G2_GetBG3ScrPtr(), 0x37f, 0x800);
 
     scr = (u16 *)G2_GetBG3ScrPtr() + 0x21;
     SetBg3Offset(-data_0209fc6c, 4 - data_0209fce0);

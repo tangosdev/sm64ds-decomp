@@ -13,9 +13,7 @@
  * G3X_SetToonTable and calls G3X_Reset and G3X_ResetMtxStack
  * "G3X_ResetMtxStack" and "G3X_ResetMtxStack_2".
  *
- * InitTable's split volatile zeroing (init for a, store for b) is as
- * built: merging b into an init reschedules the body. GXi_DmaId is the
- * shared render DMA channel (named at its GX.cpp use).
+ * GXi_DmaId is the shared render DMA channel (named at its GX.cpp use).
  */
 #include "nitro/gx/g3x.h"
 #include "nitro/gx/g3imm.h"
@@ -169,11 +167,8 @@ void G3X_InitTable(void) {
         MI_DmaClear32Async(GXi_DmaId, (void *)REG_EDGE_COLOR_ADDR, 0x10, 0, 0);
         MI_DmaClear32(GXi_DmaId, (void *)REG_FOG_TABLE_ADDR, 0x50);
     } else {
-        volatile int a = 0;
-        volatile int b;
-        MI_CpuFill32((void *)REG_EDGE_COLOR_ADDR, a, 0x10);
-        b = 0;
-        MI_CpuFill32((void *)REG_FOG_TABLE_ADDR, b, 0x50);
+        MI_CpuClear32((void *)REG_EDGE_COLOR_ADDR, 0x10);
+        MI_CpuClear32((void *)REG_FOG_TABLE_ADDR, 0x50);
     }
     for (i = 0; i < 32; i++)
         REG_SHININESS = 0;

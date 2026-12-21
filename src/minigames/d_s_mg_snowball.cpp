@@ -24,7 +24,7 @@
 
 // leftovers:
 // - Measured residue, each with a note at the site: DrawCourseColumn's
-//   volatile tile locals and SNOW_OFF row arithmetic, and the
+//   SNOW_OFF row arithmetic, and the
 //   opt_common_subs / opt_strength_reduction brackets. Neither pragma can be
 //   stated once for the file (#821 r43): opt_common_subs off from the top
 //   un-matches 18 functions, opt_strength_reduction off from the top 8.
@@ -704,16 +704,12 @@ void dScMgSnowball_c::RedrawCourse() {
  * Three spellings are load-bearing for the second loop's register colouring
  * (notes/mwccarm-codegen.md 6cd and the 6cu addendum): the two dead
  * assignments at the head of the first loop (`tile`, `row`), the dead
- * initialiser on `i`, and `off` declared as long rather than int. The sixteen
- * volatile u16 locals are the ROM's real stack traffic (each tile is stored
- * and reloaded around the screen-pointer call).
+ * initialiser on `i`, and `off` declared as long rather than int.
  */
 void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
     /* Kept (#821 r73): row as (char *)&mTileMap[0][col] read through
        *(u16 *)row is 0x36c of 0x398; the ROM keeps row this-based. */
     char *scene = (char *)this;
-    volatile u16 v0, v1, v2, v3, v4, v5, v6, v7;
-    volatile u16 w0, w1, w2, w3, w4, w5, w6, w7;
     int n;
     int i = 0;
     u16 tile;
@@ -747,42 +743,42 @@ void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][0];
             scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j, v0 = tile, n);
+            MI_CpuFill16(scr + j, tile, n);
 
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][1];
             scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j + 1, v1 = tile, n);
+            MI_CpuFill16(scr + j + 1, tile, n);
 
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][2];
             scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j + 0x20, v2 = tile, n);
+            MI_CpuFill16(scr + j + 0x20, tile, n);
 
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][3];
             scr = (u16 *)((char *)G2_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j + 0x21, v3 = tile, n);
+            MI_CpuFill16(scr + j + 0x21, tile, n);
 
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][0];
             scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j, v4 = tile, n);
+            MI_CpuFill16(scr + j, tile, n);
 
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][1];
             scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j + 1, v5 = tile, n);
+            MI_CpuFill16(scr + j + 1, tile, n);
 
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][2];
             scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j + 0x20, v6 = tile, n);
+            MI_CpuFill16(scr + j + 0x20, tile, n);
 
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][3];
             scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + off);
-            MI_CpuFill16(scr + j + 0x21, v7 = tile, n);
+            MI_CpuFill16(scr + j + 0x21, tile, n);
 
             row += 0x5c0;
             j += 2;
@@ -802,42 +798,42 @@ void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][0];
         scr = (u16 *)((char *)G2_GetBG2ScrPtr() + 0x800 + off);
-        MI_CpuFill16(scr + j, w0 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][1];
         scr = (u16 *)((char *)G2_GetBG2ScrPtr() + 0x802 + off);
-        MI_CpuFill16(scr + j, w1 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][2];
         scr = (u16 *)((char *)G2_GetBG2ScrPtr() + 0x840 + off);
-        MI_CpuFill16(scr + j, w2 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][3];
         scr = (u16 *)((char *)G2_GetBG2ScrPtr() + k842 + off);
-        MI_CpuFill16(scr + j, w3 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][0];
         scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + 0x800 + off);
-        MI_CpuFill16(scr + j, w4 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][1];
         scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + 0x802 + off);
-        MI_CpuFill16(scr + j, w5 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][2];
         scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + 0x840 + off);
-        MI_CpuFill16(scr + j, w6 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         idx = *(u16 *)(row + SNOW_OFF(mTileMap));
         tile = sSnowballCourseTiles[idx][3];
         scr = (u16 *)((char *)G2S_GetBG2ScrPtr() + k842 + off);
-        MI_CpuFill16(scr + j, w7 = tile, n);
+        MI_CpuFill16(scr + j, tile, n);
 
         row += 0x5c0;
         j += 2;

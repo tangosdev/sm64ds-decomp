@@ -1260,11 +1260,7 @@ void dScEntry_c::EnterResults() {
     mOamAnimations[0].palette = id + 0xa;
     mOamAnimations[1].palette = id + 0xa;
 
-    {
-        void *bg0 = G2S_GetBG0ScrPtr();
-        volatile int zero = 0;
-        MI_CpuFill32(bg0, zero, 0x800);
-    }
+    MI_CpuClear32(G2S_GetBG0ScrPtr(), 0x800);
 
     Message::ClearTextLayerVS(0);
 

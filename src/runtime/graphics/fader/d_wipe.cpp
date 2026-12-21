@@ -351,11 +351,8 @@ void dWipe_c::BuildTable() {
    ends sit at 0.382, 0.618, 0.764 and 1.0 of its height, which are a regular
    star's vertex heights. Each writes a left edge clamped to 0..0x7F and its
    mirror 0x100 - edge; the last segment has two spans per line (the legs,
-   WIN1 and WIN0). The step is 2^32/wipeInterp; then flush the pair. The
-   fill value goes through a stack slot in the ROM (as MI_CpuFill32's does in
-   OS_CreateThread), hence the volatile. */
+   WIN1 and WIN0). The step is 2^32/wipeInterp; then flush the pair. */
 void dWipe_c::BuildStarTable() {
-    volatile int fill;
     int idx;
     int i;
     int pos;
@@ -370,9 +367,8 @@ void dWipe_c::BuildStarTable() {
 
     idx = data_0209f608 == 0;
     buf = (struct WindowEdges *)&data_0209f648[idx];
-    fill = 0x80807F7F;
     i = 0;
-    MI_CpuFill32(buf, fill, 0x300);
+    MI_CpuFill32(buf, 0x80807F7F, 0x300);
 
     dur = wipeInterp;
     if (dur > 0) {
@@ -465,13 +461,11 @@ void dWipe_c::BuildCircleTable() {
     } *buf;
     int src;
     int j;
-    volatile int fill;
 
     idx = data_0209f608 == 0;
-    fill = 0x80807f7f;
     buf = (struct WindowEdges *)&data_0209f648[idx];
 
-    MI_CpuFill32(buf, fill, 0x300);
+    MI_CpuFill32(buf, 0x80807f7f, 0x300);
 
     radius = wipeInterp >> 0xc;
     start = 96 - radius;

@@ -1469,8 +1469,6 @@ s32 dScMgCurling2_c::InitResources() {
     void *f;
     void *c7;
     void *c8;
-    volatile u16 bg2Fill;
-    volatile u16 bg0Fill;
 
     if (r6 == 0)
         return 0;
@@ -1495,21 +1493,13 @@ s32 dScMgCurling2_c::InitResources() {
                          GX_BG_CHARBASE_0x20000);
 
     f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING1_MATO_NSC_BIN);
-    {
-        char *b = (char *)G2_GetBG2ScrPtr();
-        bg2Fill = 0x4300;
-        MI_CpuFill16(b, bg2Fill, 0x1000);
-    }
+    MI_CpuFill16(G2_GetBG2ScrPtr(), 0x4300, 0x1000);
     GX_LoadBG2Scr(f, 0, 0x800);
 
     G2_SetBG0Priority(2);
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
                      GX_BG_CHARBASE_0x20000, GX_BG_EXTPLTT_01);
-    {
-        char *b = (char *)G2_GetBG0ScrPtr();
-        bg0Fill = 0x4300;
-        MI_CpuFill16(b, bg0Fill, 0x1000);
-    }
+    MI_CpuFill16(G2_GetBG0ScrPtr(), 0x4300, 0x1000);
     GX_LoadBG0Scr(f, 0, 0x800);
     Deallocate(f);
 

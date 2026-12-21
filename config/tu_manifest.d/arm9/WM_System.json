@@ -298,5 +298,12 @@
       },
       "linkerOutput": null
     }
-  }
+  },
+  "defined_symbol_renames": [
+    {
+      "from": "cb_Port$198",
+      "to": "cb_Port$157",
+      "evidence": "Compiler-numbered symbol this manifest names as cb_Port$157; mwcc emits it as cb_Port$198 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type), so this row keeps the configured name."
+    }
+  ]
 }

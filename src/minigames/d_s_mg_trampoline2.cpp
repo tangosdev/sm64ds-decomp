@@ -192,7 +192,6 @@ dScMgTrampoline2_c *dScMgTrampoline2_c_classInit(void) {
 
 void dScMgTrampoline2_c::InitDisplay() {
     void *objChar, *objPltt, *bgChar, *bgScr, *bgPltt;
-    volatile u16 fill;
 
     objChar = LoadFile(sTrmp2NcgByLanguage[GetGameLanguage()]);
     objPltt = LoadFile(ASSET_D_2D_MG_TRAMPOLINE_NCL_BIN);
@@ -205,11 +204,7 @@ void dScMgTrampoline2_c::InitDisplay() {
                          GX_BG_CHARBASE_0x10000);
     G2_BG2Mosaic(0);
 
-    {
-        char *dst = (char *)G2_GetBG2CharPtr();
-        fill = 0;
-        MI_CpuFill16(dst, fill, 0x4000);
-    }
+    MI_CpuClear16(G2_GetBG2CharPtr(), 0x4000);
     DecompressLZ16(bgChar, ((char *)G2_GetBG2CharPtr() + 0x4000));
     DecompressLZ16(bgScr, G2_GetBG2ScrPtr());
     GX_LoadBGPltt(bgPltt, 0x1a0, 0x60);
@@ -301,12 +296,7 @@ void dScMgTrampoline2_c::StartRound(int /* arg */) {
     mWaveStep = 0;
     mRamp = 0x14000;
 
-    {
-        volatile u16 z;
-        char *dst = (char *)G2_GetBG3CharPtr();
-        z = 0;
-        MI_CpuFill16(dst, z, 0x6000);
-    }
+    MI_CpuClear16(G2_GetBG3CharPtr(), 0x6000);
 
     BeginIntro();
 }
@@ -347,8 +337,13 @@ void dScMgTrampoline2_c::StateIntro() {
 
         {
             int dst = (int)G2_GetBG3CharPtr();
+            /* Interim: the fill goes straight to MIi_CpuClear16 through a
+               volatile local until #5916 lands. The previous-point volatiles
+               below take stack slots ahead of an inline wrapper's
+               temporary; with #5916's Short2 for that point, a plain
+               MI_CpuClear16 here reproduces the ROM (measured). */
             volatile u16 fill = 0;
-            MI_CpuFill16((void *)dst, fill, 0x6000);
+            MIi_CpuClear16(fill, (void *)dst, 0x6000);
         }
 
         TrmpLine::CreateStartLineT2();
@@ -496,10 +491,8 @@ void dScMgTrampoline2_c::StateWaitExit() {
     }
     {
         int r;
-        volatile unsigned short h;
         r = (int)G2_GetBG3CharPtr();
-        h = 0;
-        MI_CpuFill16((void *)r, h, 0x6000);
+        MI_CpuClear16((void *)r, 0x6000);
     }
     mRoundOver = 1;
     mState = &dScMgTrampoline2_c::StateDone;
@@ -830,7 +823,7 @@ static inline s16 PointX(const Vec2s *point) {
 /* OnGraphCallback0: the vtable slot is this class's own; the name is inferred. */
 int dScMgTrampoline2_c::OnGraphCallback0() {
 
-    s16 buf[5];
+    s16 buf[4];
 
     if (!dScMgBase_c::OnGraphCallback0())
         return 0;
@@ -852,21 +845,17 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
         if ((a < 0x18 && mTouch.x < 0x18) || (a > 0xe8 && mTouch.x > 0xe8)) {
             func_02012790(0xe);
         } else {
-            buf[1] = mTouchStart.x;
-            buf[2] = mTouchStart.y;
-            buf[3] = mTouch.x;
-            buf[4] = mTouch.y;
-            if (TrmpLine::Create(&buf[1], &buf[3])) {
+            buf[0] = mTouchStart.x;
+            buf[1] = mTouchStart.y;
+            buf[2] = mTouch.x;
+            buf[3] = mTouch.y;
+            if (TrmpLine::Create(&buf[0], &buf[2])) {
                 func_02012718(0x1af, (mTouchStart.x + mTouch.x) << 11);
             } else {
                 func_02012790(0xe);
             }
         }
-        {
-            char *dst = (char *)G2_GetBG3CharPtr();
-            buf[0] = 0;
-            MI_CpuFill16(dst, buf[0], 0x6000);
-        }
+        MI_CpuClear16(G2_GetBG3CharPtr(), 0x6000);
         mTouching = 0;
         mTouchReleased = 0;
     }
@@ -874,8 +863,6 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
 }
 
 void dScMgTrampoline2_c::InitBrush(int layer) {
-    volatile unsigned short t0;
-    volatile unsigned short t1;
     int v = 0x7000;
     char *scrPtr;
     char *charPtr;
@@ -906,14 +893,12 @@ void dScMgTrampoline2_c::InitBrush(int layer) {
     }
 
     for (i = 0; i < 768; i++) {
-        t0 = v;
-        MI_CpuFill16(scrPtr, t0, 2);
+        MI_CpuFill16(scrPtr, v, 2);
         v = (unsigned short)(v + 1);
         scrPtr += 2;
     }
 
-    t1 = 0;
-    MI_CpuFill16(charPtr, t1, 0x6000);
+    MI_CpuClear16(charPtr, 0x6000);
     GX_LoadBGPltt(sTrmp2BrushPltt, 0xe0, 0x20);
 }
 
