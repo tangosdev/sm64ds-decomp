@@ -755,8 +755,8 @@
 0x0203b0e8	AngleDiff	function
 0x0203b0fc	Math_Function_0203b0fc	function
 0x0203b14c	Math_Function_0203b14c	function
-0x0203b4ac	_ZN7fBase_c9SceneNode5ResetEv	function
-0x0203b4c4	_ZN7fBase_c9SceneNodeC1Ev	function
+0x0203b4ac	_ZN9cTreeNd_c11forcedClearEv	function
+0x0203b4c4	_ZN9cTreeNd_cC1Ev	function
 0x0203b4dc	_ZN4cstd5atan2E5Fix12IiES1_	function
 0x0203b6a4	Vec3_RotateYAndTranslate	function
 0x0203b770	Vec3_VertAngle	function

@@ -6075,27 +6075,27 @@
     },
     "arm9:0x0203b358": {
       "author": "tangosdev",
-      "name": "_ZN6TreeNd13func_0203b358Ev"
+      "name": "_ZNK9cTreeNd_c19getTreeNextNotChildEv"
     },
     "arm9:0x0203b394": {
       "author": "tangosdev",
-      "name": "_ZN6TreeNd13func_0203b394Ev"
+      "name": "_ZNK9cTreeNd_c11getTreeNextEv"
     },
     "arm9:0x0203b3c0": {
       "author": "tangosdev",
-      "name": "_ZN14Absorb0203b3c04Node13func_0203b3c0EPS0_"
+      "name": "_ZN9cTreeMg_c14removeTreeNodeEP9cTreeNd_c"
     },
     "arm9:0x0203b438": {
       "author": "tangosdev",
-      "name": "_ZN14Absorb0203b4381N13func_0203b438EPS0_S1_"
+      "name": "_ZN9cTreeMg_c11addTreeNodeEP9cTreeNd_cS1_"
     },
     "arm9:0x0203b4ac": {
       "author": "tangosdev",
-      "name": "_ZN7fBase_c9SceneNode5ResetEv"
+      "name": "_ZN9cTreeNd_c11forcedClearEv"
     },
     "arm9:0x0203b4c4": {
       "author": "tangosdev",
-      "name": "_ZN7fBase_c9SceneNodeC1Ev"
+      "name": "_ZN9cTreeNd_cC1Ev"
     },
     "arm9:0x0203b4dc": {
       "author": "andrewboudreau",

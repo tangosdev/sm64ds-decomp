@@ -46,26 +46,6 @@ struct fBaseActorInfo {
    `int[]` in different files and passed `&x` or `x` accordingly. Unified on the
    array spelling, so every call site passes the bare name and every reloc is
    the same addend-0 reference it always was. */
-namespace Absorb0203b3c0 {
-struct Node {
-    struct Node *f0;
-    struct Node *f4;
-    struct Node *f8;
-    struct Node *fc;
-
-    int func_0203b3c0(Node *n);
-};
-}
-namespace Absorb0203b438 {
-struct N {
-    struct N *f0;
-    struct N *f4;
-    struct N *f8;
-    struct N *fc;
-
-    int func_0203b438(N *node, N *parent);
-};
-}
 extern "C" {
 
 extern int  func_0203b27c(void *list, void *node);
@@ -250,9 +230,8 @@ fBase_c::fBase_c() : manager(this)
     actorID = m_tmpCtProfName;
     mGroupType = m_tmpCtGroupType;
 
-    ((Absorb0203b438::N *)&fManager_c::m_connectManage)
-        ->func_0203b438((Absorb0203b438::N *)&manager.sceneNode,
-                        (Absorb0203b438::N *)m_tmpCtConnectParent);
+    fManager_c::m_connectManage.addTreeNode(&manager.sceneNode,
+                                            (cTreeNd_c *)m_tmpCtConnectParent);
 
     fBaseActorInfo *info = data_020a4bb8[actorID];
     manager.SetBehaviorPriority(info->behaviorPriority);
@@ -332,7 +311,7 @@ s32 fBase_c::CleanupResources()
 int fBase_c::BeforeCleanupResources()
 {
     if ((lifecycleState != 0 && ((LifecycleSequence *)lifecycleState)->func_0204424c() == 0) ||
-        manager.sceneNode.child != 0)
+        manager.sceneNode.getChild() != 0)
         return 0;
     return 1;
 }
@@ -344,8 +323,7 @@ void fBase_c::AfterCleanupResources(u32 vfSuccess)
 {
     if (vfSuccess != 2)
         return;
-    ((Absorb0203b3c0::Node *)&fManager_c::m_connectManage)
-        ->func_0203b3c0((Absorb0203b3c0::Node *)&manager.sceneNode);
+    fManager_c::m_connectManage.removeTreeNode(&manager.sceneNode);
     func_0203b27c(&fManager_c::m_deleteManage, &manager.behaviorNode);
     if (heap)
         ((Heap *)heap)->_Destroy();
@@ -401,14 +379,14 @@ void fBase_c::OnPendingDestroy()
 }
 
 /* Reconcile list membership, inherited pause flags and pending destruction.
- * Scene children link through SceneNode::next, and each node names its
+ * Scene children link through their fTrNdBa_c siblings, and each node names its
  * actor owner. The process tree calls this through the ProcessFunction
  * constant data_02099f60, with every process in r0. NSMBW's connectProc
  * has the same three arms: a delete request, the parent's pause flags,
  * then a changed priority or a deferred create/execute. */
 int fBase_c::connectProc() {
     if (shouldBeKilled != 0) {
-        fBase_c::SceneNode *it;
+        fTrNdBa_c *it;
         shouldBeKilled = 0;
         if (IsAliveState(aliveState)) {
             func_0203b27c(&fManager_c::m_executeManage, &manager.behaviorNode);
@@ -418,8 +396,8 @@ int fBase_c::connectProc() {
         }
         func_0203b20c(&fManager_c::m_deleteManage, &manager.behaviorNode);
         aliveState = 2;
-        for (it = manager.sceneNode.child; it != 0; it = it->next) {
-            it->owner->MarkForDestruction();
+        for (it = manager.sceneNode.getChild(); it != 0; it = it->getBrNext()) {
+            it->mpOwner->MarkForDestruction();
         }
     } else {
         u32 state;
@@ -487,9 +465,9 @@ void fBase_c::MarkForDestruction()
 
 /* Return the parent scene node's actor, or null at the root. */
 fBase_c *fBase_c::getConnectParent() {
-    fBase_c::SceneNode *parent = manager.sceneNode.parent;
+    fTrNdBa_c *parent = manager.sceneNode.getParent();
     if (parent)
-        return parent->owner;
+        return parent->mpOwner;
     return 0;
 }
 
@@ -740,33 +718,20 @@ int fBase_c::drawPack() {
                    (fBase_c::AfterProcessFunction &)data_02099e9c);
 }
 
-/* Scene-tree walk: func_0203b394 steps to the first child or, failing
-   that, to func_0203b358's next node outside the subtree, which is also
-   where the walk ends. */
-struct TreeNd {
-    TreeNd *parent;
-    TreeNd *child;
-    TreeNd *prev;
-    TreeNd *next;
-    fBase_c *owner;
-
-    TreeNd *func_0203b394();
-    TreeNd *func_0203b358();
-};
 
 /* Is any descendant still uncreated (aliveState 0)? d_scene.cpp waits on
    this before it moves on. */
 int fBase_c::checkChildProcessCreateState() {
-    fBase_c::SceneNode *base = &manager.sceneNode;
-    fBase_c::SceneNode *end = (fBase_c::SceneNode *)((TreeNd *)base)->func_0203b358();
-    fBase_c::SceneNode *node = base->child;
+    fTrNdBa_c *base = &manager.sceneNode;
+    fTrNdBa_c *end = base->getTreeNextNotChild();
+    fTrNdBa_c *node = base->getChild();
     int uncreated;
     while (node != 0 && node != end) {
         /* Materialized as 0/1 before the test, as the ROM does. */
-        uncreated = !node->owner->aliveState;
+        uncreated = !node->mpOwner->aliveState;
         if (uncreated != 0)
             return 1;
-        node = (fBase_c::SceneNode *)((TreeNd *)node)->func_0203b394();
+        node = node->getTreeNext();
     }
     return 0;
 }

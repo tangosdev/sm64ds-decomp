@@ -1,11 +1,11 @@
-/* fBase_c::SceneNode, as much of it as Reset() needs: the four words Reset()
- * clears.
+/* fBase_c's connect-tree node, as much of it as forcedClear() needs: the four
+ * words forcedClear() clears.
  *
- * include/fBase_c.h has the complete nested `fBase_c::SceneNode`, which adds
- * the owner back-pointer at 0x10 that fBase_c's
- * constructor writes and Reset() deliberately leaves alone -- that fifth field
- * is what makes the real object 0x14 bytes rather than the 0x10 below. Prefer
- * that one in new code; see notes/actor-core-provenance.md.
+ * include/cTreeNd_c.h has the real cTreeNd_c, and include/fTrNdBa_c.h the
+ * fTrNdBa_c fBase_c embeds, which adds the owner back-pointer at 0x10 that
+ * fBase_c's constructor writes and forcedClear() leaves alone -- that fifth
+ * field is what makes the real object 0x14 bytes rather than the 0x10 below.
+ * Prefer those in new code; see notes/actor-core-provenance.md.
  *
  * Field names are placeholders: nothing in the tree does anything with these
  * four words except zero them.

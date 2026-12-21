@@ -55,21 +55,6 @@ fLiNdBa_c::~fLiNdBa_c() {
         data_020a4b68 = 0;
 }
 
-/* The process tree's sentinel: the root scene node, then the callback
- * func_020441cc runs on each node's owner. */
-namespace ProcessTree {
-struct Thing {
-    fBase_c::SceneNode *head;          // 0
-    fBase_c::ProcessFunction callback; // 4
-
-    Thing(fBase_c::ProcessFunction &p) {
-        callback = p;
-        head = 0;
-    }
-    int func_020441cc();
-};
-}
-
 /* fManager_c's five managers, the heads mainLoop walks. The tree sentinel is three
  * words (head, then the callback). Each list sentinel is four (head, tail,
  * then the callback). The callbacks are the ROM's pointer-to-member constants;
@@ -109,22 +94,17 @@ const char *ProcessList::func_020441bc(int i) {
     return data_02082178[i];
 }
 
-/* ActorBase_SceneNode.cpp defines the method. The return type is not in the mangled name. */
-struct TreeNd {
-    fBase_c::SceneNode *func_0203b394();
-};
-
 namespace ProcessTree {
 /* Walk a tree list, calling the descriptor's callback on each owner.
  * Unlike func_02043fdc, it does not set data_020a4b68. */
 int Thing::func_020441cc() {
-    fBase_c::SceneNode *node;
+    fTrNdBa_c *node;
     if (callback == 0)
         return 1;
-    node = head;
+    node = (fTrNdBa_c *)mpRootNode;
     while (node) {
-        fBase_c::SceneNode *next = ((TreeNd *)node)->func_0203b394();
-        (node->owner->*callback)();
+        fTrNdBa_c *next = node->getTreeNext();
+        (node->mpOwner->*callback)();
         node = next;
     }
     return 1;

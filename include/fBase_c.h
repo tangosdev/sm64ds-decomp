@@ -36,6 +36,7 @@
 #ifdef __cplusplus
 
 #include "fListNode.h"
+#include "fTrNdBa_c.h"
 
 /* The actor heap, for the inline operator delete at the end of the class.
    GAME_HEAP_PTR is the heap every actor is allocated from. */
@@ -43,27 +44,14 @@
 extern "C" mHeap::Heap_t *GAME_HEAP_PTR;
 
 struct fBase_c {
-    /* Intrusive scene-graph node owned by every actor. */
-    struct SceneNode {
-        SceneNode *parent;
-        SceneNode *child;
-        SceneNode *prev;
-        SceneNode *next;
-        fBase_c *owner;                         /* 0x10 */
-
-        SceneNode();
-        void Reset();
-    };
-
     /* Process bookkeeping kept together as one manager subobject. */
     struct Manager {
-        SceneNode sceneNode;
+        fTrNdBa_c sceneNode;
         fLiNdBaPr_c behaviorNode;
         fLiNdBaPr_c renderNode;
 
-        Manager(fBase_c *owner_)
+        Manager(fBase_c *owner_) : sceneNode(owner_)
         {
-            sceneNode.owner = owner_;
             {
                 fLiNdBaPr_c *node = &behaviorNode;
                 node->prev = 0;

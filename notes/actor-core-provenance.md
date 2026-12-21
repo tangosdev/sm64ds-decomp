@@ -36,15 +36,18 @@ together as one TU. The former exception, `_ZN7fBase_cC2Ev`, is now a real
 lifecycle, while the body performs the ROM-proven registration, priority and
 pause-state work. Its one-function source is enrolled at `0x02043dec..0x02043f4c`.
 
-Separately, the nested class `fBase_c::SceneNode` has two functions of its own
-`0x8000` bytes away at `0x0203b4ac..0x0203b4dc`, sitting next to the intrusive-list
-primitives this class calls. Different translation unit; not part of the run above.
+Separately, the connect-tree node `fBase_c` embeds is an `fTrNdBa_c`, a
+`cTreeNd_c` plus its owner (NSMBW-decomp's `f_tree_nd.hpp` and `c_tree.cpp`).
+The tree's six functions sit `0x8000` bytes away at `0x0203b358..0x0203b4dc`, next
+to the intrusive-list primitives this class calls
+(`src/runtime/actor/ActorBase_SceneNode.cpp`). Different translation unit; not
+part of the run above.
 
 ## 2. `fBase_c` layout, read out of the ROM
 
 `fBase_c::fBase_c` stores its vptr with `str r1, [r4]`, so the vptr is at `0x0`.
 The same constructor does `add r5, r4, #0x14` and passes r5 to
-`SceneNode::SceneNode`, then writes an owner back-pointer with `str r4, [r5, #0x10]`
+`cTreeNd_c::cTreeNd_c`, then writes an owner back-pointer with `str r4, [r5, #0x10]`
 -- which pins `sceneNode` at `0x14` and makes it `0x14` bytes, not the `0x10`
 that `include/ActorBase__SceneNode.h` describes. It then initialises two identical
 `0x10`-byte nodes at `r5+0x14` (`0x28`) and `r5+0x24` (`0x38`), the two the

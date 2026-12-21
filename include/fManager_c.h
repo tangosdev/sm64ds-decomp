@@ -3,8 +3,20 @@
 
 #include "ProcessList.h"
 
+#include "cTreeNd_c.h"
+
 namespace ProcessTree {
-struct Thing;
+/* The connect tree: a cTreeMg_c holding every process's fTrNdBa_c, then
+ * the callback func_020441cc runs on each node's owner (NSMBW's
+ * fTrMgBaFu_c and its treeListProc). */
+struct Thing : cTreeMg_c {
+    fBase_c::ProcessFunction callback; // 4
+    Thing(fBase_c::ProcessFunction &p) {
+        callback = p;
+        mpRootNode = 0;
+    }
+    int func_020441cc();
+};
 }
 
 /* The process manager: the frame loop and the process tree and lists it
