@@ -15927,7 +15927,7 @@
     },
     "ov002:0x020d7430": {
       "author": "tangosdev",
-      "name": "func_ov002_020d7430"
+      "name": "EatMouthObject"
     },
     "ov002:0x020d7504": {
       "author": "ruspecial",
@@ -16719,7 +16719,7 @@
     },
     "ov002:0x020e6330": {
       "author": "ruspecial",
-      "name": "_ZN7daPly_c18PlayCharacterSoundEv"
+      "name": "_ZN7daPly_c18LoadCharacterGroupEv"
     },
     "ov002:0x020e6350": {
       "author": "tangosdev",
