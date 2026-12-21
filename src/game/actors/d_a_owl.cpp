@@ -47,8 +47,8 @@
  *   0x12c to object 0x114. The stores stay.
  * Leftover: dBgCh_Actr::Unk_0203589c has no member declaration in a shared
  *   header.
- * Leftover: unk_3e8 is scratch that each state uses differently (fade phase,
- *   sound latch, bobbing phase). It stays unnamed.
+ * Note: mStateScratch is scratch that each state uses differently (fade phase,
+ *   sound latch, bobbing phase).
  * Leftover: the rider matrix pointer at +0xc8, and the model matrix at +0x328
  *   and bone-matrix pointer at +0x320, stay raw offsets from the actor.
  *   Writing them as mAnmModel members hoists the base.
@@ -188,13 +188,13 @@ void daOwl_c::TryPickUpRider() {
  * once invisible it jumps to just above the anchor and starts phase 1, which
  * eases it onto the anchor while fading back in, then goes to hover. */
 int daOwl_c::UpdateReturn() {
-    if (unk_3e8 == 0) {
+    if (mStateScratch == 0) {
         if (mOpacity != 0) {
             mOpacity--;
             mPrevAngle.x = 0;
             mSpeed.y = 0x14000;
         } else {
-            unk_3e8 = 1;
+            mStateScratch = 1;
             mSpeed.x = 0;
             mSpeed.y = 0;
             mSpeed.z = 0;
@@ -218,7 +218,7 @@ int daOwl_c::UpdateReturn() {
 /* Enter of the return state: restart the fade and play the animation
  * data_ov094_02136af8[1] at double speed. */
 int daOwl_c::EnterReturn() {
-    unk_3e8 = 0;
+    mStateScratch = 0;
     mStateTimer = 0;
     mAnimSpeed = 0x2000;
     mAnmModel.SetAnim((BCA_File *)data_ov094_02136af8.filePtr, 0, 0x1000, 0);
@@ -242,12 +242,12 @@ int daOwl_c::UpdateCarrying() {
     }
 
     if (OWL_TIMER(this) != 0) {
-        if (unk_3e8 == 0 && OWL_FRAME(this) <= 2) {
+        if (mStateScratch == 0 && OWL_FRAME(this) <= 2) {
             func_02012694(0x139, &mCamSpacePos);
-            unk_3e8 = 1;
+            mStateScratch = 1;
         } else {
             if (OWL_FRAME(this) > 2)
-                unk_3e8 = 0;
+                mStateScratch = 0;
         }
     }
 
@@ -264,7 +264,7 @@ int daOwl_c::UpdateCarrying() {
         if (rider != 0 && rider->ReleaseOwl() != 0) {
             mWithMeshClsn.Unk_0203589c();
             mRider = 0;
-            unk_3e8 = 0;
+            mStateScratch = 0;
             mStateTimer = 0;
             ChangeState(OWL_STATE_RETURN);
             return 1;
@@ -275,7 +275,7 @@ int daOwl_c::UpdateCarrying() {
     /* The second null test is dead, but the ROM keeps it as a real cmp. */
     if (rider == 0 || (rider != 0 && (rider)->func_ov002_020df7f4() < 0)) {
         mRider = 0;
-        unk_3e8 = 0;
+        mStateScratch = 0;
         mStateTimer = 0;
         ChangeState(OWL_STATE_RETURN);
     }
@@ -285,7 +285,7 @@ int daOwl_c::UpdateCarrying() {
 /* Enter of the carry state: 30-frame timer, animation data_ov094_02136af8[1] at double speed. */
 int daOwl_c::EnterCarrying() {
     mStateTimer = 30;
-    unk_3e8 = 0;
+    mStateScratch = 0;
     mAnmModel.SetAnim((BCA_File *)data_ov094_02136af8.filePtr, 0, 0x1000, 0);
     mAnimSpeed = 0x2000;
     return 1;
@@ -333,8 +333,8 @@ int daOwl_c::UpdateHover() {
     Vector3 step(0, 0, 0x5000);
     Vector3 unused(0, 0, 0);
 
-    unk_3e8 += 0x200;
-    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)unk_3e8 >> 4), 0x64000), 0x3000);
+    mStateScratch += 0x200;
+    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mStateScratch >> 4), 0x64000), 0x3000);
 
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     MTX_MultVec43(&step, &gScratchMtx, &mSpeed);

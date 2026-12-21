@@ -40,7 +40,7 @@ StarSwitch source and intermediate rename history remain recorded in the
 | 0x34e | `mEventBit` | Set from `(param1 >> 3) & 0xf`; switch states set and clear that event bit through the existing Event interface. |
 | 0x34f | `mPressTimer` | Initialized/reset to five. `func_ov002_020ba3a8` decrements it while `mPlayerNearby` is set and enters the pressed state when the countdown reaches zero; otherwise it resets the timer. |
 | 0x350 | `mPlayerNearby` | The unpressed-state executor reads this byte to choose the press countdown; `Behavior` clears it at the end of the update. |
-| 0x351 | `mStarID` | The star-switch variant stores the low parameter byte, mapping `0xff` to zero. Its search helper compares the byte with `daStar_c::unk_49d` on actors of ID `0xb2`. |
+| 0x351 | `mStarID` | The star-switch variant stores the low parameter byte, mapping `0xff` to zero. Its search helper compares the byte with `daStar_c::mStarID` on actors of ID `0xb2`. |
 | 0x353 | `mHomeAreaId` | Copied from `mAreaId` during initialization, used for the area-visibility query and restored after temporary area changes. |
 
 The current model/collision code uses genuine `mModel.Render`, `SetFile`,

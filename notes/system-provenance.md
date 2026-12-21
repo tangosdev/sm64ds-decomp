@@ -273,7 +273,10 @@ name instead of with `*(int *)(m + 4)`-style pokes. Byte-identical.
 
 `+0x08` of the 0x10-byte record is a byte size and `+0x0c` is the bytes handed
 to the geometry engine, which is why they are `size` and `data`. `+0x00` and
-`+0x04` stay `unk_`.
+`+0x04` are `numTransforms` and `transformIds` (2026-12-20):
+`ModelComponents::func_0204488c` reads the record as a count and a byte list,
+maps each byte through `BMD_File::transformBoneMap` and stores the transform
+into matrix-stack slot `j` with `G3_StoreMtx(j)`.
 
 ### Three names that are not from matched ARM
 
@@ -305,10 +308,16 @@ conservative name stands.
 | `BMD_File::unk_2c` | Rebased unconditionally. A pointer, to nothing named. |
 | `BMD_File::unk_30` | Guards the block below: `if (file.unk_30 == 0) return;`. A count or a flag; the code never distinguishes. |
 | `BMD_File::unk_34` | Rebased, and then its first four words are each rebased. A block of exactly four pointers — nothing says to what. |
-| `BMD_Bone::unk_00`, `unk_3c` | Never rebased and never read by a matched function. Not pointers; that is all. |
-| `BMD_Bone::unk_04`, `unk_38` | Rebased, so pointers. Only `materialIds` at 0x34 has a reader (`dExtSimpleModel_c::HideMaterial` / `ShowMaterial`). |
 | `BMD_Texture::unk_0c` | Not rebased, not read. |
-| `BMD_DisplayList::unk_00`, `unk_04` | `unk_04` is rebased, so a pointer; `unk_00` is not. |
+
+(Most of the rows this table had are named now; see the header.) `BMD_Bone::id`
+and `name` (2026-12-20, formerly `unk_00`/`unk_04`) are empirical in the same
+way as the material names above: in all 1073 file bones across the cartridge's
+455 BMDs, `+0x00` equals the bone's index and `+0x04` points at a printable name
+(`mario_all_root`, `skl_root`, `leg_l1`, ...). The bone-tree walks in
+`ModelComponents.cpp` read `+0x08/+0x0a/+0x0c` as parent, first-child and
+next-sibling offsets; rebuilding each tree from the child and sibling links
+reproduces every `+0x08` parent offset in the same 1073 bones.
 
 ---
 

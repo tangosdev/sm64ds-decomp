@@ -299,11 +299,11 @@ void daCoin_c::UpdateModelMatrix() {
     int inYoshiMouth;
     int floorState;
 
-    Matrix4x3_FromRotationY(&mCommonModel1.mat4x3, mAngle.y);
-    mCommonModel1.mat4x3.t.x = mPos.x >> 3;
-    mCommonModel1.mat4x3.t.y = mPos.y >> 3;
-    mCommonModel1.mat4x3.t.z = mPos.z >> 3;
-    mCommonModel2.mat4x3 = mCommonModel1.mat4x3;
+    Matrix4x3_FromRotationY(&mPoly32Model.mat4x3, mAngle.y);
+    mPoly32Model.mat4x3.t.x = mPos.x >> 3;
+    mPoly32Model.mat4x3.t.y = mPos.y >> 3;
+    mPoly32Model.mat4x3.t.z = mPos.z >> 3;
+    mPoly4Model.mat4x3 = mPoly32Model.mat4x3;
     mShadowMat = IDENTITY_MATRIX4X3;
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mPos.y >> 3;
@@ -751,9 +751,9 @@ int daCoin_c::Render()
             return 1;
     }
     if (!(flags & 0x10))
-        mCommonModel1.Render(0);
+        mPoly32Model.Render(0);
     else
-        mCommonModel2.Render(0);
+        mPoly4Model.Render(0);
     return 1;
 }
 
@@ -915,21 +915,21 @@ s32 daCoin_c::InitResources()
 
     type = mCoinType;
     if (type < COIN_BLUE) {
-        if (mCommonModel1.SetFile((BMD_File *)sCoinPoly32ModelFiles[type]->filePtr, 1, 1) == 0) {
+        if (mPoly32Model.SetFile((BMD_File *)sCoinPoly32ModelFiles[type]->filePtr, 1, 1) == 0) {
             return 0;
         }
-        if (mCommonModel2.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) ==
+        if (mPoly4Model.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) ==
             0) {
             return 0;
         }
     } else {
         dExtSimpleModel_c::LoadFile(*sCoinPoly32ModelFiles[type]);
         dExtSimpleModel_c::LoadFile(*sCoinPoly4ModelFiles[mCoinType]);
-        if (mCommonModel1.SetFile((BMD_File *)sCoinPoly32ModelFiles[mCoinType]->filePtr, 1, 1) ==
+        if (mPoly32Model.SetFile((BMD_File *)sCoinPoly32ModelFiles[mCoinType]->filePtr, 1, 1) ==
             0) {
             return 0;
         }
-        if (mCommonModel2.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) ==
+        if (mPoly4Model.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) ==
             0) {
             return 0;
         }

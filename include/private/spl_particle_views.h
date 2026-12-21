@@ -151,8 +151,10 @@ typedef struct ParticleSystem {
     Vector3s basisU;       /* 0x5c -- with basisV, perpendicular to direction */
     Vector3s basisV;       /* 0x62 */
     void *callback;        /* 0x68 */
-    int m6c;               /* 0x6c */
-    int m70;               /* 0x70 */
+    /* 0x6c/0x70 - left to the game; SPLEmitter_Init clears both, last,
+       after callback (pret pokeplatinum's SPLEmitter::userDataPtr / userData) */
+    void *userDataPtr;
+    int userData;
     PolygonIDs polygonIDs; /* 0x74 */
 } ParticleSystem;
 

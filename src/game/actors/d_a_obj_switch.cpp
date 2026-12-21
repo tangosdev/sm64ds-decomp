@@ -11,10 +11,6 @@
 // InitResources installs, and the two registry factories (STAR_SWITCH, then
 // HANSWITCH). They are the highest-address .text, so they sit at the top of
 // the file.
-//
-// leftovers:
-//   - The daStar_c fields at +0x438/+0x440 and unk_49d are unnamed upstream;
-//     the int*/unk_ puns stay until daStar_c.h names them.
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjSwitch_c_AssetId {
     ASSET_OBJ_BOX_SWITCH_BMD = 0x045c,

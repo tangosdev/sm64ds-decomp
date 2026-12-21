@@ -67,7 +67,7 @@ void daBasabasa_c::CheckTouch() {
     flags = mdCcAc_c.hitFlags;
     if (flags & 0x2400) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mFlyAnmModel.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
         mDeathState = 2;
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
@@ -85,14 +85,14 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x40000) {
         mDeathState = 4;
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mFlyAnmModel.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mFlyAnmModel.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
         mDeathState = 3;
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
@@ -100,7 +100,7 @@ void daBasabasa_c::CheckTouch() {
     }
     if (flags & 0x40) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mFlyAnmModel.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
         mDeathState = 2;
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
@@ -196,7 +196,7 @@ int daBasabasa_c::EnterReturn() {
     r = RandomIntInternal(&data_0209e650.value);
     mStateTimer = ((r >> 8) & 0x1f) + 50;
     func_02012694(0xf9, &mCamSpacePos);
-    mAnmModel1.speed = 0x1000;
+    mFlyAnmModel.speed = 0x1000;
     mFlags &= ~1;
     return 1;
 }
@@ -225,8 +225,8 @@ int daBasabasa_c::EnterChase() {
     mIsFlying = 1;
     mFlags = 0x10000003;
     mStateTimer = 100;
-    mAnmModel1.speed = 0x2000;
-    mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+    mFlyAnmModel.speed = 0x2000;
+    mFlyAnmModel.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
     mTargetAngleY = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc;
     return 1;
 }
@@ -251,8 +251,8 @@ int daBasabasa_c::EnterDrop() {
     mVertAccel = -0x1000;
     mTerminalVelocity = -0xa000;
     mIsFlying = 0;
-    mAnmModel2.speed = 0;
-    mAnmModel2.SetAnim((BCA_File *)data_ov065_0211d6a0.filePtr, 0, 0x1000, 0);
+    mWaitAnmModel.speed = 0;
+    mWaitAnmModel.SetAnim((BCA_File *)data_ov065_0211d6a0.filePtr, 0, 0x1000, 0);
     Vector3 vec(mPos.x, mPos.y + 0x64000, mPos.z);
     mStateTimer = 25;
     if (mPos.y == 0x898000)
@@ -281,8 +281,8 @@ int daBasabasa_c::ExecutePerch() {
 int daBasabasa_c::EnterPerch() {
     mFlags = 3;
     mIsFlying = 0;
-    mAnmModel2.speed = 0x1000;
-    mAnmModel2.SetAnim((BCA_File *)data_ov065_0211d6a0.filePtr, 0, 0x1000, 0);
+    mWaitAnmModel.speed = 0x1000;
+    mWaitAnmModel.SetAnim((BCA_File *)data_ov065_0211d6a0.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -300,9 +300,9 @@ void daBasabasa_c::UpdateModelTransform() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     if (mIsFlying == 1) {
-        mAnmModel1.mat4x3 = gScratchMtx;
+        mFlyAnmModel.mat4x3 = gScratchMtx;
     } else {
-        mAnmModel2.mat4x3 = gScratchMtx;
+        mWaitAnmModel.mat4x3 = gScratchMtx;
     }
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x18000) >> 3, mPos.z >> 3);
     mShadowMatrix = gScratchMtx;
@@ -326,9 +326,9 @@ int daBasabasa_c::Render() {
     if (flag != 0)
         return 1;
     if (mIsFlying == 1) {
-        mAnmModel1.Render(0);
+        mFlyAnmModel.Render(0);
     } else {
-        mAnmModel2.Render(0);
+        mWaitAnmModel.Render(0);
     }
     return 1;
 }
@@ -344,7 +344,7 @@ int daBasabasa_c::Behavior() {
         UpdateModelTransform();
         return 1;
     }
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel1, 3) != 0) {
+    if (UpdateKillByInvincibleChar(mWithMeshClsn, mFlyAnmModel, 3) != 0) {
         return 1;
     }
     if (mDeathState != 0) {
@@ -357,8 +357,8 @@ int daBasabasa_c::Behavior() {
         (this->*mCurrentState->execute)();
     if (mCurrentState == &data_ov065_0211d6e0 || mCurrentState == &data_ov065_0211d6f0) {
         /* Three wingbeat frames, one flap sound. */
-        if (mAnmModel1.WillHitFrame(3) != 0 || mAnmModel1.WillHitFrame(0xf) != 0 ||
-            mAnmModel1.WillHitFrame(0x1b) != 0) {
+        if (mFlyAnmModel.WillHitFrame(3) != 0 || mFlyAnmModel.WillHitFrame(0xf) != 0 ||
+            mFlyAnmModel.WillHitFrame(0x1b) != 0) {
             func_02012694(0xe1, &mCamSpacePos);
         }
     }
@@ -390,9 +390,9 @@ int daBasabasa_c::Behavior() {
         }
     }
     if (mIsFlying == 1) {
-        mAnmModel1.Advance();
+        mFlyAnmModel.Advance();
     } else {
-        mAnmModel2.Advance();
+        mWaitAnmModel.Advance();
     }
     return 1;
 }
@@ -400,8 +400,8 @@ int daBasabasa_c::Behavior() {
 /* Both dExtAnmModel_c are loaded here, the other half of the evidence that 0x300
  * and 0x364 are two members. */
 int daBasabasa_c::InitResources() {
-    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(data_ov065_0211d698), 1, -1);
-    mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov065_0211d6a8), 1, -1);
+    mFlyAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov065_0211d698), 1, -1);
+    mWaitAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov065_0211d6a8), 1, -1);
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(data_ov065_0211d690);
     dExtFrameCtrl_c::LoadFile(data_ov065_0211d6a0);
@@ -411,8 +411,8 @@ int daBasabasa_c::InitResources() {
     mPrevAngle.x = -0x8000;
     mAngle.x = mPrevAngle.x;
     mIsFlying = 0;
-    mAnmModel1.speed = 0x1000;
-    mAnmModel2.speed = 0x1000;
+    mFlyAnmModel.speed = 0x1000;
+    mWaitAnmModel.speed = 0x1000;
     mWithMeshClsn.Init(this, 0x28000, 0x1e000, 0, 0);
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

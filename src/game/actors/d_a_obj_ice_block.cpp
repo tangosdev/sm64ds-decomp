@@ -22,8 +22,7 @@
  * Notes:
  * - data_ov002_0210d8d4 is the CLPS block, in ov002 data this TU does not
  *   own.
- * - daStar_c's unk_49f (written when the star is let go) lives on another
- *   class's header, which has not named it yet.
+ * - daStar_c's mInIceBlock is cleared when the star is let go.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -86,7 +85,7 @@ s32 daObjIceBlock_c::Behavior() {
         if (DecIfAbove0_Byte(&mMeltTimer) == 0) {
             dActor_c *star = mContainedActor;
             if (star != 0 && star->actorID == kStarActorID)
-                ((daStar_c *)star)->unk_49f = 0;
+                ((daStar_c *)star)->mInIceBlock = 0;
             MarkForDestruction();
         } else {
             Vector3 pos;
