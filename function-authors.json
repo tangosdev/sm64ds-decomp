@@ -115,7 +115,7 @@
     },
     "arm9:0x02005324": {
       "author": "tangosdev",
-      "name": "_Z13func_02005324Pv"
+      "name": "_ZN9dCamera_c20LookTargetState_InitEv"
     },
     "arm9:0x02005348": {
       "author": "tangosdev",

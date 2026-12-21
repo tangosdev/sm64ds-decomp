@@ -375,13 +375,13 @@ void dScBoot_c::UpdateButtonPalettes() {
     }
 }
 
-/* Absorbed from the retired arm9 helper func_02005324
- * (arm9 0x02005324..0x02005348): pre-talk camera backup plus event-flag
- * setup, returns 1. Defined last because this file emits .text in reverse
- * source order, so the lead body lands at the run's left edge. The camera
- * calls are spelled as the members they are (dCamera_c.h). */
-int func_02005324(void *p) {
-    ((dCamera_c *)p)->SaveCameraStateBeforeTalk();
-    ((dCamera_c *)p)->SetMode(0x19);
+/* Absorbed from the retired arm9 helper at 0x02005324..0x02005348: the
+ * Init of the camera state SetLookTargetState enters (data_0209b0d8, whose
+ * Main is LookTargetState_Main): back the camera up as for a talk and
+ * switch to mode 0x19. Defined last because this file emits .text in
+ * reverse source order, so the lead body lands at the run's left edge. */
+int dCamera_c::LookTargetState_Init() {
+    SaveCameraStateBeforeTalk();
+    SetMode(0x19);
     return 1;
 }

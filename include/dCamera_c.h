@@ -363,6 +363,7 @@ struct dCamera_c : dView_c {
     int GoBehindPlayerState_Main();
     int GoBehindPlayerState_Init();
     int LookTargetState_Main();
+    int LookTargetState_Init();
 };
 
 typedef char Camera_size_must_be_0x1a8[sizeof(struct dCamera_c) == 0x1a8 ? 1 : -1];
