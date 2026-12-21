@@ -311,8 +311,8 @@ data_ov100_021489cc kind:bss addr:0x021489cc
 @156 kind:bss addr:0x02148a04
 @157 kind:bss addr:0x02148a10
 data_ov100_02148a1c kind:bss addr:0x02148a1c
-data_ov100_02148a54 kind:bss addr:0x02148a54
-data_ov100_02148a5c kind:bss addr:0x02148a5c
+gObjPathliftModelFile kind:bss addr:0x02148a54
+gObjPathliftCollisionFile kind:bss addr:0x02148a5c
 @128 kind:bss addr:0x02148a64
 @129 kind:bss addr:0x02148a70
 data_ov100_02148a7c kind:bss addr:0x02148a7c
