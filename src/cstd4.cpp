@@ -4,7 +4,7 @@
  * ahead of this run live in src/engine/cp15/CP154.cpp. */
 /* leftovers: float2str..long2str (0x0206ece0..0x0206fd6c) stay one-function
  * sources. They match under -lang c++, but enrolling them is unresolvable:
- * float2str calls func_01ff9e2c and double2hex calls _deq, both inner
+ * float2str calls _dls and double2hex calls _deq, both inner
  * addresses of the enrolled itcm asm blob func_01ff97d8.o, which exports only
  * its outer symbol. A TU claims one contiguous .text span, so those two walls
  * stop the absorb before round_decimal/longlong2str/long2str as well.
