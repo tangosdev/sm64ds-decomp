@@ -135,11 +135,11 @@
     },
     "arm9:0x02005e28": {
       "author": "tangosdev",
-      "name": "_ZN11dCapEnemy_c13func_02005e28Ev"
+      "name": "_ZN11dCapEnemy_c20IsCapCharacterInPlayEv"
     },
     "arm9:0x02005ed8": {
       "author": "tangosdev",
-      "name": "_ZN11dCapEnemy_c13func_02005ed8Ev"
+      "name": "_ZN11dCapEnemy_c13UnlinkCapIconEv"
     },
     "arm9:0x02005f0c": {
       "author": "tangosdev",
@@ -1851,7 +1851,7 @@
     },
     "arm9:0x02013f28": {
       "author": "tangosdev",
-      "name": "_ZN9FatalSpin13func_02013f28Ev"
+      "name": "_ZN9FatalSpin5EnterEv"
     },
     "arm9:0x02013f4c": {
       "author": "tangosdev",
@@ -2627,7 +2627,7 @@
     },
     "arm9:0x0201787c": {
       "author": "tangosdev",
-      "name": "_ZN13SharedFilePtr13func_0201787cEv"
+      "name": "_ZN13SharedFilePtr13LoadModelFileEv"
     },
     "arm9:0x020178b4": {
       "author": "tangosdev",
@@ -2727,7 +2727,7 @@
     },
     "arm9:0x02017e0c": {
       "author": "tangosdev",
-      "name": "_ZN13SharedFilePtr13func_02017e0cEj"
+      "name": "_ZN13SharedFilePtr4InitEj"
     },
     "arm9:0x02017e34": {
       "author": "tangosdev",
@@ -2883,7 +2883,7 @@
     },
     "arm9:0x02018b64": {
       "author": "andrewboudreau",
-      "name": "func_02018b64"
+      "name": "FS_LoadOverlayImage"
     },
     "arm9:0x02018c00": {
       "author": "tangosdev",
@@ -2915,7 +2915,7 @@
     },
     "arm9:0x02018e68": {
       "author": "tangosdev",
-      "name": "func_02018e68"
+      "name": "HaltOnFileError"
     },
     "arm9:0x02018ea0": {
       "author": "andrewboudreau",
@@ -3111,7 +3111,7 @@
     },
     "arm9:0x0201a03c": {
       "author": "tangosdev",
-      "name": "func_0201a03c"
+      "name": "UserExceptionHandler"
     },
     "arm9:0x0201a054": {
       "author": "tangosdev",
@@ -3527,7 +3527,7 @@
     },
     "arm9:0x0202044c": {
       "author": "tangosdev",
-      "name": "func_0202044c"
+      "name": "SetOamAnimationFrame"
     },
     "arm9:0x0202048c": {
       "author": "andrewboudreau",
@@ -4563,7 +4563,7 @@
     },
     "arm9:0x0202fd2c": {
       "author": "tangosdev",
-      "name": "_Z13func_0202fd2cv"
+      "name": "_Z16ClearKuppaScriptv"
     },
     "arm9:0x0202fd4c": {
       "author": "ruspecial",
@@ -5415,7 +5415,7 @@
     },
     "arm9:0x02037eb0": {
       "author": "tangosdev",
-      "name": "_Z13func_02037eb0P11SurfaceInfo4CLPSP7Vector3"
+      "name": "_Z14SetSurfaceInfoP11SurfaceInfo4CLPSP7Vector3"
     },
     "arm9:0x02037ee4": {
       "author": "tangosdev",
@@ -5503,7 +5503,7 @@
     },
     "arm9:0x020381cc": {
       "author": "tangosdev",
-      "name": "_Z13func_020381ccPviPS_"
+      "name": "_Z12GetCLPSEntryPviPS_"
     },
     "arm9:0x0203821c": {
       "author": "tangosdev",

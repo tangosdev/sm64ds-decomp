@@ -6,7 +6,7 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One contiguous crash-screen/print run, 0x02013f4c..0x020147bc: eight functions, gapless in config/arm9/delinks.txt between FatalSpin::func_02013f28 and func_020147bc. The run shares the crash-state words and the 0x100-byte print buffer at 0x0209cdcc..0x0209cee8.",
+    "One contiguous crash-screen/print run, 0x02013f4c..0x020147bc: eight functions, gapless in config/arm9/delinks.txt between FatalSpin::Enter and func_020147bc. The run shares the crash-state words and the 0x100-byte print buffer at 0x0209cdcc..0x0209cee8.",
     "mwccarm emits deferred bodies in reverse source order; the unmangled C print helpers are first in source and highest in the ROM, while the C++ vblank/input monitor func_02013f4c is last in source and lowest in the ROM.",
     "The C++ bodies keep their configured mangled names; the three print helpers are extern \"C\" because their symbols are unmganged in symbols.txt."
   ],

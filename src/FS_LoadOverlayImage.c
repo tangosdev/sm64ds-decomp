@@ -17,7 +17,7 @@ static inline u32 FS_GetFileImageTop(volatile const FSFile *p_file) {
     return p_file->prop.file.top;
 }
 
-int func_02018b64(FSOverlayInfo *p_ovi) {
+int FS_LoadOverlayImage(FSOverlayInfo *p_ovi) {
     FSFile p_file[1];
     FS_InitFile(p_file);
 

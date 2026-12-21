@@ -3457,7 +3457,7 @@ int func_0203d81c(void) {
 /* Check a file operation's result: nonzero passes (1). Zero sets link
    error bit 0x80 in gLinkStatusFlags and returns whether this is a
    download-play child (MB_IsMultiBootChild), which cannot read the
-   card again; func_02018e68 then sleeps the thread (see myFS_ReadFile.c). */
+   card again; HaltOnFileError then sleeps the thread (see myFS_ReadFile.c). */
 int func_0203d7d4(int arg) {
     if (arg != 0)
         return 1;

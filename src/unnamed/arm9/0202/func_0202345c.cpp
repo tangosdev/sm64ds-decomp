@@ -9,7 +9,7 @@
 
 extern unsigned char data_0209b2fc;
 extern unsigned char gMgSaveDirty;
-extern void func_0202fd2c(void);
+extern void ClearKuppaScript(void);
 extern void Wipe_Reset(void);
 extern void func_02011c8c(void);
 extern "C" {
@@ -48,7 +48,7 @@ dFader_c *gSoftResetFader;
    calls it too. */
 extern "C" void func_02023544(void) {
     gSoftResetPending = 0;
-    func_0202fd2c();
+    ClearKuppaScript();
     data_0209b2fc = 0;
     gMgSaveDirty = 0;
     Wipe_Reset();

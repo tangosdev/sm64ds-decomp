@@ -10,7 +10,7 @@
  * inlines dView_c's vptr store), so the two emit-forcers below pin the
  * out-of-line D1/D0 copies the vtable slots point at.
  *
- * func_0202fd2c (arm9 0x0202fd2c..0x0202fd4c) is absorbed below: it only
+ * ClearKuppaScript (arm9 0x0202fd2c..0x0202fd4c) is absorbed below: it only
  * zeroes the two kuppa-script words. Defined first because this file emits
  * .text in reverse source order, so the tail body lands at the run's right
  * edge.
@@ -30,7 +30,7 @@ void CopyToViewMat(const Matrix4x3 *mat);
 
 int gRunningKuppaScript;
 u8 *gSavedKuppaScript;
-void func_0202fd2c(void)
+void ClearKuppaScript(void)
 {
     gRunningKuppaScript = 0;
     gSavedKuppaScript = 0;

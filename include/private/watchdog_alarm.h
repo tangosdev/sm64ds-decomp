@@ -8,7 +8,7 @@
  *
  * WatchdogAlarmHandler, the alarm handler, re-arms the alarm for what is left of
  * limit since base, and once it is used up enters the fatal-error spin
- * (func_02013f28) unless input bit 0x2000 is held. func_0201a9fc resets base
+ * (FatalSpin::Enter) unless input bit 0x2000 is held. func_0201a9fc resets base
  * to the current tick; long jobs call it between steps. func_0201a96c sets
  * suspended and answers the old value, cancelling the alarm while it is set
  * and re-arming it for limit when it is cleared; func_0201a9ec suspends.

@@ -495,7 +495,7 @@ CLPS_BlockRef &CLPS_BlockRef::operator=(CLPS_Block &block)
    table, or the default entry data_020a0c78 (reset by CLPS::SetDefault) when
    the block is missing or its entries are not 8 bytes. Written first to
    land last in the ROM (reverse emission). */
-void func_020381cc(void *block, int idx, void **out) {
+void GetCLPSEntry(void *block, int idx, void **out) {
     unsigned char *table = *(unsigned char **)block;
     if (table == 0 || *(unsigned short *)(table + 4) != 8) {
         data_020a0c78.SetDefault();
@@ -621,7 +621,7 @@ dBgPc::~dBgPc()
 
 /* Fill a SurfaceInfo from a CLPS entry, passed by value as its two words,
    and a face normal. Opens the dBgPc run. */
-void func_02037eb0(SurfaceInfo *info, CLPS clps, Vector3 *normal) {
+void SetSurfaceInfo(SurfaceInfo *info, CLPS clps, Vector3 *normal) {
     info->clps.w0 = clps.w0;
     info->clps.w1 = clps.w1;
     info->normal.x = normal->x;

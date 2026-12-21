@@ -1402,8 +1402,8 @@ src/_ZN9dCamera_c24GoBehindPlayerState_InitEv.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_02005110.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_02005324.c	WEAK-refs-only	arm9				1		None		-
 src/func_02005348.c	WEAK-refs-only	arm9				1		None		-
-src/func_02005e28.c	WEAK-refs-only	arm9				1		None		-
-src/func_02005ed8.c	PURE-C	arm9				1		None		-
+src/IsCapCharacterInPlay.c	WEAK-refs-only	arm9				1		None		-
+src/UnlinkCapIcon.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0200/func_020072c4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_020073a0.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0200/func_02007484.c	WEAK-refs-only	arm9				1		None		-
@@ -1549,7 +1549,7 @@ src/unnamed/arm9/0201/func_02013a88.c	WEAK-refs-only	arm9				1		None		-
 src/func_02013c84.c	WEAK-refs-only	arm9				1		None		-
 src/func_02013e64.c	PURE-C	arm9				1		None		-
 src/func_02013edc.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02013f28.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0201/Enter.c	PURE-C	arm9				1		None		-
 src/func_02013f4c.c	WEAK-refs-only	arm9				1		None		-
 src/nds_vprintf.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_020147bc.c	PURE-C	arm9				1		None		-
@@ -1571,7 +1571,7 @@ src/func_02016b24.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02016e70.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_02017060.c	WEAK-refs-only	arm9				1		None		-
 src/func_02017278.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201787c.c	WEAK-refs-only	arm9				1		None		-
+src/unnamed/arm9/0201/LoadModelFile.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_020178b4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_020178cc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_020179b4.c	WEAK-refs-only	arm9				1		None		-
@@ -1583,7 +1583,7 @@ src/unnamed/arm9/0201/func_02017acc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02017ae4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02017b4c.c	PURE-C	arm9				1		None		-
 src/func_02017c24.c	WEAK-refs-only	arm9				1		None		-
-src/func_02017e0c.c	PURE-C	arm9				1		None		-
+src/Init.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02017e34.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02017e48.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02017e60.c	PURE-C	arm9				1		None		-
@@ -1610,7 +1610,7 @@ src/unnamed/arm9/0201/func_02018a24.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018a40.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018aa4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018ac4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018b64.c	PURE-C	arm9				1		None		-
+src/FS_LoadOverlayImage.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018c00.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018cbc.c	PURE-C	arm9				1		None		-
 src/myFS_ReadFile.c	PURE-C	arm9				1		None		-
@@ -1618,7 +1618,7 @@ src/unnamed/arm9/0201/func_02018d98.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018dc4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e00.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018e3c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018e68.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0201/HaltOnFileError.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018ec0.cpp	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018efc.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019018.c	PURE-C	arm9				1		None		-
@@ -1644,7 +1644,7 @@ src/unnamed/arm9/0201/func_02019f10.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019f64.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02019ff4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a028.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a03c.c	PURE-C	arm9				1		None		-
+src/UserExceptionHandler.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a054.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a1bc.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a244.c	WEAK-refs-only	arm9				1		None		-
@@ -1711,7 +1711,7 @@ src/SetLocalPlayerReady.c	PURE-C	arm9				1		None		-
 src/IsPlayerReady.c	PURE-C	arm9				1		None		-
 src/ClearPlayerWarp.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202043c.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202044c.c	PURE-C	arm9				1		None		-
+src/SetOamAnimationFrame.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02020768.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02020820.c	PURE-C	arm9				1		None		-
 src/func_02021a04.c	PURE-C	arm9				1		None		-
@@ -1771,7 +1771,7 @@ src/func_0202f3a4.c	PURE-C	arm9				1		None		-
 src/func_0202f58c.c	PURE-C	arm9				1		None		-
 src/func_0202fb30.c	WEAK-refs-only	arm9				1		None		-
 src/func_0202fc40.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_0202fd2c.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0202/ClearKuppaScript.c	PURE-C	arm9				1		None		-
 src/Quaternion_Multiply.c	PURE-C					0		None		NONMATCHING-draft;not-in-delinks
 src/unnamed/arm9/0203/func_02030500.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0203/func_02030790.c	WEAK-refs-only	arm9				1		None		-
@@ -1904,7 +1904,7 @@ src/unnamed/arm9/0203/func_02037e68.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_02037e84.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0203/func_02037e90.c	PURE-C	arm9				1		None		-
 src/func_02037e9c.c	PURE-C	arm9				1		None		-
-src/func_02037eb0.c	PURE-C	arm9				1		None		-
+src/SetSurfaceInfo.c	PURE-C	arm9				1		None		-
 src/func_02037ee4.c	PURE-C	arm9				1		None		-
 src/func_02037ee8.c	PURE-C	arm9				1		None		-
 src/func_02037eec.c	PURE-C	arm9				1		None		-
@@ -1920,7 +1920,7 @@ src/func_02037fec.c	PURE-C	arm9				1		None		-
 src/func_020380c0.c	PURE-C	arm9				1		None		-
 src/func_02038114.c	P2-vtable-only	arm9	dBgPi	dBgPi	vtable dBgPi slot 1 @0x2038114	1		False		no-header:dBgPi
 src/func_0203819c.c	PURE-C	arm9				1		None		-
-src/func_020381cc.c	PURE-C	arm9				1		None		-
+src/GetCLPSEntry.c	PURE-C	arm9				1		None		-
 src/func_0203821c.c	PURE-C	arm9				1		None		-
 src/func_02038224.c	PURE-C	arm9				1		None		-
 src/func_02038228.c	PURE-C	arm9				1		None		-

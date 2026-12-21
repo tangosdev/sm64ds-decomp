@@ -37,13 +37,13 @@ static inline int OS_DisableIrq(void) {
     return prep;
 }
 
-/* Absorbed from the retired arm9 helper func_02013f28
+/* Absorbed from the retired arm9 helper FatalSpin::Enter
  * (arm9 0x02013f28..0x02013f4c): fatal-error spin, IME off then call the
  * next entry forever. Defined first because this file emits in reverse
  * source order, so the tail body lands at the run's right edge. */
 #include "FatalSpin.h"
 
-void FatalSpin::func_02013f28() {
+void FatalSpin::Enter() {
     (void)OS_DisableIrq();
     for (;;)
         func_02013f4c();

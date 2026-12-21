@@ -119,7 +119,7 @@
       "ordinal": 13
     },
     {
-      "symbol": "_Z13func_02037eb0P11SurfaceInfo4CLPSP7Vector3",
+      "symbol": "_Z14SetSurfaceInfoP11SurfaceInfo4CLPSP7Vector3",
       "address": "0x02037eb0",
       "size": "0x00000034",
       "legacy_source": "src/engine/collision/dBgPc.cpp",
@@ -273,7 +273,7 @@
       "ordinal": 35
     },
     {
-      "symbol": "_Z13func_020381ccPviPS_",
+      "symbol": "_Z12GetCLPSEntryPviPS_",
       "address": "0x020381cc",
       "size": "0x00000050",
       "legacy_source": "src/engine/collision/dBgPi.cpp",

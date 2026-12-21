@@ -15,7 +15,7 @@
  * gives an empty body over a base: push {r4, lr} / mov r4, r0 / bl <base> /
  * mov r0, r4 -- the constructor returns `this` and enters the base's C2, the
  * destructor enters its D2. The file ID rides in r1 untouched down to
- * func_02017e0c. mwcc emits all four variants of each; the ones the cartridge
+ * SharedFilePtr::Init. mwcc emits all four variants of each; the ones the cartridge
  * does not carry are deadstripped compiler output in the manifest.
  *
  * Layout: +0x0 u16 fileID, +0x2 u8 numRefs, +0x4 void *filePtr, as
@@ -60,7 +60,7 @@ int myFS_ReadFile(void *a, void *b, int c);
 unsigned int TrimModelFile(void *file);
 
 SharedFilePtr::SharedFilePtr(unsigned int id) {
-    func_02017e0c(id);
+    Init(id);
 }
 
 /* Publishes the file ID, like every entry point; freeing is Release's job. */
@@ -70,7 +70,7 @@ SharedFilePtr::~SharedFilePtr() {
 
 /* Stamps a fresh handle: no file, no holders, and the FAT file ID that
    func_02018a24 resolves from the overlay-0 file ID. */
-void SharedFilePtr::func_02017e0c(unsigned int id) {
+void SharedFilePtr::Init(unsigned int id) {
     filePtr = 0;
     numRefs = 0;
     fileID = func_02018a24(id);
@@ -279,7 +279,7 @@ ModelFileB::~ModelFileB() {}
 
 /* A BMD LoadFile that rebases the file but, unlike dExtSimpleModel_c::LoadFile, neither
    registers it in the common model data array nor trims its allocation. */
-void *SharedFilePtr::func_0201787c() {
+void *SharedFilePtr::LoadModelFile() {
     BMD_File *loaded;
     LoadFile();
     loaded = (BMD_File *)filePtr;

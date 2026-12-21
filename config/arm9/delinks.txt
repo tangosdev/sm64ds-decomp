@@ -256,7 +256,7 @@ src/FS_LoadOverlay.c:
     complete
     .text start:0x02018ad0 end:0x02018b64
 
-src/unnamed/arm9/0201/func_02018b64.c:
+src/FS_LoadOverlayImage.c:
     complete
     .text start:0x02018b64 end:0x02018c00
 
@@ -315,7 +315,7 @@ src/unnamed/arm9/0201/func_02019dfc.cpp:
 src/unnamed/arm9/0201/func_02019f10.cpp:
     complete
     .text start:0x02019f10 end:0x0201a03c
-src/unnamed/arm9/0201/func_0201a03c.cpp:
+src/UserExceptionHandler.cpp:
     complete
     .text start:0x0201a03c end:0x0201a054
 
@@ -431,7 +431,7 @@ src/unnamed/arm9/0202/func_0202043c.cpp:
     .init start:0x02074e80 end:0x02074e84
     .ctor start:0x02086b84 end:0x02086b88
 
-src/unnamed/arm9/0202/func_0202044c.c:
+src/SetOamAnimationFrame.c:
     complete
     .text start:0x0202044c end:0x0202048c
 

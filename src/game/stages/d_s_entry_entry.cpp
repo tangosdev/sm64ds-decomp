@@ -357,7 +357,7 @@ int EntryMesh::Init(const Vector3 *pos, int angleY) {
     mGridDim[1] = 20;
     mNumVertices = mGridDim[0] * mGridDim[1];
     mVertices = (EntryMeshVertex *)::operator new[](mNumVertices * sizeof(EntryMeshVertex));
-    LoadTexture((BMD_File *)EntryMeshTextureFile.func_0201787c());
+    LoadTexture((BMD_File *)EntryMeshTextureFile.LoadModelFile());
     EntryMeshTextureFile.Release();
     mState = EntryMeshHandlers;
     (this->*(*mState))();

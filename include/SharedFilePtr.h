@@ -17,7 +17,7 @@ struct dExtModel_c;
  * produce _ZN13SharedFilePtr7ReleaseEv the ordinary way.
  *
  * The layout comes from the class's own translation unit, src/SharedFilePtr.cpp:
- * every member defined there reads it. func_02017e0c stores the FAT file ID with a
+ * every member defined there reads it. SharedFilePtr::Init stores the FAT file ID with a
  * halfword store and clears the reference count with a byte store; Load caches the
  * buffer in the word at +4; LoadFile counts holders in the byte at +2; Release frees
  * the buffer when that count reaches zero. Eight bytes, word-aligned.
@@ -51,10 +51,10 @@ struct SharedFilePtr {
        so this changes no symbol. */
     void *Load();
     /* Address-named. */
-    void func_02017e0c(unsigned int);
+    void Init(unsigned int);
     void Unload();
     int func_020179b4(dExtModel_c *, int);
-    void *func_0201787c();
+    void *LoadModelFile();
 };
 
 typedef char SharedFilePtr_size_must_be_0x8[sizeof(SharedFilePtr) == 0x8 ? 1 : -1];
@@ -107,7 +107,7 @@ struct TexSeqFile : SharedFilePtr {
 };
 
 /* A BMD file read for its textures and rebased through
-   SharedFilePtr::func_0201787c: C1 0x020178cc, D1 0x020178b4. */
+   SharedFilePtr::LoadModelFile: C1 0x020178cc, D1 0x020178b4. */
 struct ModelFileB : ModelFile {
     ModelFileB(unsigned int);
     ~ModelFileB();
