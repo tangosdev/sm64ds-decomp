@@ -12752,7 +12752,7 @@
     "src/unnamed/arm9/0204/func_0204da4c.c",
     "src/unnamed/arm9/0204/func_0204dab4.c",
     "src/unnamed/arm9/0204/func_0204dc84.c",
-    "src/unnamed/arm9/0204/func_0204dcc0.c",
+    "src/unnamed/arm9/0204/DefaultTrackProjection.c",
     "src/_ZN18NestedHeapIterator8PreviousEP13HeapAllocator.cpp",
     "src/_ZN18NestedHeapIterator4NextEP13HeapAllocator.cpp",
     "src/_ZN18NestedHeapIterator6RemoveEP13HeapAllocator.cpp",

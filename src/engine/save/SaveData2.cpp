@@ -3,13 +3,13 @@
  * 0x02042804..0x02042fe4. SaveData::SaveDataToCart writes a block with an
  * 8-byte magic and a 16-bit rolling checksum to a primary and a mirror copy;
  * SaveData::ReadDataFromCart reads one back with the same checks, falling
- * back to the mirror. func_02042f68 sets the backup device up and stores the
+ * back to the mirror. InitCartBackup sets the backup device up and stores the
  * magic both of them use. mwccarm emits .text in reverse source order, so
  * the definitions below run ROM-descending; the roster reads ROM-ascending.
  *
  *   ReadDataFromCart 0x02042804
  *   SaveDataToCart   0x02042c3c
- *   func_02042f68    0x02042f68
+ *   InitCartBackup    0x02042f68
  */
 #include "types.h"
 #include "decl_common.h"
@@ -33,7 +33,7 @@ void CARD_IdentifyBackup(int type);
    zero-padded). Nothing else in arm9 or the overlays touches it. */
 u8 data_020a4b40[8];
 
-/* func_02042f68(type, magic) at 0x02042f68 -- the cart I/O pair's setup.
+/* InitCartBackup(type, magic) at 0x02042f68 -- the cart I/O pair's setup.
  *
  * NitroSDK CARD_Init, then CARD_IdentifyBackup(type), then keep `magic` up to
  * its NUL or 8 bytes, zero-padded, in data_020a4b40: the 8-byte magic
@@ -44,7 +44,7 @@ u8 data_020a4b40[8];
  * (func_0203da3c), the mode InitLink gives a download-play child, but
  * never does at that call site: data_020a0f04 is still 0 then.
  */
-void func_02042f68(int type, unsigned char *magic) {
+void InitCartBackup(int type, unsigned char *magic) {
     int i;
     unsigned char *d;
     if (func_0203da3c() == 2)

@@ -210,7 +210,7 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
 }
 
 /* The projection func_0204dab4 runs for each tracked particle in place of
- * its default func_0204dcc0: the record's 2D point and its 20.12 scale. */
+ * its default DefaultTrackProjection: the record's 2D point and its 20.12 scale. */
 extern "C" void func_02022260(int *position, short *screenX, short *screenY, int *scale) {
     *screenX = position[0] >> 9;
     *screenY = position[1] >> 9;

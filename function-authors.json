@@ -6847,67 +6847,67 @@
     },
     "arm9:0x0203f604": {
       "author": "tangosdev",
-      "name": "func_0203f604"
+      "name": "Wireless_WfsAlloc"
     },
     "arm9:0x0203f644": {
       "author": "ruspecial",
-      "name": "func_0203f644"
+      "name": "Wireless_OnWfsState"
     },
     "arm9:0x0203f650": {
       "author": "tangosdev",
-      "name": "func_0203f650"
+      "name": "ChannelMeasure_Report"
     },
     "arm9:0x0203f6a4": {
       "author": "tangosdev",
-      "name": "func_0203f6a4"
+      "name": "ChannelMeasure_SetState"
     },
     "arm9:0x0203f6b4": {
       "author": "tangosdev",
-      "name": "func_0203f6b4"
+      "name": "ChannelMeasure_EndWm"
     },
     "arm9:0x0203f6e8": {
       "author": "tangosdev",
-      "name": "func_0203f6e8"
+      "name": "ChannelMeasure_Finish"
     },
     "arm9:0x0203f714": {
       "author": "tangosdev",
-      "name": "_ZN24WMMeasureChannelCallback13func_0203f714Ev"
+      "name": "_ZN24WMMeasureChannelCallback10OnMeasuredEv"
     },
     "arm9:0x0203f818": {
       "author": "tangosdev",
-      "name": "func_0203f818"
+      "name": "ChannelMeasure_MeasureNext"
     },
     "arm9:0x0203f8a4": {
       "author": "tangosdev",
-      "name": "func_0203f8a4"
+      "name": "ChannelMeasure_Begin"
     },
     "arm9:0x0203f920": {
       "author": "tangosdev",
-      "name": "func_0203f920"
+      "name": "ChannelMeasure_WmCallback"
     },
     "arm9:0x0203f9d4": {
       "author": "tangosdev",
-      "name": "func_0203f9d4"
+      "name": "ChannelMeasure_Start"
     },
     "arm9:0x0203fa50": {
       "author": "tangosdev",
-      "name": "func_0203fa50"
+      "name": "Wireless_StartDataSharing"
     },
     "arm9:0x0203faa8": {
       "author": "tangosdev",
-      "name": "func_0203faa8"
+      "name": "Wireless_StartMP"
     },
     "arm9:0x0203fb5c": {
       "author": "tangosdev",
-      "name": "func_0203fb5c"
+      "name": "Wireless_StartConnect"
     },
     "arm9:0x0203fb98": {
       "author": "tangosdev",
-      "name": "func_0203fb98"
+      "name": "Wireless_StartParent"
     },
     "arm9:0x0203fbc4": {
       "author": "tangosdev",
-      "name": "func_0203fbc4"
+      "name": "Wireless_SetParentParameter"
     },
     "arm9:0x0203fbfc": {
       "author": "tangosdev",
@@ -6915,107 +6915,107 @@
     },
     "arm9:0x0203fc38": {
       "author": "tangosdev",
-      "name": "func_0203fc38"
+      "name": "Wireless_SetIndCallback"
     },
     "arm9:0x0203fc74": {
       "author": "tangosdev",
-      "name": "func_0203fc74"
+      "name": "Wireless_PowerOff"
     },
     "arm9:0x0203fcb0": {
       "author": "tangosdev",
-      "name": "func_0203fcb0"
+      "name": "Wireless_PowerOn"
     },
     "arm9:0x0203fcec": {
       "author": "tangosdev",
-      "name": "func_0203fcec"
+      "name": "Wireless_Disable"
     },
     "arm9:0x0203fd28": {
       "author": "tangosdev",
-      "name": "func_0203fd28"
+      "name": "Wireless_Enable"
     },
     "arm9:0x0203fd64": {
       "author": "tangosdev",
-      "name": "func_0203fd64"
+      "name": "Wireless_SetEntry"
     },
     "arm9:0x0203fdac": {
       "author": "tangosdev",
-      "name": "func_0203fdac"
+      "name": "Wireless_OnStartMP"
     },
     "arm9:0x0203fec4": {
       "author": "tangosdev",
-      "name": "func_0203fec4"
+      "name": "Wireless_OnStartConnect"
     },
     "arm9:0x02040014": {
       "author": "tangosdev",
-      "name": "func_02040014"
+      "name": "Wireless_OnStartParent"
     },
     "arm9:0x020401e8": {
       "author": "andrewboudreau",
-      "name": "func_020401e8"
+      "name": "Wireless_OnSetParentParameter"
     },
     "arm9:0x020402a0": {
       "author": "tangosdev",
-      "name": "func_020402a0"
+      "name": "Wireless_OnReset"
     },
     "arm9:0x02040384": {
       "author": "tangosdev",
-      "name": "func_02040384"
+      "name": "Wireless_OnIndication"
     },
     "arm9:0x02040388": {
       "author": "tangosdev",
-      "name": "func_02040388"
+      "name": "Wireless_OnPowerOff"
     },
     "arm9:0x02040408": {
       "author": "tangosdev",
-      "name": "func_02040408"
+      "name": "Wireless_OnPowerOn"
     },
     "arm9:0x02040504": {
       "author": "tangosdev",
-      "name": "func_02040504"
+      "name": "Wireless_OnDisable"
     },
     "arm9:0x020405b4": {
       "author": "tangosdev",
-      "name": "func_020405b4"
+      "name": "Wireless_OnEnable"
     },
     "arm9:0x02040634": {
       "author": "tangosdev",
-      "name": "func_02040634"
+      "name": "Wireless_OnSetEntry"
     },
     "arm9:0x02040638": {
       "author": "tangosdev",
-      "name": "func_02040638"
+      "name": "Wireless_InitParentParam"
     },
     "arm9:0x0204068c": {
       "author": "ruspecial",
-      "name": "func_0204068c"
+      "name": "Wireless_GetSharedData"
     },
     "arm9:0x020406b4": {
       "author": "tangosdev",
-      "name": "func_020406b4"
+      "name": "Wireless_StepDataSharing"
     },
     "arm9:0x02040704": {
       "author": "tangosdev",
-      "name": "func_02040704"
+      "name": "Wireless_GetAid"
     },
     "arm9:0x02040714": {
       "author": "tangosdev",
-      "name": "func_02040714"
+      "name": "Wireless_GetStatus"
     },
     "arm9:0x02040724": {
       "author": "tangosdev",
-      "name": "func_02040724"
+      "name": "Wireless_Stop"
     },
     "arm9:0x02040790": {
       "author": "tangosdev",
-      "name": "func_02040790"
+      "name": "Wireless_ConnectAsChild"
     },
     "arm9:0x02040820": {
       "author": "tangosdev",
-      "name": "func_02040820"
+      "name": "Wireless_ConnectAsParent"
     },
     "arm9:0x020408b0": {
       "author": "mitchellcairns",
-      "name": "func_020408b0"
+      "name": "Wireless_Init"
     },
     "arm9:0x02040a5c": {
       "author": "tangosdev",
@@ -7039,7 +7039,7 @@
     },
     "arm9:0x02040c34": {
       "author": "aitddlabs",
-      "name": "func_02040c34"
+      "name": "WFS_Init"
     },
     "arm9:0x02040f30": {
       "author": "tangosdev",
@@ -7167,7 +7167,7 @@
     },
     "arm9:0x02042784": {
       "author": "tangosdev",
-      "name": "func_02042784"
+      "name": "GetMicroseconds"
     },
     "arm9:0x020427c4": {
       "author": "tangosdev",
@@ -7175,7 +7175,7 @@
     },
     "arm9:0x020427f8": {
       "author": "ruspecial",
-      "name": "func_020427f8"
+      "name": "InitTimer"
     },
     "arm9:0x02042804": {
       "author": "tangosdev",
@@ -7187,7 +7187,7 @@
     },
     "arm9:0x02042f68": {
       "author": "tangosdev",
-      "name": "_Z13func_02042f68iPh"
+      "name": "_Z14InitCartBackupiPh"
     },
     "arm9:0x02042fe4": {
       "author": "ruspecial",
@@ -7971,7 +7971,7 @@
     },
     "arm9:0x0204dcc0": {
       "author": "tangosdev",
-      "name": "func_0204dcc0"
+      "name": "DefaultTrackProjection"
     },
     "arm9:0x0204dcfc": {
       "author": "tangosdev",

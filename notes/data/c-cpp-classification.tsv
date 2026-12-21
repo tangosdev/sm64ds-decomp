@@ -2150,7 +2150,7 @@ src/unnamed/arm9/0204/func_0204d9f0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204da4c.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204dab4.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0204/func_0204dc84.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0204/func_0204dcc0.c	PURE-C	arm9				1		None		-
+src/unnamed/arm9/0204/DefaultTrackProjection.c	PURE-C	arm9				1		None		-
 src/func_0204ebb8.c	WEAK-refs-only	arm9				1		None		-
 src/func_0204eda4.c	PURE-C	arm9				1		None		-
 src/func_0204ede8.c	PURE-C	arm9				1		None		-

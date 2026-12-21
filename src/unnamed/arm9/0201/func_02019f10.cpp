@@ -8,8 +8,8 @@
 
 #define FALSE 0
 
-extern "C" int func_02040714(void);
-extern "C" void func_02040724(void);
+extern "C" int Wireless_GetStatus(void);
+extern "C" void Wireless_Stop(void);
 extern "C" void WaitForVBlank(void);
 extern unsigned char data_0209d4e4;
 
@@ -35,12 +35,12 @@ void CardPulledOutThread(void *arg) {
     }
     PMi_SendLEDPatternCommand(PM_LED_PATTERN_BLINK_HIGH);
     PMi_SetLED(PM_LED_ON);
-    r = func_02040714();
+    r = Wireless_GetStatus();
     if (r != 0 && r != 1) {
         do {
-            func_02040724();
+            Wireless_Stop();
             WaitForVBlank();
-            r = func_02040714();
+            r = Wireless_GetStatus();
             if (r == 0)
                 break;
         } while (r != 1);
