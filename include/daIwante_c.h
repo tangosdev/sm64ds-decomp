@@ -59,7 +59,7 @@ struct EyerokState;
 struct daIwante_c : dBgActor_c {
     dCcAcPos_c mdCcAcPos_c;                                 /* 0x320 */
     dExtBlendAnmModel_c mBlendAnmModel;                     /* 0x360 */
-    dExtSimpleModel_c mModel2;                              /* 0x3d0 */
+    dExtSimpleModel_c mDummyModel;                          /* 0x3d0 -- iwante_dummy.bmd */
     dExtShadowModel_c mShadowModel;                         /* 0x420 */
     dExtAnmTexPat_c mTextureSequence;                       /* 0x448 */
     /* Drop-shadow matrix passed to DropShadowRadHeight. */

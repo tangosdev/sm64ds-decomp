@@ -2,7 +2,7 @@
 /* daDpLift_c: DP_LIFT (actor 88), a dBgActor_c. It idles until mHadClsn
  * is set, shakes, sinks through ten markers spaced 0x1cc000 apart, and
  * settles at Y 0x80000 with a second short shake. Render draws mModel
- * and one mModel2 copy per marker not yet passed.
+ * and one mMarkerModel copy per marker not yet passed.
  *
  * Nine functions, ov025 .text 0x021120e4..0x02112654: six methods, then
  * OnStoodOn / StoodOnCallback, the mesh-collider callback pair that sets
@@ -57,9 +57,9 @@ s32 daDpLift_c::CleanupResources() {
 s32 daDpLift_c::Render() {
     mModel.Render(0);
     for (int i = mNextMarker; i < 10; i++) {
-        Matrix4x3_FromTranslation(&mModel2.mat4x3, mMarkerPositions[i].x >> 3,
+        Matrix4x3_FromTranslation(&mMarkerModel.mat4x3, mMarkerPositions[i].x >> 3,
                                   mMarkerPositions[i].y >> 3, mMarkerPositions[i].z >> 3);
-        mModel2.Render(0);
+        mMarkerModel.Render(0);
     }
     return 1;
 }
@@ -119,7 +119,7 @@ s32 daDpLift_c::Behavior() {
 
 s32 daDpLift_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gDpLiftModelFile), 1, -1);
-    mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0), 1, -1);
+    mMarkerModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0), 1, -1);
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gDpLiftCollisionFile);

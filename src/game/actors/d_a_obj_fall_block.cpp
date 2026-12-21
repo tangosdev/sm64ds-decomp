@@ -105,7 +105,7 @@ void daObjFallBlock_c::LinkGroup() {
     mGroupLinked = 1;
 }
 
-/* unk_440 is daStar_c's state index into data_ov002_021109d8.
+/* mState is daStar_c's state index into data_ov002_021109d8.
    Slot 4 is StateIdle. Reaching it clears mSuppressed so
    this FL_KUZURE block renders and runs. A missing star destroys it. */
 void daObjFallBlock_c::PollLinkedStar() {
@@ -114,17 +114,17 @@ void daObjFallBlock_c::PollLinkedStar() {
         MarkForDestruction();
         return;
     }
-    if (static_cast<daStar_c *>(a)->unk_440 == 4)
+    if (static_cast<daStar_c *>(a)->mState == 4)
         mSuppressed = 0;
 }
 
-/* STAR whose unk_49d equals param1's low nibble. AddStarMarker passes
+/* STAR whose mStarID equals param1's low nibble. AddStarMarker passes
    that byte to IsStarCollectedInCurLevel, so it is the star index. */
 void daObjFallBlock_c::FindLinkedStar() {
     dActor_c *star;
     star = dActor_c::FindWithActorID(ACTOR_STAR, 0);
     while (star) {
-        if (static_cast<daStar_c *>(star)->unk_49d == (param1 & 0xf)) {
+        if (static_cast<daStar_c *>(star)->mStarID == (param1 & 0xf)) {
             mLinkedStarID = star->uniqueID;
         }
         star = dActor_c::FindWithActorID(ACTOR_STAR, star);

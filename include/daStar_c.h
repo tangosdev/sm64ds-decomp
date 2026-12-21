@@ -87,7 +87,7 @@ struct daStar_c : dEnemyBase_c {
         FLAG_NO_SPIN = 0x0001,
         /* Render, the drop shadow and the touch volume all need it; InitResources disables the touch volume while clear */
         FLAG_VISIBLE = 0x0002,
-        /* Render draws mAnmModel2 (the translucent star) instead of mAnmModel1;
+        /* Render draws mTransparentAnmModel (the translucent star) instead of mAnmModel;
            AddStarMarker turns marker type 2 into 3 */
         FLAG_COLLECTED_MODEL = 0x0004,
         FLAG_NO_PICKUP = 0x0008,  /* STATE_BOUNCE skips the pickup test (CheckPickup) while set */
@@ -132,8 +132,8 @@ struct daStar_c : dEnemyBase_c {
 
     dCcAcPos_c    mdCc_c;         /* 0x110 -- the touch volume: radius 100.0, height 150.0 */
     dBgCh_Actr                 mWithMeshClsn;         /* 0x150 */
-    dExtAnmModel_c mAnmModel1;                        /* 0x30c -- the normal star */
-    dExtAnmModel_c mAnmModel2; /* 0x370 -- the translucent "already collected" star */
+    dExtAnmModel_c mAnmModel;                         /* 0x30c -- the normal star */
+    dExtAnmModel_c mTransparentAnmModel; /* 0x370 -- the translucent "already collected" star */
     dExtShadowModel_c                  mShadowModel;          /* 0x3d4 */
 
     Matrix4x3 mShadowMtx; /* 0x3fc */
