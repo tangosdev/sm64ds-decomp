@@ -96,13 +96,13 @@
   ],
   "data": [
     {
-      "symbol": "data_ov007_02103254",
+      "symbol": "sFreeHook",
       "address": "0x2103254",
       "size": "0x4",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_ov007_02103258",
+      "symbol": "sAllocHook",
       "address": "0x2103258",
       "size": "0x4",
       "binding": "STB_GLOBAL"
@@ -110,7 +110,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov007_02104c14",
+      "symbol": "sMaxAllocSizeHook",
       "address": "0x02104c14",
       "size": "0x4",
       "binding": "STB_GLOBAL",

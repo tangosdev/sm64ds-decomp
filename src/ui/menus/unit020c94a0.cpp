@@ -52,10 +52,10 @@ enum MessageSectionTag {
     MESSAGE_FLOW_INDEX = 0x464c4931
 };
 
-char *data_ov007_02104c18;        /* INF1 entries */
-MessageInfo *data_ov007_02104c1c; /* INF1 header */
-MessageBank *data_ov007_02104c20; /* the bound bank */
-char *data_ov007_02104c24;        /* DAT1 payload */
+char *sMessageEntries;     /* INF1 entries */
+MessageInfo *sMessageInfo; /* INF1 header */
+MessageBank *sMessageBank; /* the bound bank */
+char *sMessageText;        /* DAT1 payload */
 
 /* Every section but INF1 and DAT1 is skipped. name is the bank's
  * diagnostic name (MenuText_Init loads it into r2); retail never reads
@@ -63,18 +63,18 @@ char *data_ov007_02104c24;        /* DAT1 payload */
 void MessageBank_Bind(int unused, MessageBank *bank, const char *name) {
     u32 sectionIndex;
     char *section = (char *)bank;
-    data_ov007_02104c20 = bank;
+    sMessageBank = bank;
     section += 0x20;
     for (sectionIndex = 0; sectionIndex < bank->sectionCount; sectionIndex++) {
         switch (((MessageSection *)section)->tag) {
         case MESSAGE_INFO:
-            data_ov007_02104c1c = (MessageInfo *)section;
-            data_ov007_02104c18 = section + 0x10;
+            sMessageInfo = (MessageInfo *)section;
+            sMessageEntries = section + 0x10;
             break;
         case MESSAGE_FLOW:
             break;
         case MESSAGE_DATA:
-            data_ov007_02104c24 = section + 8;
+            sMessageText = section + 8;
             break;
         case MESSAGE_STRINGS:
             break;
@@ -86,17 +86,17 @@ void MessageBank_Bind(int unused, MessageBank *bank, const char *name) {
 }
 
 void MessageBank_Unbind(void) {
-    data_ov007_02104c20 = 0;
-    data_ov007_02104c1c = 0;
-    data_ov007_02104c18 = 0;
-    data_ov007_02104c24 = 0;
+    sMessageBank = 0;
+    sMessageInfo = 0;
+    sMessageEntries = 0;
+    sMessageText = 0;
 }
 
 /* Each INF1 entry starts with the message's offset into DAT1. The index is
  * narrowed to 16 bits before the multiply; the first argument is unused but
  * every caller passes it. */
 int MessageBank_GetText(int unused, unsigned int messageIndex) {
-    unsigned short entryStrideBits = data_ov007_02104c1c->entryStrideBits;
+    unsigned short entryStrideBits = sMessageInfo->entryStrideBits;
     unsigned int entryBitOffset = entryStrideBits * (messageIndex & 0xffff);
-    return (int)(data_ov007_02104c24 + *(int *)(data_ov007_02104c18 + (entryBitOffset >> 3)));
+    return (int)(sMessageText + *(int *)(sMessageEntries + (entryBitOffset >> 3)));
 }

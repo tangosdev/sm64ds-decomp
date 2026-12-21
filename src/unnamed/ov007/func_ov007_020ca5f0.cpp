@@ -11,15 +11,15 @@
  * left, which is the z, y, x load order the ROM shows for the translate. */
 
 extern "C" void Texture_BindPalette(Ov007Texture *tex);
-extern void func_ov007_020caeac(VecFx32 *vtx, Vector3_16 *nrm, s32 *tu, s32 *tv, s32 w, s32 h,
-                                s32 u0, s32 v0, s32 du, s32 dv, s32 su, s32 sv, s32 shift);
+extern void DrawGridTexturedStrips(VecFx32 *vtx, Vector3_16 *nrm, s32 *tu, s32 *tv, s32 w, s32 h,
+                                   s32 u0, s32 v0, s32 du, s32 dv, s32 su, s32 sv, s32 shift);
 extern void DrawGridTriangles(VecFx32 *vtx, Vector3_16 *nrm, s32 w, s32 h, s32 shift);
 
 /* Draws the mesh (sMeshScene[0]) with one of its materials
  * ([1] or [2]): sets the material's light colours, texture and polygon
  * attributes, translates by pos and scales z by scaleZ, then emits the
  * grid. With smooth set it is drawn textured with the per-point normals
- * (func_ov007_020caeac), otherwise flat with the face normals clamped to
+ * (DrawGridTexturedStrips), otherwise flat with the face normals clamped to
  * 0xfff (DrawGridTriangles). */
 extern "C" void func_ov007_020ca5f0(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
                                     int scaleZ, int smooth) {
@@ -49,8 +49,8 @@ extern "C" void func_ov007_020ca5f0(Ov007Mesh *mesh, Ov007MeshMaterial *mat, Vec
         int dv = FX_DivS32(th * mat->tilesT, cellRows);
         int shiftS = FX_MUL(mesh->cellWidth, mat->warpS);
         int shiftT = FX_MUL(mesh->cellHeight, mat->warpT);
-        func_ov007_020caeac(mesh->verts, mesh->vertexNormals, mesh->texOffsetS, mesh->texOffsetT,
-                            cellCols, cellRows, mat->texS, mat->texT, du, dv, shiftS, shiftT, 6);
+        DrawGridTexturedStrips(mesh->verts, mesh->vertexNormals, mesh->texOffsetS, mesh->texOffsetT,
+                               cellCols, cellRows, mat->texS, mat->texT, du, dv, shiftS, shiftT, 6);
     } else {
         int i;
         for (i = 0; i < cellRows * cellCols * 2; i++) {
