@@ -122,7 +122,7 @@
       "evidence": "file handle constructed by this TU's static initializer"
     },
     {
-      "symbol": "data_ov002_0210d9f0",
+      "symbol": "gObjKokutenModelFile",
       "address": "0x0210d9f0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1652,7 +1652,7 @@
       "source": "0x0210092c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210d9f0",
+      "symbol": "gObjKokutenModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210d9f0"

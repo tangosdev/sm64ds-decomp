@@ -99,7 +99,7 @@ typedef void (daIbl_c::*IblKindHandler)();
 /* This TU's statics, in the order the retail initializer (0x021474e8)
  * builds them: the ball's model handle (d_a_btfly.cpp also reads it,
  * through an extern), then one handler per kind. */
-ModelFile data_ov100_02148668(0x9c00);
+ModelFile gIronBallModelFile(0x9c00);
 
 IblKindHandler gIblKindHandlers[5] = {
     &daIbl_c::SpawnerBehavior, &daIbl_c::FreeRollBehavior, &daIbl_c::PathBehavior,
@@ -660,7 +660,7 @@ int daIbl_c::CleanupResources()
         (dispenser->mLiveBalls)--;
     }
 
-    data_ov100_02148668.Release();
+    gIronBallModelFile.Release();
     return 1;
 }
 
@@ -703,7 +703,7 @@ int daIbl_c::InitResources()
     int kind;
     int d;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov100_02148668), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIronBallModelFile), 1, -1);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     mVertAccel = -0x4000;

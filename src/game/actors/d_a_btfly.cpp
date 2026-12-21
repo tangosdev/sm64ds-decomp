@@ -71,7 +71,7 @@ extern "C" {
  * BCA, the still-model BMD, and the animated-model BMD. Cleanup Release. */
 extern ModelFile gOneUpMushroomModelFile;
 extern AnimFile gButterflyFlyAnimationFile;
-extern ModelFile data_ov100_02148668;
+extern ModelFile gIronBallModelFile;
 extern ModelFile gButterflyModelFile;
 extern ButterflyState sBtflyStateTable[];
 
@@ -367,7 +367,7 @@ int daBtfly_c::CleanupResources()
     gButterflyModelFile.Release();
     gButterflyFlyAnimationFile.Release();
     gOneUpMushroomModelFile.Release();
-    data_ov100_02148668.Release();
+    gIronBallModelFile.Release();
     return 1;
 }
 
@@ -433,7 +433,7 @@ int daBtfly_c::InitResources()
 {
     dExtSimpleModel_c::LoadFile(gOneUpMushroomModelFile);
     dExtFrameCtrl_c::LoadFile(gButterflyFlyAnimationFile);
-    dExtSimpleModel_c::LoadFile(data_ov100_02148668);
+    dExtSimpleModel_c::LoadFile(gIronBallModelFile);
     BMD_File *bmd = dExtSimpleModel_c::LoadFile(gButterflyModelFile);
 
     if (mAnmModel.SetFile(bmd, 1, 1) == 0)
@@ -441,7 +441,7 @@ int daBtfly_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)gButterflyFlyAnimationFile.filePtr, 0, 0x1000, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    if (mIronBallModel.SetFile((BMD_File *)data_ov100_02148668.filePtr, 1, 1) == 0)
+    if (mIronBallModel.SetFile((BMD_File *)gIronBallModelFile.filePtr, 1, 1) == 0)
         return 0;
     if (mIronBallShadowModel.InitCylinder() == 0)
         return 0;

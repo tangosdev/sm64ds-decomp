@@ -209,14 +209,14 @@ static inline int IsActorID(dActor_c *actor, int id) {
    animation to dExtFrameCtrl_c::LoadFile and the collision one to
    dBgW_Kc::LoadFile. */
 /* -------------------------------------------------------------------------- */
-ModelFile data_ov102_0214e800(0x800e);                   /* ITEM/VS BMD */
+ModelFile gObjHatenaYBoxModelFile(0x800e);                   /* ITEM/VS BMD */
 ModelFile gHatenaBoxModelFile(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
 ModelFile gHatenaKaraboxModelFile(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
 ModelFile gObjCapBoxMModelFile(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
 ModelFile gObjCapBoxLModelFile(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
 ModelFile gObjCapBoxWModelFile(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
 AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
-ClsnFile data_ov102_0214e7d0(0x800d);                    /* KCL */
+ClsnFile gHatenaBoxCollisionFile(0x800d);                    /* KCL */
 
 /* The initializer copies native member-pointer constants into the tables
    below. Their complete .data contribution is 0x0214e258..0x0214e3a8. */
@@ -306,7 +306,7 @@ int daObjHatenaBlock_c::InitResources()
         break;
     case 1:   /* ITEM_BLOCK */
     case 2:   /* VS_ITEM_BLOCK */
-        modelFile = dExtSimpleModel_c::LoadFile(data_ov102_0214e800);
+        modelFile = dExtSimpleModel_c::LoadFile(gObjHatenaYBoxModelFile);
         break;
     case 3:   /* CAP_BLOCK_M */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxMModelFile);
@@ -336,7 +336,7 @@ int daObjHatenaBlock_c::InitResources()
     UpdateMeshCollider();
     mShadowMat = mModel.mat4x3;
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov102_0214e7d0);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gHatenaBoxCollisionFile);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov002_0210d954);
     }
     mHomePosY = mPos.y;
@@ -506,7 +506,7 @@ int daObjHatenaBlock_c::CleanupResources()
         break;
     case 1:   /* ITEM_BLOCK */
     case 2:   /* VS_ITEM_BLOCK */
-        data_ov102_0214e800.Release();
+        gObjHatenaYBoxModelFile.Release();
         break;
     case 3:   /* CAP_BLOCK_M */
         gObjCapBoxMModelFile.Release();
@@ -523,7 +523,7 @@ int daObjHatenaBlock_c::CleanupResources()
         data_ov002_0210d9c0.Release();
         gBombheiModelFile.Release();
     }
-    data_ov102_0214e7d0.Release();
+    gHatenaBoxCollisionFile.Release();
     return 1;
 }
 

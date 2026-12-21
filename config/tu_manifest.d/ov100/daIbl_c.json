@@ -217,7 +217,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov100_02148668",
+      "symbol": "gIronBallModelFile",
       "address": "0x02148668",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -644,7 +644,7 @@
       "source": "0x02147580",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148668",
+      "symbol": "gIronBallModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148668"

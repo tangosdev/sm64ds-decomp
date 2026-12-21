@@ -225,7 +225,7 @@ gButterflyModelFile kind:bss addr:0x02148608
 @926 kind:bss addr:0x02148610
 @927 kind:bss addr:0x0214861c
 sBtflyStateTable kind:bss addr:0x02148628
-data_ov100_02148668 kind:bss addr:0x02148668
+gIronBallModelFile kind:bss addr:0x02148668
 data_ov100_02148670 kind:bss addr:0x02148670
 gIblKindHandlers kind:bss addr:0x0214867c
 data_ov100_021486a4 kind:bss addr:0x021486a4

@@ -54,7 +54,7 @@ struct PathLiftState {
 struct BMD_File;
 
 /* The shared lift model file. */
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gObjKokutenModelFile;
 
 /* ROM symbols with no header of their own. */
 extern "C" {
@@ -313,7 +313,7 @@ void dPathLiftActor_c::BaseBehavior()
 void dPathLiftActor_c::BaseInitResources()
 {
     for (int i = 0; i < 3; i++)
-        mModels[i].SetFile((BMD_File *)data_ov002_0210d9f0.filePtr, 1, -1);
+        mModels[i].SetFile((BMD_File *)gObjKokutenModelFile.filePtr, 1, -1);
 
     mPath.FromID(param1 & 0xff);
     if (Param08ModeIs1Or2()) SetState(0);

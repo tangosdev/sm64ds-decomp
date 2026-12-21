@@ -594,7 +594,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov102_0214e7d0",
+      "symbol": "gHatenaBoxCollisionFile",
       "address": "0x0214e7d0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -636,7 +636,7 @@
       "evidence": "the block resource handle constructed with file ID 0x464"
     },
     {
-      "symbol": "data_ov102_0214e800",
+      "symbol": "gObjHatenaYBoxModelFile",
       "address": "0x0214e800",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1575,7 +1575,7 @@
       "source": "0x0214dd50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e800",
+      "symbol": "gObjHatenaYBoxModelFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e800"
@@ -1735,7 +1735,7 @@
       "source": "0x0214ddac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov102_0214e7d0",
+      "symbol": "gHatenaBoxCollisionFile",
       "addend": 0,
       "target_module": "ov102",
       "target_address": "0x0214e7d0"

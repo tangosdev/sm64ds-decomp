@@ -37,7 +37,7 @@ extern CLPS_Block data_ov002_0210d7d4;
 extern signed char gCurrentSublevel;
 extern unsigned char gGameMode;
 
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gObjKokutenModelFile;
 
 extern ModelFile gObjPathliftModelFile;
 extern ClsnFile gObjPathliftCollisionFile;
@@ -52,7 +52,7 @@ extern "C" SpawnInfo<daObjPathLift_c> g_profile_PATH_LIFT = {
 
 int daObjPathLift_c::InitResources() {
     Vector3 pos;
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0);
+    dExtSimpleModel_c::LoadFile(gObjKokutenModelFile);
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gObjPathliftModelFile), 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelMatrix();
@@ -125,7 +125,7 @@ int daObjPathLift_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov002_0210d9f0.Release();
+    gObjKokutenModelFile.Release();
     gObjPathliftModelFile.Release();
     gObjPathliftCollisionFile.Release();
     return 1;

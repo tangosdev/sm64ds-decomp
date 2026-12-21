@@ -224,13 +224,13 @@ gKiIwaCollisionFile kind:bss addr:0x0214e738
 @892 kind:bss addr:0x0214e7ac
 @595 kind:bss addr:0x0214e7b8
 @596 kind:bss addr:0x0214e7c4
-data_ov102_0214e7d0 kind:bss addr:0x0214e7d0
+gHatenaBoxCollisionFile kind:bss addr:0x0214e7d0
 gObjCapBoxLModelFile kind:bss addr:0x0214e7d8
 gObjCapBoxWModelFile kind:bss addr:0x0214e7e0
 gHatenaBoxModelFile kind:bss addr:0x0214e7e8
 gObjCapBoxMModelFile kind:bss addr:0x0214e7f0
 gHatenaKaraboxAnimationFile kind:bss addr:0x0214e7f8
-data_ov102_0214e800 kind:bss addr:0x0214e800
+gObjHatenaYBoxModelFile kind:bss addr:0x0214e800
 gHatenaKaraboxModelFile kind:bss addr:0x0214e808
 @115 kind:bss addr:0x0214e810
 @116 kind:bss addr:0x0214e81c
