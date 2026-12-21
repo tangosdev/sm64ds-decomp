@@ -189,7 +189,7 @@ int daPgMthr_c::StateStandEnter() {
     mTextureSequence.SetFile(*(BTP_File *)gPenguinWait1TextureSequenceFile.filePtr, 0, 0x1000, 0);
     mHorzSpeed = 0;
     mPlayer = 0;
-    unk_37c = 0;
+    mStateId = 0;
     return 1;
 }
 
@@ -225,7 +225,7 @@ int daPgMthr_c::StateTalkEnter() {
     mAnmModel.speed = 0x1000;
     mTalkStep = 0;
     mTalkTimer = 60;
-    unk_37c = 1;
+    mStateId = 1;
     return 1;
 }
 
@@ -292,7 +292,7 @@ int daPgMthr_c::StateFollowEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mTextureSequence.SetFile(*(BTP_File *)gPenguinAngryTextureSequenceFile.filePtr, 0, 0x1000, 0);
-    unk_37c = 2;
+    mStateId = 2;
     return 1;
 }
 

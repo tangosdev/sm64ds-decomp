@@ -28,7 +28,7 @@
 #include "dBgActor_c.h"
 
 struct daDpLift_c : dBgActor_c {
-    dExtSimpleModel_c mModel2; /* 0x320 */
+    dExtSimpleModel_c mMarkerModel; /* 0x320 -- drawn at each mMarkerPositions entry */
     Vector3 mBasePos;          /* 0x370 */
     /* Ten points, the n-th 0x1cc000 below the lift's spawn position (n = 1..10). */
     Vector3 mMarkerPositions[10]; /* 0x37c */

@@ -552,7 +552,7 @@ int daKpa_c::Render()
     mTextureSequence.Advance();
     mTextureSequence.Update(mAnmModel.data);
     /* dExtAnmModel_c's slot-5 Render(const VecFx32 *) takes the scale vector;
-     * daKpa2Bg_c::Render makes the same call on its mModel2. */
+     * daKpa2Bg_c::Render makes the same call on its mStageModel. */
     mAnmModel.Render(&mScale);
     return 1;
 }

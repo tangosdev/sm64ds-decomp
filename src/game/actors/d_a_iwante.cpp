@@ -2161,7 +2161,7 @@ void daIwante_c::UpdateCollisionMatrix() {
 }
 
 /* Refresh the model matrices. The matrix is a translation of mPos >> 3 rotated
- * by mAngle.x/.y/.z and is stored in mModel2 (the body) or mBlendAnmModel (a hand).
+ * by mAngle.x/.y/.z and is stored in mDummyModel (the body) or mBlendAnmModel (a hand).
  * A hand above its rest height also gets a drop shadow: a matrix at mPos.x
  * +0x64000 (+100.0; -100.0 for hand 1), mPos.y - 0x8000 (8.0 lower), mPos.z +
  * 0xa0000 (160.0), each >> 3, passed to dActor_c::DropShadowRadHeight with
@@ -2172,7 +2172,7 @@ void daIwante_c::UpdateModelMatrices() {
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     if (mPartIdx == PART_MAIN)
-        mModel2.mat4x3 = gScratchMtx;
+        mDummyModel.mat4x3 = gScratchMtx;
     else
         mBlendAnmModel.mat4x3 = gScratchMtx;
     if (mPartIdx == PART_MAIN)
@@ -2229,13 +2229,13 @@ int daIwante_c::CleanupResources() {
  * override exists only to occupy the slot. */
 void daIwante_c::OnPendingDestroy() {}
 
-/* Body: draws mModel2, only during PHASE_DORMANT. Hands: not drawn during
+/* Body: draws mDummyModel, only during PHASE_DORMANT. Hands: not drawn during
  * PHASE_DORMANT; afterwards the texture pattern is updated from the model data
  * and mBlendAnmModel is drawn. */
 int daIwante_c::Render() {
     if (mPartIdx == PART_MAIN) {
         if (data_ov066_0211ae04 == PHASE_DORMANT) {
-            mModel2.Render(0);
+            mDummyModel.Render(0);
         }
         return 1;
     }
@@ -2399,7 +2399,7 @@ int daIwante_c::InitResources() {
 
     switch (mPartIdx) {
     case 0:
-        mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov066_0211ae6c), 1, -1);
+        mDummyModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov066_0211ae6c), 1, -1);
         dExtSimpleModel_c::LoadFile(data_ov066_0211ae4c);
         dExtSimpleModel_c::LoadFile(data_ov066_0211aeb4);
         dExtAnmTexPat_c::LoadFile(data_ov066_0211aebc);

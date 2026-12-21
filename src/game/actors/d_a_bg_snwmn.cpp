@@ -58,9 +58,9 @@ s32 daBgSnwmn_c::InitResources() {
     }
 
     model = dExtSimpleModel_c::LoadFile(gdaBgSnwmnBigSnowmanHeadModelFile);
-    mModel1.SetFile((BMD_File *)model, 1, 1);
+    mHeadModel.SetFile((BMD_File *)model, 1, 1);
     model = dExtSimpleModel_c::LoadFile(gdaBgSnwmnBigSnowmanBodyModelFile);
-    mModel2.SetFile((BMD_File *)model, 1, 1);
+    mBodyModel.SetFile((BMD_File *)model, 1, 1);
 
     dExtAnmTexPat_c::LoadFile(gdaBgSnwmnBigSnowmanSmileTextureSequenceFile);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gdaBgSnwmnBigSnowmanHeadModelFile.filePtr,
@@ -102,9 +102,9 @@ s32 daBgSnwmn_c::Behavior() {
 }
 
 s32 daBgSnwmn_c::Render() {
-    mTexSeq.Update(mModel1.data);
-    mModel1.Render(&mScale);
-    mModel2.Render(&mScale);
+    mTexSeq.Update(mHeadModel.data);
+    mHeadModel.Render(&mScale);
+    mBodyModel.Render(&mScale);
     return 1;
 }
 
@@ -118,17 +118,17 @@ s32 daBgSnwmn_c::CleanupResources() {
 }
 
 void daBgSnwmn_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationY(&mModel1.mat4x3, mAngle.y);
-    mModel1.mat4x3.t.x = mPos.x >> 3;
-    mModel1.mat4x3.t.y = (mPos.y + 0x13b000) >> 3;
-    mModel1.mat4x3.t.z = mPos.z >> 3;
+    Matrix4x3_FromRotationY(&mHeadModel.mat4x3, mAngle.y);
+    mHeadModel.mat4x3.t.x = mPos.x >> 3;
+    mHeadModel.mat4x3.t.y = (mPos.y + 0x13b000) >> 3;
+    mHeadModel.mat4x3.t.z = mPos.z >> 3;
 
-    Matrix4x3_FromRotationY(&mModel2.mat4x3, mAngle.y);
-    mModel2.mat4x3.t.x = mPos.x >> 3;
-    mModel2.mat4x3.t.y = mPos.y >> 3;
-    mModel2.mat4x3.t.z = mPos.z >> 3;
+    Matrix4x3_FromRotationY(&mBodyModel.mat4x3, mAngle.y);
+    mBodyModel.mat4x3.t.x = mPos.x >> 3;
+    mBodyModel.mat4x3.t.y = mPos.y >> 3;
+    mBodyModel.mat4x3.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadow, mModel2.mat4x3, 0xe6000, 0x12c000, 15);
+    DropShadowRadHeight(mShadow, mBodyModel.mat4x3, 0xe6000, 0x12c000, 15);
 }
 
 ModelFile gdaBgSnwmnBigSnowmanBodyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);

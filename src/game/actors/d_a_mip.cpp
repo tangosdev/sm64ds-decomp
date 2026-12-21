@@ -516,7 +516,7 @@ int daMip_c::StateCaughtMain()
         {
             dActor_c *spawned = dActor_c::Spawn(0xe5, mRabbitId, pos7, &mAngle, mAreaId, -1);
             if (spawned != 0)
-                ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
+                ((daObj_Mip_Key_c *)spawned)->mSpawnerID = uniqueID;
         }
         func_02012790(0xa);
         mTalkState = 0;
@@ -538,7 +538,7 @@ int daMip_c::StateCaughtMain()
             {
                 dActor_c *spawned = dActor_c::Spawn(0xe5, param, posR, 0, mAreaId, -1);
                 if (spawned != 0)
-                    ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
+                    ((daObj_Mip_Key_c *)spawned)->mSpawnerID = uniqueID;
             }
             func_02012790(0xa);
             mTalkState = 0;

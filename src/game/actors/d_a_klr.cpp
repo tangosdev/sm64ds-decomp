@@ -63,7 +63,7 @@ s32 daKlr_c::InitResources() {
     dExtSimpleModel_c::LoadFile(data_ov079_021282f0);
     if (mModel.SetFile((BMD_File *)data_ov079_02128300.filePtr, 1, -1) == 0)
         return 0;
-    if (mModel2.SetFile((BMD_File *)data_ov079_021282f0.filePtr, 1, -1) == 0)
+    if (mFaceModel.SetFile((BMD_File *)data_ov079_021282f0.filePtr, 1, -1) == 0)
         return 0;
     if (mShadow.InitCylinder() == 0)
         return 0;
@@ -146,7 +146,7 @@ s32 daKlr_c::Behavior() {
 
 s32 daKlr_c::Render() {
     mModel.Render(0);
-    mModel2.Render(0);
+    mFaceModel.Render(0);
     return 1;
 }
 
@@ -234,7 +234,7 @@ void daKlr_c::UpdateModelAndShadow() {
     mModel.mat4x3.t.z = mPos.z >> 3;
     /* One 0x30-byte block copy. Matrix4x3's own assignment goes member by
        member through Vector3 and comes out 0x18 bytes longer. */
-    mModel2.mat4x3 = mModel.mat4x3;
+    mFaceModel.mat4x3 = mModel.mat4x3;
     DropShadowRadHeight(mShadow, mModel.mat4x3, 0x50000, 0x50000, 15);
 }
 
