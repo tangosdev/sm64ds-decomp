@@ -50,9 +50,9 @@ typedef struct Ov007Work {
     struct Ov007Light *lights[2]; /* 0x038 */
     /* func_ov007_020bce70 requests palette n on it and blends over its stateTicks */
     struct Ov007MenuState *paletteState; /* 0x040 */
-    /* func_ov007_020b69c4 allocates them with func_ov007_020c946c and chains
+    /* func_ov007_020b69c4 allocates them with PaletteBuf_Create and chains
      * them; func_ov007_020bce70 blends palettes through them;
-     * func_ov007_020b65e0 releases them with func_ov007_020c9460 */
+     * func_ov007_020b65e0 releases them with PaletteBuf_Destroy */
     struct Ov007PaletteBuf *paletteBufs[3]; /* 0x044 */
     /* Touch_Create's 0x44-byte touch-panel record, updated by
      * Touch_Update */
@@ -68,7 +68,7 @@ typedef struct Ov007Work {
     int recordBoardAlt; /* 0x060 */
     /* bound as tweens[i]->out (func_ov007_020b6a84) */
     int tweenOut[2];              /* 0x064 */
-    struct Ov007Tween *tweens[2]; /* 0x06c: func_ov007_020c908c */
+    struct Ov007Tween *tweens[2]; /* 0x06c: Tween_Create */
     struct Ov007Display *display; /* 0x074: func_ov007_020b7594's record */
     /* func_ov007_020b697c builds them from the BMD textures */
     void *textures[11]; /* 0x078 */

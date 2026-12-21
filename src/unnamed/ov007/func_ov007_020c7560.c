@@ -1,7 +1,7 @@
 #include "Ov007Spring.h"
 
-extern void func_ov007_020c7d60(Ov007Link *link, int stiffness, int damping);
-extern void func_ov007_020c7c60(Ov007Link *link, int stiffness, int damping);
+extern void Link_ApplyLengthSpring(Ov007Link *link, int stiffness, int damping);
+extern void Link_ApplyOffsetSpring(Ov007Link *link, int stiffness, int damping);
 extern void func_ov007_020c7b2c(Ov007Link *link, int stiffness, int damping);
 extern void func_ov007_020c7a84(Ov007Link *link, int stiffness, int damping);
 
@@ -19,11 +19,11 @@ void func_ov007_020c7560(Ov007PointList *list, int stiffness, int damping) {
     switch (list->springMode) {
     case 0:
         for (i = 0; i < n; i++)
-            func_ov007_020c7d60(list->links[i], stiffness, damping);
+            Link_ApplyLengthSpring(list->links[i], stiffness, damping);
         break;
     case 1:
         for (i = 0; i < n; i++)
-            func_ov007_020c7c60(list->links[i], stiffness, damping);
+            Link_ApplyOffsetSpring(list->links[i], stiffness, damping);
         break;
     case 2:
         for (i = 0; i < n; i++)

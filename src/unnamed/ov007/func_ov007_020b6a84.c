@@ -7,7 +7,7 @@ extern struct Ov007Camera *Camera_Create(void);
 extern struct Ov007Light *func_ov007_020c241c(int id);
 extern struct Ov007Touch *Touch_Create(void);
 extern struct Ov007Pad *Pad_Create(void);
-extern struct Ov007Tween *func_ov007_020c908c(s32 *out);
+extern struct Ov007Tween *Tween_Create(s32 *out);
 extern void OS_GetOwnerInfo(unsigned char *dst);
 
 void func_ov007_020b6a84(void) {
@@ -24,8 +24,8 @@ void func_ov007_020b6a84(void) {
     gMenuWork->touch = Touch_Create();
 
     gMenuWork->pad = Pad_Create();
-    gMenuWork->tweens[0] = func_ov007_020c908c(&gMenuWork->tweenOut[0]);
-    gMenuWork->tweens[1] = func_ov007_020c908c(&gMenuWork->tweenOut[1]);
+    gMenuWork->tweens[0] = Tween_Create(&gMenuWork->tweenOut[0]);
+    gMenuWork->tweens[1] = Tween_Create(&gMenuWork->tweenOut[1]);
 
     gMenuWork->settings = func_ov007_020c3df4(0, sizeof(Ov007Settings));
 

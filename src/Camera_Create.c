@@ -1,17 +1,17 @@
 #include "Ov007Camera.h"
 #include "Ov007MenuMem.h"
 
-extern Ov007VecTween *func_ov007_020c8f64(VecFx32 *out);
-extern Ov007Tween *func_ov007_020c908c(s32 *out);
+extern Ov007VecTween *VecTween_Create(VecFx32 *out);
+extern Ov007Tween *Tween_Create(s32 *out);
 extern void Camera_Reset(Ov007Camera *cam);
 
 /* Allocates a camera, binds each of its three tweens to the field it drives
  * and resets it (Camera_Reset). */
 Ov007Camera *Camera_Create(void) {
     Ov007Camera *cam = func_ov007_020c3df4(0, sizeof(Ov007Camera));
-    cam->eyeTween = func_ov007_020c8f64(&cam->eye);
-    cam->targetTween = func_ov007_020c8f64(&cam->target);
-    cam->distanceTween = func_ov007_020c908c(&cam->distance);
+    cam->eyeTween = VecTween_Create(&cam->eye);
+    cam->targetTween = VecTween_Create(&cam->target);
+    cam->distanceTween = Tween_Create(&cam->distance);
     Camera_Reset(cam);
     return cam;
 }

@@ -3,13 +3,13 @@
 
 /* The per-record frees; the long-branch veneers (OamList_Destroy,
  * BgList_Destroy, Transition_Destroy, func_ov007_020c3544,
- * func_ov007_020c338c, BgLayer_Destroy) all tail-call the menu's free
+ * Palette_Destroy, BgLayer_Destroy) all tail-call the menu's free
  * hook, func_ov007_020c3d1c. */
 extern void OamList_Destroy(void *p);
 extern void BgList_Destroy(void *p);
 extern void Transition_Destroy(void *p);
 extern void func_ov007_020c3544(void *p);
-extern void func_ov007_020c338c(void *p);
+extern void Palette_Destroy(void *p);
 extern void SpriteBank_Destroy(void *p);
 extern void OamNode_Destroy(Ov007OamNode *node);
 extern void BgLayer_Destroy(void *p);
@@ -48,7 +48,7 @@ void Display_Destroy(Ov007Display *d) {
         arr = (void **)d->palettes;
         for (i = 0; i < d->paletteCount; i++)
             if (arr[i])
-                func_ov007_020c338c(arr[i]);
+                Palette_Destroy(arr[i]);
         func_ov007_020c3d1c(arr);
     }
 

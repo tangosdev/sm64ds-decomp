@@ -9,14 +9,14 @@
 /* The 0x4c-byte scene record PickerScene_Create allocates into
  * sPickerScene. */
 typedef struct Ov007PickerScene {
-    Ov007Picker *picker; /* 0x00: func_ov007_020c690c; freed by func_ov007_020c6684 */
+    Ov007Picker *picker; /* 0x00: Picker_Create; freed by Picker_Destroy */
     /* 0x04: func_ov007_020c9388; [0] runs the scene, [1] the display, [2]
      * and [3] the picker's animations */
     Ov007MenuState *states[4];
-    /* 0x14: func_ov007_020c5db0's point total over the stroke and every
+    /* 0x14: Picker_GetPointTotal's point total over the stroke and every
      * group; PickerScene_UpdateIntro divides the drawn progress by it */
     int totalPoints;
-    /* 0x18, medium confidence: func_ov007_020c5d5c's sum of each group's
+    /* 0x18, medium confidence: Picker_GetTotalProgress's sum of each group's
      * last progress threshold, i.e. the drawing's whole stroke time */
     int totalStrokeTime;
     /* 0x1c: which six-int row of data_ov007_020d7b80 PickerScene_UpdatePicker
@@ -33,7 +33,7 @@ typedef struct Ov007PickerScene {
     /* 0x30: set while the board waits for a fresh tap; the next fresh press
      * clears it and resets the picker (PickerScene_UpdateDrawing) */
     int awaitingTap;
-    /* 0x34: Q12 frames since the stroke began; func_ov007_020c65bc stores
+    /* 0x34: Q12 frames since the stroke began; Picker_AddPoint stores
      * it >> 12 as the new point's progress threshold */
     int strokeTime;
     /* 0x38, medium confidence: the frames a replay of the drawing takes;
@@ -41,7 +41,7 @@ typedef struct Ov007PickerScene {
      * PickerScene_Create clears it */
     int replayFrames;
     s32 tweenOut[2];       /* 0x3c: bound as tweens[i]->out */
-    Ov007Tween *tweens[2]; /* 0x44: func_ov007_020c908c */
+    Ov007Tween *tweens[2]; /* 0x44: Tween_Create */
 } Ov007PickerScene;
 
 typedef char Ov007PickerScene_size_must_be_0x4c[sizeof(Ov007PickerScene) == 0x4c ? 1 : -1];

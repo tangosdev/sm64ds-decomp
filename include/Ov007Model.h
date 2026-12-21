@@ -13,32 +13,32 @@ struct BCA_File;
 struct BTA_File;
 struct BTP_File;
 
-/* The 0x1c-byte animation player func_ov007_020c92ac allocates,
- * func_ov007_020c9268 resets, func_ov007_020c9214 starts and
- * func_ov007_020c9110 ticks. */
+/* The 0x1c-byte animation player AnimPlayer_Create allocates,
+ * AnimPlayer_Init resets, AnimPlayer_Start starts and
+ * AnimPlayer_Update ticks. */
 typedef struct Ov007AnimPlayer {
-    /* 0x00: 0 playing; 1 held (func_ov007_020c9110 leaves the frame alone);
-     * func_ov007_020c9110 sets 2 when a one-shot ends */
+    /* 0x00: 0 playing; 1 held (AnimPlayer_Update leaves the frame alone);
+     * AnimPlayer_Update sets 2 when a one-shot ends */
     s32 state;
-    /* 0x04: what func_ov007_020c9110 does at either end: 0 stops (state 2),
+    /* 0x04: what AnimPlayer_Update does at either end: 0 stops (state 2),
      * 1 wraps to the other end, 2 negates speed and plays back */
     s32 loopMode;
-    /* 0x08: bit 0, set by func_ov007_020c9214: func_ov007_020c9110 skips
+    /* 0x08: bit 0, set by AnimPlayer_Start: AnimPlayer_Update skips
      * one advance and clears it, so the start frame is shown once */
     s32 flags;
     /* 0x0c: index into the owner's animation table; -1 none. volatile:
      * func_ov007_020b0a20 re-reads it for each of its three tests, and
      * without it mwccarm caches the load and the function is 8 bytes short. */
     volatile s16 anim;
-    /* 0x0e: func_ov007_020c9214 moves the old anim here before it installs
+    /* 0x0e: AnimPlayer_Start moves the old anim here before it installs
      * the new one; no reader */
     s16 prevAnim;
-    u16 frame;      /* 0x10: the whole frame func_ov007_020c9110 last reached */
+    u16 frame;      /* 0x10: the whole frame AnimPlayer_Update last reached */
     u16 frameCount; /* 0x12 */
-    /* 0x14: Q12 frame position; func_ov007_020c9110 adds speed to it and
+    /* 0x14: Q12 frame position; AnimPlayer_Update adds speed to it and
      * clamps it to 0 .. (frameCount - 1) << 12 */
     s32 framePos;
-    s32 speed; /* 0x18: Q12 frames per tick; func_ov007_020c9214's callers pass 0x1000 */
+    s32 speed; /* 0x18: Q12 frames per tick; AnimPlayer_Start's callers pass 0x1000 */
 } Ov007AnimPlayer;
 
 /* The 0xa0-byte model record func_ov007_020bc6d4 allocates and

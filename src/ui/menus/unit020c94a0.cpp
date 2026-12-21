@@ -14,7 +14,7 @@
  *
  * Edges: the bss block 0x02104c18..0x02104c28 is referenced by these three
  * functions and nothing else in the overlay. Neither neighbour,
- * func_ov007_020c946c before or func_ov007_020c95fc after, touches it.
+ * PaletteBuf_Create before or func_ov007_020c95fc after, touches it.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written

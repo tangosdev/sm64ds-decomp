@@ -1,0 +1,34 @@
+#include "types.h"
+#include "Ov007StrokePath.h"
+#include "Ov007Picker.h"
+#include "Ov007Camera.h"
+
+extern int StrokePath_AddPoint(Ov007StrokePath *path, int x, int y, int minLen, int maxLen,
+                               int minTurn);
+extern void func_ov007_020bfe4c(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+
+/* Appends screen point (x, y), in pixels, to the stroke being drawn. When
+ * StrokePath_AddPoint takes it, the point gets `progress` as its progress
+ * threshold and is unprojected through the camera, at the camera's
+ * distance, into pathPoints. Returns 1 if the point was added, 0 if it was
+ * refused and 2 once maxPoints is reached. */
+int Picker_AddPoint(Ov007Picker *p, int x, int y, int progress) {
+    int ret = 0;
+    Ov007StrokePath *path = p->path;
+    if (p->totalPoints < p->maxPoints) {
+        int last = path->pointCount - 1;
+        Ov007PickerParams *params = p->params;
+        if (StrokePath_AddPoint(path, x << 12, y << 12, params->minLen, params->maxLen,
+                                params->minTurn) != 0) {
+            int idx = last + 1;
+            path->progressThresholds[idx] = progress;
+            p->totalPoints++;
+            func_ov007_020bfe4c(p->camera, path->xCoords[idx], path->yCoords[idx],
+                                -p->camera->distance, &p->pathPoints[idx]);
+            ret = 1;
+        }
+    } else {
+        ret = 2;
+    }
+    return ret;
+}

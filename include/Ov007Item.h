@@ -92,7 +92,7 @@ typedef struct Ov007ItemView {
     struct Ov007Sprite *sprite;    /* 0x04: func_ov007_020c44e4 */
     s32 pad_08;                    /* 0x08: cleared by func_ov007_020b4c04; no reader found */
     s32 slideT;                    /* 0x0c: slideTween output, 0..0x1000 */
-    struct Ov007Tween *slideTween; /* 0x10: func_ov007_020c908c, bound to slideT */
+    struct Ov007Tween *slideTween; /* 0x10: Tween_Create, bound to slideT */
     s16 slideFromX;                /* 0x14 */
     s16 slideFromY;                /* 0x16 */
     s16 slideToX;                  /* 0x18 */
