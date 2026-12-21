@@ -15,8 +15,16 @@
 /* Kept (#821 r75): byte-identical as C too, but its 11 Ov007Texture member calls need C++. */
 
 /* The lights' source points: lights[0] per menu, lights[1] in menu 0. */
-extern "C" VecFx32 data_ov007_020d7c34[];
-extern "C" VecFx32 data_ov007_020d7c28;
+extern "C" const VecFx32 data_ov007_020d7c28 = {
+    0xf000,
+    (fx32)0xffff0000,
+    (fx32)0xffffb000,
+};
+extern "C" const VecFx32 data_ov007_020d7c34[3] = {
+    {(fx32)0xfffff000, 0x1000, 0x1000},
+    {(fx32)0xfffff000, 0x1000, 0x1000},
+    {(fx32)0xfffff000, 0x1000, 0x1000},
+};
 
 extern "C" void func_ov007_020bce70(short n, int m);
 extern "C" void *func_ov007_020b3f20(int idx);

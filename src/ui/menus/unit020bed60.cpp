@@ -57,12 +57,12 @@ typedef struct Ov007MeshScene {
 typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
 
 Ov007MeshScene *sMeshScene;
-extern VecFx32 data_ov007_020d7d60;
-extern Ov007MeshParams data_ov007_020d7cb0;
-extern u8 data_ov007_020d7c98[];
-extern Ov007MeshWaveParams data_ov007_020d7c9c;
-extern Ov007SwingParams data_ov007_020d7cc8;
-extern Ov007MeshMaterial data_ov007_020d7cf8[2];
+extern const VecFx32 data_ov007_020d7d60;
+extern const Ov007MeshParams data_ov007_020d7cb0;
+extern const u8 data_ov007_020d7c98[4];
+extern const Ov007MeshWaveParams data_ov007_020d7c9c;
+extern const Ov007SwingParams data_ov007_020d7cc8;
+extern const Ov007MeshMaterial data_ov007_020d7cf8[2];
 
 extern "C" Ov007MenuState *func_ov007_020b2cdc(void);
 extern Ov007Sprite *NumberSprite_Create(int index);
@@ -124,16 +124,17 @@ void func_ov007_020bf57c(Ov007Camera *camera, int idx) {
 extern "C" void func_ov007_020bf428(void) {
     int i;
     Ov007MeshMaterial *w;
-    u8 *bp;
+    const u8 *bp;
     Ov007MeshMaterial *ret;
 
     if (sMeshScene != 0)
         return;
 
     sMeshScene = (Ov007MeshScene *)func_ov007_020c3df4(0, sizeof(Ov007MeshScene));
-    sMeshScene->mesh = func_ov007_020cbbb0(15, 14, 0x6000, &data_ov007_020d7cb0);
+    sMeshScene->mesh =
+        func_ov007_020cbbb0(15, 14, 0x6000, const_cast<Ov007MeshParams *>(&data_ov007_020d7cb0));
 
-    w = data_ov007_020d7cf8;
+    w = const_cast<Ov007MeshMaterial *>(data_ov007_020d7cf8);
     bp = data_ov007_020d7c98;
     for (i = 0; i < 2; i++) {
         ret = func_ov007_020cbf8c(w);
@@ -143,10 +144,11 @@ extern "C" void func_ov007_020bf428(void) {
         bp++;
     }
 
-    sMeshScene->wave = func_ov007_020ca2a8(&data_ov007_020d7c9c);
+    sMeshScene->wave = func_ov007_020ca2a8(const_cast<Ov007MeshWaveParams *>(&data_ov007_020d7c9c));
 
     for (i = 0; i < 8; i++) {
-        sMeshScene->swings[i] = data_ov007_020d7cc8.func_ov007_020ca010();
+        sMeshScene->swings[i] =
+            const_cast<Ov007SwingParams &>(data_ov007_020d7cc8).func_ov007_020ca010();
         func_ov007_020bf57c(gMenuWork->cameras[0], i);
     }
 
@@ -367,3 +369,26 @@ void func_ov007_020bed60(int x, int y, int strength) {
     }
     sMeshScene->wave->delay = 120;
 }
+
+/* Mesh templates, address order. */
+extern const u8 data_ov007_020d7c98[4] = {0, 0, 0, 0};
+
+extern const Ov007MeshWaveParams data_ov007_020d7c9c = {
+    0x1f4, 0x4fffb, (int)0xffffff58, 0x258, 0x320, 0x64,
+};
+
+extern const Ov007MeshParams data_ov007_020d7cb0 = {
+    0x1000, 0x9c4, 0x3c, 0, 0x14000, 0,
+};
+
+extern const Ov007SwingParams data_ov007_020d7cc8 = {
+    3,     0x1000, 0x7d0, 0x7d0, 0x50000, 0x1000, 0x3e8, 0x1f4, {1, 0, 0, 0, 1, 0, 0, 0},
+    0x888, 0xaaa,  0x100, 0x100,
+};
+
+extern const Ov007MeshMaterial data_ov007_020d7cf8[2] = {
+    {0, 0, 0, 0xa0000, 0xa0000, 0x1000, 0x1000, 0, 0, 0x1f, 0x7fff, 0, 2, 0x20},
+    {0, 0, 0, 0x12c000, 0x12c000, 0x1000, 0x1000, 0, 0, 0xf, 0x7fff, 0, 0, 0x1f},
+};
+
+extern const VecFx32 data_ov007_020d7d60 = {0, 0, (fx32)0xfffffe00};

@@ -140,7 +140,7 @@ typedef char
 Ov007ParticleSprites *sParticleSprites;
 extern int data_ov007_02103230;
 extern char data_ov007_02103234[]; /* "2DEffect" */
-extern int data_ov007_020d7c6c;
+extern const int data_ov007_020d7c6c[11];
 extern const u16 data_ov007_020d7c58[];
 
 extern "C" void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask,
@@ -429,10 +429,10 @@ void func_ov007_020be50c(void) {
     banks = gMenuWork->display->spriteBanks;
 
     sParticleSprites = (Ov007ParticleSprites *)func_ov007_020c3df4(0, sizeof(Ov007ParticleSprites));
-    sParticleSprites->group = func_ov007_020c3f00(&data_ov007_020d7c6c, 2);
+    sParticleSprites->group = func_ov007_020c3f00(const_cast<int *>(data_ov007_020d7c6c), 2);
 
     sParticleSprites->tracking = (TrackingRecord *)func_ov007_020c3df4(
-        data_ov007_02103234, data_ov007_020d7c6c * sizeof(TrackingRecord));
+        data_ov007_02103234, data_ov007_020d7c6c[0] * sizeof(TrackingRecord));
 
     func_ov007_020c3ee8(sParticleSprites->group, gMenuWork->display->oamListSub);
 
@@ -606,3 +606,7 @@ extern const int data_ov007_020d7c5c[2][2] = {
 };
 int data_ov007_02103230 = 0xffffffff;
 char data_ov007_02103234[] = {'2', 'D', 'E', 'f', 'f', 'e', 'c', 't', 0, 0, 0, 0};
+
+extern const int data_ov007_020d7c6c[11] = {
+    0x3c, 0x3e8, 1, 0xa, 0xa, 0xa, 0xa, 0x1e, 0x3c, 0, 0x7d0,
+};

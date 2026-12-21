@@ -2,7 +2,7 @@
 #include "Ov007Light.h"
 #include "Ov007MenuMem.h"
 
-extern VecFx32 data_ov007_020d7dac;
+const VecFx32 data_ov007_020d7dac = {0, 0, 0x1000};
 extern void func_ov007_020c2390(Ov007Light *light);
 
 /* Builds hardware light `id`: white, enabled, shining from

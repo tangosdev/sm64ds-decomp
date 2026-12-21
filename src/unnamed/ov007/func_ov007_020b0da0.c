@@ -15,6 +15,9 @@
 #include "math/ProgressRatio.h"
 #include "math/MtxStack.h"
 
+int data_ov007_02103340;
+int data_ov007_02103344;
+
 /* stateWork bits, by what this file does with them; medium confidence */
 #define OV007_FIGURE_SWAY 1    /* rock the model and bob it (periods 160 and 40 ticks) */
 #define OV007_FIGURE_TOUCHED 2 /* a touch landed in the box below; stop at the next rest */

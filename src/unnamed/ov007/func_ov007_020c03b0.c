@@ -2,7 +2,7 @@
 #include "nitro/gx/gx_bgcnt.h"
 
 /* Per BG, its bit in Ov007BgList.mask. */
-extern int data_ov007_020d7d6c[];
+const int data_ov007_020d7d6c[4] = {0x1, 0x2, 0x4, 0x8};
 extern void func_ov007_020c076c(Ov007BgLayer *layer, int engines);
 
 /* Shows the list's layers on its engines: for each BG, the first listed

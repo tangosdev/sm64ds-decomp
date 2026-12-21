@@ -1,11 +1,54 @@
 #include "types.h"
 #include "Ov007Work.h"
 #include "Ov007Display.h"
-extern int data_ov007_020d7e28[];
-extern int data_ov007_020d7e38[];
-extern int data_ov007_020d7e50[];
-extern int data_ov007_020d7ec8[];
-extern u8 data_ov007_020d7a24[][2];
+/* local extern: graphic files, no header declares them */
+extern char data_ov007_020ea6ec[];
+extern char data_ov007_020e2204[];
+extern char data_ov007_020e6478[];
+extern char data_ov007_020f295c[];
+extern char data_ov007_020d9568[];
+extern char data_ov007_020d8a8c[];
+extern char data_ov007_020d8cb8[];
+extern char data_ov007_020d8ee4[];
+extern char data_ov007_020d9110[];
+extern char data_ov007_020d933c[];
+extern char data_ov007_020d9794[];
+extern char data_ov007_020da744[];
+extern char data_ov007_020db0ac[];
+extern char data_ov007_020d9ec0[];
+extern char data_ov007_020d87b8[];
+extern char data_ov007_020d8914[];
+extern char data_ov007_020e08f0[];
+extern char data_ov007_020dd6c8[];
+extern char data_ov007_020defdc[];
+extern char data_ov007_020dbdbc[];
+int data_ov007_020d7e28[4] = {
+    (int)data_ov007_020ea6ec,
+    (int)data_ov007_020e2204,
+    (int)data_ov007_020e6478,
+    (int)data_ov007_020f295c,
+};
+int data_ov007_020d7e38[6] = {
+    (int)data_ov007_020d9568, (int)data_ov007_020d8a8c, (int)data_ov007_020d8cb8,
+    (int)data_ov007_020d8ee4, (int)data_ov007_020d9110, (int)data_ov007_020d933c,
+};
+int data_ov007_020d7e50[6] = {
+    (int)data_ov007_020d9794, (int)data_ov007_020da744, (int)data_ov007_020db0ac,
+    (int)data_ov007_020d9ec0, (int)data_ov007_020d87b8, (int)data_ov007_020d8914,
+};
+int data_ov007_020d7ec8[8] = {
+    0,
+    (int)data_ov007_020e08f0,
+    (int)data_ov007_020dd6c8,
+    (int)data_ov007_020defdc,
+    (int)data_ov007_020dbdbc,
+    0,
+    0,
+    0,
+};
+const u8 data_ov007_020d7a24[8][2] = {
+    {1, 1}, {3, 1}, {3, 0}, {2, 3}, {2, 2}, {0, 1}, {1, 1}, {1, 0},
+};
 
 extern Ov007Display *func_ov007_020b7594(int maskMain, int maskSub);
 extern void func_ov007_020b7320(Ov007Display *d, int a, int b);
