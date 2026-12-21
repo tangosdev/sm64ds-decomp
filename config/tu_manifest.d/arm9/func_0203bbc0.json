@@ -1,8 +1,8 @@
 {
   "id": "arm9/func_0203bbc0",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0203/InitTouchPanel.c",
-  "promoted_source": "src/unnamed/arm9/0203/InitTouchPanel.c",
+  "source": "src/InitTouchPanel.c",
+  "promoted_source": "src/InitTouchPanel.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
@@ -26,7 +26,7 @@
       "symbol": "InitTouchPanel",
       "address": "0x0203bbc0",
       "size": "0x90",
-      "legacy_source": "src/unnamed/arm9/0203/InitTouchPanel.c",
+      "legacy_source": "src/InitTouchPanel.c",
       "ordinal": 0
     }
   ],
