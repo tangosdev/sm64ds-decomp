@@ -374,33 +374,9 @@ src/unnamed/arm9/0201/func_0201a9fc.c:
     complete
     .text start:0x0201a9fc end:0x0201aa18
 
-src/unnamed/arm9/0201/func_0201aa18.cpp:
+src/WatchdogAlarm.cpp:
     complete
-    .text start:0x0201aa18 end:0x0201aa50
-
-src/unnamed/arm9/0201/func_0201aa50.c:
-    complete
-    .text start:0x0201aa50 end:0x0201aaa4
-
-src/unnamed/arm9/0201/func_0201aaa4.c:
-    complete
-    .text start:0x0201aaa4 end:0x0201aab0
-
-src/unnamed/arm9/0201/func_0201aab0.c:
-    complete
-    .text start:0x0201aab0 end:0x0201aac8
-
-src/unnamed/arm9/0201/func_0201aac8.c:
-    complete
-    .text start:0x0201aac8 end:0x0201aad4
-
-src/unnamed/arm9/0201/func_0201aad4.c:
-    complete
-    .text start:0x0201aad4 end:0x0201aaec
-
-src/unnamed/arm9/0201/func_0201aaec.cpp:
-    complete
-    .text start:0x0201aaec end:0x0201ab04
+    .text start:0x0201aa18 end:0x0201ab04
 
 src/Message2.cpp:
     complete

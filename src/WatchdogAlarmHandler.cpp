@@ -17,7 +17,7 @@ extern "C" void WatchdogAlarmHandler(void *arg) {
     if (elapsed < w->limit) {
         unsigned long long rest = w->limit - elapsed;
         if ((unsigned int)((rest << 6) / 33514) != 0)
-            func_0201aa50(&w->alarm, rest, WatchdogAlarmHandler, w);
+            w->alarm.Set(rest, WatchdogAlarmHandler, w);
     } else {
         if (GetLinkStatus(0x2000) == 0)
             FatalSpin::Enter();

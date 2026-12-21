@@ -8,7 +8,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "ONE FUNCTION. func_0201a96c is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: WatchdogAlarmHandler ends at 0x0201a96c. BOTTOM EDGE: func_0201a9ec begins there.",
-    "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls func_0201aa18 on data_0209d574 and registers func_0201aaec on node data_0209d528. The 32-entry ring data_0209d534 sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. data_0209d5b8 follows it."
+    "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls WatchdogAlarm::WatchdogAlarm on data_0209d574 and registers WatchdogAlarm::~WatchdogAlarm on node data_0209d528. The 32-entry ring data_0209d534 sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. data_0209d5b8 follows it."
   ],
   "sections": [
     {
@@ -61,7 +61,7 @@
       "symbol": "gWatchdog",
       "address": "0x0209d574",
       "size": "0x44",
-      "evidence": "the file-scope WatchdogAlarm. Retail __sinit calls func_0201aa18 on it and registers func_0201aaec. Suspended lives at 0x40; the next symbol is data_0209d5b8.",
+      "evidence": "the file-scope WatchdogAlarm. Retail __sinit calls WatchdogAlarm::WatchdogAlarm on it and registers WatchdogAlarm::~WatchdogAlarm. Suspended lives at 0x40; the next symbol is data_0209d5b8.",
       "binding": "STB_GLOBAL"
     },
     {
@@ -74,7 +74,7 @@
   ],
   "compiler_only_output": [],
   "notes": [
-    "Folded __sinit_02074e0c into this TU. mwcc emits __sinit_func_0201a96c.cpp. The constructor calls func_0201aa18. ~WatchdogAlarm is not defined here; undefined_symbol_aliases maps it onto func_0201aaec, which stays in func_0201aaec.c. func_0201a96c stays the global definition it already was.",
+    "Folded __sinit_02074e0c into this TU. mwcc emits __sinit_func_0201a96c.cpp. It calls WatchdogAlarm::WatchdogAlarm and registers WatchdogAlarm::~WatchdogAlarm, both defined in src/WatchdogAlarm.cpp (arm9/WatchdogAlarm) under their configured names. func_0201a96c stays the global definition it already was.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image, so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 while the recorded rom.sha256 is the fleet-canonical stock SHA-256. The divergent bytes are NDS container fields outside every module range. moduleSetSha256 matches the other intact entries."
   ],
   "init": [
@@ -83,7 +83,7 @@
       "address": "0x02074e0c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated static initializer for data_0209d574. The instruction words match retail __sinit_02074e0c; the five relocations are func_0201aa18, __register_global_object, the alarm, func_0201aaec and the node."
+      "evidence": "compiler-generated static initializer for data_0209d574. The instruction words match retail __sinit_02074e0c; the five relocations are WatchdogAlarm::WatchdogAlarm, __register_global_object, the alarm, WatchdogAlarm::~WatchdogAlarm and the node."
     }
   ],
   "ctor": [
@@ -102,13 +102,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020731dc",
       "evidence": "mwcc __register_global_object is the retail call to __register_global_object"
-    },
-    {
-      "symbol": "_ZN13WatchdogAlarmD1Ev",
-      "canonical_symbol": "_Z13func_0201aaecP13WatchdogAlarm",
-      "canonical_module": "arm9",
-      "canonical_address": "0x0201aaec",
-      "evidence": "~WatchdogAlarm is declared and not defined. The retail initializer registers func_0201aaec, which stays in func_0201aaec.c."
     }
   ],
   "symbol_binding_rewrites": [
@@ -133,9 +126,9 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@51",
+      "from": "@47",
       "to": "data_0209d528",
-      "evidence": "compiler temp: the destructor-registration node for data_0209d574. mwcc numbers it @45 and it keeps its configured address name. Re-keyed from @53 to @48 when include/IRQ.h, whose five named parameters each held an @NNN number, gave way to the unnamed-parameter nitro/os/system.h and nitro/os/interrupt.h, and from @48 to @45 when the local Struct_0201a96c view, the raw-byte WatchdogAlarm and the file's own externs gave way to private/watchdog_alarm.h. Re-keyed from @45 to @51 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "compiler temp: the destructor-registration node for data_0209d574. mwcc numbers it @45 and it keeps its configured address name. Re-keyed from @53 to @48 when include/IRQ.h, whose five named parameters each held an @NNN number, gave way to the unnamed-parameter nitro/os/system.h and nitro/os/interrupt.h, and from @48 to @45 when the local Struct_0201a96c view, the raw-byte WatchdogAlarm and the file's own externs gave way to private/watchdog_alarm.h. Re-keyed from @45 to @51 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @51 to @47 when the file's inline WatchdogAlarm constructor gave way to the out-of-line one in src/WatchdogAlarm.cpp (measured from the compiled object: the only compiler-numbered .bss object, size 0xc, in both)."
     }
   ],
   "relocations": [
@@ -144,7 +137,7 @@
       "source": "0x02074e18",
       "type": "R_ARM_PC24",
       "kind": "arm_call",
-      "symbol": "_Z13func_0201aa18P13WatchdogAlarm",
+      "symbol": "_ZN13WatchdogAlarmC1Ev",
       "addend": -8,
       "target_module": "arm9",
       "target_address": "0x0201aa18"
@@ -174,7 +167,7 @@
       "source": "0x02074e3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z13func_0201aaecP13WatchdogAlarm",
+      "symbol": "_ZN13WatchdogAlarmD1Ev",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0201aaec"

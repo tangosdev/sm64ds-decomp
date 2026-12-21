@@ -3211,31 +3211,31 @@
     },
     "arm9:0x0201aa18": {
       "author": "tangosdev",
-      "name": "_Z13func_0201aa18P13WatchdogAlarm"
+      "name": "_ZN13WatchdogAlarmC1Ev"
     },
     "arm9:0x0201aa50": {
       "author": "tangosdev",
-      "name": "func_0201aa50"
+      "name": "_ZN5Alarm3SetExPFvPvES0_"
     },
     "arm9:0x0201aaa4": {
       "author": "ruspecial",
-      "name": "func_0201aaa4"
+      "name": "_ZN5Alarm6CancelEv"
     },
     "arm9:0x0201aab0": {
       "author": "tangosdev",
-      "name": "func_0201aab0"
+      "name": "_ZN5AlarmD1Ev"
     },
     "arm9:0x0201aac8": {
       "author": "ruspecial",
-      "name": "func_0201aac8"
+      "name": "_ZN5Alarm6CreateEv"
     },
     "arm9:0x0201aad4": {
       "author": "tangosdev",
-      "name": "func_0201aad4"
+      "name": "_ZN5AlarmC1Ev"
     },
     "arm9:0x0201aaec": {
       "author": "tangosdev",
-      "name": "_Z13func_0201aaecP13WatchdogAlarm"
+      "name": "_ZN13WatchdogAlarmD1Ev"
     },
     "arm9:0x0201ab04": {
       "author": "tangosdev",
