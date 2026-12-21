@@ -97,7 +97,7 @@ struct daKrb_c : dCapEnemy_c {
     u32 mLastHitFlags;      /* 0x46c */
     u8  pad_470[0x4];
     /* Slot among the king's minions; daKuriKing_c stores its running spawn
-       count here and the Goomba hands it to func_ov074_0212087c. */
+       count here and the Goomba hands it to GetMinionSlotPos. */
     u8  mMinionIndex;       /* 0x474 */
     /* Reloaded with 30 while the king's mState is 4 and mWalkSpeed is 0.
        While UpdateMinionWalk's DecIfAbove0_Byte finds it nonzero the

@@ -828,7 +828,7 @@ short daPropeller_Heyho_c::St_Knocked_Init() {
  * mega-character hit leaves it unchanged) it refreshes the effects 0x13a and
  * 0x13b at the position + 80.0 units up each frame (their handles are fed back). Tilts mAngle.x toward
  * -0x4000 (a quarter turn) with ApproachAngle and then ApproachLinear. When the
- * timer reaches 0 it runs the defeat helper func_ov070_0211f0a4. */
+ * timer reaches 0 it runs the defeat helper KillWithCoins. */
 int daPropeller_Heyho_c::St_Knocked_Main() {
     if (this->mStateStep != 0) {
         Vector3 v;
