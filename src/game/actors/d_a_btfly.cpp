@@ -382,7 +382,7 @@ int daBtfly_c::Render()
     if (mUseAnimModel != 0)
         mAnmModel.Render(0);
     else
-        mModel.Render(&this->dActor_c::mScale);
+        mIronBallModel.Render(&this->dActor_c::mScale);
     return 1;
 }
 
@@ -419,11 +419,11 @@ int daBtfly_c::Behavior()
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
         if (mUseAnimModel != 0) {
             mAnmModel.mat4x3 = gScratchMtx;
-            DropShadowRadHeight(mShadowModel1, mAnmModel.mat4x3, 0x14000, 0x12c000, 0xf);
+            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x14000, 0x12c000, 0xf);
             mAnmModel.Advance();
         } else {
-            mModel.mat4x3 = gScratchMtx;
-            DropShadowRadHeight(mShadowModel2, mModel.mat4x3, 0x64000, 0x12c000, 0xf);
+            mIronBallModel.mat4x3 = gScratchMtx;
+            DropShadowRadHeight(mIronBallShadowModel, mIronBallModel.mat4x3, 0x64000, 0x12c000, 0xf);
         }
     }
     return 1;
@@ -439,11 +439,11 @@ int daBtfly_c::InitResources()
     if (mAnmModel.SetFile(bmd, 1, 1) == 0)
         return 0;
     mAnmModel.SetAnim((BCA_File *)gButterflyFlyAnimationFile.filePtr, 0, 0x1000, 0);
-    if (mShadowModel1.InitCylinder() == 0)
+    if (mShadowModel.InitCylinder() == 0)
         return 0;
-    if (mModel.SetFile((BMD_File *)data_ov100_02148668.filePtr, 1, 1) == 0)
+    if (mIronBallModel.SetFile((BMD_File *)data_ov100_02148668.filePtr, 1, 1) == 0)
         return 0;
-    if (mShadowModel2.InitCylinder() == 0)
+    if (mIronBallShadowModel.InitCylinder() == 0)
         return 0;
 
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);

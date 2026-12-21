@@ -877,7 +877,7 @@ void daMip_c::UpdateMatrixAndShadow()
     MTX_Concat43(mAnmModel.data.transforms, &mAnmModel.mat4x3, &result);
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0xe000) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, 0x46000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, 0x46000, 0x258000, 0xf);
 }
 
 /* While carried, the matrix comes from UpdateCarry plus one of four hold
@@ -900,7 +900,7 @@ void daMip_c::UpdateCarriedMatrix()
     mAnmModel.mat4x3 = *res;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0xc000) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, 0x46000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, 0x46000, 0x258000, 0xf);
 }
 
 /* Second shadow, on the far side of the mirror plane at x = 0x1086000. */
@@ -928,7 +928,7 @@ void daMip_c::UpdateMirrorShadow()
         Matrix4x3_FromTranslation(&gScratchMtx, vd.x >> 3, (t - 0xc000) >> 3, vd.z >> 3);
     }
     mMirrorMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel2, mMirrorMtx, 0x46000, 0x258000, 0xf);
+    DropShadowRadHeight(mMirrorShadowModel, mMirrorMtx, 0x46000, 0x258000, 0xf);
 }
 
 /* Seven releases, straight-line. Not address order, so not a table walk.
@@ -1211,8 +1211,8 @@ int daMip_c::InitResources()
     dExtFrameCtrl_c::LoadFile(data_ov085_021305c0);
     dExtSimpleModel_c::LoadFile(data_ov085_021305d8);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov085_021305e0), 1, -1);
-    mShadowModel1.InitCylinder();
-    mShadowModel2.InitCylinder();
+    mShadowModel.InitCylinder();
+    mMirrorShadowModel.InitCylinder();
 
     mPathId = param1 & 0xff;
     if (mPathId == 0xff)

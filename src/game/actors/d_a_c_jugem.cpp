@@ -723,12 +723,13 @@ void daC_Jugem_c::UpdateShadow()
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel1.mat4x3 = gScratchMtx;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x38000) >> 3, mPos.z >> 3);
-    mShadowMat1 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMat1, 0x46000, 0x258000, 0xf);
+    mShadowMat = gScratchMtx;
+    DropShadowRadHeight(mShadowModel, mShadowMat, 0x46000, 0x258000, 0xf);
 }
 
-/* The ambient variant's two shadows: one at Lakitu's own position, one
-   projected ahead of the player. */
+/* The ambient variant's two shadows: one at Lakitu's own position, one at
+   the player's reflection across the mirror plane (x = 0x1086000, or 0 in
+   sublevel 0x2f), the same plane StateHoverMain reflects the camera in. */
 void daC_Jugem_c::UpdateShadowPlayer()
 {
     Vector3 p;
@@ -747,9 +748,9 @@ void daC_Jugem_c::UpdateShadowPlayer()
     mAnmModel1.mat4x3 = gScratchMtx;
 
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0x38000) >> 3, mPos.z >> 3);
-    mShadowMat1 = gScratchMtx;
+    mShadowMat = gScratchMtx;
 
-    DropShadowRadHeight(mShadowModel1, mShadowMat1, 0x46000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, 0x46000, 0x258000, 0xf);
 
     pl = ClosestPlayer();
     if (pl == 0) return;
@@ -790,8 +791,8 @@ void daC_Jugem_c::UpdateShadowPlayer()
 
     pl->GetShadowSize(&p1, &p2);
 
-    mShadowMat2 = gScratchMtx;
-    DropShadowRadHeight(mShadowModel2, mShadowMat2, p2, p1, 0xf);
+    mMirrorShadowMat = gScratchMtx;
+    DropShadowRadHeight(mMirrorShadowModel, mMirrorShadowMat, p2, p1, 0xf);
 }
 
 int daC_Jugem_c::CleanupResources()
@@ -845,8 +846,8 @@ int daC_Jugem_c::InitResources()
     mAnmModel1.SetFile(bmd, 1, -1);
     dExtFrameCtrl_c::LoadFile(data_ov085_02130744);
     dExtAnmTexPat_c::LoadFile(data_ov085_0213073c);
-    mShadowModel1.InitCylinder();
-    mShadowModel2.InitCylinder();
+    mShadowModel.InitCylinder();
+    mMirrorShadowModel.InitCylinder();
     dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov085_0213074c.filePtr,
                              *(BTP_File *)data_ov085_0213073c.filePtr);
     mAnmModel1.SetAnim((BCA_File *)data_ov085_02130744.filePtr, 0, 0x1000, 0);

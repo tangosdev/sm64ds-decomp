@@ -132,8 +132,8 @@ struct daStar_c : dEnemyBase_c {
 
     dCcAcPos_c    mdCc_c;         /* 0x110 -- the touch volume: radius 100.0, height 150.0 */
     dBgCh_Actr                 mWithMeshClsn;         /* 0x150 */
-    dExtAnmModel_c mAnmModel;                         /* 0x30c -- the normal star */
-    dExtAnmModel_c mTransparentAnmModel; /* 0x370 -- the translucent "already collected" star */
+    dExtAnmModel_c mAnmModel;                         /* 0x30c -- the normal star: obj_star.bmd */
+    dExtAnmModel_c mTransparentAnmModel; /* 0x370 -- the translucent "already collected" star: obj_star_kara.bmd (a silver star loads obj_star_silver.bmd into both) */
     dExtShadowModel_c                  mShadowModel;          /* 0x3d4 */
 
     Matrix4x3 mShadowMtx; /* 0x3fc */
