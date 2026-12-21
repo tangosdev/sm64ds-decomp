@@ -4,7 +4,7 @@
 /* Shows (1) or hides (0) a set of the eight BG layers, marking each for
  * upload: 0 sets the full layout, 1 hides layer 1, 2 shows layer 0, 3 hides
  * layers 1-3 and shows 4-7. */
-void func_ov007_020bca40(int sel) {
+void Display_ShowLayerSet(int sel) {
     Ov007BgLayer **layers = gMenuWork->display->bgLayers;
     Ov007BgLayer *l;
     switch (sel) {

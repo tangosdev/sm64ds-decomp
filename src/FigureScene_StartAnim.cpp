@@ -14,7 +14,7 @@ extern "C" void Model_StartTexSrtAnim(Ov007Model *m, int i, int startFrame);
  * texture-pattern and texture-SRT animations. Animation 0 also starts
  * animation 0 on both figures; any other holds theirs
  * (func_ov007_020be964). */
-extern "C" void func_ov007_020b2614(int anim, int startFrame, int fadeFrames) {
+extern "C" void FigureScene_StartAnim(int anim, int startFrame, int fadeFrames) {
     if (fadeFrames > 0) {
         Model_FadeToBoneAnim(gMenuWork->model, anim, startFrame, fadeFrames);
     } else {

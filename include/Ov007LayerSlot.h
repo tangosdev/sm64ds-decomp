@@ -10,7 +10,7 @@ struct Ov007BgLayer;
 
 /* The 0xc-byte layer slot func_ov007_020adc08 builds around one of the
  * display's BG layers. func_ov007_020b6d40 keeps the eight in
- * Ov007Work::layerSlots, func_ov007_020ad660 updates one per frame and
+ * Ov007Work::layerSlots, LayerSlot_Update updates one per frame and
  * LayerSlot_Destroy frees one. */
 typedef struct Ov007LayerSlot {
     struct Ov007MenuState *state; /* 0x00: func_ov007_020c9388(0) */

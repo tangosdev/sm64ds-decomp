@@ -18,7 +18,7 @@ extern void MenuText_LoadFontPalette(void);
  * sub BG1 (set 3 adds main BG3), its characters and palettes, and for set
  * 1 the OBJ sheet (files 0x2c/0x2d), the language's BG3 characters (file
  * 0x25 + language) and the BG palette (file 0x2b). */
-extern "C" void func_ov007_020bcba8(int idx) {
+extern "C" void Display_LoadScreenSet(int idx) {
     Ov007Display *s;
     Ov007Work *g = gMenuWork;
     s = g->display;

@@ -6,16 +6,16 @@
 extern void func_ov007_020c1d78(int i);
 extern void func_ov007_020b0244(void);
 extern void func_ov007_020b7d94(int kind);
-extern void func_ov007_020b43dc(int kind);
+extern void TwoWayChoice_Open(int kind);
 extern int func_ov007_020b79e4(void);
-extern int func_ov007_020b4438(void);
+extern int TwoWayChoice_GetAnswer(void);
 extern void func_ov007_020c1d8c(int i);
 extern int func_ov007_020b79c8(void);
 extern void Settings_CountStars(void);
 
 /* states[1]'s erase states (func_ov007_020af390): 9 waits for a slot to
  * be picked (an unused one opens message 3, a used one opens the two-way
- * choice with message 0xc, func_ov007_020b43dc; answer 2 goes on, 3
+ * choice with message 0xc, TwoWayChoice_Open; answer 2 goes on, 3
  * cancels), 10 erases it through the owner's command 8 + slot, re-sums the
  * star totals (Settings_CountStars) and shows the outcome. */
 void func_ov007_020af59c(void) {
@@ -42,7 +42,7 @@ void func_ov007_020af59c(void) {
                 gMenuWork->selectedSlot = -1;
                 menu->stateWork = 1;
             } else {
-                func_ov007_020b43dc(0xc);
+                TwoWayChoice_Open(0xc);
                 menu->stateWork = 2;
             }
             return;
@@ -52,12 +52,12 @@ void func_ov007_020af59c(void) {
                 menu->stateWork = 0;
             return;
         case 2:
-            if (func_ov007_020b4438() == 2) {
+            if (TwoWayChoice_GetAnswer() == 2) {
                 menu->requestedState = 0xa;
                 func_ov007_020c1d8c(0);
                 return;
             }
-            if (func_ov007_020b4438() != 3)
+            if (TwoWayChoice_GetAnswer() != 3)
                 return;
             gMenuWork->selectedSlot = -1;
             menu->stateWork = 0;

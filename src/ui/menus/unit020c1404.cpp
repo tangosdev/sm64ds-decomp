@@ -8,7 +8,7 @@
  *
  * What the code does. A texture is one 0x2c-byte Ov007Texture record:
  * Texture_Create allocates and fills one from a BMD texture and
- * palette pair (func_ov007_020b2308), Texture_GetSizes working out its
+ * palette pair (Texture_CreateFromBmd), Texture_GetSizes working out its
  * texel and palette byte sizes, and Ov007Texture::Destroy frees one.
  * func_ov007_020c14b8 uploads a record's texels and palette into VRAM.
  * Each comes from a bump allocator over one region: four bss words hold

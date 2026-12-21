@@ -22,9 +22,9 @@ extern "C" void func_ov007_020af390(void);
 extern "C" void func_ov007_020b0324(void);
 extern void ItemView_Update(struct Ov007ItemView *view);
 extern "C" void ItemNode_Update(struct Ov007ItemNode *self);
-extern void func_ov007_020ad660(struct Ov007LayerSlot *slot);
+extern void LayerSlot_Update(struct Ov007LayerSlot *slot);
 
-void func_ov007_020aed98(void)
+void Work_Update(void)
 {
     Ov007Work *g = gMenuWork;
     Ov007MenuState *r6 = g->states[0];
@@ -76,6 +76,6 @@ void func_ov007_020aed98(void)
         ItemNode_Update(gMenuWork->itemNodes[i]);
     }
     for (i = 0; i < 8; i++) {
-        func_ov007_020ad660(gMenuWork->layerSlots[i]);
+        LayerSlot_Update(gMenuWork->layerSlots[i]);
     }
 }

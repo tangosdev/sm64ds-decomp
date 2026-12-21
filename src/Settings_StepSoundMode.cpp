@@ -6,7 +6,7 @@
 /* Steps the sound mode by `step`, wrapping over 0..2, and redraws the
  * header. Ids 1/2/3 are the owner's sound-mode commands: its dispatcher
  * DSMT_MenuCallback maps them to SetSoundMode(2/0/1). */
-extern "C" void func_ov007_020b64a8(int step) {
+extern "C" void Settings_StepSoundMode(int step) {
     int idx = gMenuWork->settings->bootArgs->soundModeItem + step;
     if (idx < 0)
         idx = 2;

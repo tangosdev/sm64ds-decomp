@@ -88,7 +88,7 @@ typedef struct Ov007Model {
     char pad_90[4];
     /* 0x94: Model_Draw renders the model only while it is nonzero.
      * Set by Model_Init (when it binds the model's file),
-     * func_ov007_020be980 (with the animation), func_ov007_020b2614,
+     * func_ov007_020be980 (with the animation), FigureScene_StartAnim,
      * func_ov007_020b0da0 (when states[1]'s stateTicks is 1) and
      * ScreenFade_Start (show). Cleared by func_ov007_020b066c,
      * func_ov007_020be9ac, the fade's constructor ScreenFade_Create,

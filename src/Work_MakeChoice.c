@@ -7,7 +7,7 @@ extern void MenuSound_StopAll(int);
 /* Records the menu choice and routes it: choice 9 after either read
  * failure, or 7 after the minigame one, first opens window 1 or 2 through
  * state 9; otherwise choices 3..5 go to state 0xb and the rest to state 6. */
-void func_ov007_020aec94(int choice) {
+void Work_MakeChoice(int choice) {
     Ov007Settings *settings = gMenuWork->settings;
     int filesFailed = (settings->filesFailed == 1);
     int minigamesFailed = (settings->minigamesFailed == 1);

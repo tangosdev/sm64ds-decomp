@@ -9,9 +9,9 @@ extern "C" {
 extern void func_ov007_020b283c(void);
 extern void PickerScene_Destroy(void);
 extern void func_ov007_020bf304(void);
-extern void func_ov007_020b6544(void);
-extern void func_ov007_020bcba8(int i);
-extern void func_ov007_020bca40(int i);
+extern void Work_Reset(void);
+extern void Display_LoadScreenSet(int i);
+extern void Display_ShowLayerSet(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void func_ov007_020bd1c0(int i);
 extern void func_ov007_020b131c(void);
@@ -36,9 +36,9 @@ void func_ov007_020b066c(void) {
         break;
     }
 
-    func_ov007_020b6544();
-    func_ov007_020bcba8(1);
-    func_ov007_020bca40(0);
+    Work_Reset();
+    Display_LoadScreenSet(1);
+    Display_ShowLayerSet(0);
 
     {
         Ov007Work *bb = gMenuWork;

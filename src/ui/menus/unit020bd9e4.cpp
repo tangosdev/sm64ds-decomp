@@ -18,7 +18,7 @@
  * entry to it: a tail-call veneer the rest of the menu calls. A looping
  * sound is kept alive by MenuSound_RequestLoop, which starts it if it is not
  * playing and sets its request flag; MenuSound_UpdateLoops (called from
- * func_ov007_020b7090) stops every loop that was not requested since its
+ * Menu_Update) stops every loop that was not requested since its
  * last run and clears the flags. func_ov007_020bdbcc, 020bda8c and
  * 020bda38 keep loops 0x35, 0x36 and 0x37 alive and set their parameters
  * from their callers' values. MenuSound_Stop stops one sound and

@@ -8,17 +8,17 @@
 extern "C" void PaletteBuf_SetToonTable(struct Ov007PaletteBuf *buf);
 extern void func_ov007_020b2160(int a);
 extern void func_ov007_020b8fd4(struct Ov007Camera *camera);
-extern void func_ov007_020b413c(struct Ov007ItemView *view, int number);
+extern void ItemView_DrawNumber(struct Ov007ItemView *view, int number);
 extern "C" void func_ov007_020b2728(void);
 extern int func_ov007_020b7a34(void);
 extern void func_ov007_020b7a00(void);
-extern void func_ov007_020b4464(struct Ov007ItemView *view, struct Ov007Camera *camera);
-extern void func_ov007_020b2cf0(void);
+extern void ItemView_Draw(struct Ov007ItemView *view, struct Ov007Camera *camera);
+extern void Cursor_Draw(void);
 extern "C" void func_ov007_020c2390(struct Ov007Light *light);
 extern "C" void Light_Load(struct Ov007Light *light);
 extern void func_ov007_020b91b4(void);
 extern void func_ov007_020bee14(void);
-extern void func_ov007_020b7658(Matrix4x3 *viewMatrix, int update);
+extern void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
 extern void func_ov007_020b2370(void);
 extern void ScreenFade_Draw(struct Ov007Camera *camera);
 
@@ -28,7 +28,7 @@ extern void ScreenFade_Draw(struct Ov007Camera *camera);
  * (state 1 once states[1] reaches 2; states 2..4), or in state 5 draws the
  * three slot totals on item views 0xe..0x10; light 1 is set only in state
  * 0. */
-void func_ov007_020bcf90(void) {
+void Work_Draw3D(void) {
     Ov007MenuState *s0;
     Ov007MenuState *s1;
     int i;
@@ -60,7 +60,7 @@ void func_ov007_020bcf90(void) {
     case 5:
         for (i = 0xe; i <= 0x10; i++) {
             s16 *total = &gMenuWork->settings->starCounts[i - 0xe];
-            func_ov007_020b413c(gMenuWork->itemViews[i], *total);
+            ItemView_DrawNumber(gMenuWork->itemViews[i], *total);
         }
         break;
     case 6:
@@ -74,10 +74,10 @@ void func_ov007_020bcf90(void) {
         func_ov007_020b7a00();
     }
     for (j = 0; j < 24; j++) {
-        func_ov007_020b4464(gMenuWork->itemViews[j], gMenuWork->cameras[1]);
+        ItemView_Draw(gMenuWork->itemViews[j], gMenuWork->cameras[1]);
     }
 
-    func_ov007_020b2cf0();
+    Cursor_Draw();
     func_ov007_020b2160(0);
     func_ov007_020c2390(gMenuWork->lights[0]);
     Light_Load(gMenuWork->lights[0]);
@@ -103,7 +103,7 @@ void func_ov007_020bcf90(void) {
         break;
     }
 
-    func_ov007_020b7658(&gMenuWork->cameras[0]->viewMatrix, 1);
+    MenuEffect_UpdateAndDraw(&gMenuWork->cameras[0]->viewMatrix, 1);
     if (drawModel != 0) {
         func_ov007_020b2370();
     }

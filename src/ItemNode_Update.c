@@ -3,23 +3,23 @@
 #include "Ov007OamNode.h"
 #include "Ov007Item.h"
 
-extern int func_ov007_020ae558(Ov007ItemNode *self);
+extern int ItemNode_GetNextState(Ov007ItemNode *self);
 extern void Item_Update(Ov007Item *item);
-extern void func_ov007_020ae2d0(Ov007ItemNode *self);
+extern void ItemNode_UpdateIdle(Ov007ItemNode *self);
 extern void func_ov007_020ae070(Ov007ItemNode *self);
-extern void func_ov007_020ae454(Ov007ItemNode *self);
+extern void ItemNode_UpdateWiggle(Ov007ItemNode *self);
 
-/* Steps one item node a frame: func_ov007_020ae558 picks the item's next
+/* Steps one item node a frame: ItemNode_GetNextState picks the item's next
  * state, Item_Update runs it, states 0 and 3 add their effects, and
  * the node follows the item's position and visibility, hidden once it is
  * at or above y = -0x64 (Q12). */
 void ItemNode_Update(Ov007ItemNode *self) {
-    int r = func_ov007_020ae558(self);
+    int r = ItemNode_GetNextState(self);
     self->item->state->requestedState = r;
     Item_Update(self->item);
     switch (self->item->state->currentState) {
     case 0:
-        func_ov007_020ae2d0(self);
+        ItemNode_UpdateIdle(self);
         break;
     case 1:
         break;
@@ -37,7 +37,7 @@ void ItemNode_Update(Ov007ItemNode *self) {
     case 7:
         break;
     }
-    func_ov007_020ae454(self);
+    ItemNode_UpdateWiggle(self);
     self->node->x = self->item->posX;
     self->node->y = self->item->posY;
     self->node->visible = self->item->visible;

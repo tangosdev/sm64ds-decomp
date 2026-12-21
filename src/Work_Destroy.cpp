@@ -18,7 +18,7 @@ extern "C" void PickerScene_Destroy(void);
 extern "C" void func_ov007_020bf304(void);
 
 /* Teardown of the gMenuWork manager. */
-extern "C" void func_ov007_020b65e0(void) {
+extern "C" void Work_Destroy(void) {
     int i;
 
     if (gMenuWork->states[0] != 0) {

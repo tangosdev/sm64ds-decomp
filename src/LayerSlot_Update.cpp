@@ -19,8 +19,8 @@ extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern "C" void func_ov007_020c1d8c(int a);
 extern void func_ov007_020ada70(void);
 
-/* Per-frame update of one BG layer slot (func_ov007_020aed98 runs all eight). */
-void func_ov007_020ad660(Ov007LayerSlot *slot) {
+/* Per-frame update of one BG layer slot (Work_Update runs all eight). */
+void LayerSlot_Update(Ov007LayerSlot *slot) {
     Ov007MenuState *mainState;
     Ov007MenuState *menuState;
     int ticks;

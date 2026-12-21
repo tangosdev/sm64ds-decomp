@@ -3,7 +3,7 @@
 #include "nitro/gx/g3x.h"
 #include "nitro/gx/g3imm_cmd.h"
 
-void func_ov007_020b6c54(void) {
+void MenuGfx_Init3D(void) {
     G3X_AntiAlias(true);
     G3X_AlphaBlend(true);
     G3X_SetShading(GX_SHADING_TOON);

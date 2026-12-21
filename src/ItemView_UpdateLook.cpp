@@ -25,7 +25,7 @@ extern "C" int Tween_Update(struct Ov007Tween *tw);
  * backlightOn is clear; 0xd, turn off, while it is set) always, and item 9
  * and the button for the current setting only in state 2. Items 0xe..0x10
  * also run func_ov007_020b5f64, and the slide tween steps. */
-void func_ov007_020b5bf0(Ov007ItemView *view) {
+void ItemView_UpdateLook(Ov007ItemView *view) {
     Ov007Item *item = view->item;
     int dims = 0;
     int fades = 0;

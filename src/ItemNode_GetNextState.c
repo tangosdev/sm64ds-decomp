@@ -8,7 +8,7 @@ extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int
 
 /* Picks the next state for one item node from the menu state and the item's
  * own state. */
-int func_ov007_020ae558(Ov007ItemNode *self) {
+int ItemNode_GetNextState(Ov007ItemNode *self) {
     Ov007Work *g = gMenuWork;
     Ov007MenuState *mode = g->states[2];
     int modeTicks = mode->stateTicks;

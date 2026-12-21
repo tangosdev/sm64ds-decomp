@@ -18,7 +18,7 @@ inline Ov007Item *view_item(Ov007ItemView *view) {
  * main state (states[2]) on that state's first tick (and on its second, in
  * state 9), the item's layout kind and its id. Otherwise the item keeps
  * its requested state. */
-int func_ov007_020b58e4(Ov007ItemView *view) {
+int ItemView_GetNextState(Ov007ItemView *view) {
     Ov007Work *g = gMenuWork;
     Ov007MenuState *b = gMenuWork->states[2];
     int flag = b->stateTicks;

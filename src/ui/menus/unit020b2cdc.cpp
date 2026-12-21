@@ -6,18 +6,18 @@
  * no class name is claimed and the file keeps the unit<addr> name.
  *
  * What the code does. The cursor is one 0x1c-byte record,
- * sCursor, that func_ov007_020b30b0 (called from the init
+ * sCursor, that Cursor_Create (called from the init
  * dispatcher, func_ov007_020b7138) allocates with its own state machine and
- * sprite, and func_ov007_020b3050 (called from func_ov007_020b6f4c, which
- * tears every menu module down) frees. func_ov007_020b2e64 (called from
- * func_ov007_020b7090) runs it: it reads the d-pad with key repeat into dirPressed and a fresh A or
+ * sprite, and Cursor_Destroy (called from func_ov007_020b6f4c, which
+ * tears every menu module down) frees. Cursor_Update (called from
+ * Menu_Update) runs it: it reads the d-pad with key repeat into dirPressed and a fresh A or
  * START into confirm, ticks the cursor state, and runs Cursor_UpdateState,
  * which picks the next cursor state from the menu's own states[0] /
  * states[1] and the cursor's Cursor_NextState (the per-state move
  * table), or Cursor_UpdateParked while the cursor is parked in state 0xff.
  * Cursor_UpdateMode maps the cursor state to one of six sprite modes and
  * re-dresses the sprite through Cursor_SetSpriteMode;
- * func_ov007_020b2cf0 places the sprite over the current item with the
+ * Cursor_Draw places the sprite over the current item with the
  * per-mode offset Cursor_GetModeOffset and eases it back from the last
  * move's nudge; Cursor_TouchItem turns a confirm into a stylus touch on
  * the current item.
@@ -35,9 +35,8 @@
  * first here and the functions come out in ROM order.
  *
  * The Cursor_ names are coined from the
- * bodies, after this file's Ov007Cursor; the five functions other units
- * call (func_ov007_020b2cdc, 020b2cf0, 020b2e64, 020b3050 and 020b30b0)
- * keep their address names for now.
+ * bodies, after this file's Ov007Cursor; func_ov007_020b2cdc keeps its
+ * address name while a file another branch holds calls it.
  */
 #include "types.h"
 #include "Ov007MenuState.h"
@@ -51,22 +50,22 @@
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
 
-/* sCursor: the 0x1c-byte cursor func_ov007_020b30b0 allocates. */
+/* sCursor: the 0x1c-byte cursor Cursor_Create allocates. */
 typedef struct Ov007Cursor {
-    Ov007MenuState *state; /* 0x00: func_ov007_020c9388(0xff); func_ov007_020b2e64 ticks it */
+    Ov007MenuState *state; /* 0x00: func_ov007_020c9388(0xff); Cursor_Update ticks it */
     Ov007Sprite *sprite;   /* 0x04: func_ov007_020c44e4(1) */
     /* 0x08: Cursor_UpdateMode's sprite mode, 0..5; 2 picks the second
      * move sound in Cursor_NextState */
     int mode;
     /* 0x0c/0x0e: the last move's direction, -1/0/1 per axis;
-     * func_ov007_020b2cf0 eases the sprite back from it */
+     * Cursor_Draw eases the sprite back from it */
     s16 nudgeX;
     s16 nudgeY;
-    /* 0x10, medium confidence: func_ov007_020b2e64 sets it on a fresh A or
+    /* 0x10, medium confidence: Cursor_Update sets it on a fresh A or
      * START press; states 9 and 0xc/0xd in Cursor_NextState take it as a
      * step and clear it */
     int confirm;
-    /* 0x14: func_ov007_020b2e64's key-repeat direction this frame: -1 none,
+    /* 0x14: Cursor_Update's key-repeat direction this frame: -1 none,
      * 0 up, 1 down, 2 right, 3 left */
     int dirPressed;
     /* 0x18: the state Cursor_UpdateState returns to when the cursor leaves
@@ -635,7 +634,7 @@ void Cursor_UpdateParked(void) {
 
 /* Allocates the cursor: state machine in state 0xff, a one-frame sprite
  * with a drop shadow, mode 1, no direction and no return state. */
-void func_ov007_020b30b0(void) {
+void Cursor_Create(void) {
     Ov007Sprite *sprite;
     if (sCursor != 0)
         return;
@@ -657,7 +656,7 @@ void func_ov007_020b30b0(void) {
 }
 
 /* Frees the cursor's state machine, its sprite and the cursor. */
-void func_ov007_020b3050(void) {
+void Cursor_Destroy(void) {
     if (sCursor == 0)
         return;
     func_ov007_020c937c(sCursor->state);
@@ -672,7 +671,7 @@ void func_ov007_020b3050(void) {
  * it is in state 0xff; a confirm also flips data_ov007_02103364 and
  * replaces this frame's touch sample with a touch on the current item
  * (Cursor_TouchItem). */
-void func_ov007_020b2e64(TPData *sample) {
+void Cursor_Update(TPData *sample) {
     unsigned int *held;
     int dir;
     int accept;
@@ -727,7 +726,7 @@ void func_ov007_020b2e64(TPData *sample) {
  * (Cursor_GetModeOffset), easing it back from the last move's nudge over the
  * first four frames of the state. Not in state 0xff or mode 2, and outside
  * mode 5 only while func_ov007_020b79e4 allows it. */
-void func_ov007_020b2cf0(void) {
+void Cursor_Draw(void) {
     int ticks;
     int factor;
     int easeX;

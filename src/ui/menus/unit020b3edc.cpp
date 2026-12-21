@@ -9,20 +9,20 @@
  *
  * What the code does. The module keeps 0x2e file slots,
  * data_ov007_02103370, and the pair of callbacks that load and release a
- * file, data_ov007_02103368 and data_ov007_0210336c. func_ov007_020b4100
+ * file, data_ov007_02103368 and data_ov007_0210336c. MenuFile_Init
  * empties the slots and installs the callbacks; func_ov007_020b3f20 returns
  * slot idx, loading it on first use through the load callback with the
  * file id from data_ov007_020d7584[idx]. On a load it prepares the file:
  * slots 0x26..0x2a and 0x2c are LZ16-compressed and are decompressed into
  * a new buffer (the compressed file is released), and the model,
  * animation and texture-pattern slots have their file offsets resolved.
- * func_ov007_020b3edc releases one slot and func_ov007_020b40c0 releases
+ * func_ov007_020b3edc releases one slot and MenuFile_ReleaseAll releases
  * them all and clears the callbacks.
  *
  * Edges: the bss words 0x02103368..0x02103428 are referenced by these
  * four functions and nothing else in the overlay. The previous function,
  * Cursor_TouchItem, belongs to the module of bss 0x02103360
- * (unit020b2cdc); the next one, func_ov007_020b413c, touches none of this
+ * (unit020b2cdc); the next one, ItemView_DrawNumber, touches none of this
  * module's data.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -50,7 +50,7 @@ extern "C" void DecompressLZ16(void *src, void *dst);
 
 extern "C" void func_ov007_020b3edc(int idx);
 
-void func_ov007_020b4100(int load, int release) {
+void MenuFile_Init(int load, int release) {
     int i;
     for (i = 0; i < 46; i++) {
         data_ov007_02103370[i] = 0;
@@ -59,7 +59,7 @@ void func_ov007_020b4100(int load, int release) {
     data_ov007_0210336c = (Ov007FileRelease)release;
 }
 
-void func_ov007_020b40c0(void) {
+void MenuFile_ReleaseAll(void) {
     int i;
     for (i = 0; i < 46; i++)
         func_ov007_020b3edc(i);

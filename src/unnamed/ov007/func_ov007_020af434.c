@@ -2,9 +2,9 @@
 #include "Ov007Display.h"
 
 extern void func_ov007_020b283c(void);
-extern void func_ov007_020b76a0(void);
-extern void func_ov007_020bcba8(int i);
-extern void func_ov007_020bca40(int i);
+extern void MenuEffect_RemoveAllSystems(void);
+extern void Display_LoadScreenSet(int i);
+extern void Display_ShowLayerSet(int i);
 extern void func_ov007_020bd1c0(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void Settings_CountStars(void);
@@ -15,9 +15,9 @@ void func_ov007_020af434(void) {
     Ov007BgLayer *a;
     gMenuWork->callback(0x12);
     func_ov007_020b283c();
-    func_ov007_020b76a0();
-    func_ov007_020bcba8(3);
-    func_ov007_020bca40(3);
+    MenuEffect_RemoveAllSystems();
+    Display_LoadScreenSet(3);
+    Display_ShowLayerSet(3);
     func_ov007_020bd1c0(2);
     RequestScreenFade(1, 2, 0);
     Settings_CountStars();

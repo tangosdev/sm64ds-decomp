@@ -14,7 +14,7 @@
  * from func_ov007_020b6f4c, which tears every menu module down) frees them.
  * RequestScreenFade, which the rest of the menu calls, queues a fade kind
  * with its flags and end callback; ScreenFade_Update (called from
- * func_ov007_020b6eb4) starts a queued fade through ScreenFade_Start,
+ * Menu_UpdateDisplay) starts a queued fade through ScreenFade_Start,
  * which loads the kind's effect, curve and step into the transition, then
  * runs the transition one frame and, while flag 1 is set, scales the model
  * by its progress. func_ov007_020bfbdc places the model in front of a

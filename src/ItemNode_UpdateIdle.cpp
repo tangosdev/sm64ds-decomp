@@ -16,7 +16,7 @@ typedef char
  * home row on a 50-frame sine; item 1 arms a 60-frame wiggle every 270 frames
  * once the menu is idle; item 7 is visible only while item view 8's state
  * is 0. */
-void func_ov007_020ae2d0(Ov007ItemNode *self) {
+void ItemNode_UpdateIdle(Ov007ItemNode *self) {
     Ov007Item *p = self->item;
     u16 id = p->id;
     int v = p->state->stateTicks;

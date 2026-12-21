@@ -1,4 +1,4 @@
-/* func_ov007_020b6208 at 0x020b6208
+/* MenuSound_PlayItemChoice at 0x020b6208
  * Maps an input code to a result code via a jump-table switch, then tail-calls
  * func_ov007_020bdeb0 with it.
  */
@@ -8,7 +8,7 @@
 
 extern int func_ov007_020bdeb0(int a);
 
-int func_ov007_020b6208(int code)
+int MenuSound_PlayItemChoice(int code)
 {
     int r1 = 0x14;
 

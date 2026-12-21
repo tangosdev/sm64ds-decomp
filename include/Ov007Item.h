@@ -18,7 +18,7 @@
  * + index * 10). Item_ResetPosition seeds the item position from home;
  * Item_SetSlide slides it by slide. */
 typedef struct Ov007ItemLayout {
-    u16 kind;   /* 0x0: func_ov007_020b5bf0 switches on it; func_ov007_020b44ec skips 0xa */
+    u16 kind;   /* 0x0: ItemView_UpdateLook switches on it; func_ov007_020b44ec skips 0xa */
     s16 homeX;  /* 0x2 */
     s16 homeY;  /* 0x4 */
     s16 slideX; /* 0x6 */
@@ -61,13 +61,13 @@ typedef struct Ov007Item {
      * Item_SetSlide slides the item by its square */
     s32 slideOut;
     s32 wiggleTimer;  /* 0x18: Item_Update counts it down */
-    s32 wiggleFrames; /* 0x1c: the wiggle's length; func_ov007_020ae2d0 arms 0x3c */
+    s32 wiggleFrames; /* 0x1c: the wiggle's length; ItemNode_UpdateIdle arms 0x3c */
     /* 0x20: shown. ItemNode_Update copies it to the OAM node's
      * visible. Only while it is set does func_ov007_020b44ec run
-     * func_ov007_020b5bf0, func_ov007_020b4464 draw the sprite and
+     * ItemView_UpdateLook, ItemView_Draw draw the sprite and
      * func_ov007_020beeb0 step the swing. Item_Create seeds it,
      * Item_Update sets it on entry to states 0 and 3-7 and clears
-     * it on entry to state 1, and func_ov007_020ae2d0 toggles it for item 7 */
+     * it on entry to state 1, and ItemNode_UpdateIdle toggles it for item 7 */
     s32 visible;
     Ov007ItemLayout *layout; /* 0x24: Item_Create's second argument */
     Ov007HitBox *hitBox;     /* 0x28: its third */
