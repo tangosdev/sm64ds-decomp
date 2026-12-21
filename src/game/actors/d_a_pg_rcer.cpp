@@ -567,7 +567,7 @@ void daPgRcer_c::UpdateModelMatrix() {
 void daPgRcer_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava_2_Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(floorNormal);
         if (floorNormal.y != 0) {

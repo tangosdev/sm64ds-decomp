@@ -7,7 +7,7 @@
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "ONE FUNCTION. func_0201a96c is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: func_0201a8b4 ends at 0x0201a96c. BOTTOM EDGE: func_0201a9ec begins there.",
+    "ONE FUNCTION. func_0201a96c is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: WatchdogAlarmHandler ends at 0x0201a96c. BOTTOM EDGE: func_0201a9ec begins there.",
     "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls func_0201aa18 on data_0209d574 and registers func_0201aaec on node data_0209d528. The 32-entry ring data_0209d534 sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. data_0209d5b8 follows it."
   ],
   "sections": [

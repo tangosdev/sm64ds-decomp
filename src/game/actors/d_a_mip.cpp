@@ -64,7 +64,7 @@ int SurfaceInfo_TestFlag0x20(int *);
 extern "C" int AngleDiff(int, int);
 u8 NumStars(void);
 extern "C" int func_02013890(int, int);
-void func_02013944(void);
+void AddGlowingRabbitFound(void);
 void func_02012694(unsigned int id, const Vector3 *pos);
 extern "C" void func_0203c178(void *, int, int, int);
 
@@ -253,7 +253,7 @@ int daMip_c::StateSaveTalkInit()
     extern AnimFile data_ov085_021305c0;
 
     mActionStep = 0;
-    func_02013944();
+    AddGlowingRabbitFound();
     mAnmModel.SetAnim((BCA_File *)data_ov085_021305c0.filePtr, 0, 0x1000, 0);
     return 1;
 }
@@ -532,7 +532,7 @@ int daMip_c::StateCaughtMain()
             u32 param = mRabbitId;
             if (mIsGlowing != 0) {
                 param = 0x4d;
-                func_02013944();
+                AddGlowingRabbitFound();
             }
             posR.y += 0x32000;
             {

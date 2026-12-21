@@ -23,7 +23,7 @@ Claims are tagged where the source matters:
 | ov006 | The 30 game scenes, the two intermediate bases, and their helper objects (`dMgCardObj_c`, `dMgTrmp*`, `cMgSmartball_*`, ...). |
 
 - ov005 and ov006 both load at 0x020bfec0, so the menu and a game are never resident at the same time. [ROM: both overlays' delinks]
-- Loading ov006 also loads ov004. [CODE: `func_0201a798`]
+- Loading ov006 also loads ov004. [CODE: `LoadSceneOverlay`]
 
 ## The class tree [ROM]
 

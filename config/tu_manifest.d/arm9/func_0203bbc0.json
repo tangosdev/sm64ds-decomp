@@ -1,13 +1,13 @@
 {
   "id": "arm9/func_0203bbc0",
   "module": "arm9",
-  "source": "src/unnamed/arm9/0203/func_0203bbc0.c",
-  "promoted_source": "src/unnamed/arm9/0203/func_0203bbc0.c",
+  "source": "src/unnamed/arm9/0203/InitTouchPanel.c",
+  "promoted_source": "src/unnamed/arm9/0203/InitTouchPanel.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "The nine-entry auto-sampling ring func_0203b9bc reads: nine TPData, 0x48 bytes at 0x020a0df8..0x020a0e40. The player-slot, pad and heap words after it belong to other translation units (the pad records func_0203bc7c fills, gScratchMtx, the Memory heap statics) and stay ROM gap bytes."
+    "The nine-entry auto-sampling ring ReadTouchPanel reads: nine TPData, 0x48 bytes at 0x020a0df8..0x020a0e40. The player-slot, pad and heap words after it belong to other translation units (the pad records UpdatePadData fills, gScratchMtx, the Memory heap statics) and stay ROM gap bytes."
   ],
   "sections": [
     {
@@ -23,10 +23,10 @@
   ],
   "functions": [
     {
-      "symbol": "func_0203bbc0",
+      "symbol": "InitTouchPanel",
       "address": "0x0203bbc0",
       "size": "0x90",
-      "legacy_source": "src/unnamed/arm9/0203/func_0203bbc0.c",
+      "legacy_source": "src/unnamed/arm9/0203/InitTouchPanel.c",
       "ordinal": 0
     }
   ],
@@ -38,7 +38,7 @@
       "address": "0x020a0df8",
       "size": "0x48",
       "binding": "STB_GLOBAL",
-      "evidence": "The nine-entry auto-sampling ring func_0203b9bc reads: nine TPData, 0x48 bytes at 0x020a0df8..0x020a0e40. The player-slot, pad and heap words after it belong to other translation units (the pad records func_0203bc7c fills, gScratchMtx, the Memory heap statics) and stay ROM gap bytes."
+      "evidence": "The nine-entry auto-sampling ring ReadTouchPanel reads: nine TPData, 0x48 bytes at 0x020a0df8..0x020a0e40. The player-slot, pad and heap words after it belong to other translation units (the pad records UpdatePadData fills, gScratchMtx, the Memory heap statics) and stay ROM gap bytes."
     }
   ],
   "compiler_only_output": [],

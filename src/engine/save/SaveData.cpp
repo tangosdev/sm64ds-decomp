@@ -24,7 +24,7 @@
  * definitions below run ROM-descending; the roster reads ROM-ascending.
  *
  *   func_02013568..IsMinigameUnlocked -- minigame record tables, seen and unlock bits.
- *   SetCoinRecordIfHigher..func_02013944 -- coin and star records, cannons,
+ *   SetCoinRecordIfHigher..AddGlowingRabbitFound -- coin and star records, cannons,
  *     minigame keys, character intros, the rabbit-count bit.
  *   NumGlowingRabbitsFound -- rabbit bits 20..27 of the flags word.
  *   ClearCapHeldByToad..func_02013a88 -- cap-flag clear/set/test helpers.
@@ -209,7 +209,7 @@ int SaveData::NumGlowingRabbitsFound() {
 }
 
 /* Sets flags2 bit (0x100000 << rabbit count). At 7 rabbits, also sets flags1 bit 0x80. */
-void func_02013944(void) {
+void AddGlowingRabbitFound(void) {
     int count = SaveData::NumGlowingRabbitsFound();
     gSaveBlock.file.flags2 |= (0x100000u << count);
     if (count >= 7)

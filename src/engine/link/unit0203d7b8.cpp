@@ -136,8 +136,8 @@ extern int OS_GetTickLo(void);
 extern void WBT_MpChildRecvHook(int data, int length);
 extern void WBT_MpParentRecvHook(int data, int length, int aid);
 
-extern void func_0201a4d0(void);
-extern void func_0203b9bc(TPData *out);
+extern void WaitForVBlank(void);
+extern void ReadTouchPanel(TPData *out);
 extern WMErrCode func_0206259c(WMCallbackFunc callback, u32 param);
 
 extern const char data_02082158[32] = {0};
@@ -362,12 +362,12 @@ u64 func_02042784(void) {
     return OS_GetTick() * 64000ULL / (HW_SYSTEM_CLOCK / 1000);
 }
 
-/* func_02042778 @ 0x2042778 (arm9) -- tail-call veneer to func_0201a4d0 (0x201a4d0).
+/* func_02042778 @ 0x2042778 (arm9) -- tail-call veneer to WaitForVBlank (0x201a4d0).
  * ldr ip, [pc]; bx ip; .word 0x201a4d0
  */
 
 void func_02042778(void) {
-    func_0201a4d0();
+    WaitForVBlank();
 }
 
 /* 1 if two 6-byte MAC addresses (three halfwords each) are equal, else 0.
@@ -1662,7 +1662,7 @@ void func_02040790(void) {
    while running (3 or 4), clear it and reset (Wireless_Reset). Idle or
    error does nothing. func_0203db64 calls it when a handshake times out,
    func_0203df40 when the link mode drops to 0, and the card pull-out
-   thread func_02019f64 until the status reads 0 or 1. */
+   thread CardPulledOutThread until the status reads 0 or 1. */
 void func_02040724(void) {
     switch (data_020a0f94) {
     case 0:
@@ -3079,7 +3079,7 @@ void func_0203df40(void) {
 
     data_020a1040.keys = PAD_Read();
 
-    func_0203b9bc(&sample);
+    ReadTouchPanel(&sample);
 
     data_020a1040.touch.x = sample.x;
     data_020a1040.touch.y = sample.y;
@@ -3277,7 +3277,7 @@ void func_0203dafc(int v) {
     data_020a1040.inputYaw = v;
 }
 
-/* daPly_c idx's held buttons (func_0203bc7c and the DSMT scene read them). */
+/* daPly_c idx's held buttons (UpdatePadData and the DSMT scene read them). */
 unsigned short func_0203dae4(int idx) {
     return data_020a1154[idx].keys;
 }
@@ -3288,7 +3288,7 @@ u32 func_0203dad4(void) {
     return data_020a1040.frame;
 }
 
-/* daPly_c idx's touch sample (x, y, touch, validity at +0x4); func_0203bb60
+/* daPly_c idx's touch sample (x, y, touch, validity at +0x4); UpdateTouchInfo
    and the DSMT scene read it. */
 TPData *func_0203dabc(int idx) {
     return &data_020a1154[idx].touch;
@@ -3311,7 +3311,7 @@ int GetLocalPlayerId(void) {
 
 /* The link status bits of gLinkStatusFlags that mask selects.
    func_02030e4c and func_020197b8 test the error bits 0x9d with it, and
-   func_0201a8b4 the busy bit 0x2000, held while a link step waits for the
+   WatchdogAlarmHandler the busy bit 0x2000, held while a link step waits for the
    other consoles. */
 unsigned short GetLinkStatus(unsigned short mask) {
     return gLinkStatusFlags & mask;

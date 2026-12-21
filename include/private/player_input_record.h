@@ -9,7 +9,7 @@
  * func_0203df40's. Every user is in src/engine/link/unit0203d7b8.cpp. */
 typedef struct PlayerInputRecord {
     s32 frame;    /* 0x00 -- counted up once per frame by func_0203df40 */
-    TPData touch; /* 0x04 -- the calibrated sample func_0203b9bc returns */
+    TPData touch; /* 0x04 -- the calibrated sample ReadTouchPanel returns */
     /* 0x0c -- 0x8000 set every frame (func_0203df40), 0x4000 the load request
      * (func_0203d918, func_0203d930), 0x1000 the link handshake
      * (func_0203d868, func_0203d81c), bit 0 a handshake wait (func_0203db64) */

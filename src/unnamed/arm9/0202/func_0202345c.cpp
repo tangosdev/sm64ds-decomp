@@ -3,7 +3,7 @@
 #include "dFader_c.h"
 
 /* The soft reset: holding L+R+START+SELECT (pad bits 0x30c, which
-   func_0203bc7c turns into data_020a0e44) asks the running scene to fade out
+   UpdatePadData turns into data_020a0e44) asks the running scene to fade out
    and restart. dScene_c::BeforeBehavior runs the fade out with
    gSoftResetFader and then destroys the scene. */
 
@@ -16,8 +16,8 @@ extern "C" {
 
 extern int GetSoundMode(void);
 extern void SetSoundMode(int mode);
-extern void func_0203bc50(void);
-extern void func_0203bb14(void);
+extern void ClearPadData(void);
+extern void ClearTouchInfo(void);
 }
 
 extern void ResetInput(void);
@@ -57,12 +57,12 @@ extern "C" void func_02023544(void) {
 }
 
 /* Once a frame (func_020197b8, after the pads are read): while a reset is
-   pending, clear every player's buttons and touch (func_0203bc50,
-   func_0203bb14, ResetInput); otherwise raise one on a fresh combo. */
-void func_02023498(void) {
+   pending, clear every player's buttons and touch (ClearPadData,
+   ClearTouchInfo, ResetInput); otherwise raise one on a fresh combo. */
+void UpdateSoftReset(void) {
     if (gSoftResetPending != 0) {
-        func_0203bc50();
-        func_0203bb14();
+        ClearPadData();
+        ClearTouchInfo();
         ResetInput();
         return;
     }

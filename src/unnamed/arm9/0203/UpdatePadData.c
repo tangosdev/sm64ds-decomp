@@ -8,7 +8,7 @@ extern PadData data_020a0e58[4];
 
 extern u16 func_0203dae4(int idx);
 
-void func_0203bc7c(void) {
+void UpdatePadData(void) {
     PadData *p = data_020a0e58;
     int i;
     data_020a0e44 = 0;

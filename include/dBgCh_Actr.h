@@ -197,7 +197,7 @@ struct dBgCh_Actr : dBgCh {
     /* Snap the actor onto a nearby dBgCh_Gnd surface. */
     void func_020371fc();
     /* Tail-call veneer to UpdateDiscreteNoLava_2. */
-    void func_02038414();
+    void UpdateDiscreteNoLava_2_Veneer();
 };
 
 typedef char dBgCh_Actr_size_must_be_0x1bc[
@@ -208,10 +208,10 @@ typedef char dBgCh_Actr_size_must_be_0x1bc[
    function, and callers branch to it rather than to the member, so a call
    has to name the veneer or its relocation moves. */
 extern "C" {
-void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *);     /* UpdateContinuous */
-void func_020383f0(dBgCh_Actr *);                          /* UpdateContinuousNoLava */
-void func_020383e4(dBgCh_Actr *);                          /* UpdateExtraContinous */
-void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *); /* UpdateDiscreteNoLava */
+void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *);       /* UpdateContinuous */
+void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *); /* UpdateContinuousNoLava */
+void func_020383e4(dBgCh_Actr *);                            /* UpdateExtraContinous */
+void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *);   /* UpdateDiscreteNoLava */
 }
 
 /* The ground-normal latch and the ground snap the player runs on its mesh

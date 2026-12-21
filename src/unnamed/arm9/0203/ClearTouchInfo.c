@@ -1,10 +1,10 @@
 /* Clear the held and edge bytes of the touch record (gTouchInfo,
    PlayerInput.h) of each player present (func_0203daac). The
-   soft reset (func_02023498 in func_0202345c.cpp) runs it every frame
+   soft reset (UpdateSoftReset in func_0202345c.cpp) runs it every frame
    while a reset is pending. */
 #include "PlayerInput.h"
 extern int func_0203daac(void);
-void func_0203bb14(void) {
+void ClearTouchInfo(void) {
     TouchInfo *p = gTouchInfo;
     int i = 0;
     if (func_0203daac() <= 0)

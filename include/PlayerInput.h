@@ -8,8 +8,8 @@ extern "C" {
 #endif
 
 /*
- * Per-player touch-screen state, rebuilt every frame by func_0203bb60
- * (cleared by func_0203bb14): gTouchInfo, one TouchInfo per player.
+ * Per-player touch-screen state, rebuilt every frame by UpdateTouchInfo
+ * (cleared by ClearTouchInfo): gTouchInfo, one TouchInfo per player.
  *
  * A read of one field at a variable slot, gTouchInfo[slot].x, puts the
  * field's address in its own literal-pool word (gTouchInfo+2) and scales the

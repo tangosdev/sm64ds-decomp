@@ -6,7 +6,7 @@
  * Nitro SDK alarm. __sinit_func_0201a96c.cpp constructs it (func_0201aa18)
  * and registers its destructor (func_0201aaec).
  *
- * func_0201a8b4, the alarm handler, re-arms the alarm for what is left of
+ * WatchdogAlarmHandler, the alarm handler, re-arms the alarm for what is left of
  * limit since base, and once it is used up enters the fatal-error spin
  * (func_02013f28) unless input bit 0x2000 is held. func_0201a9fc resets base
  * to the current tick; long jobs call it between steps. func_0201a96c sets
@@ -44,7 +44,7 @@ extern "C" {
 
 extern WatchdogAlarm gWatchdog;
 
-void func_0201a8b4(void *);
+void WatchdogAlarmHandler(void *);
 u8 func_0201a96c(WatchdogAlarm *, int);
 u8 func_0201a9ec(WatchdogAlarm *);
 void func_0201a9fc(WatchdogAlarm *);

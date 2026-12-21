@@ -212,7 +212,7 @@ void dBgCh_Actr::UpdateDiscreteNoLava_2()
    the DetectClsnExceptSlot0 variants, which skip the stage mesh in collider
    slot 0 and test only actor-owned colliders. Coined name, after the
    DetectClsnExceptSlot0 queries it is built on. Its only caller is the
-   tail-call veneer func_02038408. */
+   tail-call veneer dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer. */
 
 void dBgCh_Actr::UpdateContinuousExceptSlot0() {
     bool hitFloor;

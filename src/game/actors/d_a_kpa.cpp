@@ -30,7 +30,7 @@
  *    the `obj` copy of `this` in Bowser_IsAnimAtLastFrame.
  *  - Address-named callees with a known body but no header: func_020092c4 eases
  *    a camera vector toward a target (d_camera.cpp); func_0200fa04 spawns the
- *    boss landing dust (d_actor.cpp); func_02038408 is the
+ *    boss landing dust (d_actor.cpp); dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer is the
  *    UpdateContinuousExceptSlot0 veneer; func_02011d50 / func_02011cfc are the
  *    Sound.cpp init/cleanup veneers; HitByBowserLanding is a daPly_c state
  *    transition. The unnamed arguments of daPly_c::Hurt and
@@ -314,7 +314,7 @@ extern const short data_ov060_02119298[];
 extern const unsigned char data_ov060_02119268[];
 }
 extern void func_02012694(unsigned int id, const Vector3 *v);
-void func_02038408(dBgCh_Actr *self);
+void dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(dBgCh_Actr *self);
 extern unsigned char NumStars(void);
 
 /* The two destructor bodies are defined first so their D1/D0 groups lead the
@@ -2503,8 +2503,9 @@ handler for mState from the table at sBowserStateTable (each row is a slot and
 a packed target; target bit 0 selects a call through the vtable slot, the rest
 is the this-adjustment), count mTimer, and on a state change reset mStep and
 mTimer. Then: dActor_c::UpdatePos with the body collider; update the floor
-collider (variant 1 uses func_02038408, others the continuous update); on the
-ground, copy the floor normal into mGroundNormal and remember mLastGroundPos;
+collider (variant 1 uses dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer, others
+the continuous update); on the ground, copy the floor normal into mGroundNormal
+and remember mLastGroundPos;
 with mBounceOnLand set, a fresh ground hit makes mSpeed.y -60 percent of itself,
 at most 0x14000 (20.0); otherwise, when the floor normal's Y is non-zero,
 mSpeed.y is recomputed from the floor normal and mSpeed.x/mSpeed.z, minus 0x8000.
@@ -2541,7 +2542,7 @@ void daKpa_c::FreeUpdate() {
     this->UpdatePos(&this->mdCcAcPos_c);
 
     if (this->mVariantID == 1)
-        func_02038408(&this->mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(&this->mWithMeshClsn);
     else
         dBgCh_Actr_UpdateContinuous_Veneer(&this->mWithMeshClsn);
 
