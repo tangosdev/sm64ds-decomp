@@ -2,7 +2,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Item.h"
 #include "Ov007MenuMem.h"
-extern void *func_ov007_020c9388(int initialState);
+extern void *MenuState_Create(int initialState);
 extern void Item_ResetPosition(Ov007Item *item);
 
 /* Allocates an item: its id, layout row and hit box; position 0, fade and
@@ -10,7 +10,7 @@ extern void Item_ResetPosition(Ov007Item *item);
  * layout's home (Item_ResetPosition). */
 Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox) {
     Ov007Item *item = func_ov007_020c3df4(0, sizeof(Ov007Item));
-    item->state = func_ov007_020c9388(1);
+    item->state = MenuState_Create(1);
     item->id = id;
     item->half02 = 0;
     item->layout = layout;

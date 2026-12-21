@@ -11,7 +11,7 @@
 #include "Vector3Bits.h"
 /* Kept (#821 r72): no C++ spelling of three named ints (VecFx32, Vector3, a
    plain or tagged struct, a temporary) copies memory to memory with ldm/stm;
-   the same copy compiled as C does (measured on func_ov007_020c5dec). */
+   the same copy compiled as C does (measured on Picker_ResetPoints). */
 /* Kept (#821 r75): byte-identical as C too, but its 11 Ov007Texture member calls need C++. */
 
 /* The lights' source points: lights[0] per menu, lights[1] in menu 0. */
@@ -76,11 +76,11 @@ extern "C" void func_ov007_020bd1c0(int n) {
         gMenuWork->modelGrowth = 0;
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
         func_ov007_020bd4a0(1);
-        ((Ov007Texture *)gMenuWork->textures[8])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[7])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[6])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[9])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[10])->func_ov007_020c14b8();
+        ((Ov007Texture *)gMenuWork->textures[8])->Load();
+        ((Ov007Texture *)gMenuWork->textures[7])->Load();
+        ((Ov007Texture *)gMenuWork->textures[6])->Load();
+        ((Ov007Texture *)gMenuWork->textures[9])->Load();
+        ((Ov007Texture *)gMenuWork->textures[10])->Load();
         func_ov007_020b77ac();
     } break;
     case 1:
@@ -88,9 +88,9 @@ extern "C" void func_ov007_020bd1c0(int n) {
         func_ov007_020bd4a0(0);
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
         func_ov007_020bd4a0(1);
-        ((Ov007Texture *)gMenuWork->textures[1])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[3])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[4])->func_ov007_020c14b8();
+        ((Ov007Texture *)gMenuWork->textures[1])->Load();
+        ((Ov007Texture *)gMenuWork->textures[3])->Load();
+        ((Ov007Texture *)gMenuWork->textures[4])->Load();
         PickerScene_Create(gMenuWork->transitionMode, gMenuWork->figureIndex);
         break;
     case 2: {
@@ -100,9 +100,9 @@ extern "C" void func_ov007_020bd1c0(int n) {
         func_ov007_020bd4a0(0);
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
         func_ov007_020bd4a0(1);
-        ((Ov007Texture *)gMenuWork->textures[2])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[0])->func_ov007_020c14b8();
-        ((Ov007Texture *)gMenuWork->textures[10])->func_ov007_020c14b8();
+        ((Ov007Texture *)gMenuWork->textures[2])->Load();
+        ((Ov007Texture *)gMenuWork->textures[0])->Load();
+        ((Ov007Texture *)gMenuWork->textures[10])->Load();
         func_ov007_020bf428();
     } break;
     }

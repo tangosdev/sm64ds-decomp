@@ -15,7 +15,7 @@
 typedef struct Ov007Work {
     /* func_ov007_020b7040 adds one per drawn frame */
     int frameCount; /* 0x000 */
-    /* func_ov007_020c9388; Work_Destroy frees them with func_ov007_020c937c */
+    /* MenuState_Create; Work_Destroy frees them with MenuState_Destroy */
     struct Ov007MenuState *states[3]; /* 0x004 */
     /* the choice Work_MakeChoice was last given; func_ov007_020b0834
      * replays it once the state-9 window closes */
@@ -45,7 +45,7 @@ typedef struct Ov007Work {
     /* both built by Camera_Create; func_ov007_020b2160 loads [0] into
      * the hardware projection and computes [1] into its own matrices */
     struct Ov007Camera *cameras[2]; /* 0x030 */
-    /* func_ov007_020c241c(0/1); Light_Load writes them to
+    /* Light_Create(0/1); Light_Load writes them to
      * LIGHT_VECTOR / LIGHT_COLOR */
     struct Ov007Light *lights[2]; /* 0x038 */
     /* func_ov007_020bce70 requests palette n on it and blends over its stateTicks */

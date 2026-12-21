@@ -1,7 +1,7 @@
 #include "Ov007StrokePath.h"
 #include "Ov007Picker.h"
 
-extern void func_ov007_020c28ac(void *p);
+extern void StrokePath_Clear(void *p);
 
 /* Commits the stroke being drawn as the next group (Picker_CommitStrokeAt) and
  * clears the path. Returns 0 when there is nothing to commit or no free
@@ -16,7 +16,7 @@ int Picker_CommitStroke(Ov007Picker *self) {
         self->groupCount++;
         if (self->groupCount >= self->maxGroups)
             status = 2;
-        func_ov007_020c28ac(obj);
+        StrokePath_Clear(obj);
     }
     return status;
 }

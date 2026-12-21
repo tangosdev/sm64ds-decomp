@@ -12229,3 +12229,75 @@ ov007	0x020b5bf0	_Z19func_ov007_020b5bf0P13Ov007ItemView	_Z19ItemView_UpdateLook
 ov007	0x020b6134	_Z19func_ov007_020b6134i	_Z12Work_TapSloti	coined (behavioural, Work_ = gMenuWork): a file-slot tap (item views 0xe..0x10): in states[1] 0 hands slot + 3 to Work_MakeChoice, otherwise sets selectedSlot / targetSlot per copy and erase rules
 ov007	0x020aec94	func_ov007_020aec94	Work_MakeChoice	coined (behavioural): records a menu choice in pendingChoice, stops all menu sounds (MenuSound_StopAll) and routes states[1]: the read-failure dialogs (state 9), the file choices 3..5 (state 0xb), else state 6
 ov007	0x020aed98	_Z19func_ov007_020aed98v	_Z11Work_Updatev	coined (behavioural, pairs Work_Create/Work_Destroy): gMenuWork's per-frame logic: touch for the 24 item views, message window, ticks and dispatches states[0]/states[1], ticks states[2], then updates item views, item nodes and layer slots; called from Menu_Update
+ov007	0x020c0aa8	func_ov007_020c0aa8	BgLayer_Create	coined (behavioural): allocates a BG layer (menu alloc hook), BgLayer_Init, stores screen, size, bg and priority; BgLayer_CreateFromFile builds through it
+ov007	0x020c0eb0	func_ov007_020c0eb0	CellEntry_BuildOam	coined (behavioural): writes one OAM attribute record from a cell entry, applying the screen offset, priority, h/v flip (per shape/size table), mosaic and affine index; OamNode_Draw's per-entry writer
+ov007	0x020c10b0	func_ov007_020c10b0	OamNode_AddChild	coined (behavioural): sets the child's owner and links it at the parent's head or the end of its sibling chain; SpriteGroup_Create hangs its items under the root with it
+ov007	0x020c11ac	func_ov007_020c11ac	OamNode_Create	coined (behavioural): allocates an OAM node with room for n animations, OamNode_Init, starts animation 0 looping; pairs with OamNode_Destroy
+ov007	0x020c12ac	func_ov007_020c12ac	SpriteBank_Create	coined (behavioural): allocates a sprite bank's cell and animation tables and zeroes each record; pairs with SpriteBank_Destroy, SpriteBank_CreateFromFile builds through it
+ov007	0x020c13a4	func_ov007_020c13a4	CellAnim_AllocTables	coined (behavioural): allocates a cell animation's frame and duration tables for frameCount frames; the counterpart of CellAnim_FreeTables
+ov007	0x020c1448	_ZN12Ov007Texture19func_ov007_020c1448Ejjjj	_ZN12Ov007Texture10BindTexelsEjjjj	coined (behavioural): writes TEXIMAGE_PARAM from the record's VRAM slot, format and size with the given texgen/repeat/flip/colour-0 (0x40000000 for no record); twin of Texture_BindPalette
+ov007	0x020c14b8	_ZN12Ov007Texture19func_ov007_020c14b8Ev	_ZN12Ov007Texture4LoadEv	coined (behavioural): Texture_LoadTexels then Texture_LoadPalette
+ov007	0x020c15ec	_ZN12Ov007Texture19func_ov007_020c15ecEv	_ZN12Ov007Texture4InitEv	coined (behavioural): clears every field of a texture record
+ov007	0x020c1d78	func_ov007_020c1d78	InputLock_Clear	coined (behavioural): clears input lock index in the ten-flag table (unit020c1d78 header: the message window and menu states lock input with it)
+ov007	0x020c1d8c	func_ov007_020c1d8c	InputLock_Set	coined (behavioural): sets input lock index to 1
+ov007	0x020c1da0	_Z19func_ov007_020c1da0i	_Z15InputLock_IsSeti	coined (behavioural): reads input lock index; the cursor, picker and item-view input paths skip while it is set
+ov007	0x020c2390	func_ov007_020c2390	Light_UpdateDirection	coined (behavioural): normalises target - source into the light's direction, each component clamped to 0xfff; Light_Create and Work_Draw3D (each frame, lights 0 and 1) rederive with it
+ov007	0x020c241c	func_ov007_020c241c	Light_Create	coined (behavioural): allocates hardware light id, white, enabled, from (0,0,1) toward the origin, then Light_UpdateDirection
+ov007	0x020c28ac	func_ov007_020c28ac	StrokePath_Clear	coined (behavioural): empties a stroke path (pointCount 0) and clears its per-point tables for the capacity; StrokePath_ family
+ov007	0x020c30ac	func_ov007_020c30ac	FindNearestVec	coined (behavioural): index of the VecFx32 nearest target, -1 beyond maxDist (any when negative), optional distance via CP_SetSqrt64; the 3D sibling of FindNearestPoint
+ov007	0x020c32e8	_Z19func_ov007_020c32e8P12Ov007Paletteiji	_Z12Palette_LoadP12Ov007Paletteiji	coined (behavioural): loads a palette record's colours to main/sub OBJ/BG palette RAM row `row` (GX_LoadOBJPltt/BGPltt, GXS_ twins)
+ov007	0x020c3398	func_ov007_020c3398	Palette_Create	coined (behavioural): allocates a palette record and stores colours and count; Palette_CreateFromFile builds through it
+ov007	0x020c33d0	_Z19func_ov007_020c33d0P15Ov007CharRecordij	_Z15CharRecord_LoadP15Ov007CharRecordij	coined (behavioural): loads a character record's tiles to the main/sub OBJ or BG0-3 character VRAM target (GX_LoadOBJ/BGnChar, GXS_ twins)
+ov007	0x020c3544	func_ov007_020c3544	CharRecord_Destroy	coined (behavioural): frees a character record (Display_Destroy frees its characters with it, after CharRecord_Load in func_ov007_020bcdb8)
+ov007	0x020c3550	func_ov007_020c3550	CharRecord_Create	coined (behavioural): allocates a character record and stores tiles, width, height, 8bpp; CharRecord_CreateFromFile builds through it
+ov007	0x020c3598	_Z19func_ov007_020c3598iiPci	_Z11SplitDigitsiiPci	coined (behavioural): writes val's n digits in base into buf (leading zeros become -1) and returns the significant digit count; MenuText_DrawNumber and the number-sprite draw use it
+ov007	0x020c3be0	func_ov007_020c3be0	BlendColor	coined (behavioural): per-channel RGB555 lerp of a to b by t (Q12); PaletteBuf_Blend and the menu colour fades use it
+ov007	0x020c3e7c	_Z19func_ov007_020c3e7cP16Ov007SpriteGroup	_Z19SpriteGroup_DestroyP16Ov007SpriteGroup	coined (behavioural): frees each item, the items table, the root node, the extra item and the group; pairs with SpriteGroup_Create
+ov007	0x020c3ee8	func_ov007_020c3ee8	SpriteGroup_AddToList	coined (behavioural): OamList_Append of the group's root node to the given list
+ov007	0x020c3f00	func_ov007_020c3f00	SpriteGroup_Create	coined (behavioural): builds a sprite group from layout (count, per-item animation count): invisible root at priority 4, extra item and one item per entry under it (Ov007SpriteGroup.h)
+ov007	0x020c3fe4	func_ov007_020c3fe4	SpriteItem_UpdateVisibility	coined (behavioural): shows the item's node while it lies within margin pixels of the 256x192 screen, hides it once outside
+ov007	0x020c4090	func_ov007_020c4090	SpriteItem_Reset	coined (behavioural): resets an item's halfwords and hides its node
+ov007	0x020c40b4	_Z19func_ov007_020c40b4P15Ov007SpriteItem	_Z18SpriteItem_DestroyP15Ov007SpriteItem	coined (behavioural): OamNode_Destroy of the item's node then frees the item
+ov007	0x020c40d4	func_ov007_020c40d4	SpriteItem_Create	coined (behavioural): allocates a sprite item around OamNode_Create(animCount), then SpriteItem_Reset
+ov007	0x020c4128	func_ov007_020c4128	Sprite_DrawChild	coined (behavioural): draws child relative to parent: inherits scale/colour/alpha, offsets screen pos and depth, places it, subtracts parent pos, Sprite_Draw, restores
+ov007	0x020c41dc	func_ov007_020c41dc	Sprite_UpdateChildWorldSize	coined (behavioural): Sprite_UpdateWorldSize at the child's depth offset by the base's, depth restored
+ov007	0x020c421c	func_ov007_020c421c	Sprite_Draw	coined (behavioural): pushes the matrix, Sprite_ApplyTransform, Sprite_DrawQuad, and the scaled shadow pass when drawFlags bit 2
+ov007	0x020c42f8	func_ov007_020c42f8	Sprite_ApplyTransform	coined (behavioural): multiplies the current matrix by the sprite's rotation (Matrix3x3_RotateXYZ), translation pos + posOffset and scale
+ov007	0x020c4388	func_ov007_020c4388	Sprite_UpdateWorldPos	coined (behavioural): unprojects the sprite's screen position at its depth through the camera into pos
+ov007	0x020c43bc	func_ov007_020c43bc	Sprite_UpdateWorldSize	coined (behavioural): world width/height from pixel size, |depth| and the camera fovy
+ov007	0x020c44c4	_Z19func_ov007_020c44c4P11Ov007Sprite	_Z14Sprite_DestroyP11Ov007Sprite	coined (behavioural): frees the frames array then the sprite; pairs with Sprite_Create
+ov007	0x020c44e4	func_ov007_020c44e4	Sprite_Create	coined (behavioural): allocates a 0x88-byte Ov007Sprite with count frames and the default draw state (Ov007Sprite.h)
+ov007	0x020c4684	func_ov007_020c4684	Sprite_DrawQuad	coined (behavioural): draws the sprite's textured quad in colour/alpha/polygon id (Sprite_Draw calls it for the plain and shadow passes)
+ov007	0x020c49bc	func_ov007_020c49bc	DrawCellQuads	coined (behavioural): fills the scaled unit square with one quad per 8x8 cell, from a running texture origin or a tile map; Sprite_DrawQuad's cell pass
+ov007	0x020c5dec	func_ov007_020c5dec	Picker_ResetPoints	coined (behavioural): re-unprojects every committed stroke point, resets the live points to them and pos to restPos, clears the hit state; Picker_ family
+ov007	0x020c7240	func_ov007_020c7240	Grid_ApplySprings	coined (behavioural): runs the point-list spring step over every row list then every column list of a grid
+ov007	0x020c72d0	func_ov007_020c72d0	Grid_BindLinks	coined (behavioural): PointList_BindLinks over every row list then every column list
+ov007	0x020c73f0	func_ov007_020c73f0	Grid_Create	coined (behavioural): builds a columns x rows grid; rows own the points, columns share them; pairs with Grid_Destroy
+ov007	0x020c7504	func_ov007_020c7504	PointList_Integrate	coined (behavioural): integrates every follower of the list (one Euler step each)
+ov007	0x020c7804	func_ov007_020c7804	PointList_BindLinks	coined (behavioural): Link_Bind of link i to points i and i+1 (closed lists wrap) for spring modes 0-3
+ov007	0x020c78b0	func_ov007_020c78b0	PointList_Init	coined (behavioural): clears a just-allocated point list
+ov007	0x020c78dc	func_ov007_020c78dc	PointList_Destroy	coined (behavioural): frees owned followers, the items table, the links and links table, then the list; pairs with PointList_Create
+ov007	0x020c798c	func_ov007_020c798c	PointList_Create	coined (behavioural): builds a list of count points (followers of pointMass when flags bit 0) and the links between them
+ov007	0x020c7a84	func_ov007_020c7a84	Link_ApplyOffsetSpringZ	coined (behavioural): spring mode 3 of the point-list step: Link_ApplyOffsetSpring along z only
+ov007	0x020c7b2c	func_ov007_020c7b2c	Link_ApplyOffsetSpringXY	coined (behavioural): spring mode 2 of the point-list step: Link_ApplyOffsetSpring in x and y
+ov007	0x020c8010	func_ov007_020c8010	Link_Bind	coined (behavioural): stores a link's two followers and, when both have targets, its rest offset dir and length
+ov007	0x020c806c	func_ov007_020c806c	Link_Init	coined (behavioural): clears a 0x18-byte link; Link_Create's init
+ov007	0x020c8098	func_ov007_020c8098	Link_Destroy	coined (behavioural): long-call veneer to the free hook; PointList_Destroy frees each link with it
+ov007	0x020c80a4	func_ov007_020c80a4	Link_Create	coined (behavioural): allocates a link and Link_Init
+ov007	0x020c80c8	func_ov007_020c80c8	Follower_IntegrateZ	coined (behavioural): the z-only damped Euler step of a follower (unless pinned, flags bit 0), force cleared after
+ov007	0x020c83fc	func_ov007_020c83fc	Follower_Init	coined (behavioural): clears a follower: at rest, no target, unit inverse mass, no flags
+ov007	0x020c8440	func_ov007_020c8440	Follower_Destroy	coined (behavioural): frees a follower (PointList_Destroy frees its own points, Picker_Destroy posPoint/anchorPoint)
+ov007	0x020c844c	func_ov007_020c844c	Follower_Create	coined (behavioural): allocates a follower over the position p with mass q (invMass = FX_Inv(q))
+ov007	0x020c937c	func_ov007_020c937c	MenuState_Destroy	coined (behavioural): frees a menu state record (long-call veneer to the free hook); pairs with MenuState_Create
+ov007	0x020c9388	func_ov007_020c9388	MenuState_Create	coined (behavioural): allocates a menu state record and MenuState_Init(initialState)
+ov007	0x020c93c4	func_ov007_020c93c4	PaletteBuf_Blend	coined (behavioural): BlendColor over all 32 colours of two palette buffers into a third
+ov007	0x020c940c	func_ov007_020c940c	PaletteBuf_Reload	coined (behavioural): reloads a palette buffer's colours from its source, or clears them without one
+ov007	0x020c94a0	_Z19func_ov007_020c94a0ij	_Z19MessageBank_GetTextij	coined (behavioural): message index to its text address via the bound INF1 entries and DAT1 (unit020c94a0 header)
+ov007	0x020c94e4	_Z19func_ov007_020c94e4v	_Z18MessageBank_Unbindv	coined (behavioural): forgets the bound message bank (all four section pointers cleared)
+ov007	0x020c951c	_Z19func_ov007_020c951ciP11MessageBankPKc	_Z16MessageBank_BindiP11MessageBankPKc	coined (behavioural): binds a BMG-style message bank, keeping its INF1 and DAT1 sections
+ov007	0x020c95fc	func_ov007_020c95fc	BgLayer_CreateFromFile	coined (behavioural): BinFile_Init over a screen file then BgLayer_Create with its size (32x24 empty layer for no file)
+ov007	0x020c9688	func_ov007_020c9688	SpriteBank_CreateFromFile	coined (behavioural): parses a cell/animation file (BinFile_Init) into a new sprite bank (SpriteBank_Create, CellAnim_AllocTables)
+ov007	0x020c9988	func_ov007_020c9988	Palette_CreateFromFile	coined (behavioural): parses a palette file (BinFile_Init) into Palette_Create
+ov007	0x020c99d8	func_ov007_020c99d8	CharRecord_CreateFromFile	coined (behavioural): parses a character file (BinFile_Init) into CharRecord_Create
+ov007	0x020c9a2c	func_ov007_020c9a2c	BinFile_Init	coined (behavioural): fills an Ov007BinFile view (header, per-block header and data pointers) over a file's data blocks
+ov007	0x020c108c	Sprite_SetAnimation	OamNode_SetAnimation	coined (behavioural), renamed from Sprite_SetAnimation: it takes an Ov007OamNode (OamNode_Create starts animation 0 with it); frees the Sprite_ prefix for Ov007Sprite

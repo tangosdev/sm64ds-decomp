@@ -3,7 +3,7 @@
 #include "Ov007Work.h"
 #include "Ov007PaletteBuf.h"
 
-extern void *func_ov007_020c9388(int initialState);
+extern void *MenuState_Create(int initialState);
 extern Ov007PaletteBuf *PaletteBuf_Create(const void *source);
 
 /* Resets the figure slots and the per-figure stroke stages, then builds the
@@ -21,7 +21,7 @@ void func_ov007_020b69c4(void) {
         gMenuWork->strokeStage[i] = 0;
     }
 
-    gMenuWork->paletteState = (Ov007MenuState *)func_ov007_020c9388(0);
+    gMenuWork->paletteState = (Ov007MenuState *)MenuState_Create(0);
 
     for (i = 0; i < 3; i++) {
         gMenuWork->paletteBufs[i] = PaletteBuf_Create(0);

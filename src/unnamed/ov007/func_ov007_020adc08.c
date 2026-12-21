@@ -3,7 +3,7 @@
 #include "Ov007LayerSlot.h"
 #include "Ov007MenuMem.h"
 
-extern void *func_ov007_020c9388(int a);
+extern void *MenuState_Create(int a);
 extern void *MenuText_GetMainScreen(void);
 extern void *MenuText_GetSourceScreen(void);
 extern void BgList_Append(Ov007BgList *list, Ov007BgLayer *layer);
@@ -18,7 +18,7 @@ Ov007LayerSlot *func_ov007_020adc08(int type, Ov007BgLayer *layer) {
     Ov007Display *display = gMenuWork->display;
     slot->kind = type;
     slot->layer = layer;
-    slot->state = func_ov007_020c9388(0);
+    slot->state = MenuState_Create(0);
     switch (type) {
     case 6:
         layer->screen = MenuText_GetMainScreen();

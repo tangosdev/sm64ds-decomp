@@ -9,7 +9,7 @@
     "contiguous run 0x020b2764..0x020b2cdc, 4 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020ad660..0x020b6eb4, which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     ".rodata interleave: data_ov007_020ccc48 (func_ov007_020b283c, func_ov007_020b2bd4) lies before data_ov007_020ccc50 and data_ov007_020ccc5c (func_ov007_020b2764, nothing else), and those before data_ov007_020ccc68 and data_ov007_020ccc80 (func_ov007_020b283c, func_ov007_020b2bd4); one unit's .rodata is contiguous, so the three functions share a unit.",
     "func_ov007_020b2998 references no ov007 data, but it is the one caller of func_ov007_020b2bd4, calls func_ov007_020b283c first and builds exactly what func_ov007_020b283c frees. func_ov007_020b2bd4 alone uses the bss words 0x02103348..0x02103360.",
-    "start edge (medium): func_ov007_020b2728 draws a quad (func_ov007_020c421c) and references no ov007 data, so nothing ties it to the run; it is left out. End edge: the next function, func_ov007_020b2cdc, starts unit020b2cdc (bss 0x02103360)."
+    "start edge (medium): func_ov007_020b2728 draws a quad (Sprite_Draw) and references no ov007 data, so nothing ties it to the run; it is left out. End edge: the next function, func_ov007_020b2cdc, starts unit020b2cdc (bss 0x02103360)."
   ],
   "sections": [
     {

@@ -2,7 +2,7 @@
 #include "Ov007Work.h"
 
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern void func_ov007_020c1d8c(int i);
+extern void InputLock_Set(int i);
 extern void func_ov007_020b1604(void);
 
 /* On the first tick of states[1]'s state, fades out to func_ov007_020b1604:
@@ -25,5 +25,5 @@ void func_ov007_020b155c(void) {
             gMenuWork->callback(0x13);
         }
     }
-    func_ov007_020c1d8c(0);
+    InputLock_Set(0);
 }

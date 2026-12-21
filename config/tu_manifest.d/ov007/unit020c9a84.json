@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "contiguous run 0x020c9a84..0x020ca1d4, 6 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020b72a0..0x020cc028, which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     "module shape: one object type's whole life cycle: build (func_ov007_020ca010), free (020c9fa0), place (020c9f10), bind to the mesh (020c9d90), step (020c9c24) and read out the item sprite's pose (020c9a84). These six are the overlay's only functions that take an Ov007Swing.",
-    "start edge (high): func_ov007_020c9a2c parses an Ov007BinFile and touches no Ov007Swing. End edge (high): func_ov007_020ca1d4 starts the mesh-wave functions and touches no Ov007Swing either."
+    "start edge (high): BinFile_Init parses an Ov007BinFile and touches no Ov007Swing. End edge (high): func_ov007_020ca1d4 starts the mesh-wave functions and touches no Ov007Swing either."
   ],
   "sections": [
     {

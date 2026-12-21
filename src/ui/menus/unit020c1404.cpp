@@ -10,7 +10,7 @@
  * Texture_Create allocates and fills one from a BMD texture and
  * palette pair (Texture_CreateFromBmd), Texture_GetSizes working out its
  * texel and palette byte sizes, and Ov007Texture::Destroy frees one.
- * func_ov007_020c14b8 uploads a record's texels and palette into VRAM.
+ * Ov007Texture::Load uploads a record's texels and palette into VRAM.
  * Each comes from a bump allocator over one region: four bss words hold
  * the next free texture slot (sTexNext) and the region's end
  * (sTexEnd), and the next free palette slot
@@ -18,12 +18,12 @@
  * Texture_InitRegions (called from func_ov007_020bd4a0) sizes both regions
  * from the VRAM banks mapped to texture and palette use and starts each
  * at the given offset; Texture_GetNextTexSlot and Texture_GetNextPlttSlot read the two next
- * slots back. func_ov007_020c1448 and Texture_BindPalette bind a record for
+ * slots back. Ov007Texture::BindTexels and Texture_BindPalette bind a record for
  * drawing, writing its TEXIMAGE_PARAM and PLTT_BASE.
  *
  * Edges: the four bss words 0x02104bdc..0x02104be8 are referenced by these
- * functions and nothing else in the overlay. func_ov007_020c1448 and
- * Texture_BindPalette touch no data; their callers (func_ov007_020c4684,
+ * functions and nothing else in the overlay. Ov007Texture::BindTexels and
+ * Texture_BindPalette touch no data; their callers (Sprite_DrawQuad,
  * func_ov007_020ca5f0) are outside the run, but both functions take the
  * record the rest of the unit builds. The previous function,
  * Cell_FreeEntries, is a callee of SpriteBank_Destroy's module; the
@@ -182,7 +182,7 @@ Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int pltt
     Ov007Texture *tex = (Ov007Texture *)func_ov007_020c3df4(0, sizeof(Ov007Texture));
     int width = 8 << sizeS;
     int height = 8 << sizeT;
-    tex->func_ov007_020c15ec();
+    tex->Init();
     tex->fmt = fmt;
     tex->texSrc = (const void *)texSrc;
     tex->sizeS = sizeS;
@@ -207,7 +207,7 @@ void Ov007Texture::Destroy() {
 #pragma long_calls off
 
 /* Clears a texture record. */
-void Ov007Texture::func_ov007_020c15ec() {
+void Ov007Texture::Init() {
     this->flags = 0;
     this->fmt = 0;
     this->texSrc = 0;
@@ -258,7 +258,7 @@ void Texture_LoadPalette(Ov007Texture *tex) {
 }
 
 /* Loads a record's texels and palette into VRAM. */
-void Ov007Texture::func_ov007_020c14b8() {
+void Ov007Texture::Load() {
     Texture_LoadTexels(this);
     Texture_LoadPalette(this);
 }
@@ -266,7 +266,7 @@ void Ov007Texture::func_ov007_020c14b8() {
 /* Binds a record's texels for drawing: TEXIMAGE_PARAM gets its VRAM slot,
  * format and size with the given coordinate source (texGen), repeat, flip
  * and colour-0 bits. No record selects no texture. */
-void Ov007Texture::func_ov007_020c1448(u32 texGen, u32 repeat, u32 flip, u32 color0) {
+void Ov007Texture::BindTexels(u32 texGen, u32 repeat, u32 flip, u32 color0) {
     if (this != 0) {
         G3_TexImageParam((GXTexFmt)this->fmt, (GXTexGen)texGen, (GXTexSizeS)this->sizeS,
                          (GXTexSizeT)this->sizeT, (GXTexRepeat)repeat, (GXTexFlip)flip,

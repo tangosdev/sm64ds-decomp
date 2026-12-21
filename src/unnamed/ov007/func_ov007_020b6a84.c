@@ -2,9 +2,9 @@
 #include "Ov007Settings.h"
 #include "Ov007MenuMem.h"
 
-extern void *func_ov007_020c9388(int initialState);
+extern void *MenuState_Create(int initialState);
 extern struct Ov007Camera *Camera_Create(void);
-extern struct Ov007Light *func_ov007_020c241c(int id);
+extern struct Ov007Light *Light_Create(int id);
 extern struct Ov007Touch *Touch_Create(void);
 extern struct Ov007Pad *Pad_Create(void);
 extern struct Ov007Tween *Tween_Create(s32 *out);
@@ -14,13 +14,13 @@ void func_ov007_020b6a84(void) {
     unsigned char buf[0x54];
     int v;
 
-    gMenuWork->states[0] = func_ov007_020c9388(0);
-    gMenuWork->states[1] = func_ov007_020c9388(-1);
-    gMenuWork->states[2] = func_ov007_020c9388(1);
+    gMenuWork->states[0] = MenuState_Create(0);
+    gMenuWork->states[1] = MenuState_Create(-1);
+    gMenuWork->states[2] = MenuState_Create(1);
     gMenuWork->cameras[0] = Camera_Create();
     gMenuWork->cameras[1] = Camera_Create();
-    gMenuWork->lights[0] = func_ov007_020c241c(0);
-    gMenuWork->lights[1] = func_ov007_020c241c(1);
+    gMenuWork->lights[0] = Light_Create(0);
+    gMenuWork->lights[1] = Light_Create(1);
     gMenuWork->touch = Touch_Create();
 
     gMenuWork->pad = Pad_Create();

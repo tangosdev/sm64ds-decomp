@@ -6,7 +6,7 @@
 #include "Ov007MenuMem.h"
 
 /* Builds group `idx`'s spring chain: a point list over the stroke's points
- * (func_ov007_020c798c), each point's position (the stroke point
+ * (PointList_Create), each point's position (the stroke point
  * unprojected through the camera) and a copy of it, a link per point from
  * posPoint, and the head and tail links.
  *
@@ -19,12 +19,12 @@
  * bases lengthen the function by 12 bytes. */
 
 extern int StrokePath_GetLength(Ov007StrokePath *path);
-extern Ov007Link *func_ov007_020c80a4(void);
-extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern Ov007Link *Link_Create(void);
+extern void Link_Bind(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 extern void func_ov007_020bfe4c(Ov007Camera *cam, int a, int b, int c, VecFx32 *out);
 
-extern Ov007PointList *func_ov007_020c798c(int springMode, int count, int pointMass, int flags);
-extern void func_ov007_020c7804(Ov007PointList *list);
+extern Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
+extern void PointList_BindLinks(Ov007PointList *list);
 
 void Picker_BuildGroup(Ov007Picker *self, int idx) {
     Ov007StrokePath *grp;
@@ -57,7 +57,7 @@ void Picker_BuildGroup(Ov007Picker *self, int idx) {
         flag |= 2;
 
     {
-        Ov007PointList *node = func_ov007_020c798c(2, grp->pointCount, fp->pointMass, flag);
+        Ov007PointList *node = PointList_Create(2, grp->pointCount, fp->pointMass, flag);
         flag = count * 0xc;
         self->pointLists[idx] = node;
     }
@@ -71,9 +71,9 @@ void Picker_BuildGroup(Ov007Picker *self, int idx) {
     if (count > 0) {
         flag = 0;
         do {
-            Ov007Link *p = func_ov007_020c80a4();
+            Ov007Link *p = Link_Create();
             self->groupLinks[idx][i] = p;
-            func_ov007_020c8010(p, self->posPoint, sb->items[i]);
+            Link_Bind(p, self->posPoint, sb->items[i]);
             {
                 int base = (int)self->groupPoints[idx];
                 sb->items[i]->target = (VecFx32 *)(base + flag);
@@ -96,7 +96,7 @@ void Picker_BuildGroup(Ov007Picker *self, int idx) {
         } while (i < count);
     }
 
-    self->headLinks[idx] = func_ov007_020c80a4();
-    self->tailLinks[idx] = func_ov007_020c80a4();
-    func_ov007_020c7804(sb);
+    self->headLinks[idx] = Link_Create();
+    self->tailLinks[idx] = Link_Create();
+    PointList_BindLinks(sb);
 }

@@ -30,7 +30,7 @@ extern int func_ov007_020bdeb0(int a);
 extern void func_ov007_020b257c(void);
 extern void func_ov007_020b2454(void *a, void *b);
 extern void func_ov007_020bce70(short n, int frames);
-extern unsigned short func_ov007_020c3be0(int t, int a, int b);
+extern unsigned short BlendColor(int t, int a, int b);
 extern void FigureScene_SetScreenBlend(int a);
 
 void func_ov007_020b1718(void) {
@@ -148,7 +148,7 @@ void func_ov007_020b1718(void) {
         func_ov007_020bce70(2, 15);
         w = gMenuWork->paletteState->stateTicks;
         qq = ProgressRatio(w, 15);
-        gMenuWork->lights[1]->color = func_ov007_020c3be0(qq, gMenuWork->lights[1]->color, 0);
+        gMenuWork->lights[1]->color = BlendColor(qq, gMenuWork->lights[1]->color, 0);
     }
 
     {

@@ -15,12 +15,12 @@ typedef struct Ov007SwingParams {
     int chainLength;    /* 0x00: points in the chain */
     int chainPointMass; /* 0x04: Q12 */
     /* 0x08/0x0c: the chain's spring, through func_ov007_020c7560 (mode 2,
-     * func_ov007_020c7b2c: stretch, then velocity factor) */
+     * Link_ApplyOffsetSpringXY: stretch, then velocity factor) */
     s32 chainStiffness;
     s32 chainDamping;
     s32 normalScale;   /* 0x10: the anchor's x/y offset per unit of mesh normal */
     int sidePointMass; /* 0x14: Q12 */
-    /* 0x18/0x1c: the side links' z spring (func_ov007_020c7a84) */
+    /* 0x18/0x1c: the side links' z spring (Link_ApplyOffsetSpringZ) */
     s32 sideStiffness;
     s32 sideDamping;
     char pad_20[8];
@@ -51,12 +51,12 @@ typedef struct Ov007Swing {
     /* 0x18: one position per chain point, z = index << 12 apart at build;
      * each chain point's target */
     VecFx32 *chainPositions;
-    /* 0x1c: func_ov007_020c798c point list; its first point is pinned
+    /* 0x1c: PointList_Create point list; its first point is pinned
      * (func_ov007_020ca010) */
     Ov007PointList *chain;
     VecFx32 xPointPos[2];      /* 0x20: xPoints[i]'s targets, spread along x */
     VecFx32 yPointPos[2];      /* 0x38: yPoints[i]'s, spread along y */
-    Ov007Follower *xPoints[2]; /* 0x50: func_ov007_020c844c */
+    Ov007Follower *xPoints[2]; /* 0x50: Follower_Create */
     Ov007Follower *yPoints[2]; /* 0x58 */
     Ov007Link *xLinks[2];      /* 0x60: xPoints[i] to the mesh (func_ov007_020c9d90) */
     Ov007Link *yLinks[2];      /* 0x68 */

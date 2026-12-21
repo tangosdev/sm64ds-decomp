@@ -8,7 +8,7 @@ extern void Display_ShowLayerSet(int i);
 extern void func_ov007_020bd1c0(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void Settings_CountStars(void);
-extern void func_ov007_020c1d78(int i);
+extern void InputLock_Clear(int i);
 
 void func_ov007_020af434(void) {
     Ov007BgLayer **layers;
@@ -32,5 +32,5 @@ void func_ov007_020af434(void) {
     a->scrollY = 0;
     a->fineScrollY = 0;
     a->fineScrollX = a->fineScrollY;
-    func_ov007_020c1d78(0);
+    InputLock_Clear(0);
 }

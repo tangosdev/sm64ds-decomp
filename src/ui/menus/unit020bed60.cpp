@@ -68,9 +68,9 @@ extern "C" Ov007MenuState *func_ov007_020b2cdc(void);
 extern Ov007Sprite *NumberSprite_Create(int index);
 extern "C" void func_ov007_020bce70(short n, int frames);
 extern "C" void func_ov007_020bfe4c(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
-extern int func_ov007_020c1da0(int i);
-extern "C" int func_ov007_020c30ac(VecFx32 *arr, int count, VecFx32 *target, int maxDist, int *out);
-extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
+extern int InputLock_IsSet(int i);
+extern "C" int FindNearestVec(VecFx32 *arr, int count, VecFx32 *target, int maxDist, int *out);
+extern "C" unsigned short BlendColor(int t, int a, int b);
 extern void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh);
 extern void func_ov007_020ca26c(Ov007MeshWave *wave);
 extern Ov007MeshWave *func_ov007_020ca2a8(const Ov007MeshWaveParams *params);
@@ -90,14 +90,14 @@ extern "C" void func_ov007_020beeb0(void);
 
 /* Picks the grid point of the mesh under screen point (x, y): the point is
  * unprojected through the camera at the camera's depth, then
- * func_ov007_020c30ac finds the mesh vertex nearest it. Returns its index,
+ * FindNearestVec finds the mesh vertex nearest it. Returns its index,
  * or -1. */
 int Ov007Mesh::func_ov007_020bf630(Ov007Camera *camera, int x, int y, int maxDist) {
     VecFx32 local;
     func_ov007_020bfe4c(camera, x << 0xc, y << 0xc, -camera->distance, &local);
     {
         Ov007Grid *grid = this->grid;
-        return func_ov007_020c30ac(this->verts, grid->columns * grid->rows, &local, maxDist, 0);
+        return FindNearestVec(this->verts, grid->columns * grid->rows, &local, maxDist, 0);
     }
 }
 
@@ -111,8 +111,8 @@ void func_ov007_020bf57c(Ov007Camera *camera, int idx) {
 
     Ov007Sprite buf = *e;
     buf.depth = -camera->distance;
-    func_ov007_020c43bc(&buf, camera);
-    func_ov007_020c4388(&buf, camera);
+    Sprite_UpdateWorldSize(&buf, camera);
+    Sprite_UpdateWorldPos(&buf, camera);
     swing->func_ov007_020c9f10(&buf.pos, buf.worldWidth, buf.worldHeight);
     swing->func_ov007_020c9d90(sMeshScene->mesh);
 }
@@ -201,7 +201,7 @@ extern "C" void func_ov007_020bf304(void) {
 
     for (i = 0; i <= 2; i++) {
         if (gMenuWork->numberSprites[i] != 0) {
-            func_ov007_020c44c4(gMenuWork->numberSprites[i]);
+            Sprite_Destroy(gMenuWork->numberSprites[i]);
             gMenuWork->numberSprites[i] = 0;
         }
     }
@@ -225,7 +225,7 @@ void func_ov007_020beeb0(void) {
 
     if (gMenuWork->touch->cur.touch != 0) {
         int strength;
-        if (func_ov007_020c1da0(0) == 0)
+        if (InputLock_IsSet(0) == 0)
             strength = 0x1000;
         else
             strength = 0xbb8;
@@ -321,8 +321,8 @@ void func_ov007_020beeb0(void) {
         u16 *diffuse = &mat->diffuse;
         u16 *ambient = &mat->ambient;
         int ratio = ProgressRatio(ticks, fadeFrames);
-        *diffuse = func_ov007_020c3be0(ratio, *diffuse, diffuseTarget);
-        *ambient = func_ov007_020c3be0(ratio, *ambient, ambientTarget);
+        *diffuse = BlendColor(ratio, *diffuse, diffuseTarget);
+        *ambient = BlendColor(ratio, *ambient, ambientTarget);
     }
 
     {
@@ -337,8 +337,7 @@ void func_ov007_020beeb0(void) {
         } else if (state == 0xa) {
             ratio = ProgressRatio(fileState->stateTicks, 30);
         }
-        gMenuWork->lights[0]->color =
-            func_ov007_020c3be0(ratio, gMenuWork->lights[0]->color, color);
+        gMenuWork->lights[0]->color = BlendColor(ratio, gMenuWork->lights[0]->color, color);
     }
 }
 

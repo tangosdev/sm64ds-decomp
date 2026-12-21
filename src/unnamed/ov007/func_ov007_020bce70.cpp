@@ -11,9 +11,9 @@ extern u16 data_ov007_02102f28[262];
 
 extern "C" {
 extern void func_ov007_020c92d0(Ov007MenuState *state);
-extern void func_ov007_020c940c(Ov007PaletteBuf *buf);
-extern void func_ov007_020c93c4(int t, Ov007PaletteBuf *from, Ov007PaletteBuf *to,
-                                Ov007PaletteBuf *out);
+extern void PaletteBuf_Reload(Ov007PaletteBuf *buf);
+extern void PaletteBuf_Blend(int t, Ov007PaletteBuf *from, Ov007PaletteBuf *to,
+                             Ov007PaletteBuf *out);
 }
 
 /* Fades the menu palette to palette n over `frames` frames: on entry it
@@ -30,20 +30,20 @@ extern "C" void func_ov007_020bce70(short n, int frames) {
     t = gMenuWork->paletteState->stateTicks;
     if (t == 0) {
         gMenuWork->paletteBufs[2]->source = (const char *)data_ov007_02102f28 + (n << 6);
-        func_ov007_020c940c(gMenuWork->paletteBufs[2]);
+        PaletteBuf_Reload(gMenuWork->paletteBufs[2]);
         if (frames == 0) {
             t = frames + 1;
-            func_ov007_020c940c(gMenuWork->paletteBufs[0]);
+            PaletteBuf_Reload(gMenuWork->paletteBufs[0]);
         } else {
-            func_ov007_020c940c(gMenuWork->paletteBufs[1]);
+            PaletteBuf_Reload(gMenuWork->paletteBufs[1]);
         }
     }
 
     if (t >= 0 && t <= frames) {
         int ratio;
         ratio = ProgressRatio(t, frames);
-        func_ov007_020c93c4(ratio, gMenuWork->paletteBufs[1], gMenuWork->paletteBufs[2],
-                            gMenuWork->paletteBufs[0]);
+        PaletteBuf_Blend(ratio, gMenuWork->paletteBufs[1], gMenuWork->paletteBufs[2],
+                         gMenuWork->paletteBufs[0]);
         gMenuWork->paletteState->stateWork = 1;
     } else {
         if (gMenuWork->paletteState->stateWork != 0)

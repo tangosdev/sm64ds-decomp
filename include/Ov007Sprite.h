@@ -6,10 +6,10 @@
 
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
  * vtable; plain C helpers). The 0x88-byte screen-space textured quad that
- * func_ov007_020c44e4 allocates and initialises and func_ov007_020c44c4 frees.
- * Field roles come from its readers: func_ov007_020c4388 (screen -> world),
- * func_ov007_020c43bc (world size), func_ov007_020c42f8 (transform),
- * func_ov007_020c421c (draw + drop shadow) and func_ov007_020c4684 (quad). */
+ * Sprite_Create allocates and initialises and Sprite_Destroy frees.
+ * Field roles come from its readers: Sprite_UpdateWorldPos (screen -> world),
+ * Sprite_UpdateWorldSize (world size), Sprite_ApplyTransform (transform),
+ * Sprite_Draw (draw + drop shadow) and Sprite_DrawQuad (quad). */
 typedef struct Ov007Sprite {
     s32 drawFlags;   /* 0x00: c4684: 1|2 plain quad, 2 corner colours; c421c: 4 shadow; 8 tilemap */
     s32 screenX;     /* 0x04: c4388 -> func_ov007_020bfe4c centres it on 0x80000 (128 px) */
@@ -38,9 +38,9 @@ typedef struct Ov007Sprite {
     void **frames;       /* 0x5c: texture records (mgr textures[] entries) */
     u16 repeatU;         /* 0x60: c4684 texture repeat count; 1 means use width */
     u16 repeatV;         /* 0x62: 1 means use height */
-    s32 texRepeat;       /* 0x64: func_ov007_020c1448 `repeat` */
-    s32 texFlip;         /* 0x68: func_ov007_020c1448 `flip` */
-    s32 texColor0;       /* 0x6c: func_ov007_020c1448 `color0` */
+    s32 texRepeat;       /* 0x64: Ov007Texture::BindTexels `repeat` */
+    s32 texFlip;         /* 0x68: Ov007Texture::BindTexels `flip` */
+    s32 texColor0;       /* 0x6c: Ov007Texture::BindTexels `color0` */
     s16 texS;            /* 0x70: c4684 texel origin */
     s16 texT;            /* 0x72 */
     s32 shadowScaleX;    /* 0x74: c421c second, black, offset pass: medium-confidence "shadow" */
@@ -59,19 +59,19 @@ extern "C" {
 
 struct Ov007Camera;
 
-Ov007Sprite *func_ov007_020c44e4(int frameCount);
-void func_ov007_020c4388(Ov007Sprite *sprite, struct Ov007Camera *camera);
-void func_ov007_020c43bc(Ov007Sprite *sprite, struct Ov007Camera *camera);
-void func_ov007_020c42f8(Ov007Sprite *sprite);
-void func_ov007_020c421c(Ov007Sprite *sprite);
-void func_ov007_020c41dc(Ov007Sprite *base, Ov007Sprite *sprite, struct Ov007Camera *camera);
-void func_ov007_020c4128(Ov007Sprite *parent, Ov007Sprite *child, struct Ov007Camera *camera);
-void func_ov007_020c4684(Ov007Sprite *sprite, u16 color, int alpha, int polygonId, int flags,
-                         s16 *vec);
+Ov007Sprite *Sprite_Create(int frameCount);
+void Sprite_UpdateWorldPos(Ov007Sprite *sprite, struct Ov007Camera *camera);
+void Sprite_UpdateWorldSize(Ov007Sprite *sprite, struct Ov007Camera *camera);
+void Sprite_ApplyTransform(Ov007Sprite *sprite);
+void Sprite_Draw(Ov007Sprite *sprite);
+void Sprite_UpdateChildWorldSize(Ov007Sprite *base, Ov007Sprite *sprite,
+                                 struct Ov007Camera *camera);
+void Sprite_DrawChild(Ov007Sprite *parent, Ov007Sprite *child, struct Ov007Camera *camera);
+void Sprite_DrawQuad(Ov007Sprite *sprite, u16 color, int alpha, int polygonId, int flags, s16 *vec);
 
 #ifdef __cplusplus
 }
-void func_ov007_020c44c4(Ov007Sprite *sprite);
+void Sprite_Destroy(Ov007Sprite *sprite);
 #endif
 
 #endif

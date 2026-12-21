@@ -14,7 +14,7 @@ extern int func_ov007_020b7a34(void);
 extern void func_ov007_020b7a00(void);
 extern void ItemView_Draw(struct Ov007ItemView *view, struct Ov007Camera *camera);
 extern void Cursor_Draw(void);
-extern "C" void func_ov007_020c2390(struct Ov007Light *light);
+extern "C" void Light_UpdateDirection(struct Ov007Light *light);
 extern "C" void Light_Load(struct Ov007Light *light);
 extern void func_ov007_020b91b4(void);
 extern void func_ov007_020bee14(void);
@@ -79,11 +79,11 @@ void Work_Draw3D(void) {
 
     Cursor_Draw();
     func_ov007_020b2160(0);
-    func_ov007_020c2390(gMenuWork->lights[0]);
+    Light_UpdateDirection(gMenuWork->lights[0]);
     Light_Load(gMenuWork->lights[0]);
     switch (s0->currentState) {
     case 0:
-        func_ov007_020c2390(gMenuWork->lights[1]);
+        Light_UpdateDirection(gMenuWork->lights[1]);
         Light_Load(gMenuWork->lights[1]);
         break;
     case 1:

@@ -16,7 +16,7 @@ extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
 extern "C" void func_ov007_020c0638(Ov007BgLayer *layer, int x, int y, u16 tile);
 extern "C" void func_ov007_020c02d8(void *a, int b, u16 c);
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern "C" void func_ov007_020c1d8c(int a);
+extern "C" void InputLock_Set(int a);
 extern void func_ov007_020ada70(void);
 
 /* Per-frame update of one BG layer slot (Work_Update runs all eight). */
@@ -59,7 +59,7 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
         RequestScreenFade(9, 0, func_ov007_020ada70);
         func_ov007_020c02d8(slot->layer->screen, 24, 0x301);
         slot->layer->dirty = 1;
-        func_ov007_020c1d8c(0);
+        InputLock_Set(0);
         return;
     case 2:
         switch (slot->state->currentState) {

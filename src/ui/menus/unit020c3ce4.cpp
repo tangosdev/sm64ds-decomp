@@ -24,10 +24,10 @@
  * Edges: the two .data hook words 0x02103254 / 0x02103258 and the bss word
  * 0x02104c14 are referenced only by these functions, and the two defaults
  * are referenced only by those .data words (no code calls or loads them).
- * The next function, func_ov007_020c3e7c, frees a sprite group and only
+ * The next function, SpriteGroup_Destroy, frees a sprite group and only
  * calls in through func_ov007_020c3d1c. The left edge is medium:
  * func_ov007_020c3bc8 stores a magic word into the neighbouring .data word
- * 0x02103250 and may belong here, but the colour blend func_ov007_020c3be0
+ * 0x02103250 and may belong here, but the colour blend BlendColor
  * between them references no data at all.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

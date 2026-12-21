@@ -6,9 +6,9 @@
 /* A reconstructed layout and name, not recovered class identity. */
 
 /* The 0x44-byte palette buffer PaletteBuf_Create allocates; Ov007Work
- * keeps three in paletteBufs. func_ov007_020c940c copies 0x40 bytes of
+ * keeps three in paletteBufs. PaletteBuf_Reload copies 0x40 bytes of
  * colours from source into colors, or clears them when source is 0;
- * func_ov007_020c93c4 blends two buffers' colours into a third and
+ * PaletteBuf_Blend blends two buffers' colours into a third and
  * PaletteBuf_SetToonTable hands colors to func_020555a4 as the toon table. */
 typedef struct Ov007PaletteBuf {
     const void *source; /* 0x00 */

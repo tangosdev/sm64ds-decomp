@@ -5,7 +5,7 @@
 
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
  * vtable; plain C helpers). The 0x38-byte BG layer record that
- * func_ov007_020c0aa8 allocates and BgLayer_Init resets. Field roles
+ * BgLayer_Create allocates and BgLayer_Init resets. Field roles
  * come from its readers: func_ov007_020c03b0 (shows the list's layers),
  * func_ov007_020c076c (screen upload and scroll), func_ov007_020c0638
  * (rebuilds screen from source) and BgList_Append (list append). */

@@ -5,8 +5,8 @@
 #include "Ov007OamNode.h"
 #include "nitro/gx/gxcommon.h"
 
-extern void func_ov007_020c0eb0(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
-                                unsigned char prio, int flip, int mosaic, int affineIdx);
+extern void CellEntry_BuildOam(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
+                               unsigned char prio, int flip, int mosaic, int affineIdx);
 extern void OamNode_UpdateAnimation(Ov007OamNode *node, Ov007CellAnim *anim);
 extern int OamNode_Draw(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
                         unsigned char priorityIn, int mosaicIn, int slot);
@@ -45,9 +45,9 @@ int OamNode_Draw(GXOamAttr *oam, Ov007OamNode *node, int x, int y, int shownIn,
                 int i;
                 Ov007Cell *cell = anim->frames[node->frame];
                 for (i = 0; i < cell->count; i++) {
-                    func_ov007_020c0eb0(&oam[slot], &cell->oam[i], (screenX >> 12) + anim->offsetX,
-                                        (screenY >> 12) + anim->offsetY, priority, node->flip,
-                                        mosaic, node->affineIndex);
+                    CellEntry_BuildOam(&oam[slot], &cell->oam[i], (screenX >> 12) + anim->offsetX,
+                                       (screenY >> 12) + anim->offsetY, priority, node->flip,
+                                       mosaic, node->affineIndex);
                     slot++;
                 }
                 OamNode_UpdateAnimation(node, anim);

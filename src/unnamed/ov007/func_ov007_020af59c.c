@@ -3,13 +3,13 @@
 #include "Ov007Settings.h"
 #include "nitro/os/system.h"
 
-extern void func_ov007_020c1d78(int i);
+extern void InputLock_Clear(int i);
 extern void func_ov007_020b0244(void);
 extern void func_ov007_020b7d94(int kind);
 extern void TwoWayChoice_Open(int kind);
 extern int func_ov007_020b79e4(void);
 extern int TwoWayChoice_GetAnswer(void);
-extern void func_ov007_020c1d8c(int i);
+extern void InputLock_Set(int i);
 extern int func_ov007_020b79c8(void);
 extern void Settings_CountStars(void);
 
@@ -28,7 +28,7 @@ void func_ov007_020af59c(void) {
     switch (state) {
     case 9:
         if (ticks == 0) {
-            func_ov007_020c1d78(0);
+            InputLock_Clear(0);
             func_ov007_020b0244();
             gMenuWork->states[2]->requestedState = 0xd;
         }
@@ -54,7 +54,7 @@ void func_ov007_020af59c(void) {
         case 2:
             if (TwoWayChoice_GetAnswer() == 2) {
                 menu->requestedState = 0xa;
-                func_ov007_020c1d8c(0);
+                InputLock_Set(0);
                 return;
             }
             if (TwoWayChoice_GetAnswer() != 3)
@@ -68,7 +68,7 @@ void func_ov007_020af59c(void) {
     case 10:
         if (ticks == 0) {
             func_ov007_020b7d94(0xa);
-            func_ov007_020c1d8c(0);
+            InputLock_Set(0);
         }
         switch (menu->stateWork) {
         case 0: {

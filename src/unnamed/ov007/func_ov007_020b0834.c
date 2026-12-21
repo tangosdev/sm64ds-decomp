@@ -9,7 +9,7 @@
 extern void func_ov007_020c0638(struct Ov007BgLayer *layer, int x, int y, u16 tile);
 extern void func_ov007_020b7d94(int kind);
 extern void FigureScene_StartAnim(int anim, int startFrame, int fadeFrames);
-extern void func_ov007_020c1d8c(int i);
+extern void InputLock_Set(int i);
 extern int func_ov007_020b79c8(void);
 extern int func_ov007_020bdeb0(int a);
 extern void MessageWindow_Close(void);
@@ -29,7 +29,7 @@ void func_ov007_020b0834(void) {
         func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         func_ov007_020b7d94(gMenuWork->settings->dialogKind);
         FigureScene_StartAnim(2, 0, 8);
-        func_ov007_020c1d8c(0);
+        InputLock_Set(0);
     }
 
     switch (gMenuWork->states[1]->stateWork) {

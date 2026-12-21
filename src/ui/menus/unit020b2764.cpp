@@ -37,7 +37,7 @@
  * frees. func_ov007_020b2bd4 alone uses the bss words
  * 0x02103348..0x02103360, which end where unit020b2cdc's (0x02103360)
  * begin. The previous function, func_ov007_020b2728, draws a quad
- * (func_ov007_020c421c) and references no ov007 data, so it is left out;
+ * (Sprite_Draw) and references no ov007 data, so it is left out;
  * the next one, func_ov007_020b2cdc, starts unit020b2cdc.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -797,7 +797,7 @@ extern "C" void func_ov007_020bc658(Ov007Model *model, void *files, int count);
 extern "C" void func_ov007_020bc6b4(Ov007Model *model, void *files, int count);
 extern "C" Ov007Model *func_ov007_020bc6d4(void *bmd, int flags);
 extern Ov007Figure *func_ov007_020beaa0(int index, int figureIndex);
-extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
+extern "C" unsigned short BlendColor(int t, int a, int b);
 
 extern "C" void func_ov007_020b283c(void);
 
@@ -854,7 +854,7 @@ extern "C" void func_ov007_020b2998(void) {
     func_ov007_020b7708(1, &pos);
     gMenuWork->modelGrowth = 0x1000;
     for (i = 0; i < 3; i++) {
-        gMenuWork->screenSprites[i] = func_ov007_020c44e4(1);
+        gMenuWork->screenSprites[i] = Sprite_Create(1);
         sprite = gMenuWork->screenSprites[i];
         sprite->screenX = 0x80000;
         sprite->screenY = 0x60000;
@@ -884,8 +884,8 @@ extern "C" void func_ov007_020b2998(void) {
             sprite->drawFlags |= 1;
             break;
         }
-        func_ov007_020c43bc(sprite, gMenuWork->cameras[1]);
-        func_ov007_020c4388(sprite, gMenuWork->cameras[1]);
+        Sprite_UpdateWorldSize(sprite, gMenuWork->cameras[1]);
+        Sprite_UpdateWorldPos(sprite, gMenuWork->cameras[1]);
     }
     gMenuWork->modelReady = 1;
 }
@@ -932,7 +932,7 @@ void func_ov007_020b283c(void) {
     }
     for (i = 0; i < 3; i++) {
         if (gMenuWork->screenSprites[i] != 0) {
-            func_ov007_020c44c4(gMenuWork->screenSprites[i]);
+            Sprite_Destroy(gMenuWork->screenSprites[i]);
             gMenuWork->screenSprites[i] = 0;
         }
     }
@@ -957,10 +957,10 @@ extern "C" void FigureScene_SetScreenBlend(int t) {
     for (i = 0; i < 2; i++) {
         sprite = gMenuWork->screenSprites[i];
         sprite->cornerColors[3] =
-            func_ov007_020c3be0(t, data_ov007_020ccc50[i].outer, data_ov007_020ccc5c[i].outer);
+            BlendColor(t, data_ov007_020ccc50[i].outer, data_ov007_020ccc5c[i].outer);
         sprite->cornerColors[0] = sprite->cornerColors[3];
         sprite->cornerColors[2] =
-            func_ov007_020c3be0(t, data_ov007_020ccc50[i].inner, data_ov007_020ccc5c[i].inner);
+            BlendColor(t, data_ov007_020ccc50[i].inner, data_ov007_020ccc5c[i].inner);
         sprite->cornerColors[1] = sprite->cornerColors[2];
         if (i == 1) {
             int ramp = (t >= 0x800) ? falling : rising;

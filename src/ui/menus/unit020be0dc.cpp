@@ -68,7 +68,7 @@
  * move, which C++ keeps for a struct with an array member. */
 /* Kept (#821 r72): no C++ spelling of three named ints (VecFx32, Vector3, a
    plain or tagged struct, a temporary) copies memory to memory with ldm/stm;
-   the same copy compiled as C does (measured on func_ov007_020c5dec). */
+   the same copy compiled as C does (measured on Picker_ResetPoints). */
 typedef struct Vec3Words {
     fx32 w[3];
 } Vec3Words;
@@ -146,14 +146,14 @@ extern const u16 data_ov007_020d7c58[];
 extern "C" void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask,
                               void *cb);
 extern "C" void func_0204dc84(char *self);
-extern "C" void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev,
-                                    int frame);
+extern "C" void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev,
+                                     int frame);
 extern void *func_ov007_020b7690(int i);
 extern void func_ov007_020bfd70(struct Ov007Camera *cam, void *pos, int *outX, int *outY);
-extern void func_ov007_020c3e7c(Ov007SpriteGroup *grp);
-extern "C" void func_ov007_020c3ee8(Ov007SpriteGroup *grp, Ov007OamList *list);
-extern "C" Ov007SpriteGroup *func_ov007_020c3f00(const int *layout, int extraAnims);
-extern "C" void func_ov007_020c3fe4(Ov007SpriteItem *item);
+extern void SpriteGroup_Destroy(Ov007SpriteGroup *grp);
+extern "C" void SpriteGroup_AddToList(Ov007SpriteGroup *grp, Ov007OamList *list);
+extern "C" Ov007SpriteGroup *SpriteGroup_Create(const int *layout, int extraAnims);
+extern "C" void SpriteItem_UpdateVisibility(Ov007SpriteItem *item);
 
 /* the figure and its files */
 extern const int data_ov007_020d7c5c[2][2]; /* [figureIndex][index]: animation file */
@@ -413,7 +413,7 @@ void func_ov007_020be684(void *system, Ov007SpriteGroup *grp) {
         item->node->priority = rec->priority;
         item->node->affineIndex = (rec->lifeScale << 4) >> 12;
         if (rec->particle != 0)
-            func_ov007_020c3fe4(item);
+            SpriteItem_UpdateVisibility(item);
     }
 }
 
@@ -429,18 +429,18 @@ void func_ov007_020be50c(void) {
     banks = gMenuWork->display->spriteBanks;
 
     sParticleSprites = (Ov007ParticleSprites *)func_ov007_020c3df4(0, sizeof(Ov007ParticleSprites));
-    sParticleSprites->group = func_ov007_020c3f00(const_cast<int *>(data_ov007_020d7c6c), 2);
+    sParticleSprites->group = SpriteGroup_Create(const_cast<int *>(data_ov007_020d7c6c), 2);
 
     sParticleSprites->tracking = (TrackingRecord *)func_ov007_020c3df4(
         data_ov007_02103234, data_ov007_020d7c6c[0] * sizeof(TrackingRecord));
 
-    func_ov007_020c3ee8(sParticleSprites->group, gMenuWork->display->oamListSub);
+    SpriteGroup_AddToList(sParticleSprites->group, gMenuWork->display->oamListSub);
 
     for (i = 0; i < sParticleSprites->group->layout[0]; i++) {
         item = sParticleSprites->group->items[i];
         item->node->anims[0] = &banks[2]->anims[1];
         item->margin = 8;
-        Sprite_SetAnimation(item->node, 0, 1, 0, 0);
+        OamNode_SetAnimation(item->node, 0, 1, 0, 0);
         func_0204dc84((char *)&sParticleSprites->tracking[i]);
     }
 
@@ -460,7 +460,7 @@ void func_ov007_020be47c(void) {
         sParticleSprites->tracking = 0;
     }
     if (sParticleSprites->group != 0) {
-        func_ov007_020c3e7c(sParticleSprites->group);
+        SpriteGroup_Destroy(sParticleSprites->group);
         sParticleSprites->group = 0;
     }
     func_ov007_020c3d1c(sParticleSprites);
@@ -517,16 +517,16 @@ int func_ov007_020be0dc(void) {
         switch (kind) {
         case 0:
             if (node->animIndex != 0)
-                Sprite_SetAnimation(node, 0, 1, 0, 0);
+                OamNode_SetAnimation(node, 0, 1, 0, 0);
             break;
         case 1: {
             int frame = fig->model->boneAnim->frame;
             if (frame >= 550) {
                 if (node->animIndex != 1)
-                    Sprite_SetAnimation(node, 1, 1, 0, 0);
+                    OamNode_SetAnimation(node, 1, 1, 0, 0);
             } else {
                 if (node->animIndex != 0)
-                    Sprite_SetAnimation(node, 0, 1, 0, 0);
+                    OamNode_SetAnimation(node, 0, 1, 0, 0);
             }
         } break;
         }
@@ -554,7 +554,7 @@ int func_ov007_020be0dc(void) {
             if (scale >= 18)
                 scale = 17;
             if (node->animIndex == 0)
-                Sprite_SetAnimation(node, 0, 0, 0, scale);
+                OamNode_SetAnimation(node, 0, 0, 0, scale);
         }
 
         if (node->animIndex == 0)
@@ -586,7 +586,7 @@ int func_ov007_020be0dc(void) {
             q->visible = 0;
     }
 
-    func_ov007_020c3fe4(sParticleSprites->group->extra);
+    SpriteItem_UpdateVisibility(sParticleSprites->group->extra);
 
     shown = node->visible;
     if (shown != 0 && modelVisible != 0)

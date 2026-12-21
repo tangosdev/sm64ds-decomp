@@ -2,9 +2,9 @@
 #include "Ov007MenuMem.h"
 
 extern void Picker_Init(void *self);
-extern Ov007Follower *func_ov007_020c844c(VecFx32 *p, int q);
-extern Ov007Link *func_ov007_020c80a4(void);
-extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern Ov007Follower *Follower_Create(VecFx32 *p, int q);
+extern Ov007Link *Link_Create(void);
+extern void Link_Bind(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 extern Ov007StrokePath *StrokePath_Create(int a, int b, int c);
 
 /* Allocates the 0xd0-byte picker and its per-group tables for maxGroups
@@ -50,10 +50,10 @@ Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
         p->headLinkPoints[i] = p->tailLinkPoints[i];
     }
 
-    p->posPoint = func_ov007_020c844c(&p->pos, 0xa000);
-    p->anchorPoint = func_ov007_020c844c(&p->anchorPos, 0x1000);
-    p->link = func_ov007_020c80a4();
-    func_ov007_020c8010(p->link, p->anchorPoint, p->posPoint);
+    p->posPoint = Follower_Create(&p->pos, 0xa000);
+    p->anchorPoint = Follower_Create(&p->anchorPos, 0x1000);
+    p->link = Link_Create();
+    Link_Bind(p->link, p->anchorPoint, p->posPoint);
 
     p->path = StrokePath_Create(0, pathCapacity, 1);
     p->pathPoints = func_ov007_020c3df4(0, pathCapacity * 0xc);

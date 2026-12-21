@@ -8,8 +8,8 @@
 #include "Ov007MenuMem.h"
 
 extern "C" int func_ov007_020c3ba8(int);
-extern "C" void *func_ov007_020c9388(int initialState);
-extern "C" void func_ov007_020c937c(void *state);
+extern "C" void *MenuState_Create(int initialState);
+extern "C" void MenuState_Destroy(void *state);
 extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
 
 /* Steps wave i over the mesh: while it holds a line and keepChance wins it
@@ -85,12 +85,12 @@ void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
 }
 
 /* Allocates a mesh wave over the template params: four idle waves
- * (func_ov007_020c9388(-2)), no delay. */
+ * (MenuState_Create(-2)), no delay. */
 Ov007MeshWave *func_ov007_020ca2a8(const Ov007MeshWaveParams *params) {
     Ov007MeshWave *wave = (Ov007MeshWave *)func_ov007_020c3df4(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < 4; i++) {
-        wave->waves[i] = (Ov007MenuState *)func_ov007_020c9388(-2);
+        wave->waves[i] = (Ov007MenuState *)MenuState_Create(-2);
     }
     wave->params = params;
     wave->delay = 0;
@@ -102,7 +102,7 @@ Ov007MeshWave *func_ov007_020ca2a8(const Ov007MeshWaveParams *params) {
 void func_ov007_020ca26c(Ov007MeshWave *wave) {
     int i;
     for (i = 0; i < 4; i++) {
-        func_ov007_020c937c(wave->waves[i]);
+        MenuState_Destroy(wave->waves[i]);
     }
     func_ov007_020c3d1c(wave);
 }

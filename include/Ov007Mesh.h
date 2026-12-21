@@ -11,9 +11,9 @@
 /* The 0x18-byte mesh template (data_ov007_020d7cb0) that
  * func_ov007_020cbbb0 copies whole into the mesh. */
 typedef struct Ov007MeshParams {
-    int pointMass; /* 0x00: Q12, every grid point (func_ov007_020c73f0) */
+    int pointMass; /* 0x00: Q12, every grid point (Grid_Create) */
     /* 0x04/0x08: the mesh's spring, for the grid's rows and columns
-     * (func_ov007_020c7240) and for each cell link's z (func_ov007_020c7a84) */
+     * (Grid_ApplySprings) and for each cell link's z (Link_ApplyOffsetSpringZ) */
     int stiffness;
     int damping;
     /* 0x0c/0x10: the z force func_ov007_020ca578 adds to a poked point, at
@@ -33,8 +33,8 @@ struct Ov007Camera;
  * texture scratch func_ov007_020ca5f0 draws it with. */
 typedef struct Ov007Mesh {
     VecFx32 *verts;  /* 0x00: one per grid point; each grid point's target */
-    Ov007Grid *grid; /* 0x04: func_ov007_020c73f0 */
-    /* 0x08: one func_ov007_020c80a4 link per cell, (columns - 1) *
+    Ov007Grid *grid; /* 0x04: Grid_Create */
+    /* 0x08: one Link_Create link per cell, (columns - 1) *
      * (rows - 1) of them */
     Ov007Link **cellLinks;
     Ov007MeshParams params; /* 0x0c */
@@ -52,7 +52,7 @@ typedef struct Ov007Mesh {
 
 typedef char Ov007Mesh_size_must_be_0x38[sizeof(Ov007Mesh) == 0x38 ? 1 : -1];
 
-/* The 0x2c-byte texture record func_ov007_020c15ec fills (see unit020c1404). */
+/* The 0x2c-byte texture record Ov007Texture::Init fills (see unit020c1404). */
 struct Ov007Texture;
 
 /* The 0x34-byte material func_ov007_020cbf8c copies from a template
@@ -66,8 +66,8 @@ typedef struct Ov007MeshMaterial {
     s32 warpT;       /* 0x10: likewise for y and cellHeight */
     s32 tilesS;      /* 0x14: texture widths across the mesh */
     s32 tilesT;      /* 0x18: texture heights down it */
-    s32 texRepeat;   /* 0x1c: func_ov007_020c1448 `repeat` */
-    s32 texColor0;   /* 0x20: func_ov007_020c1448 `color0` */
+    s32 texRepeat;   /* 0x1c: Ov007Texture::BindTexels `repeat` */
+    s32 texColor0;   /* 0x20: Ov007Texture::BindTexels `color0` */
     s32 alpha;       /* 0x24: POLYGON_ATTR bits 16-20; 0x1f = opaque */
     u16 diffuse;     /* 0x28: DIF_AMB low half; 0x7fff = white */
     u16 ambient;     /* 0x2a: DIF_AMB high half */
@@ -97,7 +97,7 @@ typedef char Ov007MeshWaveParams_size_must_be_0x14[sizeof(Ov007MeshWaveParams) =
 typedef struct Ov007MeshWave {
     int frame;                   /* 0x00: func_ov007_020ca1d4 counts it up every call */
     int delay;                   /* 0x04: no wave runs until it counts down to 0 */
-    Ov007MenuState *waves[4];    /* 0x08: func_ov007_020c9388(-2) */
+    Ov007MenuState *waves[4];    /* 0x08: MenuState_Create(-2) */
     const Ov007MeshWaveParams *params; /* 0x18: func_ov007_020ca2a8's argument */
 } Ov007MeshWave;
 

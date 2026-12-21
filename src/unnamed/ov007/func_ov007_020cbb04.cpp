@@ -2,9 +2,9 @@
 #include "Ov007Mesh.h"
 #include "Ov007MenuMem.h"
 
-/* func_ov007_020c8098 is a long-branch veneer to func_ov007_020c3d1c, the
+/* Link_Destroy is a long-branch veneer to func_ov007_020c3d1c, the
  * free hook. */
-extern "C" void func_ov007_020c8098(void *p);
+extern "C" void Link_Destroy(void *p);
 extern "C" void Grid_Destroy(Ov007Grid *grid);
 
 /* Frees the mesh func_ov007_020cbbb0 builds: its buffers, every cell link,
@@ -20,7 +20,7 @@ void func_ov007_020cbb04(Ov007Mesh *mesh) {
     Ov007Grid *grid = mesh->grid;
     if ((grid->rows - 1) * (grid->columns - 1) > 0) {
         do {
-            func_ov007_020c8098(mesh->cellLinks[i]);
+            Link_Destroy(mesh->cellLinks[i]);
             i++;
             grid = mesh->grid;
         } while (i < (grid->rows - 1) * (grid->columns - 1));

@@ -7,10 +7,10 @@ extern const Ov007ItemLayout data_ov007_020ccbc4[];
 extern const u8 data_ov007_020ccb7d[];
 
 extern Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
-extern Ov007OamNode *func_ov007_020c11ac(int n);
-extern void func_ov007_020c10b0(Ov007OamNode *parent, Ov007OamNode *child);
+extern Ov007OamNode *OamNode_Create(int n);
+extern void OamNode_AddChild(Ov007OamNode *parent, Ov007OamNode *child);
 extern void OamList_Append(Ov007OamList *list, Ov007OamNode *node);
-extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
+extern void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
 /* data_ov007_020ccb7c: one 8-byte row per item. data_ov007_020ccb7d is
  * the same table's animCount byte, read by its own symbol. */
@@ -29,12 +29,12 @@ Ov007ItemNode *func_ov007_020ade58(int index) {
     int sb;
 
     s->item = Item_Create(index, (Ov007ItemLayout *)&data_ov007_020ccbc4[index], 0);
-    r4 = func_ov007_020c11ac(data_ov007_020ccb7d[index * 8]);
+    r4 = OamNode_Create(data_ov007_020ccb7d[index * 8]);
     s->node = r4;
 
     switch (s->item->id) {
     case 0:
-        func_ov007_020c10b0(r4, func_ov007_020c11ac(1));
+        OamNode_AddChild(r4, OamNode_Create(1));
         OamList_Append(r6->oamListSub, r4);
         r4->head->x = 0xe8000;
         r4->priority = 1;
@@ -72,12 +72,12 @@ Ov007ItemNode *func_ov007_020ade58(int index) {
             r7 = 1;
         } else if (state == 0) {
             r4->head->anims[sb] = &sl[r7]->anims[entry->animIndices[sb]];
-            Sprite_SetAnimation(r4->head, 0, 0, 0, 0);
+            OamNode_SetAnimation(r4->head, 0, 0, 0, 0);
         }
 
         r4->anims[sb] = &sl[r7]->anims[entry->animIndices[sb]];
     }
 
-    Sprite_SetAnimation(s->node, 0, 0, 0, 0);
+    OamNode_SetAnimation(s->node, 0, 0, 0, 0);
     return s;
 }

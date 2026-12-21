@@ -9,7 +9,7 @@
 #include "nitro/fx/fx_cp.h"
 
 extern "C" void FigureScene_StartAnim(int a, int b, int c);
-extern int func_ov007_020c1da0(int i);
+extern int InputLock_IsSet(int i);
 extern "C" void Work_MakeChoice(int r4);
 
 extern "C" void func_ov007_020b1cf0(void) {
@@ -53,7 +53,7 @@ extern "C" void func_ov007_020b1cf0(void) {
         }
     }
 
-    if (gMenuWork->itemViews[7]->item->fade == 0x1000 && func_ov007_020c1da0(0) == 0) {
+    if (gMenuWork->itemViews[7]->item->fade == 0x1000 && InputLock_IsSet(0) == 0) {
         Ov007Touch *r1 = gMenuWork->touch;
         if (r1->cur.touch != 0 && r1->prev.touch == 0 && r1->releasedFrames >= 1) {
             flag = 1;

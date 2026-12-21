@@ -35,7 +35,7 @@ extern "C" void func_ov007_020ca5f0(Ov007Mesh *mesh, Ov007MeshMaterial *mat, Vec
         tw = 8 << tex->sizeS;
         th = 8 << tex->sizeT;
     }
-    tex->func_ov007_020c1448(1, mat->texRepeat, 0, mat->texColor0);
+    tex->BindTexels(1, mat->texRepeat, 0, mat->texColor0);
     Texture_BindPalette(tex);
     REG_POLYGON_ATTR =
         0x8c1 | (mat->polygonMode << 4) | (mat->polygonId << 24) | (mat->alpha << 16);
