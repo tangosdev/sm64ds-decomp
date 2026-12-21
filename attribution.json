@@ -1411,7 +1411,7 @@
     "src/runtime/actor/ActorDerived.cpp#_ZN7dBase_c5SpawnEjP7fBase_cii": "andrewboudreau",
     "src/runtime/actor/ActorDerived.cpp#_ZN7dBase_cD0Ev": "andrewboudreau",
     "src/runtime/actor/ActorDerived.cpp#_ZN7dBase_cD1Ev": "tangosdev",
-    "src/runtime/actor/ActorDerived.cpp#func_02013edc": "ruspecial",
+    "src/runtime/actor/ActorDerived.cpp#_ZN7dBase_c10createRootEiji": "ruspecial",
     "src/game/actors/daTrsIcon_c/_ZN11daTrsIcon_c13InitResourcesEv.cpp": "tangosdev",
     "src/game/actors/daTrsIcon_c/_ZN11daTrsIcon_c13InitResourcesEv.cpp#_ZN10BigBooIcon13InitResourcesEv": "tangosdev",
     "src/game/actors/daTrsIcon_c/_ZN11daTrsIcon_cD0Ev.cpp": "tangosdev",

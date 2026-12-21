@@ -69,7 +69,6 @@ extern dFdBrightness_c *data_0209d4ac;
 }
 extern void func_02011b7c(void);
 extern void func_02011974(void *object);
-extern int func_02013edc(s32 sceneID, s32 param, int a);
 
 /* The scene's two global faders: the colour fade every scene change runs
    (SetAndStopColorFader, StartSceneFade) and the plain brightness fade
@@ -360,7 +359,7 @@ int dScene_c::SpawnIfNecessary()
     if (data_02092660 != 0 || (sceneID = gNextSceneId) == 0x187)
         return 0;
     {
-        int spawned = func_02013edc(sceneID, gNextSceneParam, 1);
+        int spawned = dBase_c::createRoot(sceneID, gNextSceneParam, 1);
         if (spawned == 0)
             return 0;
         gNextSceneId = 0x187;

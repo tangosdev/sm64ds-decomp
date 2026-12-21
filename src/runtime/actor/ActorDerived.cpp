@@ -4,15 +4,14 @@
  *
  * Adds no members and no new virtuals; AfterInitResources (slot 2) is the key
  * function, so this TU owns the vtable with D1/D0 dragged in beside it and no
- * forcing scaffold. Spawn veneers the actor factory; func_02013edc veneers the
- * scene-spawn path. Written last-to-first: mwccarm emits .text in reverse
+ * forcing scaffold. Spawn veneers the actor factory; createRoot (NSMBW's
+ * dBase_c::createRoot) veneers the scene-spawn path. Written last-to-first: mwccarm emits .text in reverse
  * source order. Size is asserted in include/dBase_c.h (0x50, fBase_c's own).
  *
  * deslop leftovers:
- * - func_02013edc keeps its ROM label: the scene-creation veneer, enclosed by
- *   this class's own run. Spelled void although its only caller
- *   (dScene_c::SpawnIfNecessary) reads r0 as the spawned scene actor -- a
- *   0xc-byte veneer cannot evidence a return value, the same doctrine
+ * - createRoot returns int, as fBase_c::createRoot does here: its only caller
+ *   (dScene_c::SpawnIfNecessary) reads r0 as the spawned scene actor, and a
+ *   0xc-byte veneer cannot evidence a return type, the same doctrine
  *   include/dBase_c.h records for Spawn.
  * - Spawn's trailing (int, int) keep the header's a/b: dActor_c::Spawn
  *   passes (spawnParam, 2) and other callers (mode/entranceId, 0), and this
@@ -60,6 +59,6 @@ fBase_c *dBase_c::Spawn(u32 actorID, fBase_c *parent, int a, int b) {
     return createChild(actorID, parent, a, b);
 }
 
-int func_02013edc(int a, int b, int c) {
+int dBase_c::createRoot(int a, u32 b, int c) {
     return fBase_c::createRoot(a, b, c);
 }
