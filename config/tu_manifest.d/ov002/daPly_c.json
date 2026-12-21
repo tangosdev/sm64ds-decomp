@@ -11894,105 +11894,105 @@
       "evidence": "compiler-generated __register_global_object node for the texture-sequence handle gWTxReturnDownTextureSequenceFile (ASSET_W_TX_RETURN_DOWN_BTP)"
     },
     {
-      "symbol": "data_ov002_0210ffec",
+      "symbol": "_ZN7daPly_c13ST_LEDGE_HANGE",
       "address": "0x0210ffec",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110004",
+      "symbol": "_ZN7daPly_c13ST_LEDGE_GRABE",
       "address": "0x02110004",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211001c",
+      "symbol": "_ZN7daPly_c16ST_CEILING_GRATEE",
       "address": "0x0211001c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110034",
+      "symbol": "_ZN7daPly_c14ST_YOSHI_POWERE",
       "address": "0x02110034",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211004c",
+      "symbol": "_ZN7daPly_c10ST_SWALLOWE",
       "address": "0x0211004c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110064",
+      "symbol": "_ZN7daPly_c17ST_IN_YOSHI_MOUTHE",
       "address": "0x02110064",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211007c",
+      "symbol": "_ZN7daPly_c18ST_SMALL_LAUNCH_UPE",
       "address": "0x0211007c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110094",
+      "symbol": "_ZN7daPly_c7ST_HURTE",
       "address": "0x02110094",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021100ac",
+      "symbol": "_ZN7daPly_c13ST_HURT_WATERE",
       "address": "0x021100ac",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021100c4",
+      "symbol": "_ZN7daPly_c14ST_ELECTROCUTEE",
       "address": "0x021100c4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021100dc",
+      "symbol": "_ZN7daPly_c12ST_BURN_FIREE",
       "address": "0x021100dc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021100f4",
+      "symbol": "_ZN7daPly_c12ST_BURN_LAVAE",
       "address": "0x021100f4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211010c",
+      "symbol": "_ZN7daPly_c11ST_DEAD_HITE",
       "address": "0x0211010c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110124",
+      "symbol": "_ZN7daPly_c11ST_DEAD_PITE",
       "address": "0x02110124",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211013c",
+      "symbol": "_ZN7daPly_c7ST_WALKE",
       "address": "0x0211013c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -12006,63 +12006,63 @@
       "evidence": "daPly_c::ST_WAIT, a static member aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211016c",
+      "symbol": "_ZN7daPly_c10ST_GRABBEDE",
       "address": "0x0211016c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110184",
+      "symbol": "_ZN7daPly_c14ST_TURN_AROUNDE",
       "address": "0x02110184",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211019c",
+      "symbol": "_ZN7daPly_c7ST_JUMPE",
       "address": "0x0211019c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021101b4",
+      "symbol": "_ZN7daPly_c7ST_FALLE",
       "address": "0x021101b4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021101cc",
+      "symbol": "_ZN7daPly_c9ST_THROWNE",
       "address": "0x021101cc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021101e4",
+      "symbol": "_ZN7daPly_c12ST_SIDE_FLIPE",
       "address": "0x021101e4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021101fc",
+      "symbol": "_ZN7daPly_c21ST_SLIDE_KICK_RECOVERE",
       "address": "0x021101fc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110214",
+      "symbol": "_ZN7daPly_c6ST_FLYE",
       "address": "0x02110214",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211022c",
+      "symbol": "_ZN7daPly_c13ST_NO_CONTROLE",
       "address": "0x0211022c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -12076,364 +12076,364 @@
       "evidence": "daPly_c::ST_OWL, a static member aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211025c",
+      "symbol": "_ZN7daPly_c12ST_DEBUG_FLYE",
       "address": "0x0211025c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110274",
+      "symbol": "_ZN7daPly_c13ST_WIND_CARRYE",
       "address": "0x02110274",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211028c",
+      "symbol": "_ZN7daPly_c10ST_BALLOONE",
       "address": "0x0211028c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021102a4",
+      "symbol": "_ZN7daPly_c11ST_TELEPORTE",
       "address": "0x021102a4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021102bc",
+      "symbol": "_ZN7daPly_c15ST_TORNADO_SPINE",
       "address": "0x021102bc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021102d4",
+      "symbol": "_ZN7daPly_c9ST_CANNONE",
       "address": "0x021102d4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021102ec",
+      "symbol": "_ZN7daPly_c9ST_SQUISHE",
       "address": "0x021102ec",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110304",
+      "symbol": "_ZN7daPly_c8ST_SHELLE",
       "address": "0x02110304",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211031c",
+      "symbol": "_ZN7daPly_c16ST_STOMACH_SLIDEE",
       "address": "0x0211031c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110334",
+      "symbol": "_ZN7daPly_c13ST_BUTT_SLIDEE",
       "address": "0x02110334",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211034c",
+      "symbol": "_ZN7daPly_c14ST_DIZZY_STARSE",
       "address": "0x0211034c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110364",
+      "symbol": "_ZN7daPly_c13ST_HOLD_LIGHTE",
       "address": "0x02110364",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211037c",
+      "symbol": "_ZN7daPly_c7ST_BONKE",
       "address": "0x0211037c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110394",
+      "symbol": "_ZN7daPly_c13ST_HOLD_HEAVYE",
       "address": "0x02110394",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021103ac",
+      "symbol": "_ZN7daPly_c13ST_WALL_SLIDEE",
       "address": "0x021103ac",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021103c4",
+      "symbol": "_ZN7daPly_c20ST_BOWSER_EARTHQUAKEE",
       "address": "0x021103c4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021103dc",
+      "symbol": "_ZN7daPly_c12ST_WALL_JUMPE",
       "address": "0x021103dc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021103f4",
+      "symbol": "_ZN7daPly_c13ST_SLOPE_JUMPE",
       "address": "0x021103f4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211040c",
+      "symbol": "_ZN7daPly_c18ST_STUCK_IN_GROUNDE",
       "address": "0x0211040c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110424",
+      "symbol": "_ZN7daPly_c7ST_LANDE",
       "address": "0x02110424",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211043c",
+      "symbol": "_ZN7daPly_c10ST_ON_WALLE",
       "address": "0x0211043c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110454",
+      "symbol": "_ZN7daPly_c7ST_SPINE",
       "address": "0x02110454",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211046c",
+      "symbol": "_ZN7daPly_c7ST_TALKE",
       "address": "0x0211046c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110484",
+      "symbol": "_ZN7daPly_c15ST_CRAZED_CRATEE",
       "address": "0x02110484",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211049c",
+      "symbol": "_ZN7daPly_c17ST_WAIT_QUICKSANDE",
       "address": "0x0211049c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021104b4",
+      "symbol": "_ZN7daPly_c14ST_LEVEL_ENTERE",
       "address": "0x021104b4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021104cc",
+      "symbol": "_ZN7daPly_c17ST_JUMP_QUICKSANDE",
       "address": "0x021104cc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021104e4",
+      "symbol": "_ZN7daPly_c9ST_CROUCHE",
       "address": "0x021104e4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021104fc",
+      "symbol": "_ZN7daPly_c10ST_RESPAWNE",
       "address": "0x021104fc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110514",
+      "symbol": "_ZN7daPly_c8ST_CRAWLE",
       "address": "0x02110514",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211052c",
+      "symbol": "_ZN7daPly_c12ST_BACK_FLIPE",
       "address": "0x0211052c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110544",
+      "symbol": "_ZN7daPly_c18ST_OPENING_WAKE_UPE",
       "address": "0x02110544",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211055c",
+      "symbol": "_ZN7daPly_c12ST_LONG_JUMPE",
       "address": "0x0211055c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110574",
+      "symbol": "_ZN7daPly_c13ST_PUNCH_KICKE",
       "address": "0x02110574",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211058c",
+      "symbol": "_ZN7daPly_c13ST_ENDING_FLYE",
       "address": "0x0211058c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021105a4",
+      "symbol": "_ZN7daPly_c15ST_GROUND_POUNDE",
       "address": "0x021105a4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021105bc",
+      "symbol": "_ZN7daPly_c7ST_DIVEE",
       "address": "0x021105bc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021105d4",
+      "symbol": "_ZN7daPly_c8ST_THROWE",
       "address": "0x021105d4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021105ec",
+      "symbol": "_ZN7daPly_c19ST_GRAB_BOWSER_TAILE",
       "address": "0x021105ec",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110604",
+      "symbol": "_ZN7daPly_c15ST_SWING_PLAYERE",
       "address": "0x02110604",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211061c",
+      "symbol": "_ZN7daPly_c13ST_SWEEP_KICKE",
       "address": "0x0211061c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110634",
+      "symbol": "_ZN7daPly_c13ST_SLIDE_KICKE",
       "address": "0x02110634",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211064c",
+      "symbol": "_ZN7daPly_c14ST_CAMERA_ZOOME",
       "address": "0x0211064c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110664",
+      "symbol": "_ZN7daPly_c7ST_NULLE",
       "address": "0x02110664",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211067c",
+      "symbol": "_ZN7daPly_c7ST_SWIME",
       "address": "0x0211067c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110694",
+      "symbol": "_ZN7daPly_c13ST_WATER_JUMPE",
       "address": "0x02110694",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021106ac",
+      "symbol": "_ZN7daPly_c21ST_METAL_WATER_GROUNDE",
       "address": "0x021106ac",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021106c4",
+      "symbol": "_ZN7daPly_c20ST_METAL_WATER_WATERE",
       "address": "0x021106c4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021106dc",
+      "symbol": "_ZN7daPly_c8ST_CLIMBE",
       "address": "0x021106dc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_021106f4",
+      "symbol": "_ZN7daPly_c12ST_HEADSTANDE",
       "address": "0x021106f4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_0211070c",
+      "symbol": "_ZN7daPly_c12ST_POLE_JUMPE",
       "address": "0x0211070c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "daPly_c::State aggregate-initialized from three pointers to member; __sinit_d_a_ply_methods.cpp copies them in"
     },
     {
-      "symbol": "data_ov002_02110724",
+      "symbol": "_ZN7daPly_c17ST_HEADSTAND_JUMPE",
       "address": "0x02110724",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -37865,7 +37865,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211013c",
+      "symbol": "_ZN7daPly_c7ST_WALKE",
       "target_module": "ov002",
       "target_address": "0x0211013c"
     },
@@ -37945,7 +37945,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110184",
+      "symbol": "_ZN7daPly_c14ST_TURN_AROUNDE",
       "target_module": "ov002",
       "target_address": "0x02110184"
     },
@@ -37975,7 +37975,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211019c",
+      "symbol": "_ZN7daPly_c7ST_JUMPE",
       "target_module": "ov002",
       "target_address": "0x0211019c"
     },
@@ -38005,7 +38005,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021101b4",
+      "symbol": "_ZN7daPly_c7ST_FALLE",
       "target_module": "ov002",
       "target_address": "0x021101b4"
     },
@@ -38035,7 +38035,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021101e4",
+      "symbol": "_ZN7daPly_c12ST_SIDE_FLIPE",
       "target_module": "ov002",
       "target_address": "0x021101e4"
     },
@@ -38065,7 +38065,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021101fc",
+      "symbol": "_ZN7daPly_c21ST_SLIDE_KICK_RECOVERE",
       "target_module": "ov002",
       "target_address": "0x021101fc"
     },
@@ -38095,7 +38095,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110214",
+      "symbol": "_ZN7daPly_c6ST_FLYE",
       "target_module": "ov002",
       "target_address": "0x02110214"
     },
@@ -38165,7 +38165,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110274",
+      "symbol": "_ZN7daPly_c13ST_WIND_CARRYE",
       "target_module": "ov002",
       "target_address": "0x02110274"
     },
@@ -38195,7 +38195,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211028c",
+      "symbol": "_ZN7daPly_c10ST_BALLOONE",
       "target_module": "ov002",
       "target_address": "0x0211028c"
     },
@@ -38235,7 +38235,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021102bc",
+      "symbol": "_ZN7daPly_c15ST_TORNADO_SPINE",
       "target_module": "ov002",
       "target_address": "0x021102bc"
     },
@@ -38265,7 +38265,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021102d4",
+      "symbol": "_ZN7daPly_c9ST_CANNONE",
       "target_module": "ov002",
       "target_address": "0x021102d4"
     },
@@ -38305,7 +38305,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110304",
+      "symbol": "_ZN7daPly_c8ST_SHELLE",
       "target_module": "ov002",
       "target_address": "0x02110304"
     },
@@ -38345,7 +38345,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211031c",
+      "symbol": "_ZN7daPly_c16ST_STOMACH_SLIDEE",
       "target_module": "ov002",
       "target_address": "0x0211031c"
     },
@@ -38375,7 +38375,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110334",
+      "symbol": "_ZN7daPly_c13ST_BUTT_SLIDEE",
       "target_module": "ov002",
       "target_address": "0x02110334"
     },
@@ -38405,7 +38405,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110364",
+      "symbol": "_ZN7daPly_c13ST_HOLD_LIGHTE",
       "target_module": "ov002",
       "target_address": "0x02110364"
     },
@@ -38445,7 +38445,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110394",
+      "symbol": "_ZN7daPly_c13ST_HOLD_HEAVYE",
       "target_module": "ov002",
       "target_address": "0x02110394"
     },
@@ -38475,7 +38475,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021103ac",
+      "symbol": "_ZN7daPly_c13ST_WALL_SLIDEE",
       "target_module": "ov002",
       "target_address": "0x021103ac"
     },
@@ -38505,7 +38505,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021103dc",
+      "symbol": "_ZN7daPly_c12ST_WALL_JUMPE",
       "target_module": "ov002",
       "target_address": "0x021103dc"
     },
@@ -38535,7 +38535,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021103f4",
+      "symbol": "_ZN7daPly_c13ST_SLOPE_JUMPE",
       "target_module": "ov002",
       "target_address": "0x021103f4"
     },
@@ -38565,7 +38565,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110424",
+      "symbol": "_ZN7daPly_c7ST_LANDE",
       "target_module": "ov002",
       "target_address": "0x02110424"
     },
@@ -38595,7 +38595,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211043c",
+      "symbol": "_ZN7daPly_c10ST_ON_WALLE",
       "target_module": "ov002",
       "target_address": "0x0211043c"
     },
@@ -38625,7 +38625,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110454",
+      "symbol": "_ZN7daPly_c7ST_SPINE",
       "target_module": "ov002",
       "target_address": "0x02110454"
     },
@@ -38665,7 +38665,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110484",
+      "symbol": "_ZN7daPly_c15ST_CRAZED_CRATEE",
       "target_module": "ov002",
       "target_address": "0x02110484"
     },
@@ -38705,7 +38705,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211049c",
+      "symbol": "_ZN7daPly_c17ST_WAIT_QUICKSANDE",
       "target_module": "ov002",
       "target_address": "0x0211049c"
     },
@@ -38735,7 +38735,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021104cc",
+      "symbol": "_ZN7daPly_c17ST_JUMP_QUICKSANDE",
       "target_module": "ov002",
       "target_address": "0x021104cc"
     },
@@ -38765,7 +38765,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021104e4",
+      "symbol": "_ZN7daPly_c9ST_CROUCHE",
       "target_module": "ov002",
       "target_address": "0x021104e4"
     },
@@ -38805,7 +38805,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110514",
+      "symbol": "_ZN7daPly_c8ST_CRAWLE",
       "target_module": "ov002",
       "target_address": "0x02110514"
     },
@@ -38835,7 +38835,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211052c",
+      "symbol": "_ZN7daPly_c12ST_BACK_FLIPE",
       "target_module": "ov002",
       "target_address": "0x0211052c"
     },
@@ -38865,7 +38865,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211055c",
+      "symbol": "_ZN7daPly_c12ST_LONG_JUMPE",
       "target_module": "ov002",
       "target_address": "0x0211055c"
     },
@@ -38895,7 +38895,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110574",
+      "symbol": "_ZN7daPly_c13ST_PUNCH_KICKE",
       "target_module": "ov002",
       "target_address": "0x02110574"
     },
@@ -38925,7 +38925,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021105a4",
+      "symbol": "_ZN7daPly_c15ST_GROUND_POUNDE",
       "target_module": "ov002",
       "target_address": "0x021105a4"
     },
@@ -38965,7 +38965,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021105bc",
+      "symbol": "_ZN7daPly_c7ST_DIVEE",
       "target_module": "ov002",
       "target_address": "0x021105bc"
     },
@@ -38995,7 +38995,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021105d4",
+      "symbol": "_ZN7daPly_c8ST_THROWE",
       "target_module": "ov002",
       "target_address": "0x021105d4"
     },
@@ -39025,7 +39025,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021105ec",
+      "symbol": "_ZN7daPly_c19ST_GRAB_BOWSER_TAILE",
       "target_module": "ov002",
       "target_address": "0x021105ec"
     },
@@ -39065,7 +39065,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110604",
+      "symbol": "_ZN7daPly_c15ST_SWING_PLAYERE",
       "target_module": "ov002",
       "target_address": "0x02110604"
     },
@@ -39105,7 +39105,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211061c",
+      "symbol": "_ZN7daPly_c13ST_SWEEP_KICKE",
       "target_module": "ov002",
       "target_address": "0x0211061c"
     },
@@ -39135,7 +39135,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110634",
+      "symbol": "_ZN7daPly_c13ST_SLIDE_KICKE",
       "target_module": "ov002",
       "target_address": "0x02110634"
     },
@@ -39165,7 +39165,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211064c",
+      "symbol": "_ZN7daPly_c14ST_CAMERA_ZOOME",
       "target_module": "ov002",
       "target_address": "0x0211064c"
     },
@@ -39205,7 +39205,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110664",
+      "symbol": "_ZN7daPly_c7ST_NULLE",
       "target_module": "ov002",
       "target_address": "0x02110664"
     },
@@ -39245,7 +39245,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211067c",
+      "symbol": "_ZN7daPly_c7ST_SWIME",
       "target_module": "ov002",
       "target_address": "0x0211067c"
     },
@@ -39285,7 +39285,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110694",
+      "symbol": "_ZN7daPly_c13ST_WATER_JUMPE",
       "target_module": "ov002",
       "target_address": "0x02110694"
     },
@@ -39315,7 +39315,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021106ac",
+      "symbol": "_ZN7daPly_c21ST_METAL_WATER_GROUNDE",
       "target_module": "ov002",
       "target_address": "0x021106ac"
     },
@@ -39355,7 +39355,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021106c4",
+      "symbol": "_ZN7daPly_c20ST_METAL_WATER_WATERE",
       "target_module": "ov002",
       "target_address": "0x021106c4"
     },
@@ -39395,7 +39395,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021106dc",
+      "symbol": "_ZN7daPly_c8ST_CLIMBE",
       "target_module": "ov002",
       "target_address": "0x021106dc"
     },
@@ -39435,7 +39435,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021106f4",
+      "symbol": "_ZN7daPly_c12ST_HEADSTANDE",
       "target_module": "ov002",
       "target_address": "0x021106f4"
     },
@@ -39475,7 +39475,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211070c",
+      "symbol": "_ZN7daPly_c12ST_POLE_JUMPE",
       "target_module": "ov002",
       "target_address": "0x0211070c"
     },
@@ -39505,7 +39505,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110724",
+      "symbol": "_ZN7daPly_c17ST_HEADSTAND_JUMPE",
       "target_module": "ov002",
       "target_address": "0x02110724"
     },
@@ -39535,7 +39535,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0210ffec",
+      "symbol": "_ZN7daPly_c13ST_LEDGE_HANGE",
       "target_module": "ov002",
       "target_address": "0x0210ffec"
     },
@@ -39575,7 +39575,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110004",
+      "symbol": "_ZN7daPly_c13ST_LEDGE_GRABE",
       "target_module": "ov002",
       "target_address": "0x02110004"
     },
@@ -39605,7 +39605,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211001c",
+      "symbol": "_ZN7daPly_c16ST_CEILING_GRATEE",
       "target_module": "ov002",
       "target_address": "0x0211001c"
     },
@@ -39635,7 +39635,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110034",
+      "symbol": "_ZN7daPly_c14ST_YOSHI_POWERE",
       "target_module": "ov002",
       "target_address": "0x02110034"
     },
@@ -39675,7 +39675,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211004c",
+      "symbol": "_ZN7daPly_c10ST_SWALLOWE",
       "target_module": "ov002",
       "target_address": "0x0211004c"
     },
@@ -39705,7 +39705,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110064",
+      "symbol": "_ZN7daPly_c17ST_IN_YOSHI_MOUTHE",
       "target_module": "ov002",
       "target_address": "0x02110064"
     },
@@ -39745,7 +39745,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211007c",
+      "symbol": "_ZN7daPly_c18ST_SMALL_LAUNCH_UPE",
       "target_module": "ov002",
       "target_address": "0x0211007c"
     },
@@ -39775,7 +39775,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110094",
+      "symbol": "_ZN7daPly_c7ST_HURTE",
       "target_module": "ov002",
       "target_address": "0x02110094"
     },
@@ -39815,7 +39815,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021100ac",
+      "symbol": "_ZN7daPly_c13ST_HURT_WATERE",
       "target_module": "ov002",
       "target_address": "0x021100ac"
     },
@@ -39845,7 +39845,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021100c4",
+      "symbol": "_ZN7daPly_c14ST_ELECTROCUTEE",
       "target_module": "ov002",
       "target_address": "0x021100c4"
     },
@@ -39875,7 +39875,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021100dc",
+      "symbol": "_ZN7daPly_c12ST_BURN_FIREE",
       "target_module": "ov002",
       "target_address": "0x021100dc"
     },
@@ -39905,7 +39905,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021100f4",
+      "symbol": "_ZN7daPly_c12ST_BURN_LAVAE",
       "target_module": "ov002",
       "target_address": "0x021100f4"
     },
@@ -39935,7 +39935,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211010c",
+      "symbol": "_ZN7daPly_c11ST_DEAD_HITE",
       "target_module": "ov002",
       "target_address": "0x0211010c"
     },
@@ -39965,7 +39965,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110124",
+      "symbol": "_ZN7daPly_c11ST_DEAD_PITE",
       "target_module": "ov002",
       "target_address": "0x02110124"
     },
@@ -39995,7 +39995,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211016c",
+      "symbol": "_ZN7daPly_c10ST_GRABBEDE",
       "target_module": "ov002",
       "target_address": "0x0211016c"
     },
@@ -40035,7 +40035,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021101cc",
+      "symbol": "_ZN7daPly_c9ST_THROWNE",
       "target_module": "ov002",
       "target_address": "0x021101cc"
     },
@@ -40075,7 +40075,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211022c",
+      "symbol": "_ZN7daPly_c13ST_NO_CONTROLE",
       "target_module": "ov002",
       "target_address": "0x0211022c"
     },
@@ -40115,7 +40115,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211025c",
+      "symbol": "_ZN7daPly_c12ST_DEBUG_FLYE",
       "target_module": "ov002",
       "target_address": "0x0211025c"
     },
@@ -40145,7 +40145,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021102a4",
+      "symbol": "_ZN7daPly_c11ST_TELEPORTE",
       "target_module": "ov002",
       "target_address": "0x021102a4"
     },
@@ -40175,7 +40175,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021102ec",
+      "symbol": "_ZN7daPly_c9ST_SQUISHE",
       "target_module": "ov002",
       "target_address": "0x021102ec"
     },
@@ -40215,7 +40215,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211034c",
+      "symbol": "_ZN7daPly_c14ST_DIZZY_STARSE",
       "target_module": "ov002",
       "target_address": "0x0211034c"
     },
@@ -40255,7 +40255,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211037c",
+      "symbol": "_ZN7daPly_c7ST_BONKE",
       "target_module": "ov002",
       "target_address": "0x0211037c"
     },
@@ -40285,7 +40285,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021103c4",
+      "symbol": "_ZN7daPly_c20ST_BOWSER_EARTHQUAKEE",
       "target_module": "ov002",
       "target_address": "0x021103c4"
     },
@@ -40315,7 +40315,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211040c",
+      "symbol": "_ZN7daPly_c18ST_STUCK_IN_GROUNDE",
       "target_module": "ov002",
       "target_address": "0x0211040c"
     },
@@ -40345,7 +40345,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211046c",
+      "symbol": "_ZN7daPly_c7ST_TALKE",
       "target_module": "ov002",
       "target_address": "0x0211046c"
     },
@@ -40385,7 +40385,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021104b4",
+      "symbol": "_ZN7daPly_c14ST_LEVEL_ENTERE",
       "target_module": "ov002",
       "target_address": "0x021104b4"
     },
@@ -40425,7 +40425,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_021104fc",
+      "symbol": "_ZN7daPly_c10ST_RESPAWNE",
       "target_module": "ov002",
       "target_address": "0x021104fc"
     },
@@ -40455,7 +40455,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_02110544",
+      "symbol": "_ZN7daPly_c18ST_OPENING_WAKE_UPE",
       "target_module": "ov002",
       "target_address": "0x02110544"
     },
@@ -40485,7 +40485,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov002_0211058c",
+      "symbol": "_ZN7daPly_c13ST_ENDING_FLYE",
       "target_module": "ov002",
       "target_address": "0x0211058c"
     },
