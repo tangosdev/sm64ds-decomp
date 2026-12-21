@@ -128,8 +128,8 @@ extern "C" void func_ov007_020c1d78(int i);
 extern "C" void func_ov007_020c1d8c(int i);
 extern int func_ov007_020c1da0(int i);
 extern int func_ov007_020c3598(int value, int count, char *digits, int base);
-extern "C" void func_ov007_020c9080(void *tween);
-extern "C" struct Ov007Tween *func_ov007_020c908c(s32 *out);
+extern "C" void Tween_Destroy(void *tween);
+extern "C" struct Ov007Tween *Tween_Create(s32 *out);
 
 void ItemView_TryChoose(Ov007ItemView *view);
 
@@ -414,7 +414,7 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
     sprite->height = data_ov007_020d76a0[data_ov007_020d77d8[view->item->id].hitBoxIndex][1];
     sprite->depth = data_ov007_020d7648[data_ov007_020d77d8[view->item->id].depthIndex];
     view->pad_08 = 0;
-    view->slideTween = func_ov007_020c908c(&view->slideT);
+    view->slideTween = Tween_Create(&view->slideT);
     view->slideT = 0;
     view->slideToX = view->item->layout->homeX;
     view->slideFromX = view->slideToX;
@@ -498,7 +498,7 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
 /* Frees a view built by ItemView_Create: its slide tween, its item,
  * its sprite, then the view itself. */
 extern "C" void ItemView_Destroy(Ov007ItemView *view) {
-    func_ov007_020c9080(view->slideTween);
+    Tween_Destroy(view->slideTween);
     func_ov007_020aea4c(view->item);
     func_ov007_020c44c4(view->sprite);
     func_ov007_020c3d1c(view);

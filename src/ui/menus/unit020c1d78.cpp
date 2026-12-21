@@ -18,7 +18,7 @@
  * these three functions and nothing else in the overlay. It sits in link
  * order between the bss words unit020c1404's functions use
  * (0x02104bdc..0x02104be8) and the one unit020c3ce4's use (0x02104c14). The
- * neighbours func_ov007_020c19cc and Touch_Update (the touch-record
+ * neighbours DrawStrokeRibbon and Touch_Update (the touch-record
  * update) reference none of it.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

@@ -3,12 +3,12 @@
 extern void func_ov007_020cb7c0(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
                                 s16 cellHeight);
 extern void func_ov007_020cb4b0(s16 *p, s16 *nrm, int w1, int h1, int x, int y);
-extern void func_ov007_020c368c(Vector3_16 *v, int count, int clamp);
+extern void NormalizeVec16Array(Vector3_16 *v, int count, int clamp);
 
 /* Recomputes the mesh's normals: the face normals of every cell
  * (func_ov007_020cb7c0), then each point's normal from the faces around it
  * (func_ov007_020cb4b0), and flushes the point normals with
- * func_ov007_020c368c. */
+ * NormalizeVec16Array. */
 void func_ov007_020cb3dc(Ov007Mesh *mesh) {
     int x, y;
     Ov007Grid *grid = mesh->grid;
@@ -26,5 +26,5 @@ void func_ov007_020cb3dc(Ov007Mesh *mesh) {
         }
     }
 
-    func_ov007_020c368c(mesh->vertexNormals, mesh->grid->columns * mesh->grid->rows, 1);
+    NormalizeVec16Array(mesh->vertexNormals, mesh->grid->columns * mesh->grid->rows, 1);
 }

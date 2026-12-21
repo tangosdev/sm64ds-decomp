@@ -1299,10 +1299,10 @@ static inline u8 *StrokeStages(void) {
  * drawing gets 1.5 times that. */
 void func_ov007_020bbe60(int idx) {
     int drawing = idx * 3 + StrokeStages()[idx];
-    func_ov007_020c6784(sPickerScene->picker, sPortraitStrokeCounts[drawing],
-                        sPortraitStrokePointCounts[drawing], sPortraitStrokeXCoords[drawing],
-                        sPortraitStrokeYCoords[drawing], sPortraitStrokeProgressThresholds[drawing],
-                        1);
+    Picker_LoadDrawing(sPickerScene->picker, sPortraitStrokeCounts[drawing],
+                       sPortraitStrokePointCounts[drawing], sPortraitStrokeXCoords[drawing],
+                       sPortraitStrokeYCoords[drawing], sPortraitStrokeProgressThresholds[drawing],
+                       1);
     sPickerScene->replayFrames = 120;
     if (idx == 0 && StrokeStages()[idx] == 2) {
         int frames = FX_MUL(sPickerScene->replayFrames << 12, 0x1800);

@@ -4,7 +4,7 @@
 #include "Ov007MenuMem.h"
 extern int func_02046564(void *p);
 extern int func_020462bc(void *p);
-extern void *func_ov007_020c92ac(void);
+extern void *AnimPlayer_Create(void);
 extern void func_ov007_020bc47c(Ov007Model *self);
 
 /* Allocates a model record for the BMD file: its ModelComponents, one
@@ -37,7 +37,7 @@ Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
         m->nextTransforms = 0;
     if (m->flags & 4) {
         m->blendBuffer = func_ov007_020c3df4(0, func_020462bc(file));
-        m->blendAnim = func_ov007_020c92ac();
+        m->blendAnim = AnimPlayer_Create();
     } else {
         m->blendBuffer = 0;
         m->blendAnim = 0;

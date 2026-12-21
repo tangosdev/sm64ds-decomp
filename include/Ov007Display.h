@@ -12,7 +12,7 @@
 
 /* The 8-byte palette record func_ov007_020c3398 allocates and
  * func_ov007_020c9988 fills from a palette file. func_ov007_020c32e8 loads
- * its colours into palette RAM; func_ov007_020c338c frees it. */
+ * its colours into palette RAM; Palette_Destroy frees it. */
 typedef struct Ov007Palette {
     const u16 *colors; /* 0x00: BGR555 colours, 16-colour (0x20-byte) rows */
     u16 colorCount;    /* 0x04 */

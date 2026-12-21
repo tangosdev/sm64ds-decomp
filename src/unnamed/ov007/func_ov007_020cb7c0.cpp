@@ -3,7 +3,7 @@
 #include "nitro/fx/fx.h"
 
 extern "C" {
-extern void func_ov007_020c368c(Vector3_16 *vectors, int count, int clamp);
+extern void NormalizeVec16Array(Vector3_16 *vectors, int count, int clamp);
 
 /* Fixed-point rounding after the cross-product multiplies. */
 static inline s16 Fx12Round(int x) {
@@ -102,6 +102,6 @@ void func_ov007_020cb7c0(Vector3_16 *out, int w, int h, const VecFx32 *points, s
             row = row + 1;
         } while (row < h);
     }
-    func_ov007_020c368c(out, w * h * 2, 0);
+    NormalizeVec16Array(out, w * h * 2, 0);
 }
 }

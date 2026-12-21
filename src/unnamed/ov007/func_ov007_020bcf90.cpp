@@ -5,7 +5,7 @@
 #include "Ov007Settings.h"
 #include "Ov007Camera.h"
 
-extern "C" void func_ov007_020c93b4(struct Ov007PaletteBuf *buf);
+extern "C" void PaletteBuf_SetToonTable(struct Ov007PaletteBuf *buf);
 extern void func_ov007_020b2160(int a);
 extern void func_ov007_020b8fd4(struct Ov007Camera *camera);
 extern void func_ov007_020b413c(struct Ov007ItemView *view, int number);
@@ -39,7 +39,7 @@ void func_ov007_020bcf90(void) {
     if (s0->currentState != 0 && (s0->currentState != 1 || s1->currentState != 0)) {
         drawModel = 0;
     }
-    func_ov007_020c93b4(gMenuWork->paletteBufs[0]);
+    PaletteBuf_SetToonTable(gMenuWork->paletteBufs[0]);
     G3X_Reset();
     G3X_ResetMtxStack();
     G3X_SetClearColor(0x7fff, 0, 0x7fff, 0x3f, true);

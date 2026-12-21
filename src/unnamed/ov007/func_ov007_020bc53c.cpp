@@ -2,26 +2,26 @@
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
 
-extern "C" void func_ov007_020c92a0(void *p);
+extern "C" void AnimPlayer_Destroy(void *p);
 
 /* Frees a model record: the four animation players go back through
-   func_ov007_020c92a0, the buffers and the record through
+   AnimPlayer_Destroy, the buffers and the record through
    func_ov007_020c3d1c. */
 void func_ov007_020bc53c(Ov007Model *m) {
     if (m->boneAnim) {
-        func_ov007_020c92a0(m->boneAnim);
+        AnimPlayer_Destroy(m->boneAnim);
         m->boneAnim = 0;
     }
     if (m->texSrtAnim) {
-        func_ov007_020c92a0(m->texSrtAnim);
+        AnimPlayer_Destroy(m->texSrtAnim);
         m->texSrtAnim = 0;
     }
     if (m->texSeqAnim) {
-        func_ov007_020c92a0(m->texSeqAnim);
+        AnimPlayer_Destroy(m->texSeqAnim);
         m->texSeqAnim = 0;
     }
     if (m->blendAnim) {
-        func_ov007_020c92a0(m->blendAnim);
+        AnimPlayer_Destroy(m->blendAnim);
         m->blendAnim = 0;
     }
     if (m->blendBuffer) {

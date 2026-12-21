@@ -1,7 +1,7 @@
 #include "Ov007Spring.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c7348(Ov007Grid *grid);
+extern void Grid_Init(Ov007Grid *grid);
 extern Ov007PointList *func_ov007_020c798c(int springMode, int count, int pointMass, int flags);
 
 /* Builds a columns x rows grid of points of mass pointMass (Q12). The row
@@ -12,7 +12,7 @@ Ov007Grid *func_ov007_020c73f0(int springMode, int columns, int rows, int pointM
     int j;
     Ov007Grid *grid;
     grid = func_ov007_020c3df4(0, sizeof(Ov007Grid));
-    func_ov007_020c7348(grid);
+    Grid_Init(grid);
     grid->rowLists = func_ov007_020c3df4(0, rows * 4);
     grid->columnLists = func_ov007_020c3df4(0, columns * 4);
     grid->columns = columns;

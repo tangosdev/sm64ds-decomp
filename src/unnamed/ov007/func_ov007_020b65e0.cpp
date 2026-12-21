@@ -8,9 +8,9 @@ extern "C" void func_ov007_020c020c(struct Ov007Camera *cam);
 extern "C" void Light_Destroy(void *p);
 extern "C" void Touch_Destroy(void *p);
 extern "C" void Pad_Destroy(void *p);
-extern "C" void func_ov007_020c9080(void *p);
+extern "C" void Tween_Destroy(void *p);
 extern "C" void func_ov007_020b3edc(int a);
-extern "C" void func_ov007_020c9460(void *p);
+extern "C" void PaletteBuf_Destroy(void *p);
 extern "C" void ItemView_Destroy(struct Ov007ItemView *view);
 extern "C" void func_ov007_020b6cd0(void);
 extern "C" void func_ov007_020b283c(void);
@@ -58,11 +58,11 @@ extern "C" void func_ov007_020b65e0(void) {
         gMenuWork->pad = 0;
     }
     if (gMenuWork->tweens[0] != 0) {
-        func_ov007_020c9080(gMenuWork->tweens[0]);
+        Tween_Destroy(gMenuWork->tweens[0]);
         gMenuWork->tweens[0] = 0;
     }
     if (gMenuWork->tweens[1] != 0) {
-        func_ov007_020c9080(gMenuWork->tweens[1]);
+        Tween_Destroy(gMenuWork->tweens[1]);
         gMenuWork->tweens[1] = 0;
     }
     if (gMenuWork->settings != 0) {
@@ -86,7 +86,7 @@ extern "C" void func_ov007_020b65e0(void) {
 
     for (i = 0; i < 3; i++) {
         if (gMenuWork->paletteBufs[i] != 0) {
-            func_ov007_020c9460(gMenuWork->paletteBufs[i]);
+            PaletteBuf_Destroy(gMenuWork->paletteBufs[i]);
             gMenuWork->paletteBufs[i] = 0;
         }
     }
