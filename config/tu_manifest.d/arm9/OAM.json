@@ -18,7 +18,7 @@
     {
       "name": ".bss",
       "start": "0x0209e660",
-      "end": "0x0209f1d8"
+      "end": "0x0209ee74"
     },
     {
       "name": ".rodata",
@@ -122,11 +122,53 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_0209e660",
+      "symbol": "_ZN3OAM14subOAMDisabledE",
       "address": "0x0209e660",
-      "size": "0xb78",
+      "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "The OAM state: the sub-OAM suppress flag, the fill/affine counters and the main/sub staging buffers the render path writes."
+      "evidence": "Set while every sprite goes to the main buffer: Render ignores the sub flag, Reset fills the whole main buffer and Load sends only it. EnableSubOAM clears it."
+    },
+    {
+      "symbol": "_ZN3OAM12objCountMainE",
+      "address": "0x0209e664",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Entries Render has filled in the main buffer."
+    },
+    {
+      "symbol": "_ZN3OAM16curAffineSetMainE",
+      "address": "0x0209e668",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Affine slots used in the main buffer."
+    },
+    {
+      "symbol": "_ZN3OAM15curAffineSetSubE",
+      "address": "0x0209e66c",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Affine slots used in the sub buffer."
+    },
+    {
+      "symbol": "_ZN3OAM11objCountSubE",
+      "address": "0x0209e670",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "Entries Render has filled in the sub buffer."
+    },
+    {
+      "symbol": "_ZN3OAM10bufferMainE",
+      "address": "0x0209e674",
+      "size": "0x400",
+      "binding": "STB_GLOBAL",
+      "evidence": "The main staging buffer: 128 GXOamAttr entries, the full hardware OAM."
+    },
+    {
+      "symbol": "_ZN3OAM9bufferSubE",
+      "address": "0x0209ea74",
+      "size": "0x400",
+      "binding": "STB_GLOBAL",
+      "evidence": "The sub staging buffer: 128 GXOamAttr entries."
     }
   ],
   "rodata": [
@@ -202,7 +244,7 @@
         {
           "section": ".bss",
           "start": "0x0209e660",
-          "end": "0x0209f1d8",
+          "end": "0x0209ee74",
           "comparison": "NOBITS -- symbol/module gates"
         },
         {

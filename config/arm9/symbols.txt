@@ -4676,7 +4676,7 @@ data_0209d74c kind:bss addr:0x0209d74c
 data_0209e64c kind:bss addr:0x0209e64c
 data_0209e650 kind:bss addr:0x0209e650
 @18 kind:bss addr:0x0209e654
-data_0209e660 kind:bss addr:0x0209e660
+_ZN3OAM14subOAMDisabledE kind:bss addr:0x0209e660
 _ZN3OAM12objCountMainE kind:bss addr:0x0209e664
 _ZN3OAM16curAffineSetMainE kind:bss addr:0x0209e668
 _ZN3OAM15curAffineSetSubE kind:bss addr:0x0209e66c

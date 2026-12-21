@@ -67,10 +67,12 @@ struct OAM {
     static void RenderSub(OamAttr* data, s32 x, s32 y);
     static void RenderSub(OamAttr* data, s32 x, s32 y, s32 palette, s32 priority);
 
-    /* The staging state Render fills and Load sends to the hardware, all bss
-       with no definition in src/: the two 128-entry OAM buffers, the count of
-       entries used in each, and the affine slots used in each (LoadAffineParams
-       advances one by 4 per matrix). Reset clears them. */
+    /* The staging state Render fills and Load sends to the hardware: the two
+       128-entry OAM buffers, the count of entries used in each, and the affine
+       slots used in each (LoadAffineParams advances one by 4 per matrix).
+       Reset clears them. While subOAMDisabled is set every sprite goes to the
+       main buffer and Load sends only that one; EnableSubOAM clears it. */
+    static u8 subOAMDisabled;
     static int objCountMain;
     static int curAffineSetMain;
     static int curAffineSetSub;

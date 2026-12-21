@@ -23,6 +23,7 @@
 #include "GX.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/os/cache.h"
+#include "OAM.h"
 
 /* An OAM entry, with attributes 0 and 1 stored as one word the way this
  * code writes them. */
@@ -64,7 +65,6 @@ unsigned int sD3DOptionNcgByLanguage[5] = {
 /* arm9 / ov004 globals with no project header. */
 extern unsigned char gSubScreenLayers;
 extern unsigned char gMainScreenLayers;
-extern unsigned char data_0209e660;
 extern unsigned char data_0209f5f8;
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gGlobalTimer;
@@ -215,7 +215,7 @@ void dScMgD3DBase_c::InitEngines()
     gSubScreenLayers = 0x10;
     Mg_ResetBgOffsets();
     Mg_DisableAllBanks();
-    data_0209e660 = 1;
+    OAM::subOAMDisabled = 1;
     GX::DisableAllBanks();
     GX_SetBankForTex(GX_VRAM_TEX_0_A);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0_G);
@@ -245,10 +245,10 @@ void dScMgD3DBase_c::InitEngines()
     gGraphCallback = &sMgGraphCallback;
 }
 
-/* Clears the sub-screen BG1 claim. The caller passes this, which is
- * unused. */
+/* Clears OAM::subOAMDisabled, so OAM stages sprites for both screens
+ * again. The caller passes this, which is unused. */
 void D3D_ReleaseSubBg1(void *) {
-    data_0209e660 = 0;
+    OAM::subOAMDisabled = 0;
 }
 
 /* The key function: the first virtual declared but not defined inline, so
@@ -387,7 +387,7 @@ void dScMgD3DBase_c::CloseMenu() {
 void dScMgD3DBase_c::SaveScreenForMenu() {
     D3D_InitDualScreen();
     GXS_LoadOBJPltt(sD3DSubObjPalette, 0x100, 0x100);
-    data_0209e660 = 0;
+    OAM::subOAMDisabled = 0;
     mSubBgBank = GX_GetBankForSubBG();
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_32_H);
     mSavedSubObjBank = GX_GetBankForSubOBJ();
@@ -400,7 +400,7 @@ void dScMgD3DBase_c::RestoreScreenFromMenu()
 {
     GX_SetBankForSubBG(mSubBgBank);
     GX_SetBankForSubOBJ(mSavedSubObjBank);
-    data_0209e660 = 1;
+    OAM::subOAMDisabled = 1;
     D3D_ClearCaptureTable();
     dScMgBase_c::RestoreScreenFromMenu();
     if (mDrawSubScreen == 1) {
