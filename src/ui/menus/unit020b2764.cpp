@@ -7,16 +7,16 @@
  * dScDSMT_c it has no ROM RTTI or vtable, so no class name is claimed and
  * the file keeps the unit<addr> name.
  *
- * What the code does. func_ov007_020b2998 builds the scene for the work
+ * What the code does. FigureScene_Create builds the scene for the work
  * block's figureIndex: it tears down the previous one
- * (func_ov007_020b283c), loads the model (func_ov007_020b2bd4), builds
- * figure and altFigure around it (func_ov007_020beaa0), and builds the
- * three screenSprites, then sets modelReady. func_ov007_020b2bd4 loads the
+ * (FigureScene_Destroy), loads the model (FigureScene_LoadModel), builds
+ * figure and altFigure around it (Figure_Create), and builds the
+ * three screenSprites, then sets modelReady. FigureScene_LoadModel loads the
  * model's file and its two sets of three animation files through the file
  * cache (func_ov007_020b3f20), builds the 0xa0-byte model record
  * (func_ov007_020bc6d4) and binds the animation sets to it.
- * func_ov007_020b283c releases those files and frees everything
- * func_ov007_020b2998 built. FigureScene_SetScreenBlend sets the corner colours
+ * FigureScene_Destroy releases those files and frees everything
+ * FigureScene_Create built. FigureScene_SetScreenBlend sets the corner colours
  * of screenSprites[0] and [1] for a Q12 blend and fades [1]'s alpha with
  * it; the transition functions (func_ov007_020b10dc, func_ov007_020b166c,
  * func_ov007_020b1718) call it.
@@ -28,17 +28,17 @@
  * that figure 0 at strokeStage 0 uses set 2.
  *
  * Edges: the .rodata tables of the four functions are interleaved, and one
- * unit's .rodata is contiguous: data_ov007_020ccc48 (func_ov007_020b283c,
- * func_ov007_020b2bd4) lies before data_ov007_020ccc50 and
+ * unit's .rodata is contiguous: data_ov007_020ccc48 (FigureScene_Destroy,
+ * FigureScene_LoadModel) lies before data_ov007_020ccc50 and
  * data_ov007_020ccc5c (FigureScene_SetScreenBlend), and those before
- * data_ov007_020ccc68 (func_ov007_020b283c,
- * func_ov007_020b2bd4). func_ov007_020b2998 references no ov007 data; it is
- * the one caller of func_ov007_020b2bd4 and builds what func_ov007_020b283c
- * frees. func_ov007_020b2bd4 alone uses the bss words
+ * data_ov007_020ccc68 (FigureScene_Destroy,
+ * FigureScene_LoadModel). FigureScene_Create references no ov007 data; it is
+ * the one caller of FigureScene_LoadModel and builds what FigureScene_Destroy
+ * frees. FigureScene_LoadModel alone uses the bss words
  * 0x02103348..0x02103360, which end where unit020b2cdc's (0x02103360)
- * begin. The previous function, func_ov007_020b2728, draws a quad
+ * begin. The previous function, FigureScene_DrawScreenSprites, draws a quad
  * (Sprite_Draw) and references no ov007 data, so it is left out;
- * the next one, func_ov007_020b2cdc, starts unit020b2cdc.
+ * the next one, Cursor_GetState, starts unit020b2cdc.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written
@@ -47,9 +47,8 @@
  * The callees' declarations keep their definitions' spellings (most are
  * still one-function files taking ints and char *), so the typed values
  * are cast where they are handed over.
- * FigureScene_SetScreenBlend's name is coined from its body (the file has
- * no struct of its own; FigureScene_ is coined from this banner); the
- * other three keep their address names for now.
+ * The FigureScene_ names are coined from the bodies (the file has no
+ * struct of its own; FigureScene_ is coined from this banner).
  */
 #include "types.h"
 #include "Ov007Sprite.h"
@@ -790,24 +789,24 @@ void *data_ov007_02103354[3];                     /* data_ov007_020ccc68[figureI
 extern "C" void func_ov007_020b3edc(int idx);
 extern "C" void *func_ov007_020b3f20(int idx);
 extern void func_ov007_020b7708(int idx, void *pos);
-extern "C" void func_ov007_020bbf98(Ov007Model *model, unsigned int lights);
+extern "C" void Model_SetLightMask(Ov007Model *model, unsigned int lights);
 extern void func_ov007_020bc53c(Ov007Model *model);
 extern "C" void func_ov007_020bc5fc(Ov007Model *model, void *files, int count);
 extern "C" void func_ov007_020bc658(Ov007Model *model, void *files, int count);
 extern "C" void func_ov007_020bc6b4(Ov007Model *model, void *files, int count);
 extern "C" Ov007Model *func_ov007_020bc6d4(void *bmd, int flags);
-extern Ov007Figure *func_ov007_020beaa0(int index, int figureIndex);
+extern Ov007Figure *Figure_Create(int index, int figureIndex);
 extern "C" unsigned short BlendColor(int t, int a, int b);
 
-extern "C" void func_ov007_020b283c(void);
+extern "C" void FigureScene_Destroy(void);
 
 /* Loads figure figureIndex's model at the given stroke stage and returns
  * its model record: the model file, the two sets of three animation files
  * bound with func_ov007_020bc6b4 and func_ov007_020bc5fc, and the overlay's
  * set bound with func_ov007_020bc658. SetAmbient and SetPolygonMode then
- * set 0x3def and 2 (toon) on every material and func_ov007_020bbf98 sets 3 in each
+ * set 0x3def and 2 (toon) on every material and Model_SetLightMask sets 3 in each
  * one's low four bits. */
-Ov007Model *func_ov007_020b2bd4(int figureIndex, int stage) {
+Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
     void *file;
     Ov007Model *model;
     int i, set;
@@ -831,7 +830,7 @@ Ov007Model *func_ov007_020b2bd4(int figureIndex, int stage) {
     func_ov007_020bc658(model, data_ov007_020d7ee8[set], 3);
     model->model->SetAmbient(0x3def);
     model->model->SetPolygonMode(2);
-    func_ov007_020bbf98(model, 3);
+    Model_SetLightMask(model, 3);
     return model;
 }
 
@@ -839,16 +838,16 @@ Ov007Model *func_ov007_020b2bd4(int figureIndex, int stage) {
  * sets modelReady. The three quads cover the screen at 256 x 256 pixels on
  * camera 1, each a little nearer than the last: [0] a corner-colour fill,
  * [1] textures[9] tiled four times across, [2] plain white. */
-extern "C" void func_ov007_020b2998(void) {
+extern "C" void FigureScene_Create(void) {
     int i;
     Ov007Sprite *sprite;
     Vector3 pos;
 
-    func_ov007_020b283c();
-    gMenuWork->model =
-        func_ov007_020b2bd4(gMenuWork->figureIndex, gMenuWork->strokeStage[gMenuWork->figureIndex]);
-    gMenuWork->figure = func_ov007_020beaa0(0, gMenuWork->figureIndex);
-    gMenuWork->altFigure = func_ov007_020beaa0(1, gMenuWork->figureIndex);
+    FigureScene_Destroy();
+    gMenuWork->model = FigureScene_LoadModel(gMenuWork->figureIndex,
+                                             gMenuWork->strokeStage[gMenuWork->figureIndex]);
+    gMenuWork->figure = Figure_Create(0, gMenuWork->figureIndex);
+    gMenuWork->altFigure = Figure_Create(1, gMenuWork->figureIndex);
     pos.x = pos.y = pos.z = 0;
     func_ov007_020b7708(0, &pos);
     func_ov007_020b7708(1, &pos);
@@ -890,12 +889,12 @@ extern "C" void func_ov007_020b2998(void) {
     gMenuWork->modelReady = 1;
 }
 
-/* Tears down what func_ov007_020b2998 built, if modelReady is set: releases
- * the files func_ov007_020b2bd4 loaded and frees the model, both figures
+/* Tears down what FigureScene_Create built, if modelReady is set: releases
+ * the files FigureScene_LoadModel loaded and frees the model, both figures
  * and the three quads. It indexes both animation sets by set; for set 2
  * data_ov007_020ccc68[2] is the set the load took from (&data_ov007_020ccc68[2])[0],
  * where the load used data_ov007_020ccc68[0]. */
-void func_ov007_020b283c(void) {
+void FigureScene_Destroy(void) {
     int figureIndex;
     int set;
     int stage;
@@ -923,11 +922,11 @@ void func_ov007_020b283c(void) {
         gMenuWork->model = 0;
     }
     if (gMenuWork->figure != 0) {
-        gMenuWork->figure->func_ov007_020bea44();
+        gMenuWork->figure->Destroy();
         gMenuWork->figure = 0;
     }
     if (gMenuWork->altFigure != 0) {
-        gMenuWork->altFigure->func_ov007_020bea44();
+        gMenuWork->altFigure->Destroy();
         gMenuWork->altFigure = 0;
     }
     for (i = 0; i < 3; i++) {

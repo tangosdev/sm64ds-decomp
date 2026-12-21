@@ -26,16 +26,16 @@ extern "C" const VecFx32 data_ov007_020d7c34[3] = {
     {(fx32)0xfffff000, 0x1000, 0x1000},
 };
 
-extern "C" void func_ov007_020bce70(short n, int m);
+extern "C" void Work_FadePalette(short n, int m);
 extern "C" void *func_ov007_020b3f20(int idx);
-extern "C" void func_ov007_020b22e0(void *tex, void *file, int i);
+extern "C" void Texture_BindBmdData(void *tex, void *file, int i);
 extern "C" void func_ov007_020b1fa4(int self);
 extern "C" void func_ov007_020bd4a0(int r0);
-extern "C" void func_ov007_020b2998(void);
+extern "C" void FigureScene_Create(void);
 
 extern "C" void func_ov007_020b77ac(void);
 extern "C" void PickerScene_Create(int a, int b);
-extern "C" void func_ov007_020bf428(void);
+extern "C" void MeshScene_Create(void);
 extern "C" void func_ov007_020b3edc(int r0);
 
 extern "C" void func_ov007_020bd1c0(int n) {
@@ -43,7 +43,7 @@ extern "C" void func_ov007_020bd1c0(int n) {
     int i;
     void *h;
 
-    func_ov007_020bce70(0, 0);
+    Work_FadePalette(0, 0);
 
     /* Kept (#821 r76): the Ov007Texture member calls keep this file C++ (r75: a C probe is
        identical), and C++ copies a VecFx32 memberwise (here and below). */
@@ -51,7 +51,7 @@ extern "C" void func_ov007_020bd1c0(int n) {
 
     h = func_ov007_020b3f20(0x16);
     for (i = 0; i < 11; i++) {
-        func_ov007_020b22e0(gMenuWork->textures[i], h, i);
+        Texture_BindBmdData(gMenuWork->textures[i], h, i);
     }
 
     {
@@ -60,8 +60,8 @@ extern "C" void func_ov007_020bd1c0(int n) {
             void *h2;
             res = t + 0x20;
             h2 = func_ov007_020b3f20(res);
-            func_ov007_020b22e0(gMenuWork->textures[2], h2, 0);
-            func_ov007_020b22e0(gMenuWork->textures[6], h2, 1);
+            Texture_BindBmdData(gMenuWork->textures[2], h2, 0);
+            Texture_BindBmdData(gMenuWork->textures[6], h2, 1);
         }
     }
 
@@ -72,7 +72,7 @@ extern "C" void func_ov007_020bd1c0(int n) {
         *(Vector3Bits *)&gMenuWork->lights[1]->source = *(Vector3Bits *)&data_ov007_020d7c28;
         gMenuWork->lights[1]->color = 0x18c6;
         func_ov007_020bd4a0(0);
-        func_ov007_020b2998();
+        FigureScene_Create();
         gMenuWork->modelGrowth = 0;
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
         func_ov007_020bd4a0(1);
@@ -96,14 +96,14 @@ extern "C" void func_ov007_020bd1c0(int n) {
     case 2: {
         func_ov007_020b1fa4(3);
         G3X_SetShading(GX_SHADING_HIGHLIGHT);
-        func_ov007_020bce70(4, 0);
+        Work_FadePalette(4, 0);
         func_ov007_020bd4a0(0);
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
         func_ov007_020bd4a0(1);
         ((Ov007Texture *)gMenuWork->textures[2])->Load();
         ((Ov007Texture *)gMenuWork->textures[0])->Load();
         ((Ov007Texture *)gMenuWork->textures[10])->Load();
-        func_ov007_020bf428();
+        MeshScene_Create();
     } break;
     }
 

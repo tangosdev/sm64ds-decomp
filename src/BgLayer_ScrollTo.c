@@ -4,7 +4,7 @@
 /* Rebuilds the layer's screen scrolled to pixel (x, y): fills it with tile,
  * copies the overlapping part of source in at the tile offset and keeps the
  * sub-tile remainder as the fine scroll. */
-void func_ov007_020c0638(Ov007BgLayer *self, int x, int y, u16 tile) {
+void BgLayer_ScrollTo(Ov007BgLayer *self, int x, int y, u16 tile) {
     int ty;
     char *dst;
     char *src;

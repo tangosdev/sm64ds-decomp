@@ -13,7 +13,7 @@ enum Ov007LoopMode { LOOP_ONCE, LOOP_WRAP };
 
 /* Starts bone animation i at startFrame, at one frame per tick; does nothing
  * when the table has no file for i. */
-void func_ov007_020bc3dc(Ov007Model *m, int i, int startFrame) {
+void Model_StartBoneAnim(Ov007Model *m, int i, int startFrame) {
     struct BCA_File *bca = m->boneAnims[i];
     enum Ov007LoopMode loopMode;
     if (bca == 0)

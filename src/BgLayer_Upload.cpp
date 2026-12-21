@@ -14,7 +14,7 @@ extern void GX_LoadBG3Scr(void *dst, u32 offset, u32 len);
 /* Shows a BG layer on the engines in `engines` (&1 main, &2 sub): re-uploads
  * screen to its BG while it is dirty, then writes the scroll (fine + coarse,
  * in pixels) to BGnHOFS/BGnVOFS. */
-void func_ov007_020c076c(Ov007BgLayer *layer, int engines) {
+void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
     int x = (layer->scrollX + layer->fineScrollX) >> 12;
     int y = (layer->scrollY + layer->fineScrollY) >> 12;
     int size;

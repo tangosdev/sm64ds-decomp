@@ -37,7 +37,7 @@ typedef struct Ov007PickerScene {
      * it >> 12 as the new point's progress threshold */
     int strokeTime;
     /* 0x38, medium confidence: the frames a replay of the drawing takes;
-     * func_ov007_020bbe60 sets it when it loads a portrait drawing,
+     * PickerScene_LoadPortrait sets it when it loads a portrait drawing,
      * PickerScene_Create clears it */
     int replayFrames;
     s32 tweenOut[2];       /* 0x3c: bound as tweens[i]->out */

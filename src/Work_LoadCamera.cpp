@@ -8,7 +8,7 @@
 extern "C" void Camera_UpdateTweens(Ov007Camera *cam);
 extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 
-void func_ov007_020b2160(int mode) {
+void Work_LoadCamera(int mode) {
     int a;
 
     switch (mode) {

@@ -9,12 +9,12 @@ extern int data_ov007_020ccc20[];
 
 extern void InputLock_Clear(int i);
 extern void func_ov007_020b0244(void);
-extern void func_ov007_020b7d94(int kind);
+extern void MessageWindow_Open(int kind);
 extern void TwoWayChoice_Open(int kind);
-extern int func_ov007_020b79e4(void);
+extern int MessageWindow_IsActive(void);
 extern int TwoWayChoice_GetAnswer(void);
 extern void InputLock_Set(int i);
-extern int func_ov007_020b79c8(void);
+extern int MessageWindow_IsShown(void);
 extern void Settings_CountStars(void);
 extern int func_ov007_020bdeb0(int idx);
 extern void MessageWindow_Close(void);
@@ -43,7 +43,7 @@ void func_ov007_020af84c(void)
                 s2->stateWork = 1;
                 return;
             }
-            func_ov007_020b7d94(3);
+            MessageWindow_Open(3);
             gMenuWork->selectedSlot = -1;
             s2->stateWork = 2;
             return;
@@ -69,7 +69,7 @@ void func_ov007_020af84c(void)
             }
         }
         case 2:
-            if (func_ov007_020b79e4() == 0)
+            if (MessageWindow_IsActive() == 0)
                 s2->stateWork = 0;
             return;
         case 3:
@@ -89,12 +89,12 @@ void func_ov007_020af84c(void)
     case 8:
         if (r2var == 0) {
             InputLock_Set(0);
-            func_ov007_020b7d94(4);
+            MessageWindow_Open(4);
         }
         switch (s2->stateWork) {
         case 0: {
             int r;
-            if (func_ov007_020b79c8() == 0)
+            if (MessageWindow_IsShown() == 0)
                 return;
             r = gMenuWork->callback(
                 ((int(*)[3])data_ov007_020ccc20)[gMenuWork->selectedSlot][gMenuWork->targetSlot]);
@@ -115,17 +115,17 @@ void func_ov007_020af84c(void)
         case 1:
         case 2: {
             int bb;
-            if (func_ov007_020b79e4() != 0)
+            if (MessageWindow_IsActive() != 0)
                 return;
             bb = (s2->stateWork == 1);
-            func_ov007_020b7d94(bb ? 5 : gMenuWork->targetSlot + 6);
+            MessageWindow_Open(bb ? 5 : gMenuWork->targetSlot + 6);
             gMenuWork->targetSlot = -1;
             gMenuWork->selectedSlot = gMenuWork->targetSlot;
             s2->stateWork = bb ? 4 : 3;
             return;
         }
         case 3:
-            if (func_ov007_020b79c8() == 0)
+            if (MessageWindow_IsShown() == 0)
                 return;
             {
                 Ov007Pad *p54 = gMenuWork->pad;
@@ -146,7 +146,7 @@ void func_ov007_020af84c(void)
                 return;
             }
         case 4:
-            if (func_ov007_020b79e4() == 0)
+            if (MessageWindow_IsActive() == 0)
                 s2->requestedState = 7;
             return;
         }

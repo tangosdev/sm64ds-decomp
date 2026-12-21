@@ -35,7 +35,7 @@ typedef char Ov007BinFile_size_must_be_0x84[sizeof(Ov007BinFile) == 0x84 ? 1 : -
 
 /* Indexes the blocks of the file image at `file`: either an entry of one of
  * ov007's file tables (func_ov007_020b6d40 reads data_ov007_020d7e28 and its
- * neighbours) or a cached file (func_ov007_020bcdb8, from
+ * neighbours) or a cached file (Display_LoadObjSheet, from
  * func_ov007_020b3f20). */
 void BinFile_Init(Ov007BinFile *f, void *file);
 

@@ -5,7 +5,7 @@
 extern void MenuState_Destroy(void *state);
 
 /* Frees a layer slot: kinds 1 and 5 own the 0x800-byte screen buffer
- * func_ov007_020adc08 allocated for them; then the state and the record. */
+ * LayerSlot_Create allocated for them; then the state and the record. */
 void LayerSlot_Destroy(Ov007LayerSlot *slot) {
     unsigned char kind = slot->kind;
     if (kind == 1 || kind == 5)

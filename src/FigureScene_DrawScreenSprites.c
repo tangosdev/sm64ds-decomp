@@ -3,7 +3,7 @@
 
 /* Draws the three screen sprites, each with its drop shadow
  * (Sprite_Draw). */
-void func_ov007_020b2728(void) {
+void FigureScene_DrawScreenSprites(void) {
     int i;
     for (i = 0; i < 3; i++) {
         Sprite_Draw(gMenuWork->screenSprites[i]);

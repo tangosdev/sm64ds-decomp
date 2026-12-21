@@ -4,7 +4,7 @@
 
 /* Holds the manager model's three animation players where they are playing,
  * and stops both figures' bone animations (state 2). */
-void func_ov007_020b257c(void) {
+void FigureScene_HoldAnims(void) {
     int* p;
     p = &gMenuWork->model->boneAnim->state;
     if (*p == 0) *p = 1;

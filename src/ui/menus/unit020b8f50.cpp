@@ -19,14 +19,14 @@
  * states[2] and states[3] animations (PickerScene_UpdateScaleAnim,
  * PickerScene_UpdateMoveAnim) and binds the picker's spring constants.
  * func_ov007_020b91b4 runs the states[1] display machine and draws the
- * picker; PickerScene_UpdateReplay replays a drawing; func_ov007_020b8fd4 places
+ * picker; PickerScene_UpdateReplay replays a drawing; PickerScene_DrawSprites places
  * and draws the scene's sprites and the point-budget bar. The five getters
  * at the bottom hand the menu states, the awaiting-tap flag and the idle
  * timeout to the rest of the menu.
  *
  * Edges: every function here touches this scene's bss block
  * 0x02104b98..0x02104ba4 or calls one that does, and nothing below the range
- * touches it. The next function, func_ov007_020bbe60, also uses the block
+ * touches it. The next function, PickerScene_LoadPortrait, also uses the block
  * (it loads a portrait drawing into the picker), but it stays in its own
  * file, the intact object ov007/AnimationPathSets that owns the portrait
  * stroke tables. The .rodata layout does not let one TU hold both: the
@@ -66,7 +66,7 @@
 /* sPickerSprites: the 0x14-byte sprite record. */
 typedef struct Ov007PickerSprites {
     /* 0x00, medium confidence: Q12; while it is <= 0x1000,
-     * func_ov007_020b8fd4 slides sprites[1] in along the intro's axis;
+     * PickerScene_DrawSprites slides sprites[1] in along the intro's axis;
      * PickerScene_UpdateIntro eases it up */
     s32 slideProgress;
     /* 0x04: Sprite_Create; [0] and [1] the board, [2] and [3] the
@@ -93,10 +93,10 @@ extern const Ov007PickerParams data_ov007_020d7b60;
 extern const unsigned char data_ov007_020d7b80[];
 
 extern "C" void MTX_Rot22_(Matrix2x2 *mtx, fx32 sinVal, fx32 cosVal);
-extern "C" void func_ov007_020bbe60(int idx);
-extern void func_ov007_020bda38(int v);
-extern void func_ov007_020bda8c(int a, int b);
-extern void func_ov007_020bdbcc(int a0, int a1);
+extern "C" void PickerScene_LoadPortrait(int idx);
+extern void MenuSound_UpdatePitchLoop(int v);
+extern void MenuSound_UpdateVibratoLoop(int a, int b);
+extern void MenuSound_UpdateStrokeLoop(int a0, int a1);
 extern void MenuSound_RequestLoop(int idx);
 extern "C" int func_ov007_020bdeb0(int a);
 extern "C" void func_ov007_020bfe4c(Ov007Camera *cam, int x, int y, int z, VecFx32 *out);
@@ -151,7 +151,7 @@ int PickerScene_UpdateReplay(int param) {
         *fp += r4;
     }
 
-    func_ov007_020bdbcc(4, 4);
+    MenuSound_UpdateStrokeLoop(4, 4);
 
     switch (param) {
     case 0: {
@@ -380,7 +380,7 @@ void PickerScene_HandleEditKeys(void) {
                     Picker_MeasureStrokeLinks(sPickerScene->picker, dir2, 1);
                 }
             }
-            func_ov007_020bda38(amp);
+            MenuSound_UpdatePitchLoop(amp);
             sPickerScene->springSet = 2;
         } else {
             h = pad->keys;
@@ -853,9 +853,9 @@ int PickerScene_UpdateIntro(int t) {
                         done = 1;
                     }
                 }
-                func_ov007_020bda8c(data_ov007_02104b98[0], 1);
+                MenuSound_UpdateVibratoLoop(data_ov007_02104b98[0], 1);
             } else {
-                func_ov007_020bda8c(t, 0);
+                MenuSound_UpdateVibratoLoop(t, 0);
             }
         }
         break;
@@ -979,7 +979,7 @@ int PickerScene_UpdateDrawing(void) {
                 if (flag == 0) {
                     r5 = Picker_AddPoint(((Ov007PickerScene *)r3)->picker, x, y,
                                          ((Ov007PickerScene *)r3)->strokeTime >> 12);
-                    func_ov007_020bdbcc(r4->deltaX, r4->deltaY);
+                    MenuSound_UpdateStrokeLoop(r4->deltaX, r4->deltaY);
                 } else {
                     Ov007Touch *obj = gMenuWork->touch;
                     ((u32 *)obj)[11] = obj->flags | 1;
@@ -1229,7 +1229,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     if (mode != 1)
         return;
 
-    func_ov007_020bbe60(drawingIndex);
+    PickerScene_LoadPortrait(drawingIndex);
 }
 
 extern "C" void PickerScene_Destroy(void) {
@@ -1427,7 +1427,7 @@ void func_ov007_020b91b4(void) {
     }
 }
 
-void func_ov007_020b8fd4(Ov007Camera *camera) {
+void PickerScene_DrawSprites(Ov007Camera *camera) {
     int v;
     int mode;
     int d;

@@ -19,7 +19,7 @@ typedef char Ov007Work_display_must_be_at_0x74[(int)&((Ov007Work *)0)->display =
  * (func_ov007_020b3f20), loads it to the sub OBJ as well, copies its first
  * 0x2000 bytes to the main OBJ characters, then frees the record and
  * releases the slot. */
-void func_ov007_020bcdb8(int idx) {
+void Display_LoadObjSheet(int idx) {
     Ov007Display *s = gMenuWork->display;
     CharRecord_Load(s->characters[idx], 5, 0);
     Palette_Load(s->palettes[1], 2, 0, 0);

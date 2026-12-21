@@ -10,7 +10,7 @@ extern void Camera_LoadProjection(Ov007Camera *cam);
 
 /* Resets the second camera and frames it: distance 8, fovy 0x4da, scaleW
  * 0x12bb, then orbits the eye and rebuilds its view matrix. */
-extern "C" void func_ov007_020b20e8(void) {
+extern "C" void Work_ResetCamera1(void) {
     Ov007Camera *cam = gMenuWork->cameras[1];
     Camera_Reset(cam);
     cam->distance = 0x8000;

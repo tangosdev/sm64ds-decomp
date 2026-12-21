@@ -1297,7 +1297,7 @@ static inline u8 *StrokeStages(void) {
 /* Loads figure idx's next portrait drawing (strokeStage[idx]: 0, 1, 2, then
  * back to 0) into the picker, with a replay of 120 frames; figure 0's third
  * drawing gets 1.5 times that. */
-void func_ov007_020bbe60(int idx) {
+void PickerScene_LoadPortrait(int idx) {
     int drawing = idx * 3 + StrokeStages()[idx];
     Picker_LoadDrawing(sPickerScene->picker, sPortraitStrokeCounts[drawing],
                        sPortraitStrokePointCounts[drawing], sPortraitStrokeXCoords[drawing],

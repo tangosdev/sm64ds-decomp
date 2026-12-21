@@ -3,12 +3,12 @@
 
 /* Per BG, its bit in Ov007BgList.mask. */
 const int data_ov007_020d7d6c[4] = {0x1, 0x2, 0x4, 0x8};
-extern void func_ov007_020c076c(Ov007BgLayer *layer, int engines);
+extern void BgLayer_Upload(Ov007BgLayer *layer, int engines);
 
 /* Shows the list's layers on its engines: for each BG, the first listed
  * layer with a valid BG and priority that is visible and in the mask is
- * uploaded (func_ov007_020c076c) and its priority written into BGnCNT. */
-void func_ov007_020c03b0(Ov007BgList *list) {
+ * uploaded (BgLayer_Upload) and its priority written into BGnCNT. */
+void BgList_Upload(Ov007BgList *list) {
     Ov007BgLayer *layers[4];
     int shown[4];
     Ov007BgLayer **pa;
@@ -46,7 +46,7 @@ void func_ov007_020c03b0(Ov007BgList *list) {
         if (bg >= 0 && bg <= 3 && pri >= 0 && pri <= 3 && shown[bg] == 0) {
             layers[bg] = node;
             if (node->visible == 1 && (mask & data_ov007_020d7d6c[bg]) != 0) {
-                func_ov007_020c076c(node, list->engines);
+                BgLayer_Upload(node, list->engines);
                 if (toMain) {
                     switch (bg) {
                     case 0:

@@ -7,10 +7,10 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous run 0x020be0dc..0x020bed60, 14 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020b72a0..0x020cc028 (397 functions), which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
-    "data window: the bss word 0x02104bc0 (the 0x108-byte particle-sprite record) is referenced by 0x020be0dc..0x020be964 and nothing else in the overlay; func_ov007_020be7a8 and func_ov007_020be850 touch it not but are reached only from inside the run (func_ov007_020be684 passes func_ov007_020be7a8 to func_0204dab4 as its callback; func_ov007_020be0dc is func_ov007_020be850's one caller).",
-    ".rodata interleave: data_ov007_020d7c5c (read by the figure functions func_ov007_020bea44 and func_ov007_020beaa0) lies between data_ov007_020d7c58 (func_ov007_020be0dc, func_ov007_020be7a8) and data_ov007_020d7c6c (func_ov007_020be50c); one unit's .rodata is contiguous, so 0x020be964..0x020bed60 belong to the same unit. func_ov007_020beaa0 alone uses the bss array 0x02104bc4..0x02104bd4 right after 0x02104bc0; func_ov007_020beb80 references no ov007 data and its one caller is func_ov007_020be9ac.",
-    "module shape: init func_ov007_020be50c is a direct callee of the menu's init dispatcher func_ov007_020b7138 and teardown func_ov007_020be47c of the teardown dispatcher func_ov007_020b6f4c, as for the other menu modules.",
-    "start edge: func_ov007_020be098 is the last user of the sound module's bss block 0x02104ba4..0x02104bc0. End edge: the next function, func_ov007_020bed60, starts unit020bed60 (bss 0x02104bd4)."
+    "data window: the bss word 0x02104bc0 (the 0x108-byte particle-sprite record) is referenced by 0x020be0dc..0x020be964 and nothing else in the overlay; ParticleSprites_ProjectParticle and Figure_GetActive touch it not but are reached only from inside the run (func_ov007_020be684 passes ParticleSprites_ProjectParticle to func_0204dab4 as its callback; ParticleSprites_Update is Figure_GetActive's one caller).",
+    ".rodata interleave: data_ov007_020d7c5c (read by the figure functions Ov007Figure::Destroy and Figure_Create) lies between data_ov007_020d7c58 (ParticleSprites_Update, ParticleSprites_ProjectParticle) and data_ov007_020d7c6c (ParticleSprites_Create); one unit's .rodata is contiguous, so 0x020be964..0x020bed60 belong to the same unit. Figure_Create alone uses the bss array 0x02104bc4..0x02104bd4 right after 0x02104bc0; Ov007Figure::AimParticles references no ov007 data and its one caller is func_ov007_020be9ac.",
+    "module shape: init ParticleSprites_Create is a direct callee of the menu's init dispatcher func_ov007_020b7138 and teardown ParticleSprites_Destroy of the teardown dispatcher func_ov007_020b6f4c, as for the other menu modules.",
+    "start edge: MenuSound_Play is the last user of the sound module's bss block 0x02104ba4..0x02104bc0. End edge: the next function, func_ov007_020bed60, starts unit020bed60 (bss 0x02104bd4)."
   ],
   "sections": [
     {
@@ -37,28 +37,28 @@
   ],
   "functions": [
     {
-      "symbol": "_Z19func_ov007_020be0dcv",
+      "symbol": "_Z22ParticleSprites_Updatev",
       "address": "0x020be0dc",
       "size": "0x000002e0",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be0dc.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "_Z19func_ov007_020be3bcv",
+      "symbol": "_Z28ParticleSprites_UploadAffinev",
       "address": "0x020be3bc",
       "size": "0x000000c0",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be3bc.cpp",
       "ordinal": 1
     },
     {
-      "symbol": "_Z19func_ov007_020be47cv",
+      "symbol": "_Z23ParticleSprites_Destroyv",
       "address": "0x020be47c",
       "size": "0x00000090",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be47c.c",
       "ordinal": 2
     },
     {
-      "symbol": "_Z19func_ov007_020be50cv",
+      "symbol": "_Z22ParticleSprites_Createv",
       "address": "0x020be50c",
       "size": "0x00000178",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be50c.c",
@@ -72,28 +72,28 @@
       "ordinal": 4
     },
     {
-      "symbol": "_Z19func_ov007_020be7a8PvPtS0_Pi",
+      "symbol": "_Z31ParticleSprites_ProjectParticlePvPtS0_Pi",
       "address": "0x020be7a8",
       "size": "0x000000a8",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be7a8.c",
       "ordinal": 5
     },
     {
-      "symbol": "_Z19func_ov007_020be850v",
+      "symbol": "_Z16Figure_GetActivev",
       "address": "0x020be850",
       "size": "0x00000068",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be850.c",
       "ordinal": 6
     },
     {
-      "symbol": "_Z19func_ov007_020be8b8v",
+      "symbol": "_Z26ParticleSprites_InitAffinev",
       "address": "0x020be8b8",
       "size": "0x000000ac",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be8b8.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "_ZN11Ov007Figure19func_ov007_020be964Ev",
+      "symbol": "_ZN11Ov007Figure8HoldAnimEv",
       "address": "0x020be964",
       "size": "0x0000001c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020be964.c",
@@ -114,21 +114,21 @@
       "ordinal": 10
     },
     {
-      "symbol": "_ZN11Ov007Figure19func_ov007_020bea44Ev",
+      "symbol": "_ZN11Ov007Figure7DestroyEv",
       "address": "0x020bea44",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020bea44.cpp",
       "ordinal": 11
     },
     {
-      "symbol": "_Z19func_ov007_020beaa0ii",
+      "symbol": "_Z13Figure_Createii",
       "address": "0x020beaa0",
       "size": "0x000000e0",
       "legacy_source": "src/unnamed/ov007/func_ov007_020beaa0.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN11Ov007Figure19func_ov007_020beb80Ev",
+      "symbol": "_ZN11Ov007Figure12AimParticlesEv",
       "address": "0x020beb80",
       "size": "0x000001e0",
       "legacy_source": "src/unnamed/ov007/func_ov007_020beb80.cpp",
@@ -176,16 +176,16 @@
       "address": "0x02104bc0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "Ov007ParticleSprites * allocated by func_ov007_020be50c; single owner unit020be0dc"
+      "evidence": "Ov007ParticleSprites * allocated by ParticleSprites_Create; single owner unit020be0dc"
     }
   ],
   "compiler_only_output": [],
   "notes": [
     "Text only: the bss word 0x02104bc0 and array 0x02104bc4..0x02104bd4, the .data words 0x02103230 / 0x02103234 and the tables 0x020d7c58 / 0x020d7c5c stay ROM-owned and are reached by extern, as the one-function sources did.",
     "Folded from 8 one-function sources. They spelled sParticleSprites as char *, int * and char ** and each had a partial view of the OAM node, sprite group and model; the unit declares it Ov007ParticleSprites * (no file outside the unit names it) with one full set of views.",
-    "func_ov007_020be3bc was matched by its one-function source only under a file-scope #pragma opt_strength_reduction off, which would be unit-wide here and breaks func_ov007_020be8b8 and func_ov007_020be684. The unit writes it as a plain loop over GXOamAttr entries (oam + i * 4), which matches with strength reduction on and needs no pragma.",
-    "func_ov007_020be850 returns Ov007Figure * and func_ov007_020be7a8 takes the particle position as void *, its func_0204dab4 callback shape; neither has a caller outside the unit.",
-    "Extended by the six figure functions 0x020be964..0x020bed60 (one-function sources folded in). The shards each had a partial view of the figure, model and animation player; the unit has one Ov007Figure (0x1c bytes) and one view of each. func_ov007_020beaa0 keeps a pointer-typed conditional for particleIndex: every int spelling tried swaps the moveq/movne arms."
+    "ParticleSprites_UploadAffine was matched by its one-function source only under a file-scope #pragma opt_strength_reduction off, which would be unit-wide here and breaks ParticleSprites_InitAffine and func_ov007_020be684. The unit writes it as a plain loop over GXOamAttr entries (oam + i * 4), which matches with strength reduction on and needs no pragma.",
+    "Figure_GetActive returns Ov007Figure * and ParticleSprites_ProjectParticle takes the particle position as void *, its func_0204dab4 callback shape; neither has a caller outside the unit.",
+    "Extended by the six figure functions 0x020be964..0x020bed60 (one-function sources folded in). The shards each had a partial view of the figure, model and animation player; the unit has one Ov007Figure (0x1c bytes) and one view of each. Figure_Create keeps a pointer-typed conditional for particleIndex: every int spelling tried swaps the moveq/movne arms."
   ],
   "verification": {
     "round": "tools/match.py per function against the one unit source -- text-only, whole TU compiled",

@@ -27,9 +27,9 @@
  */
 
 extern int func_ov007_020bdeb0(int a);
-extern void func_ov007_020b257c(void);
+extern void FigureScene_HoldAnims(void);
 extern void func_ov007_020b2454(void *a, void *b);
-extern void func_ov007_020bce70(short n, int frames);
+extern void Work_FadePalette(short n, int frames);
 extern unsigned short BlendColor(int t, int a, int b);
 extern void FigureScene_SetScreenBlend(int a);
 
@@ -94,7 +94,7 @@ void func_ov007_020b1718(void) {
         if (v == 0) {
             Ov007VecTween *d;
             Ov007Tween *dd;
-            func_ov007_020b257c();
+            FigureScene_HoldAnims();
             d = m->targetTween;
             d->to = m->target;
             d = m->targetTween;
@@ -145,7 +145,7 @@ void func_ov007_020b1718(void) {
     if (v >= 2 && r7val >= 0) {
         int w;
         int qq;
-        func_ov007_020bce70(2, 15);
+        Work_FadePalette(2, 15);
         w = gMenuWork->paletteState->stateTicks;
         qq = ProgressRatio(w, 15);
         gMenuWork->lights[1]->color = BlendColor(qq, gMenuWork->lights[1]->color, 0);

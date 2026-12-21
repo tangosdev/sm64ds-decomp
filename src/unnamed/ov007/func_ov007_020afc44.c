@@ -7,12 +7,12 @@
 extern int Tween_Update(void *p);
 extern void InputLock_Clear(int i);
 extern void func_ov007_020b0244(void);
-extern void func_ov007_020b7d94(int kind);
-extern int func_ov007_020b79e4(void);
+extern void MessageWindow_Open(int kind);
+extern int MessageWindow_IsActive(void);
 extern void InputLock_Set(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void MenuText_DrawRecordBoard(int slot, void *records, int alt);
-extern void func_ov007_020c0638(struct Ov007BgLayer *layer, int x, int y, u16 tile);
+extern void BgLayer_ScrollTo(struct Ov007BgLayer *layer, int x, int y, u16 tile);
 extern void MenuText_ScrollRecordBoard(int n);
 
 /* states[1]'s save-file states 2..6 (func_ov007_020af390): 3 waits for a
@@ -47,14 +47,14 @@ void func_ov007_020afc44(void) {
                     menu->requestedState = 4;
                 } else {
                     gMenuWork->selectedSlot = -1;
-                    func_ov007_020b7d94(3);
+                    MessageWindow_Open(3);
                     menu->stateWork = 1;
                 }
             }
             break;
         }
         case 1:
-            if (func_ov007_020b79e4() == 0) {
+            if (MessageWindow_IsActive() == 0) {
                 menu->stateWork = 0;
             }
             break;
@@ -125,7 +125,7 @@ void func_ov007_020afc44(void) {
             case 0:
             case 2:
                 if (fileUsed[target] != 0) {
-                    if (func_ov007_020b79e4() == 0) {
+                    if (MessageWindow_IsActive() == 0) {
                         InputLock_Set(0);
                         if (menu->stateWork == 2) {
                             RequestScreenFade(8, 0xa, 0);
@@ -157,8 +157,8 @@ void func_ov007_020afc44(void) {
                     t = gMenuWork->selectedSlot;
                     gMenuWork->selectedSlot = gMenuWork->targetSlot;
                     gMenuWork->targetSlot = t;
-                    func_ov007_020b7d94(3);
-                    func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+                    MessageWindow_Open(3);
+                    BgLayer_ScrollTo(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
                     menu->stateWork = 2;
                 }
                 break;
@@ -194,13 +194,11 @@ void func_ov007_020afc44(void) {
 
     if (menu->currentState == 3)
         return;
-    if (func_ov007_020b79e4() != 0)
+    if (MessageWindow_IsActive() != 0)
         return;
     if (scrollLayers != 0) {
-        func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
-                            0);
-        func_ov007_020c0638(gMenuWork->layerSlots[7]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
-                            0);
+        BgLayer_ScrollTo(gMenuWork->layerSlots[6]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0, 0);
+        BgLayer_ScrollTo(gMenuWork->layerSlots[7]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0, 0);
     }
     if (scrollBoard == 0)
         return;

@@ -11,7 +11,7 @@
  *
  * - Camera_PlaceEyeOnOrbit places the eye `distance` from the target at
  *   elevation/azimuth.
- * - func_ov007_020b2160 passes eye/up/target to G3i_LookAt_ (into
+ * - Work_LoadCamera passes eye/up/target to G3i_LookAt_ (into
  *   viewMatrix), and fovy/aspect/nearZ/farZ/scaleW to G3i_PerspectiveW_
  *   (into projMatrix).
  * - Camera_UpdateTweens steps the three tweens while their `tweening` bits

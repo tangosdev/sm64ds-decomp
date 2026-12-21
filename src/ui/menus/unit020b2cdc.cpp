@@ -26,7 +26,7 @@
  * toggle) are referenced only by these functions, and every function here
  * touches the cursor or is called only from one that does
  * (Cursor_GetModeOffset, Cursor_SetSpriteMode). The previous function,
- * func_ov007_020b2bd4 (bss 0x02103348 / 0x02103354), and the next one,
+ * FigureScene_LoadModel (bss 0x02103348 / 0x02103354), and the next one,
  * func_ov007_020b3edc (the file loader's release, bss 0x0210336c /
  * 0x02103370), touch none of it.
  *
@@ -35,8 +35,7 @@
  * first here and the functions come out in ROM order.
  *
  * The Cursor_ names are coined from the
- * bodies, after this file's Ov007Cursor; func_ov007_020b2cdc keeps its
- * address name while a file another branch holds calls it.
+ * bodies, after this file's Ov007Cursor.
  */
 #include "types.h"
 #include "Ov007MenuState.h"
@@ -87,7 +86,7 @@ extern unsigned char data_ov007_020d7ddd[];
 extern short data_ov007_020d7de8[];
 extern short data_ov007_020d7dea[];
 
-extern "C" int func_ov007_020b79e4(void);
+extern "C" int MessageWindow_IsActive(void);
 extern "C" int func_ov007_020bdeb0(int a);
 extern int InputLock_IsSet(int i);
 extern "C" void Pad_ClearFrameCounts(Ov007Pad *pad);
@@ -725,7 +724,7 @@ void Cursor_Update(TPData *sample) {
 /* Places the cursor sprite over the current item at the mode's offset
  * (Cursor_GetModeOffset), easing it back from the last move's nudge over the
  * first four frames of the state. Not in state 0xff or mode 2, and outside
- * mode 5 only while func_ov007_020b79e4 allows it. */
+ * mode 5 only while MessageWindow_IsActive allows it. */
 void Cursor_Draw(void) {
     int ticks;
     int factor;
@@ -741,7 +740,7 @@ void Cursor_Draw(void) {
     if (sCursor->mode == 2)
         return;
     if (sCursor->mode != 5) {
-        if (func_ov007_020b79e4() != 0)
+        if (MessageWindow_IsActive() != 0)
             return;
     }
     easeX = 0;
@@ -767,7 +766,7 @@ void Cursor_Draw(void) {
 }
 
 /* The cursor's state machine. */
-extern "C" Ov007MenuState *func_ov007_020b2cdc(void) {
+extern "C" Ov007MenuState *Cursor_GetState(void) {
     return sCursor->state;
 }
 

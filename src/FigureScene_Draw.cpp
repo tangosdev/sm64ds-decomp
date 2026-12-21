@@ -10,7 +10,7 @@ void Model_Draw(Ov007Model *c);
 
 /* Poses the manager model and both figures against camera 0's view matrix,
  * scales the model by modelGrowth, then renders all three. */
-void func_ov007_020b2370(void) {
+void FigureScene_Draw(void) {
     Ov007Work *g = gMenuWork;
     Ov007Model *model = g->model;
     Ov007Figure **figures = &g->figure; /* figure, altFigure */

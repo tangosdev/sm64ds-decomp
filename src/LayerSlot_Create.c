@@ -8,12 +8,12 @@ extern void *MenuText_GetMainScreen(void);
 extern void *MenuText_GetSourceScreen(void);
 extern void BgList_Append(Ov007BgList *list, Ov007BgLayer *layer);
 extern void *MenuText_GetSubScreen(void);
-extern void func_ov007_020c02d8(void *screen, int rows, unsigned short tile);
+extern void BgScreen_Fill(void *screen, int rows, unsigned short tile);
 
 /* Builds layer slot `type` around `layer` and links it into the main or sub
  * BG list: 6/7 take prebuilt screen pairs, 1 keeps the loaded screen as its
  * source behind a fresh buffer, 5 starts from a blank (tile 0x300) screen. */
-Ov007LayerSlot *func_ov007_020adc08(int type, Ov007BgLayer *layer) {
+Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer) {
     Ov007LayerSlot *slot = func_ov007_020c3df4(0, sizeof(Ov007LayerSlot));
     Ov007Display *display = gMenuWork->display;
     slot->kind = type;
@@ -44,7 +44,7 @@ Ov007LayerSlot *func_ov007_020adc08(int type, Ov007BgLayer *layer) {
         break;
     case 5:
         layer->screen = func_ov007_020c3df4(0, 0x800);
-        func_ov007_020c02d8(layer->screen, 24, 0x300);
+        BgScreen_Fill(layer->screen, 24, 0x300);
         BgList_Append(display->bgListSub, layer);
         break;
     default:

@@ -9,7 +9,7 @@
     "contiguous run 0x020bf690..0x020bfd70, 7 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020b72a0..0x020cc028 (397 functions), which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     "data window: the bss word 0x02104bd8 (the 0x14-byte fade record) is referenced by these 7 functions and nothing else in the overlay.",
     "module shape: init ScreenFade_Create is a direct callee of the menu's init dispatcher func_ov007_020b7138 and teardown ScreenFade_Destroy of the teardown dispatcher func_ov007_020b6f4c, as for the other menu modules; RequestScreenFade is the module's entry for the rest of the menu.",
-    "start edge: func_ov007_020bf630 references no ov007 data and sits after the 0x02104bd4 block's users. End edge (medium): func_ov007_020bfd70 references no ov007 data and is called only from func_ov007_020be0dc and func_ov007_020be7a0, the module whose bss block is 0x02104bc0, so it is left out."
+    "start edge: Ov007Mesh::PickPoint references no ov007 data and sits after the 0x02104bd4 block's users. End edge (medium): Camera_ProjectPoint references no ov007 data and is called only from ParticleSprites_Update and func_ov007_020be7a0, the module whose bss block is 0x02104bc0, so it is left out."
   ],
   "production_mode": "intact-object",
   "sections": [

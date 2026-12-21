@@ -85,7 +85,7 @@ struct Ov007Tween;
 
 /* The 0x1c-byte record func_ov007_020b4c04 returns (freed by
  * func_ov007_020b4bd4, stored in Ov007Work's itemViews by
- * func_ov007_020b693c): an item, its sprite, and the slide
+ * Work_CreateItemViews): an item, its sprite, and the slide
  * func_ov007_020b5f64 moves it along, from slideFrom to slideTo by slideT. */
 typedef struct Ov007ItemView {
     Ov007Item *item;               /* 0x00 */

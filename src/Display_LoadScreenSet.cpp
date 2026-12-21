@@ -10,7 +10,7 @@ extern void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0,
                           int plane2, void *bank);
 extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);
 extern "C" void func_ov007_020b3edc(int r0);
-extern void func_ov007_020bcdb8(int idx);
+extern void Display_LoadObjSheet(int idx);
 extern void CharRecord_Load(Ov007CharRecord *rec, int target, unsigned int offset);
 extern void MenuText_LoadFontPalette(void);
 
@@ -48,7 +48,7 @@ extern "C" void Display_LoadScreenSet(int idx) {
         func_ov007_020b3edc(langFile);
         func_ov007_020b3edc(0x2b);
 
-        func_ov007_020bcdb8(1);
+        Display_LoadObjSheet(1);
         CharRecord_Load(s->characters[0], 8, 0);
         Palette_Load(s->palettes[0], 3, 0, 0);
         MenuText_LoadFontPalette();
@@ -61,7 +61,7 @@ extern "C" void Display_LoadScreenSet(int idx) {
         void *messages = g->settings->bootArgs->messages;
         MenuText_Init(0, sheet, 0, mainBg1, subBg1, mainBg3, messages);
 
-        func_ov007_020bcdb8(2);
+        Display_LoadObjSheet(2);
         CharRecord_Load(s->characters[3], 9, 0);
         Palette_Load(s->palettes[2], 3, 0, 0);
         MenuText_LoadFontPalette();

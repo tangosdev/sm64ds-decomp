@@ -1,7 +1,7 @@
 #include "Ov007Display.h"
 #include "Ov007MenuMem.h"
 
-extern void func_ov007_020c0354(int (*words)[2], unsigned count);
+extern void OamBuffer_Clear(int (*words)[2], unsigned count);
 extern Ov007OamList *OamList_Create(void);
 extern Ov007BgList *BgList_Create(int engines, int mask);
 
@@ -12,8 +12,8 @@ Ov007Display *func_ov007_020b7594(int maskMain, int maskSub) {
     Ov007Display *d = func_ov007_020c3df4(0, sizeof(Ov007Display));
     d->oamMain = func_ov007_020c3df4(0, 0x400);
     d->oamSub = func_ov007_020c3df4(0, 0x400);
-    func_ov007_020c0354((int(*)[2])d->oamMain, 128);
-    func_ov007_020c0354((int(*)[2])d->oamSub, 128);
+    OamBuffer_Clear((int(*)[2])d->oamMain, 128);
+    OamBuffer_Clear((int(*)[2])d->oamSub, 128);
     d->oamListMain = OamList_Create();
     d->oamListSub = OamList_Create();
     d->bgListMain = BgList_Create(1, maskMain);

@@ -2,7 +2,7 @@
 #include "Ov007Work.h"
 #include "Ov007Item.h"
 extern void func_ov007_020b1390(int x);
-extern Ov007MenuState *func_ov007_020b2cdc(void);
+extern Ov007MenuState *Cursor_GetState(void);
 
 void func_ov007_020b1224(void)
 {
@@ -17,13 +17,13 @@ void func_ov007_020b1224(void)
     {
         int val = gMenuWork->chosenItemId;
         if (val == -1) return;
-        /* func_ov007_020b2cdc returns the menu cursor's state
+        /* Cursor_GetState returns the menu cursor's state
          * (Cursor_Update's Ov007Cursor::state) */
         if ((unsigned int)(val - 0xa) <= 1) {
-            Ov007MenuState *p = func_ov007_020b2cdc();
+            Ov007MenuState *p = Cursor_GetState();
             p->requestedState = 9;
         } else {
-            Ov007MenuState *p = func_ov007_020b2cdc();
+            Ov007MenuState *p = Cursor_GetState();
             p->requestedState = val;
         }
     }

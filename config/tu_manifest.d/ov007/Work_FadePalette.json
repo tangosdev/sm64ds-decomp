@@ -1,13 +1,13 @@
 {
-  "id": "ov007/func_ov007_020bce70",
+  "id": "ov007/Work_FadePalette",
   "module": "ov007",
-  "source": "src/unnamed/ov007/func_ov007_020bce70.cpp",
-  "promoted_source": "src/unnamed/ov007/func_ov007_020bce70.cpp",
+  "source": "src/Work_FadePalette.cpp",
+  "promoted_source": "src/Work_FadePalette.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "func_ov007_020bce70 is the only function in this file, .text 0x020bce70..0x020bcf90.",
+    "Work_FadePalette is the only function in this file, .text 0x020bce70..0x020bcf90.",
     "data_ov007_02102f28 is referenced only from that function and runs 0x02102f28..0x02103134."
   ],
   "sections": [
@@ -24,10 +24,10 @@
   ],
   "functions": [
     {
-      "symbol": "func_ov007_020bce70",
+      "symbol": "Work_FadePalette",
       "address": "0x020bce70",
       "size": "0x120",
-      "legacy_source": "src/unnamed/ov007/func_ov007_020bce70.cpp",
+      "legacy_source": "src/Work_FadePalette.cpp",
       "ordinal": 0
     }
   ],
@@ -51,7 +51,7 @@
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "data-verified",
-      "scratch": "build/tu/ov007-func_ov007_020bce70/link (gitignored)",
+      "scratch": "build/tu/ov007-Work_FadePalette/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,

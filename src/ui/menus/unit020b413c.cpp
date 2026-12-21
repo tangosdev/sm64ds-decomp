@@ -119,9 +119,9 @@ extern "C" int MenuSound_PlayItemChoice(int id);
 extern "C" void ItemView_Choose(Ov007ItemView *view);
 extern "C" void func_ov007_020b647c(int r0, int r1, short r2);
 extern "C" void Settings_StepSoundMode(int dir);
-extern "C" int func_ov007_020b79e4(void);
+extern "C" int MessageWindow_IsActive(void);
 extern "C" void MessageWindow_Close(void);
-extern "C" void func_ov007_020b7d94(int kind);
+extern "C" void MessageWindow_Open(int kind);
 extern "C" Ov007MenuState *PickerScene_GetDisplayState(void);
 extern int PickerScene_IsAwaitingTap(void);
 extern "C" void InputLock_Clear(int i);
@@ -204,7 +204,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 break;
             }
             if (flag != 0) {
-                gMenuWork->settings->bootArgs->func_ov007_020b7eec();
+                gMenuWork->settings->bootArgs->DrawHeader();
             }
         }
     }
@@ -538,9 +538,9 @@ static inline int elem_selectable(Ov007ItemView *elem) {
     }
     if (gate2) {
         int ok = 1;
-        if (func_ov007_020b79e4()) {
+        if (MessageWindow_IsActive()) {
             int sub = 0;
-            if (func_ov007_020b79e4()) {
+            if (MessageWindow_IsActive()) {
                 u16 id2 = elem->item->id;
                 /* NOT a plain `if (id2 == 0x16 || id2 == 0x17) sub = 1;`. That
                  * compiles four bytes short. */
@@ -712,9 +712,9 @@ void ItemView_TryChoose(Ov007ItemView *view) {
     }
     if (t0) {
         int ok = 1;
-        if (func_ov007_020b79e4()) {
+        if (MessageWindow_IsActive()) {
             int special = 0;
-            if (func_ov007_020b79e4()) {
+            if (MessageWindow_IsActive()) {
                 unsigned short id2 = view->item->id;
                 int x = ok;
                 if (id2 != 0x16 && id2 != 0x17)
@@ -791,22 +791,22 @@ void ItemView_Draw(Ov007ItemView *view, Ov007Camera *camera) {
     Sprite_Draw(view->sprite);
 }
 
-/* The choice word data_ov007_02103428, or 0 while func_ov007_020b79e4
+/* The choice word data_ov007_02103428, or 0 while MessageWindow_IsActive
  * returns nonzero. */
 extern "C" int TwoWayChoice_GetAnswer(void) {
-    if (func_ov007_020b79e4())
+    if (MessageWindow_IsActive())
         return 0;
     return data_ov007_02103428;
 }
 
 /* Opens the 0x16 / 0x17 choice: sets the choice word to 1, requests state 3
  * on both items' views, then opens the message window for `kind` (9 or 0xc
- * at the callers) with func_ov007_020b7d94. */
+ * at the callers) with MessageWindow_Open. */
 extern "C" void TwoWayChoice_Open(int kind) {
     data_ov007_02103428 = 1;
     gMenuWork->itemViews[0x16]->item->state->requestedState = 3;
     gMenuWork->itemViews[0x17]->item->state->requestedState = 3;
-    func_ov007_020b7d94(kind);
+    MessageWindow_Open(kind);
 }
 
 /* Builds number sprite `index` (Ov007Work's numberSprites): a frame of

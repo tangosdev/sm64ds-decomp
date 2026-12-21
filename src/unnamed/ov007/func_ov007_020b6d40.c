@@ -51,15 +51,15 @@ const u8 data_ov007_020d7a24[8][2] = {
 };
 
 extern Ov007Display *func_ov007_020b7594(int maskMain, int maskSub);
-extern void func_ov007_020b7320(Ov007Display *d, int a, int b);
+extern void Display_AllocCharsAndPalettes(Ov007Display *d, int a, int b);
 extern Ov007CharRecord *CharRecord_CreateFromFile(void *x);
 extern Ov007Palette *Palette_CreateFromFile(void *x);
-extern void func_ov007_020b72fc(Ov007Display *d, int n);
+extern void Display_AllocSpriteBanks(Ov007Display *d, int n);
 extern Ov007SpriteBank *SpriteBank_CreateFromFile(void *arg);
 extern struct Ov007ItemNode *func_ov007_020ade58(int index);
-extern void func_ov007_020b72d8(Ov007Display *d, int n);
+extern void Display_AllocBgLayers(Ov007Display *d, int n);
 extern Ov007BgLayer *BgLayer_CreateFromFile(void *a, int b, int c);
-extern struct Ov007LayerSlot *func_ov007_020adc08(int type, Ov007BgLayer *layer);
+extern struct Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer);
 
 void func_ov007_020b6d40(void) {
     Ov007Display *c;
@@ -67,7 +67,7 @@ void func_ov007_020b6d40(void) {
 
     gMenuWork->display = func_ov007_020b7594(0x1f, 0x1f);
     c = gMenuWork->display;
-    func_ov007_020b7320(c, 4, 6);
+    Display_AllocCharsAndPalettes(c, 4, 6);
 
     for (i = 0; i < 4; i++) {
         c->characters[i] = CharRecord_CreateFromFile(data_ov007_020d7e28[i]);
@@ -80,7 +80,7 @@ void func_ov007_020b6d40(void) {
         }
     }
 
-    func_ov007_020b72fc(c, 6);
+    Display_AllocSpriteBanks(c, 6);
 
     for (i = 0; i < 6; i++) {
         c->spriteBanks[i] = SpriteBank_CreateFromFile(data_ov007_020d7e50[i]);
@@ -90,11 +90,11 @@ void func_ov007_020b6d40(void) {
         gMenuWork->itemNodes[i] = func_ov007_020ade58(i);
     }
 
-    func_ov007_020b72d8(c, 8);
+    Display_AllocBgLayers(c, 8);
 
     for (i = 0; i < 8; i++) {
         c->bgLayers[i] = BgLayer_CreateFromFile(data_ov007_020d7ec8[i], data_ov007_020d7a24[i][0],
                                                 data_ov007_020d7a24[i][1]);
-        gMenuWork->layerSlots[i] = func_ov007_020adc08(i, c->bgLayers[i]);
+        gMenuWork->layerSlots[i] = LayerSlot_Create(i, c->bgLayers[i]);
     }
 }

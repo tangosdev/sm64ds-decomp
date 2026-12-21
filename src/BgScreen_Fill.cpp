@@ -3,7 +3,7 @@
 
 extern "C" {
 /* Fills rows 32-entry rows of a BG screen with tile (rows << 6 bytes). */
-void func_ov007_020c02d8(void *screen, int rows, unsigned short tile) {
+void BgScreen_Fill(void *screen, int rows, unsigned short tile) {
     MI_CpuFill16(screen, tile, rows << 6);
 }
 }

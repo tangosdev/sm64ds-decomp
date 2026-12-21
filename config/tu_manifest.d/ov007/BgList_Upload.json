@@ -1,13 +1,13 @@
 {
-  "id": "ov007/func_ov007_020c03b0",
+  "id": "ov007/BgList_Upload",
   "module": "ov007",
-  "source": "src/unnamed/ov007/func_ov007_020c03b0.c",
-  "promoted_source": "src/unnamed/ov007/func_ov007_020c03b0.c",
+  "source": "src/BgList_Upload.c",
+  "promoted_source": "src/BgList_Upload.c",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "func_ov007_020c03b0 is the only function in this file, .text 0x020c03b0..0x020c05e4."
+    "BgList_Upload is the only function in this file, .text 0x020c03b0..0x020c05e4."
   ],
   "sections": [
     {
@@ -24,10 +24,10 @@
   ],
   "functions": [
     {
-      "symbol": "func_ov007_020c03b0",
+      "symbol": "BgList_Upload",
       "address": "0x020c03b0",
       "size": "0x234",
-      "legacy_source": "src/unnamed/ov007/func_ov007_020c03b0.c",
+      "legacy_source": "src/BgList_Upload.c",
       "ordinal": 0
     }
   ],
@@ -51,7 +51,7 @@
     "linkcheck": {
       "round": "tools/tubuild.py linkcheck -- scratch dsd delink+lcf, whole-tree mwccarm, mwldarm link, linked-range and module byte comparison, dsd check symbols --fail, full ROM build",
       "result": "scratch-data-verified",
-      "scratch": "build/tu/ov007-func_ov007_020c03b0/link (gitignored)",
+      "scratch": "build/tu/ov007-BgList_Upload/link (gitignored)",
       "phases": {
         "delink": true,
         "lcf": true,

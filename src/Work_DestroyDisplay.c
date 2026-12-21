@@ -5,7 +5,7 @@ extern void LayerSlot_Destroy(void *slot);
 extern void Display_Destroy(struct Ov007Display *d);
 
 /* Frees the nine item nodes, the eight layer slots and the display record. */
-void func_ov007_020b6cd0(void) {
+void Work_DestroyDisplay(void) {
     int i;
     for (i = 0; i < 9; i++) {
         ItemNode_Destroy(gMenuWork->itemNodes[i]);

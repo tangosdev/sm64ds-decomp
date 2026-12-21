@@ -13,8 +13,8 @@
 #include "math/ProgressRatio.h"
 
 extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
-extern "C" void func_ov007_020c0638(Ov007BgLayer *layer, int x, int y, u16 tile);
-extern "C" void func_ov007_020c02d8(void *a, int b, u16 c);
+extern "C" void BgLayer_ScrollTo(Ov007BgLayer *layer, int x, int y, u16 tile);
+extern "C" void BgScreen_Fill(void *a, int b, u16 c);
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern "C" void InputLock_Set(int a);
 extern void func_ov007_020ada70(void);
@@ -42,7 +42,7 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
         Ov007Item *obj = gMenuWork->itemViews[8]->item;
         s16 v = obj->state->currentState;
         if (v == 3 || v == 4) {
-            func_ov007_020c0638(slot->layer, 0, (obj->posY >> 12) - obj->layout->homeY, 0);
+            BgLayer_ScrollTo(slot->layer, 0, (obj->posY >> 12) - obj->layout->homeY, 0);
         }
         return;
     }
@@ -51,13 +51,13 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             return;
         }
         if (mainState->stateTicks == 0) {
-            func_ov007_020c02d8(slot->layer->screen, 24, 0x300);
+            BgScreen_Fill(slot->layer->screen, 24, 0x300);
         }
         if (gMenuWork->paletteState->stateTicks != 0) {
             return;
         }
         RequestScreenFade(9, 0, func_ov007_020ada70);
-        func_ov007_020c02d8(slot->layer->screen, 24, 0x301);
+        BgScreen_Fill(slot->layer->screen, 24, 0x301);
         slot->layer->dirty = 1;
         InputLock_Set(0);
         return;

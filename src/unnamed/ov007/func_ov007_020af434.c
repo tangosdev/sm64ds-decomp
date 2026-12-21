@@ -1,7 +1,7 @@
 #include "Ov007Work.h"
 #include "Ov007Display.h"
 
-extern void func_ov007_020b283c(void);
+extern void FigureScene_Destroy(void);
 extern void MenuEffect_RemoveAllSystems(void);
 extern void Display_LoadScreenSet(int i);
 extern void Display_ShowLayerSet(int i);
@@ -14,7 +14,7 @@ void func_ov007_020af434(void) {
     Ov007BgLayer **layers;
     Ov007BgLayer *a;
     gMenuWork->callback(0x12);
-    func_ov007_020b283c();
+    FigureScene_Destroy();
     MenuEffect_RemoveAllSystems();
     Display_LoadScreenSet(3);
     Display_ShowLayerSet(3);

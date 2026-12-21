@@ -21,7 +21,7 @@ extern void PaletteBuf_Blend(int t, Ov007PaletteBuf *from, Ov007PaletteBuf *to,
  * buffer 1, or with frames 0 copies n straight into buffer 0. While the
  * fade runs buffer 0 is blended from 1 to 2 and the state's stateWork is
  * 1. */
-extern "C" void func_ov007_020bce70(short n, int frames) {
+extern "C" void Work_FadePalette(short n, int frames) {
     int t;
 
     gMenuWork->paletteState->requestedState = n;
