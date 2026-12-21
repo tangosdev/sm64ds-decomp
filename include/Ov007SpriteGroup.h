@@ -23,7 +23,7 @@ typedef struct Ov007SpriteItem {
  * func_ov007_020c3e7c frees: a root node with one child per item. The two
  * words after the records have no reader found. */
 typedef struct Ov007SpriteGroup {
-    int *layout;             /* 0x00: [0] is the item count, [2] each item's animation count */
+    const int *layout;       /* 0x00: [0] is the item count, [2] each item's animation count */
     Ov007OamNode *root;      /* 0x04: the items' parent (func_ov007_020c10b0) */
     Ov007SpriteItem **items; /* 0x08: layout[0] records */
     Ov007SpriteItem *extra;  /* 0x0c: one more record, also under root */

@@ -40,7 +40,7 @@ void func_ov007_020c3fe4(Ov007SpriteItem *item) {
 /* Builds a sprite group for `layout` (whose count and animation count it
  * reads), an invisible root at priority 4 with an extra record of
  * `extraAnims` animations and one record per item under it. */
-Ov007SpriteGroup *func_ov007_020c3f00(int *layout, int extraAnims) {
+Ov007SpriteGroup *func_ov007_020c3f00(const int *layout, int extraAnims) {
     Ov007SpriteGroup *grp = func_ov007_020c3df4(0, sizeof(Ov007SpriteGroup));
     grp->layout = layout;
     grp->root = func_ov007_020c11ac(0);

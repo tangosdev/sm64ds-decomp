@@ -22,26 +22,26 @@ extern char data_ov007_020e08f0[];
 extern char data_ov007_020dd6c8[];
 extern char data_ov007_020defdc[];
 extern char data_ov007_020dbdbc[];
-int data_ov007_020d7e28[4] = {
-    (int)data_ov007_020ea6ec,
-    (int)data_ov007_020e2204,
-    (int)data_ov007_020e6478,
-    (int)data_ov007_020f295c,
+void *data_ov007_020d7e28[4] = {
+    data_ov007_020ea6ec,
+    data_ov007_020e2204,
+    data_ov007_020e6478,
+    data_ov007_020f295c,
 };
-int data_ov007_020d7e38[6] = {
-    (int)data_ov007_020d9568, (int)data_ov007_020d8a8c, (int)data_ov007_020d8cb8,
-    (int)data_ov007_020d8ee4, (int)data_ov007_020d9110, (int)data_ov007_020d933c,
+void *data_ov007_020d7e38[6] = {
+    data_ov007_020d9568, data_ov007_020d8a8c, data_ov007_020d8cb8,
+    data_ov007_020d8ee4, data_ov007_020d9110, data_ov007_020d933c,
 };
-int data_ov007_020d7e50[6] = {
-    (int)data_ov007_020d9794, (int)data_ov007_020da744, (int)data_ov007_020db0ac,
-    (int)data_ov007_020d9ec0, (int)data_ov007_020d87b8, (int)data_ov007_020d8914,
+void *data_ov007_020d7e50[6] = {
+    data_ov007_020d9794, data_ov007_020da744, data_ov007_020db0ac,
+    data_ov007_020d9ec0, data_ov007_020d87b8, data_ov007_020d8914,
 };
-int data_ov007_020d7ec8[8] = {
+void *data_ov007_020d7ec8[8] = {
     0,
-    (int)data_ov007_020e08f0,
-    (int)data_ov007_020dd6c8,
-    (int)data_ov007_020defdc,
-    (int)data_ov007_020dbdbc,
+    data_ov007_020e08f0,
+    data_ov007_020dd6c8,
+    data_ov007_020defdc,
+    data_ov007_020dbdbc,
     0,
     0,
     0,
@@ -52,13 +52,13 @@ const u8 data_ov007_020d7a24[8][2] = {
 
 extern Ov007Display *func_ov007_020b7594(int maskMain, int maskSub);
 extern void func_ov007_020b7320(Ov007Display *d, int a, int b);
-extern Ov007CharRecord *func_ov007_020c99d8(int x);
-extern Ov007Palette *func_ov007_020c9988(int x);
+extern Ov007CharRecord *func_ov007_020c99d8(void *x);
+extern Ov007Palette *func_ov007_020c9988(void *x);
 extern void func_ov007_020b72fc(Ov007Display *d, int n);
-extern Ov007SpriteBank *func_ov007_020c9688(int arg);
+extern Ov007SpriteBank *func_ov007_020c9688(void *arg);
 extern struct Ov007ItemNode *func_ov007_020ade58(int index);
 extern void func_ov007_020b72d8(Ov007Display *d, int n);
-extern Ov007BgLayer *func_ov007_020c95fc(int a, int b, int c);
+extern Ov007BgLayer *func_ov007_020c95fc(void *a, int b, int c);
 extern struct Ov007LayerSlot *func_ov007_020adc08(int type, Ov007BgLayer *layer);
 
 void func_ov007_020b6d40(void) {

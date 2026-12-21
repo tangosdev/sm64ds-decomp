@@ -73,7 +73,7 @@ typedef char Ov007OamRecord_size_must_be_0x14[sizeof(Ov007OamRecord) == 0x14 ? 1
 extern Ov007SpriteBank *func_ov007_020c12ac(int cellCount, int animCount);
 extern void func_ov007_020c13a4(Ov007CellAnim *anim, int frameCount, u16 offsetX, u16 offsetY);
 
-Ov007SpriteBank *func_ov007_020c9688(int arg) {
+Ov007SpriteBank *func_ov007_020c9688(void *arg) {
     Ov007SpriteBank *s;
     u32 i;
     u32 nA;

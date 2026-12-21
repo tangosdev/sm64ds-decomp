@@ -98,7 +98,7 @@ typedef struct Ov007MeshWave {
     int frame;                   /* 0x00: func_ov007_020ca1d4 counts it up every call */
     int delay;                   /* 0x04: no wave runs until it counts down to 0 */
     Ov007MenuState *waves[4];    /* 0x08: func_ov007_020c9388(-2) */
-    Ov007MeshWaveParams *params; /* 0x18: func_ov007_020ca2a8's argument */
+    const Ov007MeshWaveParams *params; /* 0x18: func_ov007_020ca2a8's argument */
 } Ov007MeshWave;
 
 typedef char Ov007MeshWave_size_must_be_0x1c[sizeof(Ov007MeshWave) == 0x1c ? 1 : -1];

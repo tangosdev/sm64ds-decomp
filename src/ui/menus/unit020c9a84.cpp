@@ -80,7 +80,7 @@ struct SwingSideRows {
  * with x/y springs (mode 2) and its first point pinned, and two pairs of
  * side points with a link each, for func_ov007_020c9d90 to tie to the
  * mesh. */
-Ov007Swing *Ov007SwingParams::func_ov007_020ca010() {
+Ov007Swing *Ov007SwingParams::func_ov007_020ca010() const {
     Ov007Swing *swing;
     int chainLength;
     int i;

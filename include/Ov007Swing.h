@@ -31,7 +31,7 @@ typedef struct Ov007SwingParams {
     s16 maxNormalX; /* 0x2c: the mesh normal's x is clamped to +-maxNormalX */
     s16 maxNormalY; /* 0x2e */
 #ifdef __cplusplus
-    Ov007Swing *func_ov007_020ca010();
+    Ov007Swing *func_ov007_020ca010() const;
 #endif
 } Ov007SwingParams;
 
@@ -45,7 +45,7 @@ typedef char Ov007SwingParams_size_must_be_0x30[sizeof(Ov007SwingParams) == 0x30
  * point and the side pairs' slopes into the item sprite's offset and tilt. */
 typedef struct Ov007Swing {
     Ov007Mesh *mesh;          /* 0x00: func_ov007_020c9d90 binds it */
-    Ov007SwingParams *params; /* 0x04 */
+    const Ov007SwingParams *params; /* 0x04 */
     int meshPoint;            /* 0x08: the mesh point nearest the anchor (func_ov007_020c9d90) */
     VecFx32 anchor;           /* 0x0c: func_ov007_020c9f10 places it */
     /* 0x18: one position per chain point, z = index << 12 apart at build;

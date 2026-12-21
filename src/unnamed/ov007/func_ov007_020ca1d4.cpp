@@ -18,7 +18,7 @@ extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
  * random line. */
 void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     Ov007MenuState *state;
-    Ov007MeshWaveParams *params;
+    const Ov007MeshWaveParams *params;
     int line;
     int amplitude;
     int count;
@@ -86,7 +86,7 @@ void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
 
 /* Allocates a mesh wave over the template params: four idle waves
  * (func_ov007_020c9388(-2)), no delay. */
-Ov007MeshWave *func_ov007_020ca2a8(Ov007MeshWaveParams *params) {
+Ov007MeshWave *func_ov007_020ca2a8(const Ov007MeshWaveParams *params) {
     Ov007MeshWave *wave = (Ov007MeshWave *)func_ov007_020c3df4(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < 4; i++) {

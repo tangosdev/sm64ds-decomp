@@ -29779,7 +29779,7 @@
     },
     "ov007:0x020ca010": {
       "author": "andrewboudreau",
-      "name": "_ZN16Ov007SwingParams19func_ov007_020ca010Ev"
+      "name": "_ZNK16Ov007SwingParams19func_ov007_020ca010Ev"
     },
     "ov007:0x020ca1d4": {
       "author": "tangosdev",
@@ -29791,7 +29791,7 @@
     },
     "ov007:0x020ca2a8": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020ca2a8P19Ov007MeshWaveParams"
+      "name": "_Z19func_ov007_020ca2a8PK19Ov007MeshWaveParams"
     },
     "ov007:0x020ca308": {
       "author": "andrewboudreau",

@@ -73,7 +73,7 @@ extern "C" int func_ov007_020c30ac(VecFx32 *arr, int count, VecFx32 *target, int
 extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
 extern void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh);
 extern void func_ov007_020ca26c(Ov007MeshWave *wave);
-extern Ov007MeshWave *func_ov007_020ca2a8(Ov007MeshWaveParams *params);
+extern Ov007MeshWave *func_ov007_020ca2a8(const Ov007MeshWaveParams *params);
 extern "C" void func_ov007_020ca578(Ov007Mesh *mesh, int i, int j, int t);
 extern "C" void func_ov007_020ca5f0(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
                                     int scaleZ, int smooth);
@@ -81,8 +81,8 @@ extern "C" void func_ov007_020cb3dc(Ov007Mesh *mesh);
 extern "C" void func_ov007_020cba78(Ov007Mesh *mesh, int shift);
 extern void func_ov007_020cbb04(Ov007Mesh *mesh);
 extern "C" Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width,
-                                          Ov007MeshParams *params);
-extern "C" Ov007MeshMaterial *func_ov007_020cbf8c(Ov007MeshMaterial *src);
+                                          const Ov007MeshParams *params);
+extern "C" Ov007MeshMaterial *func_ov007_020cbf8c(const Ov007MeshMaterial *src);
 
 /* Defined below, after their callers (ROM order). */
 void func_ov007_020bed60(int x, int y, int strength);
