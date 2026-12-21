@@ -6,7 +6,7 @@
 
 /* Reconstructed names and layouts, not original class identities: the
  * overlay's mass-spring records. The touch picker (Ov007Picker.h) and the
- * menu's mesh effects (MeshWave_StepWave, func_ov007_020cbbb0) are built
+ * menu's mesh effects (MeshWave_StepWave, Mesh_Create) are built
  * from them. */
 
 /* The 0x24-byte point mass that Follower_Create allocates and

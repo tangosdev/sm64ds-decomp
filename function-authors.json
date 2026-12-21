@@ -27759,7 +27759,7 @@
     },
     "ov007:0x020ade58": {
       "author": "tangosdev",
-      "name": "func_ov007_020ade58"
+      "name": "ItemNode_Create"
     },
     "ov007:0x020ae070": {
       "author": "andrewboudreau",
@@ -28467,7 +28467,7 @@
     },
     "ov007:0x020b91b4": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020b91b4v"
+      "name": "_Z25PickerScene_UpdateDisplayv"
     },
     "ov007:0x020b9640": {
       "author": "ruspecial",
@@ -28635,7 +28635,7 @@
     },
     "ov007:0x020bd4a0": {
       "author": "tangosdev",
-      "name": "func_ov007_020bd4a0"
+      "name": "PrepareTextureVram"
     },
     "ov007:0x020bd4e8": {
       "author": "tangosdev",
@@ -28759,7 +28759,7 @@
     },
     "ov007:0x020bed60": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020bed60iii"
+      "name": "_Z14MeshScene_Pokeiii"
     },
     "ov007:0x020bee14": {
       "author": "tangosdev",
@@ -28767,7 +28767,7 @@
     },
     "ov007:0x020beeb0": {
       "author": "mitch030504",
-      "name": "func_ov007_020beeb0"
+      "name": "MeshScene_Update"
     },
     "ov007:0x020bf304": {
       "author": "andrewboudreau",
@@ -28819,7 +28819,7 @@
     },
     "ov007:0x020bfe4c": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020bfe4c"
+      "name": "Camera_Unproject"
     },
     "ov007:0x020bff38": {
       "author": "tangosdev",
@@ -29759,39 +29759,39 @@
     },
     "ov007:0x020c9a84": {
       "author": "ruspecial",
-      "name": "_ZN10Ov007Swing19func_ov007_020c9a84EP7VecFx32PtS2_"
+      "name": "_ZN10Ov007Swing7GetPoseEP7VecFx32PtS2_"
     },
     "ov007:0x020c9c24": {
       "author": "andrewboudreau",
-      "name": "_ZN10Ov007Swing19func_ov007_020c9c24Ei"
+      "name": "_ZN10Ov007Swing4StepEi"
     },
     "ov007:0x020c9d90": {
       "author": "tangosdev",
-      "name": "_ZN10Ov007Swing19func_ov007_020c9d90EP9Ov007Mesh"
+      "name": "_ZN10Ov007Swing10BindToMeshEP9Ov007Mesh"
     },
     "ov007:0x020c9f10": {
       "author": "tangosdev",
-      "name": "_ZN10Ov007Swing19func_ov007_020c9f10EP7VecFx32ii"
+      "name": "_ZN10Ov007Swing5PlaceEP7VecFx32ii"
     },
     "ov007:0x020c9fa0": {
       "author": "tangosdev",
-      "name": "_ZN10Ov007Swing19func_ov007_020c9fa0Ev"
+      "name": "_ZN10Ov007Swing7DestroyEv"
     },
     "ov007:0x020ca010": {
       "author": "andrewboudreau",
-      "name": "_ZNK16Ov007SwingParams19func_ov007_020ca010Ev"
+      "name": "_ZNK16Ov007SwingParams11CreateSwingEv"
     },
     "ov007:0x020ca1d4": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020ca1d4P13Ov007MeshWaveP9Ov007Mesh"
+      "name": "_Z15MeshWave_UpdateP13Ov007MeshWaveP9Ov007Mesh"
     },
     "ov007:0x020ca26c": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020ca26cP13Ov007MeshWave"
+      "name": "_Z16MeshWave_DestroyP13Ov007MeshWave"
     },
     "ov007:0x020ca2a8": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020ca2a8PK19Ov007MeshWaveParams"
+      "name": "_Z15MeshWave_CreatePK19Ov007MeshWaveParams"
     },
     "ov007:0x020ca308": {
       "author": "andrewboudreau",
@@ -29799,11 +29799,11 @@
     },
     "ov007:0x020ca578": {
       "author": "tangosdev",
-      "name": "func_ov007_020ca578"
+      "name": "Mesh_Push"
     },
     "ov007:0x020ca5f0": {
       "author": "tangosdev",
-      "name": "func_ov007_020ca5f0"
+      "name": "Mesh_Draw"
     },
     "ov007:0x020ca86c": {
       "author": "andrewboudreau",
@@ -29815,7 +29815,7 @@
     },
     "ov007:0x020cb3dc": {
       "author": "ruspecial",
-      "name": "func_ov007_020cb3dc"
+      "name": "Mesh_UpdateNormals"
     },
     "ov007:0x020cb4b0": {
       "author": "tangosdev",
@@ -29827,19 +29827,19 @@
     },
     "ov007:0x020cba78": {
       "author": "tangosdev",
-      "name": "func_ov007_020cba78"
+      "name": "Mesh_StepSprings"
     },
     "ov007:0x020cbb04": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020cbb04P9Ov007Mesh"
+      "name": "_Z12Mesh_DestroyP9Ov007Mesh"
     },
     "ov007:0x020cbbb0": {
       "author": "lunavyqo",
-      "name": "func_ov007_020cbbb0"
+      "name": "Mesh_Create"
     },
     "ov007:0x020cbf8c": {
       "author": "tangosdev",
-      "name": "func_ov007_020cbf8c"
+      "name": "MeshMaterial_Create"
     },
     "ov007:0x020cc028": {
       "author": "tangosdev",

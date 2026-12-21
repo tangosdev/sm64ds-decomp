@@ -7,7 +7,7 @@
  * vtable; plain C helpers). The 0x2c-byte texture record Ov007Texture::Init
  * fills and Ov007Texture::BindTexels / Texture_BindPalette bind for drawing
  * (unit020c1404);
- * Sprite_DrawQuad and func_ov007_020ca5f0 read its size. */
+ * Sprite_DrawQuad and Mesh_Draw read its size. */
 typedef struct Ov007Texture {
     /* 0x00: bit 0 = has texels (Texture_LoadTexels loads them),
      * bit 1 = has a palette (Texture_LoadPalette loads it) */

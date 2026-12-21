@@ -30,7 +30,7 @@ extern "C" void Work_FadePalette(short n, int m);
 extern "C" void *func_ov007_020b3f20(int idx);
 extern "C" void Texture_BindBmdData(void *tex, void *file, int i);
 extern "C" void func_ov007_020b1fa4(int self);
-extern "C" void func_ov007_020bd4a0(int r0);
+extern "C" void PrepareTextureVram(int r0);
 extern "C" void FigureScene_Create(void);
 
 extern "C" void func_ov007_020b77ac(void);
@@ -71,11 +71,11 @@ extern "C" void func_ov007_020bd1c0(int n) {
         G3X_SetShading(GX_SHADING_TOON);
         *(Vector3Bits *)&gMenuWork->lights[1]->source = *(Vector3Bits *)&data_ov007_020d7c28;
         gMenuWork->lights[1]->color = 0x18c6;
-        func_ov007_020bd4a0(0);
+        PrepareTextureVram(0);
         FigureScene_Create();
         gMenuWork->modelGrowth = 0;
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
-        func_ov007_020bd4a0(1);
+        PrepareTextureVram(1);
         ((Ov007Texture *)gMenuWork->textures[8])->Load();
         ((Ov007Texture *)gMenuWork->textures[7])->Load();
         ((Ov007Texture *)gMenuWork->textures[6])->Load();
@@ -85,9 +85,9 @@ extern "C" void func_ov007_020bd1c0(int n) {
     } break;
     case 1:
         func_ov007_020b1fa4(2);
-        func_ov007_020bd4a0(0);
+        PrepareTextureVram(0);
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
-        func_ov007_020bd4a0(1);
+        PrepareTextureVram(1);
         ((Ov007Texture *)gMenuWork->textures[1])->Load();
         ((Ov007Texture *)gMenuWork->textures[3])->Load();
         ((Ov007Texture *)gMenuWork->textures[4])->Load();
@@ -97,9 +97,9 @@ extern "C" void func_ov007_020bd1c0(int n) {
         func_ov007_020b1fa4(3);
         G3X_SetShading(GX_SHADING_HIGHLIGHT);
         Work_FadePalette(4, 0);
-        func_ov007_020bd4a0(0);
+        PrepareTextureVram(0);
         gMenuWork->cameras[0]->func_ov007_020bfbdc();
-        func_ov007_020bd4a0(1);
+        PrepareTextureVram(1);
         ((Ov007Texture *)gMenuWork->textures[2])->Load();
         ((Ov007Texture *)gMenuWork->textures[0])->Load();
         ((Ov007Texture *)gMenuWork->textures[10])->Load();

@@ -15,7 +15,7 @@
  * the next free texture slot (sTexNext) and the region's end
  * (sTexEnd), and the next free palette slot
  * (sPlttNext) and that region's end (sPlttEnd).
- * Texture_InitRegions (called from func_ov007_020bd4a0) sizes both regions
+ * Texture_InitRegions (called from PrepareTextureVram) sizes both regions
  * from the VRAM banks mapped to texture and palette use and starts each
  * at the given offset; Texture_GetNextTexSlot and Texture_GetNextPlttSlot read the two next
  * slots back. Ov007Texture::BindTexels and Texture_BindPalette bind a record for
@@ -24,7 +24,7 @@
  * Edges: the four bss words 0x02104bdc..0x02104be8 are referenced by these
  * functions and nothing else in the overlay. Ov007Texture::BindTexels and
  * Texture_BindPalette touch no data; their callers (Sprite_DrawQuad,
- * func_ov007_020ca5f0) are outside the run, but both functions take the
+ * Mesh_Draw) are outside the run, but both functions take the
  * record the rest of the unit builds. The previous function,
  * Cell_FreeEntries, is a callee of SpriteBank_Destroy's module; the
  * next one, DrawStrokeRibbon, references no ov007 data and is called

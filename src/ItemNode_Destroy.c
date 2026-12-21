@@ -5,7 +5,7 @@
 extern void OamNode_Destroy(Ov007OamNode *node);
 extern void Item_Destroy(Ov007Item *item);
 
-/* Frees an item node: for item 0 the child sprite func_ov007_020ade58 gave
+/* Frees an item node: for item 0 the child sprite ItemNode_Create gave
  * it, then the item, the sprite node and the record. */
 void ItemNode_Destroy(Ov007ItemNode *in) {
     if (in->item->id == 0)

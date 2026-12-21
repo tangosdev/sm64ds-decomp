@@ -9,7 +9,7 @@ extern void NormalizeVec16Array(Vector3_16 *v, int count, int clamp);
  * (ComputeFaceNormals), then each point's normal from the faces around it
  * (ComputeVertexNormal), and flushes the point normals with
  * NormalizeVec16Array. */
-void func_ov007_020cb3dc(Ov007Mesh *mesh) {
+void Mesh_UpdateNormals(Ov007Mesh *mesh) {
     int x, y;
     Ov007Grid *grid = mesh->grid;
     int w1 = grid->columns - 1;

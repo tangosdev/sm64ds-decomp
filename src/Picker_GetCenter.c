@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 #include "Ov007Camera.h"
 
-extern void func_ov007_020bfe4c(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+extern void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
 /* The index of the first point at each axis minimum and maximum. */
 extern void FindVecExtremaIndices(void *points, int pointCount, int *outMinX, int *outMaxX,
                                   int *outMinY, int *outMaxY, int *outMinZ, int *outMaxZ);
@@ -17,7 +17,7 @@ void Picker_GetCenter(Ov007Picker *self, VecFx32 *out) {
     maxx = 0x80000000;
     miny = 0x7fffffff;
     maxy = 0x80000000;
-    func_ov007_020bfe4c(self->camera, 0, 0, -self->camera->distance, out);
+    Camera_Unproject(self->camera, 0, 0, -self->camera->distance, out);
     for (i = 0; i < self->groupCount; i++) {
         VecFx32 *arr = self->groupPoints[i];
         FindVecExtremaIndices(arr, self->groups[i]->pointCount, &o0, &o1, &o2, &o3, 0, 0);

@@ -12,8 +12,8 @@
  * Sprite_Draw (draw + drop shadow) and Sprite_DrawQuad (quad). */
 typedef struct Ov007Sprite {
     s32 drawFlags;   /* 0x00: c4684: 1|2 plain quad, 2 corner colours; c421c: 4 shadow; 8 tilemap */
-    s32 screenX;     /* 0x04: c4388 -> func_ov007_020bfe4c centres it on 0x80000 (128 px) */
-    s32 screenY;     /* 0x08: c4388 -> func_ov007_020bfe4c centres it on 0x60000 (96 px) */
+    s32 screenX;     /* 0x04: c4388 -> Camera_Unproject centres it on 0x80000 (128 px) */
+    s32 screenY;     /* 0x08: c4388 -> Camera_Unproject centres it on 0x60000 (96 px) */
     u16 width;       /* 0x0c: pixels; c43bc scales it, c4684 uses it as the texel width */
     u16 height;      /* 0x0e */
     s32 depth;       /* 0x10: c4388 view z; c43bc scales width/height by |depth| */

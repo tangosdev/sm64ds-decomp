@@ -8,7 +8,7 @@ extern Ov007Grid *Grid_Create(int springMode, int columns, int rows, int pointMa
 extern Ov007Link *Link_Create(void);
 extern void Grid_BindLinks(Ov007Grid *grid);
 extern void Link_Bind(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern void func_ov007_020cb3dc(Ov007Mesh *mesh);
+extern void Mesh_UpdateNormals(Ov007Mesh *mesh);
 
 /* Builds a columns x rows mesh `width` wide, centred on the origin, every
  * point at the template's rest z. Rows are cellHeight apart (width *
@@ -19,7 +19,7 @@ extern void func_ov007_020cb3dc(Ov007Mesh *mesh);
  *
  * The link table holds one Ov007Link * per cell but is allocated
  * sizeof(Ov007Link) bytes per cell, six times what it uses. */
-Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, const Ov007MeshParams *params) {
+Ov007Mesh *Mesh_Create(int columns, int rows, int width, const Ov007MeshParams *params) {
     int cellWidth, cellHeight, t, halfWidth, halfHeight, cellRows, cellColumns, j, i;
     Ov007Mesh *mesh;
 
@@ -101,6 +101,6 @@ Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width, const Ov007Mesh
     }
 
     mesh->params = *params;
-    func_ov007_020cb3dc(mesh);
+    Mesh_UpdateNormals(mesh);
     return mesh;
 }

@@ -16,7 +16,7 @@ extern void ItemView_Draw(struct Ov007ItemView *view, struct Ov007Camera *camera
 extern void Cursor_Draw(void);
 extern "C" void Light_UpdateDirection(struct Ov007Light *light);
 extern "C" void Light_Load(struct Ov007Light *light);
-extern void func_ov007_020b91b4(void);
+extern void PickerScene_UpdateDisplay(void);
 extern void MeshScene_Draw(void);
 extern void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
 extern void FigureScene_Draw(void);
@@ -88,13 +88,13 @@ void Work_Draw3D(void) {
         break;
     case 1:
         if (s1->currentState == 2) {
-            func_ov007_020b91b4();
+            PickerScene_UpdateDisplay();
         }
         break;
     case 2:
     case 3:
     case 4:
-        func_ov007_020b91b4();
+        PickerScene_UpdateDisplay();
         break;
     case 5:
         MeshScene_Draw();

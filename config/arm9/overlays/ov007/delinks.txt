@@ -111,7 +111,7 @@ src/ItemNode_Destroy.c:
     .text start:0x020ade14 end:0x020ade58
 
 
-src/unnamed/ov007/func_ov007_020ade58.c:
+src/ItemNode_Create.c:
     complete
     .text start:0x020ade58 end:0x020ae070
 
@@ -829,7 +829,7 @@ src/unnamed/ov007/func_ov007_020bd1c0.cpp:
     .rodata.menu start:0x020d7c28 end:0x020d7c58
 
 
-src/unnamed/ov007/func_ov007_020bd4a0.cpp:
+src/PrepareTextureVram.cpp:
     complete
     .text start:0x020bd4a0 end:0x020bd4e8
 
@@ -872,7 +872,7 @@ src/Camera_ProjectPoint.cpp:
     .text start:0x020bfd70 end:0x020bfe4c
 
 
-src/unnamed/ov007/func_ov007_020bfe4c.cpp:
+src/Camera_Unproject.cpp:
     complete
     .text start:0x020bfe4c end:0x020bff38
 
@@ -1804,16 +1804,16 @@ src/ui/menus/unit020c9a84.cpp:
     .text start:0x020c9a84 end:0x020ca1d4
 
 
-src/unnamed/ov007/func_ov007_020ca1d4.cpp:
+src/_Z15MeshWave_UpdateP13Ov007MeshWaveP9Ov007Mesh.cpp:
     complete
     .text start:0x020ca1d4 end:0x020ca578
 
-src/unnamed/ov007/func_ov007_020ca578.c:
+src/Mesh_Push.c:
     complete
     .text start:0x020ca578 end:0x020ca5f0
 
 
-src/unnamed/ov007/func_ov007_020ca5f0.cpp:
+src/Mesh_Draw.cpp:
     complete
     .text start:0x020ca5f0 end:0x020ca86c
 
@@ -1828,7 +1828,7 @@ src/_Z22DrawGridTexturedStripsP7VecFx32P10Vector3_16PiS3_iiiiiiiii.cpp:
     .text start:0x020caeac end:0x020cb3dc
 
 
-src/unnamed/ov007/func_ov007_020cb3dc.c:
+src/Mesh_UpdateNormals.c:
     complete
     .text start:0x020cb3dc end:0x020cb4b0
 
@@ -1843,22 +1843,22 @@ src/ComputeFaceNormals.cpp:
     .text start:0x020cb7c0 end:0x020cba78
 
 
-src/unnamed/ov007/func_ov007_020cba78.c:
+src/Mesh_StepSprings.c:
     complete
     .text start:0x020cba78 end:0x020cbb04
 
 
-src/unnamed/ov007/func_ov007_020cbb04.cpp:
+src/_Z12Mesh_DestroyP9Ov007Mesh.cpp:
     complete
     .text start:0x020cbb04 end:0x020cbbb0
 
 
-src/unnamed/ov007/func_ov007_020cbbb0.c:
+src/Mesh_Create.c:
     complete
     .text start:0x020cbbb0 end:0x020cbf8c
 
 
-src/unnamed/ov007/func_ov007_020cbf8c.c:
+src/MeshMaterial_Create.c:
     complete
     .text start:0x020cbf8c end:0x020cc028
 

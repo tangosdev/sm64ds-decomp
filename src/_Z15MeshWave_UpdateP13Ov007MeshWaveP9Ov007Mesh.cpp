@@ -86,7 +86,7 @@ void MeshWave_StepWave(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
 
 /* Allocates a mesh wave over the template params: four idle waves
  * (MenuState_Create(-2)), no delay. */
-Ov007MeshWave *func_ov007_020ca2a8(const Ov007MeshWaveParams *params) {
+Ov007MeshWave *MeshWave_Create(const Ov007MeshWaveParams *params) {
     Ov007MeshWave *wave = (Ov007MeshWave *)func_ov007_020c3df4(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < 4; i++) {
@@ -99,7 +99,7 @@ Ov007MeshWave *func_ov007_020ca2a8(const Ov007MeshWaveParams *params) {
 }
 
 /* Frees a mesh wave and its four wave states. */
-void func_ov007_020ca26c(Ov007MeshWave *wave) {
+void MeshWave_Destroy(Ov007MeshWave *wave) {
     int i;
     for (i = 0; i < 4; i++) {
         MenuState_Destroy(wave->waves[i]);
@@ -110,7 +110,7 @@ void func_ov007_020ca26c(Ov007MeshWave *wave) {
 /* One tick of a mesh wave over mesh: once the delay has run out, ticks the
  * four wave states and steps waves 0 and 1 (MeshWave_StepWave); counts
  * frame up every call. */
-void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh) {
+void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh) {
     int i;
     if (wave->delay <= 0) {
         for (i = 0; i < 4; i++) {

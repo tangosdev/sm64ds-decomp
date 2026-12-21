@@ -18,7 +18,7 @@
  * held buttons into squash, wobble and spin). PickerScene_UpdatePicker runs the
  * states[2] and states[3] animations (PickerScene_UpdateScaleAnim,
  * PickerScene_UpdateMoveAnim) and binds the picker's spring constants.
- * func_ov007_020b91b4 runs the states[1] display machine and draws the
+ * PickerScene_UpdateDisplay runs the states[1] display machine and draws the
  * picker; PickerScene_UpdateReplay replays a drawing; PickerScene_DrawSprites places
  * and draws the scene's sprites and the point-budget bar. The five getters
  * at the bottom hand the menu states, the awaiting-tap flag and the idle
@@ -99,7 +99,7 @@ extern void MenuSound_UpdateVibratoLoop(int a, int b);
 extern void MenuSound_UpdateStrokeLoop(int a0, int a1);
 extern void MenuSound_RequestLoop(int idx);
 extern "C" int func_ov007_020bdeb0(int a);
-extern "C" void func_ov007_020bfe4c(Ov007Camera *cam, int x, int y, int z, VecFx32 *out);
+extern "C" void Camera_Unproject(Ov007Camera *cam, int x, int y, int z, VecFx32 *out);
 extern int InputLock_IsSet(int i);
 extern "C" int func_ov007_020c3ba8(int);
 extern "C" unsigned short BlendColor(int t, int a, int b);
@@ -818,7 +818,7 @@ int PickerScene_UpdateIntro(int t) {
         }
         {
             Ov007Camera *o = gMenuWork->cameras[0];
-            func_ov007_020bfe4c(o, 0xe8000, 0xa8000, -o->distance, &local);
+            Camera_Unproject(o, 0xe8000, 0xa8000, -o->distance, &local);
         }
         PickerScene_UpdatePicker();
         v = RangeRatio(t, 200, 600);
@@ -1066,7 +1066,7 @@ void PickerScene_UpdateEdit(void) {
         Ov007Camera *camera;
         sPickerScene->springSet = 0;
         camera = gMenuWork->cameras[0];
-        func_ov007_020bfe4c(camera, r4->cur.x << 12, r4->cur.y << 12, -camera->distance, &v);
+        Camera_Unproject(camera, r4->cur.x << 12, r4->cur.y << 12, -camera->distance, &v);
         if (r4->heldFrames == 1) {
             int s;
             Picker_PickPoint(r5, &v, 0);
@@ -1298,7 +1298,7 @@ extern "C" void PickerScene_Update(void) {
     }
 }
 
-void func_ov007_020b91b4(void) {
+void PickerScene_UpdateDisplay(void) {
     int r7;
     Ov007Picker *r6;
     int r5;

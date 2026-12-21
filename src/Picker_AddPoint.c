@@ -5,7 +5,7 @@
 
 extern int StrokePath_AddPoint(Ov007StrokePath *path, int x, int y, int minLen, int maxLen,
                                int minTurn);
-extern void func_ov007_020bfe4c(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+extern void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
 
 /* Appends screen point (x, y), in pixels, to the stroke being drawn. When
  * StrokePath_AddPoint takes it, the point gets `progress` as its progress
@@ -23,8 +23,8 @@ int Picker_AddPoint(Ov007Picker *p, int x, int y, int progress) {
             int idx = last + 1;
             path->progressThresholds[idx] = progress;
             p->totalPoints++;
-            func_ov007_020bfe4c(p->camera, path->xCoords[idx], path->yCoords[idx],
-                                -p->camera->distance, &p->pathPoints[idx]);
+            Camera_Unproject(p->camera, path->xCoords[idx], path->yCoords[idx],
+                             -p->camera->distance, &p->pathPoints[idx]);
             ret = 1;
         }
     } else {

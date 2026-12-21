@@ -1,8 +1,8 @@
 #include "Ov007Mesh.h"
 
 /* Pushes grid point (i, j) along z, lerping pushMin..pushMax by t (Q12),
- * unless the point is held; func_ov007_020bed60's pokes. */
-void func_ov007_020ca578(Ov007Mesh *mesh, int i, int j, int t) {
+ * unless the point is held; MeshScene_Poke's pokes. */
+void Mesh_Push(Ov007Mesh *mesh, int i, int j, int t) {
     Ov007Follower *lr;
     int lo, hi;
     int val;

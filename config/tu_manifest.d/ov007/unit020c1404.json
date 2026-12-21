@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "contiguous run 0x020c1404..0x020c19cc, 13 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020b72a0..0x020cc028 (397 functions), which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     "data window: the four bss words 0x02104bdc..0x02104be8 (the texture and palette VRAM bump allocators) are referenced by these functions and nothing else in the overlay.",
-    "module shape: every function builds, frees, uploads or binds the 0x2c-byte texture record or runs the allocators it is uploaded through. Ov007Texture::Init, 020c16dc and 020c14d4 / 020c1560 are reached only from inside the run; Ov007Texture::BindTexels and 020c1404 touch no data and are called from Sprite_DrawQuad and func_ov007_020ca5f0, but read the record's VRAM slot, format and size fields that the rest of the run writes.",
+    "module shape: every function builds, frees, uploads or binds the 0x2c-byte texture record or runs the allocators it is uploaded through. Ov007Texture::Init, 020c16dc and 020c14d4 / 020c1560 are reached only from inside the run; Ov007Texture::BindTexels and 020c1404 touch no data and are called from Sprite_DrawQuad and Mesh_Draw, but read the record's VRAM slot, format and size fields that the rest of the run writes.",
     "start edge (medium): Cell_FreeEntries is a callee of SpriteBank_Destroy's module. End edge (medium): DrawStrokeRibbon references no ov007 data and is called only from Picker_DrawStrokesToLimit / Picker_DrawStrokesHighlighted / Picker_DrawStrokes; InputLock_Clear begins the users of bss 0x02104bec."
   ],
   "production_mode": "intact-object",

@@ -10,7 +10,7 @@
     "data window: the bss word 0x02104bc0 (the 0x108-byte particle-sprite record) is referenced by 0x020be0dc..0x020be964 and nothing else in the overlay; ParticleSprites_ProjectParticle and Figure_GetActive touch it not but are reached only from inside the run (func_ov007_020be684 passes ParticleSprites_ProjectParticle to func_0204dab4 as its callback; ParticleSprites_Update is Figure_GetActive's one caller).",
     ".rodata interleave: data_ov007_020d7c5c (read by the figure functions Ov007Figure::Destroy and Figure_Create) lies between data_ov007_020d7c58 (ParticleSprites_Update, ParticleSprites_ProjectParticle) and data_ov007_020d7c6c (ParticleSprites_Create); one unit's .rodata is contiguous, so 0x020be964..0x020bed60 belong to the same unit. Figure_Create alone uses the bss array 0x02104bc4..0x02104bd4 right after 0x02104bc0; Ov007Figure::AimParticles references no ov007 data and its one caller is func_ov007_020be9ac.",
     "module shape: init ParticleSprites_Create is a direct callee of the menu's init dispatcher func_ov007_020b7138 and teardown ParticleSprites_Destroy of the teardown dispatcher func_ov007_020b6f4c, as for the other menu modules.",
-    "start edge: MenuSound_Play is the last user of the sound module's bss block 0x02104ba4..0x02104bc0. End edge: the next function, func_ov007_020bed60, starts unit020bed60 (bss 0x02104bd4)."
+    "start edge: MenuSound_Play is the last user of the sound module's bss block 0x02104ba4..0x02104bc0. End edge: the next function, MeshScene_Poke, starts unit020bed60 (bss 0x02104bd4)."
   ],
   "sections": [
     {

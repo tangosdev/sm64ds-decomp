@@ -396,7 +396,7 @@ extern unsigned short data_ov007_02104c28;
 }
 
 /* Animation-index bytes, ROM order, one array from 0x020ccb54 up to
- * data_ov007_020ccb7c. func_ov007_020ade58 reaches a row only through that
+ * data_ov007_020ccb7c. ItemNode_Create reaches a row only through that
  * table's animIndices word. */
 extern "C" const u8 data_ov007_020ccb54[40] = {
     0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -413,7 +413,7 @@ extern "C" const Ov007NodeSprites data_ov007_020ccb7c[9] = {
     {0, 1, {0}, &data_ov007_020ccb54[12]},
 };
 
-/* The nine item placement rows func_ov007_020ade58 hands
+/* The nine item placement rows ItemNode_Create hands
  * Item_Create: kind, home position and slide distance. */
 extern "C" const Ov007ItemLayout data_ov007_020ccbc4[9] = {
     {1, 12, 176, 0, 64}, {1, 128, 164, 0, 64}, {1, 232, 11, 0, -32},

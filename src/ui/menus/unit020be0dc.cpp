@@ -38,7 +38,7 @@
  * right after 0x02104bc0. Ov007Figure::AimParticles references no ov007 data; its
  * one caller is func_ov007_020be9ac and it works on the same figure record.
  * The previous function, MenuSound_Play, is the last of the sound
- * module (bss 0x02104ba4..0x02104bc0); the next one, func_ov007_020bed60,
+ * module (bss 0x02104ba4..0x02104bc0); the next one, MeshScene_Poke,
  * starts unit020bed60 (bss 0x02104bd4).
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

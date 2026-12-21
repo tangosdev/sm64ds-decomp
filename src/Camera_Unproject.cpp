@@ -9,7 +9,7 @@ extern "C" {
 
 /* Unprojects the screen point (a, b), in 20.12 pixels, at depth c through
  * the camera's fovy and inverse view matrix. */
-void func_ov007_020bfe4c(Ov007Camera *cam, int a, int b, int c, VecFx32 *out) {
+void Camera_Unproject(Ov007Camera *cam, int a, int b, int c, VecFx32 *out) {
     VecFx32 v;
     Matrix4x3 inv;
     int ang, sinv, cosv, ac, f1;

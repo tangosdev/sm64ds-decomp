@@ -7,13 +7,13 @@
 
 /* Reconstructed layouts and names, not recovered class identity: the ov007
  * menu's selectable items, all allocated by Item_Create. Two callers
- * build separate sets: func_ov007_020ade58 builds nine from
+ * build separate sets: ItemNode_Create builds nine from
  * data_ov007_020ccbc4 with no hit box, each paired with its own OAM node;
  * func_ov007_020b4c04 builds 0x18 item views from data_ov007_020d76e8 with
  * hit boxes, each paired with an Ov007Sprite. Item_Update ticks an
  * item's state. */
 
-/* The 10-byte layout row an item points at (func_ov007_020ade58 passes
+/* The 10-byte layout row an item points at (ItemNode_Create passes
  * data_ov007_020ccbc4 + index * 10, func_ov007_020b4c04 data_ov007_020d76e8
  * + index * 10). Item_ResetPosition seeds the item position from home;
  * Item_SetSlide slides it by slide. */
@@ -26,7 +26,7 @@ typedef struct Ov007ItemLayout {
 } Ov007ItemLayout;
 
 /* The 8-byte record of data_ov007_020ccb7c, one per menu item:
- * func_ov007_020ade58 reads the item's sprite bank and node animation count
+ * ItemNode_Create reads the item's sprite bank and node animation count
  * (OamNode_Create) from it, and uses animIndices for the node's
  * per-animation entries in that bank. */
 typedef struct Ov007NodeSprites {
@@ -65,7 +65,7 @@ typedef struct Ov007Item {
     /* 0x20: shown. ItemNode_Update copies it to the OAM node's
      * visible. Only while it is set does func_ov007_020b44ec run
      * ItemView_UpdateLook, ItemView_Draw draw the sprite and
-     * func_ov007_020beeb0 step the swing. Item_Create seeds it,
+     * MeshScene_Update step the swing. Item_Create seeds it,
      * Item_Update sets it on entry to states 0 and 3-7 and clears
      * it on entry to state 1, and ItemNode_UpdateIdle toggles it for item 7 */
     s32 visible;
@@ -73,7 +73,7 @@ typedef struct Ov007Item {
     Ov007HitBox *hitBox;     /* 0x28: its third */
 } Ov007Item;
 
-/* The 8-byte record func_ov007_020ade58 builds: an item and the OAM node
+/* The 8-byte record ItemNode_Create builds: an item and the OAM node
  * drawn for it. func_ov007_020b6d40 keeps nine in Ov007Work::itemNodes. */
 typedef struct Ov007ItemNode {
     Ov007Item *item;    /* 0x00: Item_Create */

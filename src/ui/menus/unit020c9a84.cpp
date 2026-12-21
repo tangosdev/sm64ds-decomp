@@ -9,14 +9,14 @@
  * (Ov007Swing, include/Ov007Swing.h): a chain of spring points along z with
  * its first point pinned, and two pairs of side points spread along x and
  * along y, each linked to the mesh point nearest it.
- * func_ov007_020ca010 builds a swing from its template and
- * func_ov007_020c9fa0 frees it; func_ov007_020c9f10 places it and
- * func_ov007_020c9d90 binds it to the mesh; func_ov007_020c9c24 steps it
- * once; func_ov007_020c9a84 turns it into the item sprite's offset and tilt.
+ * Ov007SwingParams::CreateSwing builds a swing from its template and
+ * Ov007Swing::Destroy frees it; Ov007Swing::Place places it and
+ * Ov007Swing::BindToMesh binds it to the mesh; Ov007Swing::Step steps it
+ * once; Ov007Swing::GetPose turns it into the item sprite's offset and tilt.
  *
  * Edges: these six are the overlay's only functions that take an
  * Ov007Swing. BinFile_Init before them parses a binary file
- * (Ov007BinFile) and func_ov007_020ca1d4 after them starts the mesh-wave
+ * (Ov007BinFile) and MeshWave_Update after them starts the mesh-wave
  * functions.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -78,9 +78,9 @@ struct SwingSideRows {
 
 /* Builds a swing from params: a chain of chainLength points laid along z
  * with x/y springs (mode 2) and its first point pinned, and two pairs of
- * side points with a link each, for func_ov007_020c9d90 to tie to the
+ * side points with a link each, for Ov007Swing::BindToMesh to tie to the
  * mesh. */
-Ov007Swing *Ov007SwingParams::func_ov007_020ca010() const {
+Ov007Swing *Ov007SwingParams::CreateSwing() const {
     Ov007Swing *swing;
     int chainLength;
     int i;
@@ -126,7 +126,7 @@ Ov007Swing *Ov007SwingParams::func_ov007_020ca010() const {
 /* Frees the swing: its side points (Follower_Destroy) and links
  * (Link_Destroy), the chain (PointList_Destroy), the chain's
  * positions and the swing itself. */
-void Ov007Swing::func_ov007_020c9fa0() {
+void Ov007Swing::Destroy() {
     int i;
     for (i = 0; i < 2; i++) {
         Follower_Destroy(this->xPoints[i]);
@@ -141,7 +141,7 @@ void Ov007Swing::func_ov007_020c9fa0() {
 
 /* Places the swing at pos: the anchor there, the x side pair w apart along
  * x and the y side pair h apart along y, both centred on it. */
-void Ov007Swing::func_ov007_020c9f10(VecFx32 *pos, int w, int h) {
+void Ov007Swing::Place(VecFx32 *pos, int w, int h) {
     CopyVec3(&this->yPointPos[1], pos);
     CopyVec3(&this->yPointPos[0], &this->yPointPos[1]);
     CopyVec3(&this->xPointPos[1], &this->yPointPos[0]);
@@ -158,7 +158,7 @@ void Ov007Swing::func_ov007_020c9f10(VecFx32 *pos, int w, int h) {
  * bound with that mesh point held at restZ, so its rest offset is taken
  * against the flat mesh. A mesh point's row is taken as its index / rows,
  * not index / columns, as the ROM has it. */
-void Ov007Swing::func_ov007_020c9d90(Ov007Mesh *mesh) {
+void Ov007Swing::BindToMesh(Ov007Mesh *mesh) {
     int count;
     int i;
     int nearestX;
@@ -200,7 +200,7 @@ void Ov007Swing::func_ov007_020c9d90(Ov007Mesh *mesh) {
 /* One simulation step: the side points spring along z, the chain's pinned
  * first point follows the mesh normal under it, then the chain springs and
  * integrates. shift is the integration step's shift. */
-void Ov007Swing::func_ov007_020c9c24(int shift) {
+void Ov007Swing::Step(int shift) {
     int i;
     Vector3_16 *normal;
     s16 nx, ny;
@@ -242,14 +242,14 @@ static inline int Sign(int v) {
     return (v >= 0) ? 1 : -1;
 }
 
-/* Turns the swing into the item sprite's pose (func_ov007_020beeb0 passes
+/* Turns the swing into the item sprite's pose (MeshScene_Update passes
  * the sprite's posOffset, rotX and rotY). offset takes the x and y of the
  * chain's last point. Each side pair's tilt is the atan2 of the span between
  * its points, shifted by 0x3fff (x pair) or 0x7fff (y pair), a quarter or
  * half turn less one. Its size over maxRot, held to [0, 1], is eased out
  * as t (2 - t), and the rotation is that share of maxRot with the tilt's
  * sign. */
-void Ov007Swing::func_ov007_020c9a84(VecFx32 *offset, u16 *rotX, u16 *rotY) {
+void Ov007Swing::GetPose(VecFx32 *offset, u16 *rotX, u16 *rotY) {
     VecFx32 span;
     int angleX, angleY;
     s16 tiltX, tiltY;

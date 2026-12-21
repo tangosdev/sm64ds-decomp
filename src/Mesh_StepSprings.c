@@ -6,7 +6,7 @@ extern void Grid_StepZ(Ov007Grid *grid, int damping, int shift);
 
 /* One spring step: the grid's rows and columns, then every cell link along
  * z, then the points integrate (Grid_StepZ). */
-void func_ov007_020cba78(Ov007Mesh *mesh, int shift) {
+void Mesh_StepSprings(Ov007Mesh *mesh, int shift) {
     int i;
     int n;
     Grid_ApplySprings(mesh->grid, mesh->params.stiffness, mesh->params.damping);

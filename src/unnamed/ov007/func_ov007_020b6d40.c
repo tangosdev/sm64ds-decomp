@@ -56,7 +56,7 @@ extern Ov007CharRecord *CharRecord_CreateFromFile(void *x);
 extern Ov007Palette *Palette_CreateFromFile(void *x);
 extern void Display_AllocSpriteBanks(Ov007Display *d, int n);
 extern Ov007SpriteBank *SpriteBank_CreateFromFile(void *arg);
-extern struct Ov007ItemNode *func_ov007_020ade58(int index);
+extern struct Ov007ItemNode *ItemNode_Create(int index);
 extern void Display_AllocBgLayers(Ov007Display *d, int n);
 extern Ov007BgLayer *BgLayer_CreateFromFile(void *a, int b, int c);
 extern struct Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer);
@@ -87,7 +87,7 @@ void func_ov007_020b6d40(void) {
     }
 
     for (i = 0; i < 9; i++) {
-        gMenuWork->itemNodes[i] = func_ov007_020ade58(i);
+        gMenuWork->itemNodes[i] = ItemNode_Create(i);
     }
 
     Display_AllocBgLayers(c, 8);

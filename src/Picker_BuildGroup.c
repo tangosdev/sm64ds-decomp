@@ -21,7 +21,7 @@
 extern int StrokePath_GetLength(Ov007StrokePath *path);
 extern Ov007Link *Link_Create(void);
 extern void Link_Bind(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
-extern void func_ov007_020bfe4c(Ov007Camera *cam, int a, int b, int c, VecFx32 *out);
+extern void Camera_Unproject(Ov007Camera *cam, int a, int b, int c, VecFx32 *out);
 
 extern Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
 extern void PointList_BindLinks(Ov007PointList *list);
@@ -82,7 +82,7 @@ void Picker_BuildGroup(Ov007Picker *self, int idx) {
                 Ov007Camera *a8 = self->camera;
                 int base = (int)self->groupPoints[idx];
                 VecFx32 *out = (VecFx32 *)(base + flag);
-                func_ov007_020bfe4c(a8, grp->xCoords[i], grp->yCoords[i], -a8->distance, out);
+                Camera_Unproject(a8, grp->xCoords[i], grp->yCoords[i], -a8->distance, out);
             }
             {
                 int base_d = (int)self->groupPointCopies[idx];

@@ -7,9 +7,9 @@
 extern "C" void Link_Destroy(void *p);
 extern "C" void Grid_Destroy(Ov007Grid *grid);
 
-/* Frees the mesh func_ov007_020cbbb0 builds: its buffers, every cell link,
+/* Frees the mesh Mesh_Create builds: its buffers, every cell link,
  * the link table, the grid (Grid_Destroy) and the mesh itself. */
-void func_ov007_020cbb04(Ov007Mesh *mesh) {
+void Mesh_Destroy(Ov007Mesh *mesh) {
     func_ov007_020c3d1c(mesh->verts);
     func_ov007_020c3d1c(mesh->faceNormals);
     func_ov007_020c3d1c(mesh->vertexNormals);

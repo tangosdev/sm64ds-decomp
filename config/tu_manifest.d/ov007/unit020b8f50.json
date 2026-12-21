@@ -80,7 +80,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "_Z19func_ov007_020b91b4v",
+      "symbol": "_Z25PickerScene_UpdateDisplayv",
       "address": "0x020b91b4",
       "size": "0x0000048c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b91b4.cpp",

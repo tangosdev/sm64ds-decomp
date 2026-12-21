@@ -4834,7 +4834,7 @@ src/LayerSlot_Destroy.c	PURE-C	ov007				1		None		-
 src/LayerSlot_Create.c	PURE-C	ov007				1		None		-
 src/ItemNode_Update.c	PURE-C	ov007				1		None		-
 src/ItemNode_Destroy.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020ade58.c	PURE-C	ov007				1		None		-
+src/ItemNode_Create.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ae070.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ae2d0.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ae454.c	WEAK-refs-only	ov007				1		None		-
@@ -4954,7 +4954,7 @@ src/Display_ShowLayerSet.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bcba8.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bcf90.c	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bd1c0.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020bd4a0.cpp	PURE-C	ov007				1		None		-
+src/PrepareTextureVram.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bd4e8.cpp	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bd648.cpp	WEAK-refs-only	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020bd960.cpp	PURE-C	ov007				1		None		-
@@ -5164,14 +5164,14 @@ src/unnamed/ov007/func_ov007_020ca1d4.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca26c.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca2a8.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca308.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020ca578.c	PURE-C	ov007				1		None		-
+src/Mesh_Push.c	PURE-C	ov007				1		None		-
 src/unnamed/ov007/func_ov007_020ca5f0.c	WEAK-refs-only	ov007				1		None		-
 src/_Z17DrawGridTrianglesP7VecFx32P10Vector3_16iii.cpp	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020cb3dc.c	PURE-C	ov007				1		None		-
+src/Mesh_UpdateNormals.c	PURE-C	ov007				1		None		-
 src/ComputeFaceNormals.cpp	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020cba78.c	PURE-C	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020cbbb0.c	WEAK-refs-only	ov007				1		None		-
-src/unnamed/ov007/func_ov007_020cbf8c.c	PURE-C	ov007				1		None		-
+src/Mesh_StepSprings.c	PURE-C	ov007				1		None		-
+src/Mesh_Create.c	WEAK-refs-only	ov007				1		None		-
+src/MeshMaterial_Create.c	PURE-C	ov007				1		None		-
 src/func_ov007_020cc0cc.c	PURE-C	ov007				1		None		-
 src/func_ov007_020cc0e4.c	PURE-C	ov007				1		None		-
 src/func_ov007_020cc0f4.c	P2-vtable-only	ov007	dScDSMT_c::graphCallback_c	dScDSMT_c	vtable dScDSMT_c::graphCallback_c slot 2 @0x20cc0f4	1		True		-

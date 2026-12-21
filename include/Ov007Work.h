@@ -72,7 +72,7 @@ typedef struct Ov007Work {
     struct Ov007Display *display; /* 0x074: func_ov007_020b7594's record */
     /* Work_CreateTextures builds them from the BMD textures */
     void *textures[11]; /* 0x078 */
-    /* func_ov007_020b6d40, one per func_ov007_020ade58 */
+    /* func_ov007_020b6d40, one per ItemNode_Create */
     struct Ov007ItemNode *itemNodes[9]; /* 0x0a4 */
     /* func_ov007_020b6d40 stores LayerSlot_Create(i, ...) for i = 0..7 */
     struct Ov007LayerSlot *layerSlots[8]; /* 0x0c8 */
