@@ -106,7 +106,6 @@ MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationZ(Matrix4x3 *, short);
 extern "C" {
 int func_01ffa344(int, int);
 void UpdateMegaWaterSurfaceEffect(daPly_c *);
-int TryBeGrabbed(daPly_c *, daPly_c *, int);
 void func_ov002_020e25d4(daPly_c *);
 void func_ov002_020e3e00(dExtSimpleModel_c *, Vector3 *, unsigned int);
 void func_ov002_020d2e74(daPly_c *);
@@ -974,7 +973,7 @@ extern int GetSlideAccel(int sel);
 extern "C" {
 extern int AngleDiff(int a, int b);
 extern struct S18a data_0209f4a4[];
-extern void SetFireBreathAttackClsn(daPly_c *player);
+extern void func_ov002_020dc09c(daPly_c *player);
 extern void RotateToonTable(void *unused);
 extern void BlendToonTable(void *ramp, int blend);
 extern void ClearTexImageParams(void *model);
@@ -1978,7 +1977,7 @@ void daPly_c::SetNewHatCharacter(unsigned int p1, unsigned int p2, bool p3) {
     else func_02012790(0xc);
   }
   param1 = mHatCharacter;
-  LoadCharacterSoundGroup();
+  LoadCharacterBgmGroup();
   param1 = mPrevCharacter;
 }
 
@@ -20219,7 +20218,7 @@ s32 daPly_c::InitResources() {
          IsKuppaScriptRunning())) {
         if (mPlayerNo == gLocalPlayerId) {
             PlayCharacterSound();
-            LoadCharacterSoundGroup();
+            LoadCharacterBgmGroup();
         }
     }
     InitModels();
@@ -20527,7 +20526,7 @@ void daPly_c::PlayCharacterSound() {
     func_02011f7c((void *)data_ov002_020ff0f0[mCharacter & 3]);
 }
 
-void daPly_c::LoadCharacterSoundGroup() {
+void daPly_c::LoadCharacterBgmGroup() {
     if (IsVsMode())
         return;
     func_02011ee4((void *)data_ov002_020ff0f4[param1 & 3]);

@@ -16723,7 +16723,7 @@
     },
     "ov002:0x020e6350": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c23LoadCharacterSoundGroupEv"
+      "name": "_ZN7daPly_c21LoadCharacterBgmGroupEv"
     },
     "ov002:0x020e63a4": {
       "author": "tangosdev",

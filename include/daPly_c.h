@@ -1385,7 +1385,7 @@ struct daPly_c : dActor_c {
     int func_ov002_020e4990();
     void UpdateModels();
     void InitModels();
-    void LoadCharacterSoundGroup();
+    void LoadCharacterBgmGroup();
     void InitBodyClsn();
     void func_ov002_020e640c();
     void ResetHeadAndSpineRot();

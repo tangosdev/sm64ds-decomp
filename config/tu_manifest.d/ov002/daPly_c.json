@@ -4309,7 +4309,7 @@
       "ordinal": 607
     },
     {
-      "symbol": "_ZN7daPly_c23LoadCharacterSoundGroupEv",
+      "symbol": "_ZN7daPly_c21LoadCharacterBgmGroupEv",
       "address": "0x020e6350",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e6350.c",

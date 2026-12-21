@@ -609,7 +609,6 @@ extern void MI_CpuFill8(void *, unsigned char, unsigned int);
 extern void __cxa_vec_delete(void *, int, int, void (*)(void *));
 
 extern void func_ov002_020d2e74(void *);
-extern void SetFireBreathAttackClsn(struct daPly_c *);
 extern void func_ov002_020e3e00(void *, void *, u32);
 extern void RotateToonTable(void *);
 extern void BlendToonTable(char *, int);
