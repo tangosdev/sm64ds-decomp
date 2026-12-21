@@ -23504,7 +23504,7 @@
     "src/unnamed/ov007/func_ov007_020ca5f0.c",
     "src/_Z17DrawGridTrianglesP7VecFx32P10Vector3_16iii.cpp",
     "src/unnamed/ov007/func_ov007_020cb3dc.c",
-    "src/unnamed/ov007/func_ov007_020cb7c0.cpp",
+    "src/ComputeFaceNormals.cpp",
     "src/unnamed/ov007/func_ov007_020cba78.c",
     "src/unnamed/ov007/func_ov007_020cbb04.cpp",
     "src/unnamed/ov007/func_ov007_020cbbb0.c",

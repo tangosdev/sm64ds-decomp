@@ -16,7 +16,7 @@ extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
  * adds a travelling sine to the z force of every point on that line;
  * otherwise, once any idle time is served, it re-rolls to idle or to a
  * random line. */
-void func_ov007_020ca308(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
+void MeshWave_StepWave(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     Ov007MenuState *state;
     const Ov007MeshWaveParams *params;
     int line;
@@ -108,7 +108,7 @@ void func_ov007_020ca26c(Ov007MeshWave *wave) {
 }
 
 /* One tick of a mesh wave over mesh: once the delay has run out, ticks the
- * four wave states and steps waves 0 and 1 (func_ov007_020ca308); counts
+ * four wave states and steps waves 0 and 1 (MeshWave_StepWave); counts
  * frame up every call. */
 void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh) {
     int i;
@@ -118,7 +118,7 @@ void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh) {
             switch (i) {
             case 0:
             case 1:
-                func_ov007_020ca308(wave, mesh, i);
+                MeshWave_StepWave(wave, mesh, i);
                 break;
             case 2:
             case 3:

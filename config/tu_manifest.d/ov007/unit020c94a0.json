@@ -50,28 +50,28 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov007_02104c18",
+      "symbol": "sMessageEntries",
       "address": "0x02104c18",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "char * INF1 entries"
     },
     {
-      "symbol": "data_ov007_02104c1c",
+      "symbol": "sMessageInfo",
       "address": "0x02104c1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "MessageInfo * INF1 header"
     },
     {
-      "symbol": "data_ov007_02104c20",
+      "symbol": "sMessageBank",
       "address": "0x02104c20",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "MessageBank * bound bank"
     },
     {
-      "symbol": "data_ov007_02104c24",
+      "symbol": "sMessageText",
       "address": "0x02104c24",
       "size": "0x4",
       "binding": "STB_GLOBAL",

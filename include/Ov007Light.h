@@ -14,7 +14,7 @@ typedef struct Ov007Light {
     /* 0x04/0x10, medium confidence: the light shines from `source` towards
      * `target` (Light_UpdateDirection's direction is target - source).
      * Light_Create seeds target at the origin and source at
-     * data_ov007_020d7dac, (0, 0, 1.0); func_ov007_020bd1c0 moves source
+     * sDefaultLightSource, (0, 0, 1.0); func_ov007_020bd1c0 moves source
      * per menu. */
     VecFx32 target;
     VecFx32 source;

@@ -12,8 +12,8 @@
  * offsets tu/tv are refreshed from the next row's normals as the row is walked,
  * so each vertex is emitted with its own row's perturbation. Sibling of
  * DrawGridTriangles (the untextured emitter). */
-void func_ov007_020caeac(VecFx32 *vtx, Vector3_16 *nrm, s32 *tu, s32 *tv, s32 w, s32 h, s32 u0,
-                         s32 v0, s32 du, s32 dv, s32 su, s32 sv, s32 shift) {
+void DrawGridTexturedStrips(VecFx32 *vtx, Vector3_16 *nrm, s32 *tu, s32 *tv, s32 w, s32 h, s32 u0,
+                            s32 v0, s32 du, s32 dv, s32 su, s32 sv, s32 shift) {
     s32 i;
     s32 dir;
     s32 w1;

@@ -23,8 +23,8 @@ static inline int ZDiff(int a, int b) {
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 
-void func_ov007_020cb7c0(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
-                         s16 cellHeight) {
+void ComputeFaceNormals(Vector3_16 *out, int w, int h, const VecFx32 *points, s16 cellWidth,
+                        s16 cellHeight) {
     Vector3_16 *normal;
     int column;
     int row;

@@ -40,10 +40,10 @@ typedef struct Ov007Mesh {
     Ov007MeshParams params; /* 0x0c */
     s16 cellWidth;          /* 0x24: column spacing */
     s16 cellHeight;         /* 0x26: row spacing */
-    /* 0x28: two per cell, one per triangle (func_ov007_020cb7c0) */
+    /* 0x28: two per cell, one per triangle (ComputeFaceNormals) */
     Vector3_16 *faceNormals;
-    Vector3_16 *vertexNormals; /* 0x2c: one per point (func_ov007_020cb4b0) */
-    int *texOffsetS;           /* 0x30: func_ov007_020caeac's per-column tu scratch */
+    Vector3_16 *vertexNormals; /* 0x2c: one per point (ComputeVertexNormal) */
+    int *texOffsetS;           /* 0x30: DrawGridTexturedStrips's per-column tu scratch */
     int *texOffsetT;           /* 0x34: its tv scratch */
 #ifdef __cplusplus
     int func_ov007_020bf630(struct Ov007Camera *camera, int x, int y, int maxDist);
@@ -60,7 +60,7 @@ struct Ov007Texture;
  * with. */
 typedef struct Ov007MeshMaterial {
     struct Ov007Texture *texture; /* 0x00: one of Ov007Work's textures, or none */
-    s32 texS;                     /* 0x04: func_ov007_020caeac u0 */
+    s32 texS;                     /* 0x04: DrawGridTexturedStrips u0 */
     s32 texT;                     /* 0x08: v0 */
     s32 warpS;       /* 0x0c: Q12; times cellWidth, how far a normal's x shifts the texcoord */
     s32 warpT;       /* 0x10: likewise for y and cellHeight */
