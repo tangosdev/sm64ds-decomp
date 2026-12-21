@@ -4,6 +4,6 @@
 // `ldr ip,[pc]; bx ip` absolute tail-call the ROM uses to reach the target.
 #pragma long_calls on
 
-void func_ov007_020c2410(void *p) {
+void Light_Destroy(void *p) {
     func_ov007_020c3d1c(p);
 }

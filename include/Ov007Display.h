@@ -40,10 +40,10 @@ typedef struct Ov007CharRecord {
  * record types are inferred from func_ov007_020b73b4's frees. It frees
  * transitions with Transition_Destroy, the free ScreenFade_Destroy uses
  * on Transition_Create's record. It frees oamNodes with
- * func_ov007_020c1180, the OAM node free func_ov007_020ade14 also uses. */
+ * OamNode_Destroy, the OAM node free func_ov007_020ade14 also uses. */
 typedef struct Ov007Display {
-    /* 0x00/0x04: the OAM node lists (func_ov007_020c1068) drawn into the
-     * main and sub OAM buffers; func_ov007_020c0af4 appends a node */
+    /* 0x00/0x04: the OAM node lists (OamList_Create) drawn into the
+     * main and sub OAM buffers; OamList_Append appends a node */
     Ov007OamList *oamListMain;
     Ov007OamList *oamListSub;
     /* 0x08/0x0c: func_ov007_020c0604's BG layer lists for engine bit 1

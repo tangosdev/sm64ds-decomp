@@ -579,7 +579,7 @@ static inline int IsFreshTap(Ov007Touch *tp) {
  * func_ov007_020aed98 calls this once per element per frame, for all 24
  * elements: ItemView_HandleTouch(work->itemViews[i], work->touch). self is
  * the element (an Ov007ItemView), touch is the Ov007Touch record that
- * func_ov007_020c1db0 maintains. A hit acts by calling
+ * Touch_Update maintains. A hit acts by calling
  * func_ov007_020b63e4, which parks the chosen item's id in chosenItemId.
  *
  * Two paths; the hold path runs only on frames the press gate stays shut:

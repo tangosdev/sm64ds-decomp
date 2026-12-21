@@ -12,7 +12,7 @@ extern "C" void func_ov007_020af1f4(void);
 extern void func_ov007_020aef84(void);
 extern "C" void func_ov007_020af434(void);
 extern "C" void func_ov007_020b0340(void);
-extern "C" void func_ov007_020c2090(struct Ov007Pad *pad);
+extern "C" void Pad_ClearFrameCounts(struct Ov007Pad *pad);
 extern "C" void func_ov007_020b0548(void);
 extern "C" void func_ov007_020b0358(void);
 extern void func_ov007_020aefb4(void);
@@ -53,7 +53,7 @@ void func_ov007_020aed98(void)
     func_ov007_020c92d0(r5);
 
     if (r6->stateTicks == 0 || r5->stateTicks == 0) {
-        func_ov007_020c2090(gMenuWork->pad);
+        Pad_ClearFrameCounts(gMenuWork->pad);
     }
 
     switch (r6->currentState) {

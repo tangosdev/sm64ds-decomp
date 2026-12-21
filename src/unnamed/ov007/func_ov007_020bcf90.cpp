@@ -15,7 +15,7 @@ extern void func_ov007_020b7a00(void);
 extern void func_ov007_020b4464(struct Ov007ItemView *view, struct Ov007Camera *camera);
 extern void func_ov007_020b2cf0(void);
 extern "C" void func_ov007_020c2390(struct Ov007Light *light);
-extern "C" void func_ov007_020c232c(struct Ov007Light *light);
+extern "C" void Light_Load(struct Ov007Light *light);
 extern void func_ov007_020b91b4(void);
 extern void func_ov007_020bee14(void);
 extern void func_ov007_020b7658(Matrix4x3 *viewMatrix, int update);
@@ -80,11 +80,11 @@ void func_ov007_020bcf90(void) {
     func_ov007_020b2cf0();
     func_ov007_020b2160(0);
     func_ov007_020c2390(gMenuWork->lights[0]);
-    func_ov007_020c232c(gMenuWork->lights[0]);
+    Light_Load(gMenuWork->lights[0]);
     switch (s0->currentState) {
     case 0:
         func_ov007_020c2390(gMenuWork->lights[1]);
-        func_ov007_020c232c(gMenuWork->lights[1]);
+        Light_Load(gMenuWork->lights[1]);
         break;
     case 1:
         if (s1->currentState == 2) {

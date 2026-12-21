@@ -91,7 +91,7 @@ extern short data_ov007_020d7dea[];
 extern "C" int func_ov007_020b79e4(void);
 extern "C" int func_ov007_020bdeb0(int a);
 extern int func_ov007_020c1da0(int i);
-extern "C" void func_ov007_020c2090(Ov007Pad *pad);
+extern "C" void Pad_ClearFrameCounts(Ov007Pad *pad);
 extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
 extern "C" void func_ov007_020c937c(void *state);
 extern "C" void *func_ov007_020c9388(int initialState);
@@ -476,7 +476,7 @@ void Cursor_UpdateState(void) {
                         Ov007Pad *o = gMenuWork->pad;
                         o->inputLock = Pad_GetInputLock(o) | 1;
                     }
-                    func_ov007_020c2090(gMenuWork->pad);
+                    Pad_ClearFrameCounts(gMenuWork->pad);
                 }
                 if (gMenuWork->states[1]->requestedState == -1)
                     sCursor->state->requestedState = Cursor_NextState();

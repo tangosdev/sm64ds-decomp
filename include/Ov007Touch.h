@@ -5,13 +5,13 @@
 #include "nitro/spi/tp.h"
 
 /* Reconstructed layouts and names, not recovered class identity. Each
- * stylus reading is the SDK's TPData (nitro/spi/tp.h): func_ov007_020c1db0
+ * stylus reading is the SDK's TPData (nitro/spi/tp.h): Touch_Update
  * patches an axis from the previous frame when validity bit 0 (x) or bit 1
  * (y) is set.
  *
- * The 0x44-byte touch-panel record func_ov007_020c2068 allocates (cleared by
- * func_ov007_020c2024), stored at the ov007 manager's +0x50 and updated once
- * a frame by func_ov007_020c1db0. Every role below is from c1db0's own
+ * The 0x44-byte touch-panel record Touch_Create allocates (cleared by
+ * Touch_Init), stored at the ov007 manager's +0x50 and updated once
+ * a frame by Touch_Update. Every role below is from c1db0's own
  * reads and writes. */
 typedef struct Ov007Touch {
     TPData raw;                /* 0x00: this frame's reading, before patching */

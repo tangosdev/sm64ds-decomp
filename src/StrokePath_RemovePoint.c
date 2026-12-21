@@ -1,13 +1,13 @@
 #include "Ov007StrokePath.h"
 
-extern void func_ov007_020c2d44(Ov007StrokePath *path, int n);
+extern void StrokePath_UpdateSegment(Ov007StrokePath *path, int n);
 
 /* The alternate representation stores one Vector3 per point. */
 
 /* Removes point idx from the path, shifting every later point (and its
  * segment length and progress threshold) down one; a planar path then
  * recomputes the segment that now ends at idx. */
-void func_ov007_020c24d0(Ov007StrokePath *path, int idx) {
+void StrokePath_RemovePoint(Ov007StrokePath *path, int idx) {
     int *lengths;
     int *xs;
     int *ys;
@@ -52,7 +52,7 @@ void func_ov007_020c24d0(Ov007StrokePath *path, int idx) {
 
     switch (path->representation) {
     case OV007_PATH_PLANAR:
-        func_ov007_020c2d44(path, idx);
+        StrokePath_UpdateSegment(path, idx);
         break;
     case 1:
         break;

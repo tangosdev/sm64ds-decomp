@@ -9,7 +9,7 @@
  * What the code does. A texture is one 0x2c-byte Ov007Texture record:
  * Texture_Create allocates and fills one from a BMD texture and
  * palette pair (func_ov007_020b2308), Texture_GetSizes working out its
- * texel and palette byte sizes, and func_ov007_020c1620 frees one.
+ * texel and palette byte sizes, and Ov007Texture::Destroy frees one.
  * func_ov007_020c14b8 uploads a record's texels and palette into VRAM.
  * Each comes from a bump allocator over one region: four bss words hold
  * the next free texture slot (data_ov007_02104bdc) and the region's end
@@ -17,7 +17,7 @@
  * (data_ov007_02104be8) and that region's end (data_ov007_02104be0).
  * Texture_InitRegions (called from func_ov007_020bd4a0) sizes both regions
  * from the VRAM banks mapped to texture and palette use and starts each
- * at the given offset; func_ov007_020c1804 and 020c17f4 read the two next
+ * at the given offset; Texture_GetNextTexSlot and Texture_GetNextPlttSlot read the two next
  * slots back. func_ov007_020c1448 and Texture_BindPalette bind a record for
  * drawing, writing its TEXIMAGE_PARAM and PLTT_BASE.
  *
@@ -26,7 +26,7 @@
  * Texture_BindPalette touch no data; their callers (func_ov007_020c4684,
  * func_ov007_020ca5f0) are outside the run, but both functions take the
  * record the rest of the unit builds. The previous function,
- * func_ov007_020c13f4, is a callee of func_ov007_020c121c's module; the
+ * Cell_FreeEntries, is a callee of SpriteBank_Destroy's module; the
  * next one, func_ov007_020c19cc, references no ov007 data and is called
  * only from func_ov007_020c4dfc / 020c4e98 / 020c4f50. Both edges are
  * medium.
@@ -37,7 +37,7 @@
  *
  * The Texture_ names are coined from the
  * bodies, after the in-tree Ov007Texture (include/Ov007Texture.h); the
- * other six keep their address names for now.
+ * other three keep their address names for now.
  */
 #include "types.h"
 #include "nitro/gx/gx_vramcnt.h"
@@ -123,12 +123,12 @@ void Texture_InitRegions(int textureOffset, int paletteOffset) {
 }
 
 /* The next free texture slot. */
-int func_ov007_020c1804(void) {
+int Texture_GetNextTexSlot(void) {
     return data_ov007_02104bdc;
 }
 
 /* The next free palette slot. */
-int func_ov007_020c17f4(void) {
+int Texture_GetNextPlttSlot(void) {
     return data_ov007_02104be8;
 }
 
@@ -201,7 +201,7 @@ Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int pltt
  * pooled `ldr ip,[pc]; bx ip` form; bracketed because the pragma is
  * positional. */
 #pragma long_calls on
-void Ov007Texture::func_ov007_020c1620() {
+void Ov007Texture::Destroy() {
     func_ov007_020c3d1c(this);
 }
 #pragma long_calls off

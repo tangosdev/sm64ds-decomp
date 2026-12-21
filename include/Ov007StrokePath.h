@@ -26,17 +26,18 @@ typedef char Ov007StrokePath_size_must_be_48[sizeof(Ov007StrokePath) == 0x30 ? 1
 
 enum { OV007_PATH_PLANAR = 0, OV007_PATH_HAS_PROGRESS = 1 };
 
-/* The builders: an empty planar path (func_ov007_020c2b9c), then one filled
+/* The builders: an empty planar path (StrokePath_CreatePlanar), then one filled
  * from int or byte coordinate tables. */
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-Ov007StrokePath *func_ov007_020c2acc(int pointCount, const unsigned char *xCoords,
-                                     const unsigned char *yCoords, const int *progressThresholds);
-Ov007StrokePath *func_ov007_020c2b38(int pointCount, const int *xCoords, const int *yCoords,
-                                     const int *progressThresholds);
-Ov007StrokePath *func_ov007_020c2b9c(int pointCount, const int *progressThresholds);
+Ov007StrokePath *StrokePath_CreateFromBytes(int pointCount, const unsigned char *xCoords,
+                                            const unsigned char *yCoords,
+                                            const int *progressThresholds);
+Ov007StrokePath *StrokePath_CreateFromFx32(int pointCount, const int *xCoords, const int *yCoords,
+                                           const int *progressThresholds);
+Ov007StrokePath *StrokePath_CreatePlanar(int pointCount, const int *progressThresholds);
 
 #ifdef __cplusplus
 }

@@ -7,7 +7,7 @@
  * length (FX_Sqrt, the Q12 square root) and its angle
  * (FX_Atan2 on the x/y steps), stored negated. Point 0 has no segment;
  * when segment 1 is set, point 0 takes its angle. */
-void func_ov007_020c2d44(Ov007StrokePath *path, int n) {
+void StrokePath_UpdateSegment(Ov007StrokePath *path, int n) {
     int ang, dy, dx;
     if (n > 0) {
         dy = path->yCoords[n] - path->yCoords[n - 1];
