@@ -84,10 +84,10 @@ struct PopoiTurnAwayRec {
     }
 };
 
-extern ModelFile data_ov077_02127c88;
-extern AnimFile data_ov077_02127ca0;
-extern AnimFile data_ov077_02127c90;
-extern AnimFile data_ov077_02127c98;
+extern ModelFile gPopoiModelFile;
+extern AnimFile gPopoiAttackAnimationFile;
+extern AnimFile gPopoiMove1AnimationFile;
+extern AnimFile gPopoiMove2AnimationFile;
 extern daPopoi_StateRecord data_ov077_02127ce8;
 extern daPopoi_StateRecord data_ov077_02127cf8;
 extern daPopoi_StateRecord data_ov077_02127d08;
@@ -120,7 +120,7 @@ int *daPopoi_c_classInit(void) {
     return (int *)new daPopoi_c;
 }
 
-/* Loads the four files (data_ov077_02127c88 = file 0x40d, the model; 02127ca0 =
+/* Loads the four files (gPopoiModelFile = file 0x40d, the model; 02127ca0 =
  * 0x40e, 02127c90 = 0x40f and 02127c98 = 0x410, the three animations, the way
  * __sinit_ov077_021275fc constructs them), sets gravity (-1.0 per frame squared)
  * and terminal fall speed (-30 units per frame), and initialises the three
@@ -134,10 +134,10 @@ int *daPopoi_c_classInit(void) {
 int daPopoi_c::InitResources()
 {
     Vector3 v;
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov077_02127c88), 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov077_02127ca0);
-    dExtFrameCtrl_c::LoadFile(data_ov077_02127c90);
-    dExtFrameCtrl_c::LoadFile(data_ov077_02127c98);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gPopoiModelFile), 1, -1);
+    dExtFrameCtrl_c::LoadFile(gPopoiAttackAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPopoiMove1AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPopoiMove2AnimationFile);
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x1e000;
     mdCcAc_c.Init(this, 0x52000, 0x52000, 0x800004, 0);
@@ -265,10 +265,10 @@ void daPopoi_c::OnPendingDestroy()
  */
 int daPopoi_c::CleanupResources()
 {
-    data_ov077_02127c88.Release();
-    data_ov077_02127ca0.Release();
-    data_ov077_02127c90.Release();
-    data_ov077_02127c98.Release();
+    gPopoiModelFile.Release();
+    gPopoiAttackAnimationFile.Release();
+    gPopoiMove1AnimationFile.Release();
+    gPopoiMove2AnimationFile.Release();
     return 1;
 }
 
@@ -302,7 +302,7 @@ int daPopoi_c::ChangeState(daPopoi_StateRecord *next) {
 /* Wander, ENTER handler (record data_ov077_02127ce8). Picks a random heading (one of
  * 16 multiples of 0x1000 = 22.5 degrees) as the target angle, a random duration of
  * 170..233 frames (0xaa + 0..63) in mStateTimer, sets the animation to normal
- * speed and plays file 0x40f's animation (data_ov077_02127c90), and starts walking
+ * speed and plays file 0x40f's animation (gPopoiMove1AnimationFile), and starts walking
  * at 8 units/frame (0x8000). Always returns 1. */
 int daPopoi_c::EnterWanderState() {
     mTargetAngleY = ((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc);
@@ -310,7 +310,7 @@ int daPopoi_c::EnterWanderState() {
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0x8000;
     unk_41c = 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c90.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -387,12 +387,12 @@ int daPopoi_c::UpdateWanderState() {
 
 /* Pause, ENTER handler (record data_ov077_02127cf8): stop (horizontal speed 0),
  * stand for 70 frames (mStateTimer = 0x46), normal animation speed, and play file
- * 0x410's animation (data_ov077_02127c98). Returns 1. */
+ * 0x410's animation (gPopoiMove2AnimationFile). Returns 1. */
 int daPopoi_c::EnterPauseState() {
     mHorzSpeed = 0;
     mStateTimer = 70;
     mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c98.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove2AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -408,11 +408,11 @@ int daPopoi_c::UpdatePauseState() {
 
 /* TurnAway, ENTER handler (record data_ov077_02127d18): the target heading becomes
  * mAngle.y + 0x4000 (a quarter turn), animation at normal speed, file 0x40f's
- * animation (data_ov077_02127c90). Returns 1. */
+ * animation (gPopoiMove1AnimationFile). Returns 1. */
 int daPopoi_c::EnterTurnAwayState() {
     mTargetAngleY = mAngle.y + 0x4000;
     mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c90.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -432,7 +432,7 @@ int daPopoi_c::UpdateTurnAwayState() {
 
 /* Chase, ENTER handler (record data_ov077_02127d08): random duration of 170..233
  * frames in mStateTimer, horizontal speed 6 units/frame (0x6000), turn rate zeroed,
- * and file 0x40f's animation (data_ov077_02127c90). The store of 0x2000 (2.0) to
+ * and file 0x40f's animation (gPopoiMove1AnimationFile). The store of 0x2000 (2.0) to
  * mAnmModel.speed is overwritten by SetAnim's speed argument 0x1000, so the
  * animation ends up at speed 1.0. Returns 1. */
 int daPopoi_c::EnterChaseState() {
@@ -441,7 +441,7 @@ int daPopoi_c::EnterChaseState() {
     mTurnRate = 0;
     unk_41c = 0;
     mAnmModel.speed = 0x2000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127c90.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -505,12 +505,12 @@ int daPopoi_c::UpdateChaseState() {
 }
 
 /* Grab, ENTER handler (record data_ov077_02127cd8): stop (horizontal speed 0),
- * normal animation speed, and play file 0x40e's animation (data_ov077_02127ca0) with
+ * normal animation speed, and play file 0x40e's animation (gPopoiAttackAnimationFile) with
  * SetAnim flags 0x40000000 (every other state passes 0). Returns 1. */
 int daPopoi_c::EnterGrabState() {
     mHorzSpeed = 0;
     mAnmModel.speed = 0x1000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127ca0.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPopoiAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     return 1;
 }
 
@@ -719,10 +719,10 @@ int daPopoi_c::IsBlockedAhead() {
  * Definition order is the retail initializer's construction order: the model
  * handle, then the three animation handles, then the five state records in
  * Wander, Pause, Chase, TurnAway, Grab order. */
-ModelFile data_ov077_02127c88(ASSET_POPOI_BMD);
-AnimFile data_ov077_02127ca0(ASSET_POPOI_ATTACK_BCA);
-AnimFile data_ov077_02127c90(ASSET_POPOI_MOVE1_BCA);
-AnimFile data_ov077_02127c98(ASSET_POPOI_MOVE2_BCA);
+ModelFile gPopoiModelFile(ASSET_POPOI_BMD);
+AnimFile gPopoiAttackAnimationFile(ASSET_POPOI_ATTACK_BCA);
+AnimFile gPopoiMove1AnimationFile(ASSET_POPOI_MOVE1_BCA);
+AnimFile gPopoiMove2AnimationFile(ASSET_POPOI_MOVE2_BCA);
 
 daPopoi_StateRecord data_ov077_02127ce8 = {
     &daPopoi_c::EnterWanderState,

@@ -302,7 +302,7 @@
       "evidence": "animation resource handle constructed with id 0x42e through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov065_0211d610",
+      "symbol": "gYureiMuchoBallModelFile",
       "address": "0x0211d610",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -947,7 +947,7 @@
       "source": "0x0211c244",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d610",
+      "symbol": "gYureiMuchoBallModelFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d610"

@@ -1094,7 +1094,7 @@
       "source": "0x021328a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305d8",
+      "symbol": "gMipKeyModelFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305d8"
@@ -1104,7 +1104,7 @@
       "source": "0x021328ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305d8",
+      "symbol": "gMipKeyModelFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305d8"

@@ -31,7 +31,7 @@
  * NOTES:
  * - UpdateModelTransform (0x020bc488) is this class's only non-virtual
  *   member; InitResources is its one caller.
- * - data_ov002_0210e0d4 / _0210e0dc keep their ROM bss names.
+ * - gObjWakameWaitAnimationFile / _0210e0dc keep their ROM bss names.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -42,8 +42,8 @@ enum d_a_obj_wakame_AssetId { ASSET_OBJ_WAKAME_BMD = 0x0495, ASSET_OBJ_WAKAME_WA
 #include "SharedFilePtr.h"
 #include "math/MtxStack.h"
 
-extern ModelFile data_ov002_0210e0dc; /* BMD model */
-extern AnimFile data_ov002_0210e0d4;  /* BCA animation */
+extern ModelFile gObjWakameModelFile; /* BMD model */
+extern AnimFile gObjWakameWaitAnimationFile;  /* BCA animation */
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -75,9 +75,9 @@ extern "C" SpawnInfo<daObjWakame_c> g_profile_WAKAME = {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjWakame_c::InitResources() {
-    BMD_File *m = dExtSimpleModel_c::LoadFile(data_ov002_0210e0dc);
+    BMD_File *m = dExtSimpleModel_c::LoadFile(gObjWakameModelFile);
     mAnmModel.SetFile(m, 1, -1);
-    BCA_File *a = dExtFrameCtrl_c::LoadFile(data_ov002_0210e0d4);
+    BCA_File *a = dExtFrameCtrl_c::LoadFile(gObjWakameWaitAnimationFile);
     mAnmModel.SetAnim(a, 0, 0x1000, 0);
     UpdateModelTransform();
     return 1;
@@ -109,8 +109,8 @@ s32 daObjWakame_c::Render() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjWakame_c::CleanupResources() {
-    data_ov002_0210e0dc.Release();
-    data_ov002_0210e0d4.Release();
+    gObjWakameModelFile.Release();
+    gObjWakameWaitAnimationFile.Release();
     return 1;
 }
 
@@ -147,5 +147,5 @@ void daObjWakame_c::UpdateModelTransform() {
 
 /* Construction order is the retail initializer: model 1173, then animation
  * 1174; mwcc emits __sinit_d_a_obj_wakame.cpp from these definitions. */
-ModelFile data_ov002_0210e0dc(ASSET_OBJ_WAKAME_BMD);
-AnimFile data_ov002_0210e0d4(ASSET_OBJ_WAKAME_WAIT_BCA);
+ModelFile gObjWakameModelFile(ASSET_OBJ_WAKAME_BMD);
+AnimFile gObjWakameWaitAnimationFile(ASSET_OBJ_WAKAME_WAIT_BCA);

@@ -32,7 +32,7 @@
  *   [7] 0x02111384  daObjClockHuriko_c_classInit  (factory, actor 294)
  *
  * Notes:
- * - data_ov013_02112280 is the pendulum model's SharedFilePtr; this TU's
+ * - gC2HurikoModelFile is the pendulum model's SharedFilePtr; this TU's
  *   static initializer constructs it. symbols.txt has no recovered name.
  * - Matrix4x3_FromRotationZXYExt stays a local C extern; no shared header
  *   declares it.
@@ -51,7 +51,7 @@ enum d_a_obj_clock_huriko_AssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
 #include "math/MtxStack.h"
 
 extern signed char gNextSublevel;
-extern ModelFile data_ov013_02112280;
+extern ModelFile gC2HurikoModelFile;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -70,7 +70,7 @@ daObjClockHuriko_c *daObjClockHuriko_c_classInit() {
  * A REAL MEMBER ON PURPOSE: the destructor is inline in the header, so this
  * class's key function is its first declared non-inline virtual. */
 s32 daObjClockHuriko_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov013_02112280);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gC2HurikoModelFile);
     mModel.SetFile(f, 1, -1);
     UpdateModelTransform();
     mAngSpeed = 0x100;
@@ -128,7 +128,7 @@ void daObjClockHuriko_c::UpdateModelTransform() {
 /* daObjClockHuriko_c::CleanupResources -- vtable slot 3, ov013 0x02111214.
  * Releases the one shared file the painting holds; it never touches `this`. */
 s32 daObjClockHuriko_c::CleanupResources() {
-    data_ov013_02112280.Release();
+    gC2HurikoModelFile.Release();
     return 1;
 }
 
@@ -146,7 +146,7 @@ s32 daObjClockHuriko_c::CleanupResources() {
 
 /* File-scope object: the pendulum model's SharedFilePtr, the one
  * construction __sinit_d_a_obj_clock_huriko.cpp performs. */
-ModelFile data_ov013_02112280(ASSET_C2_HURIKO_BMD);
+ModelFile gC2HurikoModelFile(ASSET_C2_HURIKO_BMD);
 
 extern "C" SpawnInfo<daObjClockHuriko_c> g_profile_CLOCK_HURIKO = {daObjClockHuriko_c_classInit,
                                                                    294,

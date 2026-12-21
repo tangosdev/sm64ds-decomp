@@ -300,28 +300,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov016_02114d20",
+      "symbol": "gMoraySearchAnimationFile",
       "address": "0x02114d20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "lunge animation file handle constructed with file ID 0x3b6"
     },
     {
-      "symbol": "data_ov016_02114d28",
+      "symbol": "gMoraySwimStartAnimationFile",
       "address": "0x02114d28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "den / swim-out animation file handle constructed with file ID 0x3b8"
     },
     {
-      "symbol": "data_ov016_02114d30",
+      "symbol": "gMoraySwimAnimationFile",
       "address": "0x02114d30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "path-swim animation file handle constructed with file ID 0x3b7"
     },
     {
-      "symbol": "data_ov016_02114d38",
+      "symbol": "gMorayModelFile",
       "address": "0x02114d38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -332,7 +332,7 @@
       "address": "0x02114d40",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov016_02114d28"
+      "evidence": "compiler-local destructor-registration node for gMoraySwimStartAnimationFile"
     },
     {
       "symbol": "data_ov016_02114d4c",
@@ -346,21 +346,21 @@
       "address": "0x02114d58",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov016_02114d38"
+      "evidence": "compiler-local destructor-registration node for gMorayModelFile"
     },
     {
       "symbol": "@1091",
       "address": "0x02114d64",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov016_02114d20"
+      "evidence": "compiler-local destructor-registration node for gMoraySearchAnimationFile"
     },
     {
       "symbol": "@1092",
       "address": "0x02114d70",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov016_02114d30"
+      "evidence": "compiler-local destructor-registration node for gMoraySwimAnimationFile"
     },
     {
       "symbol": "data_ov016_02114d7c",
@@ -1094,7 +1094,7 @@
       "source": "0x0211384c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114d38",
+      "symbol": "gMorayModelFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114d38"
@@ -1124,7 +1124,7 @@
       "source": "0x0211385c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114d20",
+      "symbol": "gMoraySearchAnimationFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114d20"
@@ -1154,7 +1154,7 @@
       "source": "0x0211386c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114d30",
+      "symbol": "gMoraySwimAnimationFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114d30"
@@ -1174,7 +1174,7 @@
       "source": "0x02113878",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114d28",
+      "symbol": "gMoraySwimStartAnimationFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114d28"

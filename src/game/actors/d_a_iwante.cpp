@@ -196,28 +196,28 @@ struct CLPS_Block;
  *   collision files:  ae24 [0x332] body, aeac [0x33b], ae14 [0x33c],
  *                     ae1c [0x343], ae34 [0x345]
  * Which animation is which is described where it is started. */
-extern ClsnFile data_ov066_0211ae14;
-extern ClsnFile data_ov066_0211ae1c;
-extern ClsnFile data_ov066_0211ae24;
-extern TexSeqFile data_ov066_0211ae2c;
-extern ClsnFile data_ov066_0211ae34;
-extern TexSeqFile data_ov066_0211ae3c;
-extern AnimFile data_ov066_0211ae44;
-extern ModelFile data_ov066_0211ae4c;
-extern AnimFile data_ov066_0211ae54;
-extern AnimFile data_ov066_0211ae5c;
-extern AnimFile data_ov066_0211ae64;
-extern ModelFile data_ov066_0211ae6c;
-extern AnimFile data_ov066_0211ae74;
-extern AnimFile data_ov066_0211ae7c;
-extern AnimFile data_ov066_0211ae84;
-extern AnimFile data_ov066_0211ae8c;
-extern AnimFile data_ov066_0211ae94;
-extern TexSeqFile data_ov066_0211ae9c;
-extern AnimFile data_ov066_0211aea4;
-extern ClsnFile data_ov066_0211aeac;
-extern ModelFile data_ov066_0211aeb4;
-extern TexSeqFile data_ov066_0211aebc;
+extern ClsnFile gIwanteMoveRCollisionFile;
+extern ClsnFile gIwanteWaitLCollisionFile;
+extern ClsnFile gIwanteCollisionFile;
+extern TexSeqFile gIwanteOpenLTextureSequenceFile;
+extern ClsnFile gIwanteWaitRCollisionFile;
+extern TexSeqFile gIwanteCloseLTextureSequenceFile;
+extern AnimFile gIwanteWaitRAnimationFile;
+extern ModelFile gIwanteRhandModelFile;
+extern AnimFile gIwanteWaitEndLAnimationFile;
+extern AnimFile gIwanteDamageLAnimationFile;
+extern AnimFile gIwanteWaitLAnimationFile;
+extern ModelFile gIwanteDummyModelFile;
+extern AnimFile gIwanteWakeUpLAnimationFile;
+extern AnimFile gIwanteWakeUpRAnimationFile;
+extern AnimFile gIwanteDamageRAnimationFile;
+extern AnimFile gIwanteDeadRAnimationFile;
+extern AnimFile gIwanteWaitEndRAnimationFile;
+extern TexSeqFile gIwanteOpenRTextureSequenceFile;
+extern AnimFile gIwanteDeadLAnimationFile;
+extern ClsnFile gIwanteMoveLCollisionFile;
+extern ModelFile gIwanteLhandModelFile;
+extern TexSeqFile gIwanteCloseRTextureSequenceFile;
 
 /* ---- ov066 .bss / .data byte flags and counters, shared by all three parts ---- */
 /* Hands that have reached their spot in pattern 8, one bit per hand. */
@@ -367,7 +367,7 @@ daIwante_c::~daIwante_c() {}
  * in HIT_HAND_VULNERABLE count: one point, plus one more for a HIT_PUNCH whose
  * hitter has param1 == 2. HIT_FIRE also sets mDustCounter to 1.
  *
- * Survived: plays the animation pair in data_ov066_0211ae5c / ae84 (hand 2 /
+ * Survived: plays the animation pair in gIwanteDamageLAnimationFile / ae84 (hand 2 /
  * hand 1, with the texture pattern from ae3c / aebc) and SE_HAND_HIT. Defeated:
  * this hand's bit is XORed into data_ov066_0211abe0 (the mask of hands still
  * alive), the shared completion count data_ov066_0211ae08 goes up by one,
@@ -420,14 +420,14 @@ int daIwante_c::CheckAttacked() {
         if (hit != 0) {
             if (mHitPoints > 0) {
                 if (mPartIdx == PART_HAND_2) {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae5c.filePtr, 4, 0x40000000,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageLAnimationFile.filePtr, 4, 0x40000000,
                                            0x1000, 0);
-                    mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000,
+                    mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000,
                                              0x1000, 0);
                 } else {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae84.filePtr, 4, 0x40000000,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageRAnimationFile.filePtr, 4, 0x40000000,
                                            0x1000, 0);
-                    mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000,
+                    mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000,
                                              0x1000, 0);
                 }
                 func_02012694(SE_HAND_HIT, &mCamSpacePos);
@@ -480,7 +480,7 @@ void daIwante_c::SetPoundHitVolume() {
 }
 
 /* Texture-pattern swap timer for a hand. mTexTimer counts down; at 0, if
- * mTexPhase is 0 the hand switches to the pattern in data_ov066_0211ae2c (hand
+ * mTexPhase is 0 the hand switches to the pattern in gIwanteOpenLTextureSequenceFile (hand
  * 2) / ae9c and mTexTimer is re-armed to 0x32 + 2 * (0..15) frames (50..80);
  * otherwise it switches back to ae3c / aebc for 8 frames. mTexPhase flips each
  * time. */
@@ -490,18 +490,18 @@ void daIwante_c::UpdateTexturePattern() {
         return;
     if (mTexPhase == 0) {
         if (mPartIdx == PART_HAND_2)
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae2c.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         else
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae9c.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         mTexTimer = (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) * 2 + 50;
     } else {
         if (mPartIdx == PART_HAND_2)
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         else
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         mTexTimer = 8;
     }
@@ -513,7 +513,7 @@ void daIwante_c::UpdateTexturePattern() {
  * HIT_HAND_VULNERABLE | HIT_MEGA, mFlags is assigned 0x10000000 (dActor_c.h
  * lists that bit as profile-authored; what reads it is unknown), the 0x2 flags
  * bit is set, the
- * animation in data_ov066_0211ae64 (hand 2) / ae44 is started, and mStateWork1
+ * animation in gIwanteWaitLAnimationFile (hand 2) / ae44 is started, and mStateWork1
  * becomes 1. The pattern states only call the hit check once mStateWork1 is 1. */
 void daIwante_c::BeginVulnerable() {
     if (mStateWork1 != 0) return;
@@ -523,26 +523,26 @@ void daIwante_c::BeginVulnerable() {
     mFlags = 0x10000000;
     mdCcAcPos_c.flags |= 2;
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae64.filePtr, 4, 0, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, 4, 0, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae44.filePtr, 4, 0, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitRAnimationFile.filePtr, 4, 0, 0x1000, 0);
     }
     mStateWork1 = 1;
 }
 
 /* Stand a hand down (the name only says it ends the hittable window; the
  * animation in ae54 / ae94 plays forward here, and SetLoweredPose plays
- * the same one reversed): starts the animation in data_ov066_0211ae54 (hand 2) / ae94
+ * the same one reversed): starts the animation in gIwanteWaitEndLAnimationFile (hand 2) / ae94
  * with the texture pattern from ae3c / aebc, sets the animation speed to 0x1000
  * (1.0), clears the vulnFlags bits BeginVulnerable armed except
  * HIT_SPIN_OR_GROUND_POUND, and sets mFlags to 0. */
 void daIwante_c::EndVulnerable() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae54.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae94.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     }
     mBlendAnmModel.speed = 0x1000;
     {
@@ -552,7 +552,7 @@ void daIwante_c::EndVulnerable() {
     }
 }
 
-/* Put a hand into its lowered pose: starts the animation in data_ov066_0211ae54
+/* Put a hand into its lowered pose: starts the animation in gIwanteWaitEndLAnimationFile
  * (hand 2) / ae94 with the texture pattern from ae2c / ae9c, disables the hand's
  * dBgW_Kc collision if it is enabled, loads the one in ae34 (hand 1) / ae1c with
  * the CLPS block from ov025 (0x02112cc8 / 0x02112c88), registers the two dBgW
@@ -562,21 +562,21 @@ void daIwante_c::EndVulnerable() {
 void daIwante_c::SetLoweredPose() {
 
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae54.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae2c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae94.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae9c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     }
 
     if (mMeshCollider2.IsEnabled() != 0)
         mMeshCollider2.Disable();
 
     if (mPartIdx == PART_HAND_1) {
-        mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae34.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitRCollisionFile.filePtr), mClsnMat2, 0x199,
                                mAngle.y, data_ov025_02112cc8);
     } else {
-        mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae1c.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitLCollisionFile.filePtr), mClsnMat2, 0x199,
                                mAngle.y, data_ov025_02112c88);
     }
 
@@ -757,7 +757,7 @@ int daIwante_c::HandDefeatExecute() {
 }
 
 /* Defeat state, enter handler: clears the work words, timer and sub-state, sets
- * mHorzSpeed to -0xa000 (-10.0) and starts the animation in data_ov066_0211aea4
+ * mHorzSpeed to -0xa000 (-10.0) and starts the animation in gIwanteDeadLAnimationFile
  * (hand 2) / ae8c. */
 int daIwante_c::HandDefeatEnter() {
     mStateWork0 = 0;
@@ -766,9 +766,9 @@ int daIwante_c::HandDefeatEnter() {
     mSubState = 0;
     mHorzSpeed = -0xa000;
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211aea4.filePtr, 4, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae8c.filePtr, 4, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
     }
     return 1;
 }
@@ -859,10 +859,10 @@ int daIwante_c::HandPattern9Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112c08);
             else
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112d48);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -1216,10 +1216,10 @@ int daIwante_c::HandPattern7Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112c08);
             else
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112d48);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -1392,10 +1392,10 @@ int daIwante_c::HandPattern6Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112c08);
             else
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112d48);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -1530,10 +1530,10 @@ int daIwante_c::HandPattern5Execute() {
             mMeshCollider2.Disable();
 
         if (mPartIdx == PART_HAND_1) {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112c08);
         } else {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112d48);
         }
 
@@ -1691,16 +1691,16 @@ int daIwante_c::HandRiseExecute() {
     return 1;
 }
 
-/* Rise state, hand enter handler: starts the animation in data_ov066_0211ae74
+/* Rise state, hand enter handler: starts the animation in gIwanteWakeUpLAnimationFile
  * (hand 2) / ae7c with the texture pattern from ae3c / aebc, freezes it
  * (speed 0) and clears the work words. */
 int daIwante_c::HandRiseEnter() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae74.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae7c.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     }
     mBlendAnmModel.speed = 0;
     mStateWork0 = 0;
@@ -2199,28 +2199,28 @@ int daIwante_c::CleanupResources() {
     if (mMeshCollider2.IsEnabled())
         mMeshCollider2.Disable();
     if (mPartIdx == PART_MAIN) {
-        data_ov066_0211ae6c.Release();
-        data_ov066_0211ae4c.Release();
-        data_ov066_0211aeb4.Release();
-        data_ov066_0211aebc.Release();
-        data_ov066_0211ae9c.Release();
-        data_ov066_0211ae3c.Release();
-        data_ov066_0211ae2c.Release();
-        data_ov066_0211ae5c.Release();
-        data_ov066_0211ae84.Release();
-        data_ov066_0211aea4.Release();
-        data_ov066_0211ae8c.Release();
-        data_ov066_0211ae54.Release();
-        data_ov066_0211ae94.Release();
-        data_ov066_0211ae64.Release();
-        data_ov066_0211ae44.Release();
-        data_ov066_0211ae74.Release();
-        data_ov066_0211ae7c.Release();
-        data_ov066_0211ae24.Release();
-        data_ov066_0211aeac.Release();
-        data_ov066_0211ae14.Release();
-        data_ov066_0211ae1c.Release();
-        data_ov066_0211ae34.Release();
+        gIwanteDummyModelFile.Release();
+        gIwanteRhandModelFile.Release();
+        gIwanteLhandModelFile.Release();
+        gIwanteCloseRTextureSequenceFile.Release();
+        gIwanteOpenRTextureSequenceFile.Release();
+        gIwanteCloseLTextureSequenceFile.Release();
+        gIwanteOpenLTextureSequenceFile.Release();
+        gIwanteDamageLAnimationFile.Release();
+        gIwanteDamageRAnimationFile.Release();
+        gIwanteDeadLAnimationFile.Release();
+        gIwanteDeadRAnimationFile.Release();
+        gIwanteWaitEndLAnimationFile.Release();
+        gIwanteWaitEndRAnimationFile.Release();
+        gIwanteWaitLAnimationFile.Release();
+        gIwanteWaitRAnimationFile.Release();
+        gIwanteWakeUpLAnimationFile.Release();
+        gIwanteWakeUpRAnimationFile.Release();
+        gIwanteCollisionFile.Release();
+        gIwanteMoveLCollisionFile.Release();
+        gIwanteMoveRCollisionFile.Release();
+        gIwanteWaitLCollisionFile.Release();
+        gIwanteWaitRCollisionFile.Release();
     }
     return 1;
 }
@@ -2399,44 +2399,44 @@ int daIwante_c::InitResources() {
 
     switch (mPartIdx) {
     case 0:
-        mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov066_0211ae6c), 1, -1);
-        dExtSimpleModel_c::LoadFile(data_ov066_0211ae4c);
-        dExtSimpleModel_c::LoadFile(data_ov066_0211aeb4);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211aebc);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211ae9c);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211ae3c);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211ae2c);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae5c);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae84);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211aea4);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae8c);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae54);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae94);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae64);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae44);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae74);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae7c);
-        dBgW_Kc::LoadFile(data_ov066_0211ae24);
-        dBgW_Kc::LoadFile(data_ov066_0211aeac);
-        dBgW_Kc::LoadFile(data_ov066_0211ae14);
-        dBgW_Kc::LoadFile(data_ov066_0211ae1c);
-        dBgW_Kc::LoadFile(data_ov066_0211ae34);
+        mModel2.SetFile(dExtSimpleModel_c::LoadFile(gIwanteDummyModelFile), 1, -1);
+        dExtSimpleModel_c::LoadFile(gIwanteRhandModelFile);
+        dExtSimpleModel_c::LoadFile(gIwanteLhandModelFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteCloseRTextureSequenceFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteOpenRTextureSequenceFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteCloseLTextureSequenceFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteOpenLTextureSequenceFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDamageLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDamageRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDeadLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDeadRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitEndLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitEndRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWakeUpLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWakeUpRAnimationFile);
+        dBgW_Kc::LoadFile(gIwanteCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteMoveLCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteMoveRCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteWaitLCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteWaitRCollisionFile);
         break;
     case 1:
-        if (mBlendAnmModel.SetFile((BMD_File *)data_ov066_0211ae4c.filePtr, 1, -1) == 0)
+        if (mBlendAnmModel.SetFile((BMD_File *)gIwanteRhandModelFile.filePtr, 1, -1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211ae4c.filePtr,
-                                 *(BTP_File *)data_ov066_0211aebc.filePtr);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211ae4c.filePtr,
-                                 *(BTP_File *)data_ov066_0211ae9c.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteRhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteRhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr);
         break;
     case 2:
-        if (mBlendAnmModel.SetFile((BMD_File *)data_ov066_0211aeb4.filePtr, 1, -1) == 0)
+        if (mBlendAnmModel.SetFile((BMD_File *)gIwanteLhandModelFile.filePtr, 1, -1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211aeb4.filePtr,
-                                 *(BTP_File *)data_ov066_0211ae3c.filePtr);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211aeb4.filePtr,
-                                 *(BTP_File *)data_ov066_0211ae2c.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteLhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteLhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr);
         break;
     }
 
@@ -2482,7 +2482,7 @@ int daIwante_c::InitResources() {
         data_ov066_0211abe4 = 1;
         data_ov066_0211ae04 = PHASE_DORMANT;
         data_ov066_0211abe0 = HANDS_BOTH;
-        mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae24.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteCollisionFile.filePtr), mClsnMat2, 0x199,
                                mAngle.y, data_ov025_02112ca8);
         mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
         mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -2497,11 +2497,11 @@ int daIwante_c::InitResources() {
         mSpawnPos.y = mPos.y;
         mSpawnPos.z = mPos.z;
         if (mPartIdx == PART_HAND_1) {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112c08);
             mRestPos.x -= 0x31F000;
         } else {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112d48);
             mRestPos.x += 0x31F000;
         }
@@ -2624,28 +2624,28 @@ extern EyerokPMF data_ov066_0211ad08;
 extern EyerokPMF data_ov066_0211ad10;
 
 /* The 22 resource handles, in construct order. */
-ModelFile data_ov066_0211aeb4(ASSET_IWANTE_LHAND_BMD);
-ModelFile data_ov066_0211ae4c(ASSET_IWANTE_RHAND_BMD);
-ModelFile data_ov066_0211ae6c(ASSET_IWANTE_DUMMY_BMD);
-AnimFile data_ov066_0211ae5c(ASSET_IWANTE_DAMAGE_L_BCA);
-AnimFile data_ov066_0211ae84(ASSET_IWANTE_DAMAGE_R_BCA);
-AnimFile data_ov066_0211aea4(ASSET_IWANTE_DEAD_L_BCA);
-AnimFile data_ov066_0211ae8c(ASSET_IWANTE_DEAD_R_BCA);
-AnimFile data_ov066_0211ae54(ASSET_IWANTE_WAIT_END_L_BCA);
-AnimFile data_ov066_0211ae94(ASSET_IWANTE_WAIT_END_R_BCA);
-AnimFile data_ov066_0211ae64(ASSET_IWANTE_WAIT_L_BCA);
-AnimFile data_ov066_0211ae44(ASSET_IWANTE_WAIT_R_BCA);
-AnimFile data_ov066_0211ae74(ASSET_IWANTE_WAKE_UP_L_BCA);
-AnimFile data_ov066_0211ae7c(ASSET_IWANTE_WAKE_UP_R_BCA);
-TexSeqFile data_ov066_0211ae3c(ASSET_IWANTE_CLOSE_L_BTP);
-TexSeqFile data_ov066_0211aebc(ASSET_IWANTE_CLOSE_R_BTP);
-TexSeqFile data_ov066_0211ae2c(ASSET_IWANTE_OPEN_L_BTP);
-TexSeqFile data_ov066_0211ae9c(ASSET_IWANTE_OPEN_R_BTP);
-ClsnFile data_ov066_0211ae24(ASSET_IWANTE_KCL);
-ClsnFile data_ov066_0211aeac(ASSET_IWANTE_MOVE_L_KCL);
-ClsnFile data_ov066_0211ae14(ASSET_IWANTE_MOVE_R_KCL);
-ClsnFile data_ov066_0211ae1c(ASSET_IWANTE_WAIT_L_KCL);
-ClsnFile data_ov066_0211ae34(ASSET_IWANTE_WAIT_R_KCL);
+ModelFile gIwanteLhandModelFile(ASSET_IWANTE_LHAND_BMD);
+ModelFile gIwanteRhandModelFile(ASSET_IWANTE_RHAND_BMD);
+ModelFile gIwanteDummyModelFile(ASSET_IWANTE_DUMMY_BMD);
+AnimFile gIwanteDamageLAnimationFile(ASSET_IWANTE_DAMAGE_L_BCA);
+AnimFile gIwanteDamageRAnimationFile(ASSET_IWANTE_DAMAGE_R_BCA);
+AnimFile gIwanteDeadLAnimationFile(ASSET_IWANTE_DEAD_L_BCA);
+AnimFile gIwanteDeadRAnimationFile(ASSET_IWANTE_DEAD_R_BCA);
+AnimFile gIwanteWaitEndLAnimationFile(ASSET_IWANTE_WAIT_END_L_BCA);
+AnimFile gIwanteWaitEndRAnimationFile(ASSET_IWANTE_WAIT_END_R_BCA);
+AnimFile gIwanteWaitLAnimationFile(ASSET_IWANTE_WAIT_L_BCA);
+AnimFile gIwanteWaitRAnimationFile(ASSET_IWANTE_WAIT_R_BCA);
+AnimFile gIwanteWakeUpLAnimationFile(ASSET_IWANTE_WAKE_UP_L_BCA);
+AnimFile gIwanteWakeUpRAnimationFile(ASSET_IWANTE_WAKE_UP_R_BCA);
+TexSeqFile gIwanteCloseLTextureSequenceFile(ASSET_IWANTE_CLOSE_L_BTP);
+TexSeqFile gIwanteCloseRTextureSequenceFile(ASSET_IWANTE_CLOSE_R_BTP);
+TexSeqFile gIwanteOpenLTextureSequenceFile(ASSET_IWANTE_OPEN_L_BTP);
+TexSeqFile gIwanteOpenRTextureSequenceFile(ASSET_IWANTE_OPEN_R_BTP);
+ClsnFile gIwanteCollisionFile(ASSET_IWANTE_KCL);
+ClsnFile gIwanteMoveLCollisionFile(ASSET_IWANTE_MOVE_L_KCL);
+ClsnFile gIwanteMoveRCollisionFile(ASSET_IWANTE_MOVE_R_KCL);
+ClsnFile gIwanteWaitLCollisionFile(ASSET_IWANTE_WAIT_L_KCL);
+ClsnFile gIwanteWaitRCollisionFile(ASSET_IWANTE_WAIT_R_KCL);
 
 /* The 19 state descriptors, in copy order: { enter, run }. */
 EyerokState data_ov066_0211b09c = { data_ov066_0211ac50, data_ov066_0211ac48 };

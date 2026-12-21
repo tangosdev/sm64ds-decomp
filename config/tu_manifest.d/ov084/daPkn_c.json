@@ -364,7 +364,7 @@
       "evidence": "animation resource handle constructed with id 0x3d1 through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "address": "0x02130e0c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1534,7 +1534,7 @@
       "source": "0x0213080c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e0c"
@@ -2194,7 +2194,7 @@
       "source": "0x021302fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e0c"

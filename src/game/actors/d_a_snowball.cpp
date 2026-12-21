@@ -53,7 +53,7 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-extern ModelFile data_ov081_02128d90;
+extern ModelFile gSnowBallModelFile;
 extern daSnowball_StateRec data_ov081_02128eb4;
 
 /* local extern: no shared header declares these. */
@@ -219,7 +219,7 @@ void daSnowball_c::UpdateModelMatrix() {
  * ROM body never reads `this`, and as a method it receives one and ignores
  * it, which measured byte-free. */
 int daSnowball_c::CleanupResources() {
-    data_ov081_02128d90.Release();
+    gSnowBallModelFile.Release();
     return 1;
 }
 
@@ -275,7 +275,7 @@ int daSnowball_c::Behavior() {
  * collision of 0x14000 (20 units); and the two-entry state record installed.
  * Returns 0 if the model file could not be bound, else 1. */
 int daSnowball_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov081_02128d90);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gSnowBallModelFile);
     if (mModel.SetFile(file, 1, -1) == 0)
         return 0;
 

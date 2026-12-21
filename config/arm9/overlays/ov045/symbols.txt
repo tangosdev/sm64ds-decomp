@@ -154,12 +154,12 @@ _ZTS21daObjKm2_Fall_Block_c kind:data(any) addr:0x021130b8
 data_ov045_021130cc kind:data(any) addr:0x021130cc ambiguous
 g_profile_KM2_KUZURE kind:data(any) addr:0x021130d0 ambiguous
 _ZTV21daObjKm2_Fall_Block_c kind:data(any) addr:0x021130f4
-data_ov045_02113180 kind:bss addr:0x02113180
-data_ov045_02113188 kind:bss addr:0x02113188
+gKm2AgaruCollisionFile kind:bss addr:0x02113180
+gKm2AgaruModelFile kind:bss addr:0x02113188
 @407 kind:bss addr:0x02113190
 @406 kind:bss addr:0x0211319c
-data_ov045_021131a8 kind:bss addr:0x021131a8
-data_ov045_021131b0 kind:bss addr:0x021131b0
+gKm2AmiBouCollisionFile kind:bss addr:0x021131a8
+gKm2AmiBouModelFile kind:bss addr:0x021131b0
 @428 kind:bss addr:0x021131b8
 @427 kind:bss addr:0x021131c4
 PoleLift_ClsnFile kind:bss addr:0x021131d0
@@ -170,8 +170,8 @@ gKm2UkishimaCollisionFile kind:bss addr:0x021131f8
 gKm2UkishimaModelFile kind:bss addr:0x02113200
 @603 kind:bss addr:0x02113208
 @426 kind:bss addr:0x02113214
-data_ov045_02113220 kind:bss addr:0x02113220
-data_ov045_02113228 kind:bss addr:0x02113228
+gKm2GuraModelFile kind:bss addr:0x02113220
+gKm2GuraCollisionFile kind:bss addr:0x02113228
 @973 kind:bss addr:0x02113230
 @975 kind:bss addr:0x0211323c
 gKm2KuzureCollisionFile kind:bss addr:0x02113248

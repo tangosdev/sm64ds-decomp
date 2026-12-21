@@ -309,31 +309,31 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov090_02134480",
+      "symbol": "gMenboMove2AnimationFile",
       "address": "0x02134480",
       "size": "0x8",
       "evidence": "patrol anim resource handle constructed with file ID 0x3a1"
     },
     {
-      "symbol": "data_ov090_02134488",
+      "symbol": "gMenboMove1AnimationFile",
       "address": "0x02134488",
       "size": "0x8",
       "evidence": "water-chase anim resource handle constructed with file ID 0x3a0"
     },
     {
-      "symbol": "data_ov090_02134490",
+      "symbol": "gMenboWait1AnimationFile",
       "address": "0x02134490",
       "size": "0x8",
       "evidence": "water-rest anim resource handle constructed with file ID 0x3a2"
     },
     {
-      "symbol": "data_ov090_02134498",
+      "symbol": "gMenboWait2AnimationFile",
       "address": "0x02134498",
       "size": "0x8",
       "evidence": "idle anim resource handle constructed with file ID 0x3a3"
     },
     {
-      "symbol": "data_ov090_021344a0",
+      "symbol": "gMenboModelFile",
       "address": "0x021344a0",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 0x39f"
@@ -600,7 +600,7 @@
       "source": "0x02133e38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021344a0",
+      "symbol": "gMenboModelFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021344a0"
@@ -630,7 +630,7 @@
       "source": "0x02133e48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134488",
+      "symbol": "gMenboMove1AnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134488"
@@ -660,7 +660,7 @@
       "source": "0x02133e54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134480",
+      "symbol": "gMenboMove2AnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134480"
@@ -680,7 +680,7 @@
       "source": "0x02133e60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134490",
+      "symbol": "gMenboWait1AnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134490"
@@ -700,7 +700,7 @@
       "source": "0x02133e6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134498",
+      "symbol": "gMenboWait2AnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134498"

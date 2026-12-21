@@ -212,7 +212,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov060_0211b1c4",
+      "symbol": "gKoopaBombModelFile",
       "address": "0x0211b1c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -647,7 +647,7 @@
       "source": "0x0211a404",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b1c4",
+      "symbol": "gKoopaBombModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b1c4"

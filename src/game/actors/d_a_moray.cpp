@@ -57,10 +57,10 @@ enum {
     ACTOR_STAR = 178,
 };
 
-extern ModelFile data_ov016_02114d38; /* model, file 0x3b5 */
-extern AnimFile data_ov016_02114d20;  /* lunge anim, file 0x3b6 */
-extern AnimFile data_ov016_02114d30;  /* path-swim anim, file 0x3b7 */
-extern AnimFile data_ov016_02114d28;  /* den / swim-out anim, file 0x3b8 */
+extern ModelFile gMorayModelFile; /* model, file 0x3b5 */
+extern AnimFile gMoraySearchAnimationFile;  /* lunge anim, file 0x3b6 */
+extern AnimFile gMoraySwimAnimationFile;  /* path-swim anim, file 0x3b7 */
+extern AnimFile gMoraySwimStartAnimationFile;  /* den / swim-out anim, file 0x3b8 */
 
 /* State tables filled by __sinit_d_a_moray.cpp from the PMFs at 0x02114878.
  * 02114d7c retreat (daMoray_c::StateRetreatInit, then daMoray_c::StateRetreatMain),
@@ -303,7 +303,7 @@ int daMoray_c::StatePathSwimMain() {
 
 /* Path-swim init: the looping swim animation. */
 int daMoray_c::StatePathSwimInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d30.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }
 
@@ -341,7 +341,7 @@ int daMoray_c::StateLungeMain() {
 
 /* Lunge init: bite animation with flag bit 30, and the lunge sound. */
 int daMoray_c::StateLungeInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d20.filePtr, 8, 0x40000000, 0x1000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, 0x40000000, 0x1000,
                                  0);
     func_02012694(0xfa, &this->mCamSpacePos);
     return 1;
@@ -374,7 +374,7 @@ int daMoray_c::StateSwimOutMain() {
 int daMoray_c::StateSwimOutInit() {
     this->unk_400 = 0;
     func_02012694(0xfa, &this->mCamSpacePos);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d28.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }
 
@@ -475,7 +475,7 @@ int daMoray_c::StateDenWaitMain() {
 /* Den-wait init: the idle animation. */
 int daMoray_c::StateDenWaitInit() {
     this->unk_400 = 0;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d28.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }
 
@@ -565,10 +565,10 @@ void daMoray_c::UpdatePose() {
 
 s32 daMoray_c::CleanupResources()
 {
-    data_ov016_02114d38.Release();
-    data_ov016_02114d20.Release();
-    data_ov016_02114d30.Release();
-    data_ov016_02114d28.Release();
+    gMorayModelFile.Release();
+    gMoraySearchAnimationFile.Release();
+    gMoraySwimAnimationFile.Release();
+    gMoraySwimStartAnimationFile.Release();
     return 1;
 }
 
@@ -655,11 +655,11 @@ s32 daMoray_c::InitResources()
     void *file;
     dActor_c *spawned;
 
-    file = dExtSimpleModel_c::LoadFile(data_ov016_02114d38);
+    file = dExtSimpleModel_c::LoadFile(gMorayModelFile);
     mBlendAnmModel.SetFile((BMD_File *)file, 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov016_02114d20);
-    dExtFrameCtrl_c::LoadFile(data_ov016_02114d30);
-    dExtFrameCtrl_c::LoadFile(data_ov016_02114d28);
+    dExtFrameCtrl_c::LoadFile(gMoraySearchAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMoraySwimAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMoraySwimStartAnimationFile);
 
     mPathID = param1 & 0xff;
     mVariant = (param1 >> 8) & 15;
@@ -779,10 +779,10 @@ extern "C" u32 data_ov016_021148fc[3] = {0, 0, 0};
 /* Construction order is source order: the four file handles first, then the
  * five State rows in the order the initializer copies them. The registration
  * nodes and the PMF literals are compiler temporaries. */
-ModelFile data_ov016_02114d38(ASSET_MORAY_BMD);
-AnimFile data_ov016_02114d20(ASSET_MORAY_SEARCH_BCA);
-AnimFile data_ov016_02114d30(ASSET_MORAY_SWIM_BCA);
-AnimFile data_ov016_02114d28(ASSET_MORAY_SWIM_START_BCA);
+ModelFile gMorayModelFile(ASSET_MORAY_BMD);
+AnimFile gMoraySearchAnimationFile(ASSET_MORAY_SEARCH_BCA);
+AnimFile gMoraySwimAnimationFile(ASSET_MORAY_SWIM_BCA);
+AnimFile gMoraySwimStartAnimationFile(ASSET_MORAY_SWIM_START_BCA);
 
 daMoray_c::State data_ov016_02114d8c = {&daMoray_c::StateDenWaitInit, &daMoray_c::StateDenWaitMain};
 daMoray_c::State data_ov016_02114d9c = {&daMoray_c::StateLungeInit, &daMoray_c::StateLungeMain};

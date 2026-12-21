@@ -280,28 +280,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov065_0211d690",
+      "symbol": "gBasabasaFlyAnimationFile",
       "address": "0x0211d690",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x299; SharedFilePtr::LoadFile-style consumers take it by address in InitResources"
     },
     {
-      "symbol": "data_ov065_0211d698",
+      "symbol": "gBasabasaModelFile",
       "address": "0x0211d698",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x298 (flying body); consumed by InitResources/Render"
     },
     {
-      "symbol": "data_ov065_0211d6a0",
+      "symbol": "gBasabasaWaitAnimationFile",
       "address": "0x0211d6a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x29a"
     },
     {
-      "symbol": "data_ov065_0211d6a8",
+      "symbol": "gBasabasaWaitModelFile",
       "address": "0x0211d6a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -968,7 +968,7 @@
       "source": "0x0211c3dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d698",
+      "symbol": "gBasabasaModelFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d698"
@@ -998,7 +998,7 @@
       "source": "0x0211c3e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6a8",
+      "symbol": "gBasabasaWaitModelFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6a8"
@@ -1018,7 +1018,7 @@
       "source": "0x0211c3f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d690",
+      "symbol": "gBasabasaFlyAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d690"
@@ -1048,7 +1048,7 @@
       "source": "0x0211c404",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6a0",
+      "symbol": "gBasabasaWaitAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6a0"

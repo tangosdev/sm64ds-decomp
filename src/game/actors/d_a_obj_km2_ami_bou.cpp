@@ -31,8 +31,8 @@ enum {
     kOnScreenRange = 0x400000 /* 1024.0 */
 };
 
-extern ClsnFile data_ov045_021131a8;  /* KCL */
-extern ModelFile data_ov045_021131b0; /* BMD */
+extern ClsnFile gKm2AmiBouCollisionFile;  /* KCL */
+extern ModelFile gKm2AmiBouModelFile; /* BMD */
 extern CLPS_Block data_ov045_02112510;
 /* local extern: the shared arm9 sine table has no header. */
 
@@ -51,13 +51,13 @@ extern "C" SpawnInfo<daObjKm2_Ami_Bou_c> g_profile_KM2_AMI_BOU = {
     0};
 
 s32 daObjKm2_Ami_Bou_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov045_021131b0), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm2AmiBouModelFile), 1, -1);
     if (param1 != kUnsetParam)
         mPos.y -= kLoweredY;
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov045_021131a8);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gKm2AmiBouCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, kMeshScale, mAngle.y, data_ov045_02112510);
     mdCcAc_c.Init(this, kCylinderRadius, kCylinderHeight, kClsnFlags, 0);
     return 1;
@@ -84,12 +84,12 @@ s32 daObjKm2_Ami_Bou_c::Render() {
 
 s32 daObjKm2_Ami_Bou_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov045_021131b0.Release();
-    data_ov045_021131a8.Release();
+    gKm2AmiBouModelFile.Release();
+    gKm2AmiBouCollisionFile.Release();
     return 1;
 }
 
 /* Retail construction order; the compiler registers each destructor
  * beside its object. */
-ModelFile data_ov045_021131b0(ASSET_KM2_AMI_BOU_BMD);
-ClsnFile data_ov045_021131a8(ASSET_KM2_AMI_BOU_KCL);
+ModelFile gKm2AmiBouModelFile(ASSET_KM2_AMI_BOU_BMD);
+ClsnFile gKm2AmiBouCollisionFile(ASSET_KM2_AMI_BOU_KCL);

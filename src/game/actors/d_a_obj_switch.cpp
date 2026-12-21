@@ -41,10 +41,10 @@ extern signed char gCurrentSublevel;
 extern ModelFile data_ov002_0211092c;
 extern daObjSwitch_c::Resources data_ov002_021098e8[];
 extern daObjSwitch_c::StateEntry data_ov002_0210e00c[];
-extern ModelFile data_ov002_0210dfd4;
-extern ClsnFile data_ov002_0210dfc4;
-extern ModelFile data_ov002_0210dfcc;
-extern ClsnFile data_ov002_0210dfbc;
+extern ModelFile gObjBoxSwitchModelFile;
+extern ClsnFile gObjBoxSwitchCollisionFile;
+extern ModelFile gObjStarSwitchModelFile;
+extern ClsnFile gObjStarSwitchCollisionFile;
 // local extern: the actual free definition accepts a scalar scale. The
 // genuine member call changes InitResources under 2004/b56; see the
 // committed experiment.
@@ -433,10 +433,10 @@ int daObjSwitch_c::FindTargetStar() {
  * Their constructors and the destructor registrations make mwcc emit this TU's
  * static initializer; the five-entry state table adds the ten
  * pointer-to-member copies it performs afterwards. */
-ModelFile data_ov002_0210dfd4(ASSET_OBJ_BOX_SWITCH_BMD);
-ClsnFile data_ov002_0210dfc4(ASSET_OBJ_BOX_SWITCH_KCL);
-ModelFile data_ov002_0210dfcc(ASSET_OBJ_STAR_SWITCH_BMD);
-ClsnFile data_ov002_0210dfbc(ASSET_OBJ_STAR_SWITCH_KCL);
+ModelFile gObjBoxSwitchModelFile(ASSET_OBJ_BOX_SWITCH_BMD);
+ClsnFile gObjBoxSwitchCollisionFile(ASSET_OBJ_BOX_SWITCH_KCL);
+ModelFile gObjStarSwitchModelFile(ASSET_OBJ_STAR_SWITCH_BMD);
+ClsnFile gObjStarSwitchCollisionFile(ASSET_OBJ_STAR_SWITCH_KCL);
 
 daObjSwitch_c::StateEntry data_ov002_0210e00c[5] = {
     {&daObjSwitch_c::StateIdleInit, &daObjSwitch_c::StateIdleMain},

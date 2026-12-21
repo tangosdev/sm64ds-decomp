@@ -41,7 +41,7 @@
  *
  *
  * Notes:
- * - data_ov036_02114070 keeps its linker name (the BMD handle is
+ * - gRcHaneModelFile keeps its linker name (the BMD handle is
  *   constructed by this TU's static initializer, file 1702)
  * - g_profile_RC_HANE stays outside the licensed .text
  */
@@ -63,14 +63,14 @@ enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 
 /* Externs: the union of the legacy files', kept at their legacy spelling.
  *
- * data_ov036_02114070 is a real ModelFile in ov036 carrying no coined
+ * gRcHaneModelFile is a real ModelFile in ov036 carrying no coined
  * alias, so the address-true name stands.
  *
  * gScratchMtx (math/MtxStack.h) is the global scratch Matrix4x3 the
  * Matrix4x3_* helpers compose into; UpdateModelTransform below copies the
  * finished matrix out of it. */
 
-extern ModelFile data_ov036_02114070; /* the wing's BMD */
+extern ModelFile gRcHaneModelFile; /* the wing's BMD */
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -90,7 +90,7 @@ daObjRc_Hane_c *daObjRc_Hane_c_classInit() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov036_02114070);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gRcHaneModelFile);
     mModel.SetFile(file, 1, -1);
 
     /* Two independent bits of the spawn parameter: bit 0 mirrors the wing,
@@ -182,7 +182,7 @@ void daObjRc_Hane_c::UpdateModelTransform() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjRc_Hane_c::CleanupResources() {
-    data_ov036_02114070.Release();
+    gRcHaneModelFile.Release();
     return 1;
 }
 
@@ -205,7 +205,7 @@ s32 daObjRc_Hane_c::CleanupResources() {
  */
 
 /* File 1702. The compiler registers ModelFile::~ModelFile beside the object. */
-ModelFile data_ov036_02114070(ASSET_RC_HANE_BMD);
+ModelFile gRcHaneModelFile(ASSET_RC_HANE_BMD);
 
 extern "C" SpawnInfo<daObjRc_Hane_c> g_profile_RC_HANE = {
     daObjRc_Hane_c_classInit, 125, 255, 0x00000002, 0x00000000, 0x001f4000, 0x01f40000, 0x01f40000};

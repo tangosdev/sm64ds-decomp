@@ -19,8 +19,8 @@ enum d_a_obj_td_futa_AssetId { ASSET_TD_OBJ_FUTA_BMD = 0x06b5, ASSET_TD_OBJ_FUTA
 
 struct KCL_File;
 
-extern ClsnFile data_ov032_02113acc;
-extern ModelFile data_ov032_02113ad4;
+extern ClsnFile gTdObjFutaCollisionFile;
+extern ModelFile gTdObjFutaModelFile;
 extern CLPS_Block data_ov032_02112f98;
 
 /* Every instruction the cartridge has here falls out of the one `new`.
@@ -35,11 +35,11 @@ daObjTdFuta_c *daObjTdFuta_c_classInit() {
 }
 
 s32 daObjTdFuta_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov032_02113ad4), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gTdObjFutaModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov032_02113acc);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gTdObjFutaCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov032_02112f98);
 
     return Event::GetBit(0xe) == 0;
@@ -59,8 +59,8 @@ s32 daObjTdFuta_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov032_02113ad4.Release();
-    data_ov032_02113acc.Release();
+    gTdObjFutaModelFile.Release();
+    gTdObjFutaCollisionFile.Release();
     return 1;
 }
 
@@ -81,8 +81,8 @@ s32 daObjTdFuta_c::CleanupResources() {
 
 /* File-scope objects, in __sinit_d_a_obj_td_futa.cpp construction order:
  * the ModelFile, then the ClsnFile. */
-ModelFile data_ov032_02113ad4(ASSET_TD_OBJ_FUTA_BMD);
-ClsnFile data_ov032_02113acc(ASSET_TD_OBJ_FUTA_KCL);
+ModelFile gTdObjFutaModelFile(ASSET_TD_OBJ_FUTA_BMD);
+ClsnFile gTdObjFutaCollisionFile(ASSET_TD_OBJ_FUTA_KCL);
 
 extern "C" SpawnInfo<daObjTdFuta_c> g_profile_TD_FUTA = {
     daObjTdFuta_c_classInit, 106, 268, 0x00000006, 0x00064000, 0x000fa000, 0x00c80000, 0x00640000};

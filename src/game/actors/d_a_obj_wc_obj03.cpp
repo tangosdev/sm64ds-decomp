@@ -19,7 +19,7 @@
  * where the cartridge has it.
  *
  * What stays:
- * - data_ov029_02114270 is the ModelFile, defined here; symbols.txt
+ * - gWcObj03ModelFile is the ModelFile, defined here; symbols.txt
  *   has no recovered name, so it is not coined.
  * - Address-valued `&mAngle.y` in Behavior: a named increment CSEs the field
  *   address. The cartridge keeps r1 as &mAngle.y for both the halfword load
@@ -41,7 +41,7 @@ enum d_a_obj_wc_obj03_AssetId {
 /* This TU's file handle: the water-diamond model, file 0x6d0. InitResources
  * loads it, CleanupResources releases it. Defined at the end of this file so
  * the constructor does not enter .text. */
-extern ModelFile data_ov029_02114270;
+extern ModelFile gWcObj03ModelFile;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -72,7 +72,7 @@ daObjWc_Obj03_c *daObjWc_Obj03_c_classInit() {
 /* -------------------------------------------------------------------------- */
 int daObjWc_Obj03_c::InitResources()
 {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov029_02114270), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gWcObj03ModelFile), 1, -1);
     mCylinder.Init(this, 0x32000, 0x64000, 0x800002, 0);
     mWaterID = 0;
     mWaterParam = param1 & 1;
@@ -123,7 +123,7 @@ int daObjWc_Obj03_c::Render()
  * could declare itself nullary and still reproduce. */
 int daObjWc_Obj03_c::CleanupResources()
 {
-    data_ov029_02114270.Release();
+    gWcObj03ModelFile.Release();
     return 1;
 }
 
@@ -199,7 +199,7 @@ void daObjWc_Obj03_c::CheckClsnWithPlayer()
  * the actor heap through dActor_c's inline operator delete.
  */
 
-ModelFile data_ov029_02114270(ASSET_WC_OBJ03_BMD);
+ModelFile gWcObj03ModelFile(ASSET_WC_OBJ03_BMD);
 
 extern "C" SpawnInfo<daObjWc_Obj03_c> g_profile_WC_OBJ03 = {
     daObjWc_Obj03_c_classInit, 97, 273, 0x00000002, 0x00000000, 0x00040000, 0x01000000, 0x00000000};

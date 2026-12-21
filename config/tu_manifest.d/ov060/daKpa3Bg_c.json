@@ -223,140 +223,140 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov060_0211b01c",
+      "symbol": "gKb3FCollisionFile",
       "address": "0x0211b01c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x630; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b024",
+      "symbol": "gKb3JModelFile",
       "address": "0x0211b024",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x637; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b02c",
+      "symbol": "gKb3BCollisionFile",
       "address": "0x0211b02c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x628; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b034",
+      "symbol": "gKb3BModelFile",
       "address": "0x0211b034",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x627; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b03c",
+      "symbol": "gKb3DModelFile",
       "address": "0x0211b03c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x62b; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b044",
+      "symbol": "gKb3FModelFile",
       "address": "0x0211b044",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x62f; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b04c",
+      "symbol": "gKb3JCollisionFile",
       "address": "0x0211b04c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x638; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b054",
+      "symbol": "gKb3IModelFile",
       "address": "0x0211b054",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x635; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b05c",
+      "symbol": "gKb3CCollisionFile",
       "address": "0x0211b05c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x62a; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b064",
+      "symbol": "gKb3DCollisionFile",
       "address": "0x0211b064",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x62c; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b06c",
+      "symbol": "gKb3AModelFile",
       "address": "0x0211b06c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x625; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b074",
+      "symbol": "gKb3GCollisionFile",
       "address": "0x0211b074",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x632; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b07c",
+      "symbol": "gKb3ECollisionFile",
       "address": "0x0211b07c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x62e; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b084",
+      "symbol": "gKb3HCollisionFile",
       "address": "0x0211b084",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x634; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b08c",
+      "symbol": "gKb3ICollisionFile",
       "address": "0x0211b08c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x636; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b094",
+      "symbol": "gKb3GModelFile",
       "address": "0x0211b094",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x631; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b09c",
+      "symbol": "gKb3HModelFile",
       "address": "0x0211b09c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x633; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b0a4",
+      "symbol": "gKb3CModelFile",
       "address": "0x0211b0a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x629; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b0ac",
+      "symbol": "gKb3ACollisionFile",
       "address": "0x0211b0ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x626; the pointer tables at 0x02119514/0x0211953c index it"
     },
     {
-      "symbol": "data_ov060_0211b0b4",
+      "symbol": "gKb3EModelFile",
       "address": "0x0211b0b4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1271,7 +1271,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b06c",
+      "symbol": "gKb3AModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b06c"
     },
@@ -1281,7 +1281,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b034",
+      "symbol": "gKb3BModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b034"
     },
@@ -1291,7 +1291,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b0a4",
+      "symbol": "gKb3CModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b0a4"
     },
@@ -1301,7 +1301,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b03c",
+      "symbol": "gKb3DModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b03c"
     },
@@ -1311,7 +1311,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b0b4",
+      "symbol": "gKb3EModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b0b4"
     },
@@ -1321,7 +1321,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b044",
+      "symbol": "gKb3FModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b044"
     },
@@ -1331,7 +1331,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b094",
+      "symbol": "gKb3GModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b094"
     },
@@ -1341,7 +1341,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b09c",
+      "symbol": "gKb3HModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b09c"
     },
@@ -1351,7 +1351,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b054",
+      "symbol": "gKb3IModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b054"
     },
@@ -1361,7 +1361,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b024",
+      "symbol": "gKb3JModelFile",
       "target_module": "ov060",
       "target_address": "0x0211b024"
     },
@@ -1371,7 +1371,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b0ac",
+      "symbol": "gKb3ACollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b0ac"
     },
@@ -1381,7 +1381,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b02c",
+      "symbol": "gKb3BCollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b02c"
     },
@@ -1391,7 +1391,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b05c",
+      "symbol": "gKb3CCollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b05c"
     },
@@ -1401,7 +1401,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b064",
+      "symbol": "gKb3DCollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b064"
     },
@@ -1411,7 +1411,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b07c",
+      "symbol": "gKb3ECollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b07c"
     },
@@ -1421,7 +1421,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b01c",
+      "symbol": "gKb3FCollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b01c"
     },
@@ -1431,7 +1431,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b074",
+      "symbol": "gKb3GCollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b074"
     },
@@ -1441,7 +1441,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b084",
+      "symbol": "gKb3HCollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b084"
     },
@@ -1451,7 +1451,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b08c",
+      "symbol": "gKb3ICollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b08c"
     },
@@ -1461,7 +1461,7 @@
       "type": "R_ARM_ABS32",
       "kind": "load",
       "addend": 0,
-      "symbol": "data_ov060_0211b04c",
+      "symbol": "gKb3JCollisionFile",
       "target_module": "ov060",
       "target_address": "0x0211b04c"
     },
@@ -1870,7 +1870,7 @@
       "source": "0x0211a284",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b06c",
+      "symbol": "gKb3AModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b06c"
@@ -1900,7 +1900,7 @@
       "source": "0x0211a294",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b034",
+      "symbol": "gKb3BModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b034"
@@ -1920,7 +1920,7 @@
       "source": "0x0211a2a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b0a4",
+      "symbol": "gKb3CModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b0a4"
@@ -1940,7 +1940,7 @@
       "source": "0x0211a2ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b03c",
+      "symbol": "gKb3DModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b03c"
@@ -1960,7 +1960,7 @@
       "source": "0x0211a2b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b0b4",
+      "symbol": "gKb3EModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b0b4"
@@ -1980,7 +1980,7 @@
       "source": "0x0211a2c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b044",
+      "symbol": "gKb3FModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b044"
@@ -2000,7 +2000,7 @@
       "source": "0x0211a2d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b094",
+      "symbol": "gKb3GModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b094"
@@ -2020,7 +2020,7 @@
       "source": "0x0211a2dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b09c",
+      "symbol": "gKb3HModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b09c"
@@ -2040,7 +2040,7 @@
       "source": "0x0211a2e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b054",
+      "symbol": "gKb3IModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b054"
@@ -2060,7 +2060,7 @@
       "source": "0x0211a2f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b024",
+      "symbol": "gKb3JModelFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b024"
@@ -2080,7 +2080,7 @@
       "source": "0x0211a300",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b0ac",
+      "symbol": "gKb3ACollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b0ac"
@@ -2110,7 +2110,7 @@
       "source": "0x0211a310",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b02c",
+      "symbol": "gKb3BCollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b02c"
@@ -2130,7 +2130,7 @@
       "source": "0x0211a31c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b05c",
+      "symbol": "gKb3CCollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b05c"
@@ -2150,7 +2150,7 @@
       "source": "0x0211a328",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b064",
+      "symbol": "gKb3DCollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b064"
@@ -2170,7 +2170,7 @@
       "source": "0x0211a334",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b07c",
+      "symbol": "gKb3ECollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b07c"
@@ -2190,7 +2190,7 @@
       "source": "0x0211a340",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b01c",
+      "symbol": "gKb3FCollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b01c"
@@ -2210,7 +2210,7 @@
       "source": "0x0211a348",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b074",
+      "symbol": "gKb3GCollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b074"
@@ -2230,7 +2230,7 @@
       "source": "0x0211a354",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b084",
+      "symbol": "gKb3HCollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b084"
@@ -2250,7 +2250,7 @@
       "source": "0x0211a360",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b08c",
+      "symbol": "gKb3ICollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b08c"
@@ -2270,7 +2270,7 @@
       "source": "0x0211a36c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov060_0211b04c",
+      "symbol": "gKb3JCollisionFile",
       "addend": 0,
       "target_module": "ov060",
       "target_address": "0x0211b04c"

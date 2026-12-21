@@ -348,14 +348,14 @@
       "evidence": "model resource handle constructed with file ID 0x295"
     },
     {
-      "symbol": "data_ov032_02113a48",
+      "symbol": "gBakubakuAttackAnimationFile",
       "address": "0x02113a48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bite animation handle constructed with file ID 0x296"
     },
     {
-      "symbol": "data_ov032_02113a50",
+      "symbol": "gBakubakuSwimAnimationFile",
       "address": "0x02113a50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -618,7 +618,7 @@
       "source": "0x02112d64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov032_02113a50",
+      "symbol": "gBakubakuSwimAnimationFile",
       "addend": 0,
       "target_module": "ov032",
       "target_address": "0x02113a50"
@@ -648,7 +648,7 @@
       "source": "0x02112d74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov032_02113a48",
+      "symbol": "gBakubakuAttackAnimationFile",
       "addend": 0,
       "target_module": "ov032",
       "target_address": "0x02113a48"

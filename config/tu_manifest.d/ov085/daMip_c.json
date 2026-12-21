@@ -319,28 +319,28 @@
       "evidence": "glowing-rabbit count initialized by SaveData::NumGlowingRabbitsFound; InitResources seeds the state from it and StateCaughtMain compares it against 8"
     },
     {
-      "symbol": "data_ov085_021305b0",
+      "symbol": "gMipRunEdAnimationFile",
       "address": "0x021305b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x3a7; InitResources sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305b8",
+      "symbol": "gMipHoldAnimationFile",
       "address": "0x021305b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x3a5; InitResources sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305c0",
+      "symbol": "gMipWaitAnimationFile",
       "address": "0x021305c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x3a9; InitResources sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305c8",
+      "symbol": "gMipRunStAnimationFile",
       "address": "0x021305c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -354,14 +354,14 @@
       "evidence": "animation file handle constructed with file ID 0x3a6; StateFleeInit sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305d8",
+      "symbol": "gMipKeyModelFile",
       "address": "0x021305d8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x452; InitResources loads it with dExtSimpleModel_c::LoadFile and CleanupResources releases it; daObj_Mip_Key_c shares this handle"
     },
     {
-      "symbol": "data_ov085_021305e0",
+      "symbol": "gMipModelFile",
       "address": "0x021305e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -851,7 +851,7 @@
       "source": "0x0212f8e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305d8",
+      "symbol": "gMipKeyModelFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305d8"
@@ -881,7 +881,7 @@
       "source": "0x0212f8f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305e0",
+      "symbol": "gMipModelFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305e0"
@@ -901,7 +901,7 @@
       "source": "0x0212f8f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305b8",
+      "symbol": "gMipHoldAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305b8"
@@ -951,7 +951,7 @@
       "source": "0x0212f914",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305b0",
+      "symbol": "gMipRunEdAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305b0"
@@ -971,7 +971,7 @@
       "source": "0x0212f920",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305c8",
+      "symbol": "gMipRunStAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305c8"
@@ -991,7 +991,7 @@
       "source": "0x0212f928",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305c0",
+      "symbol": "gMipWaitAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305c0"
@@ -1742,17 +1742,17 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov085_0212aaa4 and the one that held func_ov085_0212b8dc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ApproachAngle' differs between the legacy file that used to hold func_ov085_0212a904 and the one that held func_ov085_0212b8dc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov085_0212aaa4 and the one that held func_ov085_0212bc14; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021305c0' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held func_ov085_0212bc14; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMipWaitAnimationFile' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held func_ov085_0212bc14; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzDist' differs between the legacy file that used to hold func_ov085_0212b8dc and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold func_ov085_0212a904 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Matrix4x3_FromTranslation' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021305c0' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c16CleanupResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMipWaitAnimationFile' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c16CleanupResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212c150; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2f8' differs between the legacy file that used to hold _ZN7daMip_c6RenderEv and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_02092120' differs between the legacy file that used to hold _ZN7daMip_c6RenderEv and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021305c0' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMipWaitAnimationFile' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021306dc' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7Message11PrepareTalkEv' differs between the legacy file that used to hold func_ov085_0212ae08 and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",

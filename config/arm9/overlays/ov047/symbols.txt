@@ -116,8 +116,8 @@ gKm3KurumajikuCollisionFile kind:bss addr:0x021125e0
 gKm3KurumajikuModelFile kind:bss addr:0x021125e8
 @977 kind:bss addr:0x021125f0
 @980 kind:bss addr:0x021125fc
-data_ov047_02112608 kind:bss addr:0x02112608
-data_ov047_02112610 kind:bss addr:0x02112610
+gKm3KaitendaiCollisionFile kind:bss addr:0x02112608
+gKm3KaitendaiModelFile kind:bss addr:0x02112610
 @955 kind:bss addr:0x02112618
 @957 kind:bss addr:0x02112624
 gKm3KurumaCollisionFile kind:bss addr:0x02112630

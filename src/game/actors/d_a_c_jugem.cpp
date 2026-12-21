@@ -106,9 +106,9 @@ extern u8             data_0209d6bc;
 extern u8 gShowTouchScreenArrows;
 extern s8 gCurrentSublevel;
 
-extern ModelFile data_ov085_0213074c;         /* model file */
-extern AnimFile data_ov085_02130744;          /* animation file */
-extern TexSeqFile data_ov085_0213073c;        /* texture sequence file */
+extern ModelFile gCJugemModelFile;         /* model file */
+extern AnimFile gCJugemWaitAnimationFile;          /* animation file */
+extern TexSeqFile gCJugemWaitCTextureSequenceFile;        /* texture sequence file */
 extern JugemVec3        data_ov085_02130840;  /* home position */
 extern JugemVec3        data_ov085_0213084c;  /* approach target */
 
@@ -796,9 +796,9 @@ void daC_Jugem_c::UpdateShadowPlayer()
 
 int daC_Jugem_c::CleanupResources()
 {
-    data_ov085_0213074c.Release();
-    data_ov085_02130744.Release();
-    data_ov085_0213073c.Release();
+    gCJugemModelFile.Release();
+    gCJugemWaitAnimationFile.Release();
+    gCJugemWaitCTextureSequenceFile.Release();
     return 1;
 }
 
@@ -841,16 +841,16 @@ int daC_Jugem_c::Behavior()
 
 int daC_Jugem_c::InitResources()
 {
-    BMD_File *bmd = dExtSimpleModel_c::LoadFile(data_ov085_0213074c);
+    BMD_File *bmd = dExtSimpleModel_c::LoadFile(gCJugemModelFile);
     mAnmModel1.SetFile(bmd, 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov085_02130744);
-    dExtAnmTexPat_c::LoadFile(data_ov085_0213073c);
+    dExtFrameCtrl_c::LoadFile(gCJugemWaitAnimationFile);
+    dExtAnmTexPat_c::LoadFile(gCJugemWaitCTextureSequenceFile);
     mShadowModel1.InitCylinder();
     mShadowModel2.InitCylinder();
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov085_0213074c.filePtr,
-                             *(BTP_File *)data_ov085_0213073c.filePtr);
-    mAnmModel1.SetAnim((BCA_File *)data_ov085_02130744.filePtr, 0, 0x1000, 0);
-    mTextureSequence.SetFile(*(BTP_File *)data_ov085_0213073c.filePtr, 0, 0x1000, 0);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gCJugemModelFile.filePtr,
+                             *(BTP_File *)gCJugemWaitCTextureSequenceFile.filePtr);
+    mAnmModel1.SetAnim((BCA_File *)gCJugemWaitAnimationFile.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gCJugemWaitCTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mAnmModel1.speed = 0x1000;
     mVariant = param1 & 0xff;
     if (mVariant == 0xff)
@@ -893,9 +893,9 @@ extern "C" SpawnInfo<daC_Jugem_c> g_profile_C_JUGEM = {
  * texture-sequence handle (file 0x2d9), the eleven state pairs copied from
  * the ROM PMF constants, then the two carry-offset vectors (first plain,
  * the second volatile). */
-ModelFile data_ov085_0213074c(ASSET_C_JUGEM_BMD);
-AnimFile data_ov085_02130744(ASSET_C_JUGEM_WAIT_BCA);
-TexSeqFile data_ov085_0213073c(ASSET_C_JUGEM_WAIT_C_BTP);
+ModelFile gCJugemModelFile(ASSET_C_JUGEM_BMD);
+AnimFile gCJugemWaitAnimationFile(ASSET_C_JUGEM_WAIT_BCA);
+TexSeqFile gCJugemWaitCTextureSequenceFile(ASSET_C_JUGEM_WAIT_C_BTP);
 daC_Jugem_c::StateFn data_ov085_021307d0[2] = {data_ov085_0213025c, data_ov085_021302d4};
 daC_Jugem_c::StateFn data_ov085_021307e0[2] = {data_ov085_021302bc, data_ov085_0213026c};
 daC_Jugem_c::StateFn data_ov085_02130800[2] = {data_ov085_02130254, data_ov085_021302dc};

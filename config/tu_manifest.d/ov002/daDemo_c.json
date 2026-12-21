@@ -1110,25 +1110,25 @@
       "symbol": "data_ov002_0210b600",
       "address": "0x0210b600",
       "size": "0x4",
-      "evidence": "one-entry BTP file list for param1 0x13, {&data_ov002_02110b10}"
+      "evidence": "one-entry BTP file list for param1 0x13, {&gPeachOpWinkTextureSequenceFile}"
     },
     {
       "symbol": "data_ov002_0210b604",
       "address": "0x0210b604",
       "size": "0x4",
-      "evidence": "one-entry BCA file list for param1 0x1a..0x2d, {data_ov009_02113c28}"
+      "evidence": "one-entry BCA file list for param1 0x1a..0x2d, {gBirdFlyAnimationFile}"
     },
     {
       "symbol": "data_ov002_0210b608",
       "address": "0x0210b608",
       "size": "0x4",
-      "evidence": "one-entry BTP file list for param1 0x12, {&data_ov085_0213073c}"
+      "evidence": "one-entry BTP file list for param1 0x12, {&gCJugemWaitCTextureSequenceFile}"
     },
     {
       "symbol": "data_ov002_0210b60c",
       "address": "0x0210b60c",
       "size": "0x4",
-      "evidence": "one-entry BCA file list for param1 0x12, {&data_ov085_02130744}"
+      "evidence": "one-entry BCA file list for param1 0x12, {&gCJugemWaitAnimationFile}"
     },
     {
       "symbol": "data_ov002_0210b610",
@@ -1856,203 +1856,203 @@
       "evidence": "guard word of func_ov002_020f6c60's function-local static sLookTarget; the function tests and sets bit 0 exactly as retail"
     },
     {
-      "symbol": "data_ov002_02110b10",
+      "symbol": "gPeachOpWinkTextureSequenceFile",
       "address": "0x02110b10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b18",
+      "symbol": "gPeachWalkTextureSequenceFile",
       "address": "0x02110b18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b20",
+      "symbol": "gPeachEdStepUpTextureSequenceFile",
       "address": "0x02110b20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b28",
+      "symbol": "gPeachEdWaitAnimationFile",
       "address": "0x02110b28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b30",
+      "symbol": "gPeachEdStepUpAnimationFile",
       "address": "0x02110b30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b38",
+      "symbol": "gPeachEdNoticeMarioTextureSequenceFile",
       "address": "0x02110b38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b40",
+      "symbol": "gPeachEdTurnTextureSequenceFile",
       "address": "0x02110b40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b48",
+      "symbol": "gPeachEdLookupToWaitAnimationFile",
       "address": "0x02110b48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b50",
+      "symbol": "gPeachLetterUSModelFile",
       "address": "0x02110b50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "8-byte file handle constructed by the static initializer"
     },
     {
-      "symbol": "data_ov002_02110b58",
+      "symbol": "gPeachEdWaitTextureSequenceFile",
       "address": "0x02110b58",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b60",
+      "symbol": "gPeachEdEnterWaitTextureSequenceFile",
       "address": "0x02110b60",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b68",
+      "symbol": "gPeachEdNoticeMarioAnimationFile",
       "address": "0x02110b68",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b70",
+      "symbol": "gObjDokanModelFile",
       "address": "0x02110b70",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "8-byte file handle constructed by the static initializer"
     },
     {
-      "symbol": "data_ov002_02110b78",
+      "symbol": "gObjKumoModelFile",
       "address": "0x02110b78",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "8-byte file handle constructed by the static initializer"
     },
     {
-      "symbol": "data_ov002_02110b80",
+      "symbol": "gPeachEdLookupToWaitTextureSequenceFile",
       "address": "0x02110b80",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b88",
+      "symbol": "gPeachEdLookAboutTextureSequenceFile",
       "address": "0x02110b88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b90",
+      "symbol": "gPeachEdLandingTextureSequenceFile",
       "address": "0x02110b90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110b98",
+      "symbol": "gPeachHighModelFile",
       "address": "0x02110b98",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "8-byte file handle constructed by the static initializer"
     },
     {
-      "symbol": "data_ov002_02110ba0",
+      "symbol": "gPeachEdNoticeYoshiAnimationFile",
       "address": "0x02110ba0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110ba8",
+      "symbol": "gPeachEdNoticeYoshiTextureSequenceFile",
       "address": "0x02110ba8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bb0",
+      "symbol": "gPeachEdLookupAnimationFile",
       "address": "0x02110bb0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bb8",
+      "symbol": "gPeachEdWaveTextureSequenceFile",
       "address": "0x02110bb8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bc0",
+      "symbol": "gPeachEdLookupTextureSequenceFile",
       "address": "0x02110bc0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bc8",
+      "symbol": "gPeachWaitTextureSequenceFile",
       "address": "0x02110bc8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bd0",
+      "symbol": "gPeachEdLandingAnimationFile",
       "address": "0x02110bd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bd8",
+      "symbol": "gPeachEdWaveAnimationFile",
       "address": "0x02110bd8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110be0",
+      "symbol": "gPeachEdKissTextureSequenceFile",
       "address": "0x02110be0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110be8",
+      "symbol": "gPeachEdKissAnimationFile",
       "address": "0x02110be8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bf0",
+      "symbol": "gPeachEdLookAboutAnimationFile",
       "address": "0x02110bf0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -2066,28 +2066,28 @@
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110c00",
+      "symbol": "gPeachEdWalkAnimationFile",
       "address": "0x02110c00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110c08",
+      "symbol": "gPeachEdTurnAnimationFile",
       "address": "0x02110c08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110c10",
+      "symbol": "gPeachEdEnterWaitAnimationFile",
       "address": "0x02110c10",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110c18",
+      "symbol": "gPeachLowModelFile",
       "address": "0x02110c18",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -5930,7 +5930,7 @@
       "source": "0x02107cc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b50",
+      "symbol": "gPeachLetterUSModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b50"
@@ -5960,7 +5960,7 @@
       "source": "0x02107cd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b98",
+      "symbol": "gPeachHighModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b98"
@@ -5980,7 +5980,7 @@
       "source": "0x02107ce4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110c18",
+      "symbol": "gPeachLowModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110c18"
@@ -6030,7 +6030,7 @@
       "source": "0x02107cfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110c10",
+      "symbol": "gPeachEdEnterWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110c10"
@@ -6050,7 +6050,7 @@
       "source": "0x02107d08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bd0",
+      "symbol": "gPeachEdLandingAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bd0"
@@ -6070,7 +6070,7 @@
       "source": "0x02107d14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b28",
+      "symbol": "gPeachEdWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b28"
@@ -6090,7 +6090,7 @@
       "source": "0x02107d20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bf0",
+      "symbol": "gPeachEdLookAboutAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bf0"
@@ -6110,7 +6110,7 @@
       "source": "0x02107d28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b68",
+      "symbol": "gPeachEdNoticeMarioAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b68"
@@ -6130,7 +6130,7 @@
       "source": "0x02107d34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110ba0",
+      "symbol": "gPeachEdNoticeYoshiAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110ba0"
@@ -6150,7 +6150,7 @@
       "source": "0x02107d3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bb0",
+      "symbol": "gPeachEdLookupAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bb0"
@@ -6170,7 +6170,7 @@
       "source": "0x02107d44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b48",
+      "symbol": "gPeachEdLookupToWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b48"
@@ -6190,7 +6190,7 @@
       "source": "0x02107d50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b30",
+      "symbol": "gPeachEdStepUpAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b30"
@@ -6210,7 +6210,7 @@
       "source": "0x02107d5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110be8",
+      "symbol": "gPeachEdKissAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110be8"
@@ -6230,7 +6230,7 @@
       "source": "0x02107d64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110c08",
+      "symbol": "gPeachEdTurnAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110c08"
@@ -6250,7 +6250,7 @@
       "source": "0x02107d6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110c00",
+      "symbol": "gPeachEdWalkAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110c00"
@@ -6270,7 +6270,7 @@
       "source": "0x02107d74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bd8",
+      "symbol": "gPeachEdWaveAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bd8"
@@ -6290,7 +6290,7 @@
       "source": "0x02107d80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b60",
+      "symbol": "gPeachEdEnterWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b60"
@@ -6320,7 +6320,7 @@
       "source": "0x02107d90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110be0",
+      "symbol": "gPeachEdKissTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110be0"
@@ -6340,7 +6340,7 @@
       "source": "0x02107d9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b90",
+      "symbol": "gPeachEdLandingTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b90"
@@ -6360,7 +6360,7 @@
       "source": "0x02107da8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bc0",
+      "symbol": "gPeachEdLookupTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bc0"
@@ -6380,7 +6380,7 @@
       "source": "0x02107db4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b80",
+      "symbol": "gPeachEdLookupToWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b80"
@@ -6400,7 +6400,7 @@
       "source": "0x02107dc0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b88",
+      "symbol": "gPeachEdLookAboutTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b88"
@@ -6420,7 +6420,7 @@
       "source": "0x02107dcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b38",
+      "symbol": "gPeachEdNoticeMarioTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b38"
@@ -6440,7 +6440,7 @@
       "source": "0x02107dd8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110ba8",
+      "symbol": "gPeachEdNoticeYoshiTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110ba8"
@@ -6460,7 +6460,7 @@
       "source": "0x02107de4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b20",
+      "symbol": "gPeachEdStepUpTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b20"
@@ -6480,7 +6480,7 @@
       "source": "0x02107df0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b40",
+      "symbol": "gPeachEdTurnTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b40"
@@ -6500,7 +6500,7 @@
       "source": "0x02107dfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b58",
+      "symbol": "gPeachEdWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b58"
@@ -6520,7 +6520,7 @@
       "source": "0x02107e08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bb8",
+      "symbol": "gPeachEdWaveTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bb8"
@@ -6540,7 +6540,7 @@
       "source": "0x02107e14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b10",
+      "symbol": "gPeachOpWinkTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b10"
@@ -6560,7 +6560,7 @@
       "source": "0x02107e20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bc8",
+      "symbol": "gPeachWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bc8"
@@ -6580,7 +6580,7 @@
       "source": "0x02107e28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b18",
+      "symbol": "gPeachWalkTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b18"
@@ -6600,7 +6600,7 @@
       "source": "0x02107e34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b70",
+      "symbol": "gObjDokanModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b70"
@@ -6620,7 +6620,7 @@
       "source": "0x02107e40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b78",
+      "symbol": "gObjKumoModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b78"
@@ -7440,7 +7440,7 @@
       "source": "0x0210b600",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110b10",
+      "symbol": "gPeachOpWinkTextureSequenceFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110b10"
@@ -7450,7 +7450,7 @@
       "source": "0x0210b604",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113c28",
+      "symbol": "gBirdFlyAnimationFile",
       "addend": 0,
       "target_module": "overlays(9,14,15,16,18,20,21,22,26,27,29,36)",
       "target_address": "0x02113c28"
@@ -7460,7 +7460,7 @@
       "source": "0x0210b608",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213073c",
+      "symbol": "gCJugemWaitCTextureSequenceFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213073c"
@@ -7470,7 +7470,7 @@
       "source": "0x0210b60c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130744",
+      "symbol": "gCJugemWaitAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130744"

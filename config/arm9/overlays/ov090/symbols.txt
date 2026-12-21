@@ -107,11 +107,11 @@ _ZTS9daShark_c kind:data(any) addr:0x021343b0
 _ZTI9daShark_c kind:data(any) addr:0x021343bc
 g_profile_SHARK kind:data(any) addr:0x021343c8 ambiguous
 _ZTV9daShark_c kind:data(any) addr:0x021343ec
-data_ov090_02134480 kind:bss addr:0x02134480
-data_ov090_02134488 kind:bss addr:0x02134488
-data_ov090_02134490 kind:bss addr:0x02134490
-data_ov090_02134498 kind:bss addr:0x02134498
-data_ov090_021344a0 kind:bss addr:0x021344a0
+gMenboMove2AnimationFile kind:bss addr:0x02134480
+gMenboMove1AnimationFile kind:bss addr:0x02134488
+gMenboWait1AnimationFile kind:bss addr:0x02134490
+gMenboWait2AnimationFile kind:bss addr:0x02134498
+gMenboModelFile kind:bss addr:0x021344a0
 @1139 kind:bss addr:0x021344a8
 @1141 kind:bss addr:0x021344b4
 @1137 kind:bss addr:0x021344c0
@@ -126,14 +126,14 @@ data_ov090_0213452c kind:bss addr:0x0213452c
 @766 kind:bss addr:0x02134534
 @767 kind:bss addr:0x02134540
 data_ov090_0213454c kind:bss addr:0x0213454c
-data_ov090_0213455c kind:bss addr:0x0213455c
-data_ov090_02134564 kind:bss addr:0x02134564
+gPukupukuSwimAnimationFile kind:bss addr:0x0213455c
+gPukupukuModelFile kind:bss addr:0x02134564
 @620 kind:bss addr:0x0213456c
 @737 kind:bss addr:0x02134578
 data_ov090_02134584 kind:bss addr:0x02134584
 data_ov090_02134594 kind:bss addr:0x02134594
-data_ov090_021345a4 kind:bss addr:0x021345a4
-data_ov090_021345ac kind:bss addr:0x021345ac
+gHojiroModelFile kind:bss addr:0x021345a4
+gHojiroSwimAnimationFile kind:bss addr:0x021345ac
 @720 kind:bss addr:0x021345b4
 @722 kind:bss addr:0x021345c0
 data_ov090_021345cc kind:bss addr:0x021345cc

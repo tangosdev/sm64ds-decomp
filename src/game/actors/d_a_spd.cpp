@@ -79,7 +79,7 @@ void func_02012694(unsigned int id, const Vector3 *pos);
  * copies the pointers from .data. InitResources feeds the model to
  * dExtSimpleModel_c::LoadFile and the animation to dExtFrameCtrl_c::LoadFile.
  * ------------------------------------------------------------------------ */
-ModelFile data_ov071_02122f80(ASSET_SPIDER_BMD);          /* model */
+ModelFile gSpiderModelFile(ASSET_SPIDER_BMD);          /* model */
 AnimFile gSpiderWalkAnimationFile(ASSET_SPIDER_WALK_BCA); /* anim  */
 
 /* The member pointers the initializer copies into the table
@@ -116,7 +116,7 @@ void daSpd_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 int daSpd_c::InitResources() {
-    BMD_File *mf = dExtSimpleModel_c::LoadFile(data_ov071_02122f80);
+    BMD_File *mf = dExtSimpleModel_c::LoadFile(gSpiderModelFile);
     mAnmModel.SetFile(mf, 1, -1);
     dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
     if (mShadowModel.InitCylinder() == 0)
@@ -179,7 +179,7 @@ void daSpd_c::OnPendingDestroy() {}
 /* Releases the two shared files. Never touches `this`. */
 
 int daSpd_c::CleanupResources() {
-    data_ov071_02122f80.Release();
+    gSpiderModelFile.Release();
     gSpiderWalkAnimationFile.Release();
     return 1;
 }

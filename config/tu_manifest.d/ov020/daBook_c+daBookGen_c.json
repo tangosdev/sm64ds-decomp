@@ -352,28 +352,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov020_02114aa0",
+      "symbol": "gBookModelFile",
       "address": "0x02114aa0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x2c8"
     },
     {
-      "symbol": "data_ov020_02114aa8",
+      "symbol": "gBookAttackAnimationFile",
       "address": "0x02114aa8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x2c9"
     },
     {
-      "symbol": "data_ov020_02114ab0",
+      "symbol": "gBookAttackLoopAnimationFile",
       "address": "0x02114ab0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x2ca"
     },
     {
-      "symbol": "data_ov020_02114ab8",
+      "symbol": "gNomBookModelFile",
       "address": "0x02114ab8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -532,7 +532,7 @@
       "source": "0x021136f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov020_02114aa0",
+      "symbol": "gBookModelFile",
       "addend": 0,
       "target_module": "ov020",
       "target_address": "0x02114aa0"
@@ -562,7 +562,7 @@
       "source": "0x02113704",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov020_02114ab8",
+      "symbol": "gNomBookModelFile",
       "addend": 0,
       "target_module": "ov020",
       "target_address": "0x02114ab8"
@@ -582,7 +582,7 @@
       "source": "0x02113710",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov020_02114aa8",
+      "symbol": "gBookAttackAnimationFile",
       "addend": 0,
       "target_module": "ov020",
       "target_address": "0x02114aa8"
@@ -612,7 +612,7 @@
       "source": "0x02113720",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov020_02114ab0",
+      "symbol": "gBookAttackLoopAnimationFile",
       "addend": 0,
       "target_module": "ov020",
       "target_address": "0x02114ab0"
@@ -1400,10 +1400,10 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold func_ov020_02111fc4 and the one that held _ZN11daBookGen_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope extern \"C\" s16 Vec3_HorzAngle(const Vector3 *, const Vector3 *) survives and both callers use it. Verified: 31/31 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c14GetSubtractionEss' differs between the legacy file that used to hold func_ov020_02111fc4 and the one that held _ZN11daBookGen_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: no extern survives; both callers use the member dActor_c::GetSubtraction from dActor_c.h. Verified: 31/31 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold func_ov020_02111340 and the one that held _ZN11daBookGen_c8BehaviorEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov020_02114aa0' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int data_ov020_02114aa0[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov020_02114ab8' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int data_ov020_02114ab8[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov020_02114aa8' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int data_ov020_02114aa8[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov020_02114ab0' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int data_ov020_02114ab0[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gBookModelFile' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int gBookModelFile[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gNomBookModelFile' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int gNomBookModelFile[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gBookAttackAnimationFile' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int gBookAttackAnimationFile[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gBookAttackLoopAnimationFile' differs between the legacy file that used to hold _ZN8daBook_c16CleanupResourcesEv and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration (extern int gBookAttackLoopAnimationFile[]) survives; SharedFilePtr's layout is not recovered, so the [1] file-pointer reads need the array view and the Release/LoadFile sites cast to SharedFilePtr. Verified: 31/31 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN17dExtSimpleModel_c8LoadFileER13SharedFilePtr' differs between the legacy file that used to hold _ZN8daBook_c13InitResourcesEv and the one that held _ZN11daBookGen_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no extern survives; both InitResources call the static member dExtSimpleModel_c::LoadFile from dExtSimpleModel_c.h. Verified: 31/31 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'LoadBlueCoinModel' differs between the legacy file that used to hold _ZN8daBook_c13InitResourcesEv and the one that held _ZN11daBookGen_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope extern \"C\" void LoadBlueCoinModel(void *) survives and both InitResources pass this. Verified: 31/31 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'dActor_c') differs between the legacy file that used to hold func_ov020_02111fc4 and the one that held _ZN8daBook_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no local dActor_c declaration survives; the real class comes from dActor_c.h through daBook_c.h. Verified: 31/31 MATCH.",

@@ -164,8 +164,8 @@ data_ov027_02113b7c kind:data(any) addr:0x02113b7c ambiguous
 data_ov027_02113b80 kind:data(any) addr:0x02113b80 ambiguous
 data_ov027_02113b90 kind:data(any) addr:0x02113b90 ambiguous
 data_ov027_02113bcc kind:data(any) addr:0x02113bcc
-data_ov027_02113be0 kind:bss addr:0x02113be0
-data_ov027_02113be8 kind:bss addr:0x02113be8
+gSlIceBrockCollisionFile kind:bss addr:0x02113be0
+gSlIceBrockModelFile kind:bss addr:0x02113be8
 @672 kind:bss addr:0x02113bf0
 @671 kind:bss addr:0x02113bfc
 gIceDonketuHitAnimationFile kind:bss addr:0x02113c08
@@ -178,11 +178,11 @@ gIceDonketuWalkAnimationFile kind:bss addr:0x02113c28
 @73 kind:bss addr:0x02113c48
 @598 kind:bss addr:0x02113c54
 @74 kind:bss addr:0x02113c60
-data_ov027_02113c6c kind:bss addr:0x02113c6c
-data_ov027_02113c74 kind:bss addr:0x02113c74
+gPenguinCollisionFile kind:bss addr:0x02113c6c
+gPenguinWalk2AnimationFile kind:bss addr:0x02113c74
 data_ov027_02113c7c kind:bss addr:0x02113c7c
 data_ov027_02113c84 kind:bss addr:0x02113c84
-data_ov027_02113c8c kind:bss addr:0x02113c8c
+gPenguinBackAnimationFile kind:bss addr:0x02113c8c
 data_ov027_02113c94 kind:bss addr:0x02113c94
 @760 kind:bss addr:0x02113c9c
 @741 kind:bss addr:0x02113ca8

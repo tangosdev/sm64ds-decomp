@@ -284,28 +284,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_0210dfbc",
+      "symbol": "gObjStarSwitchCollisionFile",
       "address": "0x0210dfbc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x490 (Resources[1].collision)"
     },
     {
-      "symbol": "data_ov002_0210dfc4",
+      "symbol": "gObjBoxSwitchCollisionFile",
       "address": "0x0210dfc4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x45d (Resources[0].collision)"
     },
     {
-      "symbol": "data_ov002_0210dfcc",
+      "symbol": "gObjStarSwitchModelFile",
       "address": "0x0210dfcc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x48f (Resources[1].model)"
     },
     {
-      "symbol": "data_ov002_0210dfd4",
+      "symbol": "gObjBoxSwitchModelFile",
       "address": "0x0210dfd4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -973,7 +973,7 @@
       "source": "0x021016d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dfd4",
+      "symbol": "gObjBoxSwitchModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dfd4"
@@ -1003,7 +1003,7 @@
       "source": "0x021016e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dfc4",
+      "symbol": "gObjBoxSwitchCollisionFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dfc4"
@@ -1033,7 +1033,7 @@
       "source": "0x021016f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dfcc",
+      "symbol": "gObjStarSwitchModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dfcc"
@@ -1053,7 +1053,7 @@
       "source": "0x02101704",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dfbc",
+      "symbol": "gObjStarSwitchCollisionFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dfbc"

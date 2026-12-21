@@ -42,8 +42,8 @@ extern unsigned char gCurrentStarId;
 
 extern CLPS_Block data_ov002_0210d7f4;
 
-extern ModelFile data_ov002_0210e12c; /* the BMD model */
-extern ClsnFile data_ov002_0210e124;  /* the KCL collision mesh */
+extern ModelFile gCannonShutterModelFile; /* the BMD model */
+extern ClsnFile gCannonShutterCollisionFile;  /* the KCL collision mesh */
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -78,11 +78,11 @@ extern "C" SpawnInfo<daObjCannonShutter_c> g_profile_CANNON_SHUTTER = {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjCannonShutter_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210e12c), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gCannonShutterModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov002_0210e124);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gCannonShutterCollisionFile);
         /* 0x199 is 409/4096, i.e. a collider scale of 0.1. */
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov002_0210d7f4);
     }
@@ -168,8 +168,8 @@ int daObjCannonShutter_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov002_0210e12c.Release();
-    data_ov002_0210e124.Release();
+    gCannonShutterModelFile.Release();
+    gCannonShutterCollisionFile.Release();
     return 1;
 }
 
@@ -190,5 +190,5 @@ void daObjCannonShutter_c::StartOpening() {
 
 /* Order is the retail initializer: model 0x45f, mesh-collision 0x460. mwcc
  * emits __sinit_d_a_obj_cannon_shutter.cpp from these two definitions. */
-ModelFile data_ov002_0210e12c(ASSET_CANNON_SHUTTER_BMD);
-ClsnFile data_ov002_0210e124(ASSET_CANNON_SHUTTER_KCL);
+ModelFile gCannonShutterModelFile(ASSET_CANNON_SHUTTER_BMD);
+ClsnFile gCannonShutterCollisionFile(ASSET_CANNON_SHUTTER_KCL);

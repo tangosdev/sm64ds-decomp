@@ -104,14 +104,14 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov025_02113ad8",
+      "symbol": "gDpLiftCollisionFile",
       "address": "0x02113ad8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 1506"
     },
     {
-      "symbol": "data_ov025_02113ae0",
+      "symbol": "gDpLiftModelFile",
       "address": "0x02113ae0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -543,7 +543,7 @@
       "source": "0x02112af8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov025_02113ae0",
+      "symbol": "gDpLiftModelFile",
       "addend": 0,
       "target_module": "ov025",
       "target_address": "0x02113ae0"
@@ -573,7 +573,7 @@
       "source": "0x02112b08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov025_02113ad8",
+      "symbol": "gDpLiftCollisionFile",
       "addend": 0,
       "target_module": "ov025",
       "target_address": "0x02113ad8"

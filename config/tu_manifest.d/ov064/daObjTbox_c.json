@@ -226,14 +226,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov064_0211c964",
+      "symbol": "gTBoxOpenAnimationFile",
       "address": "0x0211c964",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x4a7"
     },
     {
-      "symbol": "data_ov064_0211c96c",
+      "symbol": "gTBoxModelFile",
       "address": "0x0211c96c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -244,14 +244,14 @@
       "address": "0x0211c974",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov064_0211c96c"
+      "evidence": "compiler-generated destructor-registration node for gTBoxModelFile"
     },
     {
       "symbol": "@619",
       "address": "0x0211c980",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov064_0211c964"
+      "evidence": "compiler-generated destructor-registration node for gTBoxOpenAnimationFile"
     },
     {
       "symbol": "data_ov064_0211c98c",
@@ -728,7 +728,7 @@
       "source": "0x0211b65c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c96c",
+      "symbol": "gTBoxModelFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c96c"
@@ -758,7 +758,7 @@
       "source": "0x0211b66c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c964",
+      "symbol": "gTBoxOpenAnimationFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c964"

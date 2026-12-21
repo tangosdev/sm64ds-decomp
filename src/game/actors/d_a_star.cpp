@@ -179,7 +179,7 @@ extern signed char gNumStageStars[];
 extern "C" int NumVsStarsObtained(void);
 extern "C" {
 extern ModelFile data_ov002_0211092c;
-extern ModelFile data_ov002_0211093c;
+extern ModelFile gStarBaseModelFile;
 extern AnimFile data_ov002_02110924;
 extern AnimFile data_ov002_02110964;
 extern ModelFile data_ov002_0210d9a8;
@@ -541,7 +541,7 @@ int daStarBase_c::InitResources()
         if (sp != 0) {
             ((daStar_c *)sp)->mBits.switchStar = 1;
         }
-        mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18);
+        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18);
         return 0;
     }
 
@@ -575,7 +575,7 @@ int daStarBase_c::InitResources()
             return 0;
         }
     } else {
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18) == 0) {
             return 0;
         }
     }
@@ -799,7 +799,7 @@ int daStarBase_c::CleanupResources()
         data_ov002_0211092c.Release();
         data_ov002_0210d9a8.Release();
     } else {
-        data_ov002_0211093c.Release();
+        gStarBaseModelFile.Release();
     }
     return 1;
 }
@@ -2977,7 +2977,7 @@ void force_daStarBase_c_dtor_order() {
 ModelFile gPowerStarModelFile(0x8015);
 ModelFile gTransparentStarModelFile(0x8017);
 ModelFile data_ov002_02110954(0x8019);
-ModelFile data_ov002_0211093c(ASSET_STAR_BASE_BMD);
+ModelFile gStarBaseModelFile(ASSET_STAR_BASE_BMD);
 ModelFile data_ov002_0211092c(0x801c);
 AnimFile data_ov002_02110944(0x8016);
 AnimFile data_ov002_02110924(0x801a);

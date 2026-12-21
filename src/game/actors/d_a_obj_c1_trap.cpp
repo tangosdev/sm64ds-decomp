@@ -14,7 +14,7 @@
  * What stays, and why:
  * - InitResources adds to mAngle.y through a pointer local (plain
  *   `mAngle.y += 0x8000` CSE/size-DIFFs)
- * - data_ov010_02112d08 / 02112d00 are this file's resource handles;
+ * - gC1TrapModelFile / 02112d00 are this file's resource handles;
  *   data_ov010_02112d28 is the state record the compiler copies into .bss;
  *   data_ov010_021122f8 is CLPS
  * - StoodOnCallback three-argument C ABI collider adapter
@@ -48,8 +48,8 @@ struct TrapStateRec {
    eight-byte CLPS per collider class. */
 
 extern CLPS_Block data_ov010_021122f8;
-extern ModelFile data_ov010_02112d08;
-extern ClsnFile data_ov010_02112d00;
+extern ModelFile gC1TrapModelFile;
+extern ClsnFile gC1TrapCollisionFile;
 extern TrapStateRec data_ov010_02112d28;
 
 /* Reconstructed source-style name: SM64DS proves daObjC1_Trap_c through RTTI,
@@ -159,10 +159,10 @@ int daObjC1_Trap_c::InitResources() {
     }
 
     mIsSpawner = 0;
-    mDoorModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov010_02112d08), 1, -1);
+    mDoorModel.SetFile(dExtSimpleModel_c::LoadFile(gC1TrapModelFile), 1, -1);
     UpdateModelTransform();
     UpdateCollisionTransform();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov010_02112d00), mDoorMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gC1TrapCollisionFile), mDoorMat, 0x1000, mAngle.y,
                           data_ov010_021122f8);
     mMeshCollider.SetStoodOnCallback(daObjC1_Trap_c::StoodOnCallback);
     mMeshCollider.Enable(this);
@@ -198,8 +198,8 @@ int daObjC1_Trap_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     if ((param1 & 0xff) != 0xff) {
-        data_ov010_02112d08.Release();
-        data_ov010_02112d00.Release();
+        gC1TrapModelFile.Release();
+        gC1TrapCollisionFile.Release();
     }
     return 1;
 }
@@ -294,8 +294,8 @@ void daObjC1_Trap_c::StateHeldOpen() {
  * InitResources-owned vtable: D1 at 0x021111a0, D0 at 0x021111ec. */
 
 /* mwcc copies these descriptors in __sinit_d_a_obj_c1_trap.cpp. */
-ModelFile data_ov010_02112d08(ASSET_C1_TRAP_BMD);
-ClsnFile data_ov010_02112d00(ASSET_C1_TRAP_KCL);
+ModelFile gC1TrapModelFile(ASSET_C1_TRAP_BMD);
+ClsnFile gC1TrapCollisionFile(ASSET_C1_TRAP_KCL);
 TrapStateRec data_ov010_02112d28 = {
     &daObjC1_Trap_c::StateClosed,  &daObjC1_Trap_c::StateOpening,  &daObjC1_Trap_c::StateOpen,
     &daObjC1_Trap_c::StateClosing, &daObjC1_Trap_c::StateHeldOpen,

@@ -181,25 +181,25 @@
   "rodata": [],
   "bss": [
     {
-      "symbol": "data_ov002_0210dd50",
+      "symbol": "gHatenaSwitchEndCollisionFile",
       "address": "0x0210dd50",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1134"
     },
     {
-      "symbol": "data_ov002_0210dd58",
+      "symbol": "gHatenaSwitchStartCollisionFile",
       "address": "0x0210dd58",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1135"
     },
     {
-      "symbol": "data_ov002_0210dd60",
+      "symbol": "gHatenaSwitchModelFile",
       "address": "0x0210dd60",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1133"
     },
     {
-      "symbol": "data_ov002_0210dd68",
+      "symbol": "gHatenaSwitchAnimationFile",
       "address": "0x0210dd68",
       "size": "0x8",
       "evidence": "animation resource handle constructed with file ID 1132"
@@ -753,7 +753,7 @@
       "source": "0x02100f48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dd60",
+      "symbol": "gHatenaSwitchModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dd60"
@@ -783,7 +783,7 @@
       "source": "0x02100f58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dd68",
+      "symbol": "gHatenaSwitchAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dd68"
@@ -813,7 +813,7 @@
       "source": "0x02100f68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dd58",
+      "symbol": "gHatenaSwitchStartCollisionFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dd58"
@@ -843,7 +843,7 @@
       "source": "0x02100f78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dd50",
+      "symbol": "gHatenaSwitchEndCollisionFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dd50"

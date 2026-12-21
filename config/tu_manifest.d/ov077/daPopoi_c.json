@@ -267,28 +267,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov077_02127c88",
+      "symbol": "gPopoiModelFile",
       "address": "0x02127c88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x40d; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127c90",
+      "symbol": "gPopoiMove1AnimationFile",
       "address": "0x02127c90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x40f; dExtFrameCtrl_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127c98",
+      "symbol": "gPopoiMove2AnimationFile",
       "address": "0x02127c98",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x410; dExtFrameCtrl_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127ca0",
+      "symbol": "gPopoiAttackAnimationFile",
       "address": "0x02127ca0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -979,7 +979,7 @@
       "source": "0x0212775c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127c88",
+      "symbol": "gPopoiModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127c88"
@@ -1009,7 +1009,7 @@
       "source": "0x0212776c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127ca0",
+      "symbol": "gPopoiAttackAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127ca0"
@@ -1039,7 +1039,7 @@
       "source": "0x0212777c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127c90",
+      "symbol": "gPopoiMove1AnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127c90"
@@ -1059,7 +1059,7 @@
       "source": "0x02127788",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127c98",
+      "symbol": "gPopoiMove2AnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127c98"

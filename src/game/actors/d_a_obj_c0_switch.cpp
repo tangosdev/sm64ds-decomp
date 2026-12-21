@@ -29,7 +29,7 @@
  * Notes:
  * - dBgW_KcMbg::SetFile and dBgActor_c::IsClsnInRange are header member
  *   calls; their fixed-point parameters are fx32, a plain s32.
- * - data_ov012_021124a8 / 021124a0 are this overlay's BMD/KCL handles,
+ * - gC0SwitchModelFile / 021124a0 are this overlay's BMD/KCL handles,
  *   defined here. data_ov012_02111cd0 is the CLPS block this TU does
  *   not own. gSaveBlock is an arm9 shared-flags global.
  */
@@ -45,8 +45,8 @@ enum d_a_obj_c0_switch_AssetId { ASSET_C0_SWITCH_BMD = 0x05a9, ASSET_C0_SWITCH_K
 /* This TU's two file handles: the switch model and its collision file.
  * InitResources loads both, CleanupResources releases them. Defined at the
  * end of this file so the constructors do not enter .text. */
-extern ModelFile data_ov012_021124a8;
-extern ClsnFile data_ov012_021124a0;
+extern ModelFile gC0SwitchModelFile;
+extern ClsnFile gC0SwitchCollisionFile;
 
 /* Stage collision properties owned by d_s_map_ov012.c. */
 extern CLPS_Block data_ov012_02111cd0;
@@ -82,7 +82,7 @@ daObjC0_Switch_c *daObjC0_Switch_c_classInit() {
  * is set -- some other pillar in the group already reported pressed (see
  * OnGroundPounded), so this one starts sunk and pre-flagged. */
 int daObjC0_Switch_c::InitResources() {
-    BMD_File *mdl = dExtSimpleModel_c::LoadFile(data_ov012_021124a8);
+    BMD_File *mdl = dExtSimpleModel_c::LoadFile(gC0SwitchModelFile);
     mModel.SetFile(mdl, 1, -1);
     if (gSaveBlock.file.flags2 & 0x80000) {
         mPos.y -= 0x64000;
@@ -90,7 +90,7 @@ int daObjC0_Switch_c::InitResources() {
     }
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov012_021124a0);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gC0SwitchCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov012_02111cd0);
     return 1;
 }
@@ -113,8 +113,8 @@ s32 daObjC0_Switch_c::Render() {
 /* -------------------------------------------------------------------------- */
 s32 daObjC0_Switch_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov012_021124a8.Release();
-    data_ov012_021124a0.Release();
+    gC0SwitchModelFile.Release();
+    gC0SwitchCollisionFile.Release();
     return 1;
 }
 
@@ -161,5 +161,5 @@ void daObjC0_Switch_c::OnGroundPounded(dActor_c &other) {
 /* the vtable and tail-calls ~dBgActor_c, with no member teardown.              */
 /* -------------------------------------------------------------------------- */
 
-ModelFile data_ov012_021124a8(ASSET_C0_SWITCH_BMD);
-ClsnFile data_ov012_021124a0(ASSET_C0_SWITCH_KCL);
+ModelFile gC0SwitchModelFile(ASSET_C0_SWITCH_BMD);
+ClsnFile gC0SwitchCollisionFile(ASSET_C0_SWITCH_KCL);

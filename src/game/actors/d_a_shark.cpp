@@ -80,8 +80,8 @@ struct SharkStateTable {
     }
 };
 
-extern ModelFile data_ov090_021345a4;
-extern AnimFile data_ov090_021345ac;
+extern ModelFile gHojiroModelFile;
+extern AnimFile gHojiroSwimAnimationFile;
 extern SharkStateTable data_ov090_021345cc;
 
 daShark_c::~daShark_c() {}
@@ -137,7 +137,7 @@ int daShark_c::StateSwim(daShark_c *self) {
 
 /* Swim enter: start the swim clip. */
 int daShark_c::InitStateSwim(daShark_c *self) {
-    self->mAnmModel.SetAnim((BCA_File *)data_ov090_021345ac.filePtr, 0, 0x1000, 0);
+    self->mAnmModel.SetAnim((BCA_File *)gHojiroSwimAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -165,8 +165,8 @@ void daShark_c::UpdateModelMatrix() {
 }
 
 int daShark_c::CleanupResources() {
-    data_ov090_021345a4.Release();
-    data_ov090_021345ac.Release();
+    gHojiroModelFile.Release();
+    gHojiroSwimAnimationFile.Release();
     return 1;
 }
 
@@ -236,8 +236,8 @@ int daShark_c::Behavior() {
 int daShark_c::InitResources() {
     /* Each PathPtr constructs at its declaration. The first call is
      * before the cylinder init and the second is after it. */
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov090_021345a4), 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov090_021345ac);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHojiroModelFile), 1, -1);
+    dExtFrameCtrl_c::LoadFile(gHojiroSwimAnimationFile);
     mPathID = param1 & 0xff;
     if (mPathID < 0)
         mPathID = 0;
@@ -269,8 +269,8 @@ daShark_c *daShark_c_classInit() {
  * Definition order is the retail initializer's construction order: the model
  * handle, then the animation handle, then the two state descriptors and
  * the state table they are copied into. */
-ModelFile data_ov090_021345a4(ASSET_HOJIRO_BMD);
-AnimFile data_ov090_021345ac(ASSET_HOJIRO_SWIM_BCA);
+ModelFile gHojiroModelFile(ASSET_HOJIRO_BMD);
+AnimFile gHojiroSwimAnimationFile(ASSET_HOJIRO_SWIM_BCA);
 
 SharkFreeState data_ov090_021343a0 = {&daShark_c::InitStateSwim};
 SharkFreeState data_ov090_021343a8 = {&daShark_c::StateSwim};

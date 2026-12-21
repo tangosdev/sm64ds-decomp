@@ -60,7 +60,7 @@ enum daYurei_Mucho_c_AssetId {
 /* This TU's four file handles, in the order the retail initializer
  * (0x0211c110) builds them. d_a_propeller_heyho_fire.cpp also loads the
  * shot model through an extern, so that handle keeps its address name. */
-ModelFile data_ov065_0211d610(ASSET_YUREI_MUCHO_BALL_BMD);
+ModelFile gYureiMuchoBallModelFile(ASSET_YUREI_MUCHO_BALL_BMD);
 ModelFile gYureiMuchoModelFile(ASSET_YUREI_MUCHO_BMD);
 AnimFile gYureiMuchoWaitAnimFile(ASSET_YUREI_MUCHO_WAIT_BCA);
 AnimFile gYureiMuchoAttackAnimFile(ASSET_YUREI_MUCHO_ATTACK_BCA);
@@ -113,7 +113,7 @@ s32 daYurei_Mucho_c::OnAimedAtWithEgg()
 int daYurei_Mucho_c::InitResources()
 {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gYureiMuchoModelFile), 1, -1);
-    dExtSimpleModel_c::LoadFile(data_ov065_0211d610);
+    dExtSimpleModel_c::LoadFile(gYureiMuchoBallModelFile);
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(gYureiMuchoWaitAnimFile);
     dExtFrameCtrl_c::LoadFile(gYureiMuchoAttackAnimFile);
@@ -236,7 +236,7 @@ void daYurei_Mucho_c::OnPendingDestroy()
  * fields. Spelling it as the class method preserves the ROM bytes. */
 int daYurei_Mucho_c::CleanupResources()
 {
-    data_ov065_0211d610.Release();
+    gYureiMuchoBallModelFile.Release();
     gYureiMuchoModelFile.Release();
     gYureiMuchoWaitAnimFile.Release();
     gYureiMuchoAttackAnimFile.Release();

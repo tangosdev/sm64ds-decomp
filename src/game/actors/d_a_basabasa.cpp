@@ -37,10 +37,10 @@ enum daBasabasa_c_AssetId {
 
 void func_02012694(unsigned int id, const Vector3 *pos);
 
-extern AnimFile data_ov065_0211d690;  /* flying animation */
-extern ModelFile data_ov065_0211d698; /* flying model */
-extern AnimFile data_ov065_0211d6a0;  /* hanging animation */
-extern ModelFile data_ov065_0211d6a8; /* hanging model */
+extern AnimFile gBasabasaFlyAnimationFile;  /* flying animation */
+extern ModelFile gBasabasaModelFile; /* flying model */
+extern AnimFile gBasabasaWaitAnimationFile;  /* hanging animation */
+extern ModelFile gBasabasaWaitModelFile; /* hanging model */
 
 /* The four states, by the address of their .bss record. */
 extern daBasabasa_c::State data_ov065_0211d6e0; /* chase */
@@ -67,7 +67,7 @@ void daBasabasa_c::CheckTouch() {
     flags = mdCcAc_c.hitFlags;
     if (flags & 0x2400) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         mDeathState = 2;
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
@@ -85,14 +85,14 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x40000) {
         mDeathState = 4;
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         mDeathState = 3;
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
@@ -100,7 +100,7 @@ void daBasabasa_c::CheckTouch() {
     }
     if (flags & 0x40) {
         mIsFlying = 1;
-        mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+        mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         mDeathState = 2;
         KillByAttack(p, 0);
         func_02012694(0x112, &mCamSpacePos);
@@ -226,7 +226,7 @@ int daBasabasa_c::EnterChase() {
     mFlags = 0x10000003;
     mStateTimer = 100;
     mAnmModel1.speed = 0x2000;
-    mAnmModel1.SetAnim((BCA_File *)data_ov065_0211d690.filePtr, 0, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
     mTargetAngleY = (((u32)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc;
     return 1;
 }
@@ -252,7 +252,7 @@ int daBasabasa_c::EnterDrop() {
     mTerminalVelocity = -0xa000;
     mIsFlying = 0;
     mAnmModel2.speed = 0;
-    mAnmModel2.SetAnim((BCA_File *)data_ov065_0211d6a0.filePtr, 0, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, 0, 0x1000, 0);
     Vector3 vec(mPos.x, mPos.y + 0x64000, mPos.z);
     mStateTimer = 25;
     if (mPos.y == 0x898000)
@@ -282,7 +282,7 @@ int daBasabasa_c::EnterPerch() {
     mFlags = 3;
     mIsFlying = 0;
     mAnmModel2.speed = 0x1000;
-    mAnmModel2.SetAnim((BCA_File *)data_ov065_0211d6a0.filePtr, 0, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gBasabasaWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -311,10 +311,10 @@ void daBasabasa_c::UpdateModelTransform() {
 
 /* Releases the four files InitResources claimed. */
 int daBasabasa_c::CleanupResources() {
-    data_ov065_0211d698.Release();
-    data_ov065_0211d6a8.Release();
-    data_ov065_0211d690.Release();
-    data_ov065_0211d6a0.Release();
+    gBasabasaModelFile.Release();
+    gBasabasaWaitModelFile.Release();
+    gBasabasaFlyAnimationFile.Release();
+    gBasabasaWaitAnimationFile.Release();
     return 1;
 }
 
@@ -400,11 +400,11 @@ int daBasabasa_c::Behavior() {
 /* Both dExtAnmModel_c are loaded here, the other half of the evidence that 0x300
  * and 0x364 are two members. */
 int daBasabasa_c::InitResources() {
-    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(data_ov065_0211d698), 1, -1);
-    mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov065_0211d6a8), 1, -1);
+    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gBasabasaModelFile), 1, -1);
+    mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(gBasabasaWaitModelFile), 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(data_ov065_0211d690);
-    dExtFrameCtrl_c::LoadFile(data_ov065_0211d6a0);
+    dExtFrameCtrl_c::LoadFile(gBasabasaFlyAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gBasabasaWaitAnimationFile);
     mTerminalVelocity = -0xa000;
     mdCcAc_c.Init(this, 0x28000, 0x28000, 0x200000, 0x7eff0);
     mAngle.y = mPrevAngle.y;
@@ -448,10 +448,10 @@ extern "C" SpawnInfo<daBasabasa_c> g_profile_BASABASA = {
  * State records. mwcc emits __sinit_d_a_basabasa.cpp from these definitions,
  * including the destructor registrations and the PMF descriptor constants
  * at 0x0211cc20..0x0211cc60. */
-ModelFile data_ov065_0211d698(ASSET_BASABASA_BMD);
-ModelFile data_ov065_0211d6a8(ASSET_BASABASA_WAIT_BMD);
-AnimFile data_ov065_0211d690(ASSET_BASABASA_FLY_BCA);
-AnimFile data_ov065_0211d6a0(ASSET_BASABASA_WAIT_BCA);
+ModelFile gBasabasaModelFile(ASSET_BASABASA_BMD);
+ModelFile gBasabasaWaitModelFile(ASSET_BASABASA_WAIT_BMD);
+AnimFile gBasabasaFlyAnimationFile(ASSET_BASABASA_FLY_BCA);
+AnimFile gBasabasaWaitAnimationFile(ASSET_BASABASA_WAIT_BCA);
 daBasabasa_c::State data_ov065_0211d700 = {&daBasabasa_c::EnterPerch, &daBasabasa_c::ExecutePerch};
 daBasabasa_c::State data_ov065_0211d710 = {&daBasabasa_c::EnterDrop, &daBasabasa_c::ExecuteDrop};
 daBasabasa_c::State data_ov065_0211d6e0 = {&daBasabasa_c::EnterChase, &daBasabasa_c::ExecuteChase};

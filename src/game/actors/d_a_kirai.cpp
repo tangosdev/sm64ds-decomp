@@ -10,7 +10,7 @@
  * The registry factory daKirai_c_classInit closes the file.
  */
 /* Notes:
- * - data_ov060_0211b1c4 is the model handle (LoadFile / Release).
+ * - gKoopaBombModelFile is the model handle (LoadFile / Release).
  * - The armed state tests IsPlayerActor, an int-returning predicate: a bool
  *   local there misses.
  * - func_02012694 plays sound 0x2f at mCamSpacePos.
@@ -41,7 +41,7 @@ void ClearSpikeBomb(int idx);
 extern "C" int AddSpikeBomb(dActor_c *p);
 void func_02012694(unsigned int a, const Vector3 *b);
 
-extern ModelFile data_ov060_0211b1c4;
+extern ModelFile gKoopaBombModelFile;
 extern KiraiState data_ov060_0211b1d8[4];
 
 /* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
@@ -244,7 +244,7 @@ void daKirai_c::StateArmed() {
 }
 
 int daKirai_c::CleanupResources() {
-    data_ov060_0211b1c4.Release();
+    gKoopaBombModelFile.Release();
     return 1;
 }
 
@@ -274,7 +274,7 @@ int daKirai_c::InitResources() {
     Vector3 v;
     Vector3 z;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov060_0211b1c4), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKoopaBombModelFile), 1, -1);
     v.x = 0;
     v.y = -0x96000;
     v.z = 0;
@@ -301,7 +301,7 @@ int daKirai_c::InitResources() {
 /* The model handle and the state table are this TU's static-init globals:
  * mwcc emits the initializer that constructs the handle (file 0x382),
  * registers its destructor, and copies the four pointer-to-member records. */
-ModelFile data_ov060_0211b1c4(ASSET_KOOPA_BOMB_BMD);
+ModelFile gKoopaBombModelFile(ASSET_KOOPA_BOMB_BMD);
 
 KiraiState data_ov060_0211b1d8[4] = {
     &daKirai_c::StateArmed,

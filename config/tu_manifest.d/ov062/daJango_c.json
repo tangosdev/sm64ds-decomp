@@ -282,28 +282,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov062_0211e0fc",
+      "symbol": "gJangoModelFile",
       "address": "0x0211e0fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x348; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov062_0211e104",
+      "symbol": "gJangoFlyAnimationFile",
       "address": "0x0211e104",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x34b; dExtFrameCtrl_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov062_0211e10c",
+      "symbol": "gJangoDamageAnimationFile",
       "address": "0x0211e10c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x34a; dExtFrameCtrl_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov062_0211e114",
+      "symbol": "gJangoAttackAnimationFile",
       "address": "0x0211e114",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -423,9 +423,9 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c9SetRangesE5Fix12IiES1_S1_S1_' differs between the legacy file that used to hold func_ov062_0211b51c and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review; resolved 2026-10-23: dActor_c::SetRanges is a real method (_ZN8dActor_c9SetRangesEiiii) and both legacy externs are deleted, so the conflict has nothing left to reconcile and no TUBUILD CONFLICT marker survives in the source.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov062_0211c658' differs between the legacy file that used to hold func_ov062_0211b51c and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the free function is now the member daJango_c::ChangeState(void *) (0x0211c658), declared in daJango_c.h; no free declaration of the old name survives under any of its spellings.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold func_ov062_0211ba84 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the TU takes math/CalcLib.h's declaration (short Vec3_HorzAngle(const Vector3 *, const Vector3 *)); no local declaration survives.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov062_0211e114' differs between the legacy file that used to hold func_ov062_0211bc54 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: now defined in this TU as a JangoAnimationFilePtr (a SharedFilePtr subclass), so the plain SharedFilePtr alternate is superseded.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov062_0211e10c' differs between the legacy file that used to hold func_ov062_0211b930 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov062_0211e104' differs between the legacy file that used to hold func_ov062_0211c218 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: now defined in this TU as a JangoAnimationFilePtr (a SharedFilePtr subclass), so the plain SharedFilePtr alternate is superseded.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gJangoAttackAnimationFile' differs between the legacy file that used to hold func_ov062_0211bc54 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: now defined in this TU as a JangoAnimationFilePtr (a SharedFilePtr subclass), so the plain SharedFilePtr alternate is superseded.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gJangoDamageAnimationFile' differs between the legacy file that used to hold func_ov062_0211b930 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gJangoFlyAnimationFile' differs between the legacy file that used to hold func_ov062_0211c218 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: now defined in this TU as a JangoAnimationFilePtr (a SharedFilePtr subclass), so the plain SharedFilePtr alternate is superseded.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sCircleState' differs between the legacy file that used to hold func_ov062_0211b800 and the one that held _ZN9daJango_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the CIRCLE state record is now defined in this TU as JangoPMF sCircleState[2] (JANGO_STATE_CIRCLE); the void * / char spellings described the same object untyped.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'Vector3') differs between the legacy file that used to hold func_ov062_0211b2fc and the one that held func_ov062_0211b51c; kept the first, the other is commented out for review -- RESOLVED: neither file-local Vector3 survives; the TU uses include/types.h's Vector3 (same 12-byte x/y/z layout), so the anonymous-struct alternate is a duplicate of the shared type.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'dExtBlendAnmModel_c') differs between the legacy file that used to hold func_ov062_0211b880 and the one that held func_ov062_0211b930; kept the first, the other is commented out for review -- RESOLVED: the one-method stub struct is gone; the TU includes dExtBlendAnmModel_c.h and calls the real class's SetAnim, so neither legacy stub is used.",
@@ -1050,7 +1050,7 @@
       "source": "0x0211d85c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e0fc",
+      "symbol": "gJangoModelFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e0fc"
@@ -1080,7 +1080,7 @@
       "source": "0x0211d868",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e114",
+      "symbol": "gJangoAttackAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e114"
@@ -1110,7 +1110,7 @@
       "source": "0x0211d878",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e10c",
+      "symbol": "gJangoDamageAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e10c"
@@ -1130,7 +1130,7 @@
       "source": "0x0211d884",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e104",
+      "symbol": "gJangoFlyAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e104"

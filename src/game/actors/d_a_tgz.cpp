@@ -72,8 +72,8 @@ TgzStateRecord gTgzStates[6] = {
 
 extern "C" {
 /* Lakitu's model handles, owned and constructed by d_a_jgm.cpp's static init. */
-extern ModelFile data_ov077_02127b48;
-extern ModelFile data_ov077_02127b38;
+extern ModelFile gPaipoModelFile;
+extern ModelFile gTogezoModelFile;
 
 extern int gWaterHeight;
 extern signed char gCurrentSublevel;
@@ -689,8 +689,8 @@ void daTgz_c::SetState(int i) {
 
 int daTgz_c::CleanupResources()
 {
-    data_ov077_02127b48.Release();
-    data_ov077_02127b38.Release();
+    gPaipoModelFile.Release();
+    gTogezoModelFile.Release();
     gTgzWalkAnimFile.Release();
     return 1;
 }
@@ -736,9 +736,9 @@ int daTgz_c::Behavior()
 int daTgz_c::InitResources()
 {
     BMD_File *bmd;
-    bmd = dExtSimpleModel_c::LoadFile(data_ov077_02127b48);
+    bmd = dExtSimpleModel_c::LoadFile(gPaipoModelFile);
     mModel.SetFile(bmd, 1, -1);
-    bmd = dExtSimpleModel_c::LoadFile(data_ov077_02127b38);
+    bmd = dExtSimpleModel_c::LoadFile(gTogezoModelFile);
     mAnmModel.SetFile(bmd, 1, -1);
     dExtFrameCtrl_c::LoadFile(gTgzWalkAnimFile);
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, 0, 0x1000, 0);

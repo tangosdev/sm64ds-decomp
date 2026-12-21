@@ -244,14 +244,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov010_02112d00",
+      "symbol": "gC1TrapCollisionFile",
       "address": "0x02112d00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x5b0"
     },
     {
-      "symbol": "data_ov010_02112d08",
+      "symbol": "gC1TrapModelFile",
       "address": "0x02112d08",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -418,7 +418,7 @@
       "source": "0x021120e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_02112d08",
+      "symbol": "gC1TrapModelFile",
       "addend": 0,
       "target_module": "ov010",
       "target_address": "0x02112d08"
@@ -448,7 +448,7 @@
       "source": "0x021120f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov010_02112d00",
+      "symbol": "gC1TrapCollisionFile",
       "addend": 0,
       "target_module": "ov010",
       "target_address": "0x02112d00"
@@ -1038,7 +1038,7 @@
     "State0..State4, GetSpawner, UpdateCollisionTransform, UpdateModelTransform, and OnCollision are inferred class-anchored aliases: the class identity, relationships, relocations, and codegen are proven, but the original private source spellings are not. Behavior dispatches through the state record this TU defines.",
     "The inline virtual destructor plus out-of-line InitResources key function emits retail's D1 then D0 pair with no D2 and no forcing or dummy output. A POD position local avoids introducing Vector3's unrelated vague-linkage destructor helper.",
     "daObjC1_Trap_c_classInit (historical alias Trap_Spawn) and func_ov010_02111984 retain their proven C ABI linkage. The factory is `return new daObjC1_Trap_c()`; leaf operator new(unsigned long) forwards fBase_c::operator new. `new` emits homeless _ZN10dBgActor_cD2Ev, deadstripped by compiler-only policy. The adapter is the measured three-argument callback boundary and immediately calls typed OnCollision.",
-    "The file-scope handles data_ov010_02112d08 and data_ov010_02112d00 and the state record data_ov010_02112d28 are defined in this TU. mwcc emits __sinit_d_a_obj_c1_trap.cpp, the ctor word, two registration nodes, and five anonymous pointer-to-member descriptors. Class RTTI, profile, and vtable stay externalized; the data claim stops at 0x02112aa0, where _ZTI14daObjC1_Trap_c begins. CLPS data_ov010_021122f8 stays external. The handwritten src/__sinit_ov010_0211203c.c is retired.",
+    "The file-scope handles gC1TrapModelFile and gC1TrapCollisionFile and the state record data_ov010_02112d28 are defined in this TU. mwcc emits __sinit_d_a_obj_c1_trap.cpp, the ctor word, two registration nodes, and five anonymous pointer-to-member descriptors. Class RTTI, profile, and vtable stay externalized; the data claim stops at 0x02112aa0, where _ZTI14daObjC1_Trap_c begins. CLPS data_ov010_021122f8 stays external. The handwritten src/__sinit_ov010_0211203c.c is retired.",
     "Collision property member calls replace local helper declarations. Reconciled 7 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (42 sections, 141 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
     "data_ov010_021121c0 (0x021121c0..0x021122f8) and data_ov010_02112318 (0x02112318..0x02112a78) moved in from src/unnamed/ov010/data_ov010.c. The first abuts this TU CLPS block; the second abuts the state descriptors. The eight all-ones bytes at 0x02112310 stay unclaimed. Placeholder names kept. daKuriKing_c and daObjSimpleLift_c still name interior labels; those bytes stay in ov010."
   ],

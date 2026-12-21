@@ -202,15 +202,15 @@ g_profile_RC_CARPET kind:data(any) addr:0x02113f78 ambiguous
 _ZTV15daObjRcCarpet_c kind:data(any) addr:0x02113f9c
 data_ov036_02113ff4 kind:data(any) addr:0x02113ff4 ambiguous
 data_ov036_02114010 kind:data(any) addr:0x02114010 ambiguous
-data_ov036_02114020 kind:bss addr:0x02114020
-data_ov036_02114028 kind:bss addr:0x02114028
+gRcBurankoCollisionFile kind:bss addr:0x02114020
+gRcBurankoModelFile kind:bss addr:0x02114028
 @387 kind:bss addr:0x02114030
 @386 kind:bss addr:0x0211403c
 gRcKaitenCollisionFile kind:bss addr:0x02114048
 gRcKaitenModelFile kind:bss addr:0x02114050
 @624 kind:bss addr:0x02114058
 @162 kind:bss addr:0x02114064
-data_ov036_02114070 kind:bss addr:0x02114070
+gRcHaneModelFile kind:bss addr:0x02114070
 @307 kind:bss addr:0x02114078
 gRcTikuwaCollisionFile kind:bss addr:0x02114084
 gRcTikuwaModelFile kind:bss addr:0x0211408c
@@ -220,16 +220,16 @@ gRcGuruguruModelFile kind:bss addr:0x021140ac
 gRcGuruguruCollisionFile kind:bss addr:0x021140b4
 @67 kind:bss addr:0x021140bc
 @68 kind:bss addr:0x021140c8
-data_ov036_021140d4 kind:bss addr:0x021140d4
-data_ov036_021140dc kind:bss addr:0x021140dc
-data_ov036_021140e4 kind:bss addr:0x021140e4
-data_ov036_021140ec kind:bss addr:0x021140ec
-data_ov036_021140f4 kind:bss addr:0x021140f4
-data_ov036_021140fc kind:bss addr:0x021140fc
-data_ov036_02114104 kind:bss addr:0x02114104
-data_ov036_0211410c kind:bss addr:0x0211410c
-data_ov036_02114114 kind:bss addr:0x02114114
-data_ov036_0211411c kind:bss addr:0x0211411c
+gRcDorifu1CollisionFile kind:bss addr:0x021140d4
+gRcDorifu4CollisionFile kind:bss addr:0x021140dc
+gRcDorifu2ModelFile kind:bss addr:0x021140e4
+gRcDorifu2CollisionFile kind:bss addr:0x021140ec
+gRcDorifu0CollisionFile kind:bss addr:0x021140f4
+gRcDorifu1ModelFile kind:bss addr:0x021140fc
+gRcDorifu3ModelFile kind:bss addr:0x02114104
+gRcDorifu4ModelFile kind:bss addr:0x0211410c
+gRcDorifu3CollisionFile kind:bss addr:0x02114114
+gRcDorifu0ModelFile kind:bss addr:0x0211411c
 @362 kind:bss addr:0x02114124
 @363 kind:bss addr:0x02114130
 @364 kind:bss addr:0x0211413c

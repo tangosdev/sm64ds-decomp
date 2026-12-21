@@ -61,8 +61,8 @@ enum { kPlayerActorId = 0xbf };
  * a declared ~Vector3, which would register at exit). */
 
 extern ModelFile gBakubakuModelFile;            /* model 0x295 */
-extern AnimFile data_ov032_02113a50;            /* swim anim 0x297 */
-extern AnimFile data_ov032_02113a48;            /* bite anim 0x296 */
+extern AnimFile gBakubakuSwimAnimationFile;            /* swim anim 0x297 */
+extern AnimFile gBakubakuAttackAnimationFile;            /* bite anim 0x296 */
 extern daBakubaku_c::State data_ov032_02113a8c; /* wander */
 extern daBakubaku_c::State data_ov032_02113a9c; /* pause */
 extern daBakubaku_c::State data_ov032_02113aac; /* chase */
@@ -118,8 +118,8 @@ s32 daBakubaku_c::InitResources()
     f = dExtSimpleModel_c::LoadFile(gBakubakuModelFile);
     mAnmModel.SetFile((BMD_File *)f, 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(data_ov032_02113a50);
-    dExtFrameCtrl_c::LoadFile(data_ov032_02113a48);
+    dExtFrameCtrl_c::LoadFile(gBakubakuSwimAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gBakubakuAttackAnimationFile);
 
     bodyOffset.x = data_ov032_021137cc.x;
     bodyOffset.y = data_ov032_021137cc.y;
@@ -138,7 +138,7 @@ s32 daBakubaku_c::InitResources()
     mWithMeshClsn.Init(this, 0x64000, 0, 0, 0);
 
     mTerminalVelocity = -0x1e000;
-    mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
 
     SetState(&data_ov032_02113a8c);
@@ -199,8 +199,8 @@ void daBakubaku_c::OnPendingDestroy()
 s32 daBakubaku_c::CleanupResources()
 {
     gBakubakuModelFile.Release();
-    data_ov032_02113a50.Release();
-    data_ov032_02113a48.Release();
+    gBakubakuSwimAnimationFile.Release();
+    gBakubakuAttackAnimationFile.Release();
     return 1;
 }
 
@@ -312,7 +312,7 @@ int daBakubaku_c::EnterChase() {
 int daBakubaku_c::ExecuteChase() {
     /* Out of time, chase aborted, or no target: back to wandering. */
     if (mStateTimer == 0 || ShouldReturnHome() == 1 || FindChaseTarget() == 0) {
-        mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
         mChaseCooldown = 100;
         SetState(&data_ov032_02113a8c);
         return 1;
@@ -332,7 +332,7 @@ int daBakubaku_c::ExecuteChase() {
             mStateTimer = 0;
             mHorzSpeed = 0x14000;
             unk_429 = 0;
-            mAnmModel.SetAnim((BCA_File *)data_ov032_02113a48.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             if (mAngTarget > 0)
                 SetState(&data_ov032_02113a7c);
             else
@@ -431,7 +431,7 @@ int daBakubaku_c::ExecuteDive() {
                 mFlags = 3; /* profile clip bits 1|2 */
                 mBodyClsn.flags &= ~kCcCharMove;
                 mHeadClsn.flags &= ~kCcCharMove;
-                mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
                 SetState(&data_ov032_02113a8c);
                 return 1;
             }
@@ -493,7 +493,7 @@ int daBakubaku_c::ExecuteSurface() {
             mChaseCooldown = 100;
             mAngTarget = mAngle.y;
             mFlags = 3;
-            mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
             SetState(&data_ov032_02113a8c);
         }
     } else {
@@ -629,8 +629,8 @@ int daBakubaku_c::FindChaseTarget() {
  * destructor registrations and the PMF descriptor constants at
  * 0x0211377c..0x021137c4. */
 ModelFile gBakubakuModelFile(ASSET_BAKUBAKU_BMD);
-AnimFile data_ov032_02113a50(ASSET_BAKUBAKU_SWIM_BCA);
-AnimFile data_ov032_02113a48(ASSET_BAKUBAKU_ATTACK_BCA);
+AnimFile gBakubakuSwimAnimationFile(ASSET_BAKUBAKU_SWIM_BCA);
+AnimFile gBakubakuAttackAnimationFile(ASSET_BAKUBAKU_ATTACK_BCA);
 daBakubaku_c::State data_ov032_02113a8c = {&daBakubaku_c::EnterWander,
                                            &daBakubaku_c::ExecuteWander};
 daBakubaku_c::State data_ov032_02113a9c = {&daBakubaku_c::EnterPause, &daBakubaku_c::ExecutePause};
