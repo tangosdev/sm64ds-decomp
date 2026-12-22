@@ -422,7 +422,8 @@ int daBtfly_c::Behavior()
             mAnmModel.Advance();
         } else {
             mIronBallModel.mat4x3 = gScratchMtx;
-            DropShadowRadHeight(mIronBallShadowModel, mIronBallModel.mat4x3, 0x64000, 0x12c000, 0xf);
+            DropShadowRadHeight(mIronBallShadowModel, mIronBallModel.mat4x3, 0x64000, 0x12c000,
+                                0xf);
         }
     }
     return 1;
