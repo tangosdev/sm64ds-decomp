@@ -2621,7 +2621,8 @@ void func_0203ea5c(void) {
                                                     for (peerMac = data_020a0fbe,
                                                         info = &data_020a10fc[1], peer = 1;
                                                          peer < 4; peerMac++, info++, peer++) {
-                                                        if (IsMacAddressEqual(*mac, *peerMac) != 0) {
+                                                        if (IsMacAddressEqual(*mac, *peerMac) !=
+                                                            0) {
                                                             MI_CpuCopy8(info, user, 0x16);
                                                         }
                                                     }

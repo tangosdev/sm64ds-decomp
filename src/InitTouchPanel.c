@@ -9,8 +9,7 @@ extern volatile TPData data_020a0df8[9];
    synchronous TP_RequestSetStability(3, 30) and TP_RequestAutoSamplingStart
    at V-count 0, four samples a frame, into the nine-entry ring
    data_020a0df8 that ReadTouchPanel reads. An error from either crashes. */
-void InitTouchPanel(void)
-{
+void InitTouchPanel(void) {
     TP_Init();
     TP_GetUserInfo(&data_020a0de0);
     TP_SetCalibrateParam(&data_020a0de0);
