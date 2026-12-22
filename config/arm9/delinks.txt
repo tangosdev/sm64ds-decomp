@@ -652,7 +652,7 @@ src/cstd_atan2.cpp:
     complete
     .text start:0x0203b4dc end:0x0203b684
 
-src/unnamed/arm9/0203/ResetGlobalTimer.c:
+src/ResetGlobalTimer.c:
     complete
     .text start:0x0203b684 end:0x0203b6a4
 
@@ -732,7 +732,7 @@ src/engine/heap/Heap.cpp:
     .data start:0x02099d28 end:0x02099e18
     .bss start:0x020a0e98 end:0x020a0ec8
 
-src/unnamed/arm9/0203/Vec3_RotateZ.c:
+src/Vec3_RotateZ.c:
     complete
     .text start:0x0203cc28 end:0x0203ce2c
 src/NormalizeVec3IfNonZero.c:
@@ -758,7 +758,7 @@ src/Vec3_Dist.cpp:
     complete
     .text start:0x0203cfdc end:0x0203d024
 
-src/unnamed/arm9/0203/Vec3_NotEqual.c:
+src/Vec3_NotEqual.c:
     complete
     .text start:0x0203d024 end:0x0203d064
 
@@ -882,7 +882,7 @@ src/engine/animation/dExtFrameCtrl_c_UpdateFileOffsets.cpp:
     complete
     .text start:0x020469ac end:0x020469e0
 
-src/unnamed/arm9/0204/GetTrimmedModelFileSize.c:
+src/GetTrimmedModelFileSize.c:
     complete
     .text start:0x020469e0 end:0x020469e8
 
@@ -902,7 +902,7 @@ src/PrepareTexPatAnim.c:
     complete
     .text start:0x02046d50 end:0x02046e28
 
-src/unnamed/arm9/0204/UpdateMaterialAnim.c:
+src/UpdateMaterialAnim.c:
     complete
     .text start:0x02046e28 end:0x020470e8
 
@@ -918,7 +918,7 @@ src/FindTextureIndex.cpp:
     complete
     .text start:0x020471ac end:0x02047218
 
-src/unnamed/arm9/0204/Matrix4x3_AddScaledProduct.c:
+src/Matrix4x3_AddScaledProduct.c:
     complete
     .text start:0x02047218 end:0x02047910
 
