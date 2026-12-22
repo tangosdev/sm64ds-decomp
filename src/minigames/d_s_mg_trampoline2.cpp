@@ -6,6 +6,7 @@
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_load.h"
 #include "math/Approach.h"
+#include "Short2.h"
 #include "nitro/fx/fx.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/fx/fx_cp.h"
@@ -359,23 +360,21 @@ void dScMgTrampoline2_c::StateIntro() {
 
     {
         int t = FX_Div(counter << 12, 0x5a000);
-        /* Kept volatile: the ROM spills the previous point to the stack
-           across the random draw, as in dScMgTrampoline_c::StateIntro.
-           Measured 2026-11-16 (#821 r22): plain s16 locals shrink it
-           to 0x198 of 0x1a0; a whole-struct copy `Vec2s prev = mTouch`
-           keeps the stack slot but loads it with ldrh, not ldrsh
-           (10/104). Kept (#821 r79): memberwise Vec2s prev, an s16 prev[2]
-           array, int locals and `prev = mTouch` assigned after declaration
-           are 0x198. */
-        volatile s16 old9c = mTouch.x;
-        volatile s16 old9e = mTouch.y;
+        /* The previous point is a Short2, as in
+           dScMgTrampoline_c::StateIntro: a non-POD aggregate keeps the
+           stack home the ROM gives it across the random draw (strh, then
+           ldrsh). Plain s16 locals, an s16[2] and a POD Vec2s stay in
+           registers or copy with ldrh (#821 r22/r79). */
+        Short2 prev;
+        prev.x = mTouch.x;
+        prev.y = mTouch.y;
         int mixRaw = sTrmp2IntroToX * t + sTrmp2IntroFromX * (0x1000 - t);
         mTouch.x = (mixRaw >> 12);
         mTouch.y = sTrmpStartTouchY;
 
         mTouch.y += ((RAND_FX() - 0x800) << 2) >> 12;
 
-        Mg_DrawLine(old9c, old9e, mTouch.x, mTouch.y, 2, 0xc);
+        Mg_DrawLine(prev.x, prev.y, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
             func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(mixRaw), 0, 0);

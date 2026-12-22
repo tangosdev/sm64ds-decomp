@@ -3,6 +3,7 @@
 #include "nitro/hw/registers.h"
 #include "math/Approach.h"
 #include "math/CalcLib.h"
+#include "Short2.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/fx/fx_cp.h"
 /* dScMgTrampoline_c -- Trampoline Time. Draw a line on the touch screen
@@ -449,17 +450,14 @@ void dScMgTrampoline_c::StateIntro() {
 
     {
         int t = FX_Div(counter << 12, 0x5a000);
-        /* Kept volatile: the ROM spills the previous point to the stack
-           across the random draw; plain locals DIFF (measured 2026-11-08).
-           Re-measured 2026-11-16 (#821 r22): a whole-struct copy
-           `Vec2s prev = mTouch` keeps the stack slot but loads it with
-           ldrh, not ldrsh (10/104); member-wise Vec2s, s16[2] (assigned
-           or brace-initialised) and (&prev)->x are all kept in registers.
-           Kept (#821 r79): `const Vec2s prev = mTouch`, `Vec2s prev(mTouch)`
-           and the copy's fields cast back to s16 are 10 words off (ldrh);
-           the copy taken before the FX_Div is 0x1a4. */
-        volatile s16 prevX = mTouch.x;
-        volatile s16 prevY = mTouch.y;
+        /* The previous point is a Short2, whose empty destructor makes it
+           a non-POD aggregate: it keeps the stack home the ROM gives it
+           across the random draw (strh, then ldrsh). Plain s16 locals, an
+           s16[2] and a POD Vec2s stay in registers or copy with ldrh
+           (#821 r22/r79). */
+        Short2 prev;
+        prev.x = mTouch.x;
+        prev.y = mTouch.y;
         int penX = sTrmpStartTouchX * t + sTrmpIntroFromX * (0x1000 - t);
 
         mTouch.x = (s16)(penX >> 12);
@@ -467,7 +465,7 @@ void dScMgTrampoline_c::StateIntro() {
 
         mTouch.y += ((RAND_FX() - 0x800) << 2) >> 12;
 
-        Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
+        Mg_DrawLine(prev.x, prev.y, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
             func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(penX), 0, 0);

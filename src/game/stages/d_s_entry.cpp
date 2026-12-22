@@ -62,6 +62,7 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/hw/registers.h"
 #include "math/Approach.h"
+#include "Short2.h"
 
 extern "C" {
 
@@ -99,16 +100,13 @@ dScEntry_c::icon_c::~icon_c() {}
 OamAnimation::~OamAnimation() {}
 
 void dScEntry_c::icon_c::Render() {
-    /* Kept (#821 r21). The ROM stores mX/mY to the stack and reads them back
-       at each OAM call. A plain s16[2] or two s16 locals stay in registers
-       (0x248 against 0x250); a Vector3s is 7 words off (wrong frame slots).
-       A local four-byte { s16 x, y; } with an empty inline destructor
-       matches exactly, as any non-POD aggregate would, but nothing in the
-       ROM names such a type, so it would only trade one launder for
-       another. dMgPsOpt_c's twin Render has the same pair. */
-    /* Kept (#821 r79): a local anonymous { s16 x, y; } and a brace-initialised s16 xy[2] are
-       0x248. */
-    volatile s16 xy[2];
+    /* The icon's position is a Short2 (include/Short2.h), the ROM's
+       {short, short} with an empty destructor. Being non-POD it keeps a
+       stack home, so mX/mY are stored once and read back at each OAM call
+       as the ROM does; a plain s16[2] or two s16 locals stay in registers
+       (0x248 against 0x250, #821 r21/r79). dMgPsOpt_c's twin Render has
+       the same pair. */
+    Short2 xy;
     u16 *screenMap;
     int paletteBits;
     int row;
@@ -119,8 +117,8 @@ void dScEntry_c::icon_c::Render() {
     int y;
     int x;
 
-    xy[0] = mX;
-    xy[1] = mY;
+    xy.x = mX;
+    xy.y = mY;
 
     switch (unk_01c) {
     case 7: {
@@ -144,7 +142,7 @@ void dScEntry_c::icon_c::Render() {
             scale = ((8 - scale) << 8) + 0x1000;
         }
 
-        OAM::Render(1, (OamAttr *)spriteData, xy[0], xy[1], -1, -1, scale, scale, 0, -1);
+        OAM::Render(1, (OamAttr *)spriteData, xy.x, xy.y, -1, -1, scale, scale, 0, -1);
         return;
     }
 
@@ -181,13 +179,13 @@ void dScEntry_c::icon_c::Render() {
 
     case 3:
         if (mOn != 0)
-            xy[0] = (s16)(xy[0] - 2);
+            xy.x -= 2;
         sprite = data_ov075_0211c720;
         break;
 
     case 4:
         if (mOn != 0)
-            xy[0] = (s16)(xy[0] + 2);
+            xy.x += 2;
         sprite = data_ov075_0211c730;
         break;
 
@@ -204,7 +202,7 @@ void dScEntry_c::icon_c::Render() {
         return;
     }
 
-    OAM ::RenderSub((OamAttr *)sprite, xy[0], xy[1]);
+    OAM ::RenderSub((OamAttr *)sprite, xy.x, xy.y);
 }
 
 void dScEntry_c::icon_c::Behavior() {
