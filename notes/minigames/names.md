@@ -710,7 +710,7 @@ The rest:
 
 - **`sHeyhoScorePopups`**: only Jump2's InitResources sets it, and while it is set a Shy Guy that settles spawns a score popup.
 - **`sJump3DStartVx`** (Jump3D_SetTuning scales it; StartRoundLayout multiplies it by the layout entry into each Mario's `mVel.x`) and **`sPanelFlipFrameSprites`** (the `sPanelSprites` index for a flipping panel by kind and frame).
-- **Sprites read off their draw code:** Snowball's breakable (animated and static), obstacle, side-obstacle, ball and course-meter sprites (`mArray1` is the breakables, `HitsBreakable`); the life icons Trampoline and both Jump games draw for each Mario left (a lost one is drawn from the language set); Trampoline's door signs; Smartball's sparks (`Alt` again by `param1`); and the three menu items' sprites by language (`mMenuItem0..2`).
+- **Sprites read off their draw code:** Snowball's breakable (animated and static), obstacle, side-obstacle, ball and course-meter sprites (`mBreakablePos` is the breakables, `HitsBreakable`); the life icons Trampoline and both Jump games draw for each Mario left (a lost one is drawn from the language set); Trampoline's door signs; Smartball's sparks (`Alt` again by `param1`); and the three menu items' sprites by language (`mMenuItem0..2`).
 
 About 73 data and 11 BSS symbols keep their address names. Their one use doesn't say what they hold: lerp endpoints, flags written once, or tables read through an offset into a stride.
 

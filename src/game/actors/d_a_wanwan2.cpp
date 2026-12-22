@@ -56,7 +56,7 @@
  *   (func_ov100_021435e8 and Behavior) and no name for that mode is
  *   recovered here. The sound IDs 0x39 and 0x3a are named by when they
  *   play, not by what they sound like.
- * - unk_6a8 is counted down and tested by Behavior but nothing in this
+ * - mSoundMuteTimer is counted down and tested by Behavior but nothing in this
  *   class's source sets it; unk_6c9, unk_6cc and unk_6d4 are set by
  *   InitResources and never read here; mUnk_768 is only constructed and
  *   destroyed. The only state in the state table is the walking one, and
@@ -513,14 +513,14 @@ int daWanwan2_c::Render()
    body is cleared and updated. Otherwise it sets the fall limit to
    -60 units/frame (-0x3c000), runs the current state's execute member, moves
    at 23 units/frame (0x17000), and when the floor probe hits plays
-   SND_FLOOR_HIT (unless unk_6a8 is nonzero), sets its vertical speed to 20
+   SND_FLOOR_HIT (unless mSoundMuteTimer is nonzero), sets its vertical speed to 20
    units/frame (0x14000) and kicks up landing dust. Every 200 frames
    (mCoinTimer) in game mode 1 (gGameMode is 1) it spawns a COIN at its
    position, its mPrevAngle.y set to 0x10000 / mPathNodeIndex (truncated to 16
    bits; this divides by zero if the index has wrapped to 0), its mSpeed.y to
    4 units/frame and its mSpeed.x and mSpeed.z to 0, playing SND_COIN_SPAWN
-   (unless unk_6a8 is nonzero; played even if Spawn returned no actor). It then turns
-   toward the path node mPathNodeIndex: when it is closer than 400 units
+   (unless mSoundMuteTimer is nonzero; played even if Spawn returned no actor).
+   It then turns toward the path node mPathNodeIndex: when it is closer than 400 units
    (0x190000) the index advances (back to 0 at mNumPathNodes) and the next
    node is fetched; mTargetAngle is the horizontal angle to the node,
    mPrevAngle.y eases toward it and mAngle.y copies mPrevAngle.y. The model
@@ -529,7 +529,7 @@ int daWanwan2_c::Render()
 int daWanwan2_c::Behavior()
 {
     DecIfAbove0_Short(&mCoinTimer);
-    DecIfAbove0_Short(&unk_6a8);
+    DecIfAbove0_Short(&mSoundMuteTimer);
     if (DecIfAbove0_Short(&mHaltTimer) != 0) {
         ApproachLinear(mScale.x, 0x1000, 0x500);
         mScale.z = mScale.x;
@@ -558,7 +558,7 @@ int daWanwan2_c::Behavior()
     UpdatePos(&mdCcAcPos_c);
 
     if (func_ov100_02143370() != 0) {
-        if (unk_6a8 == 0) {
+        if (mSoundMuteTimer == 0) {
             func_02012694(daWanwan2_SND_FLOOR_HIT, &mCamSpacePos);
         }
         mSpeed.y = 0x14000;
@@ -574,7 +574,7 @@ int daWanwan2_c::Behavior()
 
         dActor_c *sp =
             dActor_c::Spawn(daWanwan2_ACTOR_COIN, 2, mPos, (const Vector3_16 *)0, mAreaId, -1);
-        if (unk_6a8 == 0) {
+        if (mSoundMuteTimer == 0) {
             func_02012694(daWanwan2_SND_COIN_SPAWN, &mCamSpacePos);
         }
         if (sp != 0) {

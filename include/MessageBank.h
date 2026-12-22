@@ -18,7 +18,8 @@
  *
  * The message window (src/Message.cpp) also pins the entry array's 8-byte
  * stride, MessageEntry's three fields and MessageInfoSection::messageCount;
- * each is marked where it is declared.
+ * each is marked where it is declared. MessageBank_GetText
+ * (src/ui/menus/unit020c94a0.cpp) reads MessageInfoSection::entryStrideBits.
  *
  * EVERYTHING ELSE BELOW IS INFERRED from the BMG family, not from this game's
  * code -- no ROM function reads these fields. Marked (?) and worth confirming
@@ -36,7 +37,7 @@ typedef struct MessageInfoSection {
     char magic[4];          /* 0x00 - "1FNI", confirmed in the image */
     u32 sectionSize;        /* 0x04 - pinned: the parser adds it to reach data */
     u16 messageCount;       /* 0x08 - OpenMessage refuses an index at or past it */
-    u16 unk_0a;             /* 0x0a - (?) */
+    u16 entryStrideBits;    /* 0x0a - bits per entry; 64 in all five banks */
     u32 unk_0c;             /* 0x0c - (?) pads to the pinned 0x10 */
 } MessageInfoSection;
 

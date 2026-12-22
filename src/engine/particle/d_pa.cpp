@@ -91,7 +91,7 @@ dPa_c::level_c::scaleCallback_c::scaleCallback_c()
 void dPa_c::level_c::scaleCallback_c::SpawnParticles(Particle::System& system)
 {
     system.callbackScale = scale;
-    system.callbackVelocity = velocity;
+    system.initVelAxisAmplifier = velocity;
     simpleCallback_c::SpawnParticles(system);
     timer = 16;
 }
@@ -221,7 +221,7 @@ void dPa_c::level_c::edStarKiraCallback_c::SpawnParticles(
     Particle::System& system)
 {
     system.mDefinition->data->emissionCount = emissionCount;
-    system.callbackParam = initVelPositionAmplifier;
+    system.initVelPositionAmplifier = initVelPositionAmplifier;
     simpleCallback_c::SpawnParticles(system);
 }
 

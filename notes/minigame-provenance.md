@@ -452,12 +452,12 @@ the previous header held as four pads, and a run/dMeter_c block at 0xb9d8.
 | 0xab84 | `mSpinAxis[3]` | [ResetScene](../src/minigames/d_s_mg_snowball.cpp) seeds it from a `(0, 0x1000, 0)` Vector3 and passes it to `Quaternion_FromVector3`. |
 | 0xab90 | `mSpinQuat[4]` | The destination of that same `Quaternion_FromVector3`, then `Quaternion_Normalize`. Four words. |
 | 0xaba0 | `mBallSize` | Seeded 0x4000; grows by the uphill distance, capped at 0x37000; Render scales mModel by `n/2 + n*4`; the melt state subtracts 0x1000 a tick until it reaches 0. |
-| 0xac58 | `mArray1Active[0x80]` | Render skips an mArray1 slot unless this byte is 1. |
-| 0xb0d8 | `mArray1Kind[0x80]` | 1 picks the eight-frame animated sprite table, anything else the single static sprite. |
-| 0xb2d8 | `mArray1Hit[0x80]` | [HitsBreakable](../src/minigames/d_s_mg_snowball.cpp) sets it to 1 on contact; Render then adds 8 to the sprite frame. |
-| 0xb358 | `mArray2Active[0x80]` | The same gate for mArray2. |
-| 0xb3d8 | `mArray2Kind[0x80]` | Render's `switch`: 0..2 draw one sprite, 3 picks between two by X. |
-| 0xb9d8 | `mAnimCounter` | Render bumps it and wraps it at 0x20; the obstacle frame is `(n / 4) & 7`. |
+| 0xac58 | `mBreakableActive[0x80]` | Render skips an mBreakablePos slot unless this byte is 1. |
+| 0xb0d8 | `mBreakableKind[0x80]` | 1 picks the eight-frame animated sprite table, anything else the single static sprite. |
+| 0xb2d8 | `mBreakableHit[0x80]` | [HitsBreakable](../src/minigames/d_s_mg_snowball.cpp) sets it to 1 on contact; Render then adds 8 to the sprite frame. |
+| 0xb358 | `mObstacleActive[0x80]` | The same gate for mObstaclePos. |
+| 0xb3d8 | `mObstacleKind[0x80]` | Render's `switch`: 0..2 draw one sprite, 3 picks between two by X. |
+| 0xb9d8 | `mAnimCounter` | Render bumps it and wraps it at 0x20; the breakable frame is `(n / 4) & 7`. |
 | 0xb9dc | `mTimeLeft` | Frames. Seeded 0x960 or 0x4b0 by variant; Behavior counts it down and plays a tick sound at 60/30/15-frame intervals as it shortens; Render formats it as seconds and centiseconds; 0 ends the run. |
 | 0xb9e0 | `mScore` | Zeroed by the reset, +1 a tick while rolling, handed to the dMeter_c counter [Mg_SubmitScore](../src/minigames/d_s_mg_base.cpp) at the crash -- the same sink dScMgAmida_c's score uses. |
 | 0xb9f4 | `mState` | Behavior's `switch`: 0 count-in, 1 rolling, 2/3 crash, 4 melt, 5 over. |

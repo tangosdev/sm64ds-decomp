@@ -14,7 +14,7 @@
  * The element types are recovered below -- dMgCardObj_c for the hand at
  * 0x51a8, dMgDilarCardObj_c for the hand at 0x5298, both RTTI-confirmed --
  * and the members themselves carry those types here, so UpdateState's state
- * walks spell real member access (&mArray1[0].mState, mArray1[i].mState) and
+ * walks spell real member access (&mPlayerHand[0].mState, mPlayerHand[i].mState) and
  * the compiler folds each member+field address itself. Both classes declare
  * a destructor, so the compiler builds and tears down each hand through
  * __cxa_vec_ctor/__cxa_vec_cleanup with the classes' own C1 and D1.
@@ -34,7 +34,7 @@
  * compiler emits the pair for us in cartridge order. It also removes the
  * homeless D2 entirely -- a base-object variant byte-identical to D1, with no
  * ROM address to claim and no inbound relocation. The body is empty: the
- * compiler destroys mArray2, mArray1 and then mDealer, in reverse member
+ * compiler destroys mDealerHand, mPlayerHand and then mDealer, in reverse member
  * order, as the cartridge does. No separate operator delete is needed --
  * dScMgBase_c, two levels up, already provides one.
  * Same recipe as include/dScMgMCarlo2_c.h, and for the same reason. */
@@ -155,8 +155,8 @@ struct dScMgCard_c : dScMgSingle3DBase_c {
     static void FillWeights(int v);                                       /* 0x020da974 */
 
     Dealer mDealer;               /* 0x4f38 */
-    dMgCardObj_c mArray1[5];      /* 0x51a8 -- the player's hand */
-    dMgDilarCardObj_c mArray2[5]; /* 0x5298 -- the dealer's hand */
+    dMgCardObj_c mPlayerHand[5];  /* 0x51a8 -- the player's hand */
+    dMgDilarCardObj_c mDealerHand[5]; /* 0x5298 -- the dealer's hand */
     s16 mState;              /* 0x5388 -- the round's step counter; UpdateState
                                 is one long switch on it and mostly just `++`s it */
     s16 mStateTimer;         /* 0x538a -- reloaded (0x10, 0x14, 0x1e, 0x3c,

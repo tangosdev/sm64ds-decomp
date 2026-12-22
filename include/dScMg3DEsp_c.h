@@ -79,8 +79,8 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
     virtual void StartRound(int arg);               /* slot 18 */
     virtual void OnNewRecord();                          /* slot 20 */
 
-    dExtSimpleModel_c mModel1;           /* 0x4f38 */
-    dExtSimpleModel_c mModel2;           /* 0x4f88 */
+    dExtSimpleModel_c mIrieModel;        /* 0x4f38 */
+    dExtSimpleModel_c mIrieBackModel;    /* 0x4f88 */
     dMg3DEspModel_c mEspModel;           /* 0x4fd8 */
     dExtAnmTexSRT_c mTextureTransformer; /* 0x51f4 */
     Card mCards[5];                /* 0x5208 */

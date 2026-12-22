@@ -30,7 +30,7 @@
  * leftovers:
  * - BurnPlayer and UpdateShadow are members; UpdateShadow copies the
  *   scratch matrix into mShadowMat with a Matrix4x3 assignment.
- * - Particle::System::callbackScale and callbackVelocity are named.
+ * - Particle::System::callbackScale and initVelAxisAmplifier are named.
  *   The word at +0x44 is Particle::System::emitRadius.
  * - Sound 0x180, player param1 == 3, and the particle kind pairs are
  *   named only by the use-site enums below.
@@ -779,7 +779,7 @@ void daKpaFire_c::BurnPlayer() {
  *
  * With resize non-zero each live particle is resized. callbackScale becomes
  * mFireScale as a halfword (0x7fff once mFireScale reaches 0x8000). Kind
- * 0x9a also writes emitRadius and callbackVelocity from
+ * 0x9a also writes emitRadius and initVelAxisAmplifier from
  * mFireScale * 0x2800 and mFireScale * 0xa66.
  */
 void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
@@ -803,7 +803,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
 
         if (kind == PARTICLE_SCALED_9A) {
             sys->emitRadius = FX_MUL((this->mFireScale), 0x2800);
-            sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
+            sys->initVelAxisAmplifier = (short)FX_MUL((this->mFireScale), 0xa66);
         }
     }
 
@@ -825,7 +825,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
         return;
 
     sys->emitRadius = FX_MUL((this->mFireScale), 0x2800);
-    sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
+    sys->initVelAxisAmplifier = (short)FX_MUL((this->mFireScale), 0xa66);
 }
 
 /* ---- the static initializer's objects. __sinit_d_a_kpa_fire.cpp, emitted from
