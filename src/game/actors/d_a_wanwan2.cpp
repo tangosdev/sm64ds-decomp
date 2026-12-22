@@ -258,7 +258,7 @@ static inline int IsVsMode(void) {
    when gGameMode is 1 a STAR (0xb2, param mSpawnParam | 0x30) plus a
    STARBASE (0xb4) whose ID is not kept. Its uniqueID goes into
    mChainEndActorID, and afterwards the actor is pinned to the link every
-   frame until it is gone or its +0x440 word (daStar_c's unk_440) reads 5;
+   frame until it is gone or its +0x440 word (daStar_c's mState) reads 5;
    either latches mChainEndDone, clears mChainEndActorID and stops the
    updates. */
 void daWanwan2_c::func_ov100_021435e8() {
@@ -274,7 +274,7 @@ void daWanwan2_c::func_ov100_021435e8() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->unk_440 == 5) {
+                if (((daStar_c *)a)->mState == 5) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;
@@ -298,7 +298,7 @@ void daWanwan2_c::func_ov100_021435e8() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->unk_440 == 5) {
+                if (((daStar_c *)a)->mState == 5) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;

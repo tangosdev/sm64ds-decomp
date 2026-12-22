@@ -91,8 +91,8 @@ struct Node {
     s16 siblingOffset; /* 0x0c */
     s16 pad_0e;
     int scaleX, scaleY, scaleZ; /* 0x10 */
-    u16 rotX, rotY, rotZ;
-    s16 pad_22;                 /* 0x1c - << 4 is the binary angle */
+    u16 rotX, rotY, rotZ;       /* 0x1c - << 4 is the binary angle */
+    s16 pad_22;
     int transX, transY, transZ; /* 0x24 */
     u8 pad_30[0x10];
 };

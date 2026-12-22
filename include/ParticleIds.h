@@ -64,8 +64,8 @@ enum ParticleId {
     kPtclBobOmbFuse = 0x019,            /* daBmb_c::UpdateAttachedPose */
     kPtclKingBobOmbDefeat = 0x01a,      /* daBombking_c::func_ov078_021238ac */
     kPtclBossLandingDust = 0x01b,       /* func_0200fa04 */
-    kPtclWaterBombBurstA = 0x01c,       /* daWbm_c::func_ov098_0213b6e0 */
-    kPtclWaterBombBurstB = 0x01d,       /* daWbm_c::func_ov098_0213b6e0 */
+    kPtclWaterBombBurstA = 0x01c,       /* daWbm_c::CheckContact */
+    kPtclWaterBombBurstB = 0x01d,       /* daWbm_c::CheckContact */
     kPtclChompGateBreak = 0x01e,        /* daObjWanwanShutter_c::Break */
     kPtclPyramidTopSunkA = 0x01f,       /* daObjDlPyramid_c::FinishDescent */
     kPtclPyramidTopSunkB = 0x020,       /* daObjDlPyramid_c::FinishDescent */
