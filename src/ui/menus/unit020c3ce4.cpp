@@ -85,22 +85,16 @@ extern "C" void *func_ov007_020c3df4(const char *name, int size) {
 
 extern "C" void *MenuMem_AllocClear(const char *name, int n) {
     int *r = (int *)func_ov007_020c3df4(name, n);
-    volatile unsigned short v16;
-    volatile unsigned v32;
-    volatile int vint;
     switch (n - (n & ~3)) {
     case 0:
         if (n - (n & ~0x1f) != 0) {
-            v32 = 0;
-            MI_CpuFillFast(r, v32, n);
+            MI_CpuClearFast(r, n);
         } else {
-            vint = 0;
-            MI_CpuFill32(r, vint, n);
+            MI_CpuClear32(r, n);
         }
         break;
     case 2:
-        v16 = 0;
-        MI_CpuFill16(r, v16, n);
+        MI_CpuClear16(r, n);
         break;
     case 1:
     case 3:

@@ -1957,11 +1957,6 @@ s32 dScMgBomroom_c::Behavior()
  * graphics, sets the blend, then resets the round into state 1. */
 s32 dScMgBomroom_c::InitResources() {
     char *b;
-    /* The ROM spills the BG fill value through the stack (strh/ldrh at sp)
-       before MIi_CpuClear16. A plain u16 compiles InitResources to 0x328
-       against the ROM's 0x330; no non-volatile spelling is known (the same
-       spill as Message.cpp's MIi_CpuClear32 fills). */
-    volatile u16 fill;
     void *f;
     void *arc;
 
@@ -1989,8 +1984,7 @@ s32 dScMgBomroom_c::InitResources() {
 
     f = LoadFile(ASSET_D_2D_ELEVATOR_NSC_BIN);
     b = (char *)G2_GetBG2ScrPtr();
-    fill = 0xf23f;
-    MI_CpuFill16(b, fill, 0x1000);
+    MI_CpuFill16(b, 0xf23f, 0x1000);
     GX_LoadBG2Scr(f, 0, 0x800);
     Deallocate(f);
 

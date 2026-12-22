@@ -11,19 +11,15 @@ Ov007SpriteBank *func_ov007_020c12ac(int cellCount, int animCount) {
     bank->cellCount = cellCount;
     bank->animCount = animCount;
     {
-        volatile int v1;
         int i;
         for (i = 0; i < cellCount; i++) {
-            v1 = 0;
-            MI_CpuFill32(&bank->cells[i], v1, sizeof(Ov007Cell));
+            MI_CpuClear32(&bank->cells[i], sizeof(Ov007Cell));
         }
     }
     {
-        volatile int v2;
         int j;
         for (j = 0; j < animCount; j++) {
-            v2 = 0;
-            MI_CpuFill32(&bank->anims[j], v2, sizeof(Ov007CellAnim));
+            MI_CpuClear32(&bank->anims[j], sizeof(Ov007CellAnim));
         }
     }
     return bank;

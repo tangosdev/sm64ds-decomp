@@ -1570,8 +1570,6 @@ s32 dScMgPanel_c::InitResources() {
     extern u8 gMainScreenLayers;
     extern u8 gSubScreenLayers;
     char *b;
-    volatile u16 mainFill;
-    volatile u16 subFill;
     void *file;
     void *msgFile;
 
@@ -1603,8 +1601,7 @@ s32 dScMgPanel_c::InitResources() {
                          GX_BG_CHARBASE_0x10000);
 
     b = (char *)G2_GetBG2ScrPtr();
-    mainFill = 0xf361;
-    MI_CpuFill16(b, mainFill, 0x1000);
+    MI_CpuFill16(b, 0xf361, 0x1000);
 
     file = LoadFile(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
     GX_LoadBG2Scr(file, 0x800, 0x800);
@@ -1654,8 +1651,7 @@ s32 dScMgPanel_c::InitResources() {
                               GX_BG_CHARBASE_0x10000);
 
         b = (char *)G2S_GetBG2ScrPtr();
-        subFill = 0xf361;
-        MI_CpuFill16(b, subFill, 0x1000);
+        MI_CpuFill16(b, 0xf361, 0x1000);
 
         subFile = LoadFile(ASSET_D_2D_YOSIFINX_NORMAL_NSC_BIN);
         GXS_LoadBG2Scr(subFile, 0, 0x800);

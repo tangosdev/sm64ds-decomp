@@ -659,12 +659,6 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
     int b0;
     int b1;
     int kk;
-    /* volatile: the ROM narrows each fill value through its own stack halfword. */
-    volatile u16 t1;
-    volatile u16 t2;
-    volatile u16 t3;
-    volatile u16 t4;
-    volatile u16 t5;
 
     cx = (pos[0] >> 12) / 8;
     cy = (pos[1] >> 12) / 8;
@@ -683,8 +677,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
                 tile = (u16)(jj + b1);
             }
             p = (char *)G2S_GetBG3ScrPtr();
-            t1 = tile | 0xf000;
-            MI_CpuFill16(p + row + cx * 2 + kk, t1, 2);
+            MI_CpuFill16(p + row + cx * 2 + kk, tile | 0xf000, 2);
             kk += 2;
             jj++;
         } while (jj <= 0);
@@ -702,8 +695,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         int i2;
         for (i2 = -1; i2 <= 1; i2++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i2) << 6);
-            t2 = (base + 0x20 * i2) | 0xf000;
-            MI_CpuFill16(p + cx * 2 - 4, t2, 2);
+            MI_CpuFill16(p + cx * 2 - 4, (base + 0x20 * i2) | 0xf000, 2);
         }
     }
 
@@ -711,8 +703,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         int i3;
         for (i3 = -1; i3 <= 0; i3++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i3) << 6);
-            t3 = (0x336 + 0x20 * i3) | 0xf000;
-            MI_CpuFill16(p + cx * 2 + 2, t3, 2);
+            MI_CpuFill16(p + cx * 2 + 2, (0x336 + 0x20 * i3) | 0xf000, 2);
         }
         return;
     }
@@ -721,8 +712,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         int i4;
         for (i4 = -1; i4 <= 1; i4++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i4) << 6);
-            t4 = (0x33f + 0x20 * i4) | 0xf000;
-            MI_CpuFill16(p + cx * 2 + 2, t4, 2);
+            MI_CpuFill16(p + cx * 2 + 2, (0x33f + 0x20 * i4) | 0xf000, 2);
         }
         return;
     }
@@ -731,8 +721,7 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
         int i5;
         for (i5 = -1; i5 <= 1; i5++) {
             p = (char *)G2S_GetBG3ScrPtr() + ((cy + i5) << 6);
-            t5 = (0x33e + 0x20 * i5) | 0xf000;
-            MI_CpuFill16(p + cx * 2 + 2, t5, 2);
+            MI_CpuFill16(p + cx * 2 + 2, (0x33e + 0x20 * i5) | 0xf000, 2);
         }
     }
 }
@@ -4934,13 +4923,7 @@ s32 dScMgSmartball_c::InitResources() {
     f = Ov004_LoadFileByPath(&sSmartballResultBgNcgPath);
     DecompressLZ16(f, G2S_GetBG0CharPtr());
     Ov004_Deallocate(f);
-    {
-        /* volatile: same stack round trip of the fill value as PaintCell.
-           r63: a plain 0, MI_CpuClear16, a u16 local and the SDK's static
-           inline MI_CpuFill16 (u16 data parameter) all give 0x8d4 of 0x8dc. */
-        volatile u16 v;
-        MI_CpuFill16(G2S_GetBG0ScrPtr(), (u16)(v = 0), 0x1000);
-    }
+    MI_CpuClear16(G2S_GetBG0ScrPtr(), 0x1000);
     f = Ov004_LoadFileByPath(&sSmartballResultBgNscPath);
     DecompressLZ16(f, G2S_GetBG0ScrPtr());
     Ov004_Deallocate(f);

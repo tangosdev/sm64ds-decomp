@@ -274,5 +274,12 @@
       },
       "linkerOutput": null
     }
-  }
+  },
+  "defined_symbol_renames": [
+    {
+      "from": "prev_fid$345",
+      "to": "prev_fid$305",
+      "evidence": "Compiler-numbered symbol this manifest names as prev_fid$305; mwcc emits it as prev_fid$345 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type), so this row keeps the configured name."
+    }
+  ]
 }

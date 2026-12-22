@@ -558,11 +558,10 @@ void Message::LayoutLine() {
 
     data_0209d678 = data_0209d65c & 7;
     if (data_0209d6b8 == 0) {
-        volatile int fill = 0;
         data_0209d704 = 0;
         data_0209d6a4 = 0;
         data_0209d6b0 = 0;
-        MI_CpuFill32(data_0209d74c, fill, 0xf00);
+        MI_CpuClear32(data_0209d74c, 0xf00);
     }
 
     while (1) {

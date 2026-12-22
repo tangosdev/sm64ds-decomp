@@ -344,13 +344,9 @@ void MenuText_DrawSlotHeading(int plane, int slot) {
 
 /* Lays out the frame's tile map for the frame's size (8-pixel tiles: the
  * corners 0, 2, 8 and 0xa, the edges 1, 4, 6 and 9, the inside 0xffff) and
- * fits the fill inside the frame. The fill values go through volatile
- * locals, the corpus idiom for MIi_CpuClear16's value argument, and the
- * right-edge index's no-op long long round trip is load-bearing. */
+ * fits the fill inside the frame. The right-edge index's no-op long long
+ * round trip is load-bearing. */
 void MessageWindow_LayoutFrame(void) {
-    volatile u16 v0;
-    volatile u16 v1;
-    volatile u16 v2;
     int w;
     int h;
     int botrow;
@@ -363,13 +359,10 @@ void MessageWindow_LayoutFrame(void) {
         h = frame->height >> 3;
     }
 
-    v0 = 0xffff;
-    MI_CpuFill16(data_ov007_02103484, v0, (w * h) << 1);
-    v1 = 1;
-    MI_CpuFill16(data_ov007_02103484, v1, w << 1);
-    v2 = 9;
+    MI_CpuFill16(data_ov007_02103484, 0xffff, (w * h) << 1);
+    MI_CpuFill16(data_ov007_02103484, 1, w << 1);
     botrow = (h - 1) * w;
-    MI_CpuFill16(data_ov007_02103484 + botrow, v2, w << 1);
+    MI_CpuFill16(data_ov007_02103484 + botrow, 9, w << 1);
 
     i = 0;
     if (h > 0) {
@@ -401,13 +394,12 @@ void MessageWindow_LayoutFrame(void) {
 /* Starts the window for message kind `kind` in state `state` and clears
  * plane 0. */
 void MessageWindow_Start(int kind, int state) {
-    volatile int z = 0;
     data_ov007_02102ddc.state = state;
     data_ov007_02102ddc.kind = kind;
     data_ov007_02102ddc.timer = 0;
     data_ov007_02102ddc.scale = 0;
     data_ov007_02102ddc.textDrawn = 0;
-    MI_CpuFillFast(data_ov007_02103478[0], z, data_ov007_020d7a5c[0]);
+    MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
     func_ov007_020c1d8c(0);
 }
 
@@ -470,9 +462,7 @@ void func_ov007_020b8690(void) {
 
 /* Binds message bank `bank`, glyph sheet `sheet` (first tile `baseTile`)
  * and the planes (the third optional), clears them, lays out the BG
- * screen and its two copies, and opens no window. The zero values go
- * through volatile locals, the corpus idiom for MIi_CpuClearFast's value
- * argument. */
+ * screen and its two copies, and opens no window. */
 void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1, int plane2,
                    void *bank) {
     func_ov007_020c951c(0, (struct MessageBank *)bank, data_ov007_02102ef8);
@@ -488,18 +478,11 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
     data_ov007_02103478[1] = (u32 *)plane1;
     data_ov007_02103478[2] = (u32 *)plane2;
 
-    {
-        volatile int v1 = 0;
-        MI_CpuFillFast(data_ov007_02103478[0], v1, data_ov007_020d7a5c[0]);
-    }
-    {
-        volatile int v2 = 0;
-        MI_CpuFillFast(data_ov007_02103478[1], v2, data_ov007_020d7a5c[1]);
-    }
+    MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
+    MI_CpuClearFast(data_ov007_02103478[1], data_ov007_020d7a5c[1]);
 
     if (plane2 != 0) {
-        volatile int v3 = 0;
-        MI_CpuFillFast(data_ov007_02103478[2], v3, data_ov007_020d7a5c[2]);
+        MI_CpuClearFast(data_ov007_02103478[2], data_ov007_020d7a5c[2]);
     }
 
     func_ov007_020c0308(data_ov007_02103998, 0x18, 0xf);
@@ -536,23 +519,19 @@ extern "C" void *MenuText_GetSourceScreen(void) {
  *
  * The ROM keeps the repeated constants in the frame (0x1c..0x4c) and reloads
  * them at each use; mwcc does that by itself for the literals. Shapes that
- * are load-bearing (re-measured 2026-11-16): `zero` is a volatile local
- * assigned right before the call (the corpus idiom for MIi_CpuClearFast's
- * value argument); `boardLine = 0; cursorLine = 0;` precede the loop so the
+ * are load-bearing (re-measured 2026-11-16): `boardLine = 0; cursorLine = 0;` precede the loop so the
  * zero-valued slots store from the counter register; base15 is assigned
  * AFTER the call (a declaration initializer computes it before); the clamp
  * is a ternary, not an if (an if moves the 7's spill store); row/m use `+=`
  * for the ROM's add operand order; the line-1 heading is an if/else inside
  * case 1 (the 0x1f58 chain is the else arm, not part of case 0x11). */
 extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
-    volatile int zero;
     int boardLine;
     int b8, bc, b10;
     int cursorLine;
     int base15;
 
-    zero = 0;
-    MI_CpuFillFast(data_ov007_02103478[2], zero, data_ov007_020d7a5c[2]);
+    MI_CpuClearFast(data_ov007_02103478[2], data_ov007_020d7a5c[2]);
     base15 = slot * 0xf;
     data_ov007_02102dd8 = 0xe;
 
@@ -622,9 +601,12 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
 }
 
 /* Shows the record board (plane 2) scrolled by `n` tile rows across
- * planes 1 and 0, 0x17 rows each, clearing what it does not cover. */
+ * planes 1 and 0, 0x17 rows each, clearing what it does not cover.
+ * The partial clears are MI_CpuFillFast with 0 and the whole-plane one is
+ * MI_CpuClearFast: mwcc gives a fill's value temporary its stack slot when it
+ * expands the inline, and Clear's Fill is expanded a level later, so the
+ * ROM's slot order (0, 4, 0xc, 8) is only reached with Clear on the third. */
 extern "C" void MenuText_ScrollRecordBoard(int n) {
-    volatile int z1, z2, z3, z4;
     if (n < 0x17) {
         int b, a;
         a = 0x17 - n;
@@ -632,18 +614,14 @@ extern "C" void MenuText_ScrollRecordBoard(int n) {
         if (b >= 0x17)
             b = 0x16;
         MI_CpuCopyFast(data_ov007_02103478[2], data_ov007_02103478[1] + n * 0x100, a * 0x400);
-        z1 = 0;
-        MI_CpuFillFast(data_ov007_02103478[1], z1, n * 0x400);
+        MI_CpuFillFast(data_ov007_02103478[1], 0, n * 0x400);
         MI_CpuCopyFast(data_ov007_02103478[2] + a * 0x100, data_ov007_02103478[0] + 0x100,
                        b * 0x400);
-        z2 = 0;
-        MI_CpuFillFast(data_ov007_02103478[0] + (b + 1) * 0x100, z2, (0x17 - b) * 0x400);
+        MI_CpuFillFast(data_ov007_02103478[0] + (b + 1) * 0x100, 0, (0x17 - b) * 0x400);
     } else {
         int a = n - 0x16;
-        z4 = 0;
-        MI_CpuFillFast(data_ov007_02103478[1], z4, data_ov007_020d7a5c[1]);
-        z3 = 0;
-        MI_CpuFillFast(data_ov007_02103478[0], z3, a * 0x400);
+        MI_CpuClearFast(data_ov007_02103478[1], data_ov007_020d7a5c[1]);
+        MI_CpuFillFast(data_ov007_02103478[0], 0, a * 0x400);
         MI_CpuCopyFast(data_ov007_02103478[2], data_ov007_02103478[0] + a * 0x100,
                        (0x17 - a) * 0x400);
     }
@@ -656,10 +634,7 @@ void Ov007BootArgs::func_ov007_020b7eec() {
     int r;
     func_ov007_020c0308(data_ov007_02103998, 0x18, 0xf);
     func_ov007_020c0308(data_ov007_02104598, 0x18, 0xf);
-    {
-        volatile int z = 0;
-        MI_CpuFillFast(data_ov007_02103478[0], z, data_ov007_020d7a5c[0]);
-    }
+    MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
     data_ov007_02102dd8 = 0xb;
     data_ov007_02103464 = 0xac;
     data_ov007_02103468 = 4;
@@ -745,9 +720,7 @@ void MessageWindow_Update(void) {
     case OV007_WINDOW_OPENING:
         if (data_ov007_02102ddc.textDrawn == 0) {
             if (data_ov007_02102ddc.scale == 0) {
-                volatile int zero;
-                zero = 0;
-                MI_CpuFillFast(data_ov007_02103478[0], zero, data_ov007_020d7a5c[0]);
+                MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
             } else if (data_ov007_02102ddc.scale >= 0xAF0) {
                 data_ov007_02102dd8 = 0xF;
                 data_ov007_02103464 = 0x80;
@@ -804,10 +777,8 @@ void MessageWindow_Update(void) {
             func_ov007_020c1d8c(0);
         }
         if (data_ov007_02102ddc.textDrawn != 0 && data_ov007_02102ddc.scale <= 0xAF0) {
-            volatile int zero;
-            zero = 0;
             data_ov007_02102ddc.textDrawn = 0;
-            MI_CpuFillFast(data_ov007_02103478[0], zero, data_ov007_020d7a5c[0]);
+            MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
         }
         data_ov007_02102ddc.scale -= 0x100;
         if (data_ov007_02102ddc.scale < 0) {
@@ -859,8 +830,7 @@ extern "C" int func_ov007_020b79c8(void) {
 
 /* Clears plane 0. */
 void MenuText_ClearMainPlane(void) {
-    volatile int x = 0;
-    MI_CpuFillFast(data_ov007_02103478[0], x, data_ov007_020d7a5c[0]);
+    MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
     data_ov007_02102ddc.pad_14 = 0;
 }
 

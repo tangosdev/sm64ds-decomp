@@ -12,8 +12,7 @@
  * RestartPicture steps by idx (direct mShown[idx] and friends change the
  * code), and the grid cell in PlaceNextPicture steps by col * 9 + row (direct
  * &mGrid[col][row] changes it). Each spells the member through the stepped
- * base. InitResources and ChooseTarget still copy tiles through a volatile
- * u16; a plain local is shorter.
+ * base.
  *
  * The measurements behind the source forms of MovePictureSway,
  * MovePictureDriftRandom, PlaceBoardLayout and PlaceNextPicture (for one,
@@ -1355,8 +1354,6 @@ void dScMgLuigi_c::ChooseTarget() {
     u16 sourceTile;
     u16 t;
     s32 tileColumn;
-    /* A plain u16 here is 8 bytes short of the tile copy. */
-    volatile u16 tile;
 
     t = mTime;
     choiceOffset = 0;
@@ -1382,8 +1379,7 @@ void dScMgLuigi_c::ChooseTarget() {
         dst = (u16 *)((char *)G2_GetBG3ScrPtr() + 0x1d8) + tileRow * 0x20;
         sourceTile = sLuigiWantedPosterTiles[mWanted] + tileRow * 0x20;
         for (tileColumn = 0; tileColumn < 8; tileColumn++) {
-            tile = ((u16 *)G2_GetBG3ScrPtr())[sourceTile];
-            MI_CpuFill16(dst, tile, 2);
+            MI_CpuFill16(dst, ((u16 *)G2_GetBG3ScrPtr())[sourceTile], 2);
             sourceTile++;
             dst++;
         }
@@ -1622,9 +1618,6 @@ s32 dScMgLuigi_c::Behavior() {
 
 s32 dScMgLuigi_c::InitResources() {
     char *screenMap;
-    /* Plain u16 fills are 16 bytes short of these two tile copies. */
-    volatile u16 fillMain;
-    volatile u16 fillSub;
     void *arc;
     void *fileData;
     void *objectTiles;
@@ -1664,8 +1657,7 @@ s32 dScMgLuigi_c::InitResources() {
     Deallocate(fileData);
 
     screenMap = (char *)G2_GetBG2ScrPtr();
-    fillMain = 0x23e1;
-    MI_CpuFill16(screenMap, fillMain, 0x800);
+    MI_CpuFill16(screenMap, 0x23e1, 0x800);
 
     objectTiles = LoadFile(ASSET_D_2D_MG_LUIGI_NCG_BIN);
     fileData = LoadFile(ASSET_D_2D_MG_LUIGI_NCL_BIN);
@@ -1699,8 +1691,7 @@ s32 dScMgLuigi_c::InitResources() {
 
         subFileData = LoadFile(ASSET_D_2D_MG_BG_LUIGI2_BLACK_NSC_BIN);
         screenMap = (char *)G2S_GetBG3ScrPtr();
-        fillSub = 0xf3e1;
-        MI_CpuFill16(screenMap, fillSub, 0x800);
+        MI_CpuFill16(screenMap, 0xf3e1, 0x800);
         Deallocate(subFileData);
     }
 

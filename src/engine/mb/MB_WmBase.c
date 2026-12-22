@@ -573,8 +573,6 @@ int MBi_GetBeaconPeriodDispersion(void) {
  * lifetimes and the power-save flag; this one takes the GGID as two halves
  * (ggid0, ggid1) and does none of that. */
 int MB_Init(void *work, const MBUserInfo *user, int ggid0, int ggid1, u16 tgid, int dma) {
-    volatile unsigned short fill_s;
-    volatile int fill_i;
     /* Pointers, not ints: every WmWork store below (parentMaxSize,
      sendBufSize, sendBuf, ...) is add-high / small-offset on the cartridge
      (add r0,r7,#0x1e00 / strh r3,[r0,#0x18]), which mwcc only emits for
@@ -589,13 +587,11 @@ int MB_Init(void *work, const MBUserInfo *user, int ggid0, int ggid1, u16 tgid, 
     wm = (WmWork *)MATH_ROUNDUP((u32)work, 32);
     mb = (MB_CommPWork *)MATH_ROUNDUP((int)wm + sizeof(WmWork), 32);
     irq = OS_DisableInterrupts();
-    fill_i = 0;
     sDmaNo = dma;
     sWmWork = wm;
     mbc = &mb->common;
-    MI_CpuFill32(wm, fill_i, sizeof(WmWork));
-    fill_s = 0;
-    MI_CpuFill16(mb, fill_s, sizeof(MB_CommCommonWork));
+    MI_CpuClear32(wm, sizeof(WmWork));
+    MI_CpuClear16(mb, sizeof(MB_CommCommonWork));
     /* The user's name and L"multiboot" (MB_Init's static game-name pointer,
      stepped as it is read); 10 halfwords overrun the 8-byte uname into
      gname, which the second copy then overwrites */
@@ -710,8 +706,6 @@ int MBi_StartCommon(void) {
  * reads PXI_IsCallbackReady for useWvrFlag at the end. */
 int MB_StartParent(int channel) {
     OSIntrMode saved;
-    volatile u16 fill0;
-    volatile u16 fill1;
     MBCommPStateCallback cb;
     int i;
     int result;
@@ -722,8 +716,7 @@ int MB_StartParent(int channel) {
 
     cb = pPwork->parent_callback;
 
-    fill0 = 0;
-    MI_CpuFill16(pPwork->childUser, fill0, sizeof(MB_CommPWork) - sizeof(MB_CommCommonWork));
+    MI_CpuClear16(pPwork->childUser, sizeof(MB_CommPWork) - sizeof(MB_CommCommonWork));
 
     MB_CommSetParentStateCallback(cb);
 
@@ -737,8 +730,7 @@ int MB_StartParent(int channel) {
     }
     pPwork->file_num = 0;
 
-    fill1 = 0;
-    MI_CpuFill16(pPwork->fileinfo, fill1, sizeof(pPwork->fileinfo));
+    MI_CpuClear16(pPwork->fileinfo, sizeof(pPwork->fileinfo));
 
     MI_CpuClear8(pPwork->req2child, sizeof(pPwork->req2child));
 

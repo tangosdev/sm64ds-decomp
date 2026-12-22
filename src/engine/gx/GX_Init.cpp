@@ -62,8 +62,7 @@ extern u16 sDispMode; // parked display mode; 2-byte BSS tail cannot be claimed
 void GX_InitGXState(void);
 
 // Power the display engines, reset the VRAM state, and clear both
-// engines' 2D registers. The ROM spills each zero of the CPU path to its own
-// stack slot and reloads it for the call; the volatile locals reproduce that.
+// engines' 2D registers.
 void GX_Init(void) {
     REG_POWCNT1 |= POWCNT_DISPLAY_SWAP;
     REG_POWCNT1 = (u16)((REG_POWCNT1 & ~POWCNT_ALL_ENGINES) | POWCNT_ALL_ENGINES);
@@ -79,11 +78,9 @@ void GX_Init(void) {
         REG_MASTER_BRIGHT = 0;
         MI_DmaClear32(GXi_DmaId, REG_DB_DISPCNT_ADDR, 0x70);
     } else {
-        volatile u32 zero = 0;
-        MI_CpuFill32(REG_BG0CNT_ADDR, zero, 0x60);
+        MI_CpuClear32(REG_BG0CNT_ADDR, 0x60);
         REG_MASTER_BRIGHT = 0;
-        volatile u32 subZero = 0;
-        MI_CpuFill32(REG_DB_DISPCNT_ADDR, subZero, 0x70);
+        MI_CpuClear32(REG_DB_DISPCNT_ADDR, 0x70);
     }
 
     // Identity scale for the affine BGs of both engines.

@@ -19,8 +19,7 @@ int data_020a4c5c[2];
 CaptureEffect gCaptureEffect;
 
 extern "C" void func_02049cd8(void *buffer, int size, int mode) {
-    volatile unsigned short fill = 0;
-    MI_CpuFill16(&gCaptureEffect.work, fill, sizeof(gCaptureEffect.work));
+    MI_CpuClear16(&gCaptureEffect.work, sizeof(gCaptureEffect.work));
     gCaptureEffect.kind = mode;
     if (mode == 1)
         SNDi_SetSurroundDecay(0x3000);
@@ -29,7 +28,6 @@ extern "C" void func_02049cd8(void *buffer, int size, int mode) {
 
 void func_02049c48(int kind) {
     int current = gCaptureEffect.kind;
-    volatile unsigned short fill;
     OSIntrMode savedIRQ;
     if (kind == current)
         return;
@@ -37,8 +35,7 @@ void func_02049c48(int kind) {
         SNDi_SetSurroundDecay(0);
     }
     savedIRQ = OS_DisableInterrupts();
-    fill = 0;
-    MI_CpuFill16(&gCaptureEffect.work, fill, sizeof(gCaptureEffect.work));
+    MI_CpuClear16(&gCaptureEffect.work, sizeof(gCaptureEffect.work));
     gCaptureEffect.kind = kind;
     OS_RestoreInterrupts(savedIRQ);
     if (kind == 1) {

@@ -83,20 +83,14 @@ extern "C" void SetSoundMode(int mode) {
 }
 
 void func_02019440(void) {
-    volatile int b;
-    volatile int a;
-    volatile int c;
     func_0203bd24();
     GX_SetPower(GX_POWER_ALL);
     GX_VBlankIntr(1);
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
-    a = 0;
-    MI_CpuFillFast((void *)HW_LCDC_VRAM, a, HW_LCDC_VRAM_SIZE);
+    MI_CpuClearFast((void *)HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
     GX_DisableBankForLCDC();
-    b = 0xc0;
-    MI_CpuFillFast((void *)HW_OAM, b, HW_OAM_SIZE);
-    c = 0;
-    MI_CpuFillFast((void *)HW_PLTT, c, HW_PLTT_SIZE);
+    MI_CpuFillFast((void *)HW_OAM, 0xc0, HW_OAM_SIZE);
+    MI_CpuClearFast((void *)HW_PLTT, HW_PLTT_SIZE);
     gGraphCallback = 0;
     data_0209d4ac = 0;
     data_0209d4b0 = 0;

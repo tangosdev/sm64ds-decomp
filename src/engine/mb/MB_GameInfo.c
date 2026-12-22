@@ -119,16 +119,12 @@ void MBi_SendVolatBeacon(void);
  * is sized by mystrlen, like the game name. */
 void MBi_MakeGameInfo(char *dst, MBGameRegistry *src, const void *parent) {
     MBGameInfo *info = (MBGameInfo *)dst;
-    volatile unsigned short tmp;
-    volatile int z;
-    tmp = 0;
-    MI_CpuFill16(dst, tmp, 0x4b8);
+    MI_CpuClear16(dst, 0x4b8);
     info->dataAttr = 0;
     if (MBi_ReadIconInfo(src->iconCharPathp, dst, 1) == 0 |
         MBi_ReadIconInfo(src->iconPalettePathp, dst, 0) == 0) {
         info->dataAttr = 1;
-        z = 0;
-        MI_CpuFillFast(dst, z, 0x220);
+        MI_CpuClearFast(dst, 0x220);
     }
     info->ggid = src->ggid;
     if (parent) {
@@ -352,8 +348,6 @@ void MBi_InitSendFixedBeacon(void) {
  * and attr as parameters. This one reads them itself (func_020688e4,
  * func_020688cc, MBi_GetTgid, MBi_GetAttribute). */
 void MBi_SendFixedBeacon(void) {
-    volatile u16 v;
-
     {
         u8 *p = (u8 *)data_020a9d2c.nowGameInfop;
         u8 *cur = data_020a9d2c.srcp;
@@ -363,9 +357,8 @@ void MBi_SendFixedBeacon(void) {
             data_020a9d40.data.fixed.size = 0x62;
         } else {
             data_020a9d40.data.fixed.size = (u8)(lim - (unsigned)cur);
-            v = 0;
-            MI_CpuFill16(data_020a9d40.data.fixed.data + data_020a9d40.data.fixed.size, v,
-                         0x62 - data_020a9d40.data.fixed.size);
+            MI_CpuClear16(data_020a9d40.data.fixed.data + data_020a9d40.data.fixed.size,
+                          0x62 - data_020a9d40.data.fixed.size);
         }
     }
     MI_CpuCopy16(data_020a9d2c.srcp, data_020a9d40.data.fixed.data, data_020a9d40.data.fixed.size);
@@ -412,7 +405,6 @@ void MBi_InitSendVolatBeacon(void) {
  * flag, added in Rev 1.41). */
 void MBi_SendVolatBeacon(void) {
     MBGameInfo *ptr;
-    volatile u16 zero;
     u16 mask;
     int i;
     u32 count;
@@ -439,8 +431,7 @@ void MBi_SendVolatBeacon(void) {
     data_020a9d40.data.volat.nowPlayerFlag = ptr->volat.nowPlayerFlag;
     data_020a9d40.data.volat.changePlayerFlag = ptr->volat.changePlayerFlag;
 
-    zero = 0;
-    MI_CpuFill16(data_020a9d40.data.volat.member, zero, 0x58);
+    MI_CpuClear16(data_020a9d40.data.volat.member, 0x58);
 
     ptr = data_020a9d2c.nowGameInfop;
     mask = ptr->volat.broadcastedPlayerFlag ^ ptr->volat.nowPlayerFlag;
