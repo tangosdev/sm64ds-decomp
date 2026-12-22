@@ -250,7 +250,7 @@ extern signed char gNextSublevel;
 /* The music and sub-channel volumes, both in fx32 (0x7f000 = 127.0). */
 extern int gMusicVolume;
 extern int gSubVolume;
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern ModelFile gPowerStarModelFile;
 extern ModelFile gKoopaKeyModelFile;
 /* ov089's key-model file table: eight ModelFile pointers in that overlay's
@@ -898,7 +898,7 @@ daPly_c *daDoor_c::CalculateRelativePlayerPos() {
     Vector3 v;
     daPly_c *r5 = gPlayers[gLocalPlayerId];
     Vec3_Sub(&v, &r5->mPos, &mPos);
-    Vec3_RotateYAndTranslate(&mScale, &data_020a0ebc, (-mAngle.y), &v);
+    Vec3_RotateYAndTranslate(&mScale, &gZeroVector3, (-mAngle.y), &v);
     return r5;
 }
 

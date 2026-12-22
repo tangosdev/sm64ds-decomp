@@ -224,6 +224,6 @@ gHyuhyuWaitAnimationFile kind:bss addr:0x02135684
 @547 kind:bss addr:0x0213568c
 @545 kind:bss addr:0x02135698
 @549 kind:bss addr:0x021356a4
-data_ov091_021356b0 kind:bss addr:0x021356b0
-data_ov091_021356c0 kind:bss addr:0x021356c0
-data_ov091_021356d0 kind:bss addr:0x021356d0
+sHyuhyuBlowState kind:bss addr:0x021356b0
+sHyuhyuGustFlyState kind:bss addr:0x021356c0
+sHyuhyuWaitState kind:bss addr:0x021356d0

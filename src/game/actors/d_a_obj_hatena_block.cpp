@@ -60,7 +60,7 @@
  *   spawn parameters handed to the prizes (STAR |0x40, COIN 2, BOMBHEI 4);
  *   what dBgActor_c::IsClsnInRange's two arguments and
  *   the two mesh-collider words poked in Behavior are; the files loaded at
- *   gFeatherModelFile and data_ov002_0210d9a0 / 0210d9c0 / 0210da40; why
+ *   gFeatherModelFile and the three cap model handles; why
  *   the hitter's param1 picks the prize column (it is clamped to 0..3 and
  *   the table has no column names); and why a lost cap swaps the prize for a
  *   BOMBHEI.
@@ -75,12 +75,13 @@
  *     SpawnPrizeBobOmb on the Bob-omb it spawns.
  *   daSCoin_c::Collect -- ov002; the bounce end calls it on a held
  *     SECRET_COIN (actorID 0x149).
- *   data_ov002_0210d9* / da40 / d954 -- ov002 BMD/CLPS handles loaded for
- *     the caps and contents.
+ *   gMarioCapModelFile, gLuigiCapModelFile, gWarioCapModelFile and the
+ *     contents' model handles -- ov002 BMDs; data_ov002_0210d954 -- the
+ *     ov002 CLPS block passed to mMeshCollider.SetFile.
  *   FX_SinCosTable_ -- NitroSDK's sin/cos table; the bounce squash indexes it
  *     by mBounceAng.
  *   gSaveBlock, gGameMode, gCurrentSublevel, gWaterHeight, gCamera,
- *     data_0209e650, data_020a0edc -- arm9 globals.
+ *     data_0209e650, gZeroVector3_16 -- arm9 globals.
  *
  * deslop leftovers:
  * - GetPrizePos stays free: it writes the prize point into a
@@ -162,16 +163,16 @@ extern signed char gCurrentSublevel;
 extern int gWaterHeight;
 extern unsigned char gGameMode;
 extern dCamera_c *gCamera;
-extern char data_020a0edc[];
+extern char gZeroVector3_16[];
 
 /* The ov002 model-file handles (src/ov002_handles.cpp defines all of them). */
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern ModelFile gOneUpMushroomModelFile;
 extern ModelFile gBombheiModelFile;
 extern ModelFile gShellGreenModelFile;
 extern ModelFile gScaleUpKinokoModelFile;
-extern ModelFile data_ov002_0210da40;
+extern ModelFile gMarioCapModelFile;
 extern ModelFile gFeatherModelFile;
 extern ModelFile gPFlowerOpenModelFile;
 extern ModelFile gPFlowerCloseModelFile;
@@ -308,17 +309,17 @@ int daObjHatenaBlock_c::InitResources()
         break;
     case 3:   /* CAP_BLOCK_M */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxMModelFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
+        dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 5:   /* CAP_BLOCK_L */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxLModelFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
+        dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     case 4:   /* CAP_BLOCK_W */
         modelFile = dExtSimpleModel_c::LoadFile(gObjCapBoxWModelFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+        dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
         dExtSimpleModel_c::LoadFile(gBombheiModelFile);
         break;
     }
@@ -508,17 +509,17 @@ int daObjHatenaBlock_c::CleanupResources()
         break;
     case 3:   /* CAP_BLOCK_M */
         gObjCapBoxMModelFile.Release();
-        data_ov002_0210da40.Release();
+        gMarioCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
     case 5:   /* CAP_BLOCK_L */
         gObjCapBoxLModelFile.Release();
-        data_ov002_0210d9a0.Release();
+        gLuigiCapModelFile.Release();
         gBombheiModelFile.Release();
         break;
     case 4:   /* CAP_BLOCK_W */
         gObjCapBoxWModelFile.Release();
-        data_ov002_0210d9c0.Release();
+        gWarioCapModelFile.Release();
         gBombheiModelFile.Release();
     }
     gHatenaBoxCollisionFile.Release();
@@ -951,7 +952,7 @@ void daObjHatenaBlock_c::SpawnPrizeShell() {
 }
 
 /* FEATHER prize: spawns a FEATHER at the prize point with rotation taken
-   from the three u16 words at data_020a0edc, except Y: the block's own
+   from the three u16 words at gZeroVector3_16, except Y: the block's own
    mAngle.y when gGameMode (CURRENT_GAMEMODE) is 1, else the camera's
    mAngle.y + 0x4000. */
 void daObjHatenaBlock_c::SpawnPrizeFeather() {
@@ -960,9 +961,9 @@ void daObjHatenaBlock_c::SpawnPrizeFeather() {
     GetPrizePos(&pos, this);
     /* Raw: as Vector3_16 the three loads become ldrsh where the ROM has ldrh
        (copy and field-wise both, measured 2026-11-14). */
-    rot.x = *(u16 *)(data_020a0edc);
-    rot.y = *(u16 *)(data_020a0edc + 2);
-    rot.z = *(u16 *)(data_020a0edc + 4);
+    rot.x = *(u16 *)(gZeroVector3_16);
+    rot.y = *(u16 *)(gZeroVector3_16 + 2);
+    rot.z = *(u16 *)(gZeroVector3_16 + 4);
     if (IsVsMode()) {
         rot.y = mAngle.y;
     } else {

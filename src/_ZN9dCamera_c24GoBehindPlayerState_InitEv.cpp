@@ -1,7 +1,7 @@
 //cpp
 #include "dCamera_c.h"
 
-/* Entry of the state GoBehindPlayer enters (data_0209b0e8): switch to mode
+/* Entry of the state GoBehindPlayer enters (sCameraGoBehindPlayerState): switch to mode
  * record 0x1e, place lookAt and pos from it (PlaceBehindTargetPlayer), and
  * set mFlags 0x100. */
 int dCamera_c::GoBehindPlayerState_Init() {

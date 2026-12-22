@@ -13,7 +13,7 @@
  * the __sinit_ov065_0211c9b8 shard (retail construction order).
  */
 
-// Notes: the data_ov065_0211c0d0 motion table, data_0209f2c0 clock byte,
+// Notes: the data_ov065_0211c0d0 motion table, gLevelSpecificSetting clock byte,
 // data_0209e650 RNG, and the ov035 CLPS block stay linker-named.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -59,7 +59,7 @@ extern const LiftMotion data_ov065_0211c0d0[4][2] = {
     {{0xb000, 0x14}, {-0x9000, 0x0}},
     {{0x0, 0x0}, {0x0, 0x0}},
 };
-extern u8 data_0209f2c0;                /* arm9 clock setting */
+extern u8 gLevelSpecificSetting; /* arm9 clock setting */
 
 /* int-returning, so the ROM materializes the 0/1 before testing it. */
 static inline int IsInRange(s32 v, s32 lo, s32 hi) {
@@ -115,7 +115,7 @@ int daObjCtMecha08_c::InitResources() {
     mHomePos.z = mPos.z;
     mMoveDir = 0;
 
-    u8 setting = data_0209f2c0;
+    u8 setting = gLevelSpecificSetting;
     mMoveTimer = data_ov065_0211c0d0[setting][mMoveDir].moveTimer;
     mSpeed.y = data_ov065_0211c0d0[setting][mMoveDir].vertSpeed;
     mTerminalVelocity = -0x3c000;
@@ -129,7 +129,7 @@ int daObjCtMecha08_c::InitResources() {
    The in-range test is an int-returning inline, which is what makes the ROM
    materialize its 0/1 before branching on it. */
 int daObjCtMecha08_c::Behavior() {
-    if (data_0209f2c0 == CLOCK_SETTING_STOPPED) {
+    if (gLevelSpecificSetting == CLOCK_SETTING_STOPPED) {
         mPos.y = mHomePos.y + LIFT_TRAVEL;
         UpdateModelPosAndRotY();
         if (IsClsnInRange(0, 0) != 0)
@@ -146,12 +146,12 @@ int daObjCtMecha08_c::Behavior() {
 
                 mMoveDir ^= 1;
 
-                int setting = data_0209f2c0;
+                int setting = gLevelSpecificSetting;
                 u8 d = mMoveDir;
                 mMoveTimer = data_ov065_0211c0d0[setting][d].moveTimer;
                 d = mMoveDir;
                 mSpeed.y = data_ov065_0211c0d0[setting][d].vertSpeed;
-                if (data_0209f2c0 == CLOCK_SETTING_RANDOM) {
+                if (gLevelSpecificSetting == CLOCK_SETTING_RANDOM) {
                     u32 rnd = RandomIntInternal(&data_0209e650.value);
                     mMoveTimer = (u16)((rnd % 6) * 20 + 10);
                 }

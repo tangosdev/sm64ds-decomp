@@ -2270,7 +2270,7 @@
       "source": "0x02122938",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cc0",
+      "symbol": "gKuriboUnbalanceAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cc0"
@@ -2290,7 +2290,7 @@
       "source": "0x02122940",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cc8",
+      "symbol": "gKuriboWaitAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cc8"

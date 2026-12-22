@@ -60,7 +60,7 @@ BTA_File *data_ov065_0211d16c[2] = {
 extern SharedFilePtr *data_ov065_0211d194[][3];
 extern SharedFilePtr *data_ov065_0211d198[][3];
 extern CLPS_Block *data_ov065_0211d19c[][3];
-extern u8 data_0209f2c0;
+extern u8 gLevelSpecificSetting;
 extern const int data_ov065_0211c0b8[4] = {
     0x1000,
     0x2000,
@@ -153,7 +153,7 @@ int daObjCtMecha04_c::InitResources() {
 
     mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);
 
-    mTargetBeltSpeed = data_ov065_0211c0b8[data_0209f2c0];
+    mTargetBeltSpeed = data_ov065_0211c0b8[gLevelSpecificSetting];
     mBeltSpeed = mTargetBeltSpeed;
     mTextureTransformer.speed = mBeltSpeed;
 
@@ -176,7 +176,7 @@ int daObjCtMecha04_c::InitResources() {
 }
 
 int daObjCtMecha04_c::Behavior() {
-    if (data_0209f2c0 == CLOCK_SETTING_STOPPED) {
+    if (gLevelSpecificSetting == CLOCK_SETTING_STOPPED) {
         mMeshCollider.SetStoodOnCallback(0);
         IsClsnInRange(0, 0);
     } else {
@@ -185,7 +185,7 @@ int daObjCtMecha04_c::Behavior() {
                 mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);
             }
 
-            if (data_0209f2c0 == CLOCK_SETTING_RANDOM) {
+            if (gLevelSpecificSetting == CLOCK_SETTING_RANDOM) {
                 if (ApproachLinear(mBeltSpeed, mTargetBeltSpeed, 0xcc) != 0 &&
                     DecIfAbove0_Short(&mDirectionTimer) == 0) {
                     unsigned int randomValue =
@@ -199,7 +199,7 @@ int daObjCtMecha04_c::Behavior() {
                     }
                 }
             } else {
-                mBeltSpeed = data_ov065_0211c0b8[data_0209f2c0];
+                mBeltSpeed = data_ov065_0211c0b8[gLevelSpecificSetting];
             }
 
             mTextureTransformer.speed = mBeltSpeed;

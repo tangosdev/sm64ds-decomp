@@ -49,7 +49,7 @@ struct daObjMarioCap_c : dEnemyBase_c {
        about Y, translation = position / 8) for DropShadowRadHeight. */
     Matrix4x3           mShadowMat;             /* 0x38c */
     /* The current state: a pointer to one of nine {enter, per-frame} records
-       in ov002 .bss (data_ov002_0210df04 .. df84), each a pair of 8-byte
+       in ov002 .bss (sMarioCap<per-frame>State), each a pair of 8-byte
        pointers-to-member filled in at static-init time by
        __sinit_ov002_02101064. EnterState
        stores a record here and runs its first member (the enter function);
@@ -165,24 +165,24 @@ struct daObjMarioCap_c : dEnemyBase_c {
     void CheckTouch();
 
     /* The nine {enter, per-frame} state pairs, in the state-table's order. */
-    int InitWait();         /* df64 enter;  type 0 */
-    int Wait();             /* df64 per-frame */
-    int InitTimedWait();    /* df84 enter;  type 1 */
-    int TimedWait();        /* df84 per-frame */
-    int InitTouchWait();    /* df04 enter;  type 2 */
-    int TouchWait();        /* df04 per-frame */
-    int InitTimedWait2();   /* df24 enter;  type 3 */
-    int TimedWait2();       /* df24 per-frame */
-    int InitSlide();        /* df34 enter;  types 4..9, 11, 16..18 */
-    int Slide();            /* df34 per-frame */
-    int InitTaken();        /* df54 enter;  the taken state */
-    int Taken();            /* df54 per-frame */
-    int InitAnim();         /* df74 enter;  types 10, 15, 20..22 */
-    int Anim();             /* df74 per-frame */
-    int InitFall();         /* df14 enter;  type 12 */
-    int Fall();             /* df14 per-frame */
-    int InitDormant();      /* df44 enter;  type 13 */
-    int Dormant();          /* df44 per-frame */
+    int InitWait();       /* enter;  type 0 */
+    int Wait();           /* per-frame */
+    int InitTimedWait();  /* enter;  type 1 */
+    int TimedWait();      /* per-frame */
+    int InitTouchWait();  /* enter;  type 2 */
+    int TouchWait();      /* per-frame */
+    int InitTimedWait2(); /* enter;  type 3 */
+    int TimedWait2();     /* per-frame */
+    int InitSlide();      /* enter;  types 4..9, 11, 16..18 */
+    int Slide();          /* per-frame */
+    int InitTaken();      /* enter;  the taken state */
+    int Taken();          /* per-frame */
+    int InitAnim();       /* enter;  types 10, 15, 20..22 */
+    int Anim();           /* per-frame */
+    int InitFall();       /* enter;  type 12 */
+    int Fall();           /* per-frame */
+    int InitDormant();    /* enter;  type 13 */
+    int Dormant();        /* per-frame */
 
     /* What the cap is, from the low byte of param1 (0xff reads as 0). Only the
        values the code gives a meaning to are named; the rest are plain numbers

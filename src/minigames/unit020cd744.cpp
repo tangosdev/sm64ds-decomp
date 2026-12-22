@@ -186,9 +186,9 @@ int sTrmpLineStrongPitchMid = 0x118;
 int sTrmpLinePushStrongPitchEnd = 0xfffffeca;
 int sTrmpLinePushWeakPitchMid = 0x118;
 int sTrmpLinePushWeakPitchEnd = 0xfffffeca;
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern Matrix4x3 gViewMtx;       /* the view matrix, Graphics3D.cpp */
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 extern int gGlobalTimer;
 
 void TrmpItem::GrowScale() {
@@ -457,7 +457,7 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
     position = jumper->GetPos();
     velocity = jumper->GetVelocity();
 
-    pushSum = data_020a0ebc;
+    pushSum = gZeroVector3;
     Vec3_Sub(&relativePosition, position, &mPos);
     positiveEndOffset = relativePosition;
     negativeEndOffset = relativePosition;
@@ -736,10 +736,10 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
     mPrevSide.x = mSide.x;
     mPrevSide.y = mSide.y;
     mPrevSide.z = mSide.z;
-    mRotation[0] = data_02092768.x;
-    mRotation[1] = data_02092768.y;
-    mRotation[2] = data_02092768.z;
-    mRotation[3] = data_02092768.w;
+    mRotation[0] = gIdentityQuaternion.x;
+    mRotation[1] = gIdentityQuaternion.y;
+    mRotation[2] = gIdentityQuaternion.z;
+    mRotation[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mRotation, &sUnitY, &mForward);
     mSizeIdx = itemType;
     mMotionKind = motion;
@@ -756,9 +756,9 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mModel = &mRingC;
         break;
     }
-    mScale.x = data_020a0ebc.x;
-    mScale.y = data_020a0ebc.y;
-    mScale.z = data_020a0ebc.z;
+    mScale.x = gZeroVector3.x;
+    mScale.y = gZeroVector3.y;
+    mScale.z = gZeroVector3.z;
     mAppearScale = 0;
     mUnusedInit = 0x5a;
     StartAppear();

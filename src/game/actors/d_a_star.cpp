@@ -160,7 +160,7 @@ extern "C" {
 extern u8 gCollectedStarId;
 extern u8 gNewStarCollected;
 extern s16 gNumCoins[];
-extern u8 data_0209d684;
+extern u8 gMessageResult;
 }
 
 extern "C" s16 GetAngleToCamera(int i);
@@ -176,11 +176,11 @@ extern signed char gNumStageStars[];
 
 extern "C" int NumVsStarsObtained(void);
 extern "C" {
-extern ModelFile data_ov002_0211092c;
+extern ModelFile gStarBoxModelFile;
 extern ModelFile gStarBaseModelFile;
 extern AnimFile gObjStarSwimGetAnimationFile;
 extern AnimFile gObjStarWaitAnimationFile;
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 extern int data_ov002_0210aa0c[3];
 extern StateHandler sStarStateTable[];
 extern u8 gCurrentStarId;
@@ -570,8 +570,8 @@ int daStarBase_c::InitResources()
     }
 
     if (mState != 0) {
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211092c), 1, 0x19) == 0) {
+        dExtSimpleModel_c::LoadFile(gNumberModelFile);
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBoxModelFile), 1, 0x19) == 0) {
             return 0;
         }
     } else {
@@ -796,8 +796,8 @@ int daStar_c::CleanupResources()
 int daStarBase_c::CleanupResources()
 {
     if (mState != 0) {
-        data_ov002_0211092c.Release();
-        data_ov002_0210d9a8.Release();
+        gStarBoxModelFile.Release();
+        gNumberModelFile.Release();
     } else {
         gStarBaseModelFile.Release();
     }
@@ -1328,7 +1328,7 @@ void daStar_c::StateCollectTalk() {
 LA:
         if (mBits.answer == 0) {
             u16 *starFlags = &mStarFlags;
-            *starFlags = (*starFlags & ~0xc00) | ((data_0209d684 & 3) << 10);
+            *starFlags = (*starFlags & ~0xc00) | ((gMessageResult & 3) << 10);
             {
                 u32 b3 = mBits.answer;
                 if (b3 == 1) {
@@ -1835,7 +1835,7 @@ int daStar_c::Collect(daPly_c *player) {
             }
         }
         StopMotion();
-        data_0209d684 = 0;
+        gMessageResult = 0;
         return 1;
     }
     return 0;
@@ -2981,7 +2981,7 @@ ModelFile gPowerStarModelFile(0x8015);
 ModelFile gTransparentStarModelFile(0x8017);
 ModelFile gObjStarSilverModelFile(0x8019);
 ModelFile gStarBaseModelFile(ASSET_STAR_BASE_BMD);
-ModelFile data_ov002_0211092c(0x801c);
+ModelFile gStarBoxModelFile(0x801c);
 AnimFile gObjStarGetAnimationFile(0x8016);
 AnimFile gObjStarSwimGetAnimationFile(0x801a);
 AnimFile gObjStarWaitAnimationFile(0x801b);

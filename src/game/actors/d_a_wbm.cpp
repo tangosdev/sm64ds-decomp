@@ -97,7 +97,7 @@ extern State data_ov098_0213c724;
 extern State data_ov098_0213c72c;
 extern State data_ov098_0213c71c;
 
-State data_ov098_0213c930[3] = {
+State sWbmStateTable[3] = {
     data_ov098_0213c724,
     data_ov098_0213c72c,
     data_ov098_0213c71c,
@@ -182,7 +182,7 @@ int daWbm_c::Behavior()
         return 1;
     }
 
-    (this->*data_ov098_0213c930[mState])();
+    (this->*sWbmStateTable[mState])();
 
     if (mVariant != 0) {
         UpdatePos(&mdCcAc_c);

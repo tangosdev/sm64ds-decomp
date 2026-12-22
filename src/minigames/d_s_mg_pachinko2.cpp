@@ -69,7 +69,7 @@ struct Entry {
 
 /* A random integer in [0, n): the top 15 bits of the shared generator,
    scaled. The same macro as d_s_mg_pachinko.cpp's. */
-#define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 extern "C" {
 

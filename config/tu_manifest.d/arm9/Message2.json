@@ -117,7 +117,7 @@
   ],
   "data": [
     {
-      "symbol": "data_0208ee64",
+      "symbol": "gPowersOfTen",
       "address": "0x0208ee64",
       "size": "0x8",
       "evidence": "u16[4]: number-format place values 100, 10, 1; Message2.cpp divides by them at the %N state"
@@ -129,7 +129,7 @@
       "evidence": "u8[8]: digit glyph bytes AddCharPair indexes for text code 3"
     },
     {
-      "symbol": "data_0208ee74",
+      "symbol": "gDigitGlyphs",
       "address": "0x0208ee74",
       "size": "0xc",
       "evidence": "u8[12]: decimal digit characters; Message2.cpp and Message.cpp AddChar them"

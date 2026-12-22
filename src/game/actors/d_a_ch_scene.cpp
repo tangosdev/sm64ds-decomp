@@ -34,7 +34,7 @@ void StartExitFaderWipe(int);
 void LoadLevel(int levelID, u32 entranceID, int starID, u32 arg3, s8 returnState);
 int IsStarCollectedInLevel(signed char levelID, int starID);
 
-extern u8 data_0209f2c0;
+extern u8 gLevelSpecificSetting;
 extern unsigned char gLocalPlayerId;
 extern daPly_c *gPlayers[];
 extern signed char gNextSublevel;
@@ -217,7 +217,7 @@ s32 daChScene_c::CleanupResources() {
    names: level in the top byte, entrance in the next, and LoadLevel's last
    argument in the third (0xff passes as -1). */
 void daChScene_c::LoadDestinationLevel() {
-    data_0209f2c0 = (u8)mAngle.z;
+    gLevelSpecificSetting = (u8)mAngle.z;
     {
         u32 v = param1;
         u32 hi = v >> 24;

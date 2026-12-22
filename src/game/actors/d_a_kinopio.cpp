@@ -64,9 +64,9 @@ extern "C" {
 extern const u8 data_ov085_0212f27c[4] = {20, 40, 60, 0}; /* star-count requirement table */
 
 /* ov002 statics -- the three models the variant-1 Toad preloads */
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 
 /* arm9 statics */
 extern s8 gCurrentSublevel;
@@ -317,9 +317,9 @@ void daKinopio_c::UpdateModelPose()
 int daKinopio_c::CleanupResources()
 {
     if (mVariant == 1) {
-        data_ov002_0210da40.Release();
-        data_ov002_0210d9a0.Release();
-        data_ov002_0210d9c0.Release();
+        gMarioCapModelFile.Release();
+        gLuigiCapModelFile.Release();
+        gWarioCapModelFile.Release();
     }
     gKinopioModelFile.Release();
     gKinopioIdleAnimFile.Release();
@@ -473,9 +473,9 @@ int daKinopio_c::InitResources()
         mMessageID = 0;
     mCapUniqueID = 0;
     if (mVariant == 1) {
-        dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+        dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+        dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+        dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
         if (func_02013a44() != 0) {
             daPly_c *player = ClosestPlayer();
             if (player != 0) {

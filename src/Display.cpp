@@ -34,10 +34,10 @@ class dFdBrightness_c;
 u8 data_0208ee00 = 1;
 
 u8 gSubScreenLayers;
-u8 data_0209d458;
+u8 gSubScreenWindows;
 u8 gMainScreenLayers;
-u8 data_0209d460;
-u8 data_0209d464;
+u8 gMainScreenWindows;
+u8 gSwapBuffersRequested;
 short gBg0HOffset;
 short gBg0VOffset;
 short gSubBg2VOffset;
@@ -56,19 +56,19 @@ short gBg1VOffset;
 short gBg1HOffset;
 dGraph_c::callback_c *gGraphCallback;
 dFdBrightness_c *data_0209d4ac;
-dFdBrightness_c *data_0209d4b0;
+dFdBrightness_c *gTransitionFader;
 union SoundModeStorage {
     u8 byte;
     u32 word;
 };
-union SoundModeStorage data_0209d4b4;
+union SoundModeStorage gSoundMode;
 
 extern "C" int GetSoundMode(void) {
-    return data_0209d4b4.byte;
+    return gSoundMode.byte;
 }
 
 extern "C" void SetSoundMode(int mode) {
-    data_0209d4b4.byte = mode;
+    gSoundMode.byte = mode;
     switch (mode) {
     case 0:
         Sound_ChangeOutputEffect(1);
@@ -93,7 +93,7 @@ void func_02019440(void) {
     MI_CpuClearFast((void *)HW_PLTT, HW_PLTT_SIZE);
     gGraphCallback = 0;
     data_0209d4ac = 0;
-    data_0209d4b0 = 0;
+    gTransitionFader = 0;
     func_0200f4f4();
     func_0200f46c();
 }
@@ -153,14 +153,14 @@ extern "C" void func_02019100(void) {
     dGraph_c::callback_c *o = gGraphCallback;
     if (o)
         o->GraphCallback3();
-    data_0209d464 = 0;
+    gSwapBuffersRequested = 0;
 }
 
 extern "C" void func_020190b8(void) {
     if (func_02019018() == 0)
         return;
     G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_W);
-    data_0209d464 = 1;
+    gSwapBuffersRequested = 1;
 }
 
 extern "C" void Enable3dEngines(void) {

@@ -645,7 +645,7 @@ s32 dScMiniGm_c::Behavior()
         SaveIfDirty();
         return 1;
     }
-    RandomIntInternal(&data_0209d4b8.value);
+    RandomIntInternal(&gMinigameRng.value);
     RandomIntInternal(&data_0209e650.value);
 
     if (mPrevPageTimer > 0) {

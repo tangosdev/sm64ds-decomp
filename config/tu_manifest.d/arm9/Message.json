@@ -289,7 +289,7 @@
       "evidence": "u8. Referenced by Message::DisplaySaving, Message::Update, Message::UpdateWindow, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d654",
+      "symbol": "gIsSavingMessageDisplayed",
       "address": "0x0209d654",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -303,7 +303,7 @@
       "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, Message::OpenDemoMessage, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d65c",
+      "symbol": "gMsgLineOffsetX",
       "address": "0x0209d65c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -331,14 +331,14 @@
       "evidence": "u8. Referenced by LoadControllerModeText, Message::Display, Message::DisplayControllerModeText, Message::DisplayDontSaveText, Message::DisplayLevelClearText, Message::DisplayPauseText, Message::DisplaySaveMenuText, Message::DisplaySaveStatusText and 6 more. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d66c",
+      "symbol": "gMsgAdvanceRequested",
       "address": "0x0209d66c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::Update, ProcessKuppaScript, daC_Jugem_c::StateArriveMain, daC_Jugem_c::StateGuideMain, ResetGlobals. Global: also referenced from Message2.cpp, ov085, KuppaScript.cpp."
     },
     {
-      "symbol": "data_0209d670",
+      "symbol": "gIsMessageDisappearing",
       "address": "0x0209d670",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -352,28 +352,28 @@
       "evidence": "u8. Referenced by LoadControllerModeText, Message::DisplayControllerModeText, Message::DisplaySaveStatusText, Message_DrawLineBG2, Message::DrawGlyphRun, DisplayGameOverText. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d678",
+      "symbol": "gMsgGlyphShift",
       "address": "0x0209d678",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::AddChar, Message::DisplayText, Message::LayoutLine, DrawCourseTitle. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d67c",
+      "symbol": "gSaveMessageTimer",
       "address": "0x0209d67c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::DisplaySaving, dScStage_c::UpdateMessage, ResetGlobals. Only this file references it, but include/decl_common.h declares it, so it stays global."
     },
     {
-      "symbol": "data_0209d680",
+      "symbol": "gMsgBoxOpenStep",
       "address": "0x0209d680",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "u8. Referenced by Message::DisplaySaving, Message::UpdateWindow, DisplayCreditText, Message::OpenDemoMessage, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d684",
+      "symbol": "gMessageResult",
       "address": "0x0209d684",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -429,7 +429,7 @@
       "evidence": "u8. Referenced by Message::LayoutLine, Message::Update, ScrollText. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6a4",
+      "symbol": "gMsgLineGlyphCount",
       "address": "0x0209d6a4",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -450,7 +450,7 @@
       "evidence": "u8. Referenced by Message::UpdateWindow, OpenMessage. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6b0",
+      "symbol": "gMsgLineWidth",
       "address": "0x0209d6b0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -569,7 +569,7 @@
       "evidence": "u8 *. Referenced by Message::DisplayCourseNameForStarSelect, Message::DisplaySaving, Message::DisplayStarNameForStarSelect, Message::DisplayText, Message::LayoutLine, Message::Update, Message_DrawCenteredLine, Message_DrawLineBG2 and 6 more. Global: also referenced from Message2.cpp."
     },
     {
-      "symbol": "data_0209d6f4",
+      "symbol": "gCurrentMsgText",
       "address": "0x0209d6f4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -641,9 +641,9 @@
     "Message is NOT polymorphic -- no RTTI, no vtable, no ctor/dtor -- so no key-function partition; every member is static except Display and they migrate freely. The display entry points drive one shared render state around 0x0209d660 plus the star-entry table at data_0209d708.",
     "#pragma defer_codegen off gives source-order emission: src/Message.cpp lists definitions ROM-ascending and the emitted section order is ROM-ascending. Deferred codegen was unusable because the three optimization-pragma functions would read their offs last-wins at end of file.",
     "The address-named helpers and the two C helpers (LoadControllerModeText, Message_DrawCenteredLine) keep extern \"C\" linkage and their existing names. LoadControllerModeText keeps its per-function opt_common_subs off under a scoped #pragma push/pop.",
-    "data_0209d6f4 is declared `volatile int`: DisplayCourseNameForStarSelect stores it twice back-to-back and both stores must emit under the merged decl.",
+    "gCurrentMsgText is declared `volatile int`: DisplayCourseNameForStarSelect stores it twice back-to-back and both stores must emit under the merged decl.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
-    ".bss 0x0209d64c..0x0209e64c (2026-11-06): the 51 objects of the message run are defined in this file instead of declared extern. All are global: 49 are referenced from another tree fragment of the original TU (Message2.cpp, SetTextGlobals, LoadFont, LoadText) or from outside the run, and the two this file alone references (data_0209d654, data_0209d67c) are declared in include/decl_common.h. Once the five fragments are one file, objects with no reader outside the run can become statics. Names are unchanged: the address-named objects keep their address names, and no symbols.txt row moves. Types follow the existing declarations (data_0209d6f4 keeps this file's volatile int spelling; gMsgChoicePositions is u8[4], the bound its 4-byte slot allows; data_0209d710 is u8[0x3c]; data_0209d74c is s32[0x3c0], 0xf00 bytes, the size Message.cpp's MultiStore_Int clears)."
+    ".bss 0x0209d64c..0x0209e64c (2026-11-06): the 51 objects of the message run are defined in this file instead of declared extern. All are global: 49 are referenced from another tree fragment of the original TU (Message2.cpp, SetTextGlobals, LoadFont, LoadText) or from outside the run, and the two this file alone references (gIsSavingMessageDisplayed, gSaveMessageTimer) are declared in include/decl_common.h. Once the five fragments are one file, objects with no reader outside the run can become statics. Names are unchanged: the address-named objects keep their address names, and no symbols.txt row moves. Types follow the existing declarations (gCurrentMsgText keeps this file's volatile int spelling; gMsgChoicePositions is u8[4], the bound its 4-byte slot allows; data_0209d710 is u8[0x3c]; data_0209d74c is s32[0x3c0], 0xf00 bytes, the size Message.cpp's MultiStore_Int clears)."
   ],
   "production_mode": "intact-object",
   "verification": {

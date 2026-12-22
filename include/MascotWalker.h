@@ -53,7 +53,7 @@ struct MascotWalker {
     Vector3 mDir;   /* 0xd4 -- unit vector toward the next point */
     s32 mPathPoint; /* 0xe0 -- the point being walked to */
     s32 mPathIndex; /* 0xe4 -- which of the four paths, cycling */
-    /* Load copies data_020a0edc's x/y/z into 0xe8/0xea/0xec, the same start
+    /* Load copies gZeroVector3_16's x/y/z into 0xe8/0xea/0xec, the same start
        rotation Dealer::Load copies into Dealer::mRot. */
     s16 mAngleX;      /* 0xe8 */
     s16 mAngleY;      /* 0xea -- eased toward mTargetAngle */

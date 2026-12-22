@@ -122,10 +122,10 @@ struct ChompState {
     ChompPmf execute;   /* Behavior calls it every frame */
 };
 
-extern ModelFile data_ov100_021486bc;
-extern ModelFile data_ov100_021486a4;
-extern AnimFile data_ov100_021486ac;
-extern AnimFile data_ov100_021486b4;
+extern ModelFile gOV100WanwanModelFile;
+extern ModelFile gOV100ChainModelFile;
+extern AnimFile gOV100WanwanWaitAnimationFile;
+extern AnimFile gOV100WanwanAttackAnimationFile;
 
 struct Vector3_16;
 struct dCc_c;
@@ -134,7 +134,7 @@ void func_02012694(unsigned int, const Vector3 *);
 void LoadSilverStarAndNumber();
 void UnloadSilverStarAndNumber();
 
-extern ModelFile data_ov002_0211092c;
+extern ModelFile gStarBoxModelFile;
 extern ChompState data_ov100_021486f4;
 s32 data_ov100_02148008[3] = {0, -0xa0000, 0};
 extern unsigned char gGameMode;
@@ -431,9 +431,9 @@ int daWanwan2_c::func_ov100_02143aa4() {
 
 /* -------------------------------------------------------------------------- */
 /* The walking state's enter member (data_ov100_02148000): start the walk
-   animation from data_ov100_021486ac. Was a C source. */
+   animation from gOV100WanwanWaitAnimationFile. Was a C source. */
 int daWanwan2_c::func_ov100_02143ae0() {
-    mAnmModel.SetAnim((BCA_File *)data_ov100_021486ac.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOV100WanwanWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -480,11 +480,11 @@ void daWanwan2_c::func_ov100_02143b68() {
    star and number resources. */
 int daWanwan2_c::CleanupResources()
 {
-    data_ov002_0211092c.Release();
-    data_ov100_021486bc.Release();
-    data_ov100_021486a4.Release();
-    data_ov100_021486ac.Release();
-    data_ov100_021486b4.Release();
+    gStarBoxModelFile.Release();
+    gOV100WanwanModelFile.Release();
+    gOV100ChainModelFile.Release();
+    gOV100WanwanWaitAnimationFile.Release();
+    gOV100WanwanAttackAnimationFile.Release();
     UnloadSilverStarAndNumber();
     return 1;
 }
@@ -626,25 +626,25 @@ int daWanwan2_c::Behavior()
 }
 
 /* -------------------------------------------------------------------------- */
-/* Loads the files (data_ov100_021486bc is the body model, loaded into
-   mAnmModel; data_ov100_021486a4 the link model, set on each mModels[i];
-   data_ov100_021486ac the walk animation the enter member plays;
-   data_ov100_021486b4 is loaded and released here and used nowhere else in
-   this source; data_ov002_0211092c is not identified), sets up the shadows,
+/* Loads the files (gOV100WanwanModelFile is the body model, loaded into
+   mAnmModel; gOV100ChainModelFile the link model, set on each mModels[i];
+   gOV100WanwanWaitAnimationFile the walk animation the enter member plays;
+   gOV100WanwanAttackAnimationFile is loaded and released here and used nowhere else in
+   this source; gStarBoxModelFile is not identified), sets up the shadows,
    reads the path ID and spawn parameter out of param1, sets gravity and the
    collision cylinder, seeds the links, the coin timer and the path, and
    enters the walking state. */
 int daWanwan2_c::InitResources()
 {
-    dExtSimpleModel_c::LoadFile(data_ov002_0211092c);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov100_021486bc), 1, -1);
-    dExtSimpleModel_c::LoadFile(data_ov100_021486a4);
-    dExtFrameCtrl_c::LoadFile(data_ov100_021486ac);
-    dExtFrameCtrl_c::LoadFile(data_ov100_021486b4);
+    dExtSimpleModel_c::LoadFile(gStarBoxModelFile);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gOV100WanwanModelFile), 1, -1);
+    dExtSimpleModel_c::LoadFile(gOV100ChainModelFile);
+    dExtFrameCtrl_c::LoadFile(gOV100WanwanWaitAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gOV100WanwanAttackAnimationFile);
     LoadSilverStarAndNumber();
 
     for (int i = 0; i < daWanwan2_NUM_LINKS; i++)
-        mModels[i].SetFile((BMD_File *)data_ov100_021486a4.filePtr, 1, -1);
+        mModels[i].SetFile((BMD_File *)gOV100ChainModelFile.filePtr, 1, -1);
 
     /* The body's drop shadow, then one per link. */
     mShadowModel.InitCylinder();
@@ -753,10 +753,10 @@ extern "C" SpawnInfo<daWanwan2_c> g_profile_WANWAN2 = {
 /* Static-init globals (was the handwritten __sinit_ov100_021475a4 shard).
  * Handles first, in construction order, then the state record. That is
  * what emits __sinit_d_a_wanwan2.cpp. */
-ModelFile data_ov100_021486bc(0x9c02);
-ModelFile data_ov100_021486a4(0x9c01);
-AnimFile data_ov100_021486ac(0x9c04);
-AnimFile data_ov100_021486b4(0x9c03);
+ModelFile gOV100WanwanModelFile(0x9c02);
+ModelFile gOV100ChainModelFile(0x9c01);
+AnimFile gOV100WanwanWaitAnimationFile(0x9c04);
+AnimFile gOV100WanwanAttackAnimationFile(0x9c03);
 ChompState data_ov100_021486f4 = {
     &daWanwan2_c::func_ov100_02143ae0,
     &daWanwan2_c::func_ov100_02143aa4,

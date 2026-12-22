@@ -117,8 +117,8 @@ extern void FreeGfxSlotsById(int arg);
 void Mg_InitMusic();
 extern void Enable3dEngines(void);
 extern MgEntry gMgMenuRow;
-extern unsigned char data_0209d460;
-extern unsigned char data_0209d458;
+extern unsigned char gMainScreenWindows;
+extern unsigned char gSubScreenWindows;
 
 /* The scene's five saved records: func_02013580(table, i) reads record i of
    save table `table`, func_02013568(table, i, v) writes it, and
@@ -1906,8 +1906,8 @@ void dScMgBase_c::UpdateMenu() {
    the exact mirror of slot 29: 29 saves the screen and draws the three-item
    overlay menu over it, and this restores everything 29 saved.  POWCNT1's
    screen-swap bit comes back out of mSavedScreenSwap; both DISPCNTs get their
-   layer-enable fields back from data_0209d460 / data_0209d458 and then their
-   BG-enable fields back from mSavedMainBgBits / mSavedSubBgBits; 0x400 bytes
+   window-enable fields back from gMainScreenWindows / gSubScreenWindows and then
+   their BG-enable fields back from mSavedMainBgBits / mSavedSubBgBits; 0x400 bytes
    of BG palette come back out of the buffer at +0x4228, the second 0x200 of it
    to the sub screen; and 0x2000 bytes of sub-screen OBJ VRAM go back to
    0x06606000 from +0x2228.  dScMgBase_c::OnGraphCallback2 calls this one when
@@ -1937,8 +1937,8 @@ void dScMgBase_c::RestoreScreenFromMenu() {
     REG_DISPCNT &= ~0x1f00;
     REG_DISPCNT_SUB &= ~0x1f00;
     REG_POWCNT1 = (mSavedScreenSwap << 15) | (REG_POWCNT1 & ~0x8000);
-    GX_SetVisibleWnd(data_0209d460);
-    GXS_SetVisibleWnd(data_0209d458);
+    GX_SetVisibleWnd(gMainScreenWindows);
+    GXS_SetVisibleWnd(gSubScreenWindows);
 
     GX_LoadBGPltt(mSavedBgPltt, 0x20, 0x1e0);
     /* The sub palette is reached as colour 0x100 of the buffer: as
@@ -2734,8 +2734,8 @@ bool dScMgBase_c::BeforeInitResources()
     Mg_LoadBannerFiles();
     dScene_c::SetFaders(&gSceneWipe);
     gSceneWipe.SetType(0);
-    data_0209d460 = 0;
-    data_0209d458 = 0;
+    gMainScreenWindows = 0;
+    gSubScreenWindows = 0;
     InitSubScreenBg();
     return 1;
 }

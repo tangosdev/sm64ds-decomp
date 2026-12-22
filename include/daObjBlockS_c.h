@@ -136,7 +136,7 @@ struct daObjBlockS_c : dBgActor_c {
     void UpdateModelMatrix();
 
     /* The values of mState: each indexes one {enter, update} pair in the table
-       at data_ov098_0213c878 (see src/game/actors/d_a_obj_block_s.cpp). The names
+       at sBlockSStateTable (see src/game/actors/d_a_obj_block_s.cpp). The names
        describe what the handlers do; the ROM stores none. */
     enum State {
         STATE_IDLE = 0,     /* sitting where it was placed or landed */

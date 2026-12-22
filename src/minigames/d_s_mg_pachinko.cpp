@@ -81,7 +81,7 @@ struct OamAttr;
 #define SHOT_OFF(member) (SHOT_BASE + (int)&((dScMgPachinko_shot *)0)->member)
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
-#define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -1008,7 +1008,7 @@ void dScMgPachinko_c::Pipe_StateRise(int i) {
 /* Rolls a random kind for pipe n from sPachinkoPipeKinds and resets it to
    rise (or, for kind 2, sink). */
 void dScMgPachinko_c::Pipe_StatePick(int n) {
-    u32 rnd = RandomIntInternal(&data_0209d4b8.value);
+    u32 rnd = RandomIntInternal(&gMinigameRng.value);
     int kind = sPachinkoPipeKinds[(((rnd >> 16) & 0x7fff) * 2) >> 15];
     mPipe[n].state = kind;
     mPipe[n].phase = 0;
@@ -1579,8 +1579,8 @@ void dScMgPachinko_c::SpawnWave() {
         if (mBall[i].active != 0)
             continue;
         mBall[i].active = 1;
-        ra = RandomIntInternal(&data_0209d4b8.value);
-        rb = RandomIntInternal(&data_0209d4b8.value);
+        ra = RandomIntInternal(&gMinigameRng.value);
+        rb = RandomIntInternal(&gMinigameRng.value);
         mBall[i].x = (sPachinkoWaveColumnX[((rb >> 16) & 0x7fff) * 5 >> 15] +
                       (((ra >> 16) & 0x7fff) * 4 >> 15) * 8)
                      << 12;
@@ -1589,7 +1589,7 @@ void dScMgPachinko_c::SpawnWave() {
         mBall[i].velY = 0;
         mBall[i].state = 0;
         mBall[i].started = 0;
-        ra = RandomIntInternal(&data_0209d4b8.value);
+        ra = RandomIntInternal(&gMinigameRng.value);
         mBall[i].timer = (((ra >> 16) & 0x7fff) * 8 >> 15) << 4;
         mBall[i].rotation = 0;
         mBall[i].sound = 0;

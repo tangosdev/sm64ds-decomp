@@ -60,10 +60,10 @@ enum {
     MANTA_STAR_FLAG = 0x40
 };
 
-extern ModelFile data_ov090_02134524;
+extern ModelFile gMantaModelFile;
 extern ModelFile gWRingModelFile;
-extern ModelFile data_ov002_0210d9a8;
-extern AnimFile data_ov090_0213452c;
+extern ModelFile gNumberModelFile;
+extern AnimFile gMantaSwimAnimationFile;
 extern unsigned char gGameMode;
 
 extern MantaState sMantaSwimState;
@@ -184,7 +184,7 @@ int daManta_c::ExecuteSwim() {
 
 /* State init. Swim anim at 1.0, empty ring list. */
 int daManta_c::EnterSwim() {
-    mAnmModel.SetAnim((BCA_File *)data_ov090_0213452c.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMantaSwimAnimationFile.filePtr, 0, 0x1000, 0);
     mHitRing = 0;
     mRingWrite = 0;
     mRingRead = 0;
@@ -227,10 +227,10 @@ void daManta_c::UpdateModelAndRingPos() {
 }
 
 int daManta_c::CleanupResources() {
-    data_ov090_02134524.Release();
+    gMantaModelFile.Release();
     gWRingModelFile.Release();
-    data_ov002_0210d9a8.Release();
-    data_ov090_0213452c.Release();
+    gNumberModelFile.Release();
+    gMantaSwimAnimationFile.Release();
     return 1;
 }
 
@@ -296,10 +296,10 @@ static inline int IsGameMode(int mode) {
 }
 
 int daManta_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov090_02134524), 1, -1);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMantaModelFile), 1, -1);
     dExtSimpleModel_c::LoadFile(gWRingModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
-    dExtFrameCtrl_c::LoadFile(data_ov090_0213452c);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
+    dExtFrameCtrl_c::LoadFile(gMantaSwimAnimationFile);
 
     mPathID = param1 & 0xff;
     mStarID = (param1 >> 12) & 15;
@@ -354,8 +354,8 @@ daManta_c *daManta_c_classInit() {
 
 /* dExtSimpleModel_c, anim, then the state record. The record's pointer-to-member
  * descriptors stay anonymous. This is what emits __sinit_d_a_manta.cpp. */
-ModelFile data_ov090_02134524(MANTA_MODEL_FILE);
-AnimFile data_ov090_0213452c(MANTA_SWIM_ANIMATION_FILE);
+ModelFile gMantaModelFile(MANTA_MODEL_FILE);
+AnimFile gMantaSwimAnimationFile(MANTA_SWIM_ANIMATION_FILE);
 MantaState sMantaSwimState = {
     &daManta_c::EnterSwim,
     &daManta_c::ExecuteSwim,

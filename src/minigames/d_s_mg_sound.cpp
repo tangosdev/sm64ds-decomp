@@ -85,8 +85,7 @@ struct PmfEntry {
     Pmf pmf;
 };
 
-#define RND (((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff)
-
+#define RND (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff)
 
 extern "C" {
 extern void Hud_RenderSprite(OamAttr *a, int b, int c, int d, int e);

@@ -84,7 +84,7 @@ extern TexSeqFile gPenguinAngryTextureSequenceFile;
 extern TexSeqFile gPenguinWait1TextureSequenceFile;
 extern AnimFile gPenguinWait1AnimationFile;
 extern PgMthrState sPgMthrStateTable[3];
-extern ModelFile data_ov018_02113c00;
+extern ModelFile gPenguinModelFile;
 extern SharedFilePtr *data_ov018_02112c04[2];
 extern SharedFilePtr *data_ov018_02112c0c[2];
 }
@@ -95,14 +95,14 @@ daPgMthr_c *daPgMthr_c_classInit() {
 
 int daPgMthr_c::InitResources()
 {
-    BMD_File *m = dExtSimpleModel_c::LoadFile(data_ov018_02113c00);
+    BMD_File *m = dExtSimpleModel_c::LoadFile(gPenguinModelFile);
     mAnmModel.SetFile(m, 1, 1);
     for (int i = 0; i < 2; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov018_02112c0c[i]);
     for (int i = 0; i < 2; i++) {
         SharedFilePtr *t = data_ov018_02112c04[i];
         dExtAnmTexPat_c::LoadFile(*t);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov018_02113c00.filePtr, *(BTP_File *)t->filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gPenguinModelFile.filePtr, *(BTP_File *)t->filePtr);
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
@@ -159,7 +159,7 @@ void daPgMthr_c::OnPendingDestroy()
 
 int daPgMthr_c::CleanupResources()
 {
-    data_ov018_02113c00.Release();
+    gPenguinModelFile.Release();
     for (int i = 0; i < 2; i++)
         data_ov018_02112c0c[i]->Release();
     for (int i = 0; i < 2; i++)
@@ -461,7 +461,7 @@ daPly_c *daPgMthr_c::FindNewToucher() {
 /* File-scope objects __sinit_d_a_pg_mthr.cpp initializes: the five resource
    handles in construction order, then the three {enter, update} state pairs
    the dispatch helpers index by state. */
-ModelFile data_ov018_02113c00(ASSET_PENGUIN_BMD);                     /* model */
+ModelFile gPenguinModelFile(ASSET_PENGUIN_BMD);                       /* model */
 AnimFile gPenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA);         /* stand/talk anim */
 AnimFile gPenguinWalkAnimationFile(ASSET_PENGUIN_WALK_BCA);           /* walk anim */
 TexSeqFile gPenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP); /* walk texseq */

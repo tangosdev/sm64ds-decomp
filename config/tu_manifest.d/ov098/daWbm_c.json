@@ -10,7 +10,7 @@
     "contiguous linker run: 0x213b47c..0x213bf10, 13 function(s), from build/tu_map.json (tools/tu_map.py), plus the class factory daWbm_c_classInit at 0x0213bf10..0x0213bf60, which tu_map.py leaves as its own one-function run; this entry licenses 0x0213b47c..0x0213bf60 as one file.",
     "class label(s): daWbm_c -- the cartridge's own RTTI spelling. Read out of extracted/overlays/overlay_0098.bin (ov098 loads at 0x02137be0): _ZTS at 0x0213c734 is the string \"7daWbm_c\" plus its NUL; _ZTI at 0x0213c740 reads [__si_class_type_info+8 (0x0209a764), that string, _ZTI12dEnemyBase_c (ov002 0x021081c0)]; and the typeinfo word of the two-word header before the _ZTV address point 0x0213c770 reads 0x0213c740. The tree called the class WaterBomb until it took this RTTI spelling.",
     "FACTORY FOLDED: daWbm_c_classInit is contiguous with the run (no gap at 0x0213bf10) and ends at the module's .text end 0x0213bf60. Written as `return (int *)new daWbm_c;` first in the source, it emits last, at its ROM address, and the synthesized constructor reproduces the ROM body (operator new(972), dEnemyBase_c C2, vptr, then the dCcAc_c, dBgCh_Actr, dExtSimpleModel_c and dExtShadowModel_c C1 calls). Same shape as the promoted neighbour config/tu_manifest.d/ov098/daObjYajirusi_c.json.",
-    "MEASURED: the members StateDrop, StateFall and StateBounce are this class's states. __sinit_ov098_0213c2b4 copies three pointer-to-member constants from ov098 .data 0x0213c71c..0x0213c734 into the state table data_ov098_0213c930 (.bss) that Behavior indexes by mState, and ov098 relocs.txt resolves them as state 0 -> 0x0213b9d8 (StateDrop), 1 -> 0x0213bb1c (StateFall), 2 -> 0x0213b7e8 (StateBounce).",
+    "MEASURED: the members StateDrop, StateFall and StateBounce are this class's states. __sinit_ov098_0213c2b4 copies three pointer-to-member constants from ov098 .data 0x0213c71c..0x0213c734 into the state table sWbmStateTable (.bss) that Behavior indexes by mState, and ov098 relocs.txt resolves them as state 0 -> 0x0213b9d8 (StateDrop), 1 -> 0x0213bb1c (StateFall), 2 -> 0x0213b7e8 (StateBounce).",
     "MEASURED: the empty inline destructor in the class header emits D1 ahead of D0, the cartridge's order (0x0213b47c then 0x0213b4c4), and no D2.",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU)"
   ],
@@ -158,7 +158,7 @@
       "evidence": "compiler-generated destructor-registration node for the model handle"
     },
     {
-      "symbol": "data_ov098_0213c930",
+      "symbol": "sWbmStateTable",
       "address": "0x0213c930",
       "size": "0x00000018",
       "binding": "STB_GLOBAL",
@@ -571,7 +571,7 @@
       "source": "0x0213c338",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c930",
+      "symbol": "sWbmStateTable",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c930"

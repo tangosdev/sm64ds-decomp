@@ -33,7 +33,7 @@
  * - func_ov063_021169c4 is this class's own shadow helper (writes
  *   mModel.mat4x3, drops mShadowModel; Render is its only caller). It is a
  *   real member now; its ROM symbol carries the daTBasket_c mangle.
- * - data_ov063_0211edec is the shared model file both this class and daTrs_c
+ * - gTBasketModelFile is the shared model file both this class and daTrs_c
  *   load and release. This TU defines the handle and owns its initializer
  *   and BSS storage through the intact-object manifest.
  * - The factory is `return new daTBasket_c()`: this TU emits the vtable, so

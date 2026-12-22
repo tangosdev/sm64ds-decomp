@@ -64,7 +64,7 @@ extern "C" {
  * ever read at [0]. */
 extern u32 gTitleCursor;
 extern dFdBrightness_c *gSceneFader;
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 extern u8 gGameMode;
 /* The scene-wide colour fader, dScene_c's dFdColor_c in
    src/game/stages/d_scene.cpp. */
@@ -229,7 +229,7 @@ s32 dScTitle_c::CleanupResources() {
  * cursor one entry (up adds 0x35) with the repeat delay at mRepeatDelay,
  * wrapping the index modulo 0x36. */
 s32 dScTitle_c::Behavior() {
-    if (gSceneFader->IsAtStart() && ((data_020a0e58[0].pressed & 9) | IsTouchStarted()) != 0) {
+    if (gSceneFader->IsAtStart() && ((gButtonInputs[0].pressed & 9) | IsTouchStarted()) != 0) {
         u32 i;
         s8 t;
         func_02012790(1);
@@ -250,16 +250,16 @@ s32 dScTitle_c::Behavior() {
             gSceneColorFader.color = 0x7fff;
         }
     } else {
-        u16 v = data_020a0e58[0].held;
+        u16 v = gButtonInputs[0].held;
         if (v & 0x40) {
-            int h = data_020a0e58[0].pressed & 0x40;
+            int h = gButtonInputs[0].pressed & 0x40;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += 53;
                 func_02012790(0);
             }
         } else if (v & 0x80) {
-            int h = data_020a0e58[0].pressed & 0x80;
+            int h = gButtonInputs[0].pressed & 0x80;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += 1;

@@ -308,28 +308,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov014_02114968",
+      "symbol": "gWanwanModelFile",
       "address": "0x02114968",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x9c02"
     },
     {
-      "symbol": "data_ov014_02114970",
+      "symbol": "gWanwanAttackAnimationFile",
       "address": "0x02114970",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x9c03"
     },
     {
-      "symbol": "data_ov014_02114978",
+      "symbol": "gChainModelFile",
       "address": "0x02114978",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x9c01"
     },
     {
-      "symbol": "data_ov014_02114980",
+      "symbol": "gWanwanWaitAnimationFile",
       "address": "0x02114980",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -488,7 +488,7 @@
       "source": "0x02113290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114968",
+      "symbol": "gWanwanModelFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114968"
@@ -518,7 +518,7 @@
       "source": "0x021132a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114978",
+      "symbol": "gChainModelFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114978"
@@ -538,7 +538,7 @@
       "source": "0x021132ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114980",
+      "symbol": "gWanwanWaitAnimationFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114980"
@@ -568,7 +568,7 @@
       "source": "0x021132bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov014_02114970",
+      "symbol": "gWanwanAttackAnimationFile",
       "addend": 0,
       "target_module": "ov014",
       "target_address": "0x02114970"

@@ -184,13 +184,13 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov090_02134524",
+      "symbol": "gMantaModelFile",
       "address": "0x02134524",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 0x39d"
     },
     {
-      "symbol": "data_ov090_0213452c",
+      "symbol": "gMantaSwimAnimationFile",
       "address": "0x0213452c",
       "size": "0x8",
       "evidence": "anim resource handle constructed with file ID 0x39e"
@@ -301,7 +301,7 @@
       "source": "0x02133f20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_02134524",
+      "symbol": "gMantaModelFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x02134524"
@@ -331,7 +331,7 @@
       "source": "0x02133f30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_0213452c",
+      "symbol": "gMantaSwimAnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x0213452c"

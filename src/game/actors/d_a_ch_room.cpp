@@ -10,7 +10,7 @@
  *   parameter spellings disagree.
  * - gPlayers is the player table, gLocalPlayerId the current player
  *   index. Typed here as dActor_c *: Behavior only uses mPos and mAreaId.
- * - data_020a0ebc is arm9's zero Vector3 (0xc bytes of .bss after
+ * - gZeroVector3 is arm9's zero Vector3 (0xc bytes of .bss after
  *   GAME_HEAP_PTR, constructed (0, 0, 0) in Heap.cpp); here it is the
  *   translation Vec3_RotateYAndTranslate adds.
  * - D1/D0 come from the header's inline dtor: writing them out of line here
@@ -30,7 +30,7 @@ void ChangeArea(int);
 
 extern u8 gLocalPlayerId;
 extern daPly_c *gPlayers[];
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 
 daChRoom_c *daChRoom_c_classInit() {
     return new daChRoom_c();
@@ -54,7 +54,7 @@ int daChRoom_c::Behavior() {
 
     player = gPlayers[gLocalPlayerId];
     Vec3_Sub(&delta, &player->mPos, &mPos);
-    Vec3_RotateYAndTranslate(&local, &data_020a0ebc, mAngle.y, &delta);
+    Vec3_RotateYAndTranslate(&local, &gZeroVector3, mAngle.y, &delta);
 
     distX = local.x;
     if (distX < 0)

@@ -20,10 +20,10 @@ ModelFile gCoinBluePoly32ModelFile(0x9c06);
 ModelFile gFeatherModelFile(0x800c);
 ModelFile gPFlowerCloseModelFile(0x0483);
 ModelFile gPFlowerOpenModelFile(0x0484);
-ModelFile data_ov002_0210da40(0x8011);
-ModelFile data_ov002_0210d9a0(0x8010);
-ModelFile data_ov002_0210d9c0(0x8014);
-ModelFile data_ov002_0210d9a8(0x8009);
+ModelFile gMarioCapModelFile(0x8011);
+ModelFile gLuigiCapModelFile(0x8010);
+ModelFile gWarioCapModelFile(0x8014);
+ModelFile gNumberModelFile(0x8009);
 ModelFile gSilverNumberModelFile(0x800b);
 TexSeqFile gNumberTextureSequenceFile(0x800a);
 TexSeqFile gSNumberTextureSequenceFile(0x0453); /* s_number.btp, the silver digits */

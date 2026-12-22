@@ -24,7 +24,7 @@ inline LevelRng::LevelRng() {
     func_0203b9b4(&value, 1);
 }
 
-LevelRng data_0209d4b8;
+LevelRng gMinigameRng;
 Timer gRaceTimer;
 
 s64 Timer::GetTime()

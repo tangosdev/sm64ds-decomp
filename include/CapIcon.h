@@ -59,7 +59,7 @@ struct dCapIcon_c {
     u32 mOwnerUniqueID;           /* 0x08 */
     struct dCapIcon_c *mPrev;     /* 0x0c */
     struct dCapIcon_c *mNext;     /* 0x10 */
-    /* Index into the global slot table data_0209f3e8, or -1 for "not held". */
+    /* Index into the global slot table gMapCapIconActors, or -1 for "not held". */
     s32 mSlot;                    /* 0x14 */
     /* Which character's list this node is in. Unlink parks it at 3. */
     u8 mCharacter;                /* 0x18 */

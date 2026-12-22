@@ -9,9 +9,9 @@
  *   run ROM-ascending.
  * - The G2/G2S getters are declared locally in their namespaces. No
  *   header declares them yet.
- * - data_0209d6f4 is u8 * here. Message.cpp spells the same word int, for
+ * - gCurrentMsgText is u8 * here. Message.cpp spells the same word int, for
  *   the cursor arithmetic it does there. This TU only reads bytes.
- * - MsgTextChar is local. The bytes at data_0209d6f4 are the text cursor,
+ * - MsgTextChar is local. The bytes at gCurrentMsgText are the text cursor,
  *   and no header describes them.
  * - The ROM has no English name for these helpers. The named ones are
  *   read off their bodies and callers; the func_ ones have no evidence yet.
@@ -34,32 +34,32 @@ extern u8 gMainScreenLayers;
 extern u8 gMsgBoxWinTop;
 extern u8 gMsgBoxLeft;
 extern u8 gMsgBoxWinLeft;
-extern u8 data_0209d65c;
+extern u8 gMsgLineOffsetX;
 extern u8 data_0209d660;
 extern u8 data_0209d664; /* nonzero while a dialogue box is up */
 extern u8 data_0209d668;
-extern u8 data_0209d66c;
-extern u8 data_0209d670;
+extern u8 gMsgAdvanceRequested;
+extern u8 gIsMessageDisappearing;
 extern u8 data_0209d674;
-extern u8 data_0209d678;
-extern u8 data_0209d680;
-extern u8 data_0209d684;
+extern u8 gMsgGlyphShift;
+extern u8 gMsgBoxOpenStep;
+extern u8 gMessageResult;
 /* The line a horizontal (mode 1) choice sits on: AddChoice's arg 0 records
    the current line, and state 4 draws the cursor on it. */
 extern u8 gMsgChoiceLine;
 /* The answer cursor. AddChoice uses it to count the choices as they are
    recorded; entering a choice state resets it to 0, the D-pad and stylus move
-   it, and confirming stores it + 1 in data_0209d684. */
+   it, and confirming stores it + 1 in gMessageResult. */
 extern u8 gMsgChoiceIndex;
 extern u8 data_0209d690;
 extern u8 data_0209d694;
 extern u8 data_0209d698;
 extern u8 data_0209d69c;
 extern u8 data_0209d6a0;
-extern u8 data_0209d6a4;
+extern u8 gMsgLineGlyphCount;
 extern u8 data_0209d6a8;
 extern u8 data_0209d6ac;
-extern u8 data_0209d6b0;
+extern u8 gMsgLineWidth;
 extern u8 data_0209d6b4;
 extern u8 data_0209d6b8;
 extern u8 data_0209d6bc;
@@ -76,7 +76,7 @@ extern u16 data_0209d6e0;
    3, which states 5 and 6 read. */
 extern u8 gMsgChoicePositions[];
 extern u8 *gCurrentMsgEntry;
-extern u8 *data_0209d6f4;
+extern u8 *gCurrentMsgText;
 extern void *data_0209d6f8;
 extern int data_0209d700;
 extern int data_0209d704;
@@ -84,7 +84,7 @@ extern u8 data_0209d710[];
 extern int data_0209d74c[];
 extern s32 gFrameStep;
 /* Place values the decimal number printer divides by. */
-u16 data_0208ee64[4] = {100, 10, 1, 0};
+u16 gPowersOfTen[4] = {100, 10, 1, 0};
 /* Star-glyph pairs AddCharPair emits for the star-count print. */
 u8 data_0208ee6c[8] = {242, 244, 246, 248, 250, 252, 254, 0};
 /* Digit glyphs the decimal prints index, ten digits and two pad bytes. */
@@ -95,7 +95,7 @@ void (*MSG_GEN_TEXT_FUNCS[3])(void) = {
     (void (*)(void))&Message::AddChoice,
     (void (*)(void))&Message::AddCharPair,
 };
-u8 data_0208ee74[12] __attribute__((aligned(4))) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
+u8 gDigitGlyphs[12] __attribute__((aligned(4))) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
 /* Row masks for the glyph blit: a growing low-nibble mask, its complement
    shifted down from the top, and the 1/3/5/7/9/b/d/f stripe. */
 int data_0208ee8c[8] = {
@@ -159,7 +159,7 @@ void Message::AddChoice() {
     struct S {
         u8 b[8];
     };
-    struct S *p = (struct S *)data_0209d6f4;
+    struct S *p = (struct S *)gCurrentMsgText;
     u16 v = p->b[4] | (p->b[3] << 8);
     u8 idx;
     switch (v) {
@@ -169,7 +169,7 @@ void Message::AddChoice() {
     case 1:
         idx = gMsgChoiceIndex;
         gMsgChoiceIndex = idx + 1;
-        gMsgChoicePositions[idx] = data_0209d6b0;
+        gMsgChoicePositions[idx] = gMsgLineWidth;
         AddChar(0x4d);
         data_0209d694 = 1;
         break;
@@ -202,7 +202,7 @@ void Message::AddNumber(void) {
         u8 base;    /* 6 */
     };
 
-    struct MsgTextChar *state = (struct MsgTextChar *)data_0209d6f4;
+    struct MsgTextChar *state = (struct MsgTextChar *)gCurrentMsgText;
     u16 idx = state->indexLo | (state->indexHi << 8);
     switch (idx) {
     case 0: {
@@ -223,12 +223,12 @@ void Message::AddNumber(void) {
             break;
         }
         for (i = 0; i < 3; i++) {
-            int q = num / data_0208ee64[i];
+            int q = num / gPowersOfTen[i];
             if (q != 0 || leading != 0 || i == 2) {
-                Message::AddChar(data_0208ee74[q]);
+                Message::AddChar(gDigitGlyphs[q]);
                 leading = 1;
             }
-            num = num % data_0208ee64[i];
+            num = num % gPowersOfTen[i];
         }
         break;
     }
@@ -239,7 +239,7 @@ void Message::AddNumber(void) {
 
 void Message::AddCharPair() {
     /* Text code 3. Calls AddChar twice with the font byte and the next byte.
-       Index is data_0209d6f4 bytes [3] and [4], looked up in data_0208ee6c. */
+       Index is gCurrentMsgText bytes [3] and [4], looked up in data_0208ee6c. */
 
     struct MsgTextChar {
         u8 unk0;
@@ -248,7 +248,7 @@ void Message::AddCharPair() {
         u8 indexHi; /* offset 3 */
         u8 indexLo; /* offset 4 */
     };
-    struct MsgTextChar *state = (struct MsgTextChar *)data_0209d6f4;
+    struct MsgTextChar *state = (struct MsgTextChar *)gCurrentMsgText;
     u16 idx = state->indexLo | (state->indexHi << 8);
     AddChar(data_0208ee6c[idx]);
     AddChar((data_0208ee6c[idx] + 1) & 0xff);
@@ -289,9 +289,9 @@ void Message::ScrollText(void) {
     }
 
     {
-        int cnt = data_0209d6a4;
+        int cnt = gMsgLineGlyphCount;
         int k;
-        u8 pos = data_0209d65c;
+        u8 pos = gMsgLineOffsetX;
 
         k = 0;
         if (cnt > 0) {
@@ -329,7 +329,7 @@ void Message::ScrollText(void) {
     data_0209d6a0 += 3;
 }
 
-/* DrawGlyphRun: walks the message bytes at data_0209d6f4 (0xfd and 0xff end the run, 0xfe
+/* DrawGlyphRun: walks the message bytes at gCurrentMsgText (0xfd and 0xff end the run, 0xfe
  * skips a record) and blits each character's 8x16 tiles into BG2 (mode 1) or sub BG0 (mode
  * 0) char memory, shifting by the pixel column when it is not tile-aligned and advancing
  * by the glyph width table data_0208f174; callers are both halves of DrawCenteredLines
@@ -342,18 +342,18 @@ void Message::DrawGlyphRun(int mode) {
     int startRow;
     int r4addr;
     unsigned char *cursor;
-    acc = data_0209d65c;
+    acc = gMsgLineOffsetX;
     base = (int)G2_GetBG3CharPtr() + 0x8000;
     startRow = 0;
     size = 0x40;
     for (;;) {
-        cursor = data_0209d6f4;
+        cursor = gCurrentMsgText;
         opcode = *cursor;
         switch (opcode) {
         case 0xfd:
             return;
         case 0xfe:
-            data_0209d6f4 = cursor + cursor[1];
+            gCurrentMsgText = cursor + cursor[1];
             continue;
         case 0xff:
             return;
@@ -368,7 +368,7 @@ void Message::DrawGlyphRun(int mode) {
             int hi2 = opcode & 0xf0;
             int w;
             MI_CpuCopy32((void *)(base + (((lo2 << 1) + (hi2 << 2)) << 5)), (void *)r4addr, size);
-            w = (data_0209d6b0 + 7) / 8;
+            w = (gMsgLineWidth + 7) / 8;
             MI_CpuCopy32((void *)(base + ((lo2 + ((hi2 << 1) + 0x10)) << 6)),
                          (void *)(r4addr + (w << 5)), size);
         } else {
@@ -391,7 +391,7 @@ void Message::DrawGlyphRun(int mode) {
             sh = acc & 7;
             val = (short)(int)data_0208f174[opcode];
             row = startRow;
-            w8 = ((data_0209d6b0 + 7) / 8) << 3;
+            w8 = ((gMsgLineWidth + 7) / 8) << 3;
             r7addr = r8addr + 0x20;
             lshift = sh << 2;
             inv = 8 - sh;
@@ -417,7 +417,7 @@ void Message::DrawGlyphRun(int mode) {
             }
         }
         acc = (acc + data_0208f174[opcode]) & 0xff;
-        data_0209d6f4 = data_0209d6f4 + 1;
+        gCurrentMsgText = gCurrentMsgText + 1;
     }
 }
 
@@ -453,8 +453,8 @@ void Message::DrawLine(int a0) {
                      ((data_0209d6c0 * data_0209d6a8 * 2 + 0x200) << 5));
     }
 
-    start = data_0209d65c;
-    n = data_0209d6a4;
+    start = gMsgLineOffsetX;
+    n = gMsgLineGlyphCount;
     step = (a0 - 1) << 5;
 
     sb = (u32)(((long long)(int)start));
@@ -496,7 +496,7 @@ void Message::AddChar(u8 c) {
         ip = (int *)((char *)G2_GetBG3CharPtr() + (((c & 0x1f) + ((c & 0xe0) << 1)) << 5));
 
     mask = data_0208eecc[gMsgBoxStyle];
-    sh = data_0209d678;
+    sh = gMsgGlyphShift;
     for (i = 0; i < 16; i++) {
         word = *ip++;
         masked = word & mask;
@@ -513,20 +513,20 @@ void Message::AddChar(u8 c) {
 
     {
         unsigned char width = data_0208f074[c];
-        int b = data_0209d6b0;
-        int d = data_0209d678;
-        data_0209d678 = (d + width) & 7;
-        data_0209d710[data_0209d6a4] = width;
-        data_0209d6b0 = b + width;
-        data_0209d6a4 = data_0209d6a4 + 1;
+        int b = gMsgLineWidth;
+        int d = gMsgGlyphShift;
+        gMsgGlyphShift = (d + width) & 7;
+        data_0209d710[gMsgLineGlyphCount] = width;
+        gMsgLineWidth = b + width;
+        gMsgLineGlyphCount = gMsgLineGlyphCount + 1;
     }
 }
 
 void Message::MeasureLine(int mode) {
     int i;
-    u8 *p = data_0209d6f4;
-    data_0209d6a4 = 0;
-    data_0209d6b0 = 0;
+    u8 *p = gCurrentMsgText;
+    gMsgLineGlyphCount = 0;
+    gMsgLineWidth = 0;
     i = 0;
     for (;;) {
         u8 v = p[i];
@@ -542,10 +542,10 @@ void Message::MeasureLine(int mode) {
             break;
         default:
             if (mode == 0)
-                data_0209d6b0 = data_0209d6b0 + data_0208f074[v];
+                gMsgLineWidth = gMsgLineWidth + data_0208f074[v];
             else
-                data_0209d6b0 = data_0209d6b0 + data_0208f174[v];
-            data_0209d6a4 = data_0209d6a4 + 1;
+                gMsgLineWidth = gMsgLineWidth + data_0208f174[v];
+            gMsgLineGlyphCount = gMsgLineGlyphCount + 1;
             break;
         }
     }
@@ -556,18 +556,18 @@ void Message::MeasureLine(int mode) {
 void Message::LayoutLine() {
     int added = 0;
 
-    data_0209d678 = data_0209d65c & 7;
+    gMsgGlyphShift = gMsgLineOffsetX & 7;
     if (data_0209d6b8 == 0) {
         data_0209d704 = 0;
-        data_0209d6a4 = 0;
-        data_0209d6b0 = 0;
+        gMsgLineGlyphCount = 0;
+        gMsgLineWidth = 0;
         MI_CpuClear32(data_0209d74c, 0xf00);
     }
 
     while (1) {
         u8 *cur;
         u8 c;
-        cur = data_0209d6f4;
+        cur = gCurrentMsgText;
         c = *cur;
         switch (c) {
         case 0xff:
@@ -624,7 +624,7 @@ void Message::LayoutLine() {
             u8 idx = cur[2];
             data_0209d700 = idx;
             (MSG_GEN_TEXT_FUNCS + idx)[-1]();
-            data_0209d6f4 = data_0209d6f4 + data_0209d6f4[1];
+            gCurrentMsgText = gCurrentMsgText + gCurrentMsgText[1];
             continue;
         }
 
@@ -637,7 +637,7 @@ void Message::LayoutLine() {
                     data_0209d6bc = 3;
                     data_0209d6a0 = 0;
                     if (data_0209d6b4 != p[6]) {
-                        data_0209d6f4 = cur + 1;
+                        gCurrentMsgText = cur + 1;
                     }
                     return;
                 }
@@ -649,7 +649,7 @@ void Message::LayoutLine() {
                 if (v != p[6]) {
                     data_0209d6b4 = v + 1;
                     if (data_0209d6b4 != p[6]) {
-                        data_0209d6f4 = cur + 1;
+                        gCurrentMsgText = cur + 1;
                     }
                     data_0209d6bc = 2;
                     return;
@@ -661,27 +661,27 @@ void Message::LayoutLine() {
         default:
             AddChar(c);
             added = 1;
-            data_0209d6f4 = data_0209d6f4 + 1;
+            gCurrentMsgText = gCurrentMsgText + 1;
         }
     }
 }
 
 int Message::UpdateWindow() {
-    if (data_0209d670 == 0) {
+    if (gIsMessageDisappearing == 0) {
         if (gMsgBoxWinLeft > gMsgBoxLeft || gMsgBoxWinTop > gMsgBoxTop) {
             int t;
             s16 v;
             int mask;
 
-            data_0209d680++;
-            t = data_0209d680 * (gMsgBoxCenterX - gMsgBoxLeft + 1);
+            gMsgBoxOpenStep++;
+            t = gMsgBoxOpenStep * (gMsgBoxCenterX - gMsgBoxLeft + 1);
             t = gMsgBoxCenterX - t / 8;
             v = t;
             if (v < 0)
                 gMsgBoxWinLeft = 0;
             else
                 gMsgBoxWinLeft = t;
-            t = data_0209d680 * (gMsgBoxCenterY - gMsgBoxTop + 1);
+            t = gMsgBoxOpenStep * (gMsgBoxCenterY - gMsgBoxTop + 1);
             gMsgBoxWinTop = gMsgBoxCenterY - t / 8;
             mask = 0;
             if (gMsgBoxWinLeft <= gMsgBoxLeft) {
@@ -713,9 +713,9 @@ int Message::UpdateWindow() {
         int t;
         int t2;
 
-        data_0209d680--;
-        t = data_0209d680 * (gMsgBoxCenterX - gMsgBoxLeft + 1);
-        t2 = data_0209d680 * (gMsgBoxCenterY - gMsgBoxTop + 1);
+        gMsgBoxOpenStep--;
+        t = gMsgBoxOpenStep * (gMsgBoxCenterX - gMsgBoxLeft + 1);
+        t2 = gMsgBoxOpenStep * (gMsgBoxCenterY - gMsgBoxTop + 1);
         gMsgBoxWinLeft = gMsgBoxCenterX - t / 8;
         gMsgBoxWinTop = gMsgBoxCenterY - t2 / 8;
         gMsgBoxWinLeft += 7;
@@ -742,7 +742,7 @@ int Message::UpdateWindow() {
         Sound::ChangeMusicVolume(0x7f, 0x000064cc);
     }
     data_0209d660 = 0;
-    data_0209d670 = 0;
+    gIsMessageDisappearing = 0;
     if (data_0209d698 != 0) {
         gSubScreenLayers &= ~2;
         GXS_SetVisiblePlane(gSubScreenLayers);
@@ -765,10 +765,11 @@ void Message::Update() {
     switch (data_0209d6bc) {
     case 1: {
         if (!IsCastleFallCutsceneRunning()) {
-            data_0209d65c = 0;
+            gMsgLineOffsetX = 0;
         } else {
             MeasureLine(0);
-            data_0209d65c = (u8)((((MessageEntry *)gCurrentMsgEntry)->width - data_0209d6b0) >> 1);
+            gMsgLineOffsetX =
+                (u8)((((MessageEntry *)gCurrentMsgEntry)->width - gMsgLineWidth) >> 1);
         }
         LayoutLine();
         return;
@@ -779,22 +780,22 @@ void Message::Update() {
         return;
     }
     case 3: {
-        data_0209d65c = 0;
+        gMsgLineOffsetX = 0;
         ScrollText();
         data_0209d6a0 += 1;
         if (data_0209d6a0 != 16) {
             return;
         }
         data_0209d6bc = 1;
-        data_0209d65c = 0;
+        gMsgLineOffsetX = 0;
         LayoutLine();
         return;
     }
     case 4: {
         s16 t;
         if (IsButtonInputValid() != 0) {
-            data_0209d684 = gMsgChoiceIndex + 1;
-            data_0209d670 = 1;
+            gMessageResult = gMsgChoiceIndex + 1;
+            gIsMessageDisappearing = 1;
             return;
         }
         t = data_0209f498[gActivePlayerSlot].nx;
@@ -827,8 +828,8 @@ void Message::Update() {
     case 5: {
         s16 t;
         if (IsButtonInputValid() != 0) {
-            data_0209d684 = gMsgChoiceIndex + 1;
-            data_0209d670 = 1;
+            gMessageResult = gMsgChoiceIndex + 1;
+            gIsMessageDisappearing = 1;
             return;
         }
         t = data_0209f498[gActivePlayerSlot].ny;
@@ -863,8 +864,8 @@ void Message::Update() {
         int idx;
         u8 f0;
         if (IsButtonInputValid() != 0) {
-            data_0209d684 = gMsgChoiceIndex + 1;
-            data_0209d670 = 1;
+            gMessageResult = gMsgChoiceIndex + 1;
+            gIsMessageDisappearing = 1;
             return;
         }
         idx = gActivePlayerSlot;
@@ -941,11 +942,11 @@ void Message::Update() {
     case 7: {
         if (((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning() &&
              IsButtonInputValid() != 0) ||
-            data_0209d66c != 0) {
-            data_0209d6f4 += 1;
+            gMsgAdvanceRequested != 0) {
+            gCurrentMsgText += 1;
             data_0209d69c = 1;
             data_0209d6b4 = 0;
-            data_0209d66c = 0;
+            gMsgAdvanceRequested = 0;
             data_0209d6bc = 1;
             func_02012790(0x14);
         }
@@ -969,9 +970,9 @@ void Message::Update() {
     case 8: {
         if (((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) && !IsCastleFallCutsceneRunning() &&
              IsButtonInputValid() != 0) ||
-            data_0209d66c != 0) {
-            data_0209d670 = 1;
-            data_0209d66c = 0;
+            gMsgAdvanceRequested != 0) {
+            gIsMessageDisappearing = 1;
+            gMsgAdvanceRequested = 0;
             data_0209d6bc = 9;
             if (IsCastleFallCutsceneRunning()) {
                 return;

@@ -692,7 +692,7 @@ int daMky_c::EnterState7()
  * here while IsBeingEaten. Message 0xc1 is a question: yes drops the Ukiki and
  * queues state 8, the cage. */
 int daMky_c::St_StarEaten_Main() {
-    extern u8 data_0209d684;
+    extern u8 gMessageResult;
     if (IsInYoshiMouth(this))
         mPos = mPlayer->mPos;
 
@@ -727,7 +727,7 @@ int daMky_c::St_StarEaten_Main() {
         break;
     case 2:
         if (this->mPlayer->GetTalkState() == -1) {
-            u8 g = data_0209d684;
+            u8 g = gMessageResult;
             if (g == 1) {
                 this->mPlayer->DropActor();
                 this->mPrevState = 8;
@@ -840,7 +840,7 @@ int daMky_c::EnterState5() {
 int daMky_c::St_StarGrabbed_Main() {
 
     extern dCamera_c *gCamera;
-    extern unsigned char data_0209d684;
+    extern unsigned char gMessageResult;
 
     this->mAngle.y = this->mPlayer->mAngle.y;
     this->mPrevAngle.y = this->mAngle.y;
@@ -902,7 +902,7 @@ int daMky_c::St_StarGrabbed_Main() {
         break;
     case 1:
         if (this->mPlayer->GetTalkState() == -1) {
-            unsigned char g = data_0209d684;
+            unsigned char g = gMessageResult;
             if (g == 1) {
                 this->mPlayer->DropActor();
                 ChangeState(8);
@@ -1298,9 +1298,9 @@ extern ModelFile gMonkeyModelFile;
  * above are members of this class and are not redeclared. */
 extern "C" {
 
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern SharedFilePtr *data_ov030_02114824[10];
 }
 
@@ -1310,9 +1310,9 @@ extern SharedFilePtr *data_ov030_02114824[10];
 s32 daMky_c::CleanupResources()
 {
     int i;
-    data_ov002_0210da40.Release();
-    data_ov002_0210d9a0.Release();
-    data_ov002_0210d9c0.Release();
+    gMarioCapModelFile.Release();
+    gLuigiCapModelFile.Release();
+    gWarioCapModelFile.Release();
     gMonkeyModelFile.Release();
     for (i = 0; i < 10; i++)
         data_ov030_02114824[i]->Release();
@@ -1364,9 +1364,9 @@ s32 daMky_c::InitResources()
 {
     int i;
 
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMonkeyModelFile), 1, 1);
     for (i = 0; i < 10; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov030_02114824[i]);

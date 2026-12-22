@@ -936,7 +936,7 @@ void dScMgTeresa_c::BigBoo_StateHover(int i) {
     {
         /* The draw lands in its own int: through MG_RAND the pick colours
            differently (5 words). */
-        u32 rnd = RandomIntInternal(&data_0209d4b8.value);
+        u32 rnd = RandomIntInternal(&gMinigameRng.value);
         mBigBoo[i].state = sTeresaBigBooHoverPicks[(((rnd >> 16) & 0x7fff) * 2) >> 15];
     }
     mBigBoo[i].frameTimer = 0;

@@ -45,7 +45,7 @@ extern void *gUnusedType13Objs;
 extern daPly_c *gPlayers[];
 extern u8 data_0209fc5c[];
 extern unsigned int gStarCameraSettings;
-extern u8 data_02092128[];
+extern u8 gPlayerHatCharacters[];
 
 /* The loaders' lookup tables, all ov002 .data. sEntranceWipes is the
  * fader wipe per entrance kind (negative: none). sDoorVariants and
@@ -186,7 +186,7 @@ void LoadEntranceObjects(LVL_Overlay::ObjSubTable &table, s8 areaID, u32 entranc
         entranceKind = (param >> 7) & 15;
 
         int savedCharacter = gSaveBlock.file.mCharacter;
-        int playerCharacter = data_02092128[playerIndex];
+        int playerCharacter = gPlayerHatCharacters[playerIndex];
         if (IsGameMode(1)) {
             savedCharacter = 3;
             playerCharacter = 3;

@@ -99,7 +99,7 @@ extern State data_ov098_0213c65c;
 extern State data_ov098_0213c654;
 extern State data_ov098_0213c644;
 
-State data_ov098_0213c8fc[4] = {
+State sCnnStateTable[4] = {
     data_ov098_0213c64c,
     data_ov098_0213c65c,
     data_ov098_0213c654,
@@ -156,7 +156,7 @@ int daCnn_c::InitResources() {
 /* -------------------------------------------------------------------------- */
 int daCnn_c::Behavior() {
     if (mVariant != 1)
-        (this->*data_ov098_0213c8fc[mState])();
+        (this->*sCnnStateTable[mState])();
 
     UpdateModel();
     mdCcAc_c.Clear();

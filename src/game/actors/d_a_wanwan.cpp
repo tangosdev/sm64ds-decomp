@@ -56,10 +56,10 @@ static inline int IsActorID(dActor_c *actor, int id) {
  */
 
 extern "C" {
-extern ModelFile data_ov014_02114968;
-extern ModelFile data_ov014_02114978;
-extern AnimFile data_ov014_02114980;
-extern AnimFile data_ov014_02114970;
+extern ModelFile gWanwanModelFile;
+extern ModelFile gChainModelFile;
+extern AnimFile gWanwanWaitAnimationFile;
+extern AnimFile gWanwanAttackAnimationFile;
 extern int data_ov014_02114700[]; /* collision offset (0, -200, 0) */
 extern dCamera_c *gCamera;  /* CAMERA */
 
@@ -79,14 +79,14 @@ daWanwan_c *daWanwan_c_classInit() {
 }
 
 int daWanwan_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov014_02114968);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gWanwanModelFile);
     mAnmModel.SetFile(f, 1, 1);
-    dExtSimpleModel_c::LoadFile(data_ov014_02114978);
-    dExtFrameCtrl_c::LoadFile(data_ov014_02114980);
-    dExtFrameCtrl_c::LoadFile(data_ov014_02114970);
+    dExtSimpleModel_c::LoadFile(gChainModelFile);
+    dExtFrameCtrl_c::LoadFile(gWanwanWaitAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gWanwanAttackAnimationFile);
 
     for (int i = 0; i < 7; i++)
-        mLinkModels[i].SetFile((BMD_File *)data_ov014_02114978.filePtr, 1, 1);
+        mLinkModels[i].SetFile((BMD_File *)gChainModelFile.filePtr, 1, 1);
 
     mShadowModel.InitCylinder();
     for (int i = 0; i < 7; i++)
@@ -196,10 +196,10 @@ int daWanwan_c::Render() {
 }
 
 int daWanwan_c::CleanupResources() {
-    data_ov014_02114968.Release();
-    data_ov014_02114978.Release();
-    data_ov014_02114980.Release();
-    data_ov014_02114970.Release();
+    gWanwanModelFile.Release();
+    gChainModelFile.Release();
+    gWanwanWaitAnimationFile.Release();
+    gWanwanAttackAnimationFile.Release();
     return 1;
 }
 
@@ -615,7 +615,7 @@ void daWanwan_c::StateWaitInit() {
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mActionTimer = 120;
-    SetChompAnim(this, data_ov014_02114980);
+    SetChompAnim(this, gWanwanWaitAnimationFile);
 }
 
 /* State 0 update: scale back to 1.0, then idle. */
@@ -634,7 +634,7 @@ void daWanwan_c::StateWalkInit() {
     mSpeed.y = 0;
     mVertAccel = -0x2000;
     mActionTimer = 120;
-    SetChompAnim(this, data_ov014_02114980);
+    SetChompAnim(this, gWanwanWaitAnimationFile);
 }
 
 /* State 1 update. Tries the release, turns toward mTargetAngY, and on the
@@ -672,7 +672,7 @@ void daWanwan_c::StateAttackInit() {
 
     mVertAccel = 0;
     func_0201267c(0x3a, &mCamSpacePos);
-    SetChompAnim(this, data_ov014_02114970);
+    SetChompAnim(this, gWanwanAttackAnimationFile);
     player = ClosestPlayer();
 
     /* ROM load order: y, z, x — then y+0x50000, store x, setup call, store y/z */
@@ -709,7 +709,7 @@ void daWanwan_c::StateAttackMain() {
 
 /* State 3 enter: idle BCA, snap back to the rest height, clear clip flags. */
 void daWanwan_c::StateEscapeDemoInit() {
-    SetChompAnim(this, data_ov014_02114980);
+    SetChompAnim(this, gWanwanWaitAnimationFile);
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mVertAccel = -0x2000;
@@ -780,7 +780,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         camera->mFocusActor = this;
         ApproachLinear(mReleaseSpeed, 0x1000, 0x400);
         if (mIsOnGround != 0) {
-            SetChompAnim(this, data_ov014_02114970);
+            SetChompAnim(this, gWanwanAttackAnimationFile);
             mAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
             mPrevAngle.y = mAngle.y;
             mSpeed.y = 0x14000;
@@ -802,7 +802,7 @@ void daWanwan_c::StateEscapeDemoMain() {
     }
     case 7:
         if (mIsOnGround != 0) {
-            SetChompAnim(this, data_ov014_02114980);
+            SetChompAnim(this, gWanwanWaitAnimationFile);
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
             mActionTimer = 60;
             mAngle.y = mPrevAngle.y;
@@ -882,10 +882,10 @@ void daWanwan_c::StateGiantDamageMain() {
  * anim 0x9c03, then the six state rows. mwcc emits __sinit_d_a_wanwan.cpp
  * from these definitions. The table's enter/update fields copy from the ROM
  * PMF descriptors by value; the name pointers are the static part. */
-ModelFile data_ov014_02114968(0x9c02);
-ModelFile data_ov014_02114978(0x9c01);
-AnimFile data_ov014_02114980(0x9c04);
-AnimFile data_ov014_02114970(0x9c03);
+ModelFile gWanwanModelFile(0x9c02);
+ModelFile gChainModelFile(0x9c01);
+AnimFile gWanwanWaitAnimationFile(0x9c04);
+AnimFile gWanwanAttackAnimationFile(0x9c03);
 
 extern "C" WanwanStateRow data_ov014_0211476c[6] = {
     {data_ov014_021146e0, data_ov014_021146b8, data_ov014_02114690},

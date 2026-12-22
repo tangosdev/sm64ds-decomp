@@ -116,8 +116,8 @@ gC0SwitchCollisionFile kind:bss addr:0x021124a0
 gC0SwitchModelFile kind:bss addr:0x021124a8
 @390 kind:bss addr:0x021124b0
 @389 kind:bss addr:0x021124bc
-data_ov012_021124c8 kind:bss addr:0x021124c8
-data_ov012_021124d0 kind:bss addr:0x021124d0
+gC0WaterCollisionFile kind:bss addr:0x021124c8
+gC0WaterModelFile kind:bss addr:0x021124d0
 @414 kind:bss addr:0x021124d8
 @413 kind:bss addr:0x021124e4
 data_ov012_021124f0 kind:bss addr:0x021124f0

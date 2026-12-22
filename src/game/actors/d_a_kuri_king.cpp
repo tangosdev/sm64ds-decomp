@@ -175,7 +175,7 @@ u8 data_ov074_02122d80[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
 extern ModelFile gKuriboModelModelFile;
 extern BMA_File data_ov084_0213089c;
-extern AnimFile data_ov084_02130cc8;
+extern AnimFile gKuriboWaitAnimationFile;
 extern ModelFile gKurikingModelModelFile;
 extern TexSeqFile gKurikingAngerTextureSequenceFile;
 extern AnimFile gKurikingWaitAnimationFile;
@@ -1788,7 +1788,7 @@ int daKuriKing_c::InitVanishResources() {
 
     this->mMaterialChanger.SetFile(data_ov084_0213089c, 0x40000000, 0x1000, 0);
 
-    this->mAnmModel.SetAnim((BCA_File *)data_ov084_02130cc8.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gKuriboWaitAnimationFile.filePtr, 0, 0x1000, 0);
 
     this->mPrevAngle.x = this->mAngle.x;
     this->mPrevAngle.y = this->mAngle.y;
@@ -1860,13 +1860,13 @@ daKuriKing_c *daKuriKing_c_classInit_KURIKING(void) {
 extern AnimFile gKuriboWalkAnimationFile;
 extern AnimFile gKuriboRollingAnimationFile;
 extern AnimFile gKuriboStretchAnimationFile;
-extern AnimFile data_ov084_02130cc0;
+extern AnimFile gKuriboUnbalanceAnimationFile;
 extern AnimFile gKuriboRecoverAnimationFile;
 extern AnimFile gKuriboRunAnimationFile;
 
 SharedFilePtr *const sKurikingMinionAnimationFiles[7] = {
-    &gKuriboWalkAnimationFile, &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
-    &data_ov084_02130cc0,      &gKuriboRecoverAnimationFile, &data_ov084_02130cc8,
+    &gKuriboWalkAnimationFile,      &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
+    &gKuriboUnbalanceAnimationFile, &gKuriboRecoverAnimationFile, &gKuriboWaitAnimationFile,
     &gKuriboRunAnimationFile,
 };
 

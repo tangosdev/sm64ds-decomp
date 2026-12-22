@@ -114,20 +114,20 @@ void func_ov002_020d2e74(daPly_c *);
  * the names unmangled, as those body-local copies had it. */
 extern "C" {
 extern ControllerInput data_0209f498[];
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 extern dFdColor_c gSceneColorFader;
 extern int gSubSoundID;
 extern signed char gNextSublevel;
 extern signed char gCurrentAreaId;
 extern signed char gLastCourseSublevel;
-extern u8 data_02092128[];
+extern u8 gPlayerHatCharacters[];
 extern int gLevelMaxY;
 extern short gPlayerHealth[];
 extern int gSubVolume;
 extern Timer gRaceTimer;
 extern unsigned char data_0209d660;
 extern u8 gReturnEntranceId;
-extern u8 data_0209f20c;
+extern u8 gLevelClearActive;
 extern unsigned char gGameMode;
 extern unsigned char gNumPlayers;
 extern u8 gLocalPlayerId;
@@ -771,11 +771,11 @@ static inline int IsBeingEaten(dActor_c *actor) {
  * CalcLib.h overload takes the game's Vector3, casts it at the call. */
 VecFx32 data_ov002_0210a590 = {0, -0xcd000, 0x19a000};
 extern "C" {
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9a8;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gNumberModelFile;
+extern ModelFile gWarioCapModelFile;
 extern ModelFile data_ov002_0210da38;
-extern ModelFile data_ov002_0210da40;
+extern ModelFile gMarioCapModelFile;
 extern int data_ov002_0210f92c[];
 extern int data_ov055_02111b64;
 extern int data_ov055_02111b6c;
@@ -1000,8 +1000,8 @@ extern void func_ov002_020dc09c(daPly_c *player);
 extern void RotateToonTable(void *unused);
 extern void BlendToonTable(void *ramp, int blend);
 extern void ClearTexImageParams(void *model);
-extern signed char data_02092114;
-extern unsigned char data_0209f2bc;
+extern signed char gNextHatCharacter;
+extern unsigned char gVsCountdown;
 extern int gWaterHeight;
 }
 
@@ -1017,7 +1017,7 @@ extern daPly_c *gPlayers[];
 extern int Sound_PlayLongCharVoice(unsigned int p0, unsigned int p1, unsigned int p2,
                                    const Vector3 *p3, short p4);
 extern "C" {
-extern ModelFile data_ov002_02110aa4;
+extern ModelFile gBig1upNumberModelFile;
 /* local extern: MtxStack's named parameters take an @NNN in every includer. */
 extern void Matrix4x3_ApplyInPlaceToTranslation(union Matrix4x3 *mF, fx32 x, fx32 y, fx32 z);
 /* local extern: MtxStack's named parameters take an @NNN in every includer. */
@@ -1879,7 +1879,7 @@ void daPly_c::InitMega() {
     StartPowerupMusic(0x31);
 }
 
-/* Applies the character picked on the star-select screen: data_02092114 is written when a cap is
+/* Applies the character picked on the star-select screen: gNextHatCharacter is written when a cap is
  * chosen there and cleared in InitResources. Outside VS, after leaving St_LevelEnter with a
  * different character than param1, it runs SetNewHatCharacter, SetNoControlState(8) and spawns
  * actor 0x10d for the cap, then clears the pick. Callers: CheckWaterEntry, FinishLevelEnter. */
@@ -1889,7 +1889,7 @@ void daPly_c::ApplyPendingHatCharacter() {
     if (WasState(&ST_LEVEL_ENTER) == 0)
         return;
     {
-        int r5 = data_02092114;
+        int r5 = gNextHatCharacter;
         if (r5 < 0)
             return;
         if (r5 == param1)
@@ -1897,7 +1897,7 @@ void daPly_c::ApplyPendingHatCharacter() {
         SetNewHatCharacter(r5 & 0xff, 0, 0);
         SetNoControlState(8, -1, 0);
         dActor_c::Spawn(0x10d, (r5 << 8) | 0xa, mPos, 0, mAreaId, -1);
-        data_02092114 = -1;
+        gNextHatCharacter = -1;
     }
 }
 
@@ -1938,7 +1938,7 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     this->SetNewHatCharacter(chr, 0, 1);
     param1 = chr;
     mCharacter = (u8)chr;
-    data_02092128[mPlayerNo] = (u8)param1;
+    gPlayerHatCharacters[mPlayerNo] = (u8)param1;
     gSaveBlock.file.mCharacter = (u8)param1;
     dExtFrameCtrl_c::LoadFile(*gPlayerAnimationFiles[mCharFileBase + (param1 & 3)]);
     LoadCharacterGroup();
@@ -2070,7 +2070,7 @@ void daPly_c::UpdateCharacterChange() {
             mCapFlags++;
             mCapTimer = data_ov002_020ff14c[timerRow + 3];
             this->param1 = mHatCharacter;
-            data_02092128[mPlayerNo] = (u8)(this->param1);
+            gPlayerHatCharacters[mPlayerNo] = (u8)(this->param1);
             if (mHatCharacter == mCharacter) {
                 mHasNoCap = 0;
             }
@@ -2184,7 +2184,7 @@ int daPly_c::CountMashInputs() {
   if (f & 2) count++;
   if (f & 0x400) count++;
   if (f & 0x800) count++;
-  if (data_020a0e58[idx].pressed & 0xf0)
+  if (gButtonInputs[idx].pressed & 0xf0)
       count++;
   if (AngleDiff(mPrevDesiredAngleY, mDesiredAngleY) >= 0x4000) count += 8;
   return count;
@@ -6104,7 +6104,7 @@ void daPly_c::func_ov002_020c6fe4() {
 
     id = this->GetBodyModelID(this->param1 & 0xff, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x75))
-        data_0209f20c = 1;
+        gLevelClearActive = 1;
 
     if (this->FinishedAnim()) {
         this->SetAnim(0x47, 0, 0x1000, 0);
@@ -6163,14 +6163,14 @@ void daPly_c::func_ov002_020c7194() {
 }
 
 /* Level-enter step 2, slot 2 of the 7-entry table St_LevelEnter_Main dispatches: sets
- * mLevelEntryDone and returns early while data_0209f2bc is set; when mStateWaitTimer is 0 it
+ * mLevelEntryDone and returns early while gVsCountdown is set; when mStateWaitTimer is 0 it
  * goes to the swim state (entrance step 1) or the walk state, and for the walk state offers the
  * star-count message after a star return without a key (mKeyModelId < 0 and gPrevReturnState 1)
  * and then TryStartLevelEntryEvent; ends with ApplyPendingHatCharacter. */
 void daPly_c::FinishLevelEnter() {
     extern unsigned char gPrevReturnState[];
     mLevelEntryDone = 1;
-    if (data_0209f2bc != 0)
+    if (gVsCountdown != 0)
         return;
     if (mStateWaitTimer == 0) {
         this->mPrevAngle.y = this->mAngle.y;
@@ -6251,7 +6251,7 @@ void daPly_c::UpdateLevelEnterLanding() {
     id = this->GetBodyModelID(param1 & 0xff, 0);
     if (mModels.mBodyModels[id]->WillHitFrame(0x8e)) {
         if (this->IsAnim(0xa5)) {
-            data_0209f20c = 1;
+            gLevelClearActive = 1;
         }
     }
 
@@ -6275,7 +6275,7 @@ void daPly_c::UpdateLevelEnterLanding() {
     }
 
     if (this->IsAnim(0x85)) {
-        data_0209f20c = 1;
+        gLevelClearActive = 1;
     }
 
     if (IsVsMode() ||
@@ -7807,7 +7807,7 @@ int daPly_c::func_ov002_020ca78c() {
 
 int daPly_c::St_DebugFly_Main() {
     extern ControllerInput data_0209f498[];
-    extern PadData data_020a0e58[];
+    extern PadData gButtonInputs[];
     u32 idx;
     u16 flags;
 
@@ -7828,7 +7828,7 @@ int daPly_c::St_DebugFly_Main() {
         mPos.y -= 0x28000;
     }
 
-    if (data_020a0e58[idx].pressed & 0x400) {
+    if (gButtonInputs[idx].pressed & 0x400) {
         this->ChangeState(ST_WALK);
     }
 
@@ -19269,8 +19269,8 @@ int daPly_c::CleanupResources() {
     gLTxBodytransTextureSequenceFile.Release();
     gLTxHeadtransTextureSequenceFile.Release();
     if (!IsVsMode()) {
-        data_ov002_0210d9a8.Release();
-        data_ov002_02110aa4.Release();
+        gNumberModelFile.Release();
+        gBig1upNumberModelFile.Release();
         data_ov002_0210da38.Release();
         gBMarioStartAnimationFile.Release();
         gNCarryPoseAnimationFile.Release();
@@ -19322,11 +19322,11 @@ int daPly_c::CleanupResources() {
     if (mLoadedResourceFlags & 1)
         UnloadSilverStarAndNumber();
     if (mLoadedResourceFlags & 2)
-        data_ov002_0210da40.Release();
+        gMarioCapModelFile.Release();
     if (mLoadedResourceFlags & 4)
-        data_ov002_0210d9a0.Release();
+        gLuigiCapModelFile.Release();
     if (mLoadedResourceFlags & 8)
-        data_ov002_0210d9c0.Release();
+        gWarioCapModelFile.Release();
     if (mLoadedResourceFlags & 0x10)
         UnloadKeyModels(mKeyModelId);
     if (!IsVsMode()) {
@@ -20101,7 +20101,7 @@ s32 daPly_c::InitResources() {
     void LoadSilverStarAndNumber(void);
     void func_02013a00(void);
     int StartWithFarCamera(void);
-    extern s8 data_02092114;
+    extern s8 gNextHatCharacter;
     extern u8 gPrevReturnState;
     Vector3 pos;
     unsigned int a, b;
@@ -20126,13 +20126,14 @@ s32 daPly_c::InitResources() {
             data_0209f254 = 0;
             cur = mCharacter;
             if (sub != cur) {
-                data_02092114 = -1;
+                gNextHatCharacter = -1;
                 sub = cur;
-                data_02092128[mPlayerNo] = mCharacter;
+                gPlayerHatCharacters[mPlayerNo] = mCharacter;
                 changed = 1;
             }
         }
-        if (data_02092114 >= 0) sub = mCharacter;
+        if (gNextHatCharacter >= 0)
+            sub = mCharacter;
     }
     param1 = sub;
     if (!IsCastleFallCutsceneRunning() &&
@@ -20240,15 +20241,15 @@ void daPly_c::InitModels() {
         if (a != b) {
         switch (b) {
         case 0:
-            dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
+            dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
             mLoadedResourceFlags |= 2;
             break;
         case 1:
-            dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
+            dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
             mLoadedResourceFlags |= 4;
             break;
         case 2:
-            dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+            dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
             mLoadedResourceFlags |= 8;
             break;
         }
@@ -20284,8 +20285,8 @@ void daPly_c::InitModels() {
 
     if (!IsVsMode()) {
         dExtFrameCtrl_c::LoadFile(gBMarioStartAnimationFile);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
-        dExtSimpleModel_c::LoadFile(data_ov002_02110aa4);
+        dExtSimpleModel_c::LoadFile(gNumberModelFile);
+        dExtSimpleModel_c::LoadFile(gBig1upNumberModelFile);
         dExtFrameCtrl_c::LoadFile(gNCarryPoseAnimationFile);
         dExtAnmTexPat_c::LoadFile(gTxGasWaitTextureSequenceFile);
         dExtAnmTexPat_c::LoadFile(gTxDamageWaitTextureSequenceFile);

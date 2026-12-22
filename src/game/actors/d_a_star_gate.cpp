@@ -52,7 +52,7 @@ int AngleDiff(int a, int b);
 extern u8 gLocalPlayerId;
 extern dCamera_c *gCamera;
 extern daPly_c *gPlayers[];
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 
 ModelFile gObjStargateModelFile(ASSET_OBJ_STARGATE_BMD);
 
@@ -187,7 +187,7 @@ daPly_c *daStarGate_c::CalculateRelativePlayerPos() {
     Vector3 toPlayer;
     daPly_c *player = gPlayers[gLocalPlayerId];
     Vec3_Sub(&toPlayer, &player->mPos, &mPos);
-    Vec3_RotateYAndTranslate(&mScale, &data_020a0ebc, -mAngle.y, &toPlayer);
+    Vec3_RotateYAndTranslate(&mScale, &gZeroVector3, -mAngle.y, &toPlayer);
     return player;
 }
 
@@ -355,7 +355,7 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
     vec.x = vd;
     vec.z = gz;
     vec.y = gy;
-    Vec3_RotateYAndTranslate(&mSpeed, &data_020a0ebc, mAngle.y, &vec);
+    Vec3_RotateYAndTranslate(&mSpeed, &gZeroVector3, mAngle.y, &vec);
     return true;
 }
 

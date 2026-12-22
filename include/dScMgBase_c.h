@@ -180,7 +180,7 @@ ALL EIGHTEEN ARE DECLARED (2026-08-31). This class and all 32 of
        flush and the display-register commit; a 0 return skips the commit.
        dScMgD3DBase_c swaps its 3D capture between the screens here.
      GraphCallback3 (slot 25): the end of the VBlank IRQ, func_02019100,
-       which then clears data_0209d464 (the flag D3DBase's slot 24 waits on).
+       which then clears gSwapBuffersRequested (the flag D3DBase's slot 24 waits on).
      overrides: NONE.  Every one of the 32 descendants inherits this slot, so
        this declaration widens 30 emitted tables by a word and adds no other
        file.  A slot with no overrides is the one case where the widened-table
@@ -622,7 +622,7 @@ ALL EIGHTEEN ARE DECLARED (2026-08-31). This class and all 32 of
            differs only in X and in its own language table.  It installs this
            minigame's touch-screen background; it destroys nothing.
          WHEN IT RUNS.  BeforeInitResources (ov004:0x020b0930) calls slot 33 at
-           +0x84, zeroes data_0209d460 and data_0209d458 -- the main/sub pair
+           +0x84, zeroes gMainScreenWindows and gSubScreenWindows -- the main/sub pair
            slot 30 restores the DISPCNT layer bits from -- calls THIS slot last,
            and returns a literal 1 without touching the result.  Setup, at scene
            construction.

@@ -105,14 +105,14 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov012_021124c8",
+      "symbol": "gC0WaterCollisionFile",
       "address": "0x021124c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 1452"
     },
     {
-      "symbol": "data_ov012_021124d0",
+      "symbol": "gC0WaterModelFile",
       "address": "0x021124d0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -222,7 +222,7 @@
       "source": "0x02111b40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov012_021124d0",
+      "symbol": "gC0WaterModelFile",
       "addend": 0,
       "target_module": "ov012",
       "target_address": "0x021124d0"
@@ -252,7 +252,7 @@
       "source": "0x02111b50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov012_021124c8",
+      "symbol": "gC0WaterCollisionFile",
       "addend": 0,
       "target_module": "ov012",
       "target_address": "0x021124c8"

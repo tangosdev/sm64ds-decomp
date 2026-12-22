@@ -9,7 +9,7 @@ extern "C" {
 
 }
 
-/* Main of the state SetLookTargetState enters (data_0209b0d8), following the
+/* Main of the state SetLookTargetState enters (sCameraLookTargetState), following the
  * player. The eye target is the player's position raised by 0x64000. With no
  * mLookTarget the camera looks there along the player's facing, from 0x48000 away, or 0xd0000 while the
  * player's mOwlFarCamera is set. With one, it aims at the midpoint between the

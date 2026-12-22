@@ -297,7 +297,7 @@ enum dScMgBomroom_c_AssetId {
 
 /* A random integer in [0, n): the top 15 bits of the minigames' shared
    generator, scaled (the PACHINKO_RAND of d_s_mg_pachinko.cpp). */
-#define BOMROOM_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define BOMROOM_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 /* The state tables' entry types: the round and round-end states take no
    argument, the per-slot and per-bomb states take the slot. */
@@ -1581,7 +1581,7 @@ void dScMgBomroom_c::SpawnBombs() {
                 /* The color is BOMROOM_RAND(2) rolled into rnd first: the
                    ROM computes the color's address after the roll, and
                    the macro inside the store computes it before. */
-                u32 rnd = RandomIntInternal(&data_0209d4b8.value);
+                u32 rnd = RandomIntInternal(&gMinigameRng.value);
                 mBombs[j].color = (((rnd >> 16) & 0x7fff) * 2) >> 15;
                 mBombs[j].speed = 0x999;
                 mBombs[j].dragSound = 0;

@@ -2,7 +2,7 @@
 /* daObjCasket_c -- CASKET, a dBgActor_c in ov071, .text 0x02121fe4..0x021226a0
  * (14 functions). Lies flat until a player comes near, swings up on end,
  * swings back down. Behavior runs one of two states out of the table at
- * data_ov071_02122ecc (filled by __sinit_ov071_02122a64):
+ * sCasketStateTable (filled by __sinit_ov071_02122a64):
  *   0 "WAIT"     init St_Wait_Init     exec St_Wait_Main
  *   1 "STANDUP"  init St_StandUp_Init  exec St_StandUp_Main
  *
@@ -18,7 +18,7 @@
  *   against the ROM's 0x114, so the call stays.
  * - St_Wait_Main reads the closest player's position through the pointer
  *   &closest->mPos; copying mPos.x..mPos.z by name is one instruction short.
- * - data_ov071_02122ecc, gCasketModelFile and gCasketCollisionFile are
+ * - sCasketStateTable, gCasketModelFile and gCasketCollisionFile are
  *   defined at the end of this file so their dynamic init stays out of
  *   .text.
  * - Vec3_Add, VEC_Add, Vec3_HorzDist and DecIfAbove0_Short stay local
@@ -53,7 +53,7 @@ extern StateFunc data_ov071_02122e8c;
 extern char data_ov071_02122e64[];
 extern char data_ov071_02122e6c[];
 /* The state table, indexed by mState. Defined at the end of this file. */
-extern CasketState data_ov071_02122ecc[];
+extern CasketState sCasketStateTable[];
 /* The casket's model and collision files. Defined at the end of this file. */
 extern ModelFile gCasketModelFile;
 extern ClsnFile gCasketCollisionFile;
@@ -133,13 +133,13 @@ int daObjCasket_c::CleanupResources() {
 
 /* Runs the current state's exec function. */
 void daObjCasket_c::RunState() {
-    (this->*data_ov071_02122ecc[mState].exec)();
+    (this->*sCasketStateTable[mState].exec)();
 }
 
 /* Enters a state and runs its init function. */
 void daObjCasket_c::SetState(int state) {
     mState = state;
-    (this->*data_ov071_02122ecc[mState].init)();
+    (this->*sCasketStateTable[mState].init)();
 }
 
 /* State 0 init, WAIT. */
@@ -258,7 +258,7 @@ ClsnFile gCasketCollisionFile(ASSET_CASKET_KCL);
 char data_ov071_02122e64[8] = "WAIT";
 char data_ov071_02122e6c[8] = "STANDUP";
 
-CasketState data_ov071_02122ecc[] = {
+CasketState sCasketStateTable[] = {
     {data_ov071_02122e74, data_ov071_02122e8c, data_ov071_02122e64},
     {data_ov071_02122e84, data_ov071_02122e7c, data_ov071_02122e6c},
 };

@@ -23,7 +23,7 @@
  * deslop leftovers:
  * - func_ov001_020aaf40 stays a linker name: its caller sits in a file
  *   another branch holds.
- * - gPlayers and data_0209f3e8 are arm9 globals this TU does not own;
+ * - gPlayers and gMapCapIconActors are arm9 globals this TU does not own;
  *   the player array's type remains outside this reconstruction.
  * - CapIconMgr_Dispatch and CapIconMgr_DispatchVs read mFlags bits 0, 1
  *   and 3 through the CapIconFlags view below; a mask test on the u8
@@ -39,8 +39,8 @@
 /* Per cap slot: dMap_c::Render draws the slot's cap icon while it is set. */
 extern unsigned char gMapCapIconShown[];
 extern unsigned char data_0208a0e0;
-extern signed char data_02092114;
-extern int data_0209f3e8[];
+extern signed char gNextHatCharacter;
+extern int gMapCapIconActors[];
 /* The daPly_c*[] array. The shards disagreed scalar-vs-array; the array
  * spelling gives the same ldr for both uses ([0] = first element). */
 extern daPly_c *gPlayers[];
@@ -147,7 +147,7 @@ void CapIconMgr_DispatchNoCap(void) {
             node->mFlags &= ~2;
             if (node->mSlot != -1) {
                 CapIconMgr_SetMapIconShown(node, 0);
-                data_0209f3e8[node->mSlot] = 0;
+                gMapCapIconActors[node->mSlot] = 0;
             }
             node = node->mNext;
         }
@@ -323,7 +323,7 @@ int CapIconMgr_ShouldDispatch(int character, daPly_c *player) {
 /* The fifth parameter is passed by the caller and never read. */
 int CapIconMgr_ShouldCommit(int character, dCapIcon_c *best, int requestState, int realSeen,
                             int bankSeen) {
-    if (requestState == 0 && character == data_02092114) {
+    if (requestState == 0 && character == gNextHatCharacter) {
         gCapIconRequestFlags[character] |= 0x40;
         gCapIconDispatchFlags[character] |= 0x80;
         return 0;

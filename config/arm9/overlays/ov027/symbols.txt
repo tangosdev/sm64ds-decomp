@@ -180,10 +180,10 @@ gIceDonketuWalkAnimationFile kind:bss addr:0x02113c28
 @74 kind:bss addr:0x02113c60
 gPenguinCollisionFile kind:bss addr:0x02113c6c
 gPenguinWalk2AnimationFile kind:bss addr:0x02113c74
-data_ov027_02113c7c kind:bss addr:0x02113c7c
-data_ov027_02113c84 kind:bss addr:0x02113c84
+gOV027PenguinModelFile kind:bss addr:0x02113c7c
+gOV027PenguinWait1AnimationFile kind:bss addr:0x02113c84
 gPenguinBackAnimationFile kind:bss addr:0x02113c8c
-data_ov027_02113c94 kind:bss addr:0x02113c94
+gOV027PenguinWait1TextureSequenceFile kind:bss addr:0x02113c94
 @760 kind:bss addr:0x02113c9c
 @741 kind:bss addr:0x02113ca8
 @761 kind:bss addr:0x02113cb4

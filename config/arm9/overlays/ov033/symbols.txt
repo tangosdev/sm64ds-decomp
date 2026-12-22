@@ -125,8 +125,8 @@ gTtObjFutaCollisionFile kind:bss addr:0x021124c0
 gTtObjFutaModelFile kind:bss addr:0x021124c8
 @424 kind:bss addr:0x021124d0
 @423 kind:bss addr:0x021124dc
-data_ov033_021124e8 kind:bss addr:0x021124e8
-data_ov033_021124f0 kind:bss addr:0x021124f0
+gTtObjWaterCollisionFile kind:bss addr:0x021124e8
+gTtObjWaterModelFile kind:bss addr:0x021124f0
 @334 kind:bss addr:0x021124f8
 @333 kind:bss addr:0x02112504
 data_ov033_02112510 kind:bss addr:0x02112510

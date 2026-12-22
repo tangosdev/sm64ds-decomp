@@ -101,7 +101,7 @@ void func_ov002_020c3f18(daPly_c *player);
 
 /* globals */
 extern dCamera_c *gCamera;                  /* the camera object */
-extern u8             data_0209d66c;
+extern u8 gMsgAdvanceRequested;
 extern u8             data_0209d6bc;
 extern u8 gShowTouchScreenArrows;
 extern s8 gCurrentSublevel;
@@ -113,17 +113,17 @@ extern JugemVec3        data_ov085_02130840;  /* home position */
 extern JugemVec3        data_ov085_0213084c;  /* approach target */
 
 /* The twelve state records, {enter, run} pairs written by the module sinit. */
-extern daC_Jugem_c::StateFn data_ov085_02130790[2];
-extern daC_Jugem_c::StateFn data_ov085_021307a0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307b0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307c0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307d0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307e0[2];
-extern daC_Jugem_c::StateFn data_ov085_021307f0[2];
-extern daC_Jugem_c::StateFn data_ov085_02130800[2];
-extern daC_Jugem_c::StateFn data_ov085_02130810[2];
-extern daC_Jugem_c::StateFn data_ov085_02130820[2];
-extern daC_Jugem_c::StateFn data_ov085_02130830[2];
+extern daC_Jugem_c::StateFn sCJugemArriveState[2];
+extern daC_Jugem_c::StateFn sCJugemIntroState[2];
+extern daC_Jugem_c::StateFn sCJugemTurnState[2];
+extern daC_Jugem_c::StateFn sCJugemGuideState[2];
+extern daC_Jugem_c::StateFn sCJugemHoverState[2];
+extern daC_Jugem_c::StateFn sCJugemHiddenState[2];
+extern daC_Jugem_c::StateFn sCJugemBobState[2];
+extern daC_Jugem_c::StateFn sCJugemFlyToPlayerState[2];
+extern daC_Jugem_c::StateFn sCJugemTalkState[2];
+extern daC_Jugem_c::StateFn sCJugemApproachState[2];
+extern daC_Jugem_c::StateFn sCJugemLeaveState[2];
 
 /* The ROM PMF constants the eleven state pairs copy from (unlicensed .data). */
 extern daC_Jugem_c::StateFn data_ov085_0213025c;
@@ -193,7 +193,7 @@ int daC_Jugem_c::StateIntroMain() {
                 (player)->StartWalk();
                 gSaveBlock.file.flags2 |= FILE_FLAGS2_INTRO_DONE;
             }
-            SetState(data_ov085_021307e0);
+            SetState(sCJugemHiddenState);
         }
     }
     return 1;
@@ -247,7 +247,7 @@ int daC_Jugem_c::StateApproachMain()
     Vec3_Sub(&v[2], &mPos, (const Vector3 *)&data_ov085_0213084c);
     len = VEC_Mag(&v[2]);
     if (len == 0 || len < 0x7d0000)
-        SetState(data_ov085_021307a0);
+        SetState(sCJugemIntroState);
     return 1;
 }
 
@@ -306,7 +306,7 @@ int daC_Jugem_c::StateBobMain()
     if (mTimer > 120) {
         mAngle.y = 0x4000;
         mPrevAngle.y = mAngle.y;
-        SetState(data_ov085_02130820);
+        SetState(sCJugemApproachState);
     }
     return 1;
 }
@@ -353,13 +353,13 @@ int daC_Jugem_c::StateGuideMain()
         (p)->StartOpeningWakeUp();
         break;
     case 40:
-        data_0209d66c = 1;
+        gMsgAdvanceRequested = 1;
         break;
     case 140:
         Message::OpenMessage(3);
         break;
     case 238:
-        data_0209d66c = 1;
+        gMsgAdvanceRequested = 1;
         break;
     case 240: {
         s16 a = mSavedAngleY;
@@ -371,7 +371,7 @@ int daC_Jugem_c::StateGuideMain()
         p->mPrevAngle.x = 0;
         p->mPrevAngle.y = b;
         p->mPrevAngle.z = 0;
-        SetState(data_ov085_021307f0);
+        SetState(sCJugemBobState);
     } break;
     }
     return 1;
@@ -408,7 +408,7 @@ int daC_Jugem_c::StateTurnMain()
             ApproachLinear(mAngle.x, 0x1000, 0x400);
     }
     if (mTimer > 120)
-        SetState(data_ov085_021307c0);
+        SetState(sCJugemGuideState);
     return 1;
 }
 
@@ -462,10 +462,10 @@ int daC_Jugem_c::StateArriveMain()
         p->mMuteSleepVoice = 0;
         break;
     case 180:
-        data_0209d66c = 1;
+        gMsgAdvanceRequested = 1;
         break;
     case 210:
-        SetState(data_ov085_021307b0);
+        SetState(sCJugemTurnState);
         break;
     }
     return 1;
@@ -558,7 +558,7 @@ int daC_Jugem_c::StateTalkMain()
         break;
     case 4:
         if (mTalkPlayer->GetTalkState() == 2)
-            SetState(data_ov085_02130830);
+            SetState(sCJugemLeaveState);
         break;
     }
     return 1;
@@ -612,7 +612,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
 
     if (::Vec3_Dist(&mPos, &out) < 0x14000) {
         mTalkPlayer = p;
-        SetState(data_ov085_02130810);
+        SetState(sCJugemTalkState);
     }
 
     return 1;
@@ -644,7 +644,7 @@ int daC_Jugem_c::StateHiddenMain()
             mTarget.y = mPos.y;
             mTarget.z = mPos.z;
             mHidden = 0;
-            SetState(data_ov085_02130800);
+            SetState(sCJugemFlyToPlayerState);
         }
     }
     return 1;
@@ -826,12 +826,12 @@ int daC_Jugem_c::Behavior()
     UpdatePos(0);
     mAnmModel1.Advance();
     mTextureSequence.Advance();
-    if (mState == data_ov085_021307d0) {
+    if (mState == sCJugemHoverState) {
         mAngle.x = mPrevAngle.x;
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;
     }
-    if (mState == data_ov085_021307e0)
+    if (mState == sCJugemHiddenState)
         return 1;
     if (mVariant == 0)
         UpdateShadowPlayer();
@@ -858,7 +858,7 @@ int daC_Jugem_c::InitResources()
         mVariant = 0;
     switch (mVariant) {
     case 0:
-        SetState(data_ov085_021307d0);
+        SetState(sCJugemHoverState);
         break;
     case 1: {
         int v = gSaveBlock.file.flags2;
@@ -868,9 +868,9 @@ int daC_Jugem_c::InitResources()
             gSaveBlock.file.flags2 = v & ~0x10000;
         mHidden = 1;
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE))
-            SetState(data_ov085_02130790);
+            SetState(sCJugemArriveState);
         else
-            SetState(data_ov085_021307e0);
+            SetState(sCJugemHiddenState);
     } break;
     }
     return 1;
@@ -897,16 +897,16 @@ extern "C" SpawnInfo<daC_Jugem_c> g_profile_C_JUGEM = {
 ModelFile gCJugemModelFile(ASSET_C_JUGEM_BMD);
 AnimFile gCJugemWaitAnimationFile(ASSET_C_JUGEM_WAIT_BCA);
 TexSeqFile gCJugemWaitCTextureSequenceFile(ASSET_C_JUGEM_WAIT_C_BTP);
-daC_Jugem_c::StateFn data_ov085_021307d0[2] = {data_ov085_0213025c, data_ov085_021302d4};
-daC_Jugem_c::StateFn data_ov085_021307e0[2] = {data_ov085_021302bc, data_ov085_0213026c};
-daC_Jugem_c::StateFn data_ov085_02130800[2] = {data_ov085_02130254, data_ov085_021302dc};
-daC_Jugem_c::StateFn data_ov085_02130810[2] = {data_ov085_021302a4, data_ov085_02130294};
-daC_Jugem_c::StateFn data_ov085_02130830[2] = {data_ov085_02130264, data_ov085_021302f4};
-daC_Jugem_c::StateFn data_ov085_02130790[2] = {data_ov085_021302cc, data_ov085_021302fc};
-daC_Jugem_c::StateFn data_ov085_021307b0[2] = {data_ov085_021302ec, data_ov085_0213028c};
-daC_Jugem_c::StateFn data_ov085_021307c0[2] = {data_ov085_021302e4, data_ov085_021302b4};
-daC_Jugem_c::StateFn data_ov085_021307f0[2] = {data_ov085_021302c4, data_ov085_0213027c};
-daC_Jugem_c::StateFn data_ov085_02130820[2] = {data_ov085_021302ac, data_ov085_02130284};
-daC_Jugem_c::StateFn data_ov085_021307a0[2] = {data_ov085_0213029c, data_ov085_02130274};
+daC_Jugem_c::StateFn sCJugemHoverState[2] = {data_ov085_0213025c, data_ov085_021302d4};
+daC_Jugem_c::StateFn sCJugemHiddenState[2] = {data_ov085_021302bc, data_ov085_0213026c};
+daC_Jugem_c::StateFn sCJugemFlyToPlayerState[2] = {data_ov085_02130254, data_ov085_021302dc};
+daC_Jugem_c::StateFn sCJugemTalkState[2] = {data_ov085_021302a4, data_ov085_02130294};
+daC_Jugem_c::StateFn sCJugemLeaveState[2] = {data_ov085_02130264, data_ov085_021302f4};
+daC_Jugem_c::StateFn sCJugemArriveState[2] = {data_ov085_021302cc, data_ov085_021302fc};
+daC_Jugem_c::StateFn sCJugemTurnState[2] = {data_ov085_021302ec, data_ov085_0213028c};
+daC_Jugem_c::StateFn sCJugemGuideState[2] = {data_ov085_021302e4, data_ov085_021302b4};
+daC_Jugem_c::StateFn sCJugemBobState[2] = {data_ov085_021302c4, data_ov085_0213027c};
+daC_Jugem_c::StateFn sCJugemApproachState[2] = {data_ov085_021302ac, data_ov085_02130284};
+daC_Jugem_c::StateFn sCJugemIntroState[2] = {data_ov085_0213029c, data_ov085_02130274};
 JugemVec3 data_ov085_02130840(-0x640000, 0x378000, 0x1670000);
 JugemVec3 data_ov085_0213084c(0, 0x4d8000, (long)-0x104000);

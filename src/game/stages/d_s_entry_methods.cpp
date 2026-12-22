@@ -163,7 +163,7 @@ extern u8 data_0209fc58;
 /* Raw on purpose: data_0209ee90 (untyped arm9 .bss, 8 TUs) has no recovered layout. */
 extern char data_0209ee90[];
 extern u8 gBacklightEnabled;
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 extern ControllerInput data_0209f498[];
 extern int data_ov075_0211c990[];
 extern int data_ov075_0211c97c[];
@@ -538,9 +538,9 @@ int dScEntry_c::ArePlayersReady() {
 int dScEntry_c::CheckMenuConfirm(int player) {
     u16 pressed;
     if (player >= 0)
-        pressed = data_020a0e58[player].pressed;
+        pressed = gButtonInputs[player].pressed;
     else
-        pressed = data_020a0e58[GetLocalPlayerId()].pressed;
+        pressed = gButtonInputs[GetLocalPlayerId()].pressed;
     if (pressed != 0) {
         if (pressed & 0xc)
             return 1;
@@ -613,7 +613,7 @@ void dScEntry_c::UpdateSoundSettings() {
     u16 flags;
 
     if (mIcons[5].TouchArea_Update(-1) != 0 || mIcons[8].TouchArea_Update(-1) != 0 ||
-        ((flags = data_020a0e58[w].pressed) & 8) != 0 || (flags & 4) != 0 ||
+        ((flags = gButtonInputs[w].pressed) & 8) != 0 || (flags & 4) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 2)) {
         mIcons[5].Select();
         mSelectedIcon = 2;
@@ -756,7 +756,7 @@ void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
     if (mIcons[3].TouchArea_Update(-1) != 0 || mIcons[4].TouchArea_Update(-1) != 0 ||
-        (data_020a0e58[w].pressed & 8) != 0 || (data_020a0e58[w].pressed & 4) != 0 ||
+        (gButtonInputs[w].pressed & 8) != 0 || (gButtonInputs[w].pressed & 4) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 3)) {
         int i;
         for (i = 0; i <= 2; i++) {
@@ -1191,7 +1191,7 @@ void dScEntry_c::UpdateResults() {
                 acc = 0;
                 for (i = 0; i < 4; i++) {
                     if (data_0209fc5c[i] != 0) {
-                        acc |= data_020a0e58[i].pressed & 0xc;
+                        acc |= gButtonInputs[i].pressed & 0xc;
                         acc |= gTouchInfo[i].held && gTouchInfo[i].edge;
                     }
                 }
@@ -1211,7 +1211,7 @@ void dScEntry_c::UpdateResults() {
                 mStepWork[3] = 1;
             }
         }
-        if ((data_020a0e58[GetLocalPlayerId()].pressed & ~0xc) != 0)
+        if ((gButtonInputs[GetLocalPlayerId()].pressed & ~0xc) != 0)
             func_02012790(0xe);
     }
 
@@ -1397,10 +1397,10 @@ void dScEntry_c::UpdateCourseSelect() {
                 SetCourseSelectAction(0);
                 RaiseGoSignal();
             } else {
-                if (data_020a0e58[gActivePlayerSlot].pressed & 4) {
+                if (gButtonInputs[gActivePlayerSlot].pressed & 4) {
                     SetCourseSelectAction(1);
                     RaiseGoSignal();
-                } else if (data_020a0e58[gActivePlayerSlot].pressed & 8) {
+                } else if (gButtonInputs[gActivePlayerSlot].pressed & 8) {
                     SetCourseSelectAction(2);
                     RaiseGoSignal();
                 }
@@ -1409,7 +1409,7 @@ void dScEntry_c::UpdateCourseSelect() {
         }
     }
     G2_BlendNone();
-    if (data_020a0e58[GetLocalPlayerId()].pressed & ~0xc) {
+    if (gButtonInputs[GetLocalPlayerId()].pressed & ~0xc) {
         func_02012790(0xe);
     }
 }

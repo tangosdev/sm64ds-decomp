@@ -62,7 +62,7 @@ struct daCnn_c : dActor_c {
     virtual int Behavior();
     virtual int Render();
 
-    /* The four state bodies the table at data_ov098_0213c8fc dispatches, plus
+    /* The four state bodies the table at sCnnStateTable dispatches, plus
        the barrel-pose and next-aim helpers. */
     void UpdateModel();
     void StateLoad();

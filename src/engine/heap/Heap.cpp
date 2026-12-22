@@ -1093,4 +1093,4 @@ struct VecOff {
 };
 typedef char VecOff_size_must_be_0xc[sizeof(VecOff) == 0xc ? 1 : -1];
 
-VecOff data_020a0ebc(0, 0, 0);
+VecOff gZeroVector3(0, 0, 0);

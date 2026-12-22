@@ -4,12 +4,12 @@
 extern unsigned char data_020a0e44;
 extern u16 data_020a0e48[4];
 extern u16 data_020a0e50[4];
-extern PadData data_020a0e58[4];
+extern PadData gButtonInputs[4];
 
 extern u16 func_0203dae4(int idx);
 
 void UpdatePadData(void) {
-    PadData *p = data_020a0e58;
+    PadData *p = gButtonInputs;
     int i;
     data_020a0e44 = 0;
     for (i = 0; i < 4; i++) {

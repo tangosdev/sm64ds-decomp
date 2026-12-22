@@ -346,7 +346,7 @@
       "evidence": "Original initializer destination and exact resource, Vector3 or three-row PMF table extent."
     },
     {
-      "symbol": "data_ov070_0212360c",
+      "symbol": "gBirikyuElecStopAnimationFile",
       "address": "0x0212360c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -965,7 +965,7 @@
       "source": "0x02122ef0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212360c",
+      "symbol": "gBirikyuElecStopAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212360c"
@@ -1135,7 +1135,7 @@
       "source": "0x021222e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_0212360c",
+      "symbol": "gBirikyuElecStopAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x0212360c"

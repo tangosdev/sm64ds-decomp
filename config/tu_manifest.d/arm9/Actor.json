@@ -730,19 +730,19 @@
   ],
   "data": [
     {
-      "symbol": "data_0208e378",
+      "symbol": "gSpawnDeathTableId",
       "address": "0x0208e378",
       "size": "0x2",
       "evidence": "death-table id staged by Spawn and copied into mDeathTableID; the stored halfword is -1 and the next configured symbol is four bytes later"
     },
     {
-      "symbol": "data_0208e37c",
+      "symbol": "gFarthestPlayerDist",
       "address": "0x0208e37c",
       "size": "0x4",
       "evidence": "cached distance to the farthest player; ClosestPlayer resets it to 0x80000000"
     },
     {
-      "symbol": "data_0208e380",
+      "symbol": "gClosestPlayerDist",
       "address": "0x0208e380",
       "size": "0x4",
       "evidence": "cached distance to the closest player; ClosestPlayer resets it to 0x7fffffff"

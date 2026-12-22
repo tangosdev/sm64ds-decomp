@@ -50,7 +50,7 @@ typedef void (dScMgCurling_c::*PMF0)();
 
 /* A random integer in [0, n): the top 15 bits of the minigame generator,
    scaled. */
-#define CURL_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define CURL_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 /* Everything this file calls or reads. Class members cannot go inside an
  * `extern "C"` block, so the C-linkage names are collected here in one. */
