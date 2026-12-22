@@ -26,8 +26,6 @@
  *   cast stays.
  *
  * leftovers:
- * - func_ov089_0213115c is a member under its address; the cartridge
- *   records no name for it.
  * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
  *   kind, and daDoor_c, daPly_c and the bosses call them by name.
  * - StartEndingFly stays a call into ov002.
@@ -253,8 +251,7 @@ void LoadKeyModels(int kind) {
 }
 
 /* Start collect animation `anim` (1..4); 0 or anything past 4 clears it. */
-void daObjKey_c::func_ov089_0213115c(int anim)
-{
+void daObjKey_c::PlayAnim(int anim) {
     if (anim == 0 || anim >= 5) {
         mAnimID = 0;
         return;
@@ -646,7 +643,7 @@ void daObjKey_c::Collect(daPly_c &p) {
         Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
     }
 
-    func_ov089_0213115c(ANIM_CARRY);
+    PlayAnim(ANIM_CARRY);
     mPlayer = player;
     {
         /* Through a pointer: mPlayer->mPos.x folds the offset into each load. */

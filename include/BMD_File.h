@@ -63,7 +63,7 @@ struct BMD_Bone {
     u8 pad_22[0x2];
     /* 0x24 - rest-pose translation: func_020462d0 copies it into the runtime
        ModelBone (dExtModel_c.h), and RestoreBoneTranslations and
-       func_ov002_020e640c copy it again to put animated bones back at rest */
+       daPly_c::UpdateBones copy it again to put animated bones back at rest */
     s32 transX;
     s32 transY;
     s32 transZ;

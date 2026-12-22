@@ -96,10 +96,10 @@ enum ParticleId {
     kPtclDemoDescendB = 0x03c,          /* daDemo_c::UpdateDescent */
     kPtclDemoDescendC = 0x03d,          /* daDemo_c::UpdateDescent */
     kPtclEndingStarSparkle = 0x03e,     /* StaffRoll::SpawnSparkle */
-    kPtclYoshiEggBreakA = 0x03f,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakB = 0x040,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakC = 0x041,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakD = 0x042,        /* func_ov002_020edca4 */
+    kPtclYoshiEggBreakA = 0x03f,        /* daYegg_c::Burst */
+    kPtclYoshiEggBreakB = 0x040,        /* daYegg_c::Burst */
+    kPtclYoshiEggBreakC = 0x041,        /* daYegg_c::Burst */
+    kPtclYoshiEggBreakD = 0x042,        /* daYegg_c::Burst */
     kPtclKnockAwayA = 0x043,            /* daBrq_c::EnterDefeatedState */
     kPtclKnockAwayB = 0x044,            /* daBrq_c::EnterDefeatedState */
     kPtclMrIBeamBurst = 0x045,          /* daEyBm_c::SpawnDestroyEffect */

@@ -1693,7 +1693,7 @@
       "address": "0x0209f358",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "short[4]. Read here by GiveCoins, NumCoins, dScStage_c::InitResources and dScStage_c::LC_Update. Read outside this TU by dMeter_c::RenderCoinCount, dScEntry_c::TallyRoundWinners, daStar_c::Collect, func_ov002_020b18f0 and func_ov075_0211621c (ov002, ov075), so global."
+      "evidence": "short[4]. Read here by GiveCoins, NumCoins, dScStage_c::InitResources and dScStage_c::LC_Update. Read outside this TU by dMeter_c::RenderCoinCount, dScEntry_c::TallyRoundWinners, daStar_c::Collect, SpawnHundredCoinStar and func_ov075_0211621c (ov002, ov075), so global."
     },
     {
       "symbol": "sMenuButtonTileOffsets",

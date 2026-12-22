@@ -279,21 +279,21 @@
       "ordinal": 29
     },
     {
-      "symbol": "_ZN9dEntObj_c19func_ov075_0211505cEv",
+      "symbol": "_ZN9dEntObj_c14StopSelectAnimEv",
       "address": "0x0211505c",
       "size": "0x0000003c",
       "legacy_source": "src/_ZN9dEntObj_c19func_ov075_0211505cEv.c",
       "ordinal": 30
     },
     {
-      "symbol": "_ZN9dEntObj_c19func_ov075_02115098Ei",
+      "symbol": "_ZN9dEntObj_c18TryStartSelectAnimEi",
       "address": "0x02115098",
       "size": "0x0000009c",
       "legacy_source": "src/_ZN9dEntObj_c19func_ov075_02115098Ei.c",
       "ordinal": 31
     },
     {
-      "symbol": "_ZN9dEntObj_c19func_ov075_02115134Ev",
+      "symbol": "_ZN9dEntObj_c18WalkPlayersToSlotsEv",
       "address": "0x02115134",
       "size": "0x00000080",
       "legacy_source": "src/_ZN9dEntObj_c19func_ov075_02115134Ev.c",
@@ -862,7 +862,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN19dExtBlendAnmModel_c7SetAnimER8BCA_Fileii5Fix12IiEt' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114010Ev and the one that held _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114904Ei and the one that held _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209e650' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114904Ei and the one that held _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012790' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114560Ev and the one that held _ZN9dEntObj_c19func_ov075_02115134Ev; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012790' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114560Ev and the one that held _ZN9dEntObj_c18WalkPlayersToSlotsEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Matrix4x3_FromTranslation' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114cd8Ev and the one that held _ZN9dEntObj_c19func_ov075_021151b4Ei; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114cd8Ev and the one that held _ZN9dEntObj_c19func_ov075_021151b4Ei; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold _ZN15UnknownVsPlayer19func_ov075_02114ddcEhhi and the one that held _ZN9dEntObj_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 43/43 MATCH.",

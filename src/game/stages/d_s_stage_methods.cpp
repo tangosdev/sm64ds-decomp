@@ -627,7 +627,7 @@ void OpenCannonInLevel(s8 levelID);
 int IsCannonOpenInLevel(s8 levelID);
 void CollectStarInLevel(s8 levelID, s32 starID);
 int IsStarCollectedInLevel(s8 levelID, s32 starID);
-void func_ov002_020b18f0(char *a);
+void SpawnHundredCoinStar(char *a);
 void UnloadLevelOverlays(int levelID);
 void LoadLevelOverlays(int level);
 void LoadOrUnloadObjectOverlays(void (*fn)(int), int levelID);
@@ -3280,7 +3280,7 @@ void GiveCoins(int idx, int amount) {
     } else if (v < 0) {
         p[idx] = 0;
     }
-    func_ov002_020b18f0((char *)gPlayers[idx]);
+    SpawnHundredCoinStar((char *)gPlayers[idx]);
 }
 
 /* Returns the clamped health, which daPly_c::GiveHealth hands straight back. */
@@ -3939,7 +3939,7 @@ void dScStage_c::OnPendingDestroy() {
 
 void func_020391f0(void);
 extern "C" void func_0203083c(void);
-void func_ov001_020aaf40(void);
+void CapIconMgr_Update(void);
 int dScStage_c::Render() {
     if (((gVsExitScreenActive | (gGamePaused | data_0209f20c)) & 0xff) == 0) {
         StageArea *area = mAreas;
@@ -3978,7 +3978,7 @@ int dScStage_c::Render() {
         }
     }
     dCc_c::Process();
-    func_ov001_020aaf40();
+    CapIconMgr_Update();
     {
         int positionXor = 0;
         int wingBits = 0;
@@ -4523,7 +4523,7 @@ int LoadArchive(int idx);
 int func_020308a8(void);
 void func_0203b9b4(int *p, int v);
 }
-void func_ov001_020ab2e4(void);
+void CapIconMgr_Reset(void);
 
 int dScStage_c::InitResources() {
 
@@ -4675,7 +4675,7 @@ int dScStage_c::InitResources() {
                 data_0209f3e8[i] = 0;
             }
         }
-        func_ov001_020ab2e4();
+        CapIconMgr_Reset();
         {
             int i;
             for (i = 0; i < 8; i++) {

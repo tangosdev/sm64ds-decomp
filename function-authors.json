@@ -12571,7 +12571,7 @@
     },
     "ov001:0x020aaf40": {
       "author": "tangosdev",
-      "name": "_Z19func_ov001_020aaf40v"
+      "name": "_Z17CapIconMgr_Updatev"
     },
     "ov001:0x020ab110": {
       "author": "lunavyqo",
@@ -12583,7 +12583,7 @@
     },
     "ov001:0x020ab2e4": {
       "author": "tangosdev",
-      "name": "_Z19func_ov001_020ab2e4v"
+      "name": "_Z16CapIconMgr_Resetv"
     },
     "ov001:0x020ab374": {
       "author": "andrewboudreau",
@@ -13095,7 +13095,7 @@
     },
     "ov002:0x020b18f0": {
       "author": "lunavyqo",
-      "name": "_Z19func_ov002_020b18f0Pc"
+      "name": "_Z20SpawnHundredCoinStarPc"
     },
     "ov002:0x020b19dc": {
       "author": "tangosdev",
@@ -14763,7 +14763,7 @@
     },
     "ov002:0x020c3ea0": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c3ea0Ev"
+      "name": "_ZN7daPly_c19StartOpeningStandUpEv"
     },
     "ov002:0x020c3ed8": {
       "author": "tangosdev",
@@ -14915,7 +14915,7 @@
     },
     "ov002:0x020c647c": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020c647cEi"
+      "name": "_ZN7daPly_c15GetSquishHeightEi"
     },
     "ov002:0x020c6538": {
       "author": "tangosdev",
@@ -14931,7 +14931,7 @@
     },
     "ov002:0x020c6908": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c6908Ev"
+      "name": "_ZN7daPly_c17CheckSquishGroundEv"
     },
     "ov002:0x020c69a0": {
       "author": "tangosdev",
@@ -14967,15 +14967,15 @@
     },
     "ov002:0x020c6fe4": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c6fe4Ev"
+      "name": "_ZN7daPly_c22UpdateLevelEnterKeyGetEv"
     },
     "ov002:0x020c70ac": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c70acEv"
+      "name": "_ZN7daPly_c22UpdateLevelEnterLaunchEv"
     },
     "ov002:0x020c7194": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c7194Ev"
+      "name": "_ZN7daPly_c19UpdateLevelEnterFlyEv"
     },
     "ov002:0x020c71e0": {
       "author": "tangosdev",
@@ -15035,11 +15035,11 @@
     },
     "ov002:0x020c8540": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c8540Ev"
+      "name": "_ZN7daPly_c17UpdateFirstChangeEv"
     },
     "ov002:0x020c8714": {
       "author": "ruspecial",
-      "name": "_ZN7daPly_c19func_ov002_020c8714Ev"
+      "name": "_ZN7daPly_c19UpdateExitWhiteDoorEv"
     },
     "ov002:0x020c897c": {
       "author": "tangosdev",
@@ -15091,7 +15091,7 @@
     },
     "ov002:0x020c9288": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c9288Ev"
+      "name": "_ZN7daPly_c22WaitNoControlCapChangeEv"
     },
     "ov002:0x020c92fc": {
       "author": "ruspecial",
@@ -15107,7 +15107,7 @@
     },
     "ov002:0x020c9718": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c9718Ev"
+      "name": "_ZN7daPly_c12FloatInWaterEv"
     },
     "ov002:0x020c976c": {
       "author": "tangosdev",
@@ -15123,11 +15123,11 @@
     },
     "ov002:0x020c9840": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c9840Ev"
+      "name": "_ZN7daPly_c26StartExitWhiteDoorWithStarEv"
     },
     "ov002:0x020c98a4": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c98a4Ev"
+      "name": "_ZN7daPly_c18StartExitWhiteDoorEv"
     },
     "ov002:0x020c990c": {
       "author": "tangosdev",
@@ -15167,7 +15167,7 @@
     },
     "ov002:0x020c9cc0": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020c9cc0Ev"
+      "name": "_ZN7daPly_c16StartSceneChangeEv"
     },
     "ov002:0x020c9d1c": {
       "author": "tangosdev",
@@ -15255,7 +15255,7 @@
     },
     "ov002:0x020ca78c": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020ca78cEv"
+      "name": "_ZN7daPly_c16TryExitWhiteDoorEv"
     },
     "ov002:0x020ca7f4": {
       "author": "ruspecial",
@@ -15359,7 +15359,7 @@
     },
     "ov002:0x020cc05c": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020cc05cEt"
+      "name": "_ZN7daPly_c19UpdateClimbYawSpeedEt"
     },
     "ov002:0x020cc140": {
       "author": "tangosdev",
@@ -15427,7 +15427,7 @@
     },
     "ov002:0x020cd28c": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cd28cEv"
+      "name": "_ZN7daPly_c14StartSwimCarryEv"
     },
     "ov002:0x020cd2c4": {
       "author": "tangosdev",
@@ -15439,7 +15439,7 @@
     },
     "ov002:0x020cd364": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cd364Ev"
+      "name": "_ZN7daPly_c13StartSwimGrabEv"
     },
     "ov002:0x020cd39c": {
       "author": "tangosdev",
@@ -15511,7 +15511,7 @@
     },
     "ov002:0x020cede0": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cede0Ev"
+      "name": "_ZN7daPly_c12CheckInWaterEv"
     },
     "ov002:0x020cef84": {
       "author": "tangosdev",
@@ -15699,7 +15699,7 @@
     },
     "ov002:0x020d2e74": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020d2e74Ev"
+      "name": "_ZN7daPly_c14PopSleepBubbleEv"
     },
     "ov002:0x020d2f24": {
       "author": "tangosdev",
@@ -16467,7 +16467,7 @@
     },
     "ov002:0x020e04a4": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020e04a4Ev"
+      "name": "_ZN7daPly_c14UpdateLandDustEv"
     },
     "ov002:0x020e04ec": {
       "author": "andrewboudreau",
@@ -16679,7 +16679,7 @@
     },
     "ov002:0x020e3f90": {
       "author": "ruspecial",
-      "name": "_ZN7daPly_c19func_ov002_020e3f90Ev"
+      "name": "_ZN7daPly_c18UpdateCarriedModelEv"
     },
     "ov002:0x020e4374": {
       "author": "tangosdev",
@@ -16687,11 +16687,11 @@
     },
     "ov002:0x020e444c": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020e444cEv"
+      "name": "_ZN7daPly_c20UpdateModelAndShadowEv"
     },
     "ov002:0x020e4768": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020e4768Ev"
+      "name": "_ZN7daPly_c18UpdateBoneMatricesEv"
     },
     "ov002:0x020e496c": {
       "author": "tangosdev",
@@ -16731,7 +16731,7 @@
     },
     "ov002:0x020e640c": {
       "author": "ruspecial",
-      "name": "_ZN7daPly_c19func_ov002_020e640cEv"
+      "name": "_ZN7daPly_c11UpdateBonesEv"
     },
     "ov002:0x020e6780": {
       "author": "tangosdev",
@@ -17251,7 +17251,7 @@
     },
     "ov002:0x020ed63c": {
       "author": "tangosdev",
-      "name": "_ZN8daYegg_c19func_ov002_020ed63cEi"
+      "name": "_ZN8daYegg_c8SetStateEi"
     },
     "ov002:0x020ed684": {
       "author": "tangosdev",
@@ -17279,7 +17279,7 @@
     },
     "ov002:0x020edca4": {
       "author": "tangosdev",
-      "name": "_ZN8daYegg_c19func_ov002_020edca4Ev"
+      "name": "_ZN8daYegg_c5BurstEv"
     },
     "ov002:0x020eddc4": {
       "author": "andrewboudreau",
@@ -17471,7 +17471,7 @@
     },
     "ov002:0x020eff90": {
       "author": "tangosdev",
-      "name": "_Z19func_ov002_020eff90P4dBgWP8dActor_cS2_"
+      "name": "_ZN16dPathLiftActor_c15StoodOnCallbackEP4dBgWP8dActor_cS3_"
     },
     "ov002:0x020effb8": {
       "author": "ruspecial",
@@ -35963,7 +35963,7 @@
     },
     "ov063:0x021169c4": {
       "author": "tangosdev",
-      "name": "_ZN11daTBasket_c19func_ov063_021169c4Ev"
+      "name": "_ZN11daTBasket_c20UpdateModelAndShadowEv"
     },
     "ov063:0x02116a1c": {
       "author": "lunavyqo",
@@ -36327,7 +36327,7 @@
     },
     "ov063:0x0211cae8": {
       "author": "tangosdev",
-      "name": "_ZN11daTrsTrap_c19func_ov063_0211cae8Ei"
+      "name": "_ZN11daTrsTrap_c12OnBookPushedEi"
     },
     "ov063:0x0211cb54": {
       "author": "tangosdev",
@@ -36507,7 +36507,7 @@
     },
     "ov064:0x0211616c": {
       "author": "tangosdev",
-      "name": "_ZN7daOts_c19func_ov064_0211616cEv"
+      "name": "_ZN7daOts_c15UpdateDeathSinkEv"
     },
     "ov064:0x02116220": {
       "author": "lunavyqo",
@@ -39779,15 +39779,15 @@
     },
     "ov075:0x0211505c": {
       "author": "tangosdev",
-      "name": "_ZN9dEntObj_c19func_ov075_0211505cEv"
+      "name": "_ZN9dEntObj_c14StopSelectAnimEv"
     },
     "ov075:0x02115098": {
       "author": "tangosdev",
-      "name": "_ZN9dEntObj_c19func_ov075_02115098Ei"
+      "name": "_ZN9dEntObj_c18TryStartSelectAnimEi"
     },
     "ov075:0x02115134": {
       "author": "tangosdev",
-      "name": "_ZN9dEntObj_c19func_ov075_02115134Ev"
+      "name": "_ZN9dEntObj_c18WalkPlayersToSlotsEv"
     },
     "ov075:0x021151b4": {
       "author": "tangosdev",
@@ -42887,7 +42887,7 @@
     },
     "ov089:0x0213115c": {
       "author": "tangosdev",
-      "name": "_ZN10daObjKey_c19func_ov089_0213115cEi"
+      "name": "_ZN10daObjKey_c8PlayAnimEi"
     },
     "ov089:0x021311c0": {
       "author": "ruspecial",
@@ -44687,27 +44687,27 @@
     },
     "ov100:0x02143370": {
       "author": "tangosdev",
-      "name": "_ZN11daWanwan2_c19func_ov100_02143370Ev"
+      "name": "_ZN11daWanwan2_c10ProbeFloorEv"
     },
     "ov100:0x0214344c": {
       "author": "tangosdev",
-      "name": "_ZN11daWanwan2_c19func_ov100_0214344cEv"
+      "name": "_ZN11daWanwan2_c13HandleContactEv"
     },
     "ov100:0x021435e8": {
       "author": "tangosdev",
-      "name": "_ZN11daWanwan2_c19func_ov100_021435e8Ev"
+      "name": "_ZN11daWanwan2_c19UpdateChainEndActorEv"
     },
     "ov100:0x021437d4": {
       "author": "lunavyqo",
-      "name": "_ZN11daWanwan2_c19func_ov100_021437d4Ev"
+      "name": "_ZN11daWanwan2_c11UpdateChainEv"
     },
     "ov100:0x02143aa4": {
       "author": "tangosdev",
-      "name": "_ZN11daWanwan2_c19func_ov100_02143aa4Ev"
+      "name": "_ZN11daWanwan2_c16StateWalkExecuteEv"
     },
     "ov100:0x02143ae0": {
       "author": "tangosdev",
-      "name": "_ZN11daWanwan2_c19func_ov100_02143ae0Ev"
+      "name": "_ZN11daWanwan2_c14StateWalkEnterEv"
     },
     "ov100:0x02143b18": {
       "author": "tangosdev",
@@ -44715,7 +44715,7 @@
     },
     "ov100:0x02143b68": {
       "author": "tangosdev",
-      "name": "_ZN11daWanwan2_c19func_ov100_02143b68Ev"
+      "name": "_ZN11daWanwan2_c20UpdateModelAndShadowEv"
     },
     "ov100:0x02143cb0": {
       "author": "andrewboudreau",

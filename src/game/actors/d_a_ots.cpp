@@ -50,9 +50,8 @@
  *   the fields the children declare from 0x3fa on); the helpers reach them
  *   through daOts_c::tail(), a cast of the whole object to the nested Tail struct
  *   (a Tail that starts at 0x398 costs an extra add per address-of).
- * - The four func_ov064_* helpers left in this TU (02115f98, 02116110,
- *   0211616c, 02116bac) keep cartridge addresses. 02116110 and 0211616c are
- *   also called by the children. InitResourcesCommon / BehaviorCommon are the
+ * - The children also call TurnTowardPlayer and UpdateDeathSink.
+ *   InitResourcesCommon / BehaviorCommon are the
  *   two that were leftover shards; names describe the children's slot-0 /
  *   slot-6 wrappers.
  * - BehaviorCommon: the mStateTimer increment stays unsigned short (ldrh).
@@ -774,7 +773,7 @@ void daOts_c::CheckFloorDeath() {
  * then it sinks mPos.y by 5 units a frame and keeps two particle systems alive
  * at mHomePos (the death spot): config->particleId and particleId + 1, their
  * handles kept in mParticle0 / mParticle1. Returns 0. */
-int daOts_c::func_ov064_0211616c() {
+int daOts_c::UpdateDeathSink() {
     if (mStateTimer > 30) {
         this->MarkForDestruction();
         return 1;

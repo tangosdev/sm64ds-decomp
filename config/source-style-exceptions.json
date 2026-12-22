@@ -332,25 +332,25 @@
     {
       "path": "src/game/stages/d_s_entry_methods.cpp",
       "rule": "handspelled-member",
-      "match": "_ZN9dEntObj_c19func_ov075_0211505cEv",
+      "match": "_ZN9dEntObj_c14StopSelectAnimEv",
       "count": 2,
-      "reason": "Folded helpers call dEntObj_c::func_ov075_02115134, func_ov075_02115098 and func_ov075_0211505c through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
+      "reason": "Folded helpers call dEntObj_c::WalkPlayersToSlots, dEntObj_c::TryStartSelectAnim and dEntObj_c::StopSelectAnim through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
       "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
     },
     {
       "path": "src/game/stages/d_s_entry_methods.cpp",
       "rule": "handspelled-member",
-      "match": "_ZN9dEntObj_c19func_ov075_02115098Ei",
+      "match": "_ZN9dEntObj_c18TryStartSelectAnimEi",
       "count": 5,
-      "reason": "Folded helpers call dEntObj_c::func_ov075_02115134, func_ov075_02115098 and func_ov075_0211505c through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
+      "reason": "Folded helpers call dEntObj_c::WalkPlayersToSlots, dEntObj_c::TryStartSelectAnim and dEntObj_c::StopSelectAnim through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
       "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
     },
     {
       "path": "src/game/stages/d_s_entry_methods.cpp",
       "rule": "handspelled-member",
-      "match": "_ZN9dEntObj_c19func_ov075_02115134Ev",
+      "match": "_ZN9dEntObj_c18WalkPlayersToSlotsEv",
       "count": 4,
-      "reason": "Folded helpers call dEntObj_c::func_ov075_02115134, func_ov075_02115098 and func_ov075_0211505c through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
+      "reason": "Folded helpers call dEntObj_c::WalkPlayersToSlots, dEntObj_c::TryStartSelectAnim and dEntObj_c::StopSelectAnim through the explicit-pointer spelling their shards matched. The methods are declared on dEntObj_c; this form is the byte-proved call. Follow-up: switch to member calls when the rest of the hole is folded and rechecked.",
       "evidence": "src/game/stages/d_s_entry_methods.cpp owns ov075 0x021190a4..0x0211a854. 30/30 functions byte-match the ROM under mwccarm 2004/b56 with relocation destinations checked, including the nine functions the file already owned."
     },
     {
@@ -790,7 +790,7 @@
       "rule": "raw-offset",
       "match": "(Matrix4x3*)(c+0x5bc",
       "count": 1,
-      "reason": "func_ov002_020e444c is still a char *c offset-view function, and daPly_c declares no member at 0x5bc (the drop-shadow matrix). The member call needs a Matrix4x3 &, so the view is cast at the call; the offset was already spelled `c + 0x5bc` on main. Follow-up: name the Matrix4x3 at daPly_c+0x5bc in the layout pass, then this becomes `player->DropShadowRadHeight(player->mShadowModel, player->m<name>, ...)`.",
+      "reason": "daPly_c::UpdateModelAndShadow is still a char *c offset-view function, and daPly_c declares no member at 0x5bc (the drop-shadow matrix). The member call needs a Matrix4x3 &, so the view is cast at the call; the offset was already spelled `c + 0x5bc` on main. Follow-up: name the Matrix4x3 at daPly_c+0x5bc in the layout pass, then this becomes `player->DropShadowRadHeight(player->mShadowModel, player->m<name>, ...)`.",
       "evidence": "origin/main:src/game/player/d_a_ply_methods.cpp passes `c + 0x5bc` to the mangled extern; batch 5 member call"
     },
     {

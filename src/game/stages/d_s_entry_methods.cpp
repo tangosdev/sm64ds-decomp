@@ -1453,8 +1453,8 @@ void dScEntry_c::EnterCourseSelect() {
 void dScEntry_c::UpdatePlayerSelectIntro() {
     if (func_0203d974()) {
         if (!mPlayerSelectReady) {
-            mEntObj->func_ov075_02115134();
-            if (mEntObj->func_ov075_02115098(GetLocalPlayerId()))
+            mEntObj->WalkPlayersToSlots();
+            if (mEntObj->TryStartSelectAnim(GetLocalPlayerId()))
                 mPlayerSelectReady = 1;
         }
         if (mPlayerSelectReady)
@@ -1629,8 +1629,8 @@ void dScEntry_c::RenderWaitingText() {
 void dScEntry_c::UpdateSessionStart() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11d, 0);
     if (mStepPhase == 0) {
-        mEntObj->func_ov075_02115134();
-        mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
+        mEntObj->WalkPlayersToSlots();
+        mStepPhase = mEntObj->TryStartSelectAnim(GetLocalPlayerId());
     }
     if (func_0203da3c() != 0)
         return;
@@ -1644,7 +1644,7 @@ void dScEntry_c::UpdateSessionStart() {
 /* Enter step of the session start steps: the waiting screen InitResources
    loaded (file 0x8409) goes to BG2. */
 void dScEntry_c::EnterSessionStart() {
-    mEntObj->func_ov075_02115134();
+    mEntObj->WalkPlayersToSlots();
     gSubScreenLayers &= ~5;
     sEntryGraphCallback.QueueBg2Screen(data_0209b2e8);
     data_0209b2e8 = 0;
@@ -1654,7 +1654,7 @@ void dScEntry_c::EnterSessionStart() {
     mWaiting.wavePhase = 0;
     mWaiting.waveDelay = 120;
     func_02012790(0x11e);
-    mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
+    mStepPhase = mEntObj->TryStartSelectAnim(GetLocalPlayerId());
 }
 
 /* Behavior of the solo start steps. */
@@ -1679,7 +1679,7 @@ void dScEntry_c::EnterSoloStart() {
    quit (data_ov075_0211d8b8). */
 void dScEntry_c::UpdateSoloConfirm() {
     if (mStepPhase == 0)
-        mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId()) != 0;
+        mStepPhase = mEntObj->TryStartSelectAnim(GetLocalPlayerId()) != 0;
     if (mStepPhase == 0)
         return;
     if (mIcons[0].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 0)) {
@@ -1699,7 +1699,7 @@ void dScEntry_c::UpdateSoloConfirm() {
     mIcons[0].mOn = 0;
     mIcons[1].Select();
     ChangeStepsAfterDelay(&data_ov075_0211d8b8, 20);
-    mEntObj->func_ov075_0211505c();
+    mEntObj->StopSelectAnim();
     func_02012790(0x119);
 }
 
@@ -1719,7 +1719,7 @@ void dScEntry_c::EnterSoloConfirm() {
     func_02030a38();
     {
         int localPlayer = GetLocalPlayerId();
-        mStepPhase = mEntObj->func_ov075_02115098(localPlayer) != 0;
+        mStepPhase = mEntObj->TryStartSelectAnim(localPlayer) != 0;
     }
 }
 
@@ -1775,7 +1775,7 @@ void dScEntry_c::UpdateRecruit() {
     for (int i = 1; i < 4; i++) {
         Message::DrawPlayerNameVS((unsigned char)i, (signed char)i, 0);
     }
-    mEntObj->func_ov075_02115134();
+    mEntObj->WalkPlayersToSlots();
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11c, 0);
     if (data_0209fc5c[localPlayer] == 0)
         return;

@@ -198,7 +198,7 @@ enum { ACTOR_OBJ_KEY = 0x11a };
 /* One state: the 16-byte {enter, execute} pointer-to-member pair
    sDoorCharIntroState .. sDoorWaitState are built from. The player is
    handed over as an int. */
-typedef int (daDoor_c::*daDoor_StatePmf)(int);
+typedef int (daDoor_c::*daDoor_StatePmf)(int player);
 struct daDoor_StateRecord {
     daDoor_StatePmf enter;   /* 0x0 -- called by SetState */
     daDoor_StatePmf execute; /* 0x8 -- called by Behavior every frame */
@@ -219,7 +219,6 @@ void SetTouchScreenDelay(void);
 void LoadKeyModels(int idx);
 void UnloadKeyModels(int idx);
 extern "C" {
-int func_ov002_020ca78c(void *p);
 int AngleDiff(int a, int b);
 }
 
@@ -568,7 +567,7 @@ int daDoor_c::St_UnlockingWithKey_Main(daPly_c *a2) {
    (75, 0, -110) units from the door), and spawn an OBJ_KEY (param1 = the
    door's key index) at (-76, 0, 109) units from the player, rotated by the
    player's facing, then start the key's animation 2 through
-   func_ov089_0213115c. A nonzero mKeyModelIdx sets the
+   daObjKey_c::PlayAnim. A nonzero mKeyModelIdx sets the
    data_ov100_02148704 latch. Was a C source. */
 int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     Vector3 pos;
@@ -592,7 +591,7 @@ int daDoor_c::St_UnlockingWithKey_Init(daPly_c *p) {
     {
         void *actor = dActor_c::Spawn(ACTOR_OBJ_KEY, e->keyIndex, pos, &p->mAngle, p->mAreaId, -1);
         if (actor != 0) {
-            ((daObjKey_c *)actor)->func_ov089_0213115c(2);
+            ((daObjKey_c *)actor)->PlayAnim(2);
         }
     }
 
@@ -791,7 +790,7 @@ void daDoor_c::StartKuppaMsgBgm(int v) {
 /* -------------------------------------------------------------------------- */
 /* The exit timing, branching on the variant. Variant 0xd stores the 0/1
    result of daPly_c::TryExitWhiteDoorWithStar in mTimer. Every other variant
-   is timed on mTimer: while it is zero it waits for func_ov002_020ca78c(player) to
+   is timed on mTimer: while it is zero it waits for player->TryExitWhiteDoor() to
    report the player ready, then plays sound 0x2b through Sound::PlaySub and
    sets mTimer to 0x78 (120); it then counts that down, plays sound 0x2b again
    and bumps mTimer to 1 on the frame the player is let out. Returns 0 on that
@@ -800,7 +799,7 @@ void daDoor_c::StartKuppaMsgBgm(int v) {
 int daDoor_c::UpdateCharIntro(daPly_c *player) {
     if (param1 != DOOR_LAST_KEY_MODEL) {
         if (mTimer == 0) {
-            if ((player)->func_ov002_020ca78c() != 0) {
+            if (player->TryExitWhiteDoor() != 0) {
                 Sound::PlaySub(0x2b, 0, 0x7f, 0x15666, 0);
                 mTimer = 120;
             }

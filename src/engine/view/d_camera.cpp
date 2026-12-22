@@ -909,7 +909,7 @@ void dCamera_c::LookAtExit(dActor_c &actor)
 }
 
 /* Enters data_0209b118, whose main sets mFocusActor to the target player; sole caller
- * is the daPly_c no-control step that stands the player still (func_ov002_020c98a4). */
+ * is daPly_c::StartExitWhiteDoor. */
 void dCamera_c::SetFocusPlayerState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;

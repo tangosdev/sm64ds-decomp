@@ -333,7 +333,7 @@ void daBook_c::UpdateSwitchBook() {
                 SpawnShootBook();
         }
         mTouchedPlayer = 0;
-        partner->func_ov063_0211cae8((1u << param1) & 0xff);
+        partner->OnBookPushed((1u << param1) & 0xff);
         mPos.z = mHomePosZ;
         mState = STATE_SWITCH_DONE;
         return;

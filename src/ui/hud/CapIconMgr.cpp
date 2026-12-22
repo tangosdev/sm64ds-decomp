@@ -5,7 +5,7 @@
  * The shared request flags, dispatch state, counts and heads are defined
  * here for this reconstruction; their original TU placement is unknown.
  *
- * The per-frame tick (func_ov001_020aaf40) counts down the flash timer,
+ * The per-frame tick (CapIconMgr_Update) counts down the flash timer,
  * then dispatches: CapIconMgr_DispatchVs in versus mode, the reset pass
  * CapIconMgr_DispatchNoCap when the local player has no cap, or the main
  * dispatcher CapIconMgr_Dispatch. CapIconMgr_ShouldDispatch gates one
@@ -21,8 +21,6 @@
  * NSMBW lineage matches it. They keep C linkage.
  *
  * deslop leftovers:
- * - func_ov001_020aaf40 stays a linker name: its caller sits in a file
- *   another branch holds.
  * - gPlayers and data_0209f3e8 are arm9 globals this TU does not own;
  *   the player array's type remains outside this reconstruction.
  * - CapIconMgr_Dispatch and CapIconMgr_DispatchVs read mFlags bits 0, 1
@@ -65,7 +63,7 @@ int CapIconMgr_ShouldCommit(int character, dCapIcon_c *best, int requestState, i
 int CapIconMgr_ShouldDispatch(int character, daPly_c *player);
 void CapIconMgr_Dispatch(void);
 void CapIconMgr_DispatchNoCap(void);
-void func_ov001_020aaf40(void);
+void CapIconMgr_Update(void);
 
 /* gGameMode is 1 in versus mode. This int-returning predicate is what
  * makes the ROM materialize 0/1 before testing it. */
@@ -84,8 +82,7 @@ typedef struct {
 
 /* Definitions emit in reverse source order. */
 
-void func_ov001_020aaf40(void)
-{
+void CapIconMgr_Update(void) {
     int character;
     int i;
 

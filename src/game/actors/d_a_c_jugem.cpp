@@ -290,7 +290,7 @@ int daC_Jugem_c::StateBobMain()
                    0x10000000);
 
     if (mTimer == 50) {
-        pl->func_ov002_020c3ea0();
+        pl->StartOpeningStandUp();
     }
     mAngle.y = 0x6000;
     mPrevAngle.y = mAngle.y;

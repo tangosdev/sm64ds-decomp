@@ -95,7 +95,7 @@
       "ordinal": 9
     },
     {
-      "symbol": "_Z19func_ov001_020aaf40v",
+      "symbol": "_Z17CapIconMgr_Updatev",
       "address": "0x020aaf40",
       "size": "0x000001d0",
       "legacy_source": "src/func_ov001_020aaf40.c",

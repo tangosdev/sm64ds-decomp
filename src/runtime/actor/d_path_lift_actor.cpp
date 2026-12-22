@@ -56,16 +56,8 @@ struct BMD_File;
 /* The shared lift model file. */
 extern ModelFile gObjKokutenModelFile;
 
-/* ROM symbols with no header of their own. */
-extern "C" {
 /* Sound.cpp: plays sound `id' at a camera-space position. */
-/* dBgW.cpp: sets a collider's stoodOnCallback. */
-
-/* Defined last: the ROM-ascending order puts the collider callback after
-   BaseInitResources, which stores its address. */
-}
 void func_02012694(unsigned int id, const Vector3 *camSpacePos);
-void func_ov002_020eff90(dBgW *collider, dActor_c *lift, dActor_c *rider);
 
 extern PathLiftState sPathLiftActorStateTable[];
 
@@ -328,7 +320,7 @@ void dPathLiftActor_c::BaseInitResources()
     mInitialAngle.x = mAngle.x;
     mInitialAngle.y = mAngle.y;
     mInitialAngle.z = mAngle.z;
-    mMeshCollider.SetStoodOnCallback(&func_ov002_020eff90);
+    mMeshCollider.SetStoodOnCallback(StoodOnCallback);
 }
 
 // 0x020efbdc (0x98)
@@ -474,7 +466,7 @@ void dPathLiftActor_c::AfterClsn(int)
 // 0x020eff90 (0x28)
 /* The mesh collider's stoodOnCallback: the actor that landed on the lift
    arrives as AfterClsn's word argument. */
-void func_ov002_020eff90(dBgW *collider, dActor_c *lift, dActor_c *rider) {
+void dPathLiftActor_c::StoodOnCallback(dBgW *collider, dActor_c *lift, dActor_c *rider) {
     static_cast<dPathLiftActor_c *>(lift)->AfterClsn((int)rider);
 }
 

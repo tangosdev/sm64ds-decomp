@@ -110,7 +110,7 @@ struct BullyResourceConfig {
     fx32 eggAimHeight;
     s32 shadowRadius; /* +0x28 -- copied to Tail::mShadowRadius */
     s32 cliffDown;    /* +0x2c -- IsGoingOffCliff's `down` probe depth */
-    u32 particleId;   /* +0x30 -- first of two ids func_ov064_0211616c spawns */
+    u32 particleId;   /* +0x30 -- first of two ids UpdateDeathSink spawns */
 };
 
 typedef char BullyResourceConfig_size_must_be_0x34[sizeof(BullyResourceConfig) == 0x34 ? 1 : -1];
@@ -133,7 +133,7 @@ struct daOts_c : dEnemyBase_c {
            steers toward it and the two player-range tests are measured from it (the
            chase-keeping one uses only its x and z, at the actor's own height). The death
            handler overwrites it with the spot the actor died at (y set 5 units above
-           the floor), which is where func_ov064_0211616c spawns its particles. */
+           the floor), which is where UpdateDeathSink spawns its particles. */
         Vector3 mHomePos; /* 0x3a8 */
         /* Handed to DropShadowRadHeight; UpdateModelAndShadow rebuilds it every
            frame as a Y rotation by mAngle.y with the translation row set to the
@@ -168,7 +168,7 @@ struct daOts_c : dEnemyBase_c {
        what makes the field the base's rather than any one of theirs;
        daOts_c::CleanupResources releases five SharedFilePtrs through it. */
     BullyResourceConfig *mFileTable; /* 0x330 */
-    /* Particle::System::New unique ids. func_ov064_0211616c stores both; the
+    /* Particle::System::New unique ids. UpdateDeathSink stores both; the
        eight bytes were pad_334 while untyped. */
     u32                 mParticle0;             /* 0x334 */
     u32                 mParticle1;             /* 0x338 */
@@ -227,7 +227,7 @@ struct daOts_c : dEnemyBase_c {
     int BehaviorCommon();
     void SpawnHitParticles(char *a1);
     int TurnTowardPlayer(short step);
-    int func_ov064_0211616c();
+    int UpdateDeathSink();
     void UpdateModelAndShadow();
 
     /* Named for the N64 functions they port (n64decomp/sm64 bully.inc.c and

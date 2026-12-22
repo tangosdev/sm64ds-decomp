@@ -17,8 +17,8 @@
 // - GetClsnPos keeps the free (res, self) spelling: the real member returns
 //   Vector3 by value. GetWallResult and GetFloorResult have no header member.
 //   dBgCh_Lin and dBgPi C1/D1 run on raw char buffers.
-// - func_ov002_020b18f0 stays a free extern "C": GiveCoins passes a daPly_c,
-//   not a coin.
+// - SpawnHundredCoinStar is a free function: GiveCoins passes a daPly_c, not
+//   a coin.
 // - DiscreteNoLava_veneer keeps a local extern. Its definition drops the r0
 //   it forwards.
 // - Several bodies keep `(int)ptr + off` casts. PMF records
@@ -411,7 +411,7 @@ void daCoin_c::CollectYellowCoin(daPly_c *player) {
  * below 0xf and the player's coin total has reached 100, spawns a STAR (0xb2,
  * param 0x20) 300 units above the player, sets the event bit and gives the
  * star a marker. */
-void func_ov002_020b18f0(char *raw) {
+void SpawnHundredCoinStar(char *raw) {
     extern signed char gCurrentSublevel;
     extern short gNumCoins[];
 
