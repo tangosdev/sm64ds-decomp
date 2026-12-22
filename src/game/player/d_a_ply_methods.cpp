@@ -2500,11 +2500,13 @@ int daPly_c::LoopEndlessStairs() {
 
 int daPly_c::Heal(int amt) {
 
-  int r = this->IsState(ST_DEAD_HIT);
-  if(r) return r;
-  r = this->IsState(ST_DEAD_PIT);
-  if(r) return r;
-  return GiveHealth(mPlayerNo, amt);
+    int r = this->IsState(ST_DEAD_HIT);
+    if (r)
+        return r;
+    r = this->IsState(ST_DEAD_PIT);
+    if (r)
+        return r;
+    return GiveHealth(mPlayerNo, amt);
 }
 
 int daPly_c::GetHealth() {
@@ -2716,7 +2718,8 @@ int daPly_c::ApplyCurrentFlow() {
                 mPos.z += FX_MUL(k, dir.z);
             }
         } else {
-            if (this->IsState(ST_FALL) || this->IsState(ST_CANNON)) return 1;
+            if (this->IsState(ST_FALL) || this->IsState(ST_CANNON))
+                return 1;
             vel.x = FX_MUL(mHorzSpeed, SIN(mPrevAngle.y));
             vel.x += FX_MUL(dir.x, 0x2800);
             vel.z = FX_MUL(mHorzSpeed, COS(mPrevAngle.y));
@@ -2806,7 +2809,8 @@ int daPly_c::ApplyFloorPathPush(int p1) {
     typedef short s16;
     typedef unsigned int u32;
     typedef int s32;
-    if (this->mIsMetal != 0 || (this->mIsNoControl != 0 && p1 != 0) || this->IsState(ST_SHELL) || this->IsState(ST_DEBUG_FLY))
+    if (this->mIsMetal != 0 || (this->mIsNoControl != 0 && p1 != 0) || this->IsState(ST_SHELL) ||
+        this->IsState(ST_DEBUG_FLY))
         return 0;
 
     if (this->mSurfaceType == 0xb)
@@ -2871,8 +2875,10 @@ int daPly_c::GetFloorClass() {
 void daPly_c::BeginSliding(u32 arg) {
     int buttSlide;
 
-    if (this->IsState(ST_BUTT_SLIDE)) return;
-    if (this->IsState(ST_STOMACH_SLIDE)) return;
+    if (this->IsState(ST_BUTT_SLIDE))
+        return;
+    if (this->IsState(ST_STOMACH_SLIDE))
+        return;
 
     buttSlide = 0;
     if (arg == 3) {
@@ -3198,7 +3204,9 @@ int daPly_c::CheckWaterEntry(int y) {
     if (this->mSpeed.y > 0)
         return 0;
 
-    if (this->mIsBalloon != 0 || (this->IsState(ST_CANNON) && this->mStateStep < 2) || this->mIsUnderwater != 0 || this->IsState(ST_METAL_WATER_GROUND) || this->IsState(ST_METAL_WATER_WATER) || this->IsState(ST_TELEPORT)) {
+    if (this->mIsBalloon != 0 || (this->IsState(ST_CANNON) && this->mStateStep < 2) ||
+        this->mIsUnderwater != 0 || this->IsState(ST_METAL_WATER_GROUND) ||
+        this->IsState(ST_METAL_WATER_WATER) || this->IsState(ST_TELEPORT)) {
         return 0;
     }
 
@@ -3563,7 +3571,8 @@ int daPly_c::TryEnterOnWall(int ang) {
         return 0;
     }
     if (!this->IsState(ST_WALK)) {
-        if (!this->IsState(ST_ON_WALL)) return 0;
+        if (!this->IsState(ST_ON_WALL))
+            return 0;
     }
     if (this->IsWallAhead(0x50, 0x32) == 0)
         return 0;
@@ -3696,9 +3705,8 @@ int daPly_c::TryWallBonk(int arg) {
     if (this->mIsNoControl)
         return 0;
 
-    if (this->IsState(ST_DIVE) || this->IsState(ST_STOMACH_SLIDE) ||
-        this->IsState(ST_BUTT_SLIDE) || this->IsState(ST_LONG_JUMP) ||
-        this->IsBeingShotOutOfCannon() || this->IsState(ST_FLY)) {
+    if (this->IsState(ST_DIVE) || this->IsState(ST_STOMACH_SLIDE) || this->IsState(ST_BUTT_SLIDE) ||
+        this->IsState(ST_LONG_JUMP) || this->IsBeingShotOutOfCannon() || this->IsState(ST_FLY)) {
         if (this->mHorzSpeed <= 0x10000)
             return 0;
 
@@ -3785,8 +3793,9 @@ int daPly_c::SnapToFloor() {
     if (mWaterSurfaceY != (s32)0x80000000)
         return 0;
 
-    if (this->IsState(ST_WALK) || this->IsState(ST_TURN_AROUND) || this->IsState(ST_SHELL) || (this->IsState(ST_HOLD_LIGHT) && (this->IsAnim(0x33) | this->IsAnim(0x87)) == 0) || this->IsState(ST_CROUCH) || this->IsState(ST_CRAWL) || this->IsState(ST_BURN_FIRE))
-    {
+    if (this->IsState(ST_WALK) || this->IsState(ST_TURN_AROUND) || this->IsState(ST_SHELL) ||
+        (this->IsState(ST_HOLD_LIGHT) && (this->IsAnim(0x33) | this->IsAnim(0x87)) == 0) ||
+        this->IsState(ST_CROUCH) || this->IsState(ST_CRAWL) || this->IsState(ST_BURN_FIRE)) {
         if (mFloorClass == 1 && mFloorNormal.y < 0xfff) {
             p644 = mGroundY;
             p60 = this->mPos.y;
@@ -4972,9 +4981,8 @@ int daPly_c::ShowMessage2(fBase_c &actor_, unsigned int msg, const Vector3 *pos,
             return 0;
     } else {
         r7 = 0;
-        if (IsState(ST_WALK) || IsState(ST_HOLD_LIGHT) ||
-            IsState(ST_ON_WALL) || IsState(daPly_c::ST_WAIT) ||
-            IsState(ST_LAND) || IsState(ST_CROUCH) ||
+        if (IsState(ST_WALK) || IsState(ST_HOLD_LIGHT) || IsState(ST_ON_WALL) ||
+            IsState(daPly_c::ST_WAIT) || IsState(ST_LAND) || IsState(ST_CROUCH) ||
             IsState(ST_CRAWL)) {
             r7 = 1;
         }
@@ -5077,16 +5085,15 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
         return 0;
     }
 
-    if (!(IsState(ST_WALK) || IsState(daPly_c::ST_WAIT) ||
-          IsState(ST_CROUCH) || IsState(ST_CRAWL) ||
-          IsState(ST_HOLD_LIGHT) || IsState(ST_LAND) ||
+    if (!(IsState(ST_WALK) || IsState(daPly_c::ST_WAIT) || IsState(ST_CROUCH) ||
+          IsState(ST_CRAWL) || IsState(ST_HOLD_LIGHT) || IsState(ST_LAND) ||
           IsState(ST_GROUND_POUND) || IsState(ST_ON_WALL)))
         return 0;
 
     if (b_ == 0) {
         if (((data_0209f498[gActivePlayerSlot].pressed) & 3) &&
-            ((IsState(ST_WALK) && mHorzSpeed < 0x8000) ||
-             IsState(ST_ON_WALL) || IsState(daPly_c::ST_WAIT))) {
+            ((IsState(ST_WALK) && mHorzSpeed < 0x8000) || IsState(ST_ON_WALL) ||
+             IsState(daPly_c::ST_WAIT))) {
             mStateStep = 0;
             ChangeState(ST_TALK);
             mTalkActor = actor;
@@ -5623,7 +5630,9 @@ int daPly_c::TryEnterSquishState() {
 
     if ((mClsnFlags & 5) == 0)
         return 0;
-    if (this->IsState(ST_SQUISH) || this->IsState(ST_CLIMB) || this->IsState(ST_HEADSTAND) || this->IsState(ST_TORNADO_SPIN) || this->IsState(ST_LEDGE_HANG) || this->IsState(ST_CEILING_GRATE) || mIsUnderwater != 0)
+    if (this->IsState(ST_SQUISH) || this->IsState(ST_CLIMB) || this->IsState(ST_HEADSTAND) ||
+        this->IsState(ST_TORNADO_SPIN) || this->IsState(ST_LEDGE_HANG) ||
+        this->IsState(ST_CEILING_GRATE) || mIsUnderwater != 0)
         return 0;
     if ((mClsnFlags & 5) == 5) {
         if (mIsBalloon != 0 || mIsMega != 0) {
@@ -5886,7 +5895,8 @@ int daPly_c::Unk_020c6a10(unsigned int arg_) {
     int flag;
 
     if (!(mClsnFlags & 1)) return 0;
-    if (this->IsState(ST_SQUISH)) return 0;
+    if (this->IsState(ST_SQUISH))
+        return 0;
     if (!IsVulnerable())
         return 0;
 
@@ -7652,7 +7662,8 @@ int daPly_c::SetNoControlState(unsigned char a_, int b, unsigned char c_) {
 
     u8 flag;
 
-    if (this->IsState(ST_DEAD_HIT) || this->IsState(ST_DEAD_PIT)) return 0;
+    if (this->IsState(ST_DEAD_HIT) || this->IsState(ST_DEAD_PIT))
+        return 0;
 
     flag = 0;
     if (a <= 3) {
@@ -7697,8 +7708,7 @@ int daPly_c::JumpIntoBooCage(Vector3 &v_) {
 }
 
 int daPly_c::TryTalkToDoor(unsigned char a) {
-    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) ||
-        this->IsState(ST_ON_WALL)) {
+    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) || this->IsState(ST_ON_WALL)) {
         mStateArg = a;
         this->SetNoControlState(0xe, -1, 0);
         return 1;
@@ -7711,8 +7721,7 @@ int daPly_c::IsOpeningDoorWithStar() {
 }
 
 int daPly_c::TryTalkToKeyDoor() {
-    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) ||
-        this->IsState(ST_ON_WALL)) {
+    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) || this->IsState(ST_ON_WALL)) {
         this->SetNoControlState(0xb, -1, 0);
         return 1;
     }
@@ -7876,8 +7885,7 @@ void daPly_c::UpdateCameraMode() {
         case 2:
             if (mIsMega == 0) {
                 if (!IsVsMode()) {
-                    if (IsState(ST_WALK) || IsState(ST_ON_WALL) ||
-                        IsState(daPly_c::ST_WAIT)) {
+                    if (IsState(ST_WALK) || IsState(ST_ON_WALL) || IsState(daPly_c::ST_WAIT)) {
                         mStateFlags |= 4;
                         break;
                     }
@@ -8058,9 +8066,9 @@ void daPly_c::ClearClimbCollider() {
  * coined. */
 
 int daPly_c::StartClimb(dCc_c *clsn) {
-    if (IsState(ST_WALK) != 0 || mClimbCooldown != 0 || IsRidingShell(this) ||
-        mClimbClsn != 0 || IsHoldingObject(this) || mIsTakingDamage != 0 || mIsNoControl != 0 ||
-        mIsUnderwater != 0 || mIsMega != 0)
+    if (IsState(ST_WALK) != 0 || mClimbCooldown != 0 || IsRidingShell(this) || mClimbClsn != 0 ||
+        IsHoldingObject(this) || mIsTakingDamage != 0 || mIsNoControl != 0 || mIsUnderwater != 0 ||
+        mIsMega != 0)
         return 0;
 
     if (IsInAir() != 0 || IsBeingShotOutOfCannon() != 0 || IsState(ST_DIVE) != 0 ||
@@ -12557,8 +12565,8 @@ int daPly_c::St_BurnLava_Init() {
 
 int daPly_c::TryEnterBurnLavaState() {
 
-    if (this->IsState(ST_SHELL) || this->IsState(ST_CRAZED_CRATE) ||
-        this->mIsMetal != 0 || this->mIsNoControl != 0)
+    if (this->IsState(ST_SHELL) || this->IsState(ST_CRAZED_CRATE) || this->mIsMetal != 0 ||
+        this->mIsNoControl != 0)
         return 0;
     this->ChangeState(ST_BURN_LAVA);
     return 1;
@@ -14094,8 +14102,7 @@ int daPly_c::func_ov002_020d853c(dActor_c *o) {
 
 int daPly_c::TryBeGrabbed(daPly_c *arg, int flags) {
     if ((flags & 0x1000) && arg->param1 == 2 &&
-        (this->IsState(ST_DIZZY_STARS) ||
-         (this->IsState(ST_HURT) && this->mStateTimer != 0)) &&
+        (this->IsState(ST_DIZZY_STARS) || (this->IsState(ST_HURT) && this->mStateTimer != 0)) &&
         arg->TryGrab(*this)) {
         (this)->GrabbedBy(arg);
         return 1;
@@ -15183,10 +15190,8 @@ int daPly_c::DropActor() {
 
             mHeldObj = 0;
 
-            if (this->IsState(ST_HOLD_LIGHT) ||
-                this->IsState(ST_HOLD_HEAVY) ||
-                this->IsState(ST_SWING_PLAYER))
-            {
+            if (this->IsState(ST_HOLD_LIGHT) || this->IsState(ST_HOLD_HEAVY) ||
+                this->IsState(ST_SWING_PLAYER)) {
                 this->ChangeState(ST_WALK);
             }
         } else {
@@ -17191,8 +17196,8 @@ int daPly_c::CheckVerticalWind() {
         SpawnCurrentFlowParticle(v);
     }
     mSurfaceSoundHandle = Sound::PlayLong(mSurfaceSoundHandle, 3, 0x90, mCamSpacePos, 0);
-    if (IsState(ST_WIND_CARRY) || IsState(ST_CANNON) || IsState(daPly_c::ST_OWL) ||
-        mIsMetal || mIsMega || mIsNoControl || mIsAirborne == 0)
+    if (IsState(ST_WIND_CARRY) || IsState(ST_CANNON) || IsState(daPly_c::ST_OWL) || mIsMetal ||
+        mIsMega || mIsNoControl || mIsAirborne == 0)
         return 0;
     if (IsFlying() != 0 || mIsBalloon != 0) {
         if (t < 0x898000)
@@ -17842,8 +17847,8 @@ int daPly_c::St_Land_Main() {
     if ((u16)(stateFlags & 0x40) == 0) {
         if ((data_0209f498[gActivePlayerSlot].pressed & 2) || (u16)(stateFlags & 0x100) != 0) {
             mStateFlags &= ~0x100;
-            if (WasState(&ST_LONG_JUMP) != 0 &&
-                (data_0209f498[gActivePlayerSlot].held & 0x400) && mHorzSpeed >= 0) {
+            if (WasState(&ST_LONG_JUMP) != 0 && (data_0209f498[gActivePlayerSlot].held & 0x400) &&
+                mHorzSpeed >= 0) {
                 this->ChangeState(ST_LONG_JUMP);
                 return 1;
             }
@@ -17974,7 +17979,7 @@ int daPly_c::GetLandingAnim() {
 int daPly_c::St_SmallLaunchUp_Main() {
 
   if(mIsAirborne==0){
-    this->ChangeState(ST_LAND);
+      this->ChangeState(ST_LAND);
   }
   AdvanceAnims();
   return 1;
@@ -18799,9 +18804,8 @@ int daPly_c::CheckAirCancels() {
             if (BeginAttack())
                 return 1;
         } else {
-            if (IsState(ST_FALL) || IsState(ST_HEADSTAND_JUMP) ||
-                IsState(ST_SLIDE_KICK_RECOVER) || IsState(ST_BACK_FLIP) ||
-                IsState(ST_LONG_JUMP) || IsState(ST_WATER_JUMP))
+            if (IsState(ST_FALL) || IsState(ST_HEADSTAND_JUMP) || IsState(ST_SLIDE_KICK_RECOVER) ||
+                IsState(ST_BACK_FLIP) || IsState(ST_LONG_JUMP) || IsState(ST_WATER_JUMP))
                 return 0;
 
             if (IsState(ST_SIDE_FLIP)) {
@@ -19095,14 +19099,9 @@ int daPly_c::ChangeState(daPly_c::State &state) {
         if (!ok) return 0;
     }
 
-    if (mState == &ST_NO_CONTROL
-        && (unsigned short)(mStateFlags & 0x400) == 0
-        && mIsNoControl != 0
-        && newState != &ST_WALK
-        && newState != &ST_SWIM
-        && newState != &ST_METAL_WATER_GROUND
-        && newState != &ST_NO_CONTROL)
-    {
+    if (mState == &ST_NO_CONTROL && (unsigned short)(mStateFlags & 0x400) == 0 &&
+        mIsNoControl != 0 && newState != &ST_WALK && newState != &ST_SWIM &&
+        newState != &ST_METAL_WATER_GROUND && newState != &ST_NO_CONTROL) {
         return 0;
     }
 
@@ -19883,13 +19882,9 @@ int daPly_c::Behavior() {
     mMeshClsn.SetHeight(size);
     mdCcAcPos_c.radius = scale * 0x28;
     mul = 0x96;
-    if (IsState(ST_CROUCH)
-        || IsState(ST_CRAWL)
-        || IsState(ST_BUTT_SLIDE)
-        || IsState(ST_STOMACH_SLIDE)
-        || IsState(ST_DIVE)
-        || IsState(ST_SWEEP_KICK)
-        || IsState(ST_SLIDE_KICK)) {
+    if (IsState(ST_CROUCH) || IsState(ST_CRAWL) || IsState(ST_BUTT_SLIDE) ||
+        IsState(ST_STOMACH_SLIDE) || IsState(ST_DIVE) || IsState(ST_SWEEP_KICK) ||
+        IsState(ST_SLIDE_KICK)) {
         mul = 0x5a;
     }
     mdCcAcPos_c.height = mul * scale;
