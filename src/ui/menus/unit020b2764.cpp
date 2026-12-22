@@ -823,7 +823,7 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
         data_ov007_02103348[i] = MenuFile_Get(setFiles[i]);
         data_ov007_02103354[i] = MenuFile_Get(figureFiles[i]);
     }
-    ((BMD_File *)file)->func_02044efc();
+    ((BMD_File *)file)->CalcInverseBindMatrices();
     model = Model_Create(file, 6);
     Model_BindBoneAnims(model, data_ov007_02103348, 3);
     Model_BindTexSeqAnims(model, data_ov007_02103354, 3);

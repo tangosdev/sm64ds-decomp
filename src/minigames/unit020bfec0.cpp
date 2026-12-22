@@ -205,7 +205,7 @@ void FlowerFace::Draw() {
     light.x = 0;
     light.y = 0;
     light.z = -0xff8;
-    func_0203cd80(&light, 0);
+    Vec3_RotateX(&light, 0);
     Vec3_RotateY(&light, 0x600);
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
@@ -338,7 +338,7 @@ void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
     mAxis.x = sAxis.x;
     mAxis.y = sAxis.y;
     mAxis.z = sAxis.z;
-    func_0203cd80(&mAxis, RandomIntInternal(&data_0209e650.value));
+    Vec3_RotateX(&mAxis, RandomIntInternal(&data_0209e650.value));
     mRot[0] = gIdentityQuaternion.x;
     mRot[1] = gIdentityQuaternion.y;
     mRot[2] = gIdentityQuaternion.z;
@@ -584,9 +584,9 @@ void Presenter::Draw() {
     fillLight.y = 0;
     fillLight.z = -0xff8;
     mFace.SetAmbient(0x3d6d);
-    func_0203cd80(&keyLight, -0x2000);
+    Vec3_RotateX(&keyLight, -0x2000);
     Vec3_RotateY(&keyLight, 0x2000);
-    func_0203cd80(&fillLight, 0x4200);
+    Vec3_RotateX(&fillLight, 0x4200);
     Vec3_RotateY(&fillLight, 0x7000);
 
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -988,7 +988,7 @@ void Dealer::Draw() {
     spinLight.x = 0;
     spinLight.y = 0;
     spinLight.z = -0xff8;
-    func_0203cd80(&keyLight, -0x1000);
+    Vec3_RotateX(&keyLight, -0x1000);
     Vec3_RotateY(&keyLight, 0x1000);
 
     angle = mLightAngle;

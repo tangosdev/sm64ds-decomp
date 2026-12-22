@@ -1,8 +1,8 @@
 //cpp
 
 extern "C" void InitialiseVramGlobals(void);
-extern "C" int func_02045d10(void);
-extern "C" int func_02045cf0(void);
+extern "C" int GetVramTex4x4TexelDataStart(void);
+extern "C" int GetVramPalStart(void);
 extern void Texture_InitRegions(int, int);
 extern "C" void PrepareTextureVram(int r0) {
     switch (r0) {
@@ -10,7 +10,7 @@ extern "C" void PrepareTextureVram(int r0) {
         InitialiseVramGlobals();
         break;
     case 1:
-        Texture_InitRegions(func_02045d10(), func_02045cf0());
+        Texture_InitRegions(GetVramTex4x4TexelDataStart(), GetVramPalStart());
         break;
     }
 }

@@ -26,7 +26,7 @@
  * Helper prototypes with no owning header (Puff_*, Sound_PlayBank1Panned,
  * TrmpFx_Spawn, Vec3_MulScalar) stay TU-local until include/ owns them;
  * TrmpItem::UpdateWithJumper and
- * func_0203cd80 come from their headers, and VEC_Add/Subtract/DotProduct from
+ * Vec3_RotateX come from their headers, and VEC_Add/Subtract/DotProduct from
  * math/CalcLib.h.
  */
 
@@ -881,13 +881,13 @@ void Trmp2Mario_DrawAll(void) {
     v.x = 0;
     v.y = 0;
     v.z = -0xff8;
-    func_0203cd80(&v, -0x2000);
+    Vec3_RotateX(&v, -0x2000);
     Vec3_RotateY(&v, -0x3000);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
     w.x = 0;
     w.y = 0;
     w.z = -0xff8;
-    func_0203cd80(&w, -0x2000);
+    Vec3_RotateX(&w, -0x2000);
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -1929,14 +1929,14 @@ void Trmp3DMario_DrawAll(void) {
     v.x = 0;
     v.y = 0;
     v.z = -0xff8;
-    func_0203cd80(&v, 0x2000);
+    Vec3_RotateX(&v, 0x2000);
     Vec3_RotateY(&v, 0);
     G3_LightVector(GX_LIGHTID_0, v.x, v.y, v.z);
 
     w.x = 0;
     w.y = 0;
     w.z = -0xff8;
-    func_0203cd80(&w, -0x2000);
+    Vec3_RotateX(&w, -0x2000);
     G3_LightVector(GX_LIGHTID_1, w.x, w.y, w.z);
 
     {

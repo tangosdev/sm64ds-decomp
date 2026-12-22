@@ -6,14 +6,14 @@ extern u16 data_020a0e48[4];
 extern u16 data_020a0e50[4];
 extern PadData gButtonInputs[4];
 
-extern u16 func_0203dae4(int idx);
+extern u16 GetPlayerKeys(int idx);
 
 void UpdatePadData(void) {
     PadData *p = gButtonInputs;
     int i;
     data_020a0e44 = 0;
     for (i = 0; i < 4; i++) {
-        u16 keys = func_0203dae4(i);
+        u16 keys = GetPlayerKeys(i);
         u16 old;
         int changed;
         if ((keys & 0x30) == 0x30)

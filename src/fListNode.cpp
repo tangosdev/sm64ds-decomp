@@ -105,7 +105,7 @@ void fManager_c::mainLoop() {
 
 /* Table entry for frame-loop phase i (fManager_c::m_nowLoopProc). The crash screen
  * prints it. */
-const char *ProcessList::func_020441bc(int i) {
+const char *ProcessList::GetLoopProcName(int i) {
     return data_02082178[i];
 }
 

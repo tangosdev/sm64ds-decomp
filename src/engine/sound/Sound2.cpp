@@ -22,7 +22,7 @@
  *   func_02048a18  returns its first argument unchanged
  *   AllocSoundSlot  pick a free (or the weakest) voice slot for a sound
  *
- * Edges: func_02048234 below is a matrix builder ModelComponents calls, and
+ * Edges: Matrix4x3_FromScaleRotationTranslation below is a matrix builder ModelComponents calls, and
  * UpdateMusicTrackVolumes above starts the CP15/IRQ code. Folded from fourteen
  * shards; GetSoundDistance came from the root shard.
  *

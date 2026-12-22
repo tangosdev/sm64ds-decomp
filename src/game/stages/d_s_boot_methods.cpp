@@ -193,7 +193,7 @@ s32 dScBoot_c::Behavior() {
             if (mFadeTimer != 0) {
                 mFadeTimer -= frameStep;
                 if (mFadeTimer == 0) {
-                    StartSceneFade(func_0203da3c() != 0 ? 6 : 1, 0, 0);
+                    StartSceneFade(GetLinkMode() != 0 ? 6 : 1, 0, 0);
                 } else if (mState == STATE_BOOT_WAIT &&
                            keysHeld == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y |
                                         PAD_BUTTON_L | PAD_BUTTON_R)) {

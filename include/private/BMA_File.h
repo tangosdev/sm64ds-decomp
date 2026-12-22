@@ -4,7 +4,7 @@
 #include "types.h"
 
 /* One material colour channel's key: the value for frame f is
- * keyValues[firstKey + (perFrame ? f : 0)] (func_02046e28). */
+ * keyValues[firstKey + (perFrame ? f : 0)] (UpdateMaterialAnim). */
 typedef struct BMAKey {
     u8 pad_00;
     u8 perFrame;
@@ -21,9 +21,9 @@ typedef struct BMAMaterialRecord {
 } BMAMaterialRecord;
 
 /* Pointers in a BMA file are relative until UpdateFileOffsets rebases them.
- * Layout read from PrepareMaterialAnim and func_02046e28; nothing past
+ * Layout read from PrepareMaterialAnim and UpdateMaterialAnim; nothing past
  * materialRecords is established, so do not size or allocate this view.
- * The key values are only read (func_02046e28); the material records are not
+ * The key values are only read (UpdateMaterialAnim); the material records are not
  * const because Prepare (PrepareMaterialAnim) writes each record's materialId. */
 typedef struct BMA_File {
     u16 numFrames;

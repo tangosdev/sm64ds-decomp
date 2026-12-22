@@ -287,7 +287,7 @@ void dMg3DEspModel_c::Render()
     if (mState == &dMg3DEspModel_c::Idle)
         return;
 
-    mAnmModel.data.func_02046208(mPolygonID, 0);
+    mAnmModel.data.SetMaterialAlpha(mPolygonID, 0);
 
     mTextureSequence.currFrame = (unsigned)((mTextureFrame) << 0x11) >> 4;
     mTextureSequence.Update(mAnmModel.data);

@@ -46,7 +46,7 @@ static inline int FS_IsBusy(const FSFile *p_file) {
 
    One translation unit, 0x0203d7b8..0x02042804, 121 functions:
    - Start: cstd::sqrt (0x0203d744..0x0203d7b8) is its own unit with its
-     own .init and .ctors, and func_0203d7b8 is the first function after it.
+     own .init and .ctors, and HasFileReadFailed is the first function after it.
    - End: SaveData2 (0x02042804..0x02042fe4) is its own unit; its private
      magic data_020a4b40 is used by its three functions and nothing else.
    - Data: the bss run from 0x020a0ef0 (the status words, the send packet
@@ -243,8 +243,8 @@ extern u8 data_020a2409[];
 int Wireless_Reset(void);
 int func_0203d81c(void);
 void func_0203d854(void);
-int func_0203d8fc(void);
-void func_0203d918(void);
+int IsLoadSignalRaised(void);
+void RaiseLoadRequest(void);
 void UpdateLinkInput(void);
 void CopyInputToAllPlayers(void);
 void func_0203e20c(void);
@@ -326,9 +326,9 @@ int WFSi_WriteRomCallback(FSArchive *p_arc, const void *src, u32 pos, u32 size);
 int WFSi_ReadRomCallback(FSArchive *p_arc, void *dst, u32 pos, u32 size);
 int IsMacAddressZero(unsigned short *o);
 int IsMacAddressEqual(unsigned short *a, unsigned short *b);
-void func_02042778(void);
+void WaitForVBlank_Veneer(void);
 u64 GetMicroseconds(void);
-u64 func_020427c4(void);
+u64 GetMilliseconds(void);
 void InitTimer(void);
 
 void WFS_Init(int isParent, int port, void (*stateCallback)(int),
@@ -349,7 +349,7 @@ void InitTimer(void) {
  * with the time template "99h59m59s999".
  * The quotient goes through _ll_udiv. */
 
-u64 func_020427c4(void) {
+u64 GetMilliseconds(void) {
     return OS_GetTick() * 64ULL / (HW_SYSTEM_CLOCK / 1000);
 }
 
@@ -362,11 +362,11 @@ u64 GetMicroseconds(void) {
     return OS_GetTick() * 64000ULL / (HW_SYSTEM_CLOCK / 1000);
 }
 
-/* func_02042778 @ 0x2042778 (arm9) -- tail-call veneer to WaitForVBlank (0x201a4d0).
+/* WaitForVBlank_Veneer @ 0x2042778 (arm9) -- tail-call veneer to WaitForVBlank (0x201a4d0).
  * ldr ip, [pc]; bx ip; .word 0x201a4d0
  */
 
-void func_02042778(void) {
+void WaitForVBlank_Veneer(void) {
     WaitForVBlank();
 }
 
@@ -2695,9 +2695,9 @@ void func_0203ea5c(void) {
             timeout--;
         }
         if (synced == 0) {
-            func_02042778();
+            WaitForVBlank_Veneer();
             if (gLinkStatusFlags & 0x4000) {
-                func_02042778();
+                WaitForVBlank_Veneer();
             }
         }
     }
@@ -3176,7 +3176,7 @@ void InitLink(void *parentParam, const void *gameRegistry) {
         while (!(WFS_GetStatus() == 2 && data_02099e18 == data_020a0f08 && data_020a0f08 != 0) &&
                count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
+            WaitForVBlank_Veneer();
             UpdateLinkInput();
             count--;
         }
@@ -3190,7 +3190,7 @@ void InitLink(void *parentParam, const void *gameRegistry) {
         data_020a1040.flags |= 1;
         while ((data_020a1040.flags & 1) && count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
+            WaitForVBlank_Veneer();
             UpdateLinkInput();
             count--;
         }
@@ -3204,7 +3204,7 @@ void InitLink(void *parentParam, const void *gameRegistry) {
         count = 600;
         while (func_0203d81c() == 0 && count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
+            WaitForVBlank_Veneer();
             UpdateLinkInput();
             count--;
         }
@@ -3214,11 +3214,11 @@ void InitLink(void *parentParam, const void *gameRegistry) {
             OS_SleepThread(0);
         }
 
-        func_0203d918();
+        RaiseLoadRequest();
         count = 600;
-        while (func_0203d8fc() == 0 && count != 0) {
+        while (IsLoadSignalRaised() == 0 && count != 0) {
             gLinkStatusFlags |= 0x2000;
-            func_02042778();
+            WaitForVBlank_Veneer();
             UpdateLinkInput();
             count--;
         }
@@ -3261,7 +3261,7 @@ void SetLinkByte(int byte, int value) {
     data_020a1040.settings[byte] = value;
 }
 
-/* Player i's camera input yaw, as func_0203db0c stored it. The field is
+/* Player i's camera input yaw, as SetPlayerInputYaw stored it. The field is
    unsigned (both record copies read it back with ldrh); returning it as a
    short is what gives this read its ldrsh. */
 short GetAngleToCamera(int i) {
@@ -3269,30 +3269,30 @@ short GetAngleToCamera(int i) {
 }
 
 /* Set player idx's input yaw (GetAngleToCamera reads it back). */
-void func_0203db0c(int idx, unsigned short val) {
+void SetPlayerInputYaw(int idx, unsigned short val) {
     data_020a1154[idx].inputYaw = val;
 }
 
 /* Store the camera's input yaw in the input record (data_020a1040.inputYaw);
    dCamera_c::Behavior passes mAngle.y + mInputYawLag. */
-void func_0203dafc(int v) {
+void SetLocalInputYaw(int v) {
     data_020a1040.inputYaw = v;
 }
 
 /* daPly_c idx's held buttons (UpdatePadData and the DSMT scene read them). */
-unsigned short func_0203dae4(int idx) {
+unsigned short GetPlayerKeys(int idx) {
     return data_020a1154[idx].keys;
 }
 
 /* The input record's frame counter (data_020a1040.frame, counted up by
    UpdateLinkInput). The VS stage seeds from it. */
-u32 func_0203dad4(void) {
+u32 GetLinkFrame(void) {
     return data_020a1040.frame;
 }
 
 /* daPly_c idx's touch sample (x, y, touch, validity at +0x4); UpdateTouchInfo
    and the DSMT scene read it. */
-TPData *func_0203dabc(int idx) {
+TPData *GetPlayerTouch(int idx) {
     return &data_020a1154[idx].touch;
 }
 
@@ -3332,7 +3332,7 @@ void ClearLinkErrors(void) {
 
 /* The link mode data_020a0f04 that func_0203da2c sets (0 local only, 1 and 2
    func_0203ea5c, 3 func_0203e20c). */
-int func_0203da3c(void) {
+int GetLinkMode(void) {
     return data_020a0f04;
 }
 
@@ -3351,10 +3351,8 @@ int func_0203d9f4(void) {
     return WM_GetLinkLevel();
 }
 
-/* This console's player index on the link (see func_0203d974.cpp). */
-
 /* Nonzero only on the host: not a download-play child
-   (MB_IsMultiBootChild) and player 0. The inverse of func_0203d974. */
+   (MB_IsMultiBootChild) and player 0. The inverse of IsLinkChild. */
 int func_0203d9b4(void) {
     if (MB_IsMultiBootChild())
         return 0;
@@ -3367,7 +3365,7 @@ int func_0203d9b4(void) {
 /* Nonzero unless this console is the host: a download-play child
    (MB_IsMultiBootChild) or any player but 0.
    func_0203d9b4 is the same test the other way round. */
-int func_0203d974(void) {
+int IsLinkChild(void) {
     if (MB_IsMultiBootChild())
         return 1;
     return data_020a0f10 != 0;
@@ -3380,23 +3378,23 @@ int func_0203d950(int i) {
 }
 
 /* Drop the load request, flag 0x4000 of this console's input record
-   (func_0203d918), once the course resources are in (dScEntry_c, dScMB_c). */
-void func_0203d930(void) {
+   (RaiseLoadRequest), once the course resources are in (dScEntry_c, dScMB_c). */
+void ClearLoadRequest(void) {
     data_020a1040.flags &= 0xbfff;
 }
 
 /* Raise flag 0x4000 of this console's input record, the load request:
    once every present child has it, player 0 sets 0x2000 in its own record
-   (func_0203ea5c), which func_0203d8fc reads. dScEntry_c::EnterMatchLoading
-   and InitLink raise it; func_0203d930 drops it. */
-void func_0203d918(void) {
+   (func_0203ea5c), which IsLoadSignalRaised reads. dScEntry_c::EnterMatchLoading
+   and InitLink raise it; ClearLoadRequest drops it. */
+void RaiseLoadRequest(void) {
     data_020a1040.flags |= 0x4000;
 }
 
 /* Flag 0x2000 of player 0's input record (data_020a1154[0].flags): the load
    signal player 0 raises once every present child has posted its load
-   request (func_0203d918), and drops when none has. */
-int func_0203d8fc(void) {
+   request (RaiseLoadRequest), and drops when none has. */
+int IsLoadSignalRaised(void) {
     return (data_020a1154[0].flags & 0x2000) != 0;
 }
 
@@ -3460,7 +3458,7 @@ int func_0203d81c(void) {
    error bit 0x80 in gLinkStatusFlags and returns whether this is a
    download-play child (MB_IsMultiBootChild), which cannot read the
    card again; HaltOnFileError then sleeps the thread (see myFS_ReadFile.c). */
-int func_0203d7d4(int arg) {
+int CheckFileResult(int arg) {
     if (arg != 0)
         return 1;
     gLinkStatusFlags |= 0x80;
@@ -3468,9 +3466,9 @@ int func_0203d7d4(int arg) {
 }
 
 /* Whether a file read has failed (link error bit 0x80 of gLinkStatusFlags,
-   set by func_0203d7d4). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
+   set by CheckFileResult). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
    then leave the overlay's RAM alone, and dScMb_c waits on it. */
-int func_0203d7b8(void) {
+int HasFileReadFailed(void) {
     return (gLinkStatusFlags & 0x80) != 0;
 }
 

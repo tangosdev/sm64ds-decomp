@@ -594,7 +594,7 @@ s32 daMoray_c::Render()
         step++;
         bone++;
     }
-    mBlendAnmModel.data.func_0204531c(mBlendAnmModel.blendWeight);
+    mBlendAnmModel.data.BlendBoneTransforms(mBlendAnmModel.blendWeight);
     mBlendAnmModel.dExtSimpleModel_c::Render(0);
     return 1;
 }

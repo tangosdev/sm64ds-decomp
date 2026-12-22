@@ -483,7 +483,7 @@ void UnknownVsPlayer::Render() {
 
     mModel.UpdateBones();
     RestoreBoneTranslations();
-    mModel.data.func_0204531c(mModel.blendWeight);
+    mModel.data.BlendBoneTransforms(mModel.blendWeight);
 
     {
         ModelComponents *components = &mModel.data;

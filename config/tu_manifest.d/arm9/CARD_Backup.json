@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "One contiguous card_backup.c run, 0x02060364..0x02060890: eleven functions, gapless in config/arm9/delinks.txt between CARD_OnFifoRecv (the end of card_common.c) and CARD_InitRom (the start of card_rom.c). ntrtwl/NitroSDK libraries/card/src/card_backup.c carries this spec selection/accessor and backup request-task group, with CARDi_EndTask out of line at the end of this older SDK revision.",
-    "mwccarm emits deferred bodies in reverse source order; CARDi_EndTask is first in source and highest in the ROM, func_02060364 last in source and lowest in the ROM.",
+    "mwccarm emits deferred bodies in reverse source order; CARDi_EndTask is first in source and highest in the ROM, CARDi_IdentifyBackupCore last in source and lowest in the ROM.",
     "The TU owns the backup-spec table (.rodata 0x020867bc..0x0208685c) and the selected-spec state (.bss 0x020a8760..0x020a8780), ending exactly where CARD_Rom.c rom_stat begins."
   ],
   "sections": [
@@ -29,14 +29,14 @@
   ],
   "functions": [
     {
-      "symbol": "func_02060364",
+      "symbol": "CARDi_IdentifyBackupCore",
       "address": "0x02060364",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0206/func_02060364.c",
       "ordinal": 0
     },
     {
-      "symbol": "func_02060398",
+      "symbol": "CARDi_FindBackupSpec",
       "address": "0x02060398",
       "size": "0x00000030",
       "legacy_source": "src/unnamed/arm9/0206/func_02060398.c",
@@ -64,37 +64,37 @@
       "ordinal": 4
     },
     {
-      "symbol": "func_02060484",
+      "symbol": "CARDi_ProgramAndVerifyBackup",
       "address": "0x02060484",
       "size": "0x000000d4",
       "legacy_source": "src/unnamed/arm9/0206/func_02060484.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "func_02060558",
+      "symbol": "CARDi_ReadBackup",
       "address": "0x02060558",
       "size": "0x000000d4",
       "legacy_source": "src/unnamed/arm9/0206/func_02060558.cpp",
       "ordinal": 6
     },
     {
-      "symbol": "func_0206062c",
+      "symbol": "CARDi_ProgramAndVerifyBackupTask",
       "address": "0x0206062c",
       "size": "0x000000f0",
       "legacy_source": "src/unnamed/arm9/0206/func_0206062c.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "func_0206071c",
+      "symbol": "CARDi_ReadBackupTask",
       "address": "0x0206071c",
       "size": "0x000000cc",
       "legacy_source": "src/unnamed/arm9/0206/func_0206071c.cpp",
       "ordinal": 8
     },
     {
-      "symbol": "func_020607e8",
+      "symbol": "CARDi_IdentifyBackupTask",
       "address": "0x020607e8",
-      "size": "0x0000003c",
+      "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0206/func_020607e8.c",
       "ordinal": 9
     },
@@ -122,14 +122,14 @@
       "address": "0x020a8760",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "card_backup.c's selected backup spec pointer; func_02060364 writes it, CARD_GetBackupTotalSize/CARD_GetCurrentBackupType read it."
+      "evidence": "card_backup.c's selected backup spec pointer; CARDi_IdentifyBackupCore writes it, CARD_GetBackupTotalSize/CARD_GetCurrentBackupType read it."
     },
     {
       "symbol": "data_020a8764",
       "address": "0x020a8764",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "the selected spec's sector-size word; func_02060364 copies it out of the spec."
+      "evidence": "the selected spec's sector-size word; CARDi_IdentifyBackupCore copies it out of the spec."
     },
     {
       "symbol": "data_020a8768",

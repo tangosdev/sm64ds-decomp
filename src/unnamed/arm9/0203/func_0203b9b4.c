@@ -4,7 +4,7 @@
    gMinigameRng and data_0209e650; d_a_ply_methods.cpp and func_020196cc seed
    data_ov002_0210e160 and gMinigameRng with 1234; and d_s_stage_methods.cpp
    reseeds data_0209e650 from the input record's frame counter
-   (func_0203dad4). */
+   (GetLinkFrame). */
 void func_0203b9b4(int *p, int v)
 {
     p[0] = v;

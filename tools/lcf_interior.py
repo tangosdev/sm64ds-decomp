@@ -9,7 +9,7 @@ block (no `entry`, `.global` or `sym+off`), so that object defines only
 `func_01ff97d8`.
 
 A delinked caller never notices: dsd leaves a `module:none` call as raw bytes
-and imports nothing. A compiled caller does. `bl func_01ff99a4` carries a
+and imports nothing. A compiled caller does. `bl _fgr` carries a
 relocation against that name, and the link aborts `Undefined`, because the
 range is source-built and no gap object defines the rows inside it any more.
 
@@ -24,7 +24,7 @@ left alone.
 The output section matters to `dsd check symbols`, which reads the linked ELF
 and looks for a row in its own module's section. An assignment at the top of
 `SECTIONS` gets whatever section mwldarm happens to give it (`_deq` and
-`func_01ff98f4` landed in OV007, OV060 and ARM9, never ITCM), so it links and
+`_fls` landed in OV007, OV060 and ARM9, never ITCM), so it links and
 then fails the check. Inside `.itcm : {` the same assignment keeps its address
 and lands in ITCM. A newly enrolled ITCM block takes a second route: the gap
 object used to export every symbols.txt row at that address, and the asm block
@@ -652,7 +652,7 @@ def patch(lcf_path, objects_txt, config_root, *, initialized_prefixes=()):
     An interior code row is defined whenever no object defines it, imported or
     not: dsd checks every symbols.txt row, and an asm block cannot export it, so
     the LCF is the only place it can come from (the strict stock control links
-    no compiled caller of func_01ff99a4). Start-alias spellings and linker
+    no compiled caller of _fgr). Start-alias spellings and linker
     constants still require an import. Source-proven storage interior labels also
     preserve configured identities checked by dsd, even without an import."""
     stamp_linked_aliases(objects_txt, config_root)

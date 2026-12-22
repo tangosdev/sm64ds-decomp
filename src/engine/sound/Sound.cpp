@@ -39,9 +39,9 @@ extern "C" u32 NNS_SndHeapGetFreeSize(struct SndHeap *heap);
 extern "C" void NNS_SndHeapLoadState(struct SndHeap *heap, int level);
 extern "C" void *NNS_SndHeapAlloc(struct SndHeap *heap, u32 size, SndHeapDisposeCallback callback,
                                   u32 data1, u32 data2);
-extern "C" int func_0203d974(void);
+extern "C" int IsLinkChild(void);
 extern "C" s32 NNS_SndHeapSaveState(struct SndHeap *heap);
-extern "C" int func_0203d7d4(int a);
+extern "C" int CheckFileResult(int a);
 extern "C" void NNS_SndPlayerStopSeqByPlayerNo(int a, int b);
 extern "C" void NNS_SndPlayerPauseByPlayerNo(int a, int b);
 extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int z);
@@ -263,8 +263,8 @@ void Sound_Init(void) {
     WatchdogAlarm_Reset(&gWatchdog);
     NNS_SndArcInit((data_020a5bb8_t *)&sSndArc, path, sSndHeap, 0);
     WatchdogAlarm_Reset(&gWatchdog);
-    NNS_SndArcPlayerSetup(func_0203d974() == 0 ? sSndHeap : 0);
-    if (func_0203d974() == 0) {
+    NNS_SndArcPlayerSetup(IsLinkChild() == 0 ? sSndHeap : 0);
+    if (IsLinkChild() == 0) {
         WatchdogAlarm_Reset(&gWatchdog);
         Sound_LoadGroup((void *)1, sSndHeap);
         WatchdogAlarm_Reset(&gWatchdog);
@@ -811,9 +811,9 @@ namespace Sound {
 
 void LoadGroupAndSetBank(int a, int b)
 {
-    if (func_0203d974() != 0) {
+    if (IsLinkChild() != 0) {
         if (a != 0x2f) return;
-        func_0203d7d4(Sound_LoadGroup((void *)a, sSndHeap));
+        CheckFileResult(Sound_LoadGroup((void *)a, sSndHeap));
         sCurrentBank = b;
         sLoadedGroup = a;
         return;
@@ -844,7 +844,7 @@ void UnsetPlayerVoiceGroup(void)
 }
 
 void Sound_LoadPlayerVoiceGroup(void *self) {
-    if (!func_0203d974()) {
+    if (!IsLinkChild()) {
         NNS_SndHeapLoadState(sSndHeap, data_0209b484);
         Sound_LoadGroup(self, sSndHeap);
         data_0209b488 = NNS_SndHeapSaveState(sSndHeap);
@@ -856,7 +856,7 @@ namespace Sound {
 
 void ResetPlayerVoiceGroup(void)
 {
-    if (func_0203d974() == 0) {
+    if (IsLinkChild() == 0) {
         NNS_SndHeapLoadState(sSndHeap, data_0209b484);
     }
     sPlayerVoiceGroup = 0;
@@ -865,7 +865,7 @@ void ResetPlayerVoiceGroup(void)
 }
 
 int Sound_LoadPlayerBgmGroup(void *c) {
-    int x = func_0203d974();
+    int x = IsLinkChild();
     if (x != 0) return x;
     NNS_SndHeapLoadState(sSndHeap, data_0209b488);
     return Sound_LoadGroup(c, sSndHeap);

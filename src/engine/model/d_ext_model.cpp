@@ -51,14 +51,14 @@
 #include "BCA_File.h"
 #include "nitro/fx/fx_cp.h"
 
-/* func_02046e28 uses these local C-layout views in its implementation TU. */
+/* UpdateMaterialAnim uses these local C-layout views in its implementation TU. */
 struct Model;
 struct MatAnimData;
 
 extern Matrix4x3 gViewMtx;
 /* local extern: the camera-space matrix the Render paths use */
 /* local extern: no header declares it; sizes the transforms buffer from the file */
-extern "C" int func_02046564(void *file);
+extern "C" int GetModelBufferSize(void *file);
 #include "Dst.h"
 /* defined below; dExtCommonModel_c and dExtShadowModel_c take their pooled
    components from it */
@@ -67,9 +67,9 @@ extern "C" {
 /* local extern: LoadFile.c defines int(int); the file comes back as a
    pointer here (banked return row). */
 void *LoadFile(int ov0ID);
-/* local extern: func_020469e0.c defines int(int *). The caller's shard
+/* local extern: GetTrimmedModelFileSize.c defines int(int *). The caller's shard
    matched this spelling (banked rows). */
-int func_020469e0(void *ptr);
+int GetTrimmedModelFileSize(void *ptr);
 }
 
 /* local extern: no header declares it; dExtModel_c's destructor frees the file.
@@ -82,7 +82,7 @@ extern int data_0209cef0;
 u32 TrimModelFile(void *ptr);
 /* int frame: a short parameter sign-extends OverrideBoneWithOtherAnim and that function
    no longer reproduces. C linkage matches Model4.cpp. */
-extern "C" void func_02045e2c(int obj, int i, BCA_File *a, int b);
+extern "C" void SetBoneAnim(int obj, int i, BCA_File *a, int b);
 /* local extern: blends verts toward the old pose in Virtual10/UpdateVerts
    while blendWeight is still below 1.0. Definition takes char *. */
 
@@ -115,7 +115,7 @@ void UpdateTexPatAnim(ModelComponents *model, BTP_File *file, unsigned int frame
 void PrepareTexSRTAnim(BMD_File *model, BTA_File *file);
 void UpdateTexSRTAnim(ModelComponents *model, BTA_File *file, int frame);
 void PrepareMaterialAnim(BMD_File *model, BMA_File *file);
-void func_02046e28(ModelComponents *model, BMA_File *file, unsigned short frame);
+void UpdateMaterialAnim(ModelComponents *model, BMA_File *file, unsigned short frame);
 }
 
 /* 0xc-byte records in the common model data array sCommonModelDataArr,
@@ -156,13 +156,13 @@ dExtModel_c::~dExtModel_c() {
 }
 
 /* Trims a set-up model file's allocation down to the size its header
-   reports (func_020469e0). Coined name. */
+   reports (GetTrimmedModelFileSize). Coined name. */
 u32 TrimModelFile(void *ptr) {
     if (!ptr)
         return 0;
     Heap *heap = Memory::defaultHeapPtr;
     heap->_Sizeof(ptr);
-    u32 newSize = func_020469e0(ptr);
+    u32 newSize = GetTrimmedModelFileSize(ptr);
     return heap->Reallocate(ptr, newSize);
 }
 
@@ -222,7 +222,7 @@ ModelComponents *GetCommonModelComponents(BMD_File *file) {
         e->components = (ModelComponents *)::operator new(0x14);
         if (e->components == 0)
             return 0;
-        e->buffer = ::operator new[](func_02046564(file));
+        e->buffer = ::operator new[](GetModelBufferSize(file));
         b = e->buffer;
         if (b == 0) {
             ::operator delete(e->components);
@@ -277,7 +277,7 @@ int dExtSimpleModel_c::DoSetFile(char *file_, int a, int b) {
     BMD_File *file = (BMD_File *)file_;
     void *buffer;
     AddToCommonModelDataArr(*file);
-    transformsBuf = ::operator new[](func_02046564(file));
+    transformsBuf = ::operator new[](GetModelBufferSize(file));
     buffer = transformsBuf;
     if (buffer == 0)
         return 0;
@@ -293,7 +293,7 @@ int dExtSimpleModel_c::DoSetFile(char *file_, int a, int b) {
 
 void dExtSimpleModel_c::Virtual10(Matrix4x3 &mat) {
     *data.transforms = mat;
-    data.func_02045074(data.modelFile->bones);
+    data.UpdateBoneTransforms(data.modelFile->bones);
 }
 
 void dExtSimpleModel_c::Render(const VecFx32 *scale) {
@@ -479,7 +479,7 @@ void dExtBlendAnmModel_c::UpdateVerts() {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
     if (blendWeight < 0x1000) {
-        data.func_0204531c(blendWeight);
+        data.BlendBoneTransforms(blendWeight);
     } else {
         data.UpdateVertsUsingBones();
     }
@@ -489,7 +489,7 @@ void dExtBlendAnmModel_c::Virtual10(Matrix4x3 &mat) {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
     if (blendWeight < 0x1000) {
-        data.func_0204531c(blendWeight);
+        data.BlendBoneTransforms(blendWeight);
     } else {
         dExtSimpleModel_c::Virtual10(mat);
     }
@@ -562,12 +562,12 @@ void dExtAnm2Model_c::Func_020162C4(BCA_File *animFile, int flags, fx32 speed, u
    calls it on a body model with bone 8. */
 void dExtAnm2Model_c::OverrideBoneWithOtherAnim(int bone) {
     s32 frame = otherAnim.currFrame;
-    func_02045e2c((int)&data, bone, otherFile, (u32)(frame << 4) >> 16);
+    SetBoneAnim((int)&data, bone, otherFile, (u32)(frame << 4) >> 16);
 }
 
 /* Release bone `bone` back to the primary animation (no file, frame 0). */
 void dExtAnm2Model_c::ClearBoneOverride(int bone) {
-    func_02045e2c((int)&data, bone, 0, 0);
+    SetBoneAnim((int)&data, bone, 0, 0);
 }
 
 /* otherAnim.Copy(src) upcasts src to its dExtFrameCtrl_c BASE (+0x50): the
@@ -937,7 +937,7 @@ void dExtAnmMaterial_c::SetFile(BMA_File &animFile, int flags, fx32 speed, u16 s
 }
 
 void dExtAnmMaterial_c::Update(ModelComponents &model) {
-    func_02046e28(&model, file, (u16)((u32)currFrame >> 12));
+    UpdateMaterialAnim(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */

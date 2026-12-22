@@ -18,7 +18,7 @@
  *
  * LAYOUT: dExtAnmModel_c 0x00..0x64, then the blend state. blendWeight ramps
  * 0 -> 0x1000 (1.0) by blendStep per Advance; below 1.0 UpdateVerts and
- * Virtual10 route through the blending func_0204531c instead of
+ * Virtual10 route through the blending BlendBoneTransforms instead of
  * UpdateVertsUsingBones. mBlendBuffer is a buffer the destructor frees and
  * InitBlendBuffer (DoSetFile's tail) sets up.
  *

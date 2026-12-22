@@ -1675,7 +1675,7 @@
     }
   ],
   "notes": [
-    "Re-keyed 2026-11-13: func_0203cd80's local two-parameter declaration moved to decl_common.h, shifting the 26 BSS registration nodes -2 (@2046..@2071 -> @2044..@2069; object measured, symtab-index paired, every non-strtab section byte-identical).",
+    "Re-keyed 2026-11-13: Vec3_RotateX's local two-parameter declaration moved to decl_common.h, shifting the 26 BSS registration nodes -2 (@2046..@2071 -> @2044..@2069; object measured, symtab-index paired, every non-strtab section byte-identical).",
     "Merged #5263 (scene members) with #5384 (TrmpItem/TrmpLine methods) 2026-11-13: including TrmpItem.h renumbers the 26 BSS registration nodes +42 (@2004..@2029 -> @2046..@2071; object measured, symtab-index paired, every non-strtab section byte-identical).",
     "Re-keyed 2026-11-13: merging origin/main ab553f3e7d (math/CalcLib.h owning VEC_DotProduct, so this TU drops its local copy) renumbered the BSS registration nodes from @2006..@2031 to @2004..@2029 (object measured, paired by symtab index); every non-strtab section is byte-identical.",
     "Re-keyed 2026-11-11: the pool entry points moved to dMgTrmplnShared.h (included here and by both trampoline scenes) and Camera_ProjectToScreen comes from MgCamera.h, renumbering the BSS registration nodes from @2010..@2035 to @2006..@2031 (object measured; paired by symtab index, every non-strtab section byte-identical).",

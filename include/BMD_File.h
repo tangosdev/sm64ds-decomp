@@ -22,7 +22,7 @@
  *     also what shapes the display-list chain at 0x0c/0x10: a count, a table
  *     of {count, pointer} groups, and 0x10-byte records whose +0x04 and +0x0c
  *     are both file-relative.
- *   * ModelComponents::func_0204488c walks a display list's transformIds
+ *   * ModelComponents::RenderDisplayListGroup walks a display list's transformIds
  *     through transformBoneMap, one matrix-stack slot each.
  *   * Three names here -- BMD_Material::name / textureId / paletteId, and the
  *     matching BMD_Texture::name and BMD_Palette::name -- are Mario's four
@@ -76,8 +76,8 @@ struct BMD_Bone {
        ModelComponents::Render draws displayListGroups[displayListIds[j]]
        with materials[materialIds[j]] */
     u8 *displayListIds;
-    /* 0x3c - bit 0 sends the bone through func_02044534 instead of
-       func_0204488c (ModelComponents::Render; read with ldrh) */
+    /* 0x3c - bit 0 sends the bone through RenderBillboardGroup instead of
+       RenderDisplayListGroup (ModelComponents::Render; read with ldrh) */
     u16 flags;
     u8 pad_3e[0x2];
 };
@@ -88,7 +88,7 @@ struct BMD_Bone {
 struct BMD_DisplayList {
     /* 0x00/0x04 - one byte per matrix-stack slot the list loads, an index
        into BMD_File::transformBoneMap (0xff: none); file-relative, fixed up
-       on load. func_0204488c stores slot j from that transform */
+       on load. RenderDisplayListGroup stores slot j from that transform */
     u32 numTransforms;
     void *transformIds;
     u32 size;              /* 0x08 - bytes of packed DS commands at data */
@@ -109,7 +109,7 @@ struct BMD_Material {
     u32 texImageParam;     /* 0x20 - ORed with the texture's flags by UpdateTexPatAnim */
     u32 flags;             /* 0x24 - bit 31 hides the material */
     /* 0x28/0x2c - func_020462d0 copies both into the runtime record at the
-       same offsets, and func_02044b30 writes them to DIF_AMB (0x040004c0)
+       same offsets, and BindMaterial writes them to DIF_AMB (0x040004c0)
        and SPE_EMI (0x040004c4) */
     u32 diffuseAmbient;
     u32 specularEmission;
@@ -119,7 +119,7 @@ struct BMD_Texture {
     char *name;            /* 0x00 - file-relative, fixed up on load */
     char *data;            /* 0x04 */
     u32 size;              /* 0x08 */
-    /* 0x0c/0x0e - texels; func_02044b30 builds the texture matrix's
+    /* 0x0c/0x0e - texels; BindMaterial builds the texture matrix's
        aspect correction from width / height */
     u16 width;
     u16 height;
@@ -148,19 +148,19 @@ struct BMD_File {
     u32 numMaterials;          /* 0x24 */
     struct BMD_Material *materials; /* 0x28 */
     /* 0x2c - fixed up on load. Maps a display list's matrix slot to a bone:
-       ModelComponents::func_0204488c and func_02044534 read it with ldrh,
+       ModelComponents::RenderDisplayListGroup and RenderBillboardGroup read it with ldrh,
        indexed by the slot byte of a display-list record, and index
        ModelComponents::transforms and bones with the result */
     u16 *transformBoneMap;
     /* 0x30 - matrices past numBones in ModelComponents::transforms:
-       func_02046564 sizes transforms as numBones + this, and func_02044dc4
+       GetModelBufferSize sizes transforms as numBones + this, and UpdateWeightedMatrices
        blends each one from bone matrices. Also guards the block below. */
     u32 numWeightedMatrices;
-    /* 0x34 - the four-pointer skinning block func_02044dc4/func_02044e50
+    /* 0x34 - the four-pointer skinning block UpdateWeightedMatrices/BlendWeightedMatrix
        read (struct Sub in ModelComponents.cpp); all four fixed up on load */
     void *skin;
 #ifdef __cplusplus
-    void func_02044efc();
+    void CalcInverseBindMatrices();
 #endif
 };
 

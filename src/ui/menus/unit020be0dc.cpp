@@ -9,7 +9,7 @@
  *
  * What the code does. The module owns one 0x108-byte record,
  * sParticleSprites (Ov007ParticleSprites): a sprite group on the sub
- * screen, the tracking records func_0204dab4 fills for it, and sixteen OBJ
+ * screen, the tracking records ParticleTrack_UpdateAll fills for it, and sixteen OBJ
  * affine matrices. ParticleSprites_Create (called from the init dispatcher,
  * Ov007MenuHooks::CreateMenu) builds the group and fills the matrices
  * (ParticleSprites_InitAffine); ParticleSprites_Destroy (called from
@@ -87,8 +87,8 @@ typedef struct Vec3sWords {
    `prevPos = *pos;` gives Ov007Figure::AimParticles 0x1f0 and
    `sys->position = *pos;` 0x1ec (ROM 0x1e0). */
 
-/* One 0xc-byte particle tracking record of the kind func_0204dab4 fills (as
- * dPa_c's edStarKiraCallback_c::trackingRecords). func_0204dab4 claims a free
+/* One 0xc-byte particle tracking record of the kind ParticleTrack_UpdateAll fills (as
+ * dPa_c's edStarKiraCallback_c::trackingRecords). ParticleTrack_UpdateAll claims a free
  * record for each particle of the system, tagging it with its mask argument
  * (only when that is < 4), and calls the callback, here
  * ParticleSprites_ProjectParticle, which writes the particle's screen point. */
@@ -97,12 +97,12 @@ struct TrackingRecord {
     short screenX; /* 0x00: ParticleSprites_ProjectParticle's first output, in pixels */
     short screenY; /* 0x02: its second output */
     /* 0x04: the callback's 0xfff, scaled down by the particle's age over its
-   * lifetime (func_0204dab4); this file turns it into an affine index */
+   * lifetime (ParticleTrack_UpdateAll); this file turns it into an affine index */
     short lifeScale;
     /* 0x06 bits 0-1: the mask the record was claimed with; this file passes
    * an OAM priority and copies it back into the node */
     unsigned char priority : 2;
-    /* 0x06 bits 2-7: bit 2 is set while func_0204dab4 sees the particle */
+    /* 0x06 bits 2-7: bit 2 is set while ParticleTrack_UpdateAll sees the particle */
     unsigned char flags : 6;
     unsigned char pad_07;
     void *particle; /* 0x08: the tracked particle, 0 = free */
@@ -144,9 +144,9 @@ extern char data_ov007_02103234[]; /* "2DEffect" */
 extern const int data_ov007_020d7c6c[11];
 extern const u16 data_ov007_020d7c58[];
 
-extern "C" void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask,
-                              void *cb);
-extern "C" void func_0204dc84(char *self);
+extern "C" void ParticleTrack_UpdateAll(void *sys, TrackingRecord *buf, int count,
+                                        unsigned int mask, void *cb);
+extern "C" void ParticleTrack_Clear(char *self);
 extern "C" void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev,
                                      int frame);
 extern void *MenuEffect_GetSystem(int i);
@@ -366,7 +366,7 @@ Ov007Figure *Figure_GetActive(void) {
     return res;
 }
 
-/* func_0204dab4's callback: projects a particle at pos through camera 0 into
+/* ParticleTrack_UpdateAll's callback: projects a particle at pos through camera 0 into
  * screen pixels, lifted by the figure's row (or 0x14b for camera preset
  * 4), with a full life scale. */
 void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned short *outY,
@@ -387,7 +387,7 @@ void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned s
     *outScale = 0xfff;
 }
 
-/* Moves each item's node onto the particle it tracks: func_0204dab4 updates
+/* Moves each item's node onto the particle it tracks: ParticleTrack_UpdateAll updates
  * the tracking records (claiming new ones at the extra node's priority while
  * that node is visible), then every item shows while its record holds a
  * particle, at the record's screen point. */
@@ -403,8 +403,8 @@ void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
         priority = extra->priority;
     else
         priority = 4;
-    func_0204dab4(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
-                  (void *)&ParticleSprites_ProjectParticle);
+    ParticleTrack_UpdateAll(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
+                            (void *)&ParticleSprites_ProjectParticle);
 
     for (i = 0; i < *grp->layout; i++) {
         item = grp->items[i];
@@ -443,7 +443,7 @@ void ParticleSprites_Create(void) {
         item->node->anims[0] = &banks[2]->anims[1];
         item->margin = 8;
         OamNode_SetAnimation(item->node, 0, 1, 0, 0);
-        func_0204dc84((char *)&sParticleSprites->tracking[i]);
+        ParticleTrack_Clear((char *)&sParticleSprites->tracking[i]);
     }
 
     item = sParticleSprites->group->extra;

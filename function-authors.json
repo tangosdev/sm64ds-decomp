@@ -6011,7 +6011,7 @@
     },
     "arm9:0x0203ad84": {
       "author": "tangosdev",
-      "name": "_Z13func_0203ad84v"
+      "name": "_Z13LoadBuildTimev"
     },
     "arm9:0x0203adbc": {
       "author": "tangosdev",
@@ -6103,7 +6103,7 @@
     },
     "arm9:0x0203b684": {
       "author": "tangosdev",
-      "name": "func_0203b684"
+      "name": "ResetGlobalTimer"
     },
     "arm9:0x0203b6a4": {
       "author": "tangosdev",
@@ -6531,7 +6531,7 @@
     },
     "arm9:0x0203cc28": {
       "author": "tangosdev",
-      "name": "func_0203cc28"
+      "name": "Vec3_RotateZ"
     },
     "arm9:0x0203ccd4": {
       "author": "tangosdev",
@@ -6539,7 +6539,7 @@
     },
     "arm9:0x0203cd80": {
       "author": "tangosdev",
-      "name": "func_0203cd80"
+      "name": "Vec3_RotateX"
     },
     "arm9:0x0203ce2c": {
       "author": "tangosdev",
@@ -6575,7 +6575,7 @@
     },
     "arm9:0x0203d024": {
       "author": "tangosdev",
-      "name": "func_0203d024"
+      "name": "Vec3_NotEqual"
     },
     "arm9:0x0203d064": {
       "author": "tangosdev",
@@ -6695,11 +6695,11 @@
     },
     "arm9:0x0203d7b8": {
       "author": "tangosdev",
-      "name": "func_0203d7b8"
+      "name": "HasFileReadFailed"
     },
     "arm9:0x0203d7d4": {
       "author": "tangosdev",
-      "name": "func_0203d7d4"
+      "name": "CheckFileResult"
     },
     "arm9:0x0203d81c": {
       "author": "tangosdev",
@@ -6735,15 +6735,15 @@
     },
     "arm9:0x0203d8fc": {
       "author": "tangosdev",
-      "name": "func_0203d8fc"
+      "name": "IsLoadSignalRaised"
     },
     "arm9:0x0203d918": {
       "author": "tangosdev",
-      "name": "func_0203d918"
+      "name": "RaiseLoadRequest"
     },
     "arm9:0x0203d930": {
       "author": "tangosdev",
-      "name": "func_0203d930"
+      "name": "ClearLoadRequest"
     },
     "arm9:0x0203d950": {
       "author": "tangosdev",
@@ -6751,7 +6751,7 @@
     },
     "arm9:0x0203d974": {
       "author": "tangosdev",
-      "name": "func_0203d974"
+      "name": "IsLinkChild"
     },
     "arm9:0x0203d9b4": {
       "author": "tangosdev",
@@ -6767,7 +6767,7 @@
     },
     "arm9:0x0203da3c": {
       "author": "tangosdev",
-      "name": "func_0203da3c"
+      "name": "GetLinkMode"
     },
     "arm9:0x0203da4c": {
       "author": "tangosdev",
@@ -6787,23 +6787,23 @@
     },
     "arm9:0x0203dabc": {
       "author": "tangosdev",
-      "name": "func_0203dabc"
+      "name": "GetPlayerTouch"
     },
     "arm9:0x0203dad4": {
       "author": "tangosdev",
-      "name": "func_0203dad4"
+      "name": "GetLinkFrame"
     },
     "arm9:0x0203dae4": {
       "author": "tangosdev",
-      "name": "func_0203dae4"
+      "name": "GetPlayerKeys"
     },
     "arm9:0x0203dafc": {
       "author": "tangosdev",
-      "name": "func_0203dafc"
+      "name": "SetLocalInputYaw"
     },
     "arm9:0x0203db0c": {
       "author": "tangosdev",
-      "name": "func_0203db0c"
+      "name": "SetPlayerInputYaw"
     },
     "arm9:0x0203db24": {
       "author": "tangosdev",
@@ -7163,7 +7163,7 @@
     },
     "arm9:0x02042778": {
       "author": "ruspecial",
-      "name": "func_02042778"
+      "name": "WaitForVBlank_Veneer"
     },
     "arm9:0x02042784": {
       "author": "tangosdev",
@@ -7171,7 +7171,7 @@
     },
     "arm9:0x020427c4": {
       "author": "tangosdev",
-      "name": "func_020427c4"
+      "name": "GetMilliseconds"
     },
     "arm9:0x020427f8": {
       "author": "ruspecial",
@@ -7367,7 +7367,7 @@
     },
     "arm9:0x020441bc": {
       "author": "tangosdev",
-      "name": "_ZN11ProcessList13func_020441bcEi"
+      "name": "_ZN11ProcessList15GetLoopProcNameEi"
     },
     "arm9:0x020441cc": {
       "author": "andrewboudreau",
@@ -7391,31 +7391,31 @@
     },
     "arm9:0x02044534": {
       "author": "tangosdev",
-      "name": "_ZN15ModelComponents13func_02044534EiP9Matrix4x3PK7VecFx32"
+      "name": "_ZN15ModelComponents20RenderBillboardGroupEiP9Matrix4x3PK7VecFx32"
     },
     "arm9:0x0204488c": {
       "author": "andrewboudreau",
-      "name": "_ZN15ModelComponents13func_0204488cEiPK7VecFx32"
+      "name": "_ZN15ModelComponents22RenderDisplayListGroupEiPK7VecFx32"
     },
     "arm9:0x02044b30": {
       "author": "andrewboudreau",
-      "name": "_ZN15ModelComponents13func_02044b30Ei"
+      "name": "_ZN15ModelComponents12BindMaterialEi"
     },
     "arm9:0x02044dc4": {
       "author": "andrewboudreau",
-      "name": "_Z13func_02044dc4P15ModelComponents"
+      "name": "_Z22UpdateWeightedMatricesP15ModelComponents"
     },
     "arm9:0x02044e50": {
       "author": "tangosdev",
-      "name": "_Z13func_02044e50P15ModelComponentsiiP9Matrix4x3"
+      "name": "_Z19BlendWeightedMatrixP15ModelComponentsiiP9Matrix4x3"
     },
     "arm9:0x02044efc": {
       "author": "tangosdev",
-      "name": "_ZN8BMD_File13func_02044efcEv"
+      "name": "_ZN8BMD_File23CalcInverseBindMatricesEv"
     },
     "arm9:0x02044f74": {
       "author": "tangosdev",
-      "name": "_Z13func_02044f74PvP4Node"
+      "name": "_Z16CalcBindMatricesPvP4Node"
     },
     "arm9:0x0204504c": {
       "author": "tangosdev",
@@ -7423,15 +7423,15 @@
     },
     "arm9:0x02045074": {
       "author": "tangosdev",
-      "name": "_ZN15ModelComponents13func_02045074EP8BMD_Bone"
+      "name": "_ZN15ModelComponents20UpdateBoneTransformsEP8BMD_Bone"
     },
     "arm9:0x02045178": {
       "author": "tangosdev",
-      "name": "_Z13func_02045178P9Matrix4x3iiiiii"
+      "name": "_Z33Matrix4x3_FromRotationTranslationP9Matrix4x3iiiiii"
     },
     "arm9:0x0204531c": {
       "author": "tangosdev",
-      "name": "_ZN15ModelComponents13func_0204531cEi"
+      "name": "_ZN15ModelComponents19BlendBoneTransformsEi"
     },
     "arm9:0x02045394": {
       "author": "tangosdev",
@@ -7439,19 +7439,19 @@
     },
     "arm9:0x020453c0": {
       "author": "aitddlabs",
-      "name": "_ZN15ModelComponents13func_020453c0EP8BMD_BoneP8BCA_Filei"
+      "name": "_ZN15ModelComponents14UpdateBoneTreeEP8BMD_BoneP8BCA_Filei"
     },
     "arm9:0x0204547c": {
       "author": "tangosdev",
-      "name": "_Z13func_0204547cP3CtxP3SrciP3Dst"
+      "name": "_Z15SampleBoneTrackP3CtxP3SrciP3Dst"
     },
     "arm9:0x020456a0": {
       "author": "tangosdev",
-      "name": "_Z13func_020456a0iiiiPs"
+      "name": "_Z18SampleAngleChanneliiiiPs"
     },
     "arm9:0x020457f0": {
       "author": "tangosdev",
-      "name": "_Z13func_020457f0iiiiPi"
+      "name": "_Z17SampleFx32ChanneliiiiPi"
     },
     "arm9:0x020458a8": {
       "author": "tangosdev",
@@ -7463,7 +7463,7 @@
     },
     "arm9:0x02045a50": {
       "author": "tangosdev",
-      "name": "_Z13func_02045a50PKvj"
+      "name": "_Z20LoadPaletteToVramEndPKvj"
     },
     "arm9:0x02045ad8": {
       "author": "tangosdev",
@@ -7483,19 +7483,19 @@
     },
     "arm9:0x02045ce0": {
       "author": "tangosdev",
-      "name": "func_02045ce0"
+      "name": "GetVramPalEnd"
     },
     "arm9:0x02045cf0": {
       "author": "tangosdev",
-      "name": "func_02045cf0"
+      "name": "GetVramPalStart"
     },
     "arm9:0x02045d00": {
       "author": "tangosdev",
-      "name": "_Z13func_02045d00v"
+      "name": "_Z13GetVramTexEndv"
     },
     "arm9:0x02045d10": {
       "author": "tangosdev",
-      "name": "func_02045d10"
+      "name": "GetVramTex4x4TexelDataStart"
     },
     "arm9:0x02045d20": {
       "author": "tangosdev",
@@ -7507,7 +7507,7 @@
     },
     "arm9:0x02045e2c": {
       "author": "tangosdev",
-      "name": "func_02045e2c"
+      "name": "SetBoneAnim"
     },
     "arm9:0x02045e44": {
       "author": "lplaat",
@@ -7559,7 +7559,7 @@
     },
     "arm9:0x02046208": {
       "author": "lplaat",
-      "name": "_ZN15ModelComponents13func_02046208Eji"
+      "name": "_ZN15ModelComponents16SetMaterialAlphaEji"
     },
     "arm9:0x02046234": {
       "author": "tangosdev",
@@ -7583,7 +7583,7 @@
     },
     "arm9:0x02046564": {
       "author": "andrewboudreau",
-      "name": "func_02046564"
+      "name": "GetModelBufferSize"
     },
     "arm9:0x02046590": {
       "author": "tangosdev",
@@ -7603,7 +7603,7 @@
     },
     "arm9:0x020469e0": {
       "author": "tangosdev",
-      "name": "func_020469e0"
+      "name": "GetTrimmedModelFileSize"
     },
     "arm9:0x020469e8": {
       "author": "ruspecial",
@@ -7623,7 +7623,7 @@
     },
     "arm9:0x02046e28": {
       "author": "tangosdev",
-      "name": "func_02046e28"
+      "name": "UpdateMaterialAnim"
     },
     "arm9:0x020470e8": {
       "author": "tangosdev",
@@ -7639,7 +7639,7 @@
     },
     "arm9:0x02047218": {
       "author": "andrewboudreau",
-      "name": "func_02047218"
+      "name": "Matrix4x3_AddScaledProduct"
     },
     "arm9:0x02047910": {
       "author": "tangosdev",
@@ -7647,7 +7647,7 @@
     },
     "arm9:0x02048234": {
       "author": "tangosdev",
-      "name": "func_02048234"
+      "name": "Matrix4x3_FromScaleRotationTranslation"
     },
     "arm9:0x02048528": {
       "author": "tangosdev",
@@ -7963,11 +7963,11 @@
     },
     "arm9:0x0204dab4": {
       "author": "tangosdev",
-      "name": "func_0204dab4"
+      "name": "ParticleTrack_UpdateAll"
     },
     "arm9:0x0204dc84": {
       "author": "lplaat",
-      "name": "func_0204dc84"
+      "name": "ParticleTrack_Clear"
     },
     "arm9:0x0204dcc0": {
       "author": "tangosdev",
@@ -10803,11 +10803,11 @@
     },
     "arm9:0x02060364": {
       "author": "tangosdev",
-      "name": "func_02060364"
+      "name": "CARDi_IdentifyBackupCore"
     },
     "arm9:0x02060398": {
       "author": "tangosdev",
-      "name": "func_02060398"
+      "name": "CARDi_FindBackupSpec"
     },
     "arm9:0x020603c8": {
       "author": "tangosdev",
@@ -10823,23 +10823,23 @@
     },
     "arm9:0x02060484": {
       "author": "ruspecial",
-      "name": "func_02060484"
+      "name": "CARDi_ProgramAndVerifyBackup"
     },
     "arm9:0x02060558": {
       "author": "tangosdev",
-      "name": "func_02060558"
+      "name": "CARDi_ReadBackup"
     },
     "arm9:0x0206062c": {
       "author": "andrewboudreau",
-      "name": "func_0206062c"
+      "name": "CARDi_ProgramAndVerifyBackupTask"
     },
     "arm9:0x0206071c": {
       "author": "andrewboudreau",
-      "name": "func_0206071c"
+      "name": "CARDi_ReadBackupTask"
     },
     "arm9:0x020607e8": {
       "author": "tangosdev",
-      "name": "func_020607e8"
+      "name": "CARDi_IdentifyBackupTask"
     },
     "arm9:0x0206081c": {
       "author": "tangosdev",
@@ -12371,11 +12371,11 @@
     },
     "itcm:0x01ff98f4": {
       "author": "ruspecial",
-      "name": "func_01ff98f4"
+      "name": "_fls"
     },
     "itcm:0x01ff99a4": {
       "author": "ruspecial",
-      "name": "func_01ff99a4"
+      "name": "_fgr"
     },
     "itcm:0x01ff9d40": {
       "author": "ruspecial",

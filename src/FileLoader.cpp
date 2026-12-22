@@ -29,7 +29,7 @@ struct OverlaySlot {
     int id, start, size;
 };
 
-extern int func_0203d7b8(void);
+extern int HasFileReadFailed(void);
 extern int myFS_OpenFileFast(FSFile *p_file, FSFileID id);
 extern int myFS_OpenFile(FSFile *p_file, const char *path);
 extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
@@ -318,7 +318,7 @@ int ReadFileByFSFileID(FSFileID fileId, void *dst, int size) {
 }
 
 /* Read up to size bytes of the ROM file at path into dst (ReadFileByFSFileID).
-   func_0203ad84 reads "/BUILDTIME" this way. */
+   LoadBuildTime reads "/BUILDTIME" this way. */
 void ReadFileByPath(const char *path, void *dst, int size) {
     FSFileID fileId;
     myFS_ConvertPathToFileID(&fileId, path);
@@ -461,7 +461,7 @@ void LoadOverlay(int id) {
     struct OverlaySlot *r;
     u32 end;
     func_02018c00(&info, MI_PROCESSOR_ARM9, id);
-    if (func_0203d7b8() != 0) {
+    if (HasFileReadFailed() != 0) {
         return;
     }
     pair = FS_GetOverlayFileID(&info);
@@ -485,7 +485,7 @@ void LoadOverlay(int id) {
         slot->size = total;
     }
     FS_LoadOverlay(MI_PROCESSOR_ARM9, id);
-    func_0203d7b8();
+    HasFileReadFailed();
 }
 
 /* Poison an unloaded overlay's RAM (UnloadOverlay): invalidate both caches
@@ -525,13 +525,13 @@ void UnloadOverlay(int id) {
         OS_Terminate();
     FS_UnloadOverlay(MI_PROCESSOR_ARM9, id);
     func_02018c00(&info, 0, id);
-    if (func_0203d7b8() != 0)
+    if (HasFileReadFailed() != 0)
         return;
     PoisonOverlayMemory(&info);
 }
 
 /* UnloadOverlay for an overlay that may not be loaded: free its slot, and if
-   it had one, unload ARM9 overlay `key` and, unless func_0203d7b8 says
+   it had one, unload ARM9 overlay `key` and, unless HasFileReadFailed says
    otherwise, poison its RAM (PoisonOverlayMemory). Where UnloadOverlay crashes on
    an overlay with no slot, this returns. */
 void UnloadOverlayIfLoaded(int key) {
@@ -551,7 +551,7 @@ void UnloadOverlayIfLoaded(int key) {
         return;
     FS_UnloadOverlay(MI_PROCESSOR_ARM9, key);
     func_02018c00(&info, 0, key);
-    if (func_0203d7b8() != 0)
+    if (HasFileReadFailed() != 0)
         return;
     PoisonOverlayMemory(&info);
 }

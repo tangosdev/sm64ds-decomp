@@ -54,10 +54,10 @@ void Swap3dBuffers(void);
 void func_0201ffcc(void);
 int func_02030e4c(void);
 void func_020132d8(void);
-int func_0203da3c(void);
+int GetLinkMode(void);
 }
 extern "C" void SaveAndTurnOffBacklights(void);
-extern "C" int func_0203d974(void);
+extern "C" int IsLinkChild(void);
 extern "C" unsigned int func_02012790(unsigned int n);
 extern "C" void RestoreBacklights(void);
 extern "C" void Sound_BeginSleep(void);
@@ -111,7 +111,7 @@ void RestoreBacklights(void) {
 }
 
 static inline int IsSkipRequested(void) {
-    return (func_0203da3c() != 0 || gSoftResetDisabled != 0) ? 1 : 0;
+    return (GetLinkMode() != 0 || gSoftResetDisabled != 0) ? 1 : 0;
 }
 
 void UpdateLidSleep(void) {
@@ -142,7 +142,7 @@ void UpdateLidSleep(void) {
         if (tv <= 0) {
             if (data_0208ee48 != 0) {
                 int arg;
-                if (func_0203d974() != 0) {
+                if (IsLinkChild() != 0) {
                     data_0209d504 = 60;
                     arg = 0x44;
                 } else {
@@ -202,7 +202,7 @@ void UpdateLidSleep(void) {
         if (tv <= 0) {
             if (data_0208ee48 != 0) {
                 int arg;
-                if (func_0203d974() != 0) {
+                if (IsLinkChild() != 0) {
                     data_0209d504 = 60;
                     arg = 0x45;
                 } else {

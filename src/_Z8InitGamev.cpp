@@ -42,12 +42,12 @@ extern "C" {
 extern void InitFileSystem(void);
 }
 
-extern void func_0203ad84(void);
+extern void LoadBuildTime(void);
 extern void InitDisplay(void);
 extern void func_020134c8(void);
 extern "C" {
 
-extern void func_0203b684(void);
+extern void ResetGlobalTimer(void);
 extern void func_020233f0(void);
 extern void func_020196cc(void);
 extern void InstallSceneOverlayHooks(void);
@@ -68,7 +68,7 @@ extern struct S0209ee90 data_0209ee90;
    leaves out InitLinkForOwnerLanguage (which reads the owner's language and
    starts the link through InitLink), the file system (InitFileSystem) and
    func_020134c8; the boot job LoadBootResources runs those three later for a
-   child. The /BUILDTIME read (func_0203ad84) is the one step a child never
+   child. The /BUILDTIME read (LoadBuildTime) is the one step a child never
    makes, and it masks the card IREQ interrupt (bit 20). Every console
    calls the save setup (InitCartBackup) and sets up the game heap, the
    display (InitDisplay), the actor spawn table and the boot scene. */
@@ -96,14 +96,14 @@ void InitGame(void) {
     if (isChild)
         OS_DisableIrqMask(OS_IE_CARD_IREQ);
     if (!isChild)
-        func_0203ad84();
+        LoadBuildTime();
     WatchdogAlarm_Reset(&gWatchdog);
     mHeap::Heap_t::InitializeGameHeap(0x3b000, 0);
     WatchdogAlarm_Reset(&gWatchdog);
     InitDisplay();
     if (!isChild)
         func_020134c8();
-    func_0203b684();
+    ResetGlobalTimer();
     data_020a4bb8 = ACTOR_SPAWN_TABLE;
     func_020233f0();
     dScene_c::PrepareToSpawnBoot();

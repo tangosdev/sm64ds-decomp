@@ -8,7 +8,7 @@
    in direction and in length separately and are renormalized; the Z row
    is rebuilt as (y x z) x y, perpendicular to Y, at its lerped length;
    the translation lerps. A degenerate row returns early, with dst only
-   partly written. func_0204531c blends each bone matrix with it in place. */
+   partly written. BlendBoneTransforms blends each bone matrix with it in place. */
 extern "C" void Matrix4x3_Blend(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t) {
     Vector3 va;
     Vector3 vb;

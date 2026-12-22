@@ -5,14 +5,14 @@
  *   0x0208eb9c "myFS_ReadFile"          0x0208ecc4 "myFS_OpenFileDirect"
  *   0x0208ecd8 "myFS_ConvertPathToFileID"
  * HaltOnFileError records the string in data_0209d3c0 and sleeps the thread
- * when func_0203d7d4(0) is nonzero. myFS_ReadFile treats a short read as a
+ * when CheckFileResult(0) is nonzero. myFS_ReadFile treats a short read as a
  * failure. */
 #include "types.h"
 #include "nitro/fs/file.h"
 #include "nitro/os/thread.h"
 #include "nitro/os/system.h"
 
-extern int func_0203d7d4(int);
+extern int CheckFileResult(int);
 extern void *data_0209d3c0;
 char data_0208ecc4[20] = "myFS_OpenFileDirect";
 char data_0208ecd8[28] = "myFS_ConvertPathToFileID";
@@ -21,7 +21,7 @@ extern int data_0208eb8c[];
 extern char data_0208eb9c;
 
 void HaltOnFileError(void *c) {
-    if (func_0203d7d4(0) == 0)
+    if (CheckFileResult(0) == 0)
         return;
     data_0209d3c0 = c;
     OS_SleepThread(0);

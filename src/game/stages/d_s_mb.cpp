@@ -202,7 +202,7 @@ s32 dScMB_c::Render() {
 s32 dScMB_c::Behavior() {
     switch (mStep) {
     case 0:
-        if (func_0203d8fc() == 0)
+        if (IsLoadSignalRaised() == 0)
             break;
         DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2_GetOBJCharPtr());
         DecompressLZ16(data_0208a0e4[GetLanguageIndex()], G2S_GetOBJCharPtr());
@@ -237,11 +237,11 @@ s32 dScMB_c::Behavior() {
         mStep++;
         /* fallthrough */
     case 6:
-        if (func_0203d7b8() != 0)
+        if (HasFileReadFailed() != 0)
             break;
         func_0200f220();
         func_0200f13c();
-        func_0203d930();
+        ClearLoadRequest();
         func_020308b4();
         mStep++;
         /* fallthrough */
