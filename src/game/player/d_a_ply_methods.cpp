@@ -2071,8 +2071,8 @@ void daPly_c::UpdateCharacterChange() {
             headModel = mModels.mHeadModels[GetHeadModelID((u8)(this->param1), 0)];
             if ((mCapTimer % (flickerPeriod * 2)) == 0) {
                 RestoreTexImageParams(bodyModel, mModels.mBodyTexParams[this->param1]);
-                RestoreTexImageParams(headModel,
-                                    mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
+                RestoreTexImageParams(
+                    headModel, mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
             } else {
                 ClearTexImageParams(bodyModel);
                 ClearTexImageParams(headModel);
@@ -2130,12 +2130,12 @@ void daPly_c::UpdateCharacterChange() {
             {
                 unsigned int hatId = this->GetBodyModelID(mHatCharacter, 0);
                 RestoreTexImageParams(mModels.mBodyModels[hatId],
-                                    mModels.mBodyTexParams[this->mHatCharacter]);
+                                      mModels.mBodyTexParams[this->mHatCharacter]);
             }
             {
                 unsigned int prevId = this->GetBodyModelID(mPrevCharacter, 0);
                 RestoreTexImageParams(mModels.mBodyModels[prevId],
-                                    mModels.mBodyTexParams[this->mPrevCharacter]);
+                                      mModels.mBodyTexParams[this->mPrevCharacter]);
             }
             {
                 int h1 = GetHeadModelID(mHatCharacter, 0);
@@ -11574,8 +11574,8 @@ int daPly_c::St_Wait_Main() {
                 if (!IsVsMode() && ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 ||
                                     IsCastleFallCutsceneRunning()))
                     break;
-                if (CheckWakeUp() == 1 || mSleepBubbleScale.x >= 0x3000 ||
-                    mIsInShallowWater != 0 || (unsigned short)(mStateFlags & 4)) {
+                if (CheckWakeUp() == 1 || mSleepBubbleScale.x >= 0x3000 || mIsInShallowWater != 0 ||
+                    (unsigned short)(mStateFlags & 4)) {
                     (this)->func_ov002_020d2e74();
                     mSleepStage = 0;
                     this->SetAnim(8, 0x40000000, 0x1000, 0);
