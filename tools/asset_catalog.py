@@ -79,7 +79,7 @@ FIELD_OWNER_RE = re.compile(
 # before they became real classes (SharedFilePtr::func_02017acc and friends,
 # the extern "C" veneer SharedFilePtr_Construct_TexSeq), which older checkouts
 # and branches still carry.  The recovered prototypes of the old veneers
-# sometimes omit the file ID, but retail forwards it to func_02017e0c.
+# sometimes omit the file ID, but retail forwards it to .
 HANDLE_CONSTRUCTOR_CALLS = (
     "_ZN8ClsnFileC1Ej",
     "_ZN9ModelFileC1Ej",
@@ -105,7 +105,8 @@ REFERENCE_CALLS = {
     "LoadCompressedFileAt": 0,
     "_ZN17dExtSimpleModel_c14LoadAndSetFileEtii": 1,
     **{name: 1 for name in HANDLE_CONSTRUCTOR_CALLS},
-    "func_02017e0c": 1,
+    "": 1,
+    "func_02017e0c": 1,  # its name before the rename
 }
 
 # The handle classes (include/SharedFilePtr.h).  A file-scope handle is defined

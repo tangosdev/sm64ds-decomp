@@ -270,7 +270,7 @@ int Wireless_PowerOff(void);
 int Wireless_PowerOn(void);
 int Wireless_Disable(void);
 int Wireless_Enable(void);
-int Wireless_SetEntry(void);
+int func_0203fd64(void);
 void Wireless_OnStartMP(void *arg);
 void Wireless_OnStartConnect(void *arg);
 void Wireless_OnStartParent(void *arg);
@@ -281,7 +281,7 @@ void Wireless_OnPowerOff(void *arg);
 void Wireless_OnPowerOn(void *arg);
 void Wireless_OnDisable(void *arg);
 void Wireless_OnEnable(void *arg);
-void Wireless_OnSetEntry(void *arg);
+void func_02040634(void *arg);
 void Wireless_InitParentParam(void);
 void *Wireless_GetSharedData(unsigned short aid);
 int Wireless_StepDataSharing(unsigned char *sendData, unsigned short *out);
@@ -1719,8 +1719,8 @@ void Wireless_InitParentParam(void) {
     data_020a0f44->tgid = data_020a0f20;
 }
 
-/* Empty: the callback Wireless_SetEntry hands its open/close-entry request. */
-void Wireless_OnSetEntry(void *arg) {}
+/* Empty: the callback func_0203fd64 hands WM command 0x23. */
+void func_02040634(void *arg) {}
 
 /* The callback Wireless_Enable hands WM_Enable. On success, for target mode gWirelessTargetMode 0 disable the
    hardware again (Wireless_Disable); for 3 or 4 power it on (Wireless_PowerOn).
@@ -2085,13 +2085,13 @@ void Wireless_OnStartMP(void *arg) {
     }
 }
 
-/* Open (data_020a0f2c 1) or close (0) the parent to new children:
-   func_0206259c sends WM command 0x23 with that flag, MP-parent state only,
-   and Wireless_OnSetEntry (empty) as the callback. func_0203ea5c closes it when
-   every child slot is taken and reopens it when one frees, which is what
-   the SDK's WM_SetEntry does. As Wireless_PowerOff otherwise. */
-int Wireless_SetEntry(void) {
-    if (func_0206259c(Wireless_OnSetEntry, data_020a0f2c) != WM_ERRCODE_OPERATING) {
+/* Hand data_020a0f2c to func_0206259c, which sends it as WM command 0x23 in
+   the MP-parent state only, with the empty func_02040634 as the callback.
+   func_0203ea5c sets the word to 0 once every connected child has the load
+   request (0x4000) and back to 1 once none has it. What the command changes is
+   not established. As Wireless_PowerOff otherwise. */
+int func_0203fd64(void) {
+    if (func_0206259c(func_02040634, data_020a0f2c) != WM_ERRCODE_OPERATING) {
         gWirelessStatus = 1;
         return 0;
     }
@@ -2135,7 +2135,7 @@ int Wireless_PowerOn(void) {
    SDK's WM_APIID_POWER_OFF, idle state only) with Wireless_OnPowerOff as the
    callback. A refusal sets the link status gWirelessStatus to 1 (error) and
    returns 0; otherwise 1. Wireless_PowerOn, Wireless_Disable, Wireless_Enable
-   and Wireless_SetEntry are the same wrapper on other commands.
+   and func_0203fd64 are the same wrapper on other commands.
    Wireless_Reset is close: it sends WM command 1 (WM_Reset)
    but shuts the file share down (WFS_End) before it checks the
    result. */
@@ -2647,7 +2647,7 @@ void func_0203ea5c(void) {
                                             WFS_EnableSync(WFS_GetCurrentBitmap());
                                         }
                                         data_020a0f2c = 0;
-                                        while (Wireless_SetEntry() != 1) {
+                                        while (func_0203fd64() != 1) {
                                         }
                                         data_020a1040.flags |= 0x2000;
                                     }
@@ -2662,7 +2662,7 @@ void func_0203ea5c(void) {
                                     if ((anyIn == 0) && (data_020a1154[0].flags & 0x2000) &&
                                         (data_020a1040.flags & 0x2000)) {
                                         data_020a0f2c = 1;
-                                        while (Wireless_SetEntry() != 1) {
+                                        while (func_0203fd64() != 1) {
                                         }
                                         data_020a1040.flags &= 0xDFFF;
                                     }

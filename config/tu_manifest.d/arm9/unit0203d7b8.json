@@ -467,10 +467,10 @@
       "ordinal": 59
     },
     {
-      "symbol": "Wireless_SetEntry",
+      "symbol": "func_0203fd64",
       "address": "0x0203fd64",
       "size": "0x00000048",
-      "legacy_source": "src/unnamed/arm9/0203/Wireless_SetEntry.c",
+      "legacy_source": "src/unnamed/arm9/0203/func_0203fd64.c",
       "ordinal": 60
     },
     {
@@ -544,10 +544,10 @@
       "ordinal": 70
     },
     {
-      "symbol": "Wireless_OnSetEntry",
+      "symbol": "func_02040634",
       "address": "0x02040634",
       "size": "0x00000004",
-      "legacy_source": "src/unnamed/arm9/0204/Wireless_OnSetEntry.c",
+      "legacy_source": "src/unnamed/arm9/0204/func_02040634.c",
       "ordinal": 71
     },
     {

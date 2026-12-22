@@ -37,7 +37,7 @@ rather than copied.
     python tools/check_call_arity.py                  # the census
     python tools/check_call_arity.py --summary        # plus what was not decidable
     python tools/check_call_arity.py --json out.json
-    python tools/check_call_arity.py --callee func_02017e0c
+    python tools/check_call_arity.py --callee 
 
 `f()` IS NOT `f(void)`. In C an empty parameter list means UNSPECIFIED, not zero, so
 a call reached through one cannot be scored against it. Those declarations are

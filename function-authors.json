@@ -6935,7 +6935,7 @@
     },
     "arm9:0x0203fd64": {
       "author": "tangosdev",
-      "name": "Wireless_SetEntry"
+      "name": "func_0203fd64"
     },
     "arm9:0x0203fdac": {
       "author": "tangosdev",
@@ -6979,7 +6979,7 @@
     },
     "arm9:0x02040634": {
       "author": "tangosdev",
-      "name": "Wireless_OnSetEntry"
+      "name": "func_02040634"
     },
     "arm9:0x02040638": {
       "author": "tangosdev",

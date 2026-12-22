@@ -13216,7 +13216,6 @@ arm9	0x0203fc74	func_0203fc74	Wireless_PowerOff	coined (behavioural): WM_PowerOf
 arm9	0x0203fcb0	func_0203fcb0	Wireless_PowerOn	coined (behavioural): WM_PowerOn with Wireless_OnPowerOn as the callback; a refusal sets the wireless status to 1 and returns 0
 arm9	0x0203fcec	func_0203fcec	Wireless_Disable	coined (behavioural): WM_Disable with Wireless_OnDisable as the callback; a refusal sets the wireless status to 1 and returns 0
 arm9	0x0203fd28	func_0203fd28	Wireless_Enable	coined (behavioural): WM_Enable with Wireless_OnEnable as the callback; a refusal sets the wireless status to 1 and returns 0
-arm9	0x0203fd64	func_0203fd64	Wireless_SetEntry	coined (behavioural): opens or closes the parent to new children (WM command 0x23 with data_020a0f2c, MP parent only) with Wireless_OnSetEntry as the callback; func_0203ea5c closes it when every child slot is taken, which is what WM_SetEntry does in later SDKs
 arm9	0x0203fdac	func_0203fdac	Wireless_OnStartMP	coined (behavioural): the WM_StartMP callback: on MP_START starts data sharing and copies the target mode into the wireless status (then WFS_Start); tolerated MP errors pass, others clear the mode and reset
 arm9	0x0203fec4	func_0203fec4	Wireless_OnStartConnect	coined (behavioural): the WM_StartConnect callback: on CONNECTED keeps the AID and starts MP, on DISCONNECTED clears the target mode; errors clear it and reset
 arm9	0x02040014	func_02040014	Wireless_OnStartParent	coined (behavioural): the WM_StartParent callback: PARENT_START starts MP; CONNECTED admits only a child whose MAC address is in the allowed list (IsMacAddressEqual), else WM_Disconnect
@@ -13227,7 +13226,6 @@ arm9	0x02040388	func_02040388	Wireless_OnPowerOff	coined (behavioural): the WM_P
 arm9	0x02040408	func_02040408	Wireless_OnPowerOn	coined (behavioural): the WM_PowerOn callback: for target mode 0 powers off again; for 3 installs the indication callback and sets the parent up, for 4 installs it and connects
 arm9	0x02040504	func_02040504	Wireless_OnDisable	coined (behavioural): the WM_Disable callback: the status drops to 0 (idle) and a pending target mode 3/4 starts again as parent/child
 arm9	0x020405b4	func_020405b4	Wireless_OnEnable	coined (behavioural): the WM_Enable callback: for target mode 0 disables again, for 3/4 powers on
-arm9	0x02040634	func_02040634	Wireless_OnSetEntry	coined (behavioural): the empty callback Wireless_SetEntry hands WM command 0x23
 arm9	0x02040638	func_02040638	Wireless_InitParentParam	coined (behavioural): copies the WMParentParam template data_020a1064 into the live parameters and gives them the next tgid
 arm9	0x0204068c	func_0204068c	Wireless_GetSharedData	coined (behavioural): WM_GetSharedDataAddress on the link's sharing info and received set for an AID; func_0203ea5c unpacks each player's packet through it
 arm9	0x020406b4	func_020406b4	Wireless_StepDataSharing	coined (behavioural): WM_StepDataSharing on the link's sharing info; on success stores the receivedBitmap and returns 1
