@@ -93,7 +93,8 @@ Vector3 data_ov062_0211df10[2] = {
 HolheiState sHolheiTurnHomeState = {&daHolhei_c::St_TurnHome_Init, &daHolhei_c::St_TurnHome_Main};
 HolheiState sHolheiWalkState = {&daHolhei_c::St_Walk_Init, &daHolhei_c::St_Walk_Main};
 HolheiState sHolheiWallTurnState = {&daHolhei_c::St_WallTurn_Init, &daHolhei_c::St_WallTurn_Main};
-HolheiState sHolheiSlopeTurnState = {&daHolhei_c::St_SlopeTurn_Init, &daHolhei_c::St_SlopeTurn_Main};
+HolheiState sHolheiSlopeTurnState = {&daHolhei_c::St_SlopeTurn_Init,
+                                     &daHolhei_c::St_SlopeTurn_Main};
 HolheiState sHolheiChargeState = {&daHolhei_c::St_Charge_Init, &daHolhei_c::St_Charge_Main};
 HolheiState sHolheiGrabbedState = {&daHolhei_c::St_Grabbed_Init, &daHolhei_c::St_Grabbed_Main};
 HolheiState sHolheiThrownState = {&daHolhei_c::St_Thrown_Init, &daHolhei_c::St_Thrown_Main};

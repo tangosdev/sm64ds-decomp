@@ -74,7 +74,6 @@ extern AnimFile gButterflyFlyAnimationFile;
 extern ModelFile data_ov100_02148668;
 extern ModelFile gButterflyModelFile;
 extern ButterflyState sBtflyStateTable[];
-
 }
 s16 Vec3_VertAngle(const Vector3 *v1, const Vector3 *v0);
 
@@ -500,12 +499,6 @@ ModelFile gButterflyModelFile(ASSET_BUTTERFLY_BMD);
 AnimFile gButterflyFlyAnimationFile(ASSET_BUTTERFLY_FLY_BCA);
 
 ButterflyState sBtflyStateTable[8] = {
-    &daBtfly_c::State0,
-    &daBtfly_c::State1,
-    &daBtfly_c::State2,
-    &daBtfly_c::State3,
-    &daBtfly_c::State4,
-    &daBtfly_c::State5,
-    &daBtfly_c::State6,
-    &daBtfly_c::State7,
+    &daBtfly_c::State0, &daBtfly_c::State1, &daBtfly_c::State2, &daBtfly_c::State3,
+    &daBtfly_c::State4, &daBtfly_c::State5, &daBtfly_c::State6, &daBtfly_c::State7,
 };
