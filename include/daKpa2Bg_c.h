@@ -42,11 +42,11 @@
  *
  * Two sub-objects of its own, on top of dBgActor_c's two:
  *
- *     dBgActor_c            0x000 + 0x324 = 0x324   -> mModel2
- *     dExtSimpleModel_c               0x324 + 0x050 = 0x374   -> mMovingMeshCollider2
+ *     dBgActor_c            0x000 + 0x324 = 0x324   -> mStageModel
+ *     dExtSimpleModel_c               0x324 + 0x050 = 0x374   -> mStageMeshCollider
  *     dBgW_KcMbg  0x374 + 0x1c8 = 0x53c   -> padding, then mSoundHandle
  *
- * mMovingMeshCollider2 was a `u8` marker with 0x1f7 bytes of pad behind it; the pad
+ * mStageMeshCollider was a `u8` marker with 0x1f7 bytes of pad behind it; the pad
  * was the object.
  *
  * sizeof is 0x570, which is not inferred from the fields: daKpa2Bg_c_classInit
@@ -63,13 +63,13 @@
 
 struct daKpa2Bg_c : dBgActor_c {
     /* THIS CLASS'S OWN, not dBgActor_c's -- dBgActor_c ends at 0x31e. They are what
-       push mModel2 from 0x320 to 0x324, and the first two sit in the base's
+       push mStageModel from 0x320 to 0x324, and the first two sit in the base's
        tail padding. */
     s16 mAngleXSpeed;                /* 0x31e -- Behavior adds it to mAngle.x every frame */
     s16 mAngleYSpeed;                /* 0x320 -- ... to mAngle.y */
     s16 mAngleZSpeed;                /* 0x322 -- ... to mAngle.z */
-    dExtSimpleModel_c mModel2;       /* 0x324 */
-    dBgW_KcMbg mMovingMeshCollider2; /* 0x374 */
+    dExtSimpleModel_c mStageModel;   /* 0x324 -- kb2_stage.bmd */
+    dBgW_KcMbg mStageMeshCollider;   /* 0x374 -- kb2_stage.kcl */
     u8 pad_53c[0x30];
     s32 mSoundHandle; /* 0x56c -- the handle Sound_PlayIfNotActive returns; InitResources zeroes it */
 

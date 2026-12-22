@@ -53,11 +53,13 @@ struct daCoin_c : dActor_c {
     /* dExtCommonModel_c member, named by the class's own destructor calling
        dExtCommonModel_c's D1 at +0x0d8 -- a relocation the ROM build
        checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */
-    dExtCommonModel_c mCommonModel1;            /* 0x0d8 */
+    dExtCommonModel_c
+        mPoly32Model; /* 0x0d8 -- sCoinPoly32ModelFiles[type]; Render draws it unless mFlags & 0x10 */
     /* dExtCommonModel_c member, named by the class's own destructor calling
        dExtCommonModel_c's D1 at +0x114 -- a relocation the ROM build
        checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */
-    dExtCommonModel_c mCommonModel2;            /* 0x114 */
+    dExtCommonModel_c
+        mPoly4Model; /* 0x114 -- sCoinPoly4ModelFiles[type]; drawn instead when mFlags & 0x10 */
     /* dExtShadowModel_c member, named by the class's own destructor calling
        dExtShadowModel_c's D1 at +0x150 -- a relocation the ROM build
        checks. Was a u8 marker. [daCoin_c::~daCoin_c, src/game/actors/d_a_coin.cpp] */

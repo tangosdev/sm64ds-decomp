@@ -13,15 +13,24 @@ struct B3c {
 /* One bone's BCA_BoneTrack (BCA_File.h): nine {shift, animated, index}
    channels, scale then rotation then translation. */
 typedef struct {
-    u8 scaleXShift, scaleXAnimated; u16 scaleXIndex;    /* 0x00 */
-    u8 scaleYShift, scaleYAnimated; u16 scaleYIndex;    /* 0x04 */
-    u8 scaleZShift, scaleZAnimated; u16 scaleZIndex;    /* 0x08 */
-    u8 rotXShift, rotXAnimated; u16 rotXIndex;          /* 0x0c */
-    u8 rotYShift, rotYAnimated; u16 rotYIndex;          /* 0x10 */
-    u8 rotZShift, rotZAnimated; u16 rotZIndex;          /* 0x14 */
-    u8 transXShift, transXAnimated; u16 transXIndex;    /* 0x18 */
-    u8 transYShift, transYAnimated; u16 transYIndex;    /* 0x1c */
-    u8 transZShift, transZAnimated; u16 transZIndex;    /* 0x20 */
+    u8 scaleXShift, scaleXAnimated;
+    u16 scaleXIndex; /* 0x00 */
+    u8 scaleYShift, scaleYAnimated;
+    u16 scaleYIndex; /* 0x04 */
+    u8 scaleZShift, scaleZAnimated;
+    u16 scaleZIndex; /* 0x08 */
+    u8 rotXShift, rotXAnimated;
+    u16 rotXIndex; /* 0x0c */
+    u8 rotYShift, rotYAnimated;
+    u16 rotYIndex; /* 0x10 */
+    u8 rotZShift, rotZAnimated;
+    u16 rotZIndex; /* 0x14 */
+    u8 transXShift, transXAnimated;
+    u16 transXIndex; /* 0x18 */
+    u8 transYShift, transYAnimated;
+    u16 transYIndex; /* 0x1c */
+    u8 transZShift, transZAnimated;
+    u16 transZIndex; /* 0x20 */
 } Src;
 
 /* The runtime bone it writes (ModelBone, dExtModel_c.h). */
@@ -36,11 +45,11 @@ typedef struct {
 /* The animation file (BCA_File, BCA_File.h). */
 typedef struct {
     u8 pad0, pad1;
-    u16 numFrames;            /* 0x02 */
+    u16 numFrames; /* 0x02 */
     u32 pad4;
-    int *scaleValues;         /* 0x08 */
-    short *rotationValues;    /* 0x0c */
-    int *translationValues;   /* 0x10 */
+    int *scaleValues;       /* 0x08 */
+    short *rotationValues;  /* 0x0c */
+    int *translationValues; /* 0x10 */
 } Ctx;
 
 extern B3 data_02099f80;
@@ -145,12 +154,15 @@ void func_0204547c(Ctx *ctx, Src *s, int a2, Dst *d) {
                                   ctx->scaleValues + s->scaleZIndex);
     }
 
-    d->rotX = func_020456a0(v, a2, s->rotXShift, s->rotXAnimated,
-                            ctx->rotationValues + s->rotXIndex) << 4;
-    d->rotY = func_020456a0(v, a2, s->rotYShift, s->rotYAnimated,
-                            ctx->rotationValues + s->rotYIndex) << 4;
-    d->rotZ = func_020456a0(v, a2, s->rotZShift, s->rotZAnimated,
-                            ctx->rotationValues + s->rotZIndex) << 4;
+    d->rotX =
+        func_020456a0(v, a2, s->rotXShift, s->rotXAnimated, ctx->rotationValues + s->rotXIndex)
+        << 4;
+    d->rotY =
+        func_020456a0(v, a2, s->rotYShift, s->rotYAnimated, ctx->rotationValues + s->rotYIndex)
+        << 4;
+    d->rotZ =
+        func_020456a0(v, a2, s->rotZShift, s->rotZAnimated, ctx->rotationValues + s->rotZIndex)
+        << 4;
 
     d->transX = func_020457f0(v, a2, s->transXShift, s->transXAnimated,
                               ctx->translationValues + s->transXIndex);

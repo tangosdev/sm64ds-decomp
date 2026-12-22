@@ -69,7 +69,7 @@ struct daOwl_c : dEnemyBase_c {
     Vector3 mAnchor;                  /* 0x3d8 -- hover anchor, returned to after a carry */
     u8  mOpacity;                     /* 0x3e4 -- 0..0x1f, passed to ApplyOpacity */
     u8  pad_3e5[3];
-    s32 unk_3e8;                      /* 0x3e8 -- per-state scratch, see d_a_owl.cpp */
+    s32 mStateScratch;                /* 0x3e8 -- per-state scratch, see d_a_owl.cpp */
     s16 mWanderAngleY;                /* 0x3ec -- heading the hover state steers to */
     u8  pad_3ee[2];
     fx32 mAnimSpeed;                  /* 0x3f0 -- copied into mAnmModel.speed */

@@ -48,7 +48,7 @@ void daKpa2Bg_c::UpdateClsnMatrix() {
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mAngle.z);
     mClsnMat = gScratchMtx;
-    mMovingMeshCollider2.Transform(mClsnMat, mAngle.y);
+    mStageMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
 /* Rebuilds the model matrix the same way from the position shifted down by 3
@@ -59,12 +59,12 @@ void daKpa2Bg_c::UpdateModelMatrix() {
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mAngle.z);
-    mModel2.mat4x3 = gScratchMtx;
+    mStageModel.mat4x3 = gScratchMtx;
 }
 
 s32 daKpa2Bg_c::CleanupResources() {
-    if (mMovingMeshCollider2.IsEnabled()) {
-        mMovingMeshCollider2.Disable();
+    if (mStageMeshCollider.IsEnabled()) {
+        mStageMeshCollider.Disable();
     }
     daKpa2Bg_c_ModelFile.Release();
     daKpa2Bg_c_ClsnFile.Release();
@@ -72,7 +72,7 @@ s32 daKpa2Bg_c::CleanupResources() {
 }
 
 s32 daKpa2Bg_c::Render() {
-    mModel2.Render(0);
+    mStageModel.Render(0);
     return 1;
 }
 
@@ -87,12 +87,12 @@ s32 daKpa2Bg_c::Behavior() {
 }
 
 int daKpa2Bg_c::InitResources() {
-    mModel2.SetFile(dExtSimpleModel_c::LoadFile(daKpa2Bg_c_ModelFile), 1, -1);
+    mStageModel.SetFile(dExtSimpleModel_c::LoadFile(daKpa2Bg_c_ModelFile), 1, -1);
     UpdateClsnMatrix();
-    mMovingMeshCollider2.SetFile(dBgW_Kc::LoadFile(daKpa2Bg_c_ClsnFile), mClsnMat, 0x1000, mAngle.y,
-                                 *(&data_ov046_021115bc));
-    mMovingMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mMovingMeshCollider2.Enable(this);
+    mStageMeshCollider.SetFile(dBgW_Kc::LoadFile(daKpa2Bg_c_ClsnFile), mClsnMat, 0x1000, mAngle.y,
+                               *(&data_ov046_021115bc));
+    mStageMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
+    mStageMeshCollider.Enable(this);
     mAngleXSpeed = 0;
     mAngleYSpeed = 0;
     mAngleZSpeed = 0;

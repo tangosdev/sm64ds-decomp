@@ -25,10 +25,10 @@ struct daObj_Mip_Key_c : dEnemyBase_c {
     dExtShadowModel_c mShadowModel; /* 0x160 */
     MipKeyState *mState;            /* 0x188 */
     daPly_c *mPlayer;               /* 0x18c */
-    s32 unk_190;                    /* 0x190 */
+    s32 mSpawnerID;                 /* 0x190 -- uniqueID of the daMip_c that spawned it */
     s32 mTalkState;                 /* 0x194 */
     s32 mWaitForTalk;               /* 0x198 */
-    s32 unk_19c;                    /* 0x19c */
+    s32 mRabbitId;                  /* 0x19c -- param1 & 0xff: daMip_c::mRabbitId, or 0x4d */
 
     /* --- vtable --- */
     virtual ~daObj_Mip_Key_c();

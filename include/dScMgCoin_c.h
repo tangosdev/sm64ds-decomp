@@ -51,7 +51,6 @@ struct dScMgCoin_Sparkle {
 };
 typedef char dScMgCoin_Sparkle_size_must_be_0x18[sizeof(dScMgCoin_Sparkle) == 0x18 ? 1 : -1];
 
-/* The number that pops up over a coin that has just settled. */
 /* One of the 40 blocks that hop down the stages (Block_StateHopDown).
    State 1 waits out delay (Block_StateWaiting), 2 has passed its own row,
    4 has landed and scored (Block_StateFallIn). */
@@ -76,13 +75,14 @@ struct dScMgCoin_Block {
 };
 typedef char dScMgCoin_Block_size_must_be_0x1c[sizeof(dScMgCoin_Block) == 0x1c ? 1 : -1];
 
+/* The number that pops up over a coin that has just settled. */
 struct dScMgCoin_Popup {
     s32 x;       /* 0x00 */
     s32 y;       /* 0x04 */
     u16 timer;   /* 0x08 */
     u16 value;   /* 0x0a */
     u8 live;     /* 0x0c */
-    u8 flag;     /* 0x0d */
+    u8 visible;  /* 0x0d */
     u8 pad0e[2]; /* 0x0e */
 };
 typedef char dScMgCoin_Popup_size_must_be_0x10[sizeof(dScMgCoin_Popup) == 0x10 ? 1 : -1];
