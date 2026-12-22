@@ -62,10 +62,10 @@
  * a90 is written full on reset and b60 is cleared; neither has a matched
  * reader. func_ov002_020e3e00 reads b6c and b64. */
 int data_ov055_02111a90 = kFadeFull;
-extern int data_ov055_02111b60;
-extern int data_ov055_02111b64;
-extern int data_ov055_02111b68;
-extern int data_ov055_02111b6c;
+int data_ov055_02111b60;
+int data_ov055_02111b64;
+int data_ov055_02111b68;
+int data_ov055_02111b6c;
 extern daLuigiState data_ov055_02111b70;
 
 /* Body model 0x8080, second model 0x807e, body anim 0x8029, texture

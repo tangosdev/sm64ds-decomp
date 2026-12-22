@@ -37,14 +37,15 @@
  * Notes:
  * - data_ov064_0211ba6c is the CLPS block, in overlay .data this TU does not
  *   own.
- * - g_profile_FL_UKI_KI, the FL_UKI_KI registry row that names this factory,
- *   is ov022 .data at 0x021141cc and lives outside this TU.
+ * - g_profile_FL_UKI_KI is the FL_UKI_KI registry row for this factory,
+ *   defined at the bottom of this file (ov022 0x021141cc).
  */
 
 #include "daObjFl_UkiKi_c.h"
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 #include "nitro/fx/fx_trig.h"
+#include "SpawnInfo.h"
 
 struct KCL_File;
 struct CLPS_Block;
@@ -109,3 +110,6 @@ s32 daObjFl_UkiKi_c::CleanupResources() {
     FloatingFloorLllBig_ClsnFile.Release();
     return 1;
 }
+
+extern "C" SpawnInfo<daObjFl_UkiKi_c> g_profile_FL_UKI_KI = {
+    daObjFl_UkiKi_c_classInit, 82, 290, 0x00000006, 0x00080000, 0x00200000, 0x02000000, 0};

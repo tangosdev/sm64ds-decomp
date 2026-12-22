@@ -40,7 +40,7 @@
     {
       "name": ".data.afterDoorPmf",
       "start": "0x02148448",
-      "end": "0x02148480",
+      "end": "0x02148538",
       "input_section": ".data"
     }
   ],
@@ -221,6 +221,32 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of the turn about state"
+    },
+    {
+      "symbol": "_ZTS8daFish_c",
+      "address": "0x02148480",
+      "size": "0xa",
+      "evidence": "type-name string 8daFish_c, strlen+1"
+    },
+    {
+      "symbol": "_ZTI8daFish_c",
+      "address": "0x0214848c",
+      "size": "0xc",
+      "evidence": "single-inheritance typeinfo"
+    },
+    {
+      "symbol": "g_profile_FISH",
+      "address": "0x02148498",
+      "size": "0x1c",
+      "evidence": "SpawnInfo for daFish_c"
+    },
+    {
+      "symbol": "_ZTV8daFish_c",
+      "address": "0x021484bc",
+      "size": "0x84",
+      "evidence": "compiler storage includes the two-word vtable preamble; the public address is eight bytes later",
+      "emitted_storage_address": "0x021484b4",
+      "address_point_bias": "0x8"
     }
   ],
   "bss": [
@@ -359,21 +385,15 @@
         "_ZTI7dBase_c",
         "_ZTS7dBase_c",
         "_ZTI8dActor_c",
-        "_ZTS8dActor_c",
-        "_ZTI8daFish_c",
-        "_ZTS8daFish_c",
-        "_ZTV8daFish_c"
+        "_ZTS8dActor_c"
       ],
       "dataExternalized": [
         "_ZTI7dBase_c",
         "_ZTI7fBase_c",
         "_ZTI8dActor_c",
-        "_ZTI8daFish_c",
         "_ZTS7dBase_c",
         "_ZTS7fBase_c",
-        "_ZTS8dActor_c",
-        "_ZTS8daFish_c",
-        "_ZTV8daFish_c"
+        "_ZTS8dActor_c"
       ]
     },
     "criteria": {
@@ -440,14 +460,14 @@
         {
           "section": ".data.afterDoorPmf",
           "start": "0x02148448",
-          "end": "0x02148480",
+          "end": "0x02148538",
           "differingBytes": 0,
           "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 42
+          "LICENSED": 46
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -458,19 +478,19 @@
           {
             "section": ".init",
             "original": [
-              84
+              86
             ],
             "desired": [
-              84
+              86
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              82
+              84
             ],
             "desired": [
-              82
+              84
             ]
           },
           {
@@ -478,7 +498,7 @@
             "original": [
               7,
               12,
-              17,
+              15,
               20,
               21,
               26,
@@ -488,13 +508,13 @@
               40,
               41,
               44,
-              47
+              49
             ],
             "desired": [
               20,
               7,
               21,
-              17,
+              15,
               26,
               12,
               33,
@@ -503,18 +523,18 @@
               40,
               41,
               44,
-              47
+              49
             ]
           },
           {
             "section": ".rodata",
             "original": [
-              31,
+              38,
               45
             ],
             "desired": [
               45,
-              31
+              38
             ]
           },
           {
@@ -523,19 +543,27 @@
               5,
               8,
               10,
-              15,
+              16,
               18,
               22,
-              24
+              24,
+              30,
+              31,
+              47,
+              50
             ],
             "desired": [
-              15,
+              5,
               8,
               10,
-              5,
+              16,
               18,
               22,
-              24
+              24,
+              30,
+              31,
+              47,
+              50
             ]
           }
         ],
@@ -546,7 +574,7 @@
               "original": [
                 7,
                 12,
-                17,
+                15,
                 20,
                 21,
                 26,
@@ -556,13 +584,13 @@
                 40,
                 41,
                 44,
-                47
+                49
               ],
               "desired": [
                 20,
                 7,
                 21,
-                17,
+                15,
                 26,
                 12,
                 33,
@@ -571,12 +599,12 @@
                 40,
                 41,
                 44,
-                47
+                49
               ],
               "slots": [
                 7,
                 12,
-                17,
+                15,
                 20,
                 21,
                 26,
@@ -586,58 +614,28 @@
                 40,
                 41,
                 44,
-                47
+                49
               ]
             },
             {
               "section": ".rodata",
               "original": [
-                31,
+                38,
                 45
               ],
               "desired": [
                 45,
-                31
+                38
               ],
               "slots": [
-                31,
+                38,
                 45
-              ]
-            },
-            {
-              "section": ".data.afterDoorPmf",
-              "original": [
-                5,
-                8,
-                10,
-                15,
-                18,
-                22,
-                24
-              ],
-              "desired": [
-                15,
-                8,
-                10,
-                5,
-                18,
-                22,
-                24
-              ],
-              "slots": [
-                5,
-                8,
-                10,
-                15,
-                18,
-                22,
-                24
               ]
             }
           ],
-          "symbolIndices": 22,
+          "symbolIndices": 15,
           "sectionLinks": 0,
-          "sectionInfos": 9,
+          "sectionInfos": 2,
           "error": null
         },
         "errors": null
@@ -704,27 +702,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x0208e384",
       "reason": "Vague-linkage type-name string for the inherited base dActor_c, re-emitted by every TU that names the derived class's RTTI. The cartridge's own copy lives at arm9:0x0208e384, outside every range this entry claims, so dsd delinks it from the image whatever this object does; rombuild proves this copy's relocation-resolved words against those cartridge bytes before isolation discards them."
-    },
-    {
-      "symbol": "_ZTI8daFish_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov100",
-      "canonical_address": "0x0214848c",
-      "reason": "This class's own typeinfo record, vague-linkage and re-emitted by every TU that names its RTTI. The cartridge's own copy lives at ov100:0x0214848c -- inside this module's .data but OUTSIDE the 0x0214620c..0x02146d7c .text run this entry claims -- so dsd delinks it from the image whatever this object does. MEASURED in extracted/overlays/overlay_0100.bin: the three words there are 0x0209a764 (__si_class_type_info's vtable+8), 0x02148480 (its _ZTS) and 0x0208e390 (_ZTI8dActor_c), so the cartridge itself states the direct base is dActor_c, exactly as the header declares."
-    },
-    {
-      "symbol": "_ZTS8daFish_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov100",
-      "canonical_address": "0x02148480",
-      "reason": "This class's own type-name string. The cartridge's own copy lives at ov100:0x02148480, outside the .text run this entry claims. MEASURED: the bytes there are the NUL-terminated '8daFish_c' -- the ROM's own spelling of this class's name. This is where the promotion's class name comes from; the tree's Fish was coined and has no cartridge attestation."
-    },
-    {
-      "symbol": "_ZTV8daFish_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov100",
-      "canonical_address": "0x021484bc",
-      "reason": "This class's own vtable, emitted here because InitResources -- the first non-inline virtual declared in the class body, the destructor above it being inline -- makes this TU the class's key-function TU. The cartridge's own copy lives outside the .text run this entry claims. MEASURED in extracted/overlays/overlay_0100.bin: 0x021484bc IS the address point -- 0x021484b4 is the offset-to-top word 0 and 0x021484b8 is 0x0214848c (&_ZTI8daFish_c). Slots 0, 3, 6, 9 and 12 hold 0x02146c68, 0x02146a98, 0x02146b38, 0x02146b04 and 0x02146b00 (InitResources, CleanupResources, Behavior, Render, OnPendingDestroy); slots 16 and 17 hold 0x0214620c / 0x0214623c (D1 then D0); every other slot is dActor_c's inherited word, and the table ends after 31 slots at 0x02148538 where _ZTI15daObjPathLift_c begins."
     }
   ],
   "init": [
@@ -1384,6 +1361,366 @@
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021463b0"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x0214848c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148490",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS8daFish_c",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02148480"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148494",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8dActor_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0208e390"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148498",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_Z18daFish_c_classInitv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146d38"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484b8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI8daFish_c",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x0214848c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484bc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c13InitResourcesEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146c68"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484c0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19BeforeInitResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011268"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484c4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c18AfterInitResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011244"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484c8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c16CleanupResourcesEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146a98"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c22BeforeCleanupResourcesEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011220"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c21AfterCleanupResourcesEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02011214"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c8BehaviorEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146b38"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484d8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c14BeforeBehaviorEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fd4"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484dc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13AfterBehaviorEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010fc8"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484e0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c6RenderEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146b04"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484e4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c12BeforeRenderEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f78"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484e8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11AfterRenderEj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010f6c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484ec",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_c16OnPendingDestroyEv",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x02146b00"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484f0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual34Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204357c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484f4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c9Virtual38Ejj",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0204349c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484f8",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN7fBase_c13OnHeapCreatedEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02043494"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x021484fc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_cD1Ev",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x0214620c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148500",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8daFish_cD0Ev",
+      "addend": 0,
+      "target_module": "ov100",
+      "target_address": "0x0214623c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148504",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnYoshiTryEatEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010160"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148508",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c13OnTurnIntoEggER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010154"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x0214850c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c9Virtual50Ev",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201014c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148510",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnGroundPoundedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010148"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148514",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked1ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010144"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148518",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c11OnAttacked2ERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010140"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x0214851c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnKickedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201013c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148520",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c8OnPushedERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010138"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148524",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c24OnHitByCannonBlastedCharERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010134"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148528",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c15OnHitByMegaCharER7daPly_c",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010130"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x0214852c",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c19OnHitFromUnderneathERS_",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x0201012c"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148530",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c16OnAimedAtWithEggEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x02010124"
+    },
+    {
+      "section": ".data.afterDoorPmf",
+      "source": "0x02148534",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZN8dActor_c25OnAimedAtWithEggReturnVecEv",
+      "addend": 0,
+      "target_module": "arm9",
+      "target_address": "0x020100dc"
     }
   ],
   "rodata": [

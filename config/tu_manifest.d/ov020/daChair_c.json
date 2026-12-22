@@ -30,7 +30,7 @@
     },
     {
       "name": ".data",
-      "start": "0x021149e4",
+      "start": "0x021149d8",
       "end": "0x02114aa0"
     },
     {
@@ -158,6 +158,12 @@
     }
   ],
   "data": [
+    {
+      "symbol": "_ZTS9daChair_c",
+      "address": "0x021149d8",
+      "size": "0xb",
+      "evidence": "type-name string 9daChair_c, strlen+1"
+    },
     {
       "symbol": "_ZTI9daChair_c",
       "address": "0x021149e4",
@@ -722,8 +728,7 @@
         "_ZTI7dBase_c",
         "_ZTS7dBase_c",
         "_ZTI8dActor_c",
-        "_ZTS8dActor_c",
-        "_ZTS9daChair_c"
+        "_ZTS8dActor_c"
       ],
       "dataExternalized": [
         "_ZTI7dBase_c",
@@ -731,8 +736,7 @@
         "_ZTI8dActor_c",
         "_ZTS7dBase_c",
         "_ZTS7fBase_c",
-        "_ZTS8dActor_c",
-        "_ZTS9daChair_c"
+        "_ZTS8dActor_c"
       ]
     },
     "linkcheck": {
@@ -745,7 +749,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -777,22 +781,22 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x021149d8",
+          "end": "0x02114aa0",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02114af0",
           "end": "0x02114b20",
           "comparison": "NOBITS -- symbol/module gates"
-        },
-        {
-          "section": ".data",
-          "start": "0x021149e4",
-          "end": "0x02114aa0",
-          "differingBytes": 0,
-          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 18
+          "LICENSED": 24
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -803,34 +807,84 @@
           {
             "section": ".init",
             "original": [
-              50
+              54
             ],
             "desired": [
-              50
+              54
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              48
+              52
             ],
             "desired": [
-              48
+              52
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              11,
+              12,
+              19,
+              20,
+              23
+            ],
+            "desired": [
+              11,
+              12,
+              20,
+              23,
+              19
             ]
           },
           {
             "section": ".bss",
             "original": [
               7,
-              16
+              18,
+              22
             ],
             "desired": [
               7,
-              16
+              18,
+              22
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data",
+              "original": [
+                11,
+                12,
+                19,
+                20,
+                23
+              ],
+              "desired": [
+                11,
+                12,
+                20,
+                23,
+                19
+              ],
+              "slots": [
+                11,
+                12,
+                19,
+                20,
+                23
+              ]
+            }
+          ],
+          "symbolIndices": 5,
+          "sectionLinks": 0,
+          "sectionInfos": 3,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,
@@ -895,13 +949,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x0208e384",
       "reason": "Vague-linkage type-name string for inherited dActor_c. Cartridge copy at arm9:0x0208e384."
-    },
-    {
-      "symbol": "_ZTS9daChair_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov020",
-      "canonical_address": "0x021149d8",
-      "reason": "This class's own type-name string -- the ROM bytes '9daChair_c\\0' at ov020:0x021149d8, which is why the coined HauntedChair spelling is gone. Outside the .text run; text-only isolation discards the copy."
     }
   ],
   "externalized_output": [],

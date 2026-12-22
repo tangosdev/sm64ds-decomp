@@ -10,7 +10,7 @@ src/game/actors/d_a_jgm.cpp:
     .rodata start:0x02127230 end:0x02127240
     .init start:0x02127240 end:0x0212749c
     .ctor start:0x021277cc end:0x021277d0
-    .data start:0x021277e0 end:0x02127830
+    .data start:0x021277e0 end:0x021278e8
     .bss start:0x02127b20 end:0x02127c14
 
 src/game/actors/d_a_tgz.cpp:

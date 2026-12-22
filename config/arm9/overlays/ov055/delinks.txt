@@ -13,4 +13,4 @@ src/game/actors/d_a_luigi.cpp:
     .init start:0x021118d4 end:0x02111910
     .ctor start:0x02111910 end:0x02111914
     .data start:0x02111a90 end:0x02111aa4
-    .bss start:0x02111b70 end:0x02111b80
+    .bss start:0x02111b60 end:0x02111b80

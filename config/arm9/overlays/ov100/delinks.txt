@@ -55,7 +55,7 @@ src/game/actors/d_a_fish.cpp:
     .init start:0x02147bc0 end:0x02147d7c
     .ctor start:0x02147dfc end:0x02147e00
     .rodata start:0x021473a4 end:0x021473bc
-    .data.afterDoorPmf start:0x02148448 end:0x02148480
+    .data.afterDoorPmf start:0x02148448 end:0x02148538
     .bss start:0x021489a4 end:0x02148a54
 
 src/game/actors/d_a_obj_path_lift.cpp:

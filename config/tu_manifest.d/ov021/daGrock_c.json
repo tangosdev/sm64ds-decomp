@@ -31,7 +31,7 @@
     },
     {
       "name": ".data",
-      "start": "0x02114818",
+      "start": "0x0211480c",
       "end": "0x021148c4"
     },
     {
@@ -152,6 +152,12 @@
     }
   ],
   "data": [
+    {
+      "symbol": "_ZTS9daGrock_c",
+      "address": "0x0211480c",
+      "size": "0xb",
+      "evidence": "type-name string 9daGrock_c, strlen+1"
+    },
     {
       "symbol": "_ZTI9daGrock_c",
       "address": "0x02114818",
@@ -638,7 +644,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7fBase_c18MarkForDestructionEv' differs between the legacy file that used to hold func_ov021_021123b0 and the one that held _ZN9daGrock_c8BehaviorEv; kept the first, the other is commented out for review Not a real conflict: the two spellings differed only in the parameter name.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c14TriplePoofDustEv' differs between the legacy file that used to hold func_ov021_021123b0 and the one that held _ZN9daGrock_c8BehaviorEv; kept the first, the other is commented out for review Not a real conflict: the two spellings differed only in the parameter name.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('struct', 'Vec3') differs between the legacy file that used to hold func_ov021_02112544 and the one that held _ZN9daGrock_c13InitResourcesEv; kept the first, the other is commented out for review Both are kept, by scope: func_ov021_02112544 needs the file-scope Vec3 with an empty constructor and destructor, and InitResources declares its own POD Vec3 inside the function (see the comment above the file-scope struct).",
-    "The file-scope handle data_ov021_02114a50 (model, file 1492) is defined in this TU; mwcc emits __sinit_d_a_grock.cpp, the ctor word, and the anonymous registration node @887. Class RTTI and vtable stay externalized; the claim stops at _ZTI9daGrock_c. The handwritten src/__sinit_ov021_02113688.c is retired.",
+    "The file-scope handle data_ov021_02114a50 (model, file 1492) is defined in this TU; mwcc emits __sinit_d_a_grock.cpp, the ctor word, and the anonymous registration node @887. The type name is claimed with the typeinfo; the vtable is already in this .data range. The handwritten src/__sinit_ov021_02113688.c is retired.",
     "Collision property member calls replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (31 sections, 152 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],
   "verification": {
@@ -681,7 +687,6 @@
         50
       ],
       "data": [
-        "_ZTS9daGrock_c",
         "_ZTI12dEnemyBase_c",
         "_ZTS12dEnemyBase_c",
         "_ZTS8dActor_c",
@@ -699,8 +704,7 @@
         "_ZTS12dEnemyBase_c",
         "_ZTS7dBase_c",
         "_ZTS7fBase_c",
-        "_ZTS8dActor_c",
-        "_ZTS9daGrock_c"
+        "_ZTS8dActor_c"
       ],
       "canonicalDuplicates": []
     },
@@ -725,7 +729,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -757,22 +761,22 @@
           "firstDiff": null
         },
         {
+          "section": ".data",
+          "start": "0x0211480c",
+          "end": "0x021148c4",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".bss",
           "start": "0x02114a50",
           "end": "0x02114a64",
           "comparison": "NOBITS -- symbol/module gates"
-        },
-        {
-          "section": ".data",
-          "start": "0x02114818",
-          "end": "0x021148c4",
-          "differingBytes": 0,
-          "firstDiff": null
         }
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 17
+          "LICENSED": 21
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -783,54 +787,90 @@
           {
             "section": ".init",
             "original": [
-              54
+              55
             ],
             "desired": [
-              54
+              55
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              52
+              53
             ],
             "desired": [
-              52
+              53
+            ]
+          },
+          {
+            "section": ".data",
+            "original": [
+              34,
+              36,
+              38,
+              39
+            ],
+            "desired": [
+              38,
+              39,
+              34,
+              36
             ]
           },
           {
             "section": ".bss",
             "original": [
-              33,
-              34
+              32,
+              33
             ],
             "desired": [
-              34,
-              33
+              33,
+              32
             ]
           }
         ],
         "objisolate": {
           "reordered": [
             {
-              "section": ".bss",
+              "section": ".data",
               "original": [
-                33,
-                34
+                34,
+                36,
+                38,
+                39
               ],
               "desired": [
+                38,
+                39,
                 34,
-                33
+                36
               ],
               "slots": [
+                34,
+                36,
+                38,
+                39
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
+                32,
+                33
+              ],
+              "desired": [
                 33,
-                34
+                32
+              ],
+              "slots": [
+                32,
+                33
               ]
             }
           ],
-          "symbolIndices": 2,
+          "symbolIndices": 6,
           "sectionLinks": 0,
-          "sectionInfos": 0,
+          "sectionInfos": 3,
           "error": null
         },
         "errors": null
@@ -860,13 +900,6 @@
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
       "reason": "include/types.h gives Vector3 an empty inline destructor, so this TU re-emits it with vague linkage. The cartridge keeps one copy at arm9 0x020072c0; this is that duplicate, not a second home."
-    },
-    {
-      "symbol": "_ZTS9daGrock_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov021",
-      "canonical_address": "0x0211480c",
-      "reason": "Text-only TU: externalize to canonical public address 0x0211480c."
     },
     {
       "symbol": "_ZTI12dEnemyBase_c",
