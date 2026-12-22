@@ -12,7 +12,7 @@
 
 extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
 extern "C" void func_ov007_020b5f64(Ov007ItemView *view);
-extern "C" int func_ov007_020c8f98(struct Ov007Tween *tw);
+extern "C" int Tween_Update(struct Ov007Tween *tw);
 
 /* One frame of a menu item's look. Kind 0 items wiggle: rotZ follows a
  * sine at 72 degrees per frame, decaying over wiggleFrames, 4 degrees deep
@@ -138,5 +138,5 @@ void func_ov007_020b5bf0(Ov007ItemView *view) {
     if ((u32)(u16)(item->id + 0xfff2) <= 2u) {
         func_ov007_020b5f64(view);
     }
-    func_ov007_020c8f98(view->slideTween);
+    Tween_Update(view->slideTween);
 }

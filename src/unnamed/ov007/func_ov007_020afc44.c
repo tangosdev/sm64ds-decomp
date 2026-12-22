@@ -4,7 +4,7 @@
 #include "Ov007Settings.h"
 #include "Ov007LayerSlot.h"
 
-extern int func_ov007_020c8f98(void *p);
+extern int Tween_Update(void *p);
 extern void func_ov007_020c1d78(int i);
 extern void func_ov007_020b0244(void);
 extern void func_ov007_020b7d94(int kind);
@@ -26,8 +26,8 @@ void func_ov007_020afc44(void) {
     int ticks = menu->stateTicks;
     Ov007Tween *tween0 = gMenuWork->tweens[0];
     Ov007Tween *tween1 = gMenuWork->tweens[1];
-    int arrived0 = func_ov007_020c8f98(tween0);
-    int arrived1 = func_ov007_020c8f98(tween1);
+    int arrived0 = Tween_Update(tween0);
+    int arrived1 = Tween_Update(tween1);
     int scrollLayers = (arrived0 == 0);
     int scrollBoard = (arrived1 == 0);
     int st = menu->currentState;

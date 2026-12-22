@@ -5,7 +5,7 @@
 
 extern void MessageWindow_Update(void);
 extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
-extern void func_ov007_020c934c(Ov007MenuState *state, int initialState);
+extern void MenuState_Init(Ov007MenuState *state, int initialState);
 extern void func_ov007_020b066c(void);
 extern "C" void func_ov007_020af0e4(void);
 extern "C" void func_ov007_020af1f4(void);
@@ -39,7 +39,7 @@ void func_ov007_020aed98(void)
     func_ov007_020c92d0(r6);
 
     if (r6->stateTicks == 0) {
-        func_ov007_020c934c(r5, 0);
+        MenuState_Init(r5, 0);
         switch (r6->currentState) {
         case 0: func_ov007_020b066c(); break;
         case 2: func_ov007_020af0e4(); break;

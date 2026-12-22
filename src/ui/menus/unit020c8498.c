@@ -3,7 +3,7 @@
  * The title menu's screen-transition engine. A transition record is created
  * empty, configured by its callers, started forwards or backwards, advanced
  * one frame at a time, and finally freed; the unnamed helpers are its start,
- * stop, clear and per-effect appliers. func_ov007_020c8de0 begins the vector
+ * stop, clear and per-effect appliers. VecTween_Update begins the vector
  * tween unit and is the end edge.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -17,16 +17,16 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/hw/registers.h"
 
-void func_ov007_020c86c4(Ov007Transition *tr);
-void func_ov007_020c897c(Ov007Transition *tr);
-void func_ov007_020c8970(Ov007Transition *tr);
-void func_ov007_020c8ac0(Ov007Transition *tr);
-void func_ov007_020c8b34(Ov007Transition *tr, int t);
-void func_ov007_020c8bc8(Ov007Transition *tr, int t);
-void func_ov007_020c8c88(Ov007Transition *tr, int t);
+void Transition_Begin(Ov007Transition *tr);
+void Transition_Stop(Ov007Transition *tr);
+void Transition_Finish(Ov007Transition *tr);
+void Transition_Init(Ov007Transition *tr);
+void Transition_ApplyBrightness(Ov007Transition *tr, int t);
+void Transition_ApplyAlpha(Ov007Transition *tr, int t);
+void Transition_ApplyMosaic(Ov007Transition *tr, int t);
 
-// @symbol func_ov007_020c8c88
-void func_ov007_020c8c88(Ov007Transition *tr, int t) {
+// @symbol Transition_ApplyMosaic
+void Transition_ApplyMosaic(Ov007Transition *tr, int t) {
     unsigned char from = tr->fx.mosaic.from;
     unsigned char to = tr->fx.mosaic.to;
     int loFrom = from & 15;
@@ -70,8 +70,8 @@ void func_ov007_020c8c88(Ov007Transition *tr, int t) {
         REG_DB_MOSAIC_BG = (unsigned char)(lo | (hi << 4));
 }
 
-// @symbol func_ov007_020c8bc8
-void func_ov007_020c8bc8(Ov007Transition *tr, int t) {
+// @symbol Transition_ApplyAlpha
+void Transition_ApplyAlpha(Ov007Transition *tr, int t) {
     unsigned char c1 = tr->fx.alpha.evaTo;
     unsigned char c0 = tr->fx.alpha.evaFrom;
     int v2 = c1;
@@ -100,8 +100,8 @@ void func_ov007_020c8bc8(Ov007Transition *tr, int t) {
     }
 }
 
-// @symbol func_ov007_020c8b34
-void func_ov007_020c8b34(Ov007Transition *tr, int t) {
+// @symbol Transition_ApplyBrightness
+void Transition_ApplyBrightness(Ov007Transition *tr, int t) {
     int brightness = tr->fx.brightness.to;
     int from = tr->fx.brightness.from;
 
@@ -122,7 +122,7 @@ void func_ov007_020c8b34(Ov007Transition *tr, int t) {
 // @symbol Transition_Create
 Ov007Transition *Transition_Create(void) {
     Ov007Transition *tr = func_ov007_020c3df4(0, sizeof(Ov007Transition));
-    func_ov007_020c8ac0(tr);
+    Transition_Init(tr);
     return tr;
 }
 
@@ -131,8 +131,8 @@ void Transition_Destroy(void *p) {
     func_ov007_020c3d1c(p);
 }
 
-// @symbol func_ov007_020c8ac0
-void func_ov007_020c8ac0(Ov007Transition *tr) {
+// @symbol Transition_Init
+void Transition_Init(Ov007Transition *tr) {
     tr->screens = 0;
     tr->effect = 0;
     tr->state = 0;
@@ -148,8 +148,8 @@ void func_ov007_020c8ac0(Ov007Transition *tr) {
     tr->planes = tr->fx.brightness.from;
 }
 
-// @symbol func_ov007_020c897c
-void func_ov007_020c897c(Ov007Transition *tr) {
+// @symbol Transition_Stop
+void Transition_Stop(Ov007Transition *tr) {
     tr->state = 0;
     tr->t = 0x1000;
     tr->request = 0;
@@ -181,13 +181,13 @@ void func_ov007_020c897c(Ov007Transition *tr) {
     }
 }
 
-// @symbol func_ov007_020c8970
-void func_ov007_020c8970(Ov007Transition *tr) {
-    func_ov007_020c897c(tr);
+// @symbol Transition_Finish
+void Transition_Finish(Ov007Transition *tr) {
+    Transition_Stop(tr);
 }
 
-// @symbol func_ov007_020c86c4
-void func_ov007_020c86c4(Ov007Transition *tr) {
+// @symbol Transition_Begin
+void Transition_Begin(Ov007Transition *tr) {
     tr->state = 1;
     tr->t = 0;
     tr->request = 0;
@@ -269,7 +269,7 @@ void Transition_StartForward(Ov007Transition *tr, int v) {
     tr->reversed = 0;
     tr->screens = v;
     tr->t = 0;
-    func_ov007_020c86c4(tr);
+    Transition_Begin(tr);
 }
 
 // @symbol Transition_StartBackward
@@ -277,7 +277,7 @@ void Transition_StartBackward(Ov007Transition *tr, int v) {
     tr->reversed = 1;
     tr->screens = v;
     tr->t = 0;
-    func_ov007_020c86c4(tr);
+    Transition_Begin(tr);
 }
 
 // @symbol Transition_Update
@@ -286,9 +286,9 @@ void Transition_Update(Ov007Transition *tr) {
     void (*onEnd)(void);
 
     if (tr->request == 1) {
-        func_ov007_020c86c4(tr);
+        Transition_Begin(tr);
     } else if (tr->request == 2) {
-        func_ov007_020c897c(tr);
+        Transition_Stop(tr);
     }
 
     if (tr->state == 0)
@@ -301,7 +301,7 @@ void Transition_Update(Ov007Transition *tr) {
             tr->t = 0x1000;
             switch (tr->endAction) {
             case 0:
-                func_ov007_020c8970(tr);
+                Transition_Finish(tr);
                 break;
             case 1:
                 tr->state = 3;
@@ -353,14 +353,14 @@ void Transition_Update(Ov007Transition *tr) {
 
     switch (tr->effect) {
     case 1:
-        func_ov007_020c8c88(tr, eased);
+        Transition_ApplyMosaic(tr, eased);
         break;
     case 2:
     case 3:
-        func_ov007_020c8bc8(tr, eased);
+        Transition_ApplyAlpha(tr, eased);
         break;
     case 4:
-        func_ov007_020c8b34(tr, eased);
+        Transition_ApplyBrightness(tr, eased);
         break;
     default:
         break;

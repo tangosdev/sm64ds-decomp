@@ -4,7 +4,7 @@
 #include "Ov007PaletteBuf.h"
 
 extern void *func_ov007_020c9388(int initialState);
-extern Ov007PaletteBuf *func_ov007_020c946c(const void *source);
+extern Ov007PaletteBuf *PaletteBuf_Create(const void *source);
 
 /* Resets the figure slots and the per-figure stroke stages, then builds the
  * palette state and the three palette buffers: buffer 0 reloads from buffer
@@ -24,7 +24,7 @@ void func_ov007_020b69c4(void) {
     gMenuWork->paletteState = (Ov007MenuState *)func_ov007_020c9388(0);
 
     for (i = 0; i < 3; i++) {
-        gMenuWork->paletteBufs[i] = func_ov007_020c946c(0);
+        gMenuWork->paletteBufs[i] = PaletteBuf_Create(0);
     }
 
     gMenuWork->paletteBufs[0]->source = gMenuWork->paletteBufs[2]->colors;
