@@ -4,7 +4,6 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_trig.h"
 
-
 extern "C" void Camera_UpdateTweens(Ov007Camera *cam);
 extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 
