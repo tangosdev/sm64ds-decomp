@@ -305,6 +305,98 @@ class AssetCatalogTests(unittest.TestCase):
                 AC.write_nitrofs_tables(pathlib.Path(tmp) / "assets", rom)
             self.assertIn("32-byte OverlayInfo", str(caught.exception))
 
+    @staticmethod
+    def _narc(members, names=b"", sub_dirs=()):
+        """A NARC with `members` (byte strings) in FAT order.
+
+        `names` is the root directory's BTNF sub-table; `sub_dirs` gives
+        (first file id, sub-table) for directories 0xF001.. in order.
+        """
+        import struct
+        fat = struct.pack("<HH", len(members), 0)
+        image = b""
+        for payload in members:
+            fat += struct.pack("<II", len(image), len(image) + len(payload))
+            image += payload
+        dirs = [(0, names)] + list(sub_dirs)
+        main = b""
+        tables = b""
+        for index, (first, table) in enumerate(dirs):
+            offset = len(dirs) * 8 + len(tables)
+            main += struct.pack("<IHH", offset, first,
+                                len(dirs) if index == 0 else 0xf000)
+            tables += table + b"\0"
+        fnt = main + tables
+        blocks = b""
+        for tag, body in ((b"BTAF", fat), (b"BTNF", fnt), (b"GMIF", image)):
+            body += b"\0" * (-len(body) % 4)
+            blocks += tag + struct.pack("<I", len(body) + 8) + body
+        return (b"NARC" + struct.pack("<HHIHH", 0xfffe, 0x0100,
+                                      0x10 + len(blocks), 0x10, 3) + blocks)
+
+    def test_narc_members_walk_the_archive_name_table(self):
+        # Root: a.bmd (id 0), then subdirectory "sub" (0xF001) holding
+        # b.kcl and c.bca (ids 1, 2). Sizes come from the FAT, in id order.
+        root = b"\x05a.bmd" + b"\x83sub" + (0xf001).to_bytes(2, "little")
+        sub = b"\x05b.kcl\x05c.bca"
+        data = self._narc([b"A" * 3, b"B" * 5, b"C" * 7], root, [(1, sub)])
+        self.assertEqual(AC.narc_members(data),
+                         [("a.bmd", 3), ("sub/b.kcl", 5), ("sub/c.bca", 7)])
+
+    def test_archived_ids_are_first_id_plus_member_index(self):
+        data = self._narc([b"x", b"yy"], b"\x05p.bmd\x05q.kcl")
+        archives = {"arc0.narc": data, "ar1.narc": data}
+        assets = AC.archived_assets(archives.get)
+        self.assertEqual(
+            [(a.file_id, a.archive, a.path, a.kind) for a in assets],
+            [(0x8000, "ar0", "p.bmd", "model"), (0x8001, "ar0", "q.kcl", "collision"),
+             (0x9c00, "ar1", "p.bmd", "model"), (0x9c01, "ar1", "q.kcl", "collision")])
+
+    def test_archive_overflowing_its_id_range_is_refused(self):
+        data = self._narc([b""] * (AC.ARCHIVE_ID_SPACING + 1))
+        with self.assertRaises(ValueError):
+            AC.archived_assets({"arc0.narc": data}.get)
+
+    def test_archive_table_matches_the_arm9_header(self):
+        # The first-id table is the ROM's (include/private/arm9_archive_table.h
+        # documents it); a drifted copy here would put every archived file
+        # under the wrong id.
+        import re
+        header = (pathlib.Path(__file__).resolve().parent.parent / "include" /
+                  "private" / "arm9_archive_table.h").read_text(encoding="utf-8")
+        documented = [(name, int(first, 16)) for name, first in
+                      re.findall(r"\b([a-z0-9]{3}) (0x[0-9a-f]{4})\b", header)]
+        self.assertEqual(documented,
+                         [(name, first) for name, _, first in AC.ARCHIVES])
+
+    def test_resolve_reads_high_literals_as_archived_ids(self):
+        handles = [AC.AssetHandle(5, 0x9, "data/a.bmd", 7)]
+        archived = [AC.ArchivedAsset(0x9c0c, "ar1", "data/obj_kokuten.bmd", 664)]
+        results = AC.resolve_queries(["0x9c0c", "5", "kokuten", "0x9c0d"],
+                                     handles, [], archived)
+        self.assertEqual([[getattr(m, "path") for m in matches]
+                          for _, matches in results],
+                         [["data/obj_kokuten.bmd"], ["data/a.bmd"],
+                          ["data/obj_kokuten.bmd"], []])
+
+    @unittest.skipUnless((AC.DEFAULT_ARCHIVE_DIR / "arc0.narc").is_file() and
+                         (AC.DEFAULT_ARCHIVE_DIR / "ar1.narc").is_file(),
+                         "needs the extracted ROM's ARCHIVE directory")
+    def test_known_archived_ids_resolve_in_the_extracted_rom(self):
+        # Pinned against handles the matched source constructs by literal:
+        # src/ov002_handles.cpp's coin models, the butterfly's iron ball and
+        # the path-lift marker dot.
+        by_id = {a.file_id: a.path
+                 for a in AC.archived_assets_from_dir(AC.DEFAULT_ARCHIVE_DIR)}
+        self.assertEqual(
+            {i: by_id.get(i) for i in (0x8005, 0x8006, 0x9c06, 0x9c07, 0x9c00, 0x9c0c)},
+            {0x8005: "data/normal_obj/coin/coin_poly32.bmd",
+             0x8006: "data/normal_obj/coin/coin_poly4.bmd",
+             0x9c06: "data/normal_obj/coin/coin_blue_poly32.bmd",
+             0x9c07: "data/normal_obj/coin/coin_blue_poly4.bmd",
+             0x9c00: "data/enemy/iron_ball/iron_ball.bmd",
+             0x9c0c: "data/normal_obj/obj_kokuten/obj_kokuten.bmd"})
+
 
 if __name__ == "__main__":
     unittest.main()
