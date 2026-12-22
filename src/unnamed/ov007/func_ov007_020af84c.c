@@ -10,12 +10,12 @@ extern int data_ov007_020ccc20[];
 extern void func_ov007_020c1d78(int i);
 extern void func_ov007_020b0244(void);
 extern void func_ov007_020b7d94(int kind);
-extern void func_ov007_020b43dc(int kind);
+extern void TwoWayChoice_Open(int kind);
 extern int func_ov007_020b79e4(void);
-extern int func_ov007_020b4438(void);
+extern int TwoWayChoice_GetAnswer(void);
 extern void func_ov007_020c1d8c(int i);
 extern int func_ov007_020b79c8(void);
-extern void func_ov007_020aec00(void);
+extern void Settings_CountStars(void);
 extern int func_ov007_020bdeb0(int idx);
 extern void MessageWindow_Close(void);
 
@@ -63,7 +63,7 @@ void func_ov007_020af84c(void)
                     s2->requestedState = 8;
                     return;
                 }
-                func_ov007_020b43dc(9);
+                TwoWayChoice_Open(9);
                 s2->stateWork = 3;
                 return;
             }
@@ -73,12 +73,12 @@ void func_ov007_020af84c(void)
                 s2->stateWork = 0;
             return;
         case 3:
-            if (func_ov007_020b4438() == 2) {
+            if (TwoWayChoice_GetAnswer() == 2) {
                 s2->requestedState = 8;
                 func_ov007_020c1d8c(0);
                 return;
             }
-            if (func_ov007_020b4438() != 3)
+            if (TwoWayChoice_GetAnswer() != 3)
                 return;
             gMenuWork->targetSlot = -1;
             s2->stateWork = 0;
@@ -98,7 +98,7 @@ void func_ov007_020af84c(void)
                 return;
             r = gMenuWork->callback(
                 ((int(*)[3])data_ov007_020ccc20)[gMenuWork->selectedSlot][gMenuWork->targetSlot]);
-            func_ov007_020aec00();
+            Settings_CountStars();
             switch (r) {
             case 0:
                 s2->stateWork = 1;

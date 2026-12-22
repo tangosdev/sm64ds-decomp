@@ -17,7 +17,7 @@ typedef struct Ov007BootArgs {
      * set), CleanupResources 2 */
     int status;
     /* 0x08: the sound-mode option, 0..2; func_ov007_020cc168 maps
-     * GetSoundMode 0/1/2 to 1/2/0, func_ov007_020b64a8 steps it and
+     * GetSoundMode 0/1/2 to 1/2/0, Settings_StepSoundMode steps it and
      * func_ov007_020b7eec shows its message */
     u8 soundModeItem;
     /* 0x09: the backlight setting (gBacklightEnabled); picks which of menu
@@ -54,7 +54,7 @@ typedef char Ov007BootArgs_size_must_be_0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 :
 typedef struct Ov007Settings {
     Ov007BootArgs *bootArgs; /* 0x00: func_ov007_020b7138's second argument */
     /* 0x04: per save file, its star total, -1 for an unused file
-     * (func_ov007_020aec00) */
+     * (Settings_CountStars) */
     s16 starCounts[3];
     char pad_0a[0x2d];
     /* 0x37 / 0x38: 1 when the owner's dispatcher (func_ov007_020cc600)
@@ -77,8 +77,8 @@ struct Ov007MenuHooks {
     int alloc;               /* 0x00: installed by MenuMem_SetAllocHook */
     int free;                /* 0x04: MenuMem_SetFreeHook */
     int query;               /* 0x08: MenuMem_SetMaxAllocSizeHook */
-    int fileLoad;            /* 0x0c: func_ov007_020b4100 */
-    int fileRelease;         /* 0x10: func_ov007_020b4100 */
+    int fileLoad;            /* 0x0c: MenuFile_Init */
+    int fileRelease;         /* 0x10: MenuFile_Init */
     int (*callback)(int id); /* 0x14: becomes the work block's callback */
 #ifdef __cplusplus
     int func_ov007_020b7138(Ov007BootArgs *bootArgs);

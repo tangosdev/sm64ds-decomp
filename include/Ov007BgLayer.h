@@ -8,7 +8,7 @@
  * func_ov007_020c0aa8 allocates and BgLayer_Init resets. Field roles
  * come from its readers: func_ov007_020c03b0 (shows the list's layers),
  * func_ov007_020c076c (screen upload and scroll), func_ov007_020c0638
- * (rebuilds screen from source) and func_ov007_020c0384 (list append). */
+ * (rebuilds screen from source) and BgList_Append (list append). */
 typedef struct Ov007BgLayer {
     /* 0x00: BG 0..3; picks the BGnCNT/BGnHOFS registers and the screen loader
      * (BgLayer_Init resets it to -1, which no list shows) */
@@ -33,7 +33,7 @@ typedef struct Ov007BgLayer {
 
 typedef char Ov007BgLayer_size_must_be_0x38[sizeof(Ov007BgLayer) == 0x38 ? 1 : -1];
 
-/* The 0x10-byte BG layer list func_ov007_020c0604 builds (the display
+/* The 0x10-byte BG layer list BgList_Create builds (the display
  * record's bgListMain/bgListSub). */
 typedef struct Ov007BgList {
     int engines;        /* 0x00: &1 main engine, &2 sub */

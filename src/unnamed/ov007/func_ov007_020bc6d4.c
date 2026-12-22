@@ -5,11 +5,11 @@
 extern int func_02046564(void *p);
 extern int func_020462bc(void *p);
 extern void *AnimPlayer_Create(void);
-extern void func_ov007_020bc47c(Ov007Model *self);
+extern void Model_Init(Ov007Model *self);
 
 /* Allocates a model record for the BMD file: its ModelComponents, one
  * texture word per material, the pose buffers the flags ask for, and no
- * animations bound yet; then func_ov007_020bc47c sets it up. */
+ * animations bound yet; then Model_Init sets it up. */
 Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
     Ov007Model *m;
     struct ModelComponents *mc;
@@ -43,6 +43,6 @@ Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
         m->blendAnim = 0;
     }
     mc->modelFile = file;
-    func_ov007_020bc47c(m);
+    Model_Init(m);
     return m;
 }

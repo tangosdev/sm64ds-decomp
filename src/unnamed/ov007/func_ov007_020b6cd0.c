@@ -1,17 +1,17 @@
 #include "Ov007Work.h"
 
-extern void func_ov007_020ade14(struct Ov007ItemNode *node);
-extern void func_ov007_020adbc8(void *slot);
-extern void func_ov007_020b73b4(struct Ov007Display *d);
+extern void ItemNode_Destroy(struct Ov007ItemNode *node);
+extern void LayerSlot_Destroy(void *slot);
+extern void Display_Destroy(struct Ov007Display *d);
 
 /* Frees the nine item nodes, the eight layer slots and the display record. */
 void func_ov007_020b6cd0(void) {
     int i;
     for (i = 0; i < 9; i++) {
-        func_ov007_020ade14(gMenuWork->itemNodes[i]);
+        ItemNode_Destroy(gMenuWork->itemNodes[i]);
     }
     for (i = 0; i < 8; i++) {
-        func_ov007_020adbc8(gMenuWork->layerSlots[i]);
+        LayerSlot_Destroy(gMenuWork->layerSlots[i]);
     }
-    func_ov007_020b73b4(gMenuWork->display);
+    Display_Destroy(gMenuWork->display);
 }

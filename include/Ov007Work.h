@@ -8,26 +8,26 @@
  * ov007's work block: Work_Create allocates it,
  * func_ov007_020c3df4(data_ov007_02102dc4, 0x188), data_ov007_02102dc4 being
  * the heap-name string "global data", and stores it in
- * gMenuWork; func_ov007_020b65e0 frees it with func_ov007_020c3d1c.
+ * gMenuWork; Work_Destroy frees it with func_ov007_020c3d1c.
  * Each field below was named by the files that use it; where they agreed on
  * a name but not a type, the typed pointer is the one kept. Words no file
  * names stay padding. */
 typedef struct Ov007Work {
     /* func_ov007_020b7040 adds one per drawn frame */
     int frameCount; /* 0x000 */
-    /* func_ov007_020c9388; func_ov007_020b65e0 frees them with func_ov007_020c937c */
+    /* func_ov007_020c9388; Work_Destroy frees them with func_ov007_020c937c */
     struct Ov007MenuState *states[3]; /* 0x004 */
-    /* the choice func_ov007_020aec94 was last given; func_ov007_020b0834
+    /* the choice Work_MakeChoice was last given; func_ov007_020b0834
      * replays it once the state-9 window closes */
     int pendingChoice; /* 0x010 */
     /* func_ov007_020b0548 sets it in main state 7, func_ov007_020b1604 and
-     * func_ov007_020b6544 clear it; while it is set func_ov007_020b7090
+     * Work_Reset clear it; while it is set Menu_Update
      * returns pendingChoice and func_ov007_020b6f4c fades out to white */
     int choiceReady; /* 0x014 */
-    /* func_ov007_020b6eb4 starts a display capture (MenuGfx_StartCapture
+    /* Menu_UpdateDisplay starts a display capture (MenuGfx_StartCapture
      * writes DISPCAPCNT) while it is set, and clears it */
     int pendingCapture; /* 0x018 */
-    /* func_ov007_020b6eb4 hands it to MenuGfx_SetBgMode and clears it */
+    /* Menu_UpdateDisplay hands it to MenuGfx_SetBgMode and clears it */
     int pendingBgMode; /* 0x01c */
     /* func_ov007_020b1718 runs mode 1 after a stylus tap, mode 0 after a button */
     int transitionMode; /* 0x020 */
@@ -42,7 +42,7 @@ typedef struct Ov007Work {
      * minigame data, 0x16 erases the files not in use, 0x17 saves the
      * minigame data; it returns 1 when a save read or copy failed */
     int (*callback)(int id); /* 0x02c */
-    /* both built by func_ov007_020c023c; func_ov007_020b2160 loads [0] into
+    /* both built by Camera_Create; func_ov007_020b2160 loads [0] into
      * the hardware projection and computes [1] into its own matrices */
     struct Ov007Camera *cameras[2]; /* 0x030 */
     /* func_ov007_020c241c(0/1); Light_Load writes them to
@@ -52,7 +52,7 @@ typedef struct Ov007Work {
     struct Ov007MenuState *paletteState; /* 0x040 */
     /* func_ov007_020b69c4 allocates them with PaletteBuf_Create and chains
      * them; func_ov007_020bce70 blends palettes through them;
-     * func_ov007_020b65e0 releases them with PaletteBuf_Destroy */
+     * Work_Destroy releases them with PaletteBuf_Destroy */
     struct Ov007PaletteBuf *paletteBufs[3]; /* 0x044 */
     /* Touch_Create's 0x44-byte touch-panel record, updated by
      * Touch_Update */
@@ -101,7 +101,7 @@ typedef struct Ov007Work {
     struct Ov007Sprite *screenSprites[3]; /* 0x108 */
     /* func_ov007_020b693c, one per func_ov007_020b4c04 */
     struct Ov007ItemView *itemViews[0x18]; /* 0x114 */
-    /* medium confidence: func_ov007_020b42d8 builds them; func_ov007_020b413c
+    /* medium confidence: func_ov007_020b42d8 builds them; ItemView_DrawNumber
      * draws a number with them */
     struct Ov007Sprite *numberSprites[3]; /* 0x174 */
     /* the id of the item chosen this frame, -1 = none */
@@ -113,7 +113,7 @@ typedef struct Ov007Work {
 
 typedef char Ov007Work_size_must_be_0x188[sizeof(Ov007Work) == 0x188 ? 1 : -1];
 
-/* The work block itself (Work_Create stores it, func_ov007_020b65e0
+/* The work block itself (Work_Create stores it, Work_Destroy
  * frees and clears it). The ROM gives the global no name. */
 extern Ov007Work *gMenuWork;
 

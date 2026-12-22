@@ -3,7 +3,7 @@
 
 extern void func_ov007_020c0354(int (*words)[2], unsigned count);
 extern Ov007OamList *OamList_Create(void);
-extern Ov007BgList *func_ov007_020c0604(int engines, int mask);
+extern Ov007BgList *BgList_Create(int engines, int mask);
 
 /* Builds the display record: two OAM node lists, a BG layer list per
  * engine (each with its own layer mask) and two cleared 128-entry OAM
@@ -16,8 +16,8 @@ Ov007Display *func_ov007_020b7594(int maskMain, int maskSub) {
     func_ov007_020c0354((int(*)[2])d->oamSub, 128);
     d->oamListMain = OamList_Create();
     d->oamListSub = OamList_Create();
-    d->bgListMain = func_ov007_020c0604(1, maskMain);
-    d->bgListSub = func_ov007_020c0604(2, maskSub);
+    d->bgListMain = BgList_Create(1, maskMain);
+    d->bgListSub = BgList_Create(2, maskSub);
     d->transitionCount = 0;
     d->transitions = 0;
     d->characterCount = 0;

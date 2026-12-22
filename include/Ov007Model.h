@@ -42,9 +42,9 @@ typedef struct Ov007AnimPlayer {
 } Ov007AnimPlayer;
 
 /* The 0xa0-byte model record func_ov007_020bc6d4 allocates and
- * func_ov007_020bc47c sets up. The three animation slots are (count, table,
+ * Model_Init sets up. The three animation slots are (count, table,
  * player) triples that func_ov007_020bc6b4, func_ov007_020bc658 and
- * func_ov007_020bc5fc bind; func_ov007_020bc894 steps them. */
+ * func_ov007_020bc5fc bind; Model_UpdateAnims steps them. */
 typedef struct Ov007Model {
     struct ModelComponents *model; /* 0x00: func_ov007_020bc6d4 builds it from the BMD file */
     /* 0x04: the pose model->transforms points at (one matrix per bone);
@@ -64,31 +64,31 @@ typedef struct Ov007Model {
     s32 numTexSeqAnims;            /* 0x28 */
     struct BTP_File **texSeqAnims; /* 0x2c: func_02046bbc, dExtAnmTexPat_c */
     Ov007AnimPlayer *texSeqAnim;   /* 0x30 */
-    Vector3 pos;   /* 0x34: func_ov007_020bc968 copies it into the matrix translation */
-    Vector3 scale; /* 0x40: ModelComponents::Render's scale (func_ov007_020bbff0) */
-    u16 rotX;      /* 0x4c: func_ov007_020c39f8's angles (func_ov007_020bc968) */
+    Vector3 pos;   /* 0x34: Model_UpdateMatrix copies it into the matrix translation */
+    Vector3 scale; /* 0x40: ModelComponents::Render's scale (Model_Draw) */
+    u16 rotX;      /* 0x4c: func_ov007_020c39f8's angles (Model_UpdateMatrix) */
     u16 rotY;      /* 0x4e */
     u16 rotZ;      /* 0x50 */
     char pad_52[2];
-    /* 0x54: what func_ov007_020bbff0 renders the model with;
-     * func_ov007_020bc968 builds it */
+    /* 0x54: what Model_Draw renders the model with;
+     * Model_UpdateMatrix builds it */
     union Matrix4x3 matrix;
     /* 0x84, medium confidence: one word per BMD material, allocated by
-     * func_ov007_020bc6d4; func_ov007_020bc47c copies each material's +0x1c
+     * func_ov007_020bc6d4; Model_Init copies each material's +0x1c
      * into it, the word func_02044b30 writes to REG_TEXIMAGE_PARAM
      * (0x040004a8). Nothing in ov007 reads it back; func_ov007_020bc53c
      * frees it. */
     s32 *materialTexParams;
-    /* 0x88: flags & 4 only; func_ov007_020bc7dc's cross-fade source pose */
+    /* 0x88: flags & 4 only; Model_UpdateBlend's cross-fade source pose */
     Ov007AnimPlayer *blendAnim;
-    /* 0x8c: frames left of the cross-fade; func_ov007_020bc374 seeds it and
+    /* 0x8c: frames left of the cross-fade; Model_FadeToBoneAnim seeds it and
      * blendFrameCount with the same length */
     s16 blendFrames;
     s16 blendFrameCount; /* 0x8e: the cross-fade's length; blendFrames / it is the weight */
     char pad_90[4];
-    /* 0x94: func_ov007_020bbff0 renders the model only while it is nonzero.
-     * Set by func_ov007_020bc47c (when it binds the model's file),
-     * func_ov007_020be980 (with the animation), func_ov007_020b2614,
+    /* 0x94: Model_Draw renders the model only while it is nonzero.
+     * Set by Model_Init (when it binds the model's file),
+     * func_ov007_020be980 (with the animation), FigureScene_StartAnim,
      * func_ov007_020b0da0 (when states[1]'s stateTicks is 1) and
      * ScreenFade_Start (show). Cleared by func_ov007_020b066c,
      * func_ov007_020be9ac, the fade's constructor ScreenFade_Create,
@@ -96,11 +96,11 @@ typedef struct Ov007Model {
      * ScreenFade_Update (at the end of the transition) */
     s32 visible;
     /* 0x98: 1 on the frames that step the animations; with flags & 3 it
-     * alternates, so they run at half rate (func_ov007_020bc47c seeds 1) */
+     * alternates, so they run at half rate (Model_Init seeds 1) */
     s32 animTick;
     /* 0x9c: func_ov007_020bc6d4's second argument. 1/2 half-rate animation
      * (2 also fills the in-between frames), 4 cross-fade buffers, 8 skips
-     * dExtSimpleModel_c::LoadTexAndPal (func_ov007_020bc47c) */
+     * dExtSimpleModel_c::LoadTexAndPal (Model_Init) */
     s32 flags;
 } Ov007Model;
 

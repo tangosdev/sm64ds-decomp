@@ -7,7 +7,7 @@
 
 /* Reconstructed names and layout, not an original class identity. */
 
-/* The overlay's 0xd8-byte camera (func_ov007_020c023c), defined in
+/* The overlay's 0xd8-byte camera (Camera_Create), defined in
  * Ov007Camera.h. Only a pointer is held here, so the tag stays incomplete. */
 struct Ov007Camera;
 

@@ -18,7 +18,7 @@ void func_ov007_020b1224(void)
         int val = gMenuWork->chosenItemId;
         if (val == -1) return;
         /* func_ov007_020b2cdc returns the menu cursor's state
-         * (func_ov007_020b2e64's Ov007Cursor::state) */
+         * (Cursor_Update's Ov007Cursor::state) */
         if ((unsigned int)(val - 0xa) <= 1) {
             Ov007MenuState *p = func_ov007_020b2cdc();
             p->requestedState = 9;

@@ -32,25 +32,25 @@ typedef struct Ov007CharRecord {
 
 /* The 0x48-byte display record func_ov007_020b7594 builds: the manager's
  * +0x74 (Ov007Work::display). Each table's count sits in the word before
- * it, and func_ov007_020b73b4 frees every table with its own record's free.
+ * it, and Display_Destroy frees every table with its own record's free.
  * func_ov007_020b7320 (characters, palettes), func_ov007_020b72d8 (BG
  * layers) and func_ov007_020b72fc (sprite banks) size four of the six
  * tables, and func_ov007_020b6d40 fills them. Nothing in ov007 sizes or
  * fills transitions or oamNodes; func_ov007_020b7594 zeroes them. Their
- * record types are inferred from func_ov007_020b73b4's frees. It frees
+ * record types are inferred from Display_Destroy's frees. It frees
  * transitions with Transition_Destroy, the free ScreenFade_Destroy uses
  * on Transition_Create's record. It frees oamNodes with
- * OamNode_Destroy, the OAM node free func_ov007_020ade14 also uses. */
+ * OamNode_Destroy, the OAM node free ItemNode_Destroy also uses. */
 typedef struct Ov007Display {
     /* 0x00/0x04: the OAM node lists (OamList_Create) drawn into the
      * main and sub OAM buffers; OamList_Append appends a node */
     Ov007OamList *oamListMain;
     Ov007OamList *oamListSub;
-    /* 0x08/0x0c: func_ov007_020c0604's BG layer lists for engine bit 1
-     * (main) and 2 (sub); func_ov007_020c0384 appends a layer */
+    /* 0x08/0x0c: BgList_Create's BG layer lists for engine bit 1
+     * (main) and 2 (sub); BgList_Append appends a layer */
     Ov007BgList *bgListMain;
     Ov007BgList *bgListSub;
-    /* 0x10/0x14: the 0x400-byte OAM buffers func_ov007_020b7384 copies to
+    /* 0x10/0x14: the 0x400-byte OAM buffers Display_UploadOam copies to
      * the main and sub OAM */
     void *oamMain;
     void *oamSub;

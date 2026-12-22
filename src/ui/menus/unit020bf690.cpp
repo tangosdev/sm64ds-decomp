@@ -14,7 +14,7 @@
  * from func_ov007_020b6f4c, which tears every menu module down) frees them.
  * RequestScreenFade, which the rest of the menu calls, queues a fade kind
  * with its flags and end callback; ScreenFade_Update (called from
- * func_ov007_020b6eb4) starts a queued fade through ScreenFade_Start,
+ * Menu_UpdateDisplay) starts a queued fade through ScreenFade_Start,
  * which loads the kind's effect, curve and step into the transition, then
  * runs the transition one frame and, while flag 1 is set, scales the model
  * by its progress. func_ov007_020bfbdc places the model in front of a
@@ -68,9 +68,9 @@ Ov007Fade *sScreenFade;
 extern "C" void InitialiseVramGlobals(void);
 extern "C" void func_ov007_020b3edc(int size);
 extern "C" void *func_ov007_020b3f20(int idx);
-extern void func_ov007_020bbff0(Ov007Model *c);
+extern void Model_Draw(Ov007Model *c);
 extern void func_ov007_020bc02c(Ov007Model *a, void *b);
-extern "C" void func_ov007_020bc47c(Ov007Model *thiz);
+extern "C" void Model_Init(Ov007Model *thiz);
 extern void func_ov007_020bc53c(Ov007Model *p);
 extern "C" Ov007Model *func_ov007_020bc6d4(void *file, int flags);
 extern "C" int func_ov007_020bdeb0(int a);
@@ -122,7 +122,7 @@ void Ov007Camera::func_ov007_020bfbdc() {
     Vector3 vec;
     Matrix4x3 mat;
 
-    func_ov007_020bc47c(model);
+    Model_Init(model);
     model->rotX = FX_DivS32(0x5a0000, 360);
     model->visible = 0;
 
@@ -149,7 +149,7 @@ void ScreenFade_Draw(Ov007Camera *cam) {
     model->scale.z = FX_Div(extent, 0x5000);
     model->scale.x = model->scale.z;
     func_ov007_020bc02c(model, &cam->viewMatrix);
-    func_ov007_020bbff0(model);
+    Model_Draw(model);
 }
 
 /* Queues fade kind `kind` (1..9, see ScreenFade_Start) with flags and

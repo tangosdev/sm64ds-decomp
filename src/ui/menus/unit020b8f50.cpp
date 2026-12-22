@@ -97,7 +97,7 @@ extern "C" void func_ov007_020bbe60(int idx);
 extern void func_ov007_020bda38(int v);
 extern void func_ov007_020bda8c(int a, int b);
 extern void func_ov007_020bdbcc(int a0, int a1);
-extern void func_ov007_020bde2c(int idx);
+extern void MenuSound_RequestLoop(int idx);
 extern "C" int func_ov007_020bdeb0(int a);
 extern "C" void func_ov007_020bfe4c(Ov007Camera *cam, int x, int y, int z, VecFx32 *out);
 extern int func_ov007_020c1da0(int i);
@@ -309,7 +309,7 @@ void PickerScene_HandleEditKeys(void) {
                 b -= ease;
             }
             Picker_ScaleGroupLinks(s, a, b);
-            func_ov007_020bde2c(0x38);
+            MenuSound_RequestLoop(0x38);
         } else {
             h = pad->keys;
             if (pressed(pad, h, 0x40, 0x400) || pressed(pad, h, 0x80, 2)) {

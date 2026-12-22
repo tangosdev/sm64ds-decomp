@@ -331,7 +331,7 @@ Breaking the 135 down by how the caller pins its callee:
 | raw address literal | 0 |
 
 Of the 60 safe ones, 57 are `0x020aed98 →` [ov002](../config/arm9/overlays/ov002/symbols.txt) `_ZN5EnemyC2Ev` (`Enemy::Enemy()`,
-size 0x24). The rival at that address is [func_ov007_020aed98](../src/unnamed/ov007/func_ov007_020aed98.cpp), size 0x1e0 — a
+size 0x24). The rival at that address is [Work_Update](../src/Work_Update.cpp), size 0x1e0 — a
 480-byte function, obviously not a base constructor. **The top ambiguity is settled:
 [overlay 2](../config/arm9/overlays/ov002/symbols.txt), for all 57.** That is consistent with the bounded enemy-subclass family in
 `[[enemy-subclass-census]]`.

@@ -6,7 +6,7 @@
 #include "Ov007Figure.h"
 
 void func_ov007_020bc02c(Ov007Model *a, void *b);
-void func_ov007_020bbff0(Ov007Model *c);
+void Model_Draw(Ov007Model *c);
 
 /* Poses the manager model and both figures against camera 0's view matrix,
  * scales the model by modelGrowth, then renders all three. */
@@ -25,7 +25,7 @@ void func_ov007_020b2370(void) {
         model->scale.y = model->scale.z;
         model->scale.x = model->scale.y;
     }
-    func_ov007_020bbff0(model);
-    func_ov007_020bbff0(figures[0]->model);
-    func_ov007_020bbff0(figures[1]->model);
+    Model_Draw(model);
+    Model_Draw(figures[0]->model);
+    Model_Draw(figures[1]->model);
 }
