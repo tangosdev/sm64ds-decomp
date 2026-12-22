@@ -42,8 +42,8 @@ enum d_a_obj_td_water_AssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WA
 
 struct KCL_File;
 
-extern ModelFile gTdObjWaterModelFile; /* the water model's BMD */
-extern ClsnFile gTdObjWaterCollisionFile;  /* the collision KCL */
+extern ModelFile gTdObjWaterModelFile;    /* the water model's BMD */
+extern ClsnFile gTdObjWaterCollisionFile; /* the collision KCL */
 
 /* Stage data owned by d_s_map_ov032.c: the water's texture animation and
    its collision properties. */

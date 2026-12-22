@@ -44,8 +44,8 @@ struct KCL_File;
 struct CLPS_Block;
 
 /* Defined at the end of this file so the constructors do not enter .text. */
-extern ClsnFile gIceBlockLlCollisionFile;  /* the KCL */
-extern ModelFile gIceBlockLlModelFile; /* the BMD */
+extern ClsnFile gIceBlockLlCollisionFile; /* the KCL */
+extern ModelFile gIceBlockLlModelFile;    /* the BMD */
 extern CLPS_Block data_ov002_0210d8d4;
 
 extern "C" {

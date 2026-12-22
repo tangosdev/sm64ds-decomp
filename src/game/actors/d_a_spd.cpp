@@ -79,7 +79,7 @@ void func_02012694(unsigned int id, const Vector3 *pos);
  * copies the pointers from .data. InitResources feeds the model to
  * dExtSimpleModel_c::LoadFile and the animation to dExtFrameCtrl_c::LoadFile.
  * ------------------------------------------------------------------------ */
-ModelFile gSpiderModelFile(ASSET_SPIDER_BMD);          /* model */
+ModelFile gSpiderModelFile(ASSET_SPIDER_BMD);             /* model */
 AnimFile gSpiderWalkAnimationFile(ASSET_SPIDER_WALK_BCA); /* anim  */
 
 /* The member pointers the initializer copies into the table

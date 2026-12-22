@@ -31,8 +31,8 @@ enum {
     kOnScreenRange = 0x400000 /* 1024.0 */
 };
 
-extern ClsnFile gKm2AmiBouCollisionFile;  /* KCL */
-extern ModelFile gKm2AmiBouModelFile; /* BMD */
+extern ClsnFile gKm2AmiBouCollisionFile; /* KCL */
+extern ModelFile gKm2AmiBouModelFile;    /* BMD */
 extern CLPS_Block data_ov045_02112510;
 /* local extern: the shared arm9 sine table has no header. */
 

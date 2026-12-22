@@ -144,7 +144,8 @@ int daObjShell_c::Behavior() {
                 Particle::System::NewSimple(kPtclClamLunge, lungePuff.x, lungePuff.y, lungePuff.z);
                 mStateTimer = 0;
                 mState = STATE_LUNGE;
-                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gObjShellOpenAnimationFile.filePtr, 0x40000000,
+                                  0x1000, 0);
             } else {
                 if (mShutTimer != 0)
                     mShutTimer--;
@@ -154,7 +155,8 @@ int daObjShell_c::Behavior() {
     case STATE_LUNGE:
         if (mStateTimer > 150) {
             mState = STATE_SHUT;
-            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, 0x40000000, 0x1000,
+                              0);
             mStateTimer = 0;
         } else {
             if (!mAnmModel.WillHitFrame(8)) {

@@ -61,8 +61,8 @@ enum { kPlayerActorId = 0xbf };
  * a declared ~Vector3, which would register at exit). */
 
 extern ModelFile gBakubakuModelFile;            /* model 0x295 */
-extern AnimFile gBakubakuSwimAnimationFile;            /* swim anim 0x297 */
-extern AnimFile gBakubakuAttackAnimationFile;            /* bite anim 0x296 */
+extern AnimFile gBakubakuSwimAnimationFile;     /* swim anim 0x297 */
+extern AnimFile gBakubakuAttackAnimationFile;   /* bite anim 0x296 */
 extern daBakubaku_c::State data_ov032_02113a8c; /* wander */
 extern daBakubaku_c::State data_ov032_02113a9c; /* pause */
 extern daBakubaku_c::State data_ov032_02113aac; /* chase */
@@ -332,7 +332,8 @@ int daBakubaku_c::ExecuteChase() {
             mStateTimer = 0;
             mHorzSpeed = 0x14000;
             unk_429 = 0;
-            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, 0x40000000, 0x1000,
+                              0);
             if (mAngTarget > 0)
                 SetState(&data_ov032_02113a7c);
             else

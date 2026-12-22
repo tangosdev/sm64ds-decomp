@@ -308,12 +308,14 @@ void daChoropu_c::UpdateEmerge() {
         unsigned int rem = (rv % 3) & 0xff;
         if (rem == 0) {
             mState = daChoropu_ST_THROW_ROCK;
-            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000,
+                              0);
             return;
         }
         if (rem == 1) {
             mState = daChoropu_ST_WAIT;
-            mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, 0x40000000, 0x1000,
+                              0);
             return;
         }
         mState = daChoropu_ST_LEAP;
@@ -325,7 +327,8 @@ void daChoropu_c::UpdateEmerge() {
         daPly_c *player = ClosestPlayer();
         if (player == 0) {
             mState = daChoropu_ST_THROW_ROCK;
-            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000,
+                              0);
             return;
         }
         {
@@ -340,10 +343,12 @@ void daChoropu_c::UpdateEmerge() {
             diff = (short)AngleDiff(mAngle.y, horz);
             if (diff < 0x4000) {
                 mState = daChoropu_ST_THROW_ROCK;
-                mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, 0x40000000,
+                                  0x1000, 0);
             } else {
                 mState = daChoropu_ST_WAIT;
-                mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gChoropuSearchAnimationFile.filePtr, 0x40000000,
+                                  0x1000, 0);
             }
         }
     }

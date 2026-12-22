@@ -123,9 +123,9 @@ extern const int data_ov079_021275dc[2] = {0x00003000, 0x00002000};
 extern const int data_ov079_021275e4[2] = {0x00028000, 0x00046000};
 
 /* File-scope resource handles, constructed by the static initializer. */
-ModelFile gBattanModelFile(ASSET_BATTAN_BMD);                  /* the plain Whomp's BMD */
-ModelFile gBattanKingModelFile(ASSET_BATTAN_KING_BMD);             /* the king's BMD */
-TexSeqFile gBattanKingTextureSequenceFile(ASSET_BATTAN_KING_BTP);            /* the king's face BTP */
+ModelFile gBattanModelFile(ASSET_BATTAN_BMD);                     /* the plain Whomp's BMD */
+ModelFile gBattanKingModelFile(ASSET_BATTAN_KING_BMD);            /* the king's BMD */
+TexSeqFile gBattanKingTextureSequenceFile(ASSET_BATTAN_KING_BTP); /* the king's face BTP */
 AnimFile gBattanAttack01AnimationFile(ASSET_BATTAN_ATTACK01_BCA); /* the plain Whomp's BCAs */
 AnimFile gBattanAttack02AnimationFile(ASSET_BATTAN_ATTACK02_BCA);
 AnimFile gBattanRecoverAnimationFile(ASSET_BATTAN_RECOVER_BCA);
@@ -923,10 +923,12 @@ void daBtn_c::KingOnGround() {
                 Particle::System::NewSimple(kPtclWhompPounded, p[0], p[1], p[2]);
             }
             if (mHitPoints == 0) {
-                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000,
+                                  0x1000, 0);
                 mState = 8;
             } else {
-                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+                mAnmModel.SetAnim((BCA_File *)gBattanKingDamageAnimationFile.filePtr, 0x40000000,
+                                  0x1000, 0);
                 mPounder = 0;
                 mTextureSequence.Advance();
                 mSubState++;

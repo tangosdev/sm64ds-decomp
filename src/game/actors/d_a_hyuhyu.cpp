@@ -72,9 +72,9 @@ extern daHyuhyu_c_State data_ov091_021356d0; /* cloud: waiting */
 
 void func_02012694(u32 id, const Vector3 *pos);
 
-extern ModelFile gHyuhyuModelFile; /* BMD */
-extern AnimFile gHyuhyuAttackAnimationFile;  /* BCA: blow */
-extern AnimFile gHyuhyuWaitAnimationFile;  /* BCA: wait */
+extern ModelFile gHyuhyuModelFile;          /* BMD */
+extern AnimFile gHyuhyuAttackAnimationFile; /* BCA: blow */
+extern AnimFile gHyuhyuWaitAnimationFile;   /* BCA: wait */
 
 /* Actor ID 0xbf is PLAYER; dActor_c::mFlags bit 0x40000 is set while the
  * actor is in Yoshi's mouth. int-returning, so the ROM materializes the 0/1
@@ -87,9 +87,9 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & 0x40000) != 0;
 }
 
-ModelFile gHyuhyuModelFile(ASSET_HYUHYU_BMD);       /* BMD */
+ModelFile gHyuhyuModelFile(ASSET_HYUHYU_BMD);                 /* BMD */
 AnimFile gHyuhyuAttackAnimationFile(ASSET_HYUHYU_ATTACK_BCA); /* BCA: blow */
-AnimFile gHyuhyuWaitAnimationFile(ASSET_HYUHYU_WAIT_BCA);   /* BCA: wait */
+AnimFile gHyuhyuWaitAnimationFile(ASSET_HYUHYU_WAIT_BCA);     /* BCA: wait */
 
 typedef int (daHyuhyu_c::*HyuhyuStateFn)();
 

@@ -75,11 +75,11 @@ struct MenboCylinderOffset {
 };
 extern MenboCylinderOffset data_ov090_0213412c;
 /* 8-byte file handles: filePtr is the loaded file. */
-extern AnimFile gMenboMove2AnimationFile;  /* patrol anim, file 0x3a1 */
-extern AnimFile gMenboMove1AnimationFile;  /* water-chase anim, file 0x3a0 */
-extern AnimFile gMenboWait1AnimationFile;  /* water-rest anim, file 0x3a2 */
-extern AnimFile gMenboWait2AnimationFile;  /* idle anim, file 0x3a3 */
-extern ModelFile gMenboModelFile; /* model, file 0x39f */
+extern AnimFile gMenboMove2AnimationFile; /* patrol anim, file 0x3a1 */
+extern AnimFile gMenboMove1AnimationFile; /* water-chase anim, file 0x3a0 */
+extern AnimFile gMenboWait1AnimationFile; /* water-rest anim, file 0x3a2 */
+extern AnimFile gMenboWait2AnimationFile; /* idle anim, file 0x3a3 */
+extern ModelFile gMenboModelFile;         /* model, file 0x39f */
 /* Each node is the (entry, update) PMF pair the Behavior installs.
  * e4 idle, f4 water chase, 504 water rest, 514 patrol. */
 extern daMenbo_c::StateFn data_ov090_021344e4[2];

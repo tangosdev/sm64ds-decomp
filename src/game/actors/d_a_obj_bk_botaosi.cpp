@@ -55,8 +55,8 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
-extern ClsnFile gBkBotaosiCollisionFile;  /* collision KCL */
-extern ModelFile gBkBotaosiModelFile; /* plank BMD */
+extern ClsnFile gBkBotaosiCollisionFile; /* collision KCL */
+extern ModelFile gBkBotaosiModelFile;    /* plank BMD */
 extern struct CLPS_Block data_ov015_02113574;
 
 extern s8 gCurrentSublevel;

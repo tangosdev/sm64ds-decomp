@@ -44,9 +44,9 @@
 
 extern signed char gCurrentSublevel;
 
-ModelFile gBirikyuModelFile(0x02b1);  // BIRIKYU_BMD
-ModelFile gBirikyuElecModelFile(0x02b3);  // BIRIKYU_ELEC_BMD
-AnimFile gBirikyuElecAnimationFile(0x02b2);   // BIRIKYU_ELEC_BCA
+ModelFile gBirikyuModelFile(0x02b1);        // BIRIKYU_BMD
+ModelFile gBirikyuElecModelFile(0x02b3);    // BIRIKYU_ELEC_BMD
+AnimFile gBirikyuElecAnimationFile(0x02b2); // BIRIKYU_ELEC_BCA
 AnimFile data_ov070_0212360c(0x02b5);   // BIRIKYU_ELEC_STOP_BCA
 TexSeqFile gBirikyuElecTextureSequenceFile(0x02b4); // BIRIKYU_ELEC_BTP
 

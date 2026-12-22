@@ -111,8 +111,10 @@ s32 daFRing_c::InitResources() {
                              *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
                              *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
-    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
-    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
+    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000,
+                              0x1000, 0);
+    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, 0x40000000,
+                              0x1000, 0);
 
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115e4);
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, data_ov048_021115e4);
