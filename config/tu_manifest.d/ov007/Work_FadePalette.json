@@ -8,7 +8,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "Work_FadePalette is the only function in this file, .text 0x020bce70..0x020bcf90.",
-    "data_ov007_02102f28 is referenced only from that function and runs 0x02102f28..0x02103134."
+    "data_ov007_02102f28 is referenced only from that function and its palettes run 0x02102f28..0x02103128. The palette file's 12-byte CMNT chunk follows, unclaimed."
   ],
   "sections": [
     {
@@ -19,7 +19,7 @@
     {
       "name": ".data",
       "start": "0x02102f28",
-      "end": "0x02103134"
+      "end": "0x02103128"
     }
   ],
   "functions": [
@@ -35,9 +35,9 @@
     {
       "symbol": "data_ov007_02102f28",
       "address": "0x02102f28",
-      "size": "0x20c",
+      "size": "0x200",
       "binding": "STB_GLOBAL",
-      "evidence": "Eight 32-colour palettes (0x40 bytes each) indexed as base + (n << 6). The final 12 bytes are the CMNT chunk through the next symbol."
+      "evidence": "Eight 32-colour palettes (0x40 bytes each) indexed by the palette number."
     }
   ],
   "rodata": [],
@@ -78,7 +78,7 @@
         {
           "section": ".data",
           "start": "0x02102f28",
-          "end": "0x02103134",
+          "end": "0x02103128",
           "differingBytes": 0,
           "firstDiff": null
         }

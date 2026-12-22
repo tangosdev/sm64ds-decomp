@@ -430,7 +430,7 @@ void ParticleSprites_Create(void) {
     banks = gMenuWork->display->spriteBanks;
 
     sParticleSprites = (Ov007ParticleSprites *)func_ov007_020c3df4(0, sizeof(Ov007ParticleSprites));
-    sParticleSprites->group = SpriteGroup_Create(const_cast<int *>(data_ov007_020d7c6c), 2);
+    sParticleSprites->group = SpriteGroup_Create(data_ov007_020d7c6c, 2);
 
     sParticleSprites->tracking = (TrackingRecord *)func_ov007_020c3df4(
         data_ov007_02103234, data_ov007_020d7c6c[0] * sizeof(TrackingRecord));
@@ -608,6 +608,8 @@ extern const int data_ov007_020d7c5c[2][2] = {
 int data_ov007_02103230 = 0xffffffff;
 char data_ov007_02103234[] = {'2', 'D', 'E', 'f', 'f', 'e', 'c', 't', 0, 0, 0, 0};
 
+/* A sprite group layout: [0] is the item count, [2] each item's animation
+ * count. No code here reads the other words, so they are not typed further. */
 extern const int data_ov007_020d7c6c[11] = {
     0x3c, 0x3e8, 1, 0xa, 0xa, 0xa, 0xa, 0x1e, 0x3c, 0, 0x7d0,
 };

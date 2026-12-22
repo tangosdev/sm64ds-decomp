@@ -122,7 +122,7 @@ void MeshScene_BindSwing(Ov007Camera *camera, int idx) {
  * runs the frame 0x14 times to settle the mesh. */
 extern "C" void MeshScene_Create(void) {
     int i;
-    Ov007MeshMaterial *w;
+    const Ov007MeshMaterial *w;
     const u8 *bp;
     Ov007MeshMaterial *ret;
 
@@ -130,10 +130,9 @@ extern "C" void MeshScene_Create(void) {
         return;
 
     sMeshScene = (Ov007MeshScene *)func_ov007_020c3df4(0, sizeof(Ov007MeshScene));
-    sMeshScene->mesh =
-        Mesh_Create(15, 14, 0x6000, const_cast<Ov007MeshParams *>(&data_ov007_020d7cb0));
+    sMeshScene->mesh = Mesh_Create(15, 14, 0x6000, &data_ov007_020d7cb0);
 
-    w = const_cast<Ov007MeshMaterial *>(data_ov007_020d7cf8);
+    w = data_ov007_020d7cf8;
     bp = data_ov007_020d7c98;
     for (i = 0; i < 2; i++) {
         ret = MeshMaterial_Create(w);
@@ -143,10 +142,10 @@ extern "C" void MeshScene_Create(void) {
         bp++;
     }
 
-    sMeshScene->wave = MeshWave_Create(const_cast<Ov007MeshWaveParams *>(&data_ov007_020d7c9c));
+    sMeshScene->wave = MeshWave_Create(&data_ov007_020d7c9c);
 
     for (i = 0; i < 8; i++) {
-        sMeshScene->swings[i] = const_cast<Ov007SwingParams &>(data_ov007_020d7cc8).CreateSwing();
+        sMeshScene->swings[i] = data_ov007_020d7cc8.CreateSwing();
         MeshScene_BindSwing(gMenuWork->cameras[0], i);
     }
 
@@ -370,7 +369,7 @@ void MeshScene_Poke(int x, int y, int strength) {
 extern const u8 data_ov007_020d7c98[4] = {0, 0, 0, 0};
 
 extern const Ov007MeshWaveParams data_ov007_020d7c9c = {
-    0x1f4, 0x4fffb, (int)0xffffff58, 0x258, 0x320, 0x64,
+    0x1f4, 0x4fffb, -0xa8, 0x258, 0x320, 0x64,
 };
 
 extern const Ov007MeshParams data_ov007_020d7cb0 = {
@@ -387,4 +386,4 @@ extern const Ov007MeshMaterial data_ov007_020d7cf8[2] = {
     {0, 0, 0, 0x12c000, 0x12c000, 0x1000, 0x1000, 0, 0, 0xf, 0x7fff, 0, 0, 0x1f},
 };
 
-extern const VecFx32 data_ov007_020d7d60 = {0, 0, (fx32)0xfffffe00};
+extern const VecFx32 data_ov007_020d7d60 = {0, 0, -0x200};

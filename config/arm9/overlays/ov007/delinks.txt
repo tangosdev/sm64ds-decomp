@@ -815,7 +815,7 @@ src/Display_LoadObjSheet.cpp:
 src/Work_FadePalette.cpp:
     complete
     .text start:0x020bce70 end:0x020bcf90
-    .data start:0x02102f28 end:0x02103134
+    .data start:0x02102f28 end:0x02103128
 
 
 src/Work_Draw3D.cpp:

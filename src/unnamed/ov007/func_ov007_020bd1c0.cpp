@@ -17,13 +17,13 @@
 /* The lights' source points: lights[0] per menu, lights[1] in menu 0. */
 extern "C" const VecFx32 data_ov007_020d7c28 = {
     0xf000,
-    (fx32)0xffff0000,
-    (fx32)0xffffb000,
+    -0x10000,
+    -0x5000,
 };
 extern "C" const VecFx32 data_ov007_020d7c34[3] = {
-    {(fx32)0xfffff000, 0x1000, 0x1000},
-    {(fx32)0xfffff000, 0x1000, 0x1000},
-    {(fx32)0xfffff000, 0x1000, 0x1000},
+    {-0x1000, 0x1000, 0x1000},
+    {-0x1000, 0x1000, 0x1000},
+    {-0x1000, 0x1000, 0x1000},
 };
 
 extern "C" void Work_FadePalette(short n, int m);
