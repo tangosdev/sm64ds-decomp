@@ -356,8 +356,7 @@ void daWbm_c::StateBounce()
 /* The hit check. Touching a player hurts them, and a bomb
  * bursts with a splash; touching a BOMBHEI (actor 206) bursts a bomb too. Returns 1
  * when the bomb burst. */
-int daWbm_c::CheckContact()
-{
+int daWbm_c::CheckContact() {
     Vector3 pos;
     u32 otherID = mdCcAc_c.otherOwner;
     if (otherID != 0) {

@@ -45,7 +45,8 @@ ModelFile data_ov002_0210d9f0(0x9c0c);
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
-int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
+int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr *clsn, dExtSimpleModel_c *model,
+                                             int flags) {
     Vector3 v;
 
     if (mDeathState != 8)

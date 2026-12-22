@@ -119,14 +119,12 @@ void daKpFr_c::CallStateBehavior() {
     (this->**method)();
 }
 
-int daKpFr_c::EnterChase()
-{
+int daKpFr_c::EnterChase() {
     mHorzSpeed = 40960;
     mStateTimer = 105;
     mStateResult = 0;
     return 1;
 }
-
 
 int daKpFr_c::ExecuteChase() {
     daPly_c *player;
@@ -147,8 +145,7 @@ int daKpFr_c::ExecuteChase() {
   return 1;
 }
 
-int daKpFr_c::EnterEaten()
-{
+int daKpFr_c::EnterEaten() {
     mdCcAc_c.Clear();
     mStateResult = 1;
     return 1;
@@ -203,36 +200,38 @@ void daKpFr_c::UpdateCollision(dBgCh_Actr *clsn) {
 
 void func_02012694(unsigned int id, const Vector3 *pos);
 
-void daKpFr_c::CheckPlayerHit(){
-  dActor_c* found;
-  daPly_c *player;
-  int b;
-  unsigned int id = mdCcAc_c.otherOwner;
-  if (id == 0) return;
-  found = dActor_c::FindWithID(id);
-  if (found == 0) return;
-  b = (found->actorID == 0xbf);
-  if (b == 0) return;
-  player = (daPly_c *)found;
-  b = ((mFlags & 0x20000) != 0);
-  if (b != 0) {
-      SetState(1);
-      return;
-  }
-  if (player->mIsVanish != 0) return;
-  player->Burn();
-  Kill();
+void daKpFr_c::CheckPlayerHit() {
+    dActor_c *found;
+    daPly_c *player;
+    int b;
+    unsigned int id = mdCcAc_c.otherOwner;
+    if (id == 0)
+        return;
+    found = dActor_c::FindWithID(id);
+    if (found == 0)
+        return;
+    b = (found->actorID == 0xbf);
+    if (b == 0)
+        return;
+    player = (daPly_c *)found;
+    b = ((mFlags & 0x20000) != 0);
+    if (b != 0) {
+        SetState(1);
+        return;
+    }
+    if (player->mIsVanish != 0)
+        return;
+    player->Burn();
+    Kill();
 }
 
-void daKpFr_c::Kill()
-{
+void daKpFr_c::Kill() {
     func_02012694(0x166, &mCamSpacePos);
     SmallPoofDust();
     MarkForDestruction();
 }
 
-void daKpFr_c::RevertOffLedge()
-{
+void daKpFr_c::RevertOffLedge() {
     Vector3 pos;
 
     if (!mWithMeshClsn.IsOnGround()) return;
@@ -253,7 +252,6 @@ void daKpFr_c::RevertOffLedge()
         mPos.z = mPrevPos.z;
     }
 }
-
 
 int daKpFr_c::OnYoshiTryEat()
 {

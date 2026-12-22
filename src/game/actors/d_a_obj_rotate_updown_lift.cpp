@@ -281,8 +281,7 @@ void daObjRotateUpdownLift_c::UpdateShadowAndClip() {
 
 // 0x02131340 (0x48)
 /* Write the model matrix: full rotation, translation at 1/8 of position. */
-void daObjRotateUpdownLift_c::UpdateModelMatrix()
-{
+void daObjRotateUpdownLift_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
     mModel.mat4x3.t.y = mPos.y >> 3;

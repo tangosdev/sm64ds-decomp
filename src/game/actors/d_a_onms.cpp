@@ -317,8 +317,7 @@ void daOnms_c::NextMove()
 }
 
 /* State 1: sit still, take the next move after 0x14 frames, watch for a hit. */
-void daOnms_c::StateWait()
-{
+void daOnms_c::StateWait() {
     mTumbling = 0;
     if (mStateTimer == 20)
         NextMove();
@@ -621,13 +620,9 @@ daOnms_c *daOnms_c_classInit() {
 ModelFile gOnimasuModelFile(ASSET_ONIMASU_BMD);
 ClsnFile gOnimasuCollisionFile(ASSET_ONIMASU_KCL);
 daOnms_cStateEntry data_ov092_02132568[9] = {
-    &daOnms_c::StateLand,
-    &daOnms_c::StateWait,
-    &daOnms_c::StateRollPosZ,
-    &daOnms_c::StateRollNegZ,
-    &daOnms_c::StateRollNegX,
-    &daOnms_c::StateRollPosX,
-    &daOnms_c::StateKnocked,
-    reinterpret_cast<daOnms_cState>(&daOnms_c::StateBounce),
+    &daOnms_c::StateLand,     &daOnms_c::StateWait,
+    &daOnms_c::StateRollPosZ, &daOnms_c::StateRollNegZ,
+    &daOnms_c::StateRollNegX, &daOnms_c::StateRollPosX,
+    &daOnms_c::StateKnocked,  reinterpret_cast<daOnms_cState>(&daOnms_c::StateBounce),
     &daOnms_c::StateSink,
 };

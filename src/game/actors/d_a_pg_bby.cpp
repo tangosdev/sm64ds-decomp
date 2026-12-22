@@ -328,8 +328,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
 }
 
 /* State 4, enter. */
-int daPgBby_c::StateEatenEnter()
-{
+int daPgBby_c::StateEatenEnter() {
     mSubState = 0;
     mHorzSpeed = 0;
     mCylClsn.Clear();
@@ -339,8 +338,7 @@ int daPgBby_c::StateEatenEnter()
 
 /* State 4, update: the carrier's message 0xb2, then wait for the talk to
    close and be put down. */
-int daPgBby_c::StateEatenUpdate()
-{
+int daPgBby_c::StateEatenUpdate() {
     switch (mSubState) {
     case 0:
     {
@@ -390,8 +388,7 @@ int daPgBby_c::StateEatenUpdate()
 /* State 5, enter: spat out by Yoshi -- appear 0x50 units in front of the
    eating player and raycast down from above it. The statement order below
    is the retail schedule's. */
-int daPgBby_c::StateSpitOutEnter()
-{
+int daPgBby_c::StateSpitOutEnter() {
     Vector3 from;
     Vector3 *fromp;
     daPly_c *eater;
@@ -462,8 +459,7 @@ int daPgBby_c::StateSpitOutEnter()
 }
 
 /* State 5, update: fall, bounce once at 40% and settle back into state 0. */
-int daPgBby_c::StateSpitOutUpdate()
-{
+int daPgBby_c::StateSpitOutUpdate() {
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     if (mWithMeshClsn.JustHitGround()) {
         mSpeed.y = (mSpeed.y * -0x28) / 100;
@@ -583,8 +579,7 @@ int daPgBby_c::GuardStepHeight() {
 
 /* Touched by the player (actor 0xbf): enter state 4 while talking, or
    state 2 when the player grabs it. */
-int daPgBby_c::CheckPlayerTouch()
-{
+int daPgBby_c::CheckPlayerTouch() {
     daPly_c *a;
     int isType;
     int flag;

@@ -70,14 +70,14 @@ struct daPgBby_c : dActor_c {
     void CheckRespawn();                    /* respawn check */
     void CheckNearMother();                 /* near the mother: state 3 */
     void CheckDive();                       /* a diving player: state 1 */
-    int  CheckPlayerTouch();                /* touched: state 4 or 2 */
+    int CheckPlayerTouch();                 /* touched: state 4 or 2 */
     int GuardStepHeight();                  /* step-height guard */
     void UpdateFloorAndWalls(dBgCh_Actr *clsn); /* slope/wall pass */
     void UpdateModelAndShadow();                /* place the model, size the shadow */
-    int  StateSpitOutUpdate();              /* state 5, update */
-    int  StateSpitOutEnter();               /* state 5, enter */
-    int  StateEatenUpdate();                /* state 4, update */
-    int  StateEatenEnter();                 /* state 4, enter */
+    int StateSpitOutUpdate();                   /* state 5, update */
+    int StateSpitOutEnter();                    /* state 5, enter */
+    int StateEatenUpdate();                     /* state 4, update */
+    int StateEatenEnter();                      /* state 4, enter */
     int StateWalkToMotherUpdate();          /* state 3, update */
     int StateWalkToMotherEnter();           /* state 3, enter */
     int StateHeldUpdate();                  /* state 2, update */

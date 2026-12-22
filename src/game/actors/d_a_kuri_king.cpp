@@ -574,9 +574,7 @@ void daKuriKing_c::UpdateMegaKnockback() {
         WalkAlongRing();
 }
 
-void daKuriKing_c::EnterMegaKnockback()
-{
-}
+void daKuriKing_c::EnterMegaKnockback() {}
 
 void daKuriKing_c::UpdateKnockback() {
     if (ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1) == 0) {
