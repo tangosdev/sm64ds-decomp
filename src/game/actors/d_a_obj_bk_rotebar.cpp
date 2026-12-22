@@ -31,8 +31,8 @@ enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBA
 struct KCL_File;
 struct CLPS_Block;
 
-extern ClsnFile gBkRotebarCollisionFile;  /* collision KCL */
-extern ModelFile gBkRotebarModelFile; /* bar BMD */
+extern ClsnFile gBkRotebarCollisionFile; /* collision KCL */
+extern ModelFile gBkRotebarModelFile;    /* bar BMD */
 extern struct CLPS_Block data_ov015_02113654;
 
 daObjBk_Rotebar_c *daObjBk_Rotebar_c_classInit() {

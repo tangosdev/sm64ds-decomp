@@ -51,11 +51,11 @@ struct daBtfly_c : dActor_c {
     /* dExtShadowModel_c member, named by the class's own destructor calling
        dExtShadowModel_c's D1 at +0x188 -- a relocation the ROM build
        checks. Was a u8 marker. [_ZN9daBtfly_cD0Ev, now in src/game/actors/d_a_btfly.cpp] */
-    dExtShadowModel_c mShadowModel;             /* 0x188 */
+    dExtShadowModel_c mShadowModel; /* 0x188 */
     /* dExtShadowModel_c member, named by the class's own destructor calling
        dExtShadowModel_c's D1 at +0x1b0 -- a relocation the ROM build
        checks. Was a u8 marker. [_ZN9daBtfly_cD0Ev, now in src/game/actors/d_a_btfly.cpp] */
-    dExtShadowModel_c mIronBallShadowModel;     /* 0x1b0 */
+    dExtShadowModel_c mIronBallShadowModel; /* 0x1b0 */
     /* dBgCh_Actr member, named by the class's own destructor calling
        dBgCh_Actr's D1 at +0x1d8 -- a relocation the ROM build
        checks. Was a u8 marker. [_ZN9daBtfly_cD0Ev, now in src/game/actors/d_a_btfly.cpp] */

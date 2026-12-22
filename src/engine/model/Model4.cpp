@@ -55,7 +55,8 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
     if (file.bones) file.bones = (BMD_Bone *)REBASE(file.bones);
     for (i = 0; i < file.numBones; i++) {
         BMD_Bone *b = file.bones + i;
-        if (b->name) b->name = REBASE(b->name);
+        if (b->name)
+            b->name = REBASE(b->name);
         if (b->materialIds) b->materialIds = (u8 *)REBASE(b->materialIds);
         if (b->displayListIds)
             b->displayListIds = (u8 *)REBASE(b->displayListIds);
@@ -68,7 +69,8 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
         if (g->lists) g->lists = (BMD_DisplayList *)((int)g->lists + base);
         for (k = 0; k < (int)g->numLists; k++) {
             BMD_DisplayList *d = g->lists + k;
-            if (d->transformIds) d->transformIds = (void *)((int)d->transformIds + base);
+            if (d->transformIds)
+                d->transformIds = (void *)((int)d->transformIds + base);
             if (d->data) d->data = (void *)((int)d->data + base);
         }
     }
@@ -144,93 +146,93 @@ extern "C" int func_02046564(void *p) {
    records it builds from them (ModelComponents' materials and bones,
    dExtModel_c.h and ModelComponents.cpp's MaterialState). Fields no code
    here touches stay padding. */
-typedef struct SrcA {        /* BMD_Material */
+typedef struct SrcA { /* BMD_Material */
     int pad_00;
-    int textureId;           /* 0x04 */
-    int paletteId;           /* 0x08 */
-    int texScaleS;           /* 0x0c */
-    int texScaleT;           /* 0x10 */
-    u16 texRotation;         /* 0x14 */
+    int textureId;   /* 0x04 */
+    int paletteId;   /* 0x08 */
+    int texScaleS;   /* 0x0c */
+    int texScaleT;   /* 0x10 */
+    u16 texRotation; /* 0x14 */
     u16 pad_16;
-    int texTransS;           /* 0x18 */
-    int texTransT;           /* 0x1c */
-    int texImageParam;       /* 0x20 */
-    int flags;               /* 0x24 */
-    int diffuseAmbient;      /* 0x28 */
-    int specularEmission;    /* 0x2c */
+    int texTransS;        /* 0x18 */
+    int texTransT;        /* 0x1c */
+    int texImageParam;    /* 0x20 */
+    int flags;            /* 0x24 */
+    int diffuseAmbient;   /* 0x28 */
+    int specularEmission; /* 0x2c */
 } SrcA;
 
-typedef struct ElemA {       /* the runtime material, MaterialState */
-    int textureId;           /* 0x00 */
-    int paletteId;           /* 0x04 */
-    int texScaleS;           /* 0x08 */
-    int texScaleT;           /* 0x0c */
-    u16 texRotation;         /* 0x10 */
+typedef struct ElemA { /* the runtime material, MaterialState */
+    int textureId;     /* 0x00 */
+    int paletteId;     /* 0x04 */
+    int texScaleS;     /* 0x08 */
+    int texScaleT;     /* 0x0c */
+    u16 texRotation;   /* 0x10 */
     u16 pad_12;
-    int texTransS;           /* 0x14 */
-    int texTransT;           /* 0x18 */
-    int texImageParam;       /* 0x1c */
-    int texPlttBase;         /* 0x20 */
-    int polygonAttr;         /* 0x24 */
-    int difAmb;              /* 0x28 */
-    int speEmi;              /* 0x2c */
+    int texTransS;     /* 0x14 */
+    int texTransT;     /* 0x18 */
+    int texImageParam; /* 0x1c */
+    int texPlttBase;   /* 0x20 */
+    int polygonAttr;   /* 0x24 */
+    int difAmb;        /* 0x28 */
+    int speEmi;        /* 0x2c */
 } ElemA;
 
-typedef struct SrcB {        /* BMD_Bone */
+typedef struct SrcB { /* BMD_Bone */
     int pad_00[2];
-    s16 parentOffset;        /* 0x08 - in bones, 0 at the root */
+    s16 parentOffset; /* 0x08 - in bones, 0 at the root */
     s16 pad_0a;
     int pad_0c;
-    int scaleX;              /* 0x10 */
-    int scaleY;              /* 0x14 */
-    int scaleZ;              /* 0x18 */
-    u16 rotX;                /* 0x1c */
-    u16 rotY;                /* 0x1e */
-    u16 rotZ;                /* 0x20 */
+    int scaleX; /* 0x10 */
+    int scaleY; /* 0x14 */
+    int scaleZ; /* 0x18 */
+    u16 rotX;   /* 0x1c */
+    u16 rotY;   /* 0x1e */
+    u16 rotZ;   /* 0x20 */
     u16 pad_22;
-    int transX;              /* 0x24 */
-    int transY;              /* 0x28 */
-    int transZ;              /* 0x2c */
+    int transX; /* 0x24 */
+    int transY; /* 0x28 */
+    int transZ; /* 0x2c */
     int pad_30[4];
 } SrcB;
 
-typedef struct ElemB {       /* ModelBone */
+typedef struct ElemB { /* ModelBone */
     int pad_00[3];
-    int scaleX;              /* 0x0c */
-    int scaleY;              /* 0x10 */
-    int scaleZ;              /* 0x14 */
-    u16 scaled;              /* 0x18 */
-    u16 rotX;                /* 0x1a */
-    u16 rotY;                /* 0x1c */
-    u16 rotZ;                /* 0x1e */
-    int transX;              /* 0x20 */
-    int transY;              /* 0x24 */
-    int transZ;              /* 0x28 */
-    int anim;                /* 0x2c */
-    u16 animFrame;           /* 0x30 */
+    int scaleX;    /* 0x0c */
+    int scaleY;    /* 0x10 */
+    int scaleZ;    /* 0x14 */
+    u16 scaled;    /* 0x18 */
+    u16 rotX;      /* 0x1a */
+    u16 rotY;      /* 0x1c */
+    u16 rotZ;      /* 0x1e */
+    int transX;    /* 0x20 */
+    int transY;    /* 0x24 */
+    int transZ;    /* 0x28 */
+    int anim;      /* 0x2c */
+    u16 animFrame; /* 0x30 */
     u16 pad_32;
 } ElemB;
 
-typedef struct T14 {         /* BMD_Texture */
+typedef struct T14 { /* BMD_Texture */
     int pad_00[4];
-    int flags;               /* 0x10 */
+    int flags; /* 0x10 */
 } T14;
 
-typedef struct T16 {         /* BMD_Palette */
+typedef struct T16 { /* BMD_Palette */
     int pad_00[3];
-    int vramOffset;          /* 0x0c */
+    int vramOffset; /* 0x0c */
 } T16;
 
-typedef struct Desc {        /* BMD_File */
+typedef struct Desc { /* BMD_File */
     int pad_00;
-    u32 numBones;            /* 0x04 */
-    SrcB *bones;             /* 0x08 */
+    u32 numBones; /* 0x04 */
+    SrcB *bones;  /* 0x08 */
     int pad_0c[3];
-    T14 *textures;           /* 0x18 */
+    T14 *textures; /* 0x18 */
     int pad_1c;
-    T16 *palettes;           /* 0x20 */
-    u32 numMaterials;        /* 0x24 */
-    SrcA *materials;         /* 0x28 */
+    T16 *palettes;    /* 0x20 */
+    u32 numMaterials; /* 0x24 */
+    SrcA *materials;  /* 0x28 */
     int pad_2c;
     int numWeightedMatrices; /* 0x30 */
 } Desc;

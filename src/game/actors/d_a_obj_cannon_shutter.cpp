@@ -42,8 +42,8 @@ extern unsigned char gCurrentStarId;
 
 extern CLPS_Block data_ov002_0210d7f4;
 
-extern ModelFile gCannonShutterModelFile; /* the BMD model */
-extern ClsnFile gCannonShutterCollisionFile;  /* the KCL collision mesh */
+extern ModelFile gCannonShutterModelFile;    /* the BMD model */
+extern ClsnFile gCannonShutterCollisionFile; /* the KCL collision mesh */
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */

@@ -51,8 +51,8 @@ enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANK
 #include "math/MtxStack.h"
 
 struct KCL_File;
-extern ClsnFile gRcBurankoCollisionFile;  /* the collision KCL  */
-extern ModelFile gRcBurankoModelFile; /* the platform's BMD */
+extern ClsnFile gRcBurankoCollisionFile; /* the collision KCL  */
+extern ModelFile gRcBurankoModelFile;    /* the platform's BMD */
 extern CLPS_Block data_ov036_02112b68;
 
 /* -------------------------------------------------------------------------- */

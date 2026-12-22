@@ -37,8 +37,8 @@ struct KCL_File;
 /* This TU hands the stage map's two-entry collision-property block to
    SetFile. */
 
-extern ClsnFile gHmBasketCollisionFile;  /* the KCL */
-extern ModelFile gHmBasketModelFile; /* the BMD */
+extern ClsnFile gHmBasketCollisionFile; /* the KCL */
+extern ModelFile gHmBasketModelFile;    /* the BMD */
 extern CLPS_Block data_ov030_02114ee4;
 
 daObjHmBskt_c *daObjHmBskt_c_classInit() {

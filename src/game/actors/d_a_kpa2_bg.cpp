@@ -90,7 +90,7 @@ int daKpa2Bg_c::InitResources() {
     mStageModel.SetFile(dExtSimpleModel_c::LoadFile(daKpa2Bg_c_ModelFile), 1, -1);
     UpdateClsnMatrix();
     mStageMeshCollider.SetFile(dBgW_Kc::LoadFile(daKpa2Bg_c_ClsnFile), mClsnMat, 0x1000, mAngle.y,
-                                 *(&data_ov046_021115bc));
+                               *(&data_ov046_021115bc));
     mStageMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mStageMeshCollider.Enable(this);
     mAngleXSpeed = 0;

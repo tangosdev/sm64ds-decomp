@@ -106,9 +106,9 @@ extern u8             data_0209d6bc;
 extern u8 gShowTouchScreenArrows;
 extern s8 gCurrentSublevel;
 
-extern ModelFile gCJugemModelFile;         /* model file */
+extern ModelFile gCJugemModelFile;                 /* model file */
 extern AnimFile gCJugemWaitAnimationFile;          /* animation file */
-extern TexSeqFile gCJugemWaitCTextureSequenceFile;        /* texture sequence file */
+extern TexSeqFile gCJugemWaitCTextureSequenceFile; /* texture sequence file */
 extern JugemVec3        data_ov085_02130840;  /* home position */
 extern JugemVec3        data_ov085_0213084c;  /* approach target */
 

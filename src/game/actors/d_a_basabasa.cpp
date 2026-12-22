@@ -38,15 +38,15 @@ enum daBasabasa_c_AssetId {
 void func_02012694(unsigned int id, const Vector3 *pos);
 
 extern AnimFile gBasabasaFlyAnimationFile;  /* flying animation */
-extern ModelFile gBasabasaModelFile; /* flying model */
-extern AnimFile gBasabasaWaitAnimationFile;  /* hanging animation */
-extern ModelFile gBasabasaWaitModelFile; /* hanging model */
+extern ModelFile gBasabasaModelFile;        /* flying model */
+extern AnimFile gBasabasaWaitAnimationFile; /* hanging animation */
+extern ModelFile gBasabasaWaitModelFile;    /* hanging model */
 
 /* The four states, by the address of their .bss record. */
-extern daBasabasa_c::State sBasabasaChaseState; /* chase */
+extern daBasabasa_c::State sBasabasaChaseState;  /* chase */
 extern daBasabasa_c::State sBasabasaReturnState; /* return */
-extern daBasabasa_c::State sBasabasaPerchState; /* perch */
-extern daBasabasa_c::State sBasabasaDropState; /* drop */
+extern daBasabasa_c::State sBasabasaPerchState;  /* perch */
+extern daBasabasa_c::State sBasabasaDropState;   /* drop */
 
 /* The compiler writes the whole body: the vtable store, the dExtShadowModel_c, both
  * dExtAnmModel_c, the dBgCh_Actr and the dCcAc_c in reverse declaration order,
@@ -456,4 +456,4 @@ daBasabasa_c::State sBasabasaPerchState = {&daBasabasa_c::EnterPerch, &daBasabas
 daBasabasa_c::State sBasabasaDropState = {&daBasabasa_c::EnterDrop, &daBasabasa_c::ExecuteDrop};
 daBasabasa_c::State sBasabasaChaseState = {&daBasabasa_c::EnterChase, &daBasabasa_c::ExecuteChase};
 daBasabasa_c::State sBasabasaReturnState = {&daBasabasa_c::EnterReturn,
-                                           &daBasabasa_c::ExecuteReturn};
+                                            &daBasabasa_c::ExecuteReturn};

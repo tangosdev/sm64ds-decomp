@@ -20,8 +20,8 @@ enum d_a_obj_wanwan_shutter_AssetId {
 
 /* This overlay's file handles and collision-parameter block. The two handles
    are constructed by this TU's static initializer. */
-extern ModelFile gBWanShutterModelFile; /* the BMD model */
-extern ClsnFile gBWanShutterCollisionFile;  /* the KCL collision mesh */
+extern ModelFile gBWanShutterModelFile;    /* the BMD model */
+extern ClsnFile gBWanShutterCollisionFile; /* the KCL collision mesh */
 extern CLPS_Block data_ov014_02114558;
 
 /* Reconstructed source-style name. Historical alias: ChainChompFence_Spawn.

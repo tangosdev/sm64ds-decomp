@@ -1880,35 +1880,35 @@ AnimFile gKingIceDonketuWaitAnimationFile(ASSET_KING_ICE_DONKETU_WAIT_BCA);
 CylinderOffset data_ov073_02123040 = {0, -0x60000, 0};
 
 daKing_Donketu_c::State sKingDonketuIntroTalkState = {&daKing_Donketu_c::EnterIntroTalk,
-                                               &daKing_Donketu_c::UpdateIntroTalk};
+                                                      &daKing_Donketu_c::UpdateIntroTalk};
 daKing_Donketu_c::State sKingDonketuIntroTalkEndState = {&daKing_Donketu_c::EnterIntroTalkEnd,
-                                               &daKing_Donketu_c::UpdateIntroTalkEnd};
+                                                         &daKing_Donketu_c::UpdateIntroTalkEnd};
 daKing_Donketu_c::State sKingDonketuChaseState = {&daKing_Donketu_c::EnterChase,
-                                               &daKing_Donketu_c::UpdateChase};
+                                                  &daKing_Donketu_c::UpdateChase};
 daKing_Donketu_c::State sKingDonketuTurnToSpawnState = {&daKing_Donketu_c::EnterTurnToSpawn,
-                                               &daKing_Donketu_c::UpdateTurnToSpawn};
+                                                        &daKing_Donketu_c::UpdateTurnToSpawn};
 daKing_Donketu_c::State sKingDonketuHitReactionState = {&daKing_Donketu_c::EnterHitReaction,
-                                               &daKing_Donketu_c::UpdateHitReaction};
+                                                        &daKing_Donketu_c::UpdateHitReaction};
 daKing_Donketu_c::State sKingDonketuKnockedOffEdgeState = {&daKing_Donketu_c::EnterKnockedOffEdge,
-                                               &daKing_Donketu_c::UpdateKnockedOffEdge};
+                                                           &daKing_Donketu_c::UpdateKnockedOffEdge};
 daKing_Donketu_c::State sKingDonketuEdgeWobbleState = {&daKing_Donketu_c::EnterEdgeWobble,
-                                               &daKing_Donketu_c::UpdateEdgeWobble};
+                                                       &daKing_Donketu_c::UpdateEdgeWobble};
 daKing_Donketu_c::State sKingDonketuDefeatFallState = {&daKing_Donketu_c::EnterDefeatFall,
-                                               &daKing_Donketu_c::UpdateDefeatFall};
-daKing_Donketu_c::State sKingDonketuFirstWaypointHopState = {&daKing_Donketu_c::EnterFirstWaypointHop,
-                                               &daKing_Donketu_c::UpdateFirstWaypointHop};
+                                                       &daKing_Donketu_c::UpdateDefeatFall};
+daKing_Donketu_c::State sKingDonketuFirstWaypointHopState = {
+    &daKing_Donketu_c::EnterFirstWaypointHop, &daKing_Donketu_c::UpdateFirstWaypointHop};
 daKing_Donketu_c::State sKingDonketuWaypointHopState = {&daKing_Donketu_c::EnterWaypointHop,
-                                               &daKing_Donketu_c::UpdateWaypointHop};
+                                                        &daKing_Donketu_c::UpdateWaypointHop};
 daKing_Donketu_c::State sKingDonketuLeapToSpawnState = {&daKing_Donketu_c::EnterLeapToSpawn,
-                                               &daKing_Donketu_c::UpdateLeapToSpawn};
+                                                        &daKing_Donketu_c::UpdateLeapToSpawn};
 daKing_Donketu_c::State sKingDonketuJumpEndState = {&daKing_Donketu_c::EnterJumpEnd,
-                                               &daKing_Donketu_c::UpdateJumpEnd};
-daKing_Donketu_c::State sKingDonketuDefeatCutscene1State = {(int(daKing_Donketu_c::*)()) &
-                                                   daKing_Donketu_c::EnterDefeatCutscene1,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene1};
-daKing_Donketu_c::State sKingDonketuDefeatCutscene2State = {&daKing_Donketu_c::EnterDefeatCutscene2,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene2};
-daKing_Donketu_c::State sKingDonketuDefeatCutscene3State = {&daKing_Donketu_c::EnterDefeatCutscene3,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene3};
+                                                    &daKing_Donketu_c::UpdateJumpEnd};
+daKing_Donketu_c::State sKingDonketuDefeatCutscene1State = {
+    (int(daKing_Donketu_c::*)()) & daKing_Donketu_c::EnterDefeatCutscene1,
+    &daKing_Donketu_c::UpdateDefeatCutscene1};
+daKing_Donketu_c::State sKingDonketuDefeatCutscene2State = {
+    &daKing_Donketu_c::EnterDefeatCutscene2, &daKing_Donketu_c::UpdateDefeatCutscene2};
+daKing_Donketu_c::State sKingDonketuDefeatCutscene3State = {
+    &daKing_Donketu_c::EnterDefeatCutscene3, &daKing_Donketu_c::UpdateDefeatCutscene3};
 daKing_Donketu_c::State sKingDonketuDefeatState = {&daKing_Donketu_c::EnterDefeat,
-                                               &daKing_Donketu_c::UpdateDefeat};
+                                                   &daKing_Donketu_c::UpdateDefeat};

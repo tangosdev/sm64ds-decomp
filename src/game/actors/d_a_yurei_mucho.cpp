@@ -622,13 +622,13 @@ void daYurei_Mucho_c::KillWithCoins() {
 typedef int (daYurei_Mucho_c::*YureiMuchoStateFn)();
 
 daYurei_Mucho_c::State sYureiMuchoIdleState = {&daYurei_Mucho_c::EnterIdle,
-                                              &daYurei_Mucho_c::UpdateIdle};
+                                               &daYurei_Mucho_c::UpdateIdle};
 daYurei_Mucho_c::State sYureiMuchoChaseState = {&daYurei_Mucho_c::EnterChase,
-                                              &daYurei_Mucho_c::UpdateChase};
+                                                &daYurei_Mucho_c::UpdateChase};
 daYurei_Mucho_c::State sYureiMuchoShootState = {(YureiMuchoStateFn)&daYurei_Mucho_c::EnterShoot,
-                                              &daYurei_Mucho_c::UpdateShoot};
+                                                &daYurei_Mucho_c::UpdateShoot};
 daYurei_Mucho_c::State sYureiMuchoBumpedState = {&daYurei_Mucho_c::EnterBumped,
-                                              &daYurei_Mucho_c::UpdateBumped};
+                                                 &daYurei_Mucho_c::UpdateBumped};
 
 /* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h). The
  * retail values are unchanged. */

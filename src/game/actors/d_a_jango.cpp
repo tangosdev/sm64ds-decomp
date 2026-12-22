@@ -206,9 +206,9 @@ int daJango_c::InitResources()
     bmd = dExtSimpleModel_c::LoadFile(gJangoModelFile); /* jango.bmd */
     mBlendAnmModel.SetFile((BMD_File *)bmd, 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(gJangoAttackAnimationFile);                   /* jango_attack.bca */
-    dExtFrameCtrl_c::LoadFile(gJangoDamageAnimationFile);                   /* jango_damage.bca */
-    dExtFrameCtrl_c::LoadFile(gJangoFlyAnimationFile);                   /* jango_fly.bca */
+    dExtFrameCtrl_c::LoadFile(gJangoAttackAnimationFile); /* jango_attack.bca */
+    dExtFrameCtrl_c::LoadFile(gJangoDamageAnimationFile); /* jango_damage.bca */
+    dExtFrameCtrl_c::LoadFile(gJangoFlyAnimationFile);    /* jango_fly.bca */
     dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
@@ -877,7 +877,8 @@ int daJango_c::UpdateSwoopState() {
    the velocity words and mVertAccel. */
 int daJango_c::EnterHurtState() {
     dActor_c* found;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, 0x40000000, 0x1000,
+                           0);
     mStateParam = 1;
     if (mHeldActorID != 0 && (found = dActor_c::FindWithID(mHeldActorID)) != 0) {
         found->mVertAccel = -0x2000;

@@ -138,7 +138,8 @@ s32 daObj1UpLogo_c::InitResources() {
         return 0;
     dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_02110aa4.filePtr,
                              *(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr, kBtpFlags, 0, frame);
+    mTextureSequence.SetFile(*(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr, kBtpFlags, 0,
+                             frame);
     mState = 0;
     mStartPos.x = mPos.x;
     mStartPos.y = mPos.y;

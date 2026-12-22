@@ -61,13 +61,13 @@ enum { kPlayerActorId = 0xbf };
  * a declared ~Vector3, which would register at exit). */
 
 extern ModelFile gBakubakuModelFile;            /* model 0x295 */
-extern AnimFile gBakubakuSwimAnimationFile;            /* swim anim 0x297 */
-extern AnimFile gBakubakuAttackAnimationFile;            /* bite anim 0x296 */
-extern daBakubaku_c::State sBakubakuWanderState; /* wander */
-extern daBakubaku_c::State sBakubakuPauseState; /* pause */
-extern daBakubaku_c::State sBakubakuChaseState; /* chase */
+extern AnimFile gBakubakuSwimAnimationFile;     /* swim anim 0x297 */
+extern AnimFile gBakubakuAttackAnimationFile;   /* bite anim 0x296 */
+extern daBakubaku_c::State sBakubakuWanderState;  /* wander */
+extern daBakubaku_c::State sBakubakuPauseState;   /* pause */
+extern daBakubaku_c::State sBakubakuChaseState;   /* chase */
 extern daBakubaku_c::State sBakubakuSurfaceState; /* surface */
-extern daBakubaku_c::State sBakubakuDiveState; /* dive */
+extern daBakubaku_c::State sBakubakuDiveState;    /* dive */
 extern s32 gWaterHeight;
 
 extern VecFx32 data_ov032_021137cc; /* body cylinder */
@@ -332,7 +332,8 @@ int daBakubaku_c::ExecuteChase() {
             mStateTimer = 0;
             mHorzSpeed = 0x14000;
             unk_429 = 0;
-            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, 0x40000000, 0x1000,
+                              0);
             if (mAngTarget > 0)
                 SetState(&sBakubakuSurfaceState);
             else
@@ -569,8 +570,10 @@ void daBakubaku_c::HandleCylinderHit() {
         return;
     }
 
-    if (mState == &sBakubakuDiveState) return;
-    if (mState == &sBakubakuSurfaceState) return;
+    if (mState == &sBakubakuDiveState)
+        return;
+    if (mState == &sBakubakuSurfaceState)
+        return;
 
     Vector3 hv;
     hv.x = mPos.x;
@@ -632,11 +635,11 @@ ModelFile gBakubakuModelFile(ASSET_BAKUBAKU_BMD);
 AnimFile gBakubakuSwimAnimationFile(ASSET_BAKUBAKU_SWIM_BCA);
 AnimFile gBakubakuAttackAnimationFile(ASSET_BAKUBAKU_ATTACK_BCA);
 daBakubaku_c::State sBakubakuWanderState = {&daBakubaku_c::EnterWander,
-                                           &daBakubaku_c::ExecuteWander};
+                                            &daBakubaku_c::ExecuteWander};
 daBakubaku_c::State sBakubakuPauseState = {&daBakubaku_c::EnterPause, &daBakubaku_c::ExecutePause};
 daBakubaku_c::State sBakubakuChaseState = {&daBakubaku_c::EnterChase, &daBakubaku_c::ExecuteChase};
 daBakubaku_c::State sBakubakuDiveState = {&daBakubaku_c::EnterDive, &daBakubaku_c::ExecuteDive};
 daBakubaku_c::State sBakubakuSurfaceState = {&daBakubaku_c::EnterSurface,
-                                           &daBakubaku_c::ExecuteSurface};
+                                             &daBakubaku_c::ExecuteSurface};
 VecFx32 data_ov032_021137cc = {0, -0x28000, 0x58000};  /* body cylinder */
 VecFx32 data_ov032_021137d8 = {0, -0x30000, -0x20000}; /* head cylinder */

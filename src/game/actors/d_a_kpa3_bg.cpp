@@ -282,9 +282,8 @@ ClsnFile gKb3ICollisionFile(0x636);
 ClsnFile gKb3JCollisionFile(0x638);
 
 extern SharedFilePtr *const data_ov060_02119514[] = {
-    &gKb3AModelFile, &gKb3BModelFile, &gKb3CModelFile, &gKb3DModelFile,
-    &gKb3EModelFile, &gKb3FModelFile, &gKb3GModelFile, &gKb3HModelFile,
-    &gKb3IModelFile, &gKb3JModelFile};
+    &gKb3AModelFile, &gKb3BModelFile, &gKb3CModelFile, &gKb3DModelFile, &gKb3EModelFile,
+    &gKb3FModelFile, &gKb3GModelFile, &gKb3HModelFile, &gKb3IModelFile, &gKb3JModelFile};
 extern SharedFilePtr *const data_ov060_0211953c[] = {
     &gKb3ACollisionFile, &gKb3BCollisionFile, &gKb3CCollisionFile, &gKb3DCollisionFile,
     &gKb3ECollisionFile, &gKb3FCollisionFile, &gKb3GCollisionFile, &gKb3HCollisionFile,
