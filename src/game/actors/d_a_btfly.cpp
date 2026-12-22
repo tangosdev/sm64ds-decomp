@@ -29,7 +29,7 @@
  *   through an s16 local (ldrh of the field is 8 bytes shorter) (#821 r82).
  * - State7 UpdateContinuous(): WRONG-DEST. ROM calls
  *   dBgCh_Actr_UpdateContinuous_Veneer (0x020383fc).
- * - State7 func_02035638 is mClsnFlags & 0x10. No method; IsOnGround is
+ * - State7 dBgCh_Actr_HasUnderResult is mClsnFlags & 0x10. No method; IsOnGround is
  *   mFlags & 0x10.
  * - State0: building the angle triple before reading param1 differs by
  *   10 words.
@@ -119,9 +119,9 @@ void daBtfly_c::State7()
         int noId = (mdCcAcPos_c.otherOwner == 0);
         hasContact = (noId == 0);
     }
-    /* mClsnFlags & 0x10 is func_02035638. No accessor; IsOnGround is mFlags & 0x10. */
+    /* mClsnFlags & 0x10 is dBgCh_Actr_HasUnderResult. No accessor; IsOnGround is mFlags & 0x10. */
     if (hasContact || mWithMeshClsn.IsOnWall() || mWithMeshClsn.IsOnGround() ||
-        func_02035638(&mWithMeshClsn) || mStateTimer > 157) {
+        dBgCh_Actr_HasUnderResult(&mWithMeshClsn) || mStateTimer > 157) {
         if (hasContact != 0) {
             dActor_c *hit = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
             if (hit != 0) {

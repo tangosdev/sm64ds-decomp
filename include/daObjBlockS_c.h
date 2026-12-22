@@ -107,7 +107,7 @@ struct daObjBlockS_c : dBgActor_c {
     virtual void OnGroundPounded(dActor_c &other);      /* slot 21 */
     virtual void Kill();                                /* slot 31 */
 
-    /* The first argument is this crate. func_ov098_02138bfc keeps its address: what func_02035638 tests is not recovered. */
+    /* The first argument is this crate. */
     void UpdateBroken();
     void EnterBroken();
     void UpdateInMouth();

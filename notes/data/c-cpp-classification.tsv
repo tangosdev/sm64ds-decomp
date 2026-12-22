@@ -1608,8 +1608,8 @@ src/unnamed/arm9/0201/func_02018934.c	WEAK-refs-only	arm9				1		None		-
 src/unnamed/arm9/0201/func_020189f0.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018a24.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018a40.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018aa4.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_02018ac4.c	PURE-C	arm9				1		None		-
+src/InitFileSystem.c	PURE-C	arm9				1		None		-
+src/GetLZDecompressedSize.c	PURE-C	arm9				1		None		-
 src/FS_LoadOverlayImage.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018c00.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_02018cbc.c	PURE-C	arm9				1		None		-
@@ -1662,8 +1662,8 @@ src/unnamed/arm9/0201/func_0201a754.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a798.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a8b4.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201a96c.c	WEAK-refs-only	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a9ec.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0201/func_0201a9fc.c	PURE-C	arm9				1		None		-
+src/WatchdogAlarm_Suspend.c	PURE-C	arm9				1		None		-
+src/WatchdogAlarm_Reset.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201aa18.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201aa50.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0201/func_0201aaa4.c	PURE-C	arm9				1		None		-
@@ -1712,7 +1712,7 @@ src/IsPlayerReady.c	PURE-C	arm9				1		None		-
 src/ClearPlayerWarp.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_0202043c.c	PURE-C	arm9				1		None		-
 src/SetOamAnimationFrame.c	PURE-C	arm9				1		None		-
-src/unnamed/arm9/0202/func_02020768.c	PURE-C	arm9				1		None		-
+src/UpdateOamAnimation.c	PURE-C	arm9				1		None		-
 src/unnamed/arm9/0202/func_02020820.c	PURE-C	arm9				1		None		-
 src/func_02021a04.c	PURE-C	arm9				1		None		-
 src/func_02021a48.c	PURE-C	arm9				1		None		-

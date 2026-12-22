@@ -35,15 +35,15 @@ extern void InitTouchPanel(void);
 }
 
 extern void func_0203bb5c(void);
-extern void func_0201fec8(void);
+extern void InitLinkForOwnerLanguage(void);
 extern void InitCartBackup(int backupType, unsigned char *magic);
 extern "C" {
 
-extern void func_02018aa4(void);
+extern void InitFileSystem(void);
 }
 
 extern void func_0203ad84(void);
-extern void func_02019440(void);
+extern void InitDisplay(void);
 extern void func_020134c8(void);
 extern "C" {
 
@@ -65,14 +65,14 @@ extern struct S0209ee90 data_0209ee90;
 
 /* The game's start-up, run once from main before the frame loop
    (func_020197b8). On a download-play child (MB_IsMultiBootChild) it
-   leaves out func_0201fec8 (which reads the owner's language and starts the
-   link through InitLink), the file system (func_02018aa4) and
-   func_020134c8; the boot job func_0201a2f8 runs those three later for a
+   leaves out InitLinkForOwnerLanguage (which reads the owner's language and
+   starts the link through InitLink), the file system (InitFileSystem) and
+   func_020134c8; the boot job LoadBootResources runs those three later for a
    child. The /BUILDTIME read (func_0203ad84) is the one step a child never
    makes, and it masks the card IREQ interrupt (bit 20). Every console
    calls the save setup (InitCartBackup) and sets up the game heap, the
-   display (func_02019440), the actor spawn table and the boot scene. */
-void func_0201a054(void) {
+   display (InitDisplay), the actor spawn table and the boot scene. */
+void InitGame(void) {
     int isChild = MB_IsMultiBootChild();
     InitTimer();
     GetMicroseconds();
@@ -89,18 +89,18 @@ void func_0201a054(void) {
     InitTouchPanel();
     func_0203bb5c();
     if (!isChild)
-        func_0201fec8();
+        InitLinkForOwnerLanguage();
     InitCartBackup(0xd01, (unsigned char *)data_0208ee50); /* 0xd01: a 64-Kbit EEPROM */
     if (!isChild)
-        func_02018aa4();
+        InitFileSystem();
     if (isChild)
         OS_DisableIrqMask(OS_IE_CARD_IREQ);
     if (!isChild)
         func_0203ad84();
-    func_0201a9fc(&gWatchdog);
+    WatchdogAlarm_Reset(&gWatchdog);
     mHeap::Heap_t::InitializeGameHeap(0x3b000, 0);
-    func_0201a9fc(&gWatchdog);
-    func_02019440();
+    WatchdogAlarm_Reset(&gWatchdog);
+    InitDisplay();
     if (!isChild)
         func_020134c8();
     func_0203b684();

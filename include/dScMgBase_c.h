@@ -172,11 +172,11 @@ ALL EIGHTEEN ARE DECLARED (2026-08-31). This class and all 32 of
    to it (slot 23 is GraphCallback0's, 24 GraphCallback2's, 25
    GraphCallback3's). When each runs, from the arm9 callers (the scene is
    the object at gGraphCallback):
-     GraphCallback0 (slot 23): the main loop's frame start, func_02019390.
+     GraphCallback0 (slot 23): the main loop's frame start, BeginDisplayFrame.
        A 0 return skips OAM::Reset and the 3D flush.
      GraphCallback1 (slot 22): the main loop after the scene step
-       (fManager_c::mainLoop), before the frame wait, func_02019404.
-     GraphCallback2 (slot 24): the VBlank IRQ, func_02019144, before the OAM
+       (fManager_c::mainLoop), before the frame wait, RunGraphCallback1.
+     GraphCallback2 (slot 24): the VBlank IRQ, CommitDisplayState, before the OAM
        flush and the display-register commit; a 0 return skips the commit.
        dScMgD3DBase_c swaps its 3D capture between the screens here.
      GraphCallback3 (slot 25): the end of the VBlank IRQ, func_02019100,

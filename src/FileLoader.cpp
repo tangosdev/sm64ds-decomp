@@ -2,7 +2,7 @@
 /* Game file management: the loaded-overlay slots, the LZ-tagged file
  * loaders, and the thirteen-NARC archive table machinery. One contiguous
  * run 0x02017e60..0x02018aa4, gapless in config/arm9/delinks.txt between
- * SharedFilePtr and func_02018aa4. mwccarm emits deferred bodies in reverse
+ * SharedFilePtr and InitFileSystem. mwccarm emits deferred bodies in reverse
  * source order, so the definitions run ROM-descending: the asset-handle
  * table allocator first, the overlay-slot reset last. */
 #include "types.h"
@@ -34,7 +34,7 @@ extern int myFS_OpenFileFast(FSFile *p_file, FSFileID id);
 extern int myFS_OpenFile(FSFile *p_file, const char *path);
 extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
 extern int myFS_ConvertPathToFileID(FSFileID *p_file_id, const char *path);
-extern unsigned func_02018ac4(const void *p);
+extern unsigned GetLZDecompressedSize(const void *p);
 extern void DecompressLZ16(void *src, void *dst);
 extern int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, unsigned int index);
 extern unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *archive, unsigned int i);
@@ -45,10 +45,10 @@ extern int data_0208edf8[];
 
 /* Bodies run ROM-descending for the reverse-emission order, so the two
    upward calls in the run see their callees declared ahead of use. */
-FSFileID func_02018598(int arg);
-int func_02018270(unsigned int handle, void *dest, int size);
+FSFileID MakeFSFileID(int arg);
+int ReadFileByHandle(unsigned int handle, void *dest, int size);
 
-/* The asset handle table count, the ROM archive func_020189f0 last resolved
+/* The asset handle table count, the ROM archive GetFileIDByPath last resolved
    a path in, the asset handle table itself, the last file id any load
    touched (the crash screen prints it), one word read by myFS_ReadFile's
    caller, and the 12 loaded-overlay slots. */
@@ -79,14 +79,14 @@ void SetAssetHandleFileID(unsigned int i, int fileId) {
 
 /* The file id for asset handle i (below 0x8000); an id of 0x8000 or more
    (an archived file) passes through unchanged. */
-unsigned int func_02018a24(unsigned int i) {
+unsigned int GetAssetHandleFileID(unsigned int i) {
     return i < 0x8000 ? data_0209d3b8[i] : i;
 }
 
 /* Resolve a ROM path to its FAT file id, keeping the archive the FSFileID
-   names for func_02018598. myFS_ConvertPathToFileID crashes on a path that
+   names for MakeFSFileID. myFS_ConvertPathToFileID crashes on a path that
    does not resolve. */
-int func_020189f0(const char *path) {
+int GetFileIDByPath(const char *path) {
     FSFileID file_id;
     myFS_ConvertPathToFileID(&file_id, path);
     data_0209d3b4 = file_id.arc;
@@ -98,7 +98,7 @@ int func_020189f0(const char *path) {
    mount it there under name (NNS_FndMountArchive). Returns the block, or 0
    (freeing it) if the read or the mount fails. */
 enum { ARCHIVE_HEAD_SIZE = 0x60 };
-struct S82 *func_02018934(char *name, char *path, void *heap) {
+struct S82 *LoadAndMountArchive(char *name, char *path, void *heap) {
     FSFile file;
     struct S82 *result = 0;
     struct S82 *ptr;
@@ -122,7 +122,7 @@ struct S82 *func_02018934(char *name, char *path, void *heap) {
 }
 
 /* Unmount the archive and give its block back to heap. */
-void func_02018908(struct S82 *archive, void *heap) {
+void UnmountAndFreeArchive(struct S82 *archive, void *heap) {
     NNS_FndUnmountArchive(archive);
     ((mHeap::Heap_t *)heap)->_Deallocate(archive);
 }
@@ -132,7 +132,7 @@ int LoadArchive(int idx) {
     ArchiveTableEntry *e = &gArchiveTable[idx];
     if (e->archive == 0) {
         e->heap = Memory::defaultHeapPtr;
-        e->archive = func_02018934(e->name, e->path, e->heap);
+        e->archive = LoadAndMountArchive(e->name, e->path, e->heap);
     }
     return e->archive != 0;
 }
@@ -143,7 +143,7 @@ void UnloadArchive(int i) {
     struct S82 *a = p->archive;
     if (a == 0)
         return;
-    func_02018908(a, p->heap);
+    UnmountAndFreeArchive(a, p->heap);
     p->archive = 0;
     p->heap = 0;
 }
@@ -182,7 +182,7 @@ void UnloadArchives(void) {
     ArchiveTableEntry *p = gArchiveTable;
     for (i = 0; i < ARCHIVE_TABLE_COUNT; i++) {
         if (p->archive != 0) {
-            func_02018908(p->archive, p->heap);
+            UnmountAndFreeArchive(p->archive, p->heap);
             p->archive = 0;
         }
         p++;
@@ -191,7 +191,7 @@ void UnloadArchives(void) {
 
 /* Unload the archive a file lookup mounted for itself, if there is one
    (data_0208eb54 holds its index), then set the index to -1 (none). */
-void func_02018770(void) {
+void UnloadAutoMountedArchive(void) {
     if (data_0208eb54 < 0) {
         return;
     }
@@ -202,7 +202,7 @@ void func_02018770(void) {
 /* The address of archived file val's bytes inside its mounted archive
    (NNS_FndGetArchiveFileByIndex), mounting the archive first if needed. 0 for a FAT id
    (below 0x8000), which has no in-memory copy. */
-unsigned char *func_020186c0(unsigned int val) {
+unsigned char *GetArchivedFileData(unsigned int val) {
     unsigned int i;
     ArchiveTableEntry *e;
     if (val < 0x8000)
@@ -227,17 +227,17 @@ unsigned char *func_020186c0(unsigned int val) {
 }
 
 /* Open game file id into the FSFile at file. Ids below 0x8000 are FAT ids
-   in the ROM archive (func_02018598 builds the FSFileID); higher ids are
+   in the ROM archive (MakeFSFileID builds the FSFileID); higher ids are
    opened inside the archive whose range holds them, mounting it first if
    needed (and recording it in data_0208eb54). Any failure is fatal. */
-int func_020185c0(FSFile *file, unsigned int id) {
+int OpenFileByID(FSFile *file, unsigned int id) {
     int result = 0;
 
     FS_InitFile(file);
 
     if (id < 0x8000) {
         FSFileID arg;
-        arg = func_02018598(id);
+        arg = MakeFSFileID(id);
         result = myFS_OpenFileFast(file, arg);
     } else {
         unsigned int i = 0;
@@ -269,7 +269,7 @@ int func_020185c0(FSFile *file, unsigned int id) {
    comes back by value: the copy out of the return slot is the one place in
    the run where mwccarm keeps a fieldwise struct copy it would otherwise
    optimise away, which is how the ROM's shape pins the spelling. */
-FSFileID func_02018598(int arg) {
+FSFileID MakeFSFileID(int arg) {
     FSFileID t;
     t.file_id = arg;
     t.arc = data_0209d3b4;
@@ -278,9 +278,9 @@ FSFileID func_02018598(int arg) {
 
 /* Whether the file bytes at a open with the "LZ77" tag (memcmp of the
    first 4 bytes). The loaders then read the LZ header at
-   a + 4 (func_02018ac4) and decompress from there. The file address is an
+   a + 4 (GetLZDecompressedSize) and decompress from there. The file address is an
    int here, as most of the callers declare it. */
-int func_02018568(const void *a) {
+int IsLZ77Tagged(const void *a) {
     return memcmp(a, data_0208edf8, 4) == 0;
 }
 
@@ -288,7 +288,7 @@ int func_02018568(const void *a) {
    read), close it and unload any archive the open mounted. The length read,
    or 0 if the read came up short. The LZ77-tag test on the result is made
    and dropped: this path never decompresses. */
-int func_020184e0(FSFile *self, void *buf, unsigned int n) {
+int ReadFileAndClose(FSFile *self, void *buf, unsigned int n) {
     int r;
     unsigned int len = FS_GetLength(self);
     if (len > n)
@@ -296,40 +296,40 @@ int func_020184e0(FSFile *self, void *buf, unsigned int n) {
     DC_FlushRange(buf, len);
     r = myFS_ReadFile(self, buf, len);
     FS_CloseFile(self);
-    func_02018770();
+    UnloadAutoMountedArchive();
     if (len != r)
         return 0;
-    func_02018568(buf);
+    IsLZ77Tagged(buf);
     DC_StoreRange(buf, len);
     return len;
 }
 
-/* Open the file fileId names (func_02018434 passes it by value), crash if
+/* Open the file fileId names (ReadFileByPath passes it by value), crash if
    it will not open, and read up to size bytes of it into dst
-   (func_020184e0). */
-int func_02018474(FSFileID fileId, void *dst, int size) {
+   (ReadFileAndClose). */
+int ReadFileByFSFileID(FSFileID fileId, void *dst, int size) {
     FSFile file;
     FS_InitFile(&file);
     if (myFS_OpenFileFast(&file, fileId) == 0) {
         OS_Terminate();
         return 0;
     }
-    return func_020184e0(&file, dst, size);
+    return ReadFileAndClose(&file, dst, size);
 }
 
-/* Read up to size bytes of the ROM file at path into dst (func_02018474).
+/* Read up to size bytes of the ROM file at path into dst (ReadFileByFSFileID).
    func_0203ad84 reads "/BUILDTIME" this way. */
-void func_02018434(const char *path, void *dst, int size) {
+void ReadFileByPath(const char *path, void *dst, int size) {
     FSFileID fileId;
     myFS_ConvertPathToFileID(&fileId, path);
-    func_02018474(fileId, dst, size);
+    ReadFileByFSFileID(fileId, dst, size);
 }
 
 /* Read the whole open file (more than 8 bytes, or crash) into a new heap
    block: an LZ77-tagged file is decompressed into a block of its unpacked
    size, anything else copied. Closes the file, unloads any archive the open
    mounted, and with flush set flushes the result from the data cache. */
-void *func_0201834c(FSFile *file, int flush) {
+void *LoadOpenFile(FSFile *file, int flush) {
     void *result = 0;
     unsigned int len = FS_GetLength(file);
     if (len > 8) {
@@ -338,9 +338,9 @@ void *func_0201834c(FSFile *file, int flush) {
         int readLen = myFS_ReadFile(file, buf, len);
         if (readLen != len)
             return result;
-        if (func_02018568(buf) != 0) {
+        if (IsLZ77Tagged(buf) != 0) {
             /* the LZ header word follows the "LZ77" tag */
-            len = func_02018ac4(buf + 1);
+            len = GetLZDecompressedSize(buf + 1);
             result = Memory::Allocate(len);
             DecompressLZ16(buf + 1, result);
         } else {
@@ -352,79 +352,79 @@ void *func_0201834c(FSFile *file, int flush) {
         OS_Terminate();
     }
     FS_CloseFile(file);
-    func_02018770();
+    UnloadAutoMountedArchive();
     if (flush != 0)
         DC_StoreRange(result, len);
     return result;
 }
 
-/* Load the file an FSFileID names (see func_0201834c); flush nonzero
+/* Load the file an FSFileID names (see LoadOpenFile); flush nonzero
    flushes the result from the data cache. */
-void *func_020182ec(FSFileID fileId, int flush) {
+void *LoadFileByFSFileID(FSFileID fileId, int flush) {
     FSFile file;
     void *result = 0;
     FS_InitFile(&file);
     if (myFS_OpenFileFast(&file, fileId) == 0)
         OS_Terminate();
     else
-        result = func_0201834c(&file, flush);
+        result = LoadOpenFile(&file, flush);
     return result;
 }
 
 /* Load the ROM file at path into a new heap block, decompressed if it is
    LZ77-tagged, and flush it from the data cache (Ov004_LoadFileByPath). */
-void *func_020182bc(const char *path) {
+void *LoadFileByPath(const char *path) {
     FSFileID fileId;
     myFS_ConvertPathToFileID(&fileId, path);
-    return func_020182ec(fileId, 1);
+    return LoadFileByFSFileID(fileId, 1);
 }
 
 int LoadFileAt(int handle, void *dest) {
-    return func_02018270(handle, dest, -1);
+    return ReadFileByHandle(handle, dest, -1);
 }
 
-/* Read up to size bytes of the asset handle's file into dest (func_020184e0). */
-int func_02018270(unsigned int handle, void *dest, int size) {
+/* Read up to size bytes of the asset handle's file into dest (ReadFileAndClose). */
+int ReadFileByHandle(unsigned int handle, void *dest, int size) {
     FSFile file;
-    unsigned int r = func_02018a24(handle);
-    func_020185c0(&file, r);
-    return func_020184e0(&file, dest, size);
+    unsigned int r = GetAssetHandleFileID(handle);
+    OpenFileByID(&file, r);
+    return ReadFileAndClose(&file, dest, size);
 }
 
 /* Load file id (an asset handle, or an archived file id) into a new heap
    block, as SharedFilePtr::Load does: a file resident in a mounted archive
    is decompressed or copied out of it, anything else read through
-   func_0201834c. flush nonzero flushes the result from the data cache. */
+   LoadOpenFile. flush nonzero flushes the result from the data cache. */
 void *func_0201818c(unsigned int id, int flush) {
     FSFile obj;
     FSFile file;
-    unsigned char *p = func_020186c0(id);
+    unsigned char *p = GetArchivedFileData(id);
     if (p != 0) {
         unsigned int size;
         void *mem;
-        if (func_02018568(p)) {
+        if (IsLZ77Tagged(p)) {
             unsigned char *q = p + 4;
-            size = func_02018ac4(q);
+            size = GetLZDecompressedSize(q);
             mem = Memory::Allocate(size);
             DecompressLZ16(q, mem);
         } else {
-            func_020185c0(&obj, id);
+            OpenFileByID(&obj, id);
             size = FS_GetLength(&obj);
             FS_CloseFile(&obj);
             mem = Memory::Allocate(size, 0x20);
             MI_CpuCopy8(p, mem, size);
         }
-        func_02018770();
+        UnloadAutoMountedArchive();
         if (flush != 0)
             DC_StoreRange(mem, size);
         return mem;
     }
-    func_020185c0(&file, func_02018a24(id));
-    return func_0201834c(&file, flush);
+    OpenFileByID(&file, GetAssetHandleFileID(id));
+    return LoadOpenFile(&file, flush);
 }
 
 /* func_0201818c without the cache flush. */
-void *func_0201817c(int handle) {
+void *LoadFileNoFlush(int handle) {
     return func_0201818c(handle, 0);
 }
 
@@ -441,11 +441,11 @@ u32 LoadCompressedFileAt(int fileID, void *target) {
     void *src;
     u32 size;
 
-    src = func_0201817c(fileID);
+    src = LoadFileNoFlush(fileID);
     if (!src)
         return 0;
 
-    size = func_02018ac4(src);
+    size = GetLZDecompressedSize(src);
     DecompressLZ16(src, target);
     Deallocate(src);
     return size;
@@ -491,7 +491,7 @@ void LoadOverlay(int id) {
 /* Poison an unloaded overlay's RAM (UnloadOverlay): invalidate both caches
    over its code and bss, then fill them with 0xe6000010, an ARM undefined
    instruction, so a stale call into it traps. */
-void func_02017fd0(FSOverlayInfo *info) {
+void PoisonOverlayMemory(FSOverlayInfo *info) {
     u32 ramSize;
     u32 bssSize;
     void *ptr;
@@ -527,14 +527,14 @@ void UnloadOverlay(int id) {
     func_02018c00(&info, 0, id);
     if (func_0203d7b8() != 0)
         return;
-    func_02017fd0(&info);
+    PoisonOverlayMemory(&info);
 }
 
 /* UnloadOverlay for an overlay that may not be loaded: free its slot, and if
    it had one, unload ARM9 overlay `key` and, unless func_0203d7b8 says
-   otherwise, poison its RAM (func_02017fd0). Where UnloadOverlay crashes on
+   otherwise, poison its RAM (PoisonOverlayMemory). Where UnloadOverlay crashes on
    an overlay with no slot, this returns. */
-void func_02017e94(int key) {
+void UnloadOverlayIfLoaded(int key) {
     FSOverlayInfo info;
     struct OverlaySlot *found = 0;
     unsigned int i;
@@ -553,11 +553,11 @@ void func_02017e94(int key) {
     func_02018c00(&info, 0, key);
     if (func_0203d7b8() != 0)
         return;
-    func_02017fd0(&info);
+    PoisonOverlayMemory(&info);
 }
 
 /* Free every loaded-overlay slot. */
-void func_02017e60(void) {
+void ClearLoadedOverlays(void) {
     unsigned int i;
     struct OverlaySlot *p = gLoadedOverlays;
     for (i = 0; i < 12; i++, p++) {

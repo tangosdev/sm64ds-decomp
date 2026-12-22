@@ -96,12 +96,11 @@ extern void OS_GetOwnerInfo(unsigned char *dst);
 extern "C" void InitLink(void *a, const void *b);
 extern "C" int GetPlayerCount(void);
 
-void func_0201fec8(void)
-{
+void InitLinkForOwnerLanguage(void) {
     unsigned char buf[0x50];
     unsigned char saved;
     if (data_0209e64c != 0) return;
-    saved = func_0201a9ec(&gWatchdog);
+    saved = WatchdogAlarm_Suspend(&gWatchdog);
     OS_GetOwnerInfo(buf);
     switch (buf[0]) {
     case 2:
@@ -121,8 +120,8 @@ void func_0201fec8(void)
         break;
     }
     data_0208f274 = GetPlayerCount();
-    func_0201a9fc(&gWatchdog);
-    func_0201a96c(&gWatchdog, saved);
+    WatchdogAlarm_Reset(&gWatchdog);
+    WatchdogAlarm_SetSuspended(&gWatchdog, saved);
     data_0209e64c = 1;
 }
 

@@ -305,7 +305,7 @@ void daTrs_c::UpdatePose() {
         Matrix4x3_FromTranslation(&gScratchMtx, t1.x, t1.y, t1.z);
         this->mAnmModel.mat4x3 = gScratchMtx;
         this->mAnmModel.ApplyOpacity((u8)(this->mOpacity >> 3), 1);
-        this->mAnmModel.func_020167a4();
+        this->mAnmModel.UpdateBones();
         {
             TrsBone *m = (TrsBone *)this->mAnmModel.data.bones;
             m->rotX = this->mAngle.x;
@@ -372,7 +372,7 @@ void daTrs_c::UpdateModelAndShadow() {
         Matrix4x3_FromTranslation(&gScratchMtx, t1.x, t1.y, t1.z);
         this->mAnmModel.mat4x3 = gScratchMtx;
         this->mAnmModel.ApplyOpacity((u8)(this->mOpacity >> 3), 1);
-        this->mAnmModel.func_020167a4();
+        this->mAnmModel.UpdateBones();
         {
             TrsBone *p = (TrsBone *)this->mAnmModel.data.bones;
             p->rotX = this->mAngle.x;
@@ -2617,7 +2617,7 @@ int daTrs_c::Behavior()
     s32 x;
     int d1;
 
-    func_0200f760(&mdCcAcPos_c);
+    MakeVanishLuigiWork(&mdCcAcPos_c);
     if (mSpawnedActorID != 0) {
         mFoundActor = dActor_c::FindWithID(mSpawnedActorID);
         q = (char *)mFoundActor;

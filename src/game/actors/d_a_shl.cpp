@@ -32,7 +32,7 @@
  *   handles; it and the four state records (.bss) are defined here.
  *
  * deslop leftovers:
- * - UpdateKillByInvincibleChar, func_ov002_020cc16c and func_020105cc are other
+ * - UpdateKillByInvincibleChar, func_ov002_020cc16c and PlayAttackHitSound are other
  *   TUs' helpers and stay free externs.
  * - daShl_c_classInit stays a free factory and the destructor stays
  *   inline (D1-then-D0 cartridge order).
@@ -418,7 +418,7 @@ void daShl_c::HandlePlayerTouch() {
     if (mModelIndex != 0) {
         s32 attack = hit & 0x3c0;
         if (attack) {
-            func_020105cc(attack);
+            PlayAttackHitSound(attack);
             OnKicked(player);
             return;
         }

@@ -86,7 +86,7 @@ s32 daKlr_c::Behavior() {
     u32 which;
     u32 id;
 
-    func_0200f760(&mCylClsn);
+    MakeVanishLuigiWork(&mCylClsn);
     UpdatePos(0);
 
     which = mState;

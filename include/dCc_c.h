@@ -113,7 +113,7 @@ struct dCc_c {
     void Unlink();
     void Update();
     /* Offer the collider to the player when the hit owner is the player. */
-    void func_02014f5c(u32);
+    void StartPlayerClimb(u32);
     static void Process();
 
     /* The head of the active collider list (arm9 .bss 0x0209cee8). Update()

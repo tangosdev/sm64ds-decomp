@@ -38,7 +38,7 @@ u8 data_020a4b40[8];
  * NitroSDK CARD_Init, then CARD_IdentifyBackup(type), then keep `magic` up to
  * its NUL or 8 bytes, zero-padded, in data_020a4b40: the 8-byte magic
  * SaveDataToCart writes with each block and ReadDataFromCart checks. Nothing
- * else in arm9 or the overlays touches data_020a4b40. func_0201a054 calls
+ * else in arm9 or the overlays touches data_020a4b40. InitGame calls
  * it at boot with 0xd01 (CARD_BACKUP_TYPE_EEPROM_64KBITS: device 1, 2^13
  * bytes) and "ds mario". It returns at once in link mode 2
  * (func_0203da3c), the mode InitLink gives a download-play child, but

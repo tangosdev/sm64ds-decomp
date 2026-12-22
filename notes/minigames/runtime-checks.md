@@ -46,7 +46,7 @@ one is meaningless while the other is loaded.
 | ~~Trampoline2 item kinds 0..8~~ **Done** | `TrmpItem_SetMotionStill .. SpinDrift` | hit and kind | All nine kinds were forced and tracked (see below), and each motion's code fixes how the item moves (names.md, pass 5). |
 | Pachinko's flyer, background scroller and hit bursts | `PachinkoFlyer_StateWaiting`, `PachinkoBg_Start`, `PachinkoFx_Spawn` (see ov006 symbols.txt) | hit timing | **Done:** the background is the airship that drops the Para-Bombs. |
 | ~~Teresa's exclaim, found mark, rising icon and reveal sprites~~ **Done 2026-10-15** | `dScMgTeresa_c::Exclaim_Spawn`, `VanishPuff_Spawn`, `FoundNumber_Spawn`, `Reveal_StateStart` | hit timing | See Observed: the "!", the found-order digit, the vanish puff. `Reveal_StateStart` runs at each round start. |
-| ~~The graph-callback hooks (slots 22-25)~~ **Done 2026-10-15 (from code)** | `dScMgBase_c::OnGraphCallback0..3`; arm9 `func_02019390` / `func_02019404` / `func_02019144` / `func_02019100` | call order within a frame | Read from the main loop (`func_020197b8`) and `IRQ::VBlankHandler`: 0 at frame start, 1 after the scene step, 2 in VBlank before the OAM/register commit, 3 at the end of VBlank. See `include/dScMgBase_c.h`. |
+| ~~The graph-callback hooks (slots 22-25)~~ **Done 2026-10-15 (from code)** | `dScMgBase_c::OnGraphCallback0..3`; arm9 `BeginDisplayFrame` / `RunGraphCallback1` / `CommitDisplayState` / `func_02019100` | call order within a frame | Read from the main loop (`func_020197b8`) and `IRQ::VBlankHandler`: 0 at frame start, 1 after the scene step, 2 in VBlank before the OAM/register commit, 3 at the end of VBlank. See `include/dScMgBase_c.h`. |
 | Ten more medium names, bottom-up from names.md (Trampoline Marios, Heyho, Jump3D, Puff, Luigi's scanlines, the three unnamed functions, Trampoline2's spinner and dealer, Slot, the Jump phases, Cup) | `mgwatch.py --set next10` (91 symbols) | hit, args, lr | **Done**, except the Trampoline2 dealer, which never ran (see "Ten more" below). |
 
 ## Observed so far (melonDS 1.1, EU ROM, 2026-10-15)
@@ -109,10 +109,10 @@ Input was stylus only (posted mouse messages), and memory was read and written
 through the watcher's command queue.
 
 - **The graph callbacks, by frame phase.** The arm9 main loop `func_020197b8` steps a phase word, `data_0209d50c`:
-  - 2 calls `func_02019390` (callback 0). It returns before the OAM reset and the frame setup when the callback returns 0.
+  - 2 calls `BeginDisplayFrame` (callback 0). It returns before the OAM reset and the frame setup when the callback returns 0.
   - 3 calls `SpawnIfNecessary`, and 4 calls `func_02044120`, the scene update that runs `BeforeBehavior`.
-  - 5 calls `func_02019404` (callback 1), 6 submits the frame (`data_0209d4f0 = 1`) and 7 waits for VBlank (`WaitForFrame`).
-  - `IRQ::VBlankHandler` calls `func_02019144` (callback 2) only when a frame was submitted and is due. It runs before `OAM::Flush` and the display-register writes, which are skipped when it returns 0. `func_02019100` (callback 3) runs at the end of every VBlank.
+  - 5 calls `RunGraphCallback1` (callback 1), 6 submits the frame (`data_0209d4f0 = 1`) and 7 waits for VBlank (`WaitForFrame`).
+  - `IRQ::VBlankHandler` calls `CommitDisplayState` (callback 2) only when a frame was submitted and is due. It runs before `OAM::Flush` and the display-register writes, which are skipped when it returns 0. `func_02019100` (callback 3) runs at the end of every VBlank.
   - **Logged order, every frame:** `GraphCallback0` (lr 0x020193b4), `BeforeBehavior`, `GraphCallback1` (lr 0x02019430), `GraphCallback2` (lr 0x02019168), `GraphCallback3` (lr 0x02019124). A scene's first frame ran only callback 3.
   - **Candidate names, not applied:** 0 = frame start, 1 = after the scene update, 2 = VBlank before the OAM flush, 3 = VBlank end.
 - **Teresa** (`dScMgTeresa_c`, Yoshi's page, top-right card, row 11). The top screen is Luigi with a flashlight. The bottom screen is dark until the stylus rubs it, and a 3-second clock starts at banner 0xc START. A bot scribbled over each unfound Boo, reading `mBoos` (4 × 0x90), and found one.

@@ -4,7 +4,7 @@
 extern TPCalibrateParam data_020a0de0;
 extern volatile TPData data_020a0df8[9];
 
-/* Touch-panel setup at boot (func_0201a054): TP_Init, TP_GetUserInfo and
+/* Touch-panel setup at boot (InitGame): TP_Init, TP_GetUserInfo and
    TP_SetCalibrateParam on the calibration data_020a0de0, then the SDK's
    synchronous TP_RequestSetStability(3, 30) and TP_RequestAutoSamplingStart
    at V-count 0, four samples a frame, into the nine-entry ring

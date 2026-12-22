@@ -52,7 +52,7 @@
       "address": "0x020a4b40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "the 8-byte save-block magic (\"ds mario\", zero-padded) this TU alone writes with each block and checks on read; func_0201a054 installs it at boot"
+      "evidence": "the 8-byte save-block magic (\"ds mario\", zero-padded) this TU alone writes with each block and checks on read; InitGame installs it at boot"
     }
   ],
   "compiler_only_output": [],

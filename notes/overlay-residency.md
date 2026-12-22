@@ -53,7 +53,7 @@ Note what this does **not** say: [ov000](../config/arm9/overlays/ov000/symbols.t
 
 ## 3. [ov000](../config/arm9/overlays/ov000/symbols.txt) is a boot overlay (**E1**)
 
-`src/func_0201a2f8.cpp` -- loaded, entered at its own base address, unloaded, all
+`src/LoadBootResources.cpp` -- loaded, entered at its own base address, unloaded, all
 before anything else exists:
 
 ```c
@@ -71,11 +71,11 @@ loads** (`config/**/relocs.txt`), every one of those functions is decompiled in
 so [ov001](../config/arm9/overlays/ov001/symbols.txt) is resident from boot onward.
 
 **So [ov000](../config/arm9/overlays/ov000/symbols.txt) is never resident alongside another overlay, and the only arm9 code that
-can see it is `func_0201a2f8` itself.** Every `overlays(0,N)` shortlist from an
+can see it is `LoadBootResources` itself.** Every `overlays(0,N)` shortlist from an
 overlay means N. That alone answers the note's biggest case -- 22 references to
 `func_020beb68`, which is [ov004](../config/arm9/overlays/ov004/symbols.txt)'s bss, referenced 68 more times from inside [ov004](../config/arm9/overlays/ov004/symbols.txt).
 
-The window matters. `func_0201a2f8`'s own call to `func_020aa420` is the one place
+The window matters. `LoadBootResources`'s own call to `func_020aa420` is the one place
 where [ov000](../config/arm9/overlays/ov000/symbols.txt) *is* the answer; a module-granular version of this rule got that
 backwards, which is why `possible()` takes the referring function.
 
@@ -202,9 +202,9 @@ ambiguity -- and it is now the biggest single block of work left.
 | `src/game/actors/d_a_propeller_heyho_fire.cpp` (`daPropeller_Heyho_Fire_c::InitResources`) | [ov002](../config/arm9/overlays/ov002/symbols.txt) | [ov065](../config/arm9/overlays/ov065/symbols.txt) vs [ov075](../config/arm9/overlays/ov075/symbols.txt) (see below). **Since settled:** the source names `gYureiMuchoBallModelFile`, the unflagged candidate, which CleanupResources already used. |
 | `src/_ZN8CapEnemy6AddCapEj.c` | [arm9](../config/arm9/symbols.txt) | [ov002](../config/arm9/overlays/ov002/symbols.txt) vs [ov007](../config/arm9/overlays/ov007/symbols.txt); arm9 spans both. |
 | `src/engine/view/d_camera.cpp` (func_02008b4c) | [arm9](../config/arm9/symbols.txt) | [ov002](../config/arm9/overlays/ov002/symbols.txt) vs [ov006](../config/arm9/overlays/ov006/symbols.txt); both hold a real function. |
-| `func_02029408` (in `src/game/stages/d_s_stage_methods.cpp`) | [arm9](../config/arm9/symbols.txt) | [ov002](../config/arm9/overlays/ov002/symbols.txt) `_ZN7daPly_c8CanPauseEv` vs [ov004](../config/arm9/overlays/ov004/symbols.txt) (see below). |
+| `CanLocalPlayerPause` (in `src/game/stages/d_s_stage_methods.cpp`) | [arm9](../config/arm9/symbols.txt) | [ov002](../config/arm9/overlays/ov002/symbols.txt) `_ZN7daPly_c8CanPauseEv` vs [ov004](../config/arm9/overlays/ov004/symbols.txt) (see below). |
 | `src/unnamed/arm9/0201/func_0201a428.cpp` | [arm9](../config/arm9/symbols.txt) | [ov062](../config/arm9/overlays/ov062/symbols.txt) vs [ov065](../config/arm9/overlays/ov065/symbols.txt), and [ov006](../config/arm9/overlays/ov006/symbols.txt) vs [ov100](../config/arm9/overlays/ov100/symbols.txt) (see below). |
-| `src/func_0201a2f8.cpp` | [arm9](../config/arm9/symbols.txt) | the one place [ov000](../config/arm9/overlays/ov000/symbols.txt) *is* the answer. The tool refuses instead of answering ov001, which is the point of passing the function; the source above settles it by inspection. |
+| `src/LoadBootResources.cpp` | [arm9](../config/arm9/symbols.txt) | the one place [ov000](../config/arm9/overlays/ov000/symbols.txt) *is* the answer. The tool refuses instead of answering ov001, which is the point of passing the function; the source above settles it by inspection. |
 
 Four of these have a second, weaker line of evidence available. **dsd flags a symbol
 `ambiguous` in `symbols.txt` when it invented it only to have a name for a possible
@@ -215,9 +215,9 @@ candidate is a placeholder and an unflagged one is a symbol dsd derived
 independently. Where exactly one candidate is unflagged:
 
 - `_ZN24daPropeller_Heyho_Fire_c13InitResourcesEv` `0x0211d610` -> **[ov065](../config/arm9/overlays/ov065/symbols.txt)** ([ov075](../config/arm9/overlays/ov075/symbols.txt)'s is flagged)
-- `func_0201a458` `0x0211d9c0` -> **[ov065](../config/arm9/overlays/ov065/symbols.txt)**; `0x02140d80` -> **[ov100](../config/arm9/overlays/ov100/symbols.txt)** (which is what
+- `CreateOverlayGapHeap` `0x0211d9c0` -> **[ov065](../config/arm9/overlays/ov065/symbols.txt)**; `0x02140d80` -> **[ov100](../config/arm9/overlays/ov100/symbols.txt)** (which is what
   `LoadMultiBootResources` loads immediately before calling it)
-- `func_02029408` `0x020bd828` -> **[ov002](../config/arm9/overlays/ov002/symbols.txt)** `_ZN7daPly_c8CanPauseEv`**
+- `CanLocalPlayerPause` `0x020bd828` -> **[ov002](../config/arm9/overlays/ov002/symbols.txt)** `_ZN7daPly_c8CanPauseEv`**
 
 That is weaker than residency and is deliberately **not** wired into the tool. It
 would need someone to decide the flag is trustworthy as evidence rather than as a

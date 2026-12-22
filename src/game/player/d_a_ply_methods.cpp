@@ -796,10 +796,10 @@ extern int func_01ffa4bc(int a);
 #include "BgChEvt.h"
 #include "LinkSettings.h"
 
-extern "C" int func_02035638(dBgCh_Actr *);
-extern "C" void *func_0203564c(void *);
-extern void func_02035798(dBgCh_Actr *, int);
-extern "C" int func_02037e20(int *);
+extern "C" int dBgCh_Actr_HasUnderResult(dBgCh_Actr *);
+extern "C" void *dBgCh_Actr_GetUnderResult(void *);
+extern void dBgCh_Actr_SetMaxNormalY(dBgCh_Actr *, int);
+extern "C" int SurfaceInfo_IsToxic(int *);
 extern "C" void func_0203db0c(int idx, unsigned short val);
 extern int FloorIsSlope(unsigned int sel, int r1);
 #include "daDoor_c.h"
@@ -1005,7 +1005,7 @@ extern unsigned char data_0209f2bc;
 extern int gWaterHeight;
 }
 
-extern void func_02035860(dBgCh_Actr *, const Vector3 *);
+extern void dBgCh_Actr_SetActorPosAndPrevPos(dBgCh_Actr *, const Vector3 *);
 extern "C" {
 extern u8 gMeterShownHealth;
 extern unsigned char gShowRaceTimer;
@@ -2639,14 +2639,14 @@ void daPly_c::PlaySlideSoundAndDust() {
 }
 
 /* Mega: spawns kPtclMegaGroundPuff, or its water variant, at the feet; otherwise calls
- * dActor_c::func_0200fccc(0). Called from St_Land_Init, St_Hurt_Main, St_Thrown_Main and
+ * dActor_c::GroundPuff(0). Called from St_Land_Init, St_Hurt_Main, St_Thrown_Main and
  * St_PunchKick_Main. */
 void daPly_c::SpawnMegaLandingPuff() {
     Vector3 v;
     if (gSubSoundID == 0x2e)
         return;
     if (mIsMega == 0) {
-        func_0200fccc(0);
+        GroundPuff(0);
         return;
     }
     v.x = this->mPos.x;
@@ -3437,7 +3437,7 @@ void daPly_c::ProbeSurfaces() {
             mWaterSurfaceY = rg.clsnY;
             gWaterHeight = mWaterSurfaceY;
         }
-        if (func_02037e20((int *)&rg.surface) != 0) {
+        if (SurfaceInfo_IsToxic((int *)&rg.surface) != 0) {
             mToxicSurfaceY = rg.clsnY;
         }
     }
@@ -3839,7 +3839,7 @@ void daPly_c::UpdateMeshCollision(int arg1) {
     Vector3 wn;
     dBgPi *fr;
 
-    func_02037318(&mMeshClsn);
+    dBgCh_Actr_LatchGroundNormal(&mMeshClsn);
     mMeshClsn.StopDetectingWater();
 
     if (IsRidingShell(this) || mDetectWater || mIsBalloon)
@@ -3875,7 +3875,7 @@ void daPly_c::UpdateMeshCollision(int arg1) {
     if (IsState(ST_SQUISH))
         mMeshClsn.SetFlag800();
 
-    func_020383e4(&mMeshClsn);
+    dBgCh_Actr_UpdateExtraContinous_Veneer(&mMeshClsn);
 
     if (mIsMega)
         ((BgChEvt *)&mMeshClsn)->NotifyHitByMegaChar(this);
@@ -3889,11 +3889,11 @@ void daPly_c::UpdateMeshCollision(int arg1) {
     if (mMeshClsn.IsOnWall())
         mClsnFlags |= 2;
 
-    if (func_02035638(&mMeshClsn))
+    if (dBgCh_Actr_HasUnderResult(&mMeshClsn))
         mClsnFlags |= 4;
 
     if (mIsUnderwater == 0)
-        mMeshClsn.func_020371fc();
+        mMeshClsn.SnapToGround();
 
     if (mClsnFlags & 1) {
         fr = mMeshClsn.GetFloorResult();
@@ -3921,7 +3921,7 @@ void daPly_c::UpdateMeshCollision(int arg1) {
             mPeakY = mPos.y;
         mIsAirborne = 1;
         mLandSoundPlayed = 0;
-        if (func_02035638(&mMeshClsn) && mSpeed.y > 0)
+        if (dBgCh_Actr_HasUnderResult(&mMeshClsn) && mSpeed.y > 0)
             mSpeed.y = -0x1000;
         CheckCeilingHit();
     }
@@ -4093,10 +4093,10 @@ void daPly_c::UpdateGroundCollision() {
     if (mFloorClass == 5)
         mSlideType = 1;
     if (SnapToFloor() == 0) {
-        func_02035798(&mMeshClsn, 0x1000);
+        dBgCh_Actr_SetMaxNormalY(&mMeshClsn, 0x1000);
         UpdateMeshCollision(0);
     } else {
-        func_02035798(&mMeshClsn, 0);
+        dBgCh_Actr_SetMaxNormalY(&mMeshClsn, 0);
         UpdateMeshCollision(1);
     }
     UpdateGroundSubSound();
@@ -4579,7 +4579,7 @@ int daPly_c::St_Respawn_Init() {
     DisableInteraction();
     mPos = mSpawnPos;
     mPos.y += 0x3e8000;
-    func_02035860(&mMeshClsn, &mPos);
+    dBgCh_Actr_SetActorPosAndPrevPos(&mMeshClsn, &mPos);
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -5961,7 +5961,7 @@ int daPly_c::St_Teleport_Main() {
             mPrevAngle.y = mAngle.y;
             mGroundY = 0x80000000;
             mWaterSurfaceY = 0x80000000;
-            func_02035860(&mMeshClsn, &mPos);
+            dBgCh_Actr_SetActorPosAndPrevPos(&mMeshClsn, &mPos);
             mOpacity = 0;
             gCamera->SnapToPlayer();
             Sound::PlayCharVoice(mCharacter, 0x19, mCamSpacePos);
@@ -8057,7 +8057,7 @@ void daPly_c::ClearClimbCollider() {
     InitBodyClsn();
 }
 
-/* dCc_c's player-hit callback (func_02014f5c) offers the player the collider
+/* dCc_c's player-hit callback (StartPlayerClimb) offers the player the collider
  * it touched. Refuse while the climb cooldown runs or the player is riding a
  * shell, already climbing, holding something, taking damage, out of control,
  * underwater or mega, and refuse a collider carrying flag 0x400000. Otherwise
@@ -8611,9 +8611,9 @@ int daPly_c::St_Shell_Main() {
     int flag = 0;
     dBgPi *res;
 
-    if (func_02035638(&mMeshClsn)) {
+    if (dBgCh_Actr_HasUnderResult(&mMeshClsn)) {
         flag = 1;
-        res = (dBgPi *)func_0203564c(&mMeshClsn);
+        res = (dBgPi *)dBgCh_Actr_GetUnderResult(&mMeshClsn);
         if (res->GetClsnID() != -1) {
             dActor_c *a = dActor_c::FindWithID(res->GetClsnID());
             if (a) {
@@ -9195,7 +9195,7 @@ void daPly_c::UpdateSwimmingYaw() {
  * The stroke speed then becomes the horizontal and vertical speeds.
  */
 int daPly_c::St_Swim_Main() {
-    extern int *func_02037dc4(int);
+    extern int *SurfaceInfo_GetNormal(int);
     extern ControllerInput data_0209f498[];
     /* Raw on purpose: data_0209ee90 (untyped arm9 .bss, 8 TUs) has no recovered layout. */
     extern char data_0209ee90[];
@@ -9241,7 +9241,7 @@ int daPly_c::St_Swim_Main() {
     }
 
     if (mPrevVertSpeed == 0 && mMeshClsn.IsOnGround() != 0) {
-        fr = func_02037dc4((int)&mMeshClsn.GetFloorResult()->surface);
+        fr = SurfaceInfo_GetNormal((int)&mMeshClsn.GetFloorResult()->surface);
         ang = fr[1];
         if (ang < 0x720 && ang > 0x400 && mPos.y >= mWaterSurfaceY - 0xc8000) {
             int at;
@@ -14061,7 +14061,7 @@ int daPly_c::HitByPlayerAttack(daPly_c *other, unsigned int flags) {
             cp.z = out.z;
             SpawnAttackHitEffect(&cp);
         }
-        func_020105cc(flags);
+        PlayAttackHitSound(flags);
         {
             unsigned char b6f9 = mIsMetal;
             unsigned short idx = (unsigned short)(param1 + (other->param1 << 2));
@@ -15576,7 +15576,7 @@ void daPly_c::BeThrown(int a, int b, short c) {
             v.y = ty;
             v.z = src->z;
             v.y = ty + 0x64000;
-            func_02035860(&p->mMeshClsn, &v);
+            dBgCh_Actr_SetActorPosAndPrevPos(&p->mMeshClsn, &v);
             p->mPrevPos.x = v.x;
             p->mPrevPos.y = v.y;
             p->mPrevPos.z = v.z;
@@ -19712,7 +19712,7 @@ void daPly_c::func_ov002_020e4768() {
 
     mid = GetBodyModelID(param1 & 0xff, 0);
     comp = mModels.mBodyModels[mid];
-    comp->func_020167a4();
+    comp->UpdateBones();
 
     func_ov002_020e640c();
 
@@ -19761,7 +19761,7 @@ dExtAnm2Model_c *daPly_c::GetBodyModel() {
 int daPly_c::func_ov002_020e4990() {
     int id;
     id = GetBodyModelID(param1 & 0xff, 0);
-    mModels.mBodyModels[id]->func_0201628c(8);
+    mModels.mBodyModels[id]->ClearBoneOverride(8);
     if (!IsHoldingObject(this))
         return 0;
     if (IsAnim(0x30) || IsAnim(0x2f) || IsAnim(0x33) || IsAnim(0x18) || IsAnim(0x8a) ||
@@ -19771,7 +19771,7 @@ int daPly_c::func_ov002_020e4990() {
         IsAnim(0xb0))
         return 0;
     id = GetBodyModelID(param1 & 0xff, 0);
-    mModels.mBodyModels[id]->func_020162a4(8);
+    mModels.mBodyModels[id]->OverrideBoneWithOtherAnim(8);
     return 1;
 }
 
@@ -20099,7 +20099,7 @@ int daPly_c::Behavior() {
 s32 daPly_c::InitResources() {
     extern void func_02035644(int *p, int a);
     void LoadSilverStarAndNumber(void);
-    void func_02013a00(void);
+    void SetCapHeldByToad(void);
     int StartWithFarCamera(void);
     extern s8 data_02092114;
     extern u8 gPrevReturnState;
@@ -20181,7 +20181,7 @@ s32 daPly_c::InitResources() {
     data_0209f254 = 0;
     if (gPrevReturnState == 1) {
         if (SaveData::HasPlayerLostCap() != 0)
-            func_02013a00();
+            SetCapHeldByToad();
     }
     StartLevelEntry(n8);
     dBgCh_Gnd rc;

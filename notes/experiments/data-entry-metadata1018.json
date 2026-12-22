@@ -339,13 +339,13 @@
       "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\ov075\\func_ov075_021188b4.c": "98b838fbaac3eaaf3fdcff7c96205ed2e3f8b017bc32f4141b87e532bd1b4c1e",
       "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\ov075\\func_ov075_021184b0.cpp": "8cbb122dcaa23b49b0ef4392f49f911ed643da6e885d41eb18af190a7be1fe17",
       "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\func_0202044c.c": "2a58ea707b66a6b45fa495fbb68a3c55d26c361a287c2eb178ef27eb83588686",
-      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\func_0202048c.cpp": "f5cd55039030353816e8162587137b6e5e45a9aad455c850af50250087b9f0b3",
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\_Z16DrawOamAnimationP12OamAnimationii.cpp": "f5cd55039030353816e8162587137b6e5e45a9aad455c850af50250087b9f0b3",
       "C:\\tmp\\sm64ds-entry-metadata1018\\src\\engine\\oam\\OAM.cpp": "72662fea333f50ce50402a24edd58adf3fdd0ceb8661d68934d57b8020c97f79",
       "C:\\tmp\\sm64ds-entry-metadata1018\\include\\OamAttr.h": "4edb7458264239901a4f272a3f5fb08e38597135895be6d96cc1ba8d8fcf9dab",
       "C:\\tmp\\sm64ds-entry-metadata1018\\include\\OamAnimation.h": "19a0438ad929596a5770e7c6434f68798b6341e8d6f6ed4300fcf8327752beff",
       "C:\\tmp\\sm64ds-entry-metadata1018\\config\\arm9\\overlays\\ov075\\relocs.txt": "494e4f602a034d6c57f746e5bf76281b7e332f709115a5da42c8a33393b8bdf2",
       "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\ov075\\func_ov075_0211867c.c": "b3d9a7acc6affaaddcf16fdb4b7ca228b0b5b4030dd2c26c62a18585c415a029",
-      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\func_02020768.c": "1bf2352ef447631678bec86cedb59e2127f145aeb441ba74d678a42a5b44e6b0"
+      "C:\\tmp\\sm64ds-entry-metadata1018\\src\\unnamed\\arm9\\0202\\UpdateOamAnimation.c": "1bf2352ef447631678bec86cedb59e2127f145aeb441ba74d678a42a5b44e6b0"
     },
     "prior_225_failure": {
       "scope": "First49-byte routed output endedc911; pinned generatedLCF terminalALIGN4 plus separately emitted3-bytegap shiftedlateraddresses",

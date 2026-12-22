@@ -10,7 +10,7 @@
  * current frame's OamAttr list (SetOamAnimationFrame copies it from the frame
  * table), and `affine` gates drawing at all. `screen` picks the engine
  * (0 main, 1 sub, 2 both, the main copy 0xc0 lower). */
-void func_0202048c(OamAnimation *anim, int x, int y) {
+void DrawOamAnimation(OamAnimation *anim, int x, int y) {
     if (anim->affine == 0)
         return;
     if (anim->tile == 0)

@@ -832,7 +832,7 @@ void daBtn_c::UpdateSlammingDown() {
     mMovingMeshCollider.SetStoodOnCallback(daBtn_c::StoodOnCallback);
     if (mIsKing != 0) {
         func_ov079_02123d4c(&a, this);
-        func_0200fa04(&a, 0);
+        BossLandingDustAt(&a, 0);
     } else {
         func_ov079_02123d4c(&b, this);
         LandingDustAt(b, false);

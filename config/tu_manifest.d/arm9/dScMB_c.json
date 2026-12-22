@@ -158,7 +158,7 @@
       "address": "0x020a0c5c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "LoadMultiBootResources's function-local static mHeap::Heap_t *: the default heap the loader restores after each archive load. Its dynamic initializer (the previous default that SetDefault returns when the func_0201a458 heap is installed) runs once under the guard word above it; LoadMultiBootResources is its only reference."
+      "evidence": "LoadMultiBootResources's function-local static mHeap::Heap_t *: the default heap the loader restores after each archive load. Its dynamic initializer (the previous default that SetDefault returns when the CreateOverlayGapHeap heap is installed) runs once under the guard word above it; LoadMultiBootResources is its only reference."
     },
     {
       "symbol": "_ZGVsPrevHeap$390",
@@ -172,7 +172,7 @@
       "address": "0x020a0c64",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "an int word: whether the loader job has finished. InitResources stores func_0201a244's return value (1 when the job ran synchronously) and Behavior's step 1 stores each func_0201a1bc poll; they are its only readers and writers. arm9 .bss slots are sorted by ascending size within a TU, so the three 4-byte words sit below the 0x10-byte sMBGraphCallback in this TU's run. Named after d_s_boot's sBootJobDone, which does the same for the boot scene's job (a coined name, not a ROM one)."
+      "evidence": "an int word: whether the loader job has finished. InitResources stores StartAsyncJob's return value (1 when the job ran synchronously) and Behavior's step 1 stores each IsAsyncJobDone poll; they are its only readers and writers. arm9 .bss slots are sorted by ascending size within a TU, so the three 4-byte words sit below the 0x10-byte sMBGraphCallback in this TU's run. Named after d_s_boot's sBootJobDone, which does the same for the boot scene's job (a coined name, not a ROM one)."
     },
     {
       "symbol": "sMBGraphCallback",

@@ -840,7 +840,7 @@ reproduce today. **A banked status is not evidence.** Re-verify before trusting 
 `create` produced exactly the one predicted conflict. Three reconcile edits followed, all
 of them predicted hazards, and all of them recurring across the queue:
 
-1. **empty-paren prototype** — `extern void func_0200fa04();` called with 3 args. Legal in
+1. **empty-paren prototype** — `extern void BossLandingDustAt();` called with 3 args. Legal in
    C (unspecified args), illegal in C++. Restate with the signature the call site proves.
 2. **destructor redefined** — D1 and D0 each spell `Squasher::~Squasher()`. One definition
    emits both (plus D2). Collapse to one, mirroring `daObjKm2_Ami_Bou_c.cpp`.

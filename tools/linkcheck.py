@@ -31,7 +31,7 @@ Usage:
   python tools/linkcheck.py                          # whole corpus
   python tools/linkcheck.py --module ov006 -j 10
   python tools/linkcheck.py --limit 200
-  python tools/linkcheck.py --name func_02013a88 --addr 0x02013a88 --size 0x4c --module arm9
+  python tools/linkcheck.py --name _Z16PlayerRecoverCapv --addr 0x02013a88 --size 0x4c --module arm9
   python tools/linkcheck.py --c ../workbench/f.cpp --include-dir ../workbench/include \
       --name f --addr 0x02013a88 --size 0x4c --module arm9
   python tools/linkcheck.py --json out.json

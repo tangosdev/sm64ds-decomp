@@ -604,7 +604,7 @@ int daPkn_c::CheckHits()
                         actor->IncMegaKillCount();
                         func_02012694(0x1d, &mCamSpacePos);
                     }
-                    func_020105cc(flags);
+                    PlayAttackHitSound(flags);
                     Die();
                 } else if (JumpedOnByPlayer(mdCcAc_c1, *actor) != 0) {
                     actor->Bounce(0x28000);
@@ -644,7 +644,7 @@ int daPkn_c::CheckHits()
                         actor->IncMegaKillCount();
                         func_02012694(0x1d, &mCamSpacePos);
                     }
-                    func_020105cc(flags);
+                    PlayAttackHitSound(flags);
                     Die();
                     return 1;
                 }

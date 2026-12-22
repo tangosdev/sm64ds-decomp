@@ -225,7 +225,7 @@ def handles_from_overlay(overlay, assets: list[Asset], *,
 # (include/private/arm9_archive_table.h): the short name the game mounts each
 # under, its file in the ROM's /ARCHIVE directory, and the first game file id
 # that lands in it.  An id from 0x8000 up never goes through the overlay 0
-# handle table; FileLoader.cpp's func_020185c0 finds the entry whose
+# handle table; FileLoader.cpp's OpenFileByID finds the entry whose
 # [firstFileId, firstFileId + member count) range holds it and opens member
 # (id - firstFileId) of that archive.  The first ids step by 0x400; that is the
 # spacing of the ranges, not their size, but an archive with more members than

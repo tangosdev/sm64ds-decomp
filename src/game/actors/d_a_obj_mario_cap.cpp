@@ -245,7 +245,7 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & 0x40000) != 0;
 }
 
-void func_02013a88(void);
+void PlayerRecoverCap(void);
 
 int GetSlideLossFactor(int x);
 
@@ -524,7 +524,7 @@ int daObjMarioCap_c::Behavior()
     mAnmModel.Advance();
 
     if (mAnmModel.file != 0) {
-        mAnmModel.func_020167a4();
+        mAnmModel.UpdateBones();
         mAnmModel.UpdateVerts();
     }
 
@@ -1078,7 +1078,7 @@ int daObjMarioCap_c::Taken() {
     case 1:
         if (mPlayer->SetNoControlState(0xf, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
-            func_02013a88();
+            PlayerRecoverCap();
             mAnmModel.SetAnim((BCA_File *)data_ov002_0210de38.filePtr, 0x40000000, 0x1000, 0);
             mTakenStep = 2;
         }

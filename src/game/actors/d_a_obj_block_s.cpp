@@ -43,8 +43,7 @@
  *   they are written as numbers and described by what reading them does.
  * Leftover: sound banks 0x41 / 0x51, the PlayLong id 0x93 and the particle ids
  *   0xe / 0x13a / 0x13b have no names in the tree.
- * Leftover: what func_02035638 tests beyond being a sibling of IsOnWall, what
- *   NotifyWallAttacked1 computes, the result of
+ * Leftover: what NotifyWallAttacked1 computes, the result of
  *   GetSlideLossFactor (daPly_c.h names it a slide loss factor; the value
  *   is discarded here), the extra arguments of Math_Function_0203b14c and
  *   IsClsnInRangeOnScreen, the 0x199 passed to dBgW_KcMbg::SetFile, and what
@@ -574,15 +573,15 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Returns 1 when func_02035638 (a hit test on the crate's dBgCh_Actr, a
- * sibling of IsOnWall) holds and the actor owning the collision it reports is
+/* Returns 1 when dBgCh_Actr_HasUnderResult (the crate's sphere was hit from
+ * underneath) holds and the actor owning the collision it reports is
  * a DOSUN, DONKAKU, DONGURU, BATAN or ONIMASU; STATE_IDLE kills the crate
- * on it. Which surface func_02035638 tests is not recovered here. */
+ * on it. */
 int daObjBlockS_c::func_ov098_02138bfc()
 {
     dBgPi *r;
     dActor_c *a;
-    if (!func_02035638(&mWithMeshClsn))
+    if (!dBgCh_Actr_HasUnderResult(&mWithMeshClsn))
         return 0;
     r = mWithMeshClsn.GetSphereResult();
     if (r->GetClsnID() == -1)

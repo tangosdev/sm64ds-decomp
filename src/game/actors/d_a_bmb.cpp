@@ -458,7 +458,7 @@ void daBmb_c::State1() {
 
 /* ==========================================================================
  *
- * mState arm 2. It calls the inherited dActor_c::func_0200fc44 at this
+ * mState arm 2. It calls the inherited dActor_c::GroundPuffAt at this
  * Bob-omb's position.
  * ======================================================================== */
 
@@ -468,7 +468,7 @@ void daBmb_c::State2() {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
-        func_0200fc44(&v, 1);
+        GroundPuffAt(&v, 1);
     }
     if (mWithMeshClsn.IsOnGround()) {
         if (mChasePlayer == 0) {
@@ -1159,7 +1159,7 @@ int daBmb_c::UpdateInertVariant() {
             v.x = mPos.x;
             v.y = mPos.y;
             v.z = mPos.z;
-            func_0200fc44(&v, 1);
+            GroundPuffAt(&v, 1);
         }
         if (mWithMeshClsn.IsOnGround() == 0)
             return 1;

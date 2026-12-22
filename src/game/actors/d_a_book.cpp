@@ -638,7 +638,7 @@ int daBook_c::Render() {
 }
 
 int daBook_c::Behavior() {
-    func_0200f760(&mdCcAcPos_c);
+    MakeVanishLuigiWork(&mdCcAcPos_c);
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
         /* Yoshi released the book (mEatenByYoshi, mSpitOutTimer == 5): save the
          * state, give it 0x8000 forward speed and let STATE_YOSHI_SKID bring

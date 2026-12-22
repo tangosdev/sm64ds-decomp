@@ -1072,7 +1072,7 @@
       "address": "0x02141e54",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x1e7; consumed by func_020179b4 in InitResources and released in CleanupResources"
+      "evidence": "model resource handle constructed with file ID 0x1e7; consumed by LoadIntoModel in InitResources and released in CleanupResources"
     },
     {
       "symbol": "gEspCardStartAnimFile",
@@ -1135,7 +1135,7 @@
       "address": "0x02141e9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x1ef; consumed by func_020179b4 in InitResources and released in CleanupResources"
+      "evidence": "model resource handle constructed with file ID 0x1ef; consumed by LoadIntoModel in InitResources and released in CleanupResources"
     },
     {
       "symbol": "@1809",

@@ -33,7 +33,7 @@ extern u16 data_0209d4fc;
 extern void func_02019100(void);
 extern u8 data_0209d4dc;
 }
-extern void func_02019144(void);
+extern void CommitDisplayState(void);
 
 // 0x0201a534 (0x98)
 namespace IRQ {
@@ -44,7 +44,7 @@ void VBlankHandler(void) {
     if ((data_0209d514 >= gFrameStep) && (data_0209d4f0 != 0)) {
         OS_WakeupThread(&data_0209d500);
         data_0209d514 = 0;
-        func_02019144();
+        CommitDisplayState();
     }
     waiter = &data_0209d4fc;
     OS_WakeupThread(waiter);

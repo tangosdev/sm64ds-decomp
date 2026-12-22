@@ -169,7 +169,7 @@ BTA_File *data_ov074_02122e5c[7] = {
     &data_ov009_02112404, &data_ov009_0211244c, &data_ov010_02112494, &data_ov010_021124c4,
     &data_ov010_02112464, &data_ov009_02112434, &data_ov010_021124ac,
 };
-extern "C" int func_02037e20(int *p);
+extern "C" int SurfaceInfo_IsToxic(int *p);
 extern "C" unsigned int func_0201277c(unsigned int a);
 u8 data_ov074_02122d80[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
@@ -1742,7 +1742,7 @@ int daKuriKing_c::BehaviorVanish() {
     rg.StopDetectingOrdinary();
     rg.SetObjAndPos(pos, this);
 
-    if (rg.DetectClsn() != 0 && func_02037e20((int *)&rg.surface) != 0 &&
+    if (rg.DetectClsn() != 0 && SurfaceInfo_IsToxic((int *)&rg.surface) != 0 &&
         rg.clsnY != (int)0x80000000 && this->mPos.y < rg.clsnY) {
         this->PoofDust();
         this->MarkForDestruction();

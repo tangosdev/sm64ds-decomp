@@ -911,7 +911,7 @@
     },
     "arm9:0x0200f760": {
       "author": "ruspecial",
-      "name": "_ZN8dActor_c13func_0200f760EP5dCc_c"
+      "name": "_ZN8dActor_c19MakeVanishLuigiWorkEP5dCc_c"
     },
     "arm9:0x0200f7a8": {
       "author": "ruspecial",
@@ -951,11 +951,11 @@
     },
     "arm9:0x0200fa04": {
       "author": "tangosdev",
-      "name": "_ZN8dActor_c13func_0200fa04EP7Vector3i"
+      "name": "_ZN8dActor_c17BossLandingDustAtEP7Vector3i"
     },
     "arm9:0x0200fa8c": {
       "author": "tangosdev",
-      "name": "_ZN8dActor_c13func_0200fa8cEi"
+      "name": "_ZN8dActor_c15BossLandingDustEi"
     },
     "arm9:0x0200fac4": {
       "author": "tangosdev",
@@ -975,11 +975,11 @@
     },
     "arm9:0x0200fc44": {
       "author": "tangosdev",
-      "name": "_ZN8dActor_c13func_0200fc44EP7Vector3i"
+      "name": "_ZN8dActor_c12GroundPuffAtEP7Vector3i"
     },
     "arm9:0x0200fccc": {
       "author": "tangosdev",
-      "name": "_ZN8dActor_c13func_0200fcccEi"
+      "name": "_ZN8dActor_c10GroundPuffEi"
     },
     "arm9:0x0200fd04": {
       "author": "tangosdev",
@@ -1139,7 +1139,7 @@
     },
     "arm9:0x020105cc": {
       "author": "tangosdev",
-      "name": "_ZN8dActor_c13func_020105ccEj"
+      "name": "_ZN8dActor_c18PlayAttackHitSoundEj"
     },
     "arm9:0x0201061c": {
       "author": "tangosdev",
@@ -1655,19 +1655,19 @@
     },
     "arm9:0x02013568": {
       "author": "tangosdev",
-      "name": "_Z13func_02013568iii"
+      "name": "_Z17SetMinigameRecordiii"
     },
     "arm9:0x02013580": {
       "author": "tangosdev",
-      "name": "_Z13func_02013580ii"
+      "name": "_Z17GetMinigameRecordii"
     },
     "arm9:0x02013598": {
       "author": "tangosdev",
-      "name": "_Z13func_02013598i"
+      "name": "_Z15SetMinigameSeeni"
     },
     "arm9:0x020135d0": {
       "author": "tangosdev",
-      "name": "_Z13func_020135d0i"
+      "name": "_Z13IsMinigameNewi"
     },
     "arm9:0x0201361c": {
       "author": "tangosdev",
@@ -1735,7 +1735,7 @@
     },
     "arm9:0x02013890": {
       "author": "tangosdev",
-      "name": "func_02013890"
+      "name": "IsMinigameKeyCollected"
     },
     "arm9:0x020138dc": {
       "author": "tangosdev",
@@ -1763,15 +1763,15 @@
     },
     "arm9:0x02013a00": {
       "author": "tangosdev",
-      "name": "_Z13func_02013a00v"
+      "name": "_Z16SetCapHeldByToadv"
     },
     "arm9:0x02013a44": {
       "author": "tangosdev",
-      "name": "func_02013a44"
+      "name": "IsCapHeldByToad"
     },
     "arm9:0x02013a88": {
       "author": "tangosdev",
-      "name": "_Z13func_02013a88v"
+      "name": "_Z16PlayerRecoverCapv"
     },
     "arm9:0x02013ad4": {
       "author": "tangosdev",
@@ -1855,7 +1855,7 @@
     },
     "arm9:0x02013f4c": {
       "author": "tangosdev",
-      "name": "_Z13func_02013f4cv"
+      "name": "_Z17UpdateCrashScreenv"
     },
     "arm9:0x02014150": {
       "author": "tangosdev",
@@ -1887,7 +1887,7 @@
     },
     "arm9:0x020147bc": {
       "author": "tangosdev",
-      "name": "func_020147bc"
+      "name": "PutFontGlyph"
     },
     "arm9:0x020147d4": {
       "author": "andrewboudreau",
@@ -1979,11 +1979,11 @@
     },
     "arm9:0x02014f44": {
       "author": "tangosdev",
-      "name": "_Z13func_02014f44jP5dCc_c"
+      "name": "_Z22dCc_c_StartPlayerClimbjP5dCc_c"
     },
     "arm9:0x02014f5c": {
       "author": "tangosdev",
-      "name": "_ZN5dCc_c13func_02014f5cEj"
+      "name": "_ZN5dCc_c16StartPlayerClimbEj"
     },
     "arm9:0x02014fa4": {
       "author": "tangosdev",
@@ -2239,11 +2239,11 @@
     },
     "arm9:0x0201628c": {
       "author": "tangosdev",
-      "name": "_ZN15dExtAnm2Model_c13func_0201628cEi"
+      "name": "_ZN15dExtAnm2Model_c17ClearBoneOverrideEi"
     },
     "arm9:0x020162a4": {
       "author": "ruspecial",
-      "name": "_ZN15dExtAnm2Model_c13func_020162a4Ei"
+      "name": "_ZN15dExtAnm2Model_c25OverrideBoneWithOtherAnimEi"
     },
     "arm9:0x020162c4": {
       "author": "tangosdev",
@@ -2315,7 +2315,7 @@
     },
     "arm9:0x020167a4": {
       "author": "ruspecial",
-      "name": "_ZN14dExtAnmModel_c13func_020167a4Ev"
+      "name": "_ZN14dExtAnmModel_c11UpdateBonesEv"
     },
     "arm9:0x020167c4": {
       "author": "tangosdev",
@@ -2359,15 +2359,15 @@
     },
     "arm9:0x020169f4": {
       "author": "ruspecial",
-      "name": "_ZN17dExtSimpleModel_c13func_020169f4Ei"
+      "name": "_ZN17dExtSimpleModel_c11SetEmissionEi"
     },
     "arm9:0x02016a04": {
       "author": "ruspecial",
-      "name": "_ZN17dExtSimpleModel_c13func_02016a04Ei"
+      "name": "_ZN17dExtSimpleModel_c10SetAmbientEi"
     },
     "arm9:0x02016a14": {
       "author": "ruspecial",
-      "name": "_ZN17dExtSimpleModel_c13func_02016a14Ei"
+      "name": "_ZN17dExtSimpleModel_c10SetDiffuseEi"
     },
     "arm9:0x02016a24": {
       "author": "tangosdev",
@@ -2663,7 +2663,7 @@
     },
     "arm9:0x020179b4": {
       "author": "tangosdev",
-      "name": "_ZN13SharedFilePtr13func_020179b4EP11dExtModel_ci"
+      "name": "_ZN13SharedFilePtr13LoadIntoModelEP11dExtModel_ci"
     },
     "arm9:0x02017a0c": {
       "author": "tangosdev",
@@ -2739,11 +2739,11 @@
     },
     "arm9:0x02017e60": {
       "author": "tangosdev",
-      "name": "func_02017e60"
+      "name": "ClearLoadedOverlays"
     },
     "arm9:0x02017e94": {
       "author": "tangosdev",
-      "name": "func_02017e94"
+      "name": "UnloadOverlayIfLoaded"
     },
     "arm9:0x02017f34": {
       "author": "tangosdev",
@@ -2751,7 +2751,7 @@
     },
     "arm9:0x02017fd0": {
       "author": "tangosdev",
-      "name": "func_02017fd0"
+      "name": "PoisonOverlayMemory"
     },
     "arm9:0x02018028": {
       "author": "tangosdev",
@@ -2771,7 +2771,7 @@
     },
     "arm9:0x0201817c": {
       "author": "ruspecial",
-      "name": "func_0201817c"
+      "name": "LoadFileNoFlush"
     },
     "arm9:0x0201818c": {
       "author": "andrewboudreau",
@@ -2779,7 +2779,7 @@
     },
     "arm9:0x02018270": {
       "author": "tangosdev",
-      "name": "func_02018270"
+      "name": "ReadFileByHandle"
     },
     "arm9:0x020182ac": {
       "author": "tangosdev",
@@ -2787,47 +2787,47 @@
     },
     "arm9:0x020182bc": {
       "author": "tangosdev",
-      "name": "func_020182bc"
+      "name": "LoadFileByPath"
     },
     "arm9:0x020182ec": {
       "author": "tangosdev",
-      "name": "func_020182ec"
+      "name": "LoadFileByFSFileID"
     },
     "arm9:0x0201834c": {
       "author": "andrewboudreau",
-      "name": "func_0201834c"
+      "name": "LoadOpenFile"
     },
     "arm9:0x02018434": {
       "author": "tangosdev",
-      "name": "func_02018434"
+      "name": "ReadFileByPath"
     },
     "arm9:0x02018474": {
       "author": "andrewboudreau",
-      "name": "func_02018474"
+      "name": "ReadFileByFSFileID"
     },
     "arm9:0x020184e0": {
       "author": "tangosdev",
-      "name": "func_020184e0"
+      "name": "ReadFileAndClose"
     },
     "arm9:0x02018568": {
       "author": "tangosdev",
-      "name": "func_02018568"
+      "name": "IsLZ77Tagged"
     },
     "arm9:0x02018598": {
       "author": "tangosdev",
-      "name": "func_02018598"
+      "name": "MakeFSFileID"
     },
     "arm9:0x020185c0": {
       "author": "ruspecial",
-      "name": "func_020185c0"
+      "name": "OpenFileByID"
     },
     "arm9:0x020186c0": {
       "author": "tangosdev",
-      "name": "func_020186c0"
+      "name": "GetArchivedFileData"
     },
     "arm9:0x02018770": {
       "author": "tangosdev",
-      "name": "func_02018770"
+      "name": "UnloadAutoMountedArchive"
     },
     "arm9:0x020187b0": {
       "author": "tangosdev",
@@ -2847,19 +2847,19 @@
     },
     "arm9:0x02018908": {
       "author": "tangosdev",
-      "name": "func_02018908"
+      "name": "UnmountAndFreeArchive"
     },
     "arm9:0x02018934": {
       "author": "andrewboudreau",
-      "name": "func_02018934"
+      "name": "LoadAndMountArchive"
     },
     "arm9:0x020189f0": {
       "author": "tangosdev",
-      "name": "func_020189f0"
+      "name": "GetFileIDByPath"
     },
     "arm9:0x02018a24": {
       "author": "tangosdev",
-      "name": "func_02018a24"
+      "name": "GetAssetHandleFileID"
     },
     "arm9:0x02018a40": {
       "author": "tangosdev",
@@ -2871,11 +2871,11 @@
     },
     "arm9:0x02018aa4": {
       "author": "tangosdev",
-      "name": "func_02018aa4"
+      "name": "InitFileSystem"
     },
     "arm9:0x02018ac4": {
       "author": "tangosdev",
-      "name": "func_02018ac4"
+      "name": "GetLZDecompressedSize"
     },
     "arm9:0x02018ad0": {
       "author": "tangosdev",
@@ -2935,11 +2935,11 @@
     },
     "arm9:0x02018ec0": {
       "author": "tangosdev",
-      "name": "_Z13func_02018ec0v"
+      "name": "_Z22AdvanceTransitionFaderv"
     },
     "arm9:0x02018efc": {
       "author": "tangosdev",
-      "name": "_Z13func_02018efcv"
+      "name": "_Z17AdvanceSceneFaderv"
     },
     "arm9:0x02018f38": {
       "author": "tangosdev",
@@ -2975,7 +2975,7 @@
     },
     "arm9:0x02019018": {
       "author": "tangosdev",
-      "name": "func_02019018"
+      "name": "Are3dEnginesEnabled"
     },
     "arm9:0x02019028": {
       "author": "tangosdev",
@@ -2987,7 +2987,7 @@
     },
     "arm9:0x020190b8": {
       "author": "tangosdev",
-      "name": "func_020190b8"
+      "name": "Swap3dBuffers"
     },
     "arm9:0x02019100": {
       "author": "tangosdev",
@@ -2995,19 +2995,19 @@
     },
     "arm9:0x02019144": {
       "author": "tangosdev",
-      "name": "_Z13func_02019144v"
+      "name": "_Z18CommitDisplayStatev"
     },
     "arm9:0x02019390": {
       "author": "tangosdev",
-      "name": "_Z13func_02019390v"
+      "name": "_Z17BeginDisplayFramev"
     },
     "arm9:0x02019404": {
       "author": "tangosdev",
-      "name": "_Z13func_02019404v"
+      "name": "_Z17RunGraphCallback1v"
     },
     "arm9:0x02019440": {
       "author": "tangosdev",
-      "name": "_Z13func_02019440v"
+      "name": "_Z11InitDisplayv"
     },
     "arm9:0x02019510": {
       "author": "tangosdev",
@@ -3075,7 +3075,7 @@
     },
     "arm9:0x02019ac4": {
       "author": "ruspecial",
-      "name": "func_02019ac4"
+      "name": "UpdateLidSleep"
     },
     "arm9:0x02019dfc": {
       "author": "tangosdev",
@@ -3115,19 +3115,19 @@
     },
     "arm9:0x0201a054": {
       "author": "tangosdev",
-      "name": "_Z13func_0201a054v"
+      "name": "_Z8InitGamev"
     },
     "arm9:0x0201a1bc": {
       "author": "tangosdev",
-      "name": "func_0201a1bc"
+      "name": "IsAsyncJobDone"
     },
     "arm9:0x0201a244": {
       "author": "tangosdev",
-      "name": "func_0201a244"
+      "name": "StartAsyncJob"
     },
     "arm9:0x0201a2f8": {
       "author": "andrewboudreau",
-      "name": "func_0201a2f8"
+      "name": "LoadBootResources"
     },
     "arm9:0x0201a3e4": {
       "author": "tangosdev",
@@ -3135,11 +3135,11 @@
     },
     "arm9:0x0201a428": {
       "author": "tangosdev",
-      "name": "func_0201a428"
+      "name": "DestroyOverlayGapHeap"
     },
     "arm9:0x0201a458": {
       "author": "tangosdev",
-      "name": "func_0201a458"
+      "name": "CreateOverlayGapHeap"
     },
     "arm9:0x0201a490": {
       "author": "tangosdev",
@@ -3167,7 +3167,7 @@
     },
     "arm9:0x0201a5f8": {
       "author": "tangosdev",
-      "name": "func_0201a5f8"
+      "name": "PreloadSceneOverlay"
     },
     "arm9:0x0201a614": {
       "author": "tangosdev",
@@ -3199,15 +3199,15 @@
     },
     "arm9:0x0201a96c": {
       "author": "tangosdev",
-      "name": "func_0201a96c"
+      "name": "WatchdogAlarm_SetSuspended"
     },
     "arm9:0x0201a9ec": {
       "author": "ruspecial",
-      "name": "func_0201a9ec"
+      "name": "WatchdogAlarm_Suspend"
     },
     "arm9:0x0201a9fc": {
       "author": "tangosdev",
-      "name": "func_0201a9fc"
+      "name": "WatchdogAlarm_Reset"
     },
     "arm9:0x0201aa18": {
       "author": "tangosdev",
@@ -3431,7 +3431,7 @@
     },
     "arm9:0x0201fec8": {
       "author": "tangosdev",
-      "name": "_Z13func_0201fec8v"
+      "name": "_Z24InitLinkForOwnerLanguagev"
     },
     "arm9:0x0201ffcc": {
       "author": "tangosdev",
@@ -3523,7 +3523,7 @@
     },
     "arm9:0x0202043c": {
       "author": "ruspecial",
-      "name": "func_0202043c"
+      "name": "RestartOamAnimation"
     },
     "arm9:0x0202044c": {
       "author": "tangosdev",
@@ -3531,11 +3531,11 @@
     },
     "arm9:0x0202048c": {
       "author": "andrewboudreau",
-      "name": "_Z13func_0202048cP12OamAnimationii"
+      "name": "_Z16DrawOamAnimationP12OamAnimationii"
     },
     "arm9:0x02020768": {
       "author": "tangosdev",
-      "name": "func_02020768"
+      "name": "UpdateOamAnimation"
     },
     "arm9:0x02020820": {
       "author": "tangosdev",
@@ -3831,7 +3831,7 @@
     },
     "arm9:0x02023178": {
       "author": "tangosdev",
-      "name": "func_02023178"
+      "name": "AllocParticleHeap"
     },
     "arm9:0x02023194": {
       "author": "tangosdev",
@@ -3863,7 +3863,7 @@
     },
     "arm9:0x0202345c": {
       "author": "tangosdev",
-      "name": "_Z13func_0202345cv"
+      "name": "_Z21AdvanceSoftResetFaderv"
     },
     "arm9:0x02023498": {
       "author": "tangosdev",
@@ -3951,7 +3951,7 @@
     },
     "arm9:0x02029408": {
       "author": "ruspecial",
-      "name": "_Z13func_02029408v"
+      "name": "_Z19CanLocalPlayerPausev"
     },
     "arm9:0x0202942c": {
       "author": "tangosdev",
@@ -3959,7 +3959,7 @@
     },
     "arm9:0x02029600": {
       "author": "tangosdev",
-      "name": "_Z13func_02029600i"
+      "name": "_Z23IsActorOnCurrentMinimapi"
     },
     "arm9:0x02029654": {
       "author": "ruspecial",
@@ -4131,7 +4131,7 @@
     },
     "arm9:0x0202a850": {
       "author": "ruspecial",
-      "name": "func_0202a850"
+      "name": "SetLevelYBounds"
     },
     "arm9:0x0202a87c": {
       "author": "tangosdev",
@@ -4143,7 +4143,7 @@
     },
     "arm9:0x0202a8e0": {
       "author": "tangosdev",
-      "name": "_Z13func_0202a8e0ih"
+      "name": "_Z19ClaimMapCapIconSlotih"
     },
     "arm9:0x0202a93c": {
       "author": "tangosdev",
@@ -4151,7 +4151,7 @@
     },
     "arm9:0x0202a958": {
       "author": "tangosdev",
-      "name": "_Z13func_0202a958v"
+      "name": "_Z20GetLevelMinimapScalev"
     },
     "arm9:0x0202a96c": {
       "author": "tangosdev",
@@ -4999,7 +4999,7 @@
     },
     "arm9:0x02035638": {
       "author": "tangosdev",
-      "name": "func_02035638"
+      "name": "dBgCh_Actr_HasUnderResult"
     },
     "arm9:0x02035644": {
       "author": "tangosdev",
@@ -5007,7 +5007,7 @@
     },
     "arm9:0x0203564c": {
       "author": "ruspecial",
-      "name": "func_0203564c"
+      "name": "dBgCh_Actr_GetUnderResult"
     },
     "arm9:0x0203565c": {
       "author": "ruspecial",
@@ -5091,7 +5091,7 @@
     },
     "arm9:0x02035798": {
       "author": "tangosdev",
-      "name": "_Z13func_02035798P10dBgCh_Actri"
+      "name": "_Z24dBgCh_Actr_SetMaxNormalYP10dBgCh_Actri"
     },
     "arm9:0x020357a0": {
       "author": "tangosdev",
@@ -5119,7 +5119,7 @@
     },
     "arm9:0x02035860": {
       "author": "ruspecial",
-      "name": "_Z13func_02035860P10dBgCh_ActrPK7Vector3"
+      "name": "_Z32dBgCh_Actr_SetActorPosAndPrevPosP10dBgCh_ActrPK7Vector3"
     },
     "arm9:0x0203589c": {
       "author": "ruspecial",
@@ -5155,11 +5155,11 @@
     },
     "arm9:0x020371fc": {
       "author": "tangosdev",
-      "name": "_ZN10dBgCh_Actr13func_020371fcEv"
+      "name": "_ZN10dBgCh_Actr12SnapToGroundEv"
     },
     "arm9:0x02037318": {
       "author": "ruspecial",
-      "name": "_Z13func_02037318P10dBgCh_Actr"
+      "name": "_Z28dBgCh_Actr_LatchGroundNormalP10dBgCh_Actr"
     },
     "arm9:0x02037388": {
       "author": "tangosdev",
@@ -5359,7 +5359,7 @@
     },
     "arm9:0x02037dc4": {
       "author": "tangosdev",
-      "name": "_Z13func_02037dc4i"
+      "name": "_Z21SurfaceInfo_GetNormali"
     },
     "arm9:0x02037dcc": {
       "author": "tangosdev",
@@ -5375,7 +5375,7 @@
     },
     "arm9:0x02037e20": {
       "author": "tangosdev",
-      "name": "func_02037e20"
+      "name": "SurfaceInfo_IsToxic"
     },
     "arm9:0x02037e2c": {
       "author": "tangosdev",
@@ -5531,7 +5531,7 @@
     },
     "arm9:0x020383e4": {
       "author": "ruspecial",
-      "name": "func_020383e4"
+      "name": "dBgCh_Actr_UpdateExtraContinous_Veneer"
     },
     "arm9:0x020383f0": {
       "author": "ruspecial",
@@ -5603,7 +5603,7 @@
     },
     "arm9:0x02039218": {
       "author": "tangosdev",
-      "name": "_Z13func_02039218v"
+      "name": "_Z24ClearActiveMeshCollidersv"
     },
     "arm9:0x0203923c": {
       "author": "tangosdev",
@@ -5751,7 +5751,7 @@
     },
     "arm9:0x020396dc": {
       "author": "tangosdev",
-      "name": "_Z13func_020396dcP7dBgW_KcP7KCL_Tri"
+      "name": "_Z19dBgW_Kc_GetTriIndexP7dBgW_KcP7KCL_Tri"
     },
     "arm9:0x020396f0": {
       "author": "tangosdev",

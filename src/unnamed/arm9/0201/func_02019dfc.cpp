@@ -43,14 +43,14 @@ extern unsigned char data_0209d4d4[];
 extern PMBackLightSwitch data_0209d508;
 extern PMBackLightSwitch data_0209d510;
 
-void func_02019390(void);
+void BeginDisplayFrame(void);
 void UpdateSoftReset(void);
-void func_02019404(void);
+void RunGraphCallback1(void);
 extern "C" {
-void func_02019ac4(void);
+void UpdateLidSleep(void);
 void UpdateTouchInfo(void);
 void UpdatePadData(void);
-void func_020190b8(void);
+void Swap3dBuffers(void);
 void func_0201ffcc(void);
 int func_02030e4c(void);
 void func_020132d8(void);
@@ -72,7 +72,7 @@ extern "C" {
 
 /* Sleep with the lid closed. data_0209d4e4 is up while it sleeps (the
    pull-out thread CardPulledOutThread reads it). It wakes on the lid opening or
-   the card being pulled. The lid check func_02019ac4 calls it. */
+   the card being pulled. The lid check UpdateLidSleep calls it. */
 void SleepWhileLidClosed(void) {
     data_0209d4e4 = 1;
     PM_GoSleepMode(PM_TRIGGER_COVER_OPEN | PM_TRIGGER_CARD, 0, 0);
@@ -90,7 +90,7 @@ void RegisterCardPulledOutCallback(void) {
    (PM_GetBackLight into data_0209d508 and data_0209d510), then
    PM_SetBackLight(PM_LCD_ALL, PM_BACKLIGHT_OFF), as
    TurnBacklightOff does. data_0209d4d4 records it. The lid check
-   func_02019ac4 calls it when the lid closes. */
+   UpdateLidSleep calls it when the lid closes. */
 void SaveAndTurnOffBacklights(void) {
     if (data_0209d4d4[0])
         return;
@@ -101,7 +101,7 @@ void SaveAndTurnOffBacklights(void) {
 
 /* Put the backlights back as SaveAndTurnOffBacklights kept them: the top from
    data_0209d508, the bottom from data_0209d510. The lid check
-   func_02019ac4 calls it when the lid opens again. */
+   UpdateLidSleep calls it when the lid opens again. */
 void RestoreBacklights(void) {
     if (data_0209d4d4[0] == 0)
         return;
@@ -114,7 +114,7 @@ static inline int IsSkipRequested(void) {
     return (func_0203da3c() != 0 || gSoftResetDisabled != 0) ? 1 : 0;
 }
 
-void func_02019ac4(void) {
+void UpdateLidSleep(void) {
     int skip;
     int delta;
     int closed;
@@ -246,7 +246,7 @@ void func_020199a4(void) {
     int sl = 0xb4;
     if (data_0209d4ec == 7)
         data_0209d4ec = 0;
-    func_0201a9ec(&gWatchdog);
+    WatchdogAlarm_Suspend(&gWatchdog);
     for (;;) {
         int b = !(gGameMode == 1);
         if (b == 0)
@@ -256,7 +256,7 @@ void func_020199a4(void) {
             if (sl > 0)
                 sl -= dt;
             else
-                func_02019ac4();
+                UpdateLidSleep();
         }
         data_0209d4f0 = 1;
         WaitForFrame();
@@ -276,9 +276,9 @@ void func_020197b8(void) {
     do {
         unsigned short v;
         data_0209d50c = 0xb;
-        func_02019ac4();
+        UpdateLidSleep();
         data_0209d50c = 2;
-        func_02019390();
+        BeginDisplayFrame();
         data_0209d50c = 0x16;
         UpdateTouchInfo();
         data_0209d50c = 0x17;
@@ -293,11 +293,11 @@ void func_020197b8(void) {
         data_0209d50c = 4;
         fManager_c::mainLoop();
         data_0209d50c = 5;
-        func_02019404();
+        RunGraphCallback1();
         data_0209d50c = 6;
         gGlobalTimer = gGlobalTimer + 1;
         OS_DisableIrqMask(OS_IE_V_BLANK);
-        func_020190b8();
+        Swap3dBuffers();
         data_0209d4f0 = 1;
         OS_EnableIrqMask(OS_IE_V_BLANK);
         data_0209d50c = 7;

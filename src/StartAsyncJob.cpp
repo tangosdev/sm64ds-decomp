@@ -10,7 +10,7 @@ extern unsigned char data_0209d4f8;
 extern void *data_0209d518;
 extern OSThread data_0209d5b8;
 
-int func_0201a244(AsyncJobCallback callback, int argument, int priority, void *stackBase,
+int StartAsyncJob(AsyncJobCallback callback, int argument, int priority, void *stackBase,
                   int stackSize) {
     void *stack;
     u32 size;
