@@ -690,7 +690,7 @@
       "ordinal": 90
     },
     {
-      "symbol": "func_ov002_020c1e44",
+      "symbol": "ReflectOffWall",
       "address": "0x020c1e44",
       "size": "0x00000070",
       "legacy_source": "src/func_ov002_020c1e44.c",
@@ -1810,7 +1810,7 @@
       "ordinal": 250
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cac60Ev",
+      "symbol": "_ZN7daPly_c15CheckLookUpWarpEv",
       "address": "0x020cac60",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov002_020cac60.c",
@@ -2195,7 +2195,7 @@
       "ordinal": 305
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020cef84Ev",
+      "symbol": "_ZN7daPly_c15CheckCeilingHitEv",
       "address": "0x020cef84",
       "size": "0x00000288",
       "legacy_source": "src/func_ov002_020cef84.cpp",
@@ -2510,7 +2510,7 @@
       "ordinal": 350
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d2da0Ev",
+      "symbol": "_ZN7daPly_c11CheckWakeUpEv",
       "address": "0x020d2da0",
       "size": "0x000000d4",
       "legacy_source": "src/func_ov002_020d2da0.c",
@@ -2853,7 +2853,7 @@
       "ordinal": 399
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d6998Ev",
+      "symbol": "_ZN7daPly_c12UpdateTongueEv",
       "address": "0x020d6998",
       "size": "0x000002c8",
       "legacy_source": "src/_ZN7daPly_c19func_ov002_020d6998Ev.cpp",
@@ -2902,7 +2902,7 @@
       "ordinal": 406
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d71ecEi",
+      "symbol": "_ZN7daPly_c13RetractTongueEi",
       "address": "0x020d71ec",
       "size": "0x00000180",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d71ec.c",
@@ -2993,7 +2993,7 @@
       "ordinal": 419
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d8360EPS_j",
+      "symbol": "_ZN7daPly_c17HitByPlayerAttackEPS_j",
       "address": "0x020d8360",
       "size": "0x000001dc",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d8360.c",
@@ -3007,14 +3007,14 @@
       "ordinal": 421
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d85fcEPS_i",
+      "symbol": "_ZN7daPly_c12TryBeGrabbedEPS_i",
       "address": "0x020d85fc",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d85fc.cpp",
       "ordinal": 422
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020d869cEv",
+      "symbol": "_ZN7daPly_c16CheckHitByPlayerEv",
       "address": "0x020d869c",
       "size": "0x0000019c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d869c.cpp",
@@ -3357,7 +3357,7 @@
       "ordinal": 471
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020db8d8Ev",
+      "symbol": "_ZN7daPly_c19SetTongueAttackClsnEv",
       "address": "0x020db8d8",
       "size": "0x00000134",
       "legacy_source": "src/_ZN7daPly_c19func_ov002_020db8d8Ev.cpp",
@@ -3413,14 +3413,14 @@
       "ordinal": 479
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020dc020Ev",
+      "symbol": "_ZN7daPly_c17SetGrabAttackClsnEv",
       "address": "0x020dc020",
       "size": "0x0000007c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020dc020.c",
       "ordinal": 480
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020dc09cEv",
+      "symbol": "_ZN7daPly_c23SetFireBreathAttackClsnEv",
       "address": "0x020dc09c",
       "size": "0x000000d8",
       "legacy_source": "src/unnamed/ov002/func_ov002_020dc09c.c",
@@ -3707,7 +3707,7 @@
       "ordinal": 521
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020dec70Ev",
+      "symbol": "_ZN7daPly_c17CheckVerticalWindEv",
       "address": "0x020dec70",
       "size": "0x00000180",
       "legacy_source": "src/unnamed/ov002/func_ov002_020dec70.cpp",
@@ -3763,7 +3763,7 @@
       "ordinal": 529
     },
     {
-      "symbol": "func_ov002_020df300",
+      "symbol": "StartCannonAim",
       "address": "0x020df300",
       "size": "0x0000004c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020df300.c",
@@ -3938,7 +3938,7 @@
       "ordinal": 554
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020e0f38Ei",
+      "symbol": "_ZN7daPly_c22StartCrazedCrateBounceEi",
       "address": "0x020e0f38",
       "size": "0x00000074",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e0f38.cpp",
@@ -4274,7 +4274,7 @@
       "ordinal": 602
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020e4bb8Ev",
+      "symbol": "_ZN7daPly_c12UpdateModelsEv",
       "address": "0x020e4bb8",
       "size": "0x0000016c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e4bb8.c",
@@ -4295,7 +4295,7 @@
       "ordinal": 605
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020e5948Ev",
+      "symbol": "_ZN7daPly_c10InitModelsEv",
       "address": "0x020e5948",
       "size": "0x000009e8",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e5948.c",
@@ -4309,7 +4309,7 @@
       "ordinal": 607
     },
     {
-      "symbol": "_ZN7daPly_c19func_ov002_020e6350Ev",
+      "symbol": "_ZN7daPly_c21LoadCharacterBgmGroupEv",
       "address": "0x020e6350",
       "size": "0x00000054",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e6350.c",
@@ -4365,7 +4365,7 @@
       "ordinal": 615
     },
     {
-      "symbol": "func_ov002_020e69c0",
+      "symbol": "RotateToonTable",
       "address": "0x020e69c0",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e69c0.c",
@@ -4379,7 +4379,7 @@
       "ordinal": 617
     },
     {
-      "symbol": "func_ov002_020e6a78",
+      "symbol": "BlendToonTable",
       "address": "0x020e6a78",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
@@ -4393,21 +4393,21 @@
       "ordinal": 619
     },
     {
-      "symbol": "func_ov002_020e6b3c",
+      "symbol": "ClearTexImageParams",
       "address": "0x020e6b3c",
       "size": "0x00000038",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
       "ordinal": 620
     },
     {
-      "symbol": "func_ov002_020e6b74",
+      "symbol": "RestoreTexImageParams",
       "address": "0x020e6b74",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e6a78.cpp",
       "ordinal": 621
     },
     {
-      "symbol": "func_ov002_020e6bb0",
+      "symbol": "SaveTexImageParams",
       "address": "0x020e6bb0",
       "size": "0x0000005c",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e6a78.cpp",

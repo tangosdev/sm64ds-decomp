@@ -14655,7 +14655,7 @@
     },
     "ov002:0x020c1e44": {
       "author": "tangosdev",
-      "name": "func_ov002_020c1e44"
+      "name": "ReflectOffWall"
     },
     "ov002:0x020c1eb4": {
       "author": "ruspecial",
@@ -15295,7 +15295,7 @@
     },
     "ov002:0x020cac60": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cac60Ev"
+      "name": "_ZN7daPly_c15CheckLookUpWarpEv"
     },
     "ov002:0x020cad10": {
       "author": "tangosdev",
@@ -15515,7 +15515,7 @@
     },
     "ov002:0x020cef84": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020cef84Ev"
+      "name": "_ZN7daPly_c15CheckCeilingHitEv"
     },
     "ov002:0x020cf20c": {
       "author": "andrewboudreau",
@@ -15695,7 +15695,7 @@
     },
     "ov002:0x020d2da0": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020d2da0Ev"
+      "name": "_ZN7daPly_c11CheckWakeUpEv"
     },
     "ov002:0x020d2e74": {
       "author": "tangosdev",
@@ -15891,7 +15891,7 @@
     },
     "ov002:0x020d6998": {
       "author": "ruspecial",
-      "name": "_ZN7daPly_c19func_ov002_020d6998Ev"
+      "name": "_ZN7daPly_c12UpdateTongueEv"
     },
     "ov002:0x020d6c60": {
       "author": "tangosdev",
@@ -15919,7 +15919,7 @@
     },
     "ov002:0x020d71ec": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020d71ecEi"
+      "name": "_ZN7daPly_c13RetractTongueEi"
     },
     "ov002:0x020d736c": {
       "author": "ruspecial",
@@ -15971,7 +15971,7 @@
     },
     "ov002:0x020d8360": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020d8360EPS_j"
+      "name": "_ZN7daPly_c17HitByPlayerAttackEPS_j"
     },
     "ov002:0x020d853c": {
       "author": "ruspecial",
@@ -15979,11 +15979,11 @@
     },
     "ov002:0x020d85fc": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020d85fcEPS_i"
+      "name": "_ZN7daPly_c12TryBeGrabbedEPS_i"
     },
     "ov002:0x020d869c": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020d869cEv"
+      "name": "_ZN7daPly_c16CheckHitByPlayerEv"
     },
     "ov002:0x020d8838": {
       "author": "ruspecial",
@@ -16179,7 +16179,7 @@
     },
     "ov002:0x020db8d8": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020db8d8Ev"
+      "name": "_ZN7daPly_c19SetTongueAttackClsnEv"
     },
     "ov002:0x020dba0c": {
       "author": "tangosdev",
@@ -16211,11 +16211,11 @@
     },
     "ov002:0x020dc020": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020dc020Ev"
+      "name": "_ZN7daPly_c17SetGrabAttackClsnEv"
     },
     "ov002:0x020dc09c": {
       "author": "andrewboudreau",
-      "name": "_ZN7daPly_c19func_ov002_020dc09cEv"
+      "name": "_ZN7daPly_c23SetFireBreathAttackClsnEv"
     },
     "ov002:0x020dc174": {
       "author": "tangosdev",
@@ -16379,7 +16379,7 @@
     },
     "ov002:0x020dec70": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020dec70Ev"
+      "name": "_ZN7daPly_c17CheckVerticalWindEv"
     },
     "ov002:0x020dedf0": {
       "author": "ruspecial",
@@ -16411,7 +16411,7 @@
     },
     "ov002:0x020df300": {
       "author": "tangosdev",
-      "name": "func_ov002_020df300"
+      "name": "StartCannonAim"
     },
     "ov002:0x020df34c": {
       "author": "tangosdev",
@@ -16511,7 +16511,7 @@
     },
     "ov002:0x020e0f38": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020e0f38Ei"
+      "name": "_ZN7daPly_c22StartCrazedCrateBounceEi"
     },
     "ov002:0x020e0fac": {
       "author": "ruspecial",
@@ -16703,7 +16703,7 @@
     },
     "ov002:0x020e4bb8": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020e4bb8Ev"
+      "name": "_ZN7daPly_c12UpdateModelsEv"
     },
     "ov002:0x020e4d24": {
       "author": "lunavyqo",
@@ -16715,7 +16715,7 @@
     },
     "ov002:0x020e5948": {
       "author": "lunavyqo",
-      "name": "_ZN7daPly_c19func_ov002_020e5948Ev"
+      "name": "_ZN7daPly_c10InitModelsEv"
     },
     "ov002:0x020e6330": {
       "author": "ruspecial",
@@ -16723,7 +16723,7 @@
     },
     "ov002:0x020e6350": {
       "author": "tangosdev",
-      "name": "_ZN7daPly_c19func_ov002_020e6350Ev"
+      "name": "_ZN7daPly_c21LoadCharacterBgmGroupEv"
     },
     "ov002:0x020e63a4": {
       "author": "tangosdev",
@@ -16755,7 +16755,7 @@
     },
     "ov002:0x020e69c0": {
       "author": "tangosdev",
-      "name": "func_ov002_020e69c0"
+      "name": "RotateToonTable"
     },
     "ov002:0x020e6a08": {
       "author": "tangosdev",
@@ -16763,7 +16763,7 @@
     },
     "ov002:0x020e6a78": {
       "author": "tangosdev",
-      "name": "func_ov002_020e6a78"
+      "name": "BlendToonTable"
     },
     "ov002:0x020e6ad4": {
       "author": "ruspecial",
@@ -16771,15 +16771,15 @@
     },
     "ov002:0x020e6b3c": {
       "author": "ruspecial",
-      "name": "func_ov002_020e6b3c"
+      "name": "ClearTexImageParams"
     },
     "ov002:0x020e6b74": {
       "author": "ruspecial",
-      "name": "func_ov002_020e6b74"
+      "name": "RestoreTexImageParams"
     },
     "ov002:0x020e6bb0": {
       "author": "tangosdev",
-      "name": "func_ov002_020e6bb0"
+      "name": "SaveTexImageParams"
     },
     "ov002:0x020e6c0c": {
       "author": "andrewboudreau",

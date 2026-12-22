@@ -20,7 +20,7 @@
  *   func_ov002_020c9de4, func_ov002_020e1e70 and func_ov002_020e200c stay
  *   free: each address is a static {ptr,0} slot, and the member form emits
  *   a dynamic initializer. func_ov002_020e3e00 takes a model, not the player.
- *   func_ov002_020e69c0 rotates
+ *   RotateToonTable rotates
  *   data_ov002_0210a760, which has no recovered name.
  * - The byte at 0x6da is pad_6da. InitResources writes it and nothing reads
  *   it; it has no honest name.
@@ -106,7 +106,6 @@ MTX_C_DECL void Matrix4x3_ApplyInPlaceToRotationZ(Matrix4x3 *, short);
 extern "C" {
 int func_01ffa344(int, int);
 void UpdateMegaWaterSurfaceEffect(daPly_c *);
-int func_ov002_020d85fc(daPly_c *, daPly_c *, int);
 void func_ov002_020e25d4(daPly_c *);
 void func_ov002_020e3e00(dExtSimpleModel_c *, Vector3 *, unsigned int);
 void func_ov002_020d2e74(daPly_c *);
@@ -957,8 +956,8 @@ extern TexSeqFile data_ov002_0210ecb8;
 extern int GetSlideLossFactor(int sel);
 extern "C" {
 extern void func_ov002_020d7430(daPly_c &player);
-extern void func_ov002_020e6b74(void *model, int *saved);
-extern int *func_ov002_020e6bb0(void *model);
+extern void RestoreTexImageParams(void *model, int *saved);
+extern int *SaveTexImageParams(void *model);
 }
 
 extern "C" short GetAngleToCamera(int i);
@@ -975,9 +974,9 @@ extern "C" {
 extern int AngleDiff(int a, int b);
 extern struct S18a data_0209f4a4[];
 extern void func_ov002_020dc09c(daPly_c *player);
-extern void func_ov002_020e69c0(void *unused);
-extern void func_ov002_020e6a78(void *ramp, int blend);
-extern void func_ov002_020e6b3c(void *model);
+extern void RotateToonTable(void *unused);
+extern void BlendToonTable(void *ramp, int blend);
+extern void ClearTexImageParams(void *model);
 extern signed char data_02092114;
 extern unsigned char data_0209f2bc;
 extern int gWaterHeight;
@@ -1201,7 +1200,7 @@ AnimScriptStep data_ov002_0210a1d4[1] = {{0xb7, 0}};
 
 struct P2 data_ov002_0210a34c = {{(void *)0x6e, (void *)0x6f}};
 
-/* A 32-entry RGB555 ramp and the blended copy func_ov002_020e6a78 builds
+/* A 32-entry RGB555 ramp and the blended copy BlendToonTable builds
  * behind it. */
 struct ColorRamp {
     unsigned short base[32];
@@ -1352,8 +1351,8 @@ AnimScriptStep data_ov002_0210a740[4] = {
     {187, 0x40000000},
     {188, 0},
 };
-/* The 32-colour RGB555 toon table: func_ov002_020e69c0 rotates it two
- * entries per call and func_ov002_020e6a78 blends the player ramp toward it
+/* The 32-colour RGB555 toon table: RotateToonTable rotates it two
+ * entries per call and BlendToonTable blends the player ramp toward it
  * before passing it to G3X_SetToonTable. */
 u16 data_ov002_0210a760[32] = {
     0x3e1f, 0x3e1f, 0x3e1f, 0x3e1f, 0x3f1f, 0x3f1f, 0x3f1f, 0x3f1f, 0x43ff, 0x43ff, 0x43ff,
@@ -1978,7 +1977,7 @@ void daPly_c::SetNewHatCharacter(unsigned int p1, unsigned int p2, bool p3) {
     else func_02012790(0xc);
   }
   param1 = mHatCharacter;
-  func_ov002_020e6350();
+  LoadCharacterBgmGroup();
   param1 = mPrevCharacter;
 }
 
@@ -2013,13 +2012,13 @@ void daPly_c::TurnOffToonShading(unsigned int j) {
     dExtSimpleModel_c *m;
     m = mModels.mBodyModels[this->GetBodyModelID(j, 0)];
     m->SetPolygonMode(0);
-    func_ov002_020e6b74(m, mModels.mBodyTexParams[j]);
+    RestoreTexImageParams(m, mModels.mBodyTexParams[j]);
     m = mModels.mHeadModels[j];
     m->SetPolygonMode(0);
-    func_ov002_020e6b74(m, mModels.mHeadTexParams[j]);
+    RestoreTexImageParams(m, mModels.mHeadTexParams[j]);
     m = mModels.mHeadModels[j + 4];
     m->SetPolygonMode(0);
-    func_ov002_020e6b74(m, mModels.mHeadTexParams[j + 4]);
+    RestoreTexImageParams(m, mModels.mHeadTexParams[j + 4]);
 }
 
 void daPly_c::UpdateCharacterChange() {
@@ -2072,27 +2071,27 @@ void daPly_c::UpdateCharacterChange() {
             bodyModel = mModels.mBodyModels[this->GetBodyModelID((u8)(this->param1), 0)];
             headModel = mModels.mHeadModels[GetHeadModelID((u8)(this->param1), 0)];
             if ((mCapTimer % (flickerPeriod * 2)) == 0) {
-                func_ov002_020e6b74(bodyModel, mModels.mBodyTexParams[this->param1]);
-                func_ov002_020e6b74(headModel,
-                                    mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
+                RestoreTexImageParams(bodyModel, mModels.mBodyTexParams[this->param1]);
+                RestoreTexImageParams(
+                    headModel, mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
             } else {
-                func_ov002_020e6b3c(bodyModel);
-                func_ov002_020e6b3c(headModel);
+                ClearTexImageParams(bodyModel);
+                ClearTexImageParams(headModel);
             }
         }
         if (mCapTimer == 0) {
             dExtSimpleModel_c *t1;
             dExtSimpleModel_c *t2;
-            func_ov002_020e6b3c(bodyModel);
-            func_ov002_020e6b3c(headModel);
+            ClearTexImageParams(bodyModel);
+            ClearTexImageParams(headModel);
             mCapFlags++;
             mCapTimer = data_ov002_020ff14c[timerRow + 2];
             t1 = mModels.mBodyModels[this->GetBodyModelID(mHatCharacter, 0)];
             t1->SetPolygonMode(2);
-            func_ov002_020e6b3c(t1);
+            ClearTexImageParams(t1);
             t2 = mModels.mHeadModels[GetHeadModelID(mHatCharacter, 0)];
             t2->SetPolygonMode(2);
-            func_ov002_020e6b3c(t2);
+            ClearTexImageParams(t2);
             mQuicksandRunFlags = 0;
             mWaterRunLatch = mQuicksandRunFlags;
             mWaterRunTimer = mWaterRunLatch;
@@ -2131,21 +2130,21 @@ void daPly_c::UpdateCharacterChange() {
             }
             {
                 unsigned int hatId = this->GetBodyModelID(mHatCharacter, 0);
-                func_ov002_020e6b74(mModels.mBodyModels[hatId],
-                                    mModels.mBodyTexParams[this->mHatCharacter]);
+                RestoreTexImageParams(mModels.mBodyModels[hatId],
+                                      mModels.mBodyTexParams[this->mHatCharacter]);
             }
             {
                 unsigned int prevId = this->GetBodyModelID(mPrevCharacter, 0);
-                func_ov002_020e6b74(mModels.mBodyModels[prevId],
-                                    mModels.mBodyTexParams[this->mPrevCharacter]);
+                RestoreTexImageParams(mModels.mBodyModels[prevId],
+                                      mModels.mBodyTexParams[this->mPrevCharacter]);
             }
             {
                 int h1 = GetHeadModelID(mHatCharacter, 0);
-                func_ov002_020e6b74(mModels.mHeadModels[h1], mModels.mHeadTexParams[h1]);
+                RestoreTexImageParams(mModels.mHeadModels[h1], mModels.mHeadTexParams[h1]);
             }
             {
                 int h2 = GetHeadModelID(mPrevCharacter, 0);
-                func_ov002_020e6b74(mModels.mHeadModels[h2], mModels.mHeadTexParams[h2]);
+                RestoreTexImageParams(mModels.mHeadModels[h2], mModels.mHeadTexParams[h2]);
             }
             mm = this->param1;
             mModels.mBodyModels[this->GetBodyModelID((u8)mm, 0)]->Func_020162C4(
@@ -2199,8 +2198,8 @@ void daPly_c::UpdateCharacterChange() {
     if (mCapTimer != 0) {
         mCapTimer--;
     }
-    func_ov002_020e69c0(&data_ov002_02110804);
-    func_ov002_020e6a78(&data_ov002_02110804, mCapPaletteBlend);
+    RotateToonTable(&data_ov002_02110804);
+    BlendToonTable(&data_ov002_02110804, mCapPaletteBlend);
 }
 
 int daPly_c::IsChangingCap() {
@@ -2279,7 +2278,7 @@ void daPly_c::SetSignAnim(unsigned int a, int b, fx32 d, u16 e) {
 
 /* Metal cap overrides whichever body model the caller asked for. Which metal
  * flag is consulted depends on the second argument -- mIsMetal for the live
- * state, mDrawnIsMetal (func_ov002_020e4bb8's blinked copy) for drawing.
+ * state, mDrawnIsMetal (UpdateModels's blinked copy) for drawing.
  *
  * const, and the K in the mangled name is what says so: declared without it
  * the compiler emits the non-const name, which names a symbol that does not
@@ -3287,7 +3286,7 @@ int daPly_c::CheckGroundEvents() {
         break;
 
     case 19:
-        if ((r = func_ov002_020dec70()) != 0) {
+        if ((r = CheckVerticalWind()) != 0) {
             return r;
         }
         if ((r = this->CheckDeathBarrier()) != 0) {
@@ -3693,7 +3692,7 @@ int daPly_c::TryEnterWallSlide(int arg) {
 }
 
 extern "C" {
-int func_ov002_020c1e44(daPly_c *p, int x) {
+int ReflectOffWall(daPly_c *p, int x) {
     p->mPrevAngle.y = (short)((x << 1) - p->mPrevAngle.y + 0x8000);
     p->mHorzSpeed = FX_MUL(p->mHorzSpeed, 0xe00);
     if (p->mHorzSpeed < 0x4000)
@@ -3743,10 +3742,10 @@ void daPly_c::StartWallBonk(int dmg) {
 
 /* Dive, stomach slide, butt slide, long jump, fly and cannon-launch states hitting a wall
  * above speed 0x10000 call StartWallBonk; on a slide-type 1 floor it reflects the heading
- * instead (func_ov002_020c1e44). Called from CheckWallHit. */
+ * instead (ReflectOffWall). Called from CheckWallHit. */
 int daPly_c::TryWallBonk(int arg) {
     if (this->mSlideType == 1)
-        return func_ov002_020c1e44(this, arg);
+        return ReflectOffWall(this, arg);
 
     if (this->mIsNoControl)
         return 0;
@@ -3969,7 +3968,7 @@ void daPly_c::UpdateMeshCollision(int arg1) {
         mLandSoundPlayed = 0;
         if (func_02035638(&mMeshClsn) && mSpeed.y > 0)
             mSpeed.y = -0x1000;
-        func_ov002_020cef84();
+        CheckCeilingHit();
     }
 
     if (arg1 != 0) {
@@ -8030,7 +8029,7 @@ int daPly_c::St_CameraZoom_Cleanup() {
     return 1;
 }
 
-int daPly_c::func_ov002_020cac60() {
+int daPly_c::CheckLookUpWarp() {
     short ang;
     short angle;
     if (mSurfaceType == 0xd && NumStars() >= 0xe) {
@@ -8070,7 +8069,7 @@ int daPly_c::St_CameraZoom_Main() {
         if (data_0209f498[gActivePlayerSlot].pressed & 0x8f03) {
             mStateFlags &= ~4;
         }
-        func_ov002_020cac60();
+        CheckLookUpWarp();
     }
     AdvanceAnims();
     return 1;
@@ -9091,7 +9090,7 @@ void daPly_c::StartAnim0xAE() {
 }
 
 void daPly_c::func_ov002_020cd364() {
-    func_ov002_020dc020();
+    SetGrabAttackClsn();
     mAttackClsn.Clear();
     mAttackClsn.Update();
     mStateTimer = 2;
@@ -9881,7 +9880,7 @@ int daPly_c::func_ov002_020cede0() {
     return 1;
 }
 
-int daPly_c::func_ov002_020cef84() {
+int daPly_c::CheckCeilingHit() {
     Vector3 v1, v2;
     int lim;
 
@@ -11530,7 +11529,7 @@ int daPly_c::St_Wait_Main() {
                 Sound::PlayCharVoice(mCharacter, 0x2e, mCamSpacePos);
                 return 1;
             }
-            if (func_ov002_020d2da0() == 1 || (unsigned short)(mStateFlags & 4) != 0) {
+            if (CheckWakeUp() == 1 || (unsigned short)(mStateFlags & 4) != 0) {
                 this->SetAnim(0xb, 0x40000000, 0x1000, 0);
                 mStateStep = 9;
             }
@@ -11576,8 +11575,8 @@ int daPly_c::St_Wait_Main() {
                 if (!IsVsMode() && ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 ||
                                     IsCastleFallCutsceneRunning()))
                     break;
-                if (func_ov002_020d2da0() == 1 || mSleepBubbleScale.x >= 0x3000 ||
-                    mIsInShallowWater != 0 || (unsigned short)(mStateFlags & 4)) {
+                if (CheckWakeUp() == 1 || mSleepBubbleScale.x >= 0x3000 || mIsInShallowWater != 0 ||
+                    (unsigned short)(mStateFlags & 4)) {
                     (this)->func_ov002_020d2e74();
                     mSleepStage = 0;
                     this->SetAnim(8, 0x40000000, 0x1000, 0);
@@ -11588,7 +11587,7 @@ int daPly_c::St_Wait_Main() {
         }
 
         case 6: {
-            if (func_ov002_020d2da0() == 1) {
+            if (CheckWakeUp() == 1) {
                 this->SetAnim(0x97, 0x40000000, 0x1000, 0);
                 mStateStep = 9;
             }
@@ -11619,7 +11618,7 @@ int daPly_c::St_Wait_Main() {
     return 1;
 }
 
-int daPly_c::func_ov002_020d2da0() {
+int daPly_c::CheckWakeUp() {
     struct E18 {
         short v;
         char pad[0x16];
@@ -13317,7 +13316,7 @@ int daPly_c::func_ov002_020d6790() {
     return 0;
 }
 
-int daPly_c::func_ov002_020d6998() {
+int daPly_c::UpdateTongue() {
     typedef int (*VFunc)(void*);
     s16 saved;
     dActor_c *other;
@@ -13338,7 +13337,7 @@ int daPly_c::func_ov002_020d6998() {
         *p = diff;
     }
     if (TongueWallProbe() != 0) {
-        func_ov002_020d71ec(2);
+        RetractTongue(2);
         this->mAngle.y = saved;
         return 1;
     }
@@ -13390,21 +13389,21 @@ int daPly_c::func_ov002_020d6998() {
                     }
                 }
                 if ((this->mAttackClsn.hitFlags & 2) == 0) {
-                    func_ov002_020d71ec(2);
+                    RetractTongue(2);
                     Sound::PlayCharVoice(0, 0xfe, mCamSpacePos);
                     return 1;
                 }
             }
         }
     }
-    func_ov002_020db8d8();
+    SetTongueAttackClsn();
     mAttackClsn.Clear();
     mAttackClsn.Update();
     return 0;
 }
 
 /* Yoshi (this) tries to swallow another player that his attack hit (called from
- * func_ov002_020d6998 for a player actor with param1 3): needs it vulnerable and nobody in
+ * UpdateTongue for a player actor with param1 3): needs it vulnerable and nobody in
  * the mouth, then either swallows a spawned cap actor 0x10d (when its mCharacter differs
  * from its param1) or calls EatenByYoshi. */
 int daPly_c::TrySwallowPlayer(daPly_c *other) {
@@ -13431,7 +13430,7 @@ int daPly_c::TrySwallowPlayer(daPly_c *other) {
     } else if (other->EatenByYoshi(this) != 0) {
         mObjInMouth = other;
         other->mFlags = other->mFlags | 0x20000;
-        func_ov002_020d71ec(1);
+        RetractTongue(1);
         DisableInteraction();
         return 1;
     }
@@ -13500,15 +13499,15 @@ int daPly_c::TongueWallProbe() {
 }
 
 /* Refuses actors with flags 0x60000; otherwise sets the Yoshi-mouth flag 0x20000 on the
- * actor, stores mEatingPlayer and mObjInMouth and calls func_ov002_020d71ec(1). Called from
- * func_ov002_020d6998 and TrySwallowPlayer. */
+ * actor, stores mEatingPlayer and mObjInMouth and calls RetractTongue(1). Called from
+ * UpdateTongue and TrySwallowPlayer. */
 int daPly_c::TakeIntoMouth(dActor_c *b) {
     if (IsFlagSet(b, 0x60000))
         return 0;
     b->mFlags |= 0x20000;
     b->mEatingPlayer = this;
     mObjInMouth = b;
-    func_ov002_020d71ec(1);
+    RetractTongue(1);
     return 1;
 }
 
@@ -13577,7 +13576,7 @@ void daPly_c::ResetYoshiMouthAnim() {
  * differ, measured); a copy of an array member is one block move, as C
  * made it. */
 
-void daPly_c::func_ov002_020d71ec(int animIdx) {
+void daPly_c::RetractTongue(int animIdx) {
     extern struct P2 data_ov002_0210eb88;
     P2 slot[2];
     u32 shifted;
@@ -13690,11 +13689,11 @@ int daPly_c::St_YoshiPower_Main() {
             anim0.currFrame = t4 >> 4;
             mStateArg = 1;
         }
-        if (this->func_ov002_020d6998() != 0) {
+        if (this->UpdateTongue() != 0) {
             return 1;
         }
         if (this->FinishedAnim() != 0) {
-            func_ov002_020d71ec(0);
+            RetractTongue(0);
         }
         break;
     }
@@ -13875,7 +13874,7 @@ int daPly_c::St_YoshiPower_Main() {
                                                    &dir, 0);
                 mParticle2 = Particle::System::New(mParticle2, kPtclYoshiFireB, pos.x, pos.y, pos.z,
                                                    &dir, 0);
-                (this)->func_ov002_020dc09c();
+                (this)->SetFireBreathAttackClsn();
                 mAttackClsn.Clear();
                 mAttackClsn.Update();
                 if (mStateTimer == 1 && mFireBreaths == 0) {
@@ -14071,7 +14070,7 @@ int daPly_c::IsVulnerable() {
     return 1;
 }
 
-int daPly_c::func_ov002_020d8360(daPly_c *other, unsigned int flags) {
+int daPly_c::HitByPlayerAttack(daPly_c *other, unsigned int flags) {
 
     {
         int r = IsVulnerable();
@@ -14162,7 +14161,7 @@ int daPly_c::func_ov002_020d853c(dActor_c *o) {
     return 1;
 }
 
-int daPly_c::func_ov002_020d85fc(daPly_c *arg, int flags) {
+int daPly_c::TryBeGrabbed(daPly_c *arg, int flags) {
     if ((flags & 0x1000) && arg->param1 == 2 &&
         (this->IsState(data_ov002_0211034c) ||
          (this->IsState(data_ov002_02110094) && this->mStateTimer != 0)) &&
@@ -14173,7 +14172,7 @@ int daPly_c::func_ov002_020d85fc(daPly_c *arg, int flags) {
     return 0;
 }
 
-int daPly_c::func_ov002_020d869c() {
+int daPly_c::CheckHitByPlayer() {
     daPly_c *other;
     u32 flags;
     u32 f2;
@@ -14194,11 +14193,11 @@ int daPly_c::func_ov002_020d869c() {
 
     flags = mdCcAcPos_c.hitFlags & 0x27fe0;
     if (flags != 0) {
-        if ((this)->func_ov002_020d85fc(other, flags) == 1)
+        if ((this)->TryBeGrabbed(other, flags) == 1)
             return 0;
         f2 = flags & ~0x1000u;
         if (f2 != 0)
-            func_ov002_020d8360(other, f2);
+            HitByPlayerAttack(other, f2);
     } else {
         if (mIsNoControl != 0)
             return 0;
@@ -15747,7 +15746,7 @@ void daPly_c::StartScaleAnim(unsigned char kind) {
     mScaleAnimKind = kind;
 }
 
-void daPly_c::func_ov002_020db8d8() {
+void daPly_c::SetTongueAttackClsn() {
     Vector3 backup;
     Vector3 jointPos;
     Vector3 dir;
@@ -15982,7 +15981,7 @@ void daPly_c::SetFirstPunchAttackClsn() {
     SetAttackClsn(&v, r2, r3, 0x40, 0xc0);
 }
 
-void daPly_c::func_ov002_020dc020() {
+void daPly_c::SetGrabAttackClsn() {
     Vector3 v;
     int r2, r3;
     if (mIsMega == 0) {
@@ -16001,7 +16000,7 @@ void daPly_c::func_ov002_020dc020() {
     SetAttackClsn(&v, r2, r3, 0x1000, 0);
 }
 
-void daPly_c::func_ov002_020dc09c() {
+void daPly_c::SetFireBreathAttackClsn() {
     Vector3 v;
     int r2, r3;
     if (this->mIsMega == 0) {
@@ -16676,7 +16675,7 @@ int daPly_c::St_PunchKick_Init() {
     if (mPunchKickStep == 2 || this->IsCollectingCap())
         return 1;
     if (mIsMega == 0) {
-        func_ov002_020dc020();
+        SetGrabAttackClsn();
         mAttackClsn.Clear();
         mAttackClsn.Update();
     } else {
@@ -17251,7 +17250,7 @@ int daPly_c::St_WindCarry_Init() {
     return 1;
 }
 
-int daPly_c::func_ov002_020dec70() {
+int daPly_c::CheckVerticalWind() {
     int t = mPos.y + 0x514000;
     if (t < -0x2134000)
         return 0;
@@ -17424,7 +17423,7 @@ int daPly_c::IsBeingShotOutOfCannon() {
 }
 
 extern "C" {
-int func_ov002_020df300(daPly_c *player) {
+int StartCannonAim(daPly_c *player) {
     extern dCamera_c *gCamera;
     if (player->mStateStep)
         return 0;
@@ -18143,7 +18142,7 @@ int daPly_c::St_CrazedCrate_Main() {
     if (mIsAirborne == 0) {
         if (mJumpComboStage < 2) {
             mJumpComboStage++;
-            func_ov002_020e0f38(this->mJumpComboStage);
+            StartCrazedCrateBounce(this->mJumpComboStage);
         } else {
             if (param1 == 3) {
                 if (mObjInMouth != 0) {
@@ -18171,7 +18170,7 @@ int daPly_c::St_CrazedCrate_Main() {
     return 1;
 }
 
-void daPly_c::func_ov002_020e0f38(int a) {
+void daPly_c::StartCrazedCrateBounce(int a) {
     mSpeed.y = data_ov002_020ff17c[a];
     mHorzSpeed = data_ov002_020ff188[a];
     if (a != 0)
@@ -18190,7 +18189,7 @@ int daPly_c::St_CrazedCrate_Init() {
   mIsAirborne = 1;
   mLandSoundPlayed = 0;
   this->SetAnim(0x43, 0x40000000, 0x1000, 0);
-  func_ov002_020e0f38(mJumpComboStage);
+  StartCrazedCrateBounce(mJumpComboStage);
   mPrevAngle.y = mAngle.y;
   mdCcAcPos_c.flags |= 0x20;
   return 1;
@@ -19850,7 +19849,7 @@ int daPly_c::func_ov002_020e4990() {
     return 1;
 }
 
-void daPly_c::func_ov002_020e4bb8() {
+void daPly_c::UpdateModels() {
     u8 save_6fd;
     u8 save_6f9;
     u8 save_6fb;
@@ -20121,7 +20120,7 @@ int daPly_c::Behavior() {
     }
 
     UpdateScaleAnim();
-    func_ov002_020d869c();
+    CheckHitByPlayer();
 
     {
         u16 t = mInvincibleTimer;
@@ -20142,7 +20141,7 @@ int daPly_c::Behavior() {
     else
         gActivePlayerSlot = gLocalPlayerId;
 
-    func_ov002_020e4bb8();
+    UpdateModels();
 
     {
         s32 r2 = mTongueHitDist;
@@ -20219,10 +20218,10 @@ s32 daPly_c::InitResources() {
          IsKuppaScriptRunning())) {
         if (mPlayerNo == gLocalPlayerId) {
             PlayCharacterSound();
-            func_ov002_020e6350();
+            LoadCharacterBgmGroup();
         }
     }
-    func_ov002_020e5948();
+    InitModels();
     if (changed != 0)
         StartCapChange();
     mTrailPos = daPly_AllocTrailPositions();
@@ -20284,7 +20283,7 @@ s32 daPly_c::InitResources() {
 
 /* defined in src/game/actors/d_a_obj1up_logo.cpp */
 
-void daPly_c::func_ov002_020e5948() {
+void daPly_c::InitModels() {
     extern s8 gNumStageStars[];
     extern AnimFile data_ov002_0210e3d8;
     extern AnimFile data_ov002_0210eb88;
@@ -20427,7 +20426,7 @@ void daPly_c::func_ov002_020e5948() {
         mModels.mBodyModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a68c[i]), 1, 1);
         mModels.mBodyModels[i]->Func_020162C4((BCA_File *)data_ov002_020ff480[i + 0xC4]->filePtr, 0,
                                               0x1000, 0);
-        mModels.mBodyTexParams[i] = func_ov002_020e6bb0(mModels.mBodyModels[i]);
+        mModels.mBodyTexParams[i] = SaveTexImageParams(mModels.mBodyModels[i]);
         i++;
     } while (i < 4);
 
@@ -20446,7 +20445,7 @@ void daPly_c::func_ov002_020e5948() {
             mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a69c[i]), 1,
                                             1);
         }
-        mModels.mHeadTexParams[i] = func_ov002_020e6bb0(mModels.mHeadModels[i]);
+        mModels.mHeadTexParams[i] = SaveTexImageParams(mModels.mHeadModels[i]);
         i++;
     } while (i < 4);
 
@@ -20458,7 +20457,7 @@ void daPly_c::func_ov002_020e5948() {
             mModels.mHeadModels[idx] = (dExtSimpleModel_c *)p;
             mModels.mHeadModels[idx]->SetFile(dExtSimpleModel_c::LoadFile(*data_ov002_0210a6ac[j]),
                                               1, 1);
-            mModels.mHeadTexParams[idx] = func_ov002_020e6bb0(mModels.mHeadModels[idx]);
+            mModels.mHeadTexParams[idx] = SaveTexImageParams(mModels.mHeadModels[idx]);
         }
         j++;
     } while (j < 4);
@@ -20527,7 +20526,7 @@ void daPly_c::PlayCharacterSound() {
     func_02011f7c((void *)data_ov002_020ff0f0[mCharacter & 3]);
 }
 
-void daPly_c::func_ov002_020e6350() {
+void daPly_c::LoadCharacterBgmGroup() {
     if (IsVsMode())
         return;
     func_02011ee4((void *)data_ov002_020ff0f4[param1 & 3]);
@@ -20674,7 +20673,7 @@ int daPly_c::OnYoshiTryEat() {
 
 extern "C" {
 extern unsigned short data_ov002_0210a760[];
-void func_ov002_020e69c0(void *) {
+void RotateToonTable(void *) {
     unsigned short *dst = data_ov002_0210a760;
     unsigned short a = *dst;
     unsigned short b = dst[1];
@@ -20721,9 +20720,9 @@ int Color_Interp(int unused, int from, int to, int t) {
 
 extern "C" {
 /* Blends the 32-entry ramp toward data_ov002_0210a760 (which
- * func_ov002_020e69c0 rotates) by blend, into the ramp's second half,
+ * RotateToonTable rotates) by blend, into the ramp's second half,
  * and hands that half to G3X_SetToonTable. */
-void func_ov002_020e6a78(void *ramp, int blend) {
+void BlendToonTable(void *ramp, int blend) {
     unsigned short *src = ((ColorRamp *)ramp)->base;
     unsigned short *target = data_ov002_0210a760;
     unsigned short *dst = ((ColorRamp *)ramp)->blended;
@@ -20765,7 +20764,7 @@ struct ModelMaterial {
 };
 extern "C" {
 /* Zeroes every material's TEXIMAGE_PARAM (the untextured cap flash). */
-void func_ov002_020e6b3c(void *model) {
+void ClearTexImageParams(void *model) {
     void **p = (void **)((char *)model + 8);
     ModelMaterialRes *res = (ModelMaterialRes *)p[0];
     unsigned int n = res->numMaterials;
@@ -20775,8 +20774,8 @@ void func_ov002_020e6b3c(void *model) {
         mat->texImageParam = 0;
 }
 
-/* Writes the words func_ov002_020e6bb0 saved back into the materials. */
-void func_ov002_020e6b74(void *model, int *saved) {
+/* Writes the words SaveTexImageParams saved back into the materials. */
+void RestoreTexImageParams(void *model, int *saved) {
     void **p = (void **)((char *)model + 8);
     ModelMaterialRes *res = (ModelMaterialRes *)p[0];
     unsigned int n = res->numMaterials;
@@ -20787,7 +20786,7 @@ void func_ov002_020e6b74(void *model, int *saved) {
 }
 
 /* Allocates one word per material and saves each TEXIMAGE_PARAM into it. */
-int *func_ov002_020e6bb0(void *model) {
+int *SaveTexImageParams(void *model) {
     void **pp;
     ModelMaterialRes *res;
     unsigned int count;
@@ -21545,7 +21544,7 @@ daPly_c::State data_ov002_02110544 = {&daPly_c::St_OpeningWakeUp_Init,
                                       &daPly_c::St_OpeningWakeUp_Main, 0};
 daPly_c::State data_ov002_0211058c = {&daPly_c::St_EndingFly_Init, &daPly_c::St_EndingFly_Main, 0};
 
-/* The cap palette ramps func_ov002_020e69c0 and func_ov002_020e6a78 work on. */
+/* The cap palette ramps RotateToonTable and BlendToonTable work on. */
 ColorRamp data_ov002_02110804;
 
 /* daPly_c handler tables; the second is indexed by mNoCtrlKind, the third by
