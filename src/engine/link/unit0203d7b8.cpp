@@ -332,7 +332,7 @@ u64 func_020427c4(void);
 void InitTimer(void);
 
 void WFS_Init(int isParent, int port, void (*stateCallback)(int),
-                   void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg);
+              void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg);
 
 /* InitTimer @ 0x20427f8 (arm9) -- tail-call veneer to OS_InitTick (0x2059788).
  * ldr ip, [pc]; bx ip; .word 0x2059788
@@ -1376,7 +1376,7 @@ static inline void FlushFileShareArea(char *base, unsigned int size) {
 
 /* The other callees are C. */
 void WFS_Init(int isParent, int port, void (*stateCallback)(int),
-                   void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg) {
+              void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg) {
     WFSWork *G = &data_020a1fc0;
     OSIntrMode state = OS_DisableInterrupts();
     if (data_020a0f84 != 0) {
@@ -2171,7 +2171,8 @@ int Wireless_Reset(void) {
    WMParentParam in data_020a0f44, with Wireless_OnSetParentParameter as the callback, which
    starts the parent (Wireless_StartParent). 1 when the request is accepted (2). */
 int Wireless_SetParentParameter(void) {
-    return WM_SetParentParameter(Wireless_OnSetParentParameter, data_020a0f44) == WM_ERRCODE_OPERATING;
+    return WM_SetParentParameter(Wireless_OnSetParentParameter, data_020a0f44) ==
+           WM_ERRCODE_OPERATING;
 }
 
 /* Start as parent: WM_StartParent sends WM command 8 (the SDK's
@@ -2621,7 +2622,8 @@ void func_0203ea5c(void) {
                                                     for (peerMac = data_020a0fbe,
                                                         info = &data_020a10fc[1], peer = 1;
                                                          peer < 4; peerMac++, info++, peer++) {
-                                                        if (IsMacAddressEqual(*mac, *peerMac) != 0) {
+                                                        if (IsMacAddressEqual(*mac, *peerMac) !=
+                                                            0) {
                                                             MI_CpuCopy8(info, user, 0x16);
                                                         }
                                                     }
