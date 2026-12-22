@@ -30,8 +30,7 @@ void CopyToViewMat(const Matrix4x3 *mat);
 
 int gRunningKuppaScript;
 u8 *gSavedKuppaScript;
-void ClearKuppaScript(void)
-{
+void ClearKuppaScript(void) {
     gRunningKuppaScript = 0;
     gSavedKuppaScript = 0;
 }
