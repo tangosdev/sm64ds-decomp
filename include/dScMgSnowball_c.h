@@ -11,9 +11,9 @@
  * been 0x708 short.
  *
  * CONSTRUCTOR AND DESTRUCTOR AGREE MEMBER FOR MEMBER, in exact reverse
- * order: mModel at 0xaba4, then mArray1 at 0xacd8 (0x80 elements of 8),
- * mArray2 at 0xb5d8 (0x80 of 8), mSprays at 0xba14 (0x20 of 0x24). The
- * destructor destroys mSprays, mArray2, mArray1, then mModel. Nothing is
+ * order: mModel at 0xaba4, then mBreakablePos at 0xacd8 (0x80 elements of 8),
+ * mObstaclePos at 0xb5d8 (0x80 of 8), mSprays at 0xba14 (0x20 of 0x24). The
+ * destructor destroys mSprays, mObstaclePos, mBreakablePos, then mModel. Nothing is
  * left over either way.
  *
  * mModel IS A REAL, TYPED dExtSimpleModel_c, and two independent witnesses fix it:
@@ -26,7 +26,7 @@
  * is declared before the three arrays, so reverse-declaration order puts
  * its destructor call last, which is exactly where the ROM has it.
  *
- * mArray1 and mArray2 share an element ctor/dtor pair (func_0203d738 /
+ * mBreakablePos and mObstaclePos share an element ctor/dtor pair (func_0203d738 /
  * Vector2::~Vector2), the arm9 Vector2 structors (include/Vector2.h),
  * and both hold fx32 {x, y} pairs, so they are Vector2[0x80]. mSprays has
  * its own pair (_ZN9SnowSprayC1Ev / _ZN9SnowSprayD1Ev), and its element
@@ -40,7 +40,7 @@
  * indexes 0xb0d8 as `*(int*)(c + i*4 + ...)`, 0xb2d8 and 0xb358 as
  * `*(u8*)(c + i + ...)`, and 0xb3d8 as `*(int*)(c + i*4 + ...)`; 0x80
  * elements each gives 0x200 + 0x80 + 0x80 + 0x200 = 0x500, landing on
- * mArray2. the same file writes the first two the same way.
+ * mObstaclePos. the same file writes the first two the same way.
  *
  * 0xbe94..0xc59c IS A FIFTH ARRAY (mBits, 50 dScMgSnowball_bit), and it is
  * why this class has NO trailing slack at all: Bit_DrawAll's view in
@@ -223,18 +223,18 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     u8    mProbeHit[0x20];  /* 0xabf8 -- one flag per 32-step angle probe: set when that probe hit solid or breakable */
     u8    mProbePush[0x20]; /* 0xac18 -- same probe hit solid; drives the push-out */
     u8    mProbeWater[0x20];/* 0xac38 -- same probe is inside water */
-    u8    mArray1Active[0x80]; /* 0xac58 -- 1 = this mArray1 slot is live */
-    Vector2 mArray1[0x80];     /* 0xacd8 -- fx32 positions, Render draws them */
-    s32   mArray1Kind[0x80]; /* 0xb0d8 -- 1 picks the 8-frame animated sprite
+    u8 mBreakableActive[0x80];   /* 0xac58 -- 1 = this breakable slot is live */
+    Vector2 mBreakablePos[0x80]; /* 0xacd8 -- fx32 positions, Render draws them */
+    s32 mBreakableKind[0x80];    /* 0xb0d8 -- 1 picks the 8-frame animated sprite
                                 table, anything else the static one */
-    u8    mArray1Hit[0x80]; /* 0xb2d8 -- HitsBreakable sets it on
+    u8 mBreakableHit[0x80];      /* 0xb2d8 -- HitsBreakable sets it on
                                contact; Render then offsets the frame by 8 */
-    u8    mArray2Active[0x80]; /* 0xb358 -- 1 = this mArray2 slot is live */
-    s32   mArray2Kind[0x80]; /* 0xb3d8 -- Render switches 0..2 against 3 to
+    u8 mObstacleActive[0x80];    /* 0xb358 -- 1 = this obstacle slot is live */
+    s32 mObstacleKind[0x80];     /* 0xb3d8 -- Render switches 0..2 against 3 to
                                 pick the sprite */
-    Vector2 mArray2[0x80];   /* 0xb5d8 -- fx32 positions, as mArray1 */
-    s32   mAnimCounter;     /* 0xb9d8 -- Render bumps it, wraps at 0x20; the
-                                obstacle sprite frame is (n / 4) & 7 */
+    Vector2 mObstaclePos[0x80];  /* 0xb5d8 -- fx32 positions, as mBreakablePos */
+    s32 mAnimCounter;            /* 0xb9d8 -- Render bumps it, wraps at 0x20; the
+                                breakable sprite frame is (n / 4) & 7 */
     s32   mTimeLeft;        /* 0xb9dc -- frames; Render draws it as
                                 seconds.centiseconds, 0 ends the run */
     s32   mScore;           /* 0xb9e0 -- +1 a tick while rolling; handed to the
@@ -243,7 +243,7 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     u8    mAllWater;        /* 0xb9e5 -- every probe was in water */
     u8    mSoundPending;    /* 0xb9e6 */
     u8    pad_b9e7[0x1];    /* 0xb9e7 */
-    Vector2 mHitSound;      /* 0xb9e8 -- position of the prop hit; x pans
+    Vector2 mHitSound;      /* 0xb9e8 -- position of the breakable hit; x pans
                                 sound 0x16a */
     s32 mMeltStarted;       /* 0xb9f0 -- Behavior sets it as it moves to state 4
                                 (water or time out); ResetScene clears it. Not

@@ -218,7 +218,7 @@ void Ov007Figure::AimParticles() {
                 vel = (short)FX_MUL(speed, 0x460);
             }
             sys->emitInterval = (((frames << 2) >> 12) + 1);
-            sys->callbackVelocity = vel;
+            sys->initVelAxisAmplifier = vel;
             sys->stopGenerate = 0;
             *(Vec3Words *)&sys->position = *(Vec3Words *)pos;
         } else {

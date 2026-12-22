@@ -68,7 +68,7 @@ struct daWanwan2_c : dEnemyBase_c {
     u16 mHaltTimer;                         /* 0x6a6 */
     /* Counted down in Behavior, and the two sounds there play only while it is
        zero. Nothing in d_a_wanwan2.cpp sets it. */
-    u16 unk_6a8;                            /* 0x6a8 */
+    u16 mSoundMuteTimer; /* 0x6a8 */
     u8  pad_6aa[0x2];
     s32 mPathID;                            /* 0x6ac -- param1's low byte (0xff reads as 0) */
     s32 mNumPathNodes;                      /* 0x6b0 -- PathPtr::NumNodes() of that path */

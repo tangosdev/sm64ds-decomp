@@ -417,7 +417,7 @@ extern u8 gSubScreenLayers;
 
 /* Empty: every call in the ROM's body is compiler-generated. The members go
    in reverse declaration order -- __cxa_vec_cleanup on mSprays (with
-   SnowSpray's destructor), mArray2 and mArray1 (with Vector2's,
+   SnowSpray's destructor), mObstaclePos and mBreakablePos (with Vector2's,
    Vector2::~Vector2), then ~dExtSimpleModel_c on mModel -- and the rest
    is the inlined dScMgSingle3DBase_c destructor. */
 dScMgSnowball_c::~dScMgSnowball_c() {}
@@ -562,25 +562,25 @@ int dScMgSnowball_c::IsInWater(int *point) {
 int dScMgSnowball_c::HitsBreakable(int *point) {
     int i;
     for (i = 0; i < 128; i++) {
-        if (mArray1Active[i] == 1) {
+        if (mBreakableActive[i] == 1) {
             int dx, dy;
-            if (point[0] >= mArray1[i].x + 0x10000)
+            if (point[0] >= mBreakablePos[i].x + 0x10000)
                 continue;
-            if (point[0] < mArray1[i].x - 0x10000)
+            if (point[0] < mBreakablePos[i].x - 0x10000)
                 continue;
-            if (point[1] >= mArray1[i].y + 0x8000)
+            if (point[1] >= mBreakablePos[i].y + 0x8000)
                 continue;
-            if (point[1] < mArray1[i].y - 0x8000)
+            if (point[1] < mBreakablePos[i].y - 0x8000)
                 continue;
-            dy = mArray1[i].y - point[1];
-            dx = mArray1[i].x - point[0];
+            dy = mBreakablePos[i].y - point[1];
+            dx = mBreakablePos[i].x - point[0];
             if (FX_MUL(dx, dx) + FX_MUL(dy, dy) / 4 > 0x100000)
                 continue;
-            mArray1Hit[i] = 1;
-            if (mArray1Kind[i] == 1) {
+            mBreakableHit[i] = 1;
+            if (mBreakableKind[i] == 1) {
                 mSoundPending = 1;
-                mHitSound.x = mArray1[i].x;
-                mHitSound.y = mArray1[i].y;
+                mHitSound.x = mBreakablePos[i].x;
+                mHitSound.y = mBreakablePos[i].y;
             }
             return 1;
         }
@@ -859,13 +859,13 @@ void dScMgSnowball_c::UpdateSnowball() {
             if (sys != 0) {
                 /* 0x44 lies in Particle::System's unnamed pad_042. */
                 ((int *)sys)[0x44 / 4] = (s16)((mBallSize - 0x4000) * 11 / 60 + 0x3000);
-                sys->callbackParam = (s16)((mBallSize - 0x4000) * 36 / 10 / 60 + 0x1333);
-                sys->callbackVelocity = (s16)((mBallSize - 0x4000) * 26 / 10 / 60 + 0x1666);
+                sys->initVelPositionAmplifier = (s16)((mBallSize - 0x4000) * 36 / 10 / 60 + 0x1333);
+                sys->initVelAxisAmplifier = (s16)((mBallSize - 0x4000) * 26 / 10 / 60 + 0x1666);
                 sys->callbackScale = (s16)((mBallSize - 0x4000) * 8 / 10 / 60 + 0x666);
             }
             sys = Particle::System::FromUniqueID(id2);
             if (sys != 0) {
-                sys->callbackParam = (s16)((mBallSize - 0x4000) * 62 / 10 / 60 + 0x1ccc);
+                sys->initVelPositionAmplifier = (s16)((mBallSize - 0x4000) * 62 / 10 / 60 + 0x1ccc);
                 sys->callbackScale = (s16)((mBallSize - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == 1) {
@@ -1136,14 +1136,14 @@ void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
  * them against the corridor width and against the dead zones at both ends of
  * the course, then paints solid 1 outside the corridor, a two-tile cap at each
  * wall and 0 in between. Obstacle tile 12 drops in on a cooldown and takes an
- * mArray1 slot with it. A second pass recolours the two goal rows, and a third
- * walks every solid tile to seed decoration tiles 0x1d..0x20 and the mArray2
+ * mBreakablePos slot with it. A second pass recolours the two goal rows, and a third
+ * walks every solid tile to seed decoration tiles 0x1d..0x20 and the mObstaclePos
  * props.
  *
  * FIVE SPELLINGS ARE LOAD-BEARING, all measured against the ROM on 2004/b56;
  * every one of them was worth whole blocks of registers, never one or two
  * instructions:
- *   - mArray1 and mArray2 carry their 8-byte stride in the TYPE (the header
+ *   - mBreakablePos and mObstaclePos carry their 8-byte stride in the TYPE (the header
  *     now spells them `s32 [0x80][2]`). Written as byte arrays with the
  *     stride in the expression, mwccarm strength-reduces `slot * 8` into a
  *     second induction variable, which costs the third pass the register the
@@ -1157,7 +1157,7 @@ void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
  *     between r1 and r2 in each of them.
  *   - the wide-corridor obstacle owns `wideLane` rather than sharing `lane`
  *     with the other two obstacle sites, which is what puts the lane in r2
- *     and the mArray1 scan counter in r1 the way the ROM has them.
+ *     and the mBreakablePos scan counter in r1 the way the ROM has them.
  *   - `right - left` in the else arm stays an EXPRESSION. As a named local it
  *     is allocated a frame slot ahead of the three induction temporaries and
  *     every later slot shifts; the ROM spills it last, at sp+0x28.
@@ -1189,12 +1189,12 @@ void dScMgSnowball_c::BuildCourse() {
     int wideLane;
 
     for (i = 0; i < 128; i++) {
-        mArray1Active[i] = 0;
-        mArray1Kind[i] = 0;
-        mArray1Hit[i] = 0;
+        mBreakableActive[i] = 0;
+        mBreakableKind[i] = 0;
+        mBreakableHit[i] = 0;
     }
     for (i = 0; i < 128; i++) {
-        mArray2Active[i] = 0;
+        mObstacleActive[i] = 0;
     }
     mGoalCenterX = 0;
 
@@ -1371,10 +1371,10 @@ void dScMgSnowball_c::BuildCourse() {
                         mTileMap[lane][row] = 12;
                         cooldown = 0x10;
                         for (i = 0; i < 128; i++) {
-                            if (mArray1Active[i] == 0) {
-                                mArray1[i].x = (lane * 16 + 8) << 12;
-                                mArray1[i].y = (row * 16 + 8) << 12;
-                                mArray1Active[i] = 1;
+                            if (mBreakableActive[i] == 0) {
+                                mBreakablePos[i].x = (lane * 16 + 8) << 12;
+                                mBreakablePos[i].y = (row * 16 + 8) << 12;
+                                mBreakableActive[i] = 1;
                                 break;
                             }
                         }
@@ -1387,10 +1387,10 @@ void dScMgSnowball_c::BuildCourse() {
                         mTileMap[wideLane][row] = 12;
                         cooldown = 0x10;
                         for (i = 0; i < 128; i++) {
-                            if (mArray1Active[i] == 0) {
-                                mArray1[i].x = (wideLane * 16 + 8) << 12;
-                                mArray1[i].y = (row * 16 + 8) << 12;
-                                mArray1Active[i] = 1;
+                            if (mBreakableActive[i] == 0) {
+                                mBreakablePos[i].x = (wideLane * 16 + 8) << 12;
+                                mBreakablePos[i].y = (row * 16 + 8) << 12;
+                                mBreakableActive[i] = 1;
                                 break;
                             }
                         }
@@ -1405,10 +1405,10 @@ void dScMgSnowball_c::BuildCourse() {
                         mTileMap[lane][row] = 12;
                         cooldown = 0x10;
                         for (i = 0; i < 128; i++) {
-                            if (mArray1Active[i] == 0) {
-                                mArray1[i].x = (lane * 16 + 8) << 12;
-                                mArray1[i].y = (row * 16 + 8) << 12;
-                                mArray1Active[i] = 1;
+                            if (mBreakableActive[i] == 0) {
+                                mBreakablePos[i].x = (lane * 16 + 8) << 12;
+                                mBreakablePos[i].y = (row * 16 + 8) << 12;
+                                mBreakableActive[i] = 1;
                                 break;
                             }
                         }
@@ -1420,9 +1420,9 @@ void dScMgSnowball_c::BuildCourse() {
 
     if (IsAltVariant()) {
         for (i = 0; i < 128; i++) {
-            if (mArray1Active[i] == 1) {
+            if (mBreakableActive[i] == 1) {
                 if (MgRandom(2) == 0) {
-                    mArray1Kind[i] = 1;
+                    mBreakableKind[i] = 1;
                 }
             }
         }
@@ -1450,10 +1450,10 @@ void dScMgSnowball_c::BuildCourse() {
                     mTileMap[col][propRow] = (roll + 0x1d);
                 } else if (roll == 4) {
                     if (slot < 0x80) {
-                        mArray2[slot].x = (col * 16 + 8) << 12;
-                        mArray2[slot].y = (propRow * 16 + 8) << 12;
-                        mArray2Active[slot] = 1;
-                        mArray2Kind[slot] = MgRandom(4);
+                        mObstaclePos[slot].x = (col * 16 + 8) << 12;
+                        mObstaclePos[slot].y = (propRow * 16 + 8) << 12;
+                        mObstacleActive[slot] = 1;
+                        mObstacleKind[slot] = MgRandom(4);
                         slot++;
                     }
                 }
@@ -1556,8 +1556,8 @@ void dScMgSnowball_c::ResetScene() {
     mEndDelayTimer = 0;
 }
 
-/* Slot 9. Draws the course meter, the snowball, and every live mArray1 and
- * mArray2 slot inside the visible scroll window. */
+/* Slot 9. Draws the course meter, the snowball, and every live mBreakablePos and
+ * mObstaclePos slot inside the visible scroll window. */
 s32 dScMgSnowball_c::Render() {
     Vector3 light;
     Vector3 scale;
@@ -1594,40 +1594,42 @@ s32 dScMgSnowball_c::Render() {
     RedrawCourse();
 
     for (int i = 0; i < 128; i++) {
-        if (mArray1Active[i] == 1) {
-            if (mArray1[i].y >= mScroll.y - 0x20000 &&
-                mArray1[i].y < mScroll.y + 0x1a0000 + (Mg_GetTopScreenYOffset() << 0xc)) {
-                if (mArray1Kind[i] == 1) {
+        if (mBreakableActive[i] == 1) {
+            if (mBreakablePos[i].y >= mScroll.y - 0x20000 &&
+                mBreakablePos[i].y < mScroll.y + 0x1a0000 + (Mg_GetTopScreenYOffset() << 0xc)) {
+                if (mBreakableKind[i] == 1) {
                     int idx = (mAnimCounter / 4) & 7;
-                    if (mArray1Hit[i] == 1)
+                    if (mBreakableHit[i] == 1)
                         idx += 8;
                     Mg_RenderSpriteBoth(sSnowballBreakableAnimSprites[idx],
-                                        (mArray1[i].x - mScroll.x) >> 0xc,
-                                        ((mArray1[i].y - mScroll.y) >> 0xc) - 0x110, -1, -1);
+                                        (mBreakablePos[i].x - mScroll.x) >> 0xc,
+                                        ((mBreakablePos[i].y - mScroll.y) >> 0xc) - 0x110, -1, -1);
                 } else {
-                    Mg_RenderSpriteBoth(sSnowballBreakableSprite, (mArray1[i].x - mScroll.x) >> 0xc,
-                                        ((mArray1[i].y - mScroll.y) >> 0xc) - 0x110, -1, 2);
+                    Mg_RenderSpriteBoth(sSnowballBreakableSprite,
+                                        (mBreakablePos[i].x - mScroll.x) >> 0xc,
+                                        ((mBreakablePos[i].y - mScroll.y) >> 0xc) - 0x110, -1, 2);
                 }
             }
         }
     }
 
     for (int i = 0; i < 128; i++) {
-        if (mArray2Active[i] == 1) {
-            if (mArray2[i].y >= mScroll.y - 0x40000 &&
-                mArray2[i].y < mScroll.y + 0x1c0000 + (Mg_GetTopScreenYOffset() << 0xc)) {
-                switch (mArray2Kind[i]) {
+        if (mObstacleActive[i] == 1) {
+            if (mObstaclePos[i].y >= mScroll.y - 0x40000 &&
+                mObstaclePos[i].y < mScroll.y + 0x1c0000 + (Mg_GetTopScreenYOffset() << 0xc)) {
+                switch (mObstacleKind[i]) {
                 case 0:
                 case 1:
                 case 2:
-                    Mg_RenderSpriteBoth(sSnowballObstacleSprite, (mArray2[i].x - mScroll.x) >> 0xc,
-                                        ((mArray2[i].y - mScroll.y) >> 0xc) - 0x110, -1, 1);
+                    Mg_RenderSpriteBoth(sSnowballObstacleSprite,
+                                        (mObstaclePos[i].x - mScroll.x) >> 0xc,
+                                        ((mObstaclePos[i].y - mScroll.y) >> 0xc) - 0x110, -1, 1);
                     break;
                 case 3: {
-                    int x = mArray2[i].x;
+                    int x = mObstaclePos[i].x;
                     Mg_RenderSpriteBoth(sSnowballObstacleSideSprites[x < 0x80000],
                                         (x - mScroll.x) >> 0xc,
-                                        ((mArray2[i].y - mScroll.y) >> 0xc) - 0x110, -1, 1);
+                                        ((mObstaclePos[i].y - mScroll.y) >> 0xc) - 0x110, -1, 1);
                     break;
                 }
                 }
@@ -1933,13 +1935,13 @@ s32 dScMgSnowball_c::Behavior() {
                     if (p != 0) {
                         /* 0x44 lies in Particle::System's unnamed pad_042. */
                         ((int *)p)[0x44 / 4] = 0xffff8222;
-                        p->callbackParam = 0x2e14;
-                        p->callbackVelocity = 0x29cf;
+                        p->initVelPositionAmplifier = 0x2e14;
+                        p->initVelAxisAmplifier = 0x29cf;
                         p->callbackScale = 0xc5f;
                     }
                     p = Particle::System::FromUniqueID(id2);
                     if (p != 0) {
-                        p->callbackParam = 0x4b17;
+                        p->initVelPositionAmplifier = 0x4b17;
                         p->callbackScale = 0x3999;
                     }
                     func_02012718(0x16b, mPos.x);
@@ -2111,7 +2113,7 @@ s32 dScMgSnowball_c::InitResources() {
 /* Everything but the `= 0` at 0xabf4 is compiler-generated: the base C2, the
    two vptr stores (dScMgSingle3DBase_c's, then this class's own, which lands
    on the cartridge's _ZTV15dScMgSnowball_c), the tracker at 0x471c, mModel,
-   and the three element arrays through __cxa_vec_ctor (mArray1 and mArray2
+   and the three element arrays through __cxa_vec_ctor (mBreakablePos and mObstaclePos
    with Vector2's func_0203d738 / Vector2::~Vector2, mSprays with
    SnowSpray's pair), in the order ~dScMgSnowball_c unwinds them. */
 dScMgSnowball_c::dScMgSnowball_c() : mBallBmd(0) {}

@@ -103,7 +103,7 @@ void dBgCh_Actr::func_020371fc() {
             if (diff > 0 && diff < (mRadius << 1)) {
                 actorPos->y = groundY;
                 mSphereClsn.flags |= 4;
-                mSphereClsn.mClsnResult1 = ground;
+                mSphereClsn.mFloorResult = ground;
                 SetGroundFlag();
             }
         }

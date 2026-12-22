@@ -46,9 +46,9 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
        copying the matching dBgPi below it. */
     u8 flags; /* 0x070 */
     u8 pad_071[0x3];
-    dBgPi mClsnResult1; /* 0x074 */
-    dBgPi mClsnResult2; /* 0x09c */
-    dBgPi mClsnResult3; /* 0x0c4 */
+    dBgPi mFloorResult; /* 0x074 */
+    dBgPi mWallResult;  /* 0x09c */
+    dBgPi mUnderResult; /* 0x0c4 */
     /* Wall-rejection half extent. When positive, dBgW_Kc's sphere query
        rejects a wall triangle whose three axis projections all lie within
        [-(extent + radius), extent - radius] (the retail comparison at
@@ -91,8 +91,8 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
     void SetObjAndSphere(const Vector3 &pos, fx32 radius, dActor_c *actor);
     int DetectClsn();
 
-    /* Result-slot accessors. mClsnResult1/2/3 are the floor / wall /
-       underneath hit records: dBgCh_Actr::GetFloorResult and
+    /* Result-slot accessors. mFloorResult, mWallResult and mUnderResult
+       are the hit records: dBgCh_Actr::GetFloorResult and
        ::GetWallResult return through func_02037938 / func_020378dc, and the
        dBgW_KcMbg DetectClsn merges into the same slots behind flag bits
        4 / 8 / 0x10. */
@@ -110,7 +110,7 @@ struct dBgCh_SphCrr : dBgCh, dBgPi, dM3dGSph {
 
     /* Inferred names for the per-class result writers. SetFloorNormal saves
        mFloorNormal; the rest forward to the floor, wall or under dBgPi
-       (mClsnResult1/2/3). */
+       (mFloorResult, mWallResult and mUnderResult). */
     void SetFloorNormal(const s32 *normal);
     void SetFloorCollider(int i, int clsnID, dActor_c *owner, dBgW *collider);
     void RecordFloorHit(int triID, SurfaceInfo *src);

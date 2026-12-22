@@ -204,9 +204,9 @@ s32 dScMgCard_c::InitResources()
         for (i = 0; i < 5; i++) {
             pos[0] = y << 12;
             pos[1] = 0x80000;
-            mArray1[i].DealIn(pos);
+            mPlayerHand[i].DealIn(pos);
             pos[1] = 0x10000;
-            mArray2[i].DealIn(pos);
+            mDealerHand[i].DealIn(pos);
             y += 0x28;
         }
     }
@@ -246,8 +246,8 @@ void dScMgCard_c::StartRound(int mode)
     dScMgCard_c::FillWeights(5);
 
     for (i = 0; i < 5; i++) {
-        mArray1[i].Redeal();
-        mArray2[i].Redeal();
+        mPlayerHand[i].Redeal();
+        mDealerHand[i].Redeal();
     }
 
     MgCoins_Reset();
@@ -269,7 +269,7 @@ int dScMgCard_c::CanEndState(int mode)
 {
     switch (mState) {
     case 0xe: {
-        int r = dScMgCard_c::CompareHands(mArray1, mArray2);
+        int r = dScMgCard_c::CompareHands(mPlayerHand, mDealerHand);
         if (r == -1)
             FreeGfxSlotsById(0xa);
         else if (r == 1)
@@ -280,12 +280,12 @@ int dScMgCard_c::CanEndState(int mode)
     }
     case 0xf:
         if (mDealer.IsIdle() != 0) {
-            int r = dScMgCard_c::CompareHands(mArray1, mArray2);
+            int r = dScMgCard_c::CompareHands(mPlayerHand, mDealerHand);
             if (r == -1) {
                 MgCoins_StartLose();
                 mStateTimer = 0;
             } else if (r == 1) {
-                int v = sCardHandPayouts[dScMgCard_c::EvaluateHand(mArray1, 0)];
+                int v = sCardHandPayouts[dScMgCard_c::EvaluateHand(mPlayerHand, 0)];
                 MgCoins_StartPayout(v * gMgCoinsInPlay);
                 mStateTimer = 0;
             } else {
@@ -297,8 +297,8 @@ int dScMgCard_c::CanEndState(int mode)
         break;
     case 0x10:
         if (gMgCoinsStatus == 1) {
-            int r = dScMgCard_c::CompareHands(mArray1, mArray2);
-            dScMgCard_c::EvaluateHand(mArray1, 0);
+            int r = dScMgCard_c::CompareHands(mPlayerHand, mDealerHand);
+            dScMgCard_c::EvaluateHand(mPlayerHand, 0);
             if (r == -1) {
                 mState += 1;
             } else {
@@ -315,8 +315,8 @@ int dScMgCard_c::CanEndState(int mode)
         if ((g != 0 ? g->mCredits : 0) != 0)
             return 1;
         for (i = 0; i < 5; i++) {
-            mArray1[i].FlyOff();
-            mArray2[i].FlyOff();
+            mPlayerHand[i].FlyOff();
+            mDealerHand[i].FlyOff();
         }
         mStateTimer = 60;
         mState += 1;
@@ -402,9 +402,9 @@ void dScMgCard_c::UpdateState()
             if (cnt > 0) {
                 idx = cnt - 1;
                 if (cnt != 0) {
-                    if (mArray1[idx].mState == 0) {
-                        mArray1[idx].mState = 1;
-                        mArray2[idx].mState = 1;
+                    if (mPlayerHand[idx].mState == 0) {
+                        mPlayerHand[idx].mState = 1;
+                        mDealerHand[idx].mState = 1;
                     }
                 }
             }
@@ -419,10 +419,10 @@ void dScMgCard_c::UpdateState()
         ok = 0;
         if (gTouchInfo[gActivePlayerSlot].held != 0 && gTouchInfo[gActivePlayerSlot].edge != 0)
             ok = 1;
-        if (ok != 0 && dScMgCard_c::AllLifted(mArray1) != 0 && sCardSelectLocked[0] == 0) {
+        if (ok != 0 && dScMgCard_c::AllLifted(mPlayerHand) != 0 && sCardSelectLocked[0] == 0) {
             v5 = gTouchInfo[gActivePlayerSlot].x;
             v4 = gTouchInfo[gActivePlayerSlot].y;
-            if (dScMgCard_c::AllInState(mArray1, 2) != 0) {
+            if (dScMgCard_c::AllInState(mPlayerHand, 2) != 0) {
                 r = v5 - 0x80;
                 if (r < 0)
                     r = -r;
@@ -463,7 +463,7 @@ void dScMgCard_c::UpdateState()
                         cnt3 = 0;
                         i = cnt3;
                         do {
-                            r = mArray1[i].mState;
+                            r = mPlayerHand[i].mState;
                             i++;
                             if (r == 3)
                                 cnt3++;
@@ -478,30 +478,30 @@ void dScMgCard_c::UpdateState()
         }
         break;
     case 5:
-        if (sCardSelectLocked[0] != 0 && dScMgCard_c::AllInState(mArray1, 2) != 0 &&
+        if (sCardSelectLocked[0] != 0 && dScMgCard_c::AllInState(mPlayerHand, 2) != 0 &&
             mDealer.IsIdle() != 0) {
             mState++;
         } else if (mDealer.IsIdle() != 0) {
-            r = dScMgCard_c::CountInState(mArray1, 6);
+            r = dScMgCard_c::CountInState(mPlayerHand, 6);
             if (r != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
                 mDealer.StartDeal((s16)r, &mDealCount);
             }
         } else {
-            r = dScMgCard_c::FindInState(mArray1, 6);
+            r = dScMgCard_c::FindInState(mPlayerHand, 6);
             if (r > -1 && mDealCount != 0) {
-                mArray1[r].mState = 5;
+                mPlayerHand[r].mState = 5;
                 mDealCount--;
             }
         }
         break;
     case 6:
-        dScMgCard_c::MarkSingles(mArray2);
+        dScMgCard_c::MarkSingles(mDealerHand);
         mState++;
         break;
     case 7:
-        if (dScMgCard_c::AllInState(mArray2, 1) != 0 && mDealer.IsIdle() != 0) {
+        if (dScMgCard_c::AllInState(mDealerHand, 1) != 0 && mDealer.IsIdle() != 0) {
             sCardDrawsLeft--;
             if (sCardDrawsLeft == 0) {
                 mState++;
@@ -512,16 +512,16 @@ void dScMgCard_c::UpdateState()
                 data_ov006_02141770 = 0;
             }
         } else if (mDealer.IsIdle() != 0) {
-            r = dScMgCard_c::CountInState(mArray2, 6);
+            r = dScMgCard_c::CountInState(mDealerHand, 6);
             if (r != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
                 mDealer.StartDeal((s16)r, &mDealCount);
             }
         } else {
-            r = dScMgCard_c::FindInState(mArray2, 6);
+            r = dScMgCard_c::FindInState(mDealerHand, 6);
             if (r > -1 && mDealCount != 0) {
-                mArray2[r].mState = 5;
+                mDealerHand[r].mState = 5;
                 mDealCount--;
             }
         }
@@ -530,20 +530,21 @@ void dScMgCard_c::UpdateState()
         j = 0;
         mPromptEnabled = j;
         do {
-            mArray2[j].mState = 2;
+            mDealerHand[j].mState = 2;
             j++;
         } while (j < 5);
         mState++;
         break;
     case 9:
-        a = dScMgCard_c::ArrangeHand(mArray1);
-        b = dScMgCard_c::ArrangeHand(mArray2);
+        a = dScMgCard_c::ArrangeHand(mPlayerHand);
+        b = dScMgCard_c::ArrangeHand(mDealerHand);
         if (a != 0 || b != 0)
             Sound::PlayBank2_2D(0x152);
         mState++;
         break;
     case 10:
-        if (dScMgCard_c::AllInState(mArray1, 8) != 0 && dScMgCard_c::AllInState(mArray2, 8) != 0) {
+        if (dScMgCard_c::AllInState(mPlayerHand, 8) != 0 &&
+            dScMgCard_c::AllInState(mDealerHand, 8) != 0) {
             mStateTimer = 20;
             mState++;
         }
@@ -553,12 +554,12 @@ void dScMgCard_c::UpdateState()
         if (mStateTimer == 0) {
             k = 0;
             do {
-                mArray1[k].mLiftFlag = 1;
-                mArray2[k].mLiftFlag = 1;
+                mPlayerHand[k].mLiftFlag = 1;
+                mDealerHand[k].mLiftFlag = 1;
                 k++;
             } while (k < 5);
-            dScMgCard_c::SettleHand(mArray1);
-            dScMgCard_c::SettleHand(mArray2);
+            dScMgCard_c::SettleHand(mPlayerHand);
+            dScMgCard_c::SettleHand(mDealerHand);
             Sound::PlayBank2_2D(0x147);
             mStateTimer = 60;
             mState++;
@@ -567,8 +568,8 @@ void dScMgCard_c::UpdateState()
     case 12:
         mStateTimer--;
         if (mStateTimer == 0) {
-            t4 = dScMgCard_c::EvaluateHand(mArray2, &mDealerHandFace);
-            t5 = dScMgCard_c::EvaluateHand(mArray1, &mPlayerHandFace);
+            t4 = dScMgCard_c::EvaluateHand(mDealerHand, &mDealerHandFace);
+            t5 = dScMgCard_c::EvaluateHand(mPlayerHand, &mPlayerHandFace);
             if (sCardSelectLocked[0] != 0 && sCardSelectLocked[0] != 0) {
                 /* the hand-value fanfares sit at sound bank 22 up */
                 Mg_ShowBanner(t4 + 22, 0x80, 0x48, 0, -1, 1);
@@ -583,7 +584,7 @@ void dScMgCard_c::UpdateState()
                     mPlayerHandFace2 = 6;
                 }
             }
-            r = dScMgCard_c::CompareHands(mArray1, mArray2);
+            r = dScMgCard_c::CompareHands(mPlayerHand, mDealerHand);
             if (r == -1) {
                 g = gMgScene;
                 a0 = g ? g->mCredits : 0;
@@ -613,7 +614,7 @@ void dScMgCard_c::UpdateState()
     case 13:
         mStateTimer--;
         if (mStateTimer == 0) {
-            r = dScMgCard_c::CompareHands(mArray1, mArray2);
+            r = dScMgCard_c::CompareHands(mPlayerHand, mDealerHand);
             if (r == -1) {
                 mDealer.PlayLose();
                 g = gMgScene;
@@ -649,8 +650,8 @@ void dScMgCard_c::UpdateState()
     }
 
     for (n = 0; n < 5; n++) {
-        mArray1[n].Update();
-        mArray2[n].Update();
+        mPlayerHand[n].Update();
+        mDealerHand[n].Update();
     }
     sCardSwapRequested = 0;
 }
@@ -684,8 +685,8 @@ s32 dScMgCard_c::Render()
         hiddenRank = -1;
         if (state > 0xe) {
             if (this->mFrameCounter & 8) {
-                if (dScMgCard_c::CompareHands(mArray1, mArray2) == 1) {
-                    hiddenRank = 6 - dScMgCard_c::EvaluateHand(mArray1, 0);
+                if (dScMgCard_c::CompareHands(mPlayerHand, mDealerHand) == 1) {
+                    hiddenRank = 6 - dScMgCard_c::EvaluateHand(mPlayerHand, 0);
                 }
             }
         }
@@ -723,10 +724,10 @@ s32 dScMgCard_c::Render()
          * not used. */
         int k;
         for (k = 4; k >= 0; k--) {
-            unsigned char face = mArray1[k].mValue;
+            unsigned char face = mPlayerHand[k].mValue;
             if ((this->mPlayerHandFace != face && this->mPlayerHandFace2 != face) ||
                 (this->mFrameCounter & 8))
-                mArray1[k].Render();
+                mPlayerHand[k].Render();
         }
     }
 
@@ -734,10 +735,10 @@ s32 dScMgCard_c::Render()
         /* the dealer's five: same walk, the dealer's pair */
         int k;
         for (k = 4; k >= 0; k--) {
-            unsigned char face = mArray2[k].mValue;
+            unsigned char face = mDealerHand[k].mValue;
             if ((this->mDealerHandFace != face && this->mDealerHandFace2 != face) ||
                 (this->mFrameCounter & 8))
-                mArray2[k].Render();
+                mDealerHand[k].Render();
         }
     }
 
@@ -1403,9 +1404,9 @@ void dScMgCard_c::RenderHud()
     }
     if (mState != 4)
         return;
-    if (dScMgCard_c::AllLifted(mArray1) == 0)
+    if (dScMgCard_c::AllLifted(mPlayerHand) == 0)
         return;
-    if (dScMgCard_c::AllInState(mArray1, 2) == 0)
+    if (dScMgCard_c::AllInState(mPlayerHand, 2) == 0)
         Hud_RenderSprite(sCardHudSprites[0], 0x80, 0x58, -1, -1);
     else
         Hud_RenderSprite(sCardHudSprites[1], 0x80, 0x58, -1, -1);
