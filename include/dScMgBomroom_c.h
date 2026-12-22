@@ -23,7 +23,7 @@ struct dScMgBomroom_Bomb {
     s32 unk_18;     /* +0x18 */
     s32 prevX;      /* +0x1c -- position before this frame's move */
     s32 prevY;      /* +0x20 */
-    s32 sound;      /* +0x24 -- sound handle; func_02012468 takes it back
+    s32 sound;      /* +0x24 -- sound handle; Sound_PlayIfNotActiveWithParams takes it back
                        and returns it each frame */
     s32 dragSound;  /* +0x28 -- sound 0x1e5 handle while the bomb is dragged */
     u16 angle;      /* +0x2c -- 0..0xffff, sine-table index >> 4 */

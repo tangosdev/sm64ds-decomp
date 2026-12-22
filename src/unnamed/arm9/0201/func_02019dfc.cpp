@@ -60,9 +60,9 @@ extern "C" void SaveAndTurnOffBacklights(void);
 extern "C" int func_0203d974(void);
 extern "C" unsigned int func_02012790(unsigned int n);
 extern "C" void RestoreBacklights(void);
-extern "C" void func_02011dc0(void);
+extern "C" void Sound_BeginSleep(void);
 extern "C" void SleepWhileLidClosed(void);
-extern "C" void func_02011db4(void);
+extern "C" void Sound_EndSleep(void);
 extern "C" void WaitForVBlank(void);
 extern "C" void func_02030838(void);
 extern "C" void WaitForFrame(void);
@@ -166,7 +166,7 @@ void func_02019ac4(void) {
             short tv = data_0209d504;
             if (tv <= 0) {
                 if (data_0209d4f4 == 0) {
-                    func_02011dc0();
+                    Sound_BeginSleep();
                     data_0209d4f4 = 1;
                 }
                 if (skip != 0)
@@ -189,7 +189,7 @@ void func_02019ac4(void) {
     if (data_0209d4ec == 4) {
         if (PM_GetLCDPower() == PM_LCD_POWER_ON || PM_SetLCDPower(PM_LCD_POWER_ON) == true) {
             if (data_0209d4f4 != 0) {
-                func_02011db4();
+                Sound_EndSleep();
                 data_0209d4f4 = 0;
             }
             RestoreBacklights();
@@ -235,7 +235,7 @@ void func_02019a58(void) {
     }
 
     if (data_0209d4f4 != 0) {
-        func_02011db4();
+        Sound_EndSleep();
         data_0209d4f4 = 0;
         WaitForVBlank();
     }

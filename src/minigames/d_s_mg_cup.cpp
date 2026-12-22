@@ -102,7 +102,8 @@ extern unsigned int LoadCompressedFileAt(int, void *);
 extern void *LoadFile(int);
 }
 int CupFx_FindFree(CupFx *fx, int kind, int x, int y);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_PlayIfNotActiveWithParams(int a, int b, int c, int d, int e, int f, int g,
+                                           short h);
 void CupFx_MoveForCup(CupFx *fx, int cup, int dx, int dy);
 int CupFx_Spawn(CupFx *fx, int kind, int x, int y, signed char cup);
 void CupFx_DrawForCup(CupFx *fx, int cup);
@@ -219,13 +220,13 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
     if (anim == 6) {
         if (frame == 4) {
-            func_02012718(0x1cf, mCup[cup].x);
+            Sound_PlayBank2AtScreenX(0x1cf, mCup[cup].x);
         } else if (frame == 5 || frame == 0xb) {
-            func_02012718(0x1d0, mCup[cup].x);
+            Sound_PlayBank2AtScreenX(0x1d0, mCup[cup].x);
         }
     }
     if (anim == 5 && frame == 6 && cup == mRevealCup) {
-        func_02012718(0x1ce, mCup[cup].x);
+        Sound_PlayBank2AtScreenX(0x1ce, mCup[cup].x);
     }
     if (anim != 1 && anim != 4)
         return;
@@ -443,7 +444,8 @@ void dScMgCup_c::StateShuffle() {
         volume = (absoluteSpeed * 0x1f4) / 0x1000;
         if (volume >= 0x1f4)
             volume = 0x1f4;
-        mShuffleSound = func_02012468(mShuffleSound, 2, 0x1cb, 2, 0, volume, 0, 0);
+        mShuffleSound =
+            Sound_PlayIfNotActiveWithParams(mShuffleSound, 2, 0x1cb, 2, 0, volume, 0, 0);
     }
 
     mShuffleAngle += mShuffleSpeed;

@@ -1014,8 +1014,8 @@ extern struct P2 gYoshiEatResultAnimIds;
 extern daPly_c *gPlayers[];
 }
 
-extern int func_02012120(unsigned int p0, unsigned int p1, unsigned int p2, const Vector3 *p3,
-                         short p4);
+extern int Sound_PlayLongCharVoice(unsigned int p0, unsigned int p1, unsigned int p2,
+                                   const Vector3 *p3, short p4);
 extern "C" {
 extern ModelFile data_ov002_02110aa4;
 /* local extern: MtxStack's named parameters take an @NNN in every includer. */
@@ -1025,9 +1025,8 @@ extern void Matrix4x3_ApplyInPlaceToRotationXYZExt(Matrix4x3 *m, int x, int y, i
 extern s8 gReturnSublevel;
 }
 
-extern void func_02011f7c(void *a);
-extern int func_02011ee4(void *x);
-
+extern void Sound_LoadPlayerVoiceGroup(void *a);
+extern int Sound_LoadPlayerBgmGroup(void *x);
 
 class dFdColor_c;
 extern dFdColor_c gSceneColorFader;
@@ -2634,8 +2633,8 @@ void daPly_c::PlaySlideSoundAndDust() {
     else
         Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
 
-    mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
-                                        &mCamSpacePos, this->mHorzSpeed, 0);
+    mLoopingSoundHandle = Sound_PlayLongAtSpeed(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+                                                &mCamSpacePos, this->mHorzSpeed, 0);
 }
 
 /* Mega: spawns kPtclMegaGroundPuff, or its water variant, at the feet; otherwise calls
@@ -8179,7 +8178,7 @@ int daPly_c::PlaySlideDownSound() {
     int code = 0x107;
     if (mClimbClsn->flags & 0x1000000)
         code = 0x105;
-    int r = func_02012194(mLoopingSoundHandle, 0, code, 3, v, &mCamSpacePos, 0);
+    int r = Sound_PlayLongWithPitch(mLoopingSoundHandle, 0, code, 3, v, &mCamSpacePos, 0);
     mLoopingSoundHandle = r;
     return r;
 }
@@ -8963,7 +8962,7 @@ int daPly_c::St_MetalWaterGround_Main() {
                 0 ||
             mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)]->WillHitFrame(
                 0x13) != 0) {
-            func_0201251c(0, 0xaa, &mCamSpacePos, mHorzSpeed);
+            Sound_PlayAtSpeed(0, 0xaa, &mCamSpacePos, mHorzSpeed);
         }
     }
     AdvanceAnims();
@@ -10659,8 +10658,8 @@ int daPly_c::St_WallSlide_Main() {
         } else {
             Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         }
-        mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
-                                            &mCamSpacePos, mHorzSpeed, 0);
+        mLoopingSoundHandle = Sound_PlayLongAtSpeed(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+                                                    &mCamSpacePos, mHorzSpeed, 0);
         if ((data_0209f498[gActivePlayerSlot].pressed) & 2) {
             if (mStateTimer) {
                 mAngle.y = mAngleYSpeed;
@@ -11210,7 +11209,7 @@ void daPly_c::AnimAndAudioForHoldWalk(u32 param) {
         return;
     }
 
-    func_0201251c(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
+    Sound_PlayAtSpeed(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
 
     state = mGroundSoundType;
     target = -1;
@@ -11790,8 +11789,8 @@ int daPly_c::St_TurnAround_Main() {
         }
     } else {
         SpawnGroundDust();
-        mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
-                                            &mCamSpacePos, mHorzSpeed, 0);
+        mLoopingSoundHandle = Sound_PlayLongAtSpeed(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+                                                    &mCamSpacePos, mHorzSpeed, 0);
     }
 
     AdvanceAnims();
@@ -11879,8 +11878,8 @@ int daPly_c::St_Walk_Main() {
 
     if (mIsBraking != 0) {
         if (!this->IsAnim(0x37)) {
-            int result = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
-                                       &mCamSpacePos, mHorzSpeed, 0);
+            int result = Sound_PlayLongAtSpeed(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+                                               &mCamSpacePos, mHorzSpeed, 0);
             mLoopingSoundHandle = result;
         }
         if (this->FinishedAnim()) {
@@ -12364,9 +12363,9 @@ void daPly_c::PlayLandingEffects() {
         }
     } else {
         if (mIsMetal == 0) {
-            func_0201251c(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
+            Sound_PlayAtSpeed(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
         } else {
-            func_0201251c(0, 0xaa, &mCamSpacePos, mHorzSpeed);
+            Sound_PlayAtSpeed(0, 0xaa, &mCamSpacePos, mHorzSpeed);
         }
     }
     if (gSubSoundID == 0x2e)
@@ -16165,8 +16164,8 @@ int daPly_c::St_ButtSlide_Main() {
                 this->ChangeState(ST_JUMP);
                 return 1;
             }
-            mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
-                                                &mCamSpacePos, mHorzSpeed, 0);
+            mLoopingSoundHandle = Sound_PlayLongAtSpeed(
+                mLoopingSoundHandle, 0, mGroundSoundType + 0xe2, &mCamSpacePos, mHorzSpeed, 0);
         } else {
             mStateStep = 0;
             mStatePhase = 1;
@@ -17762,7 +17761,8 @@ int daPly_c::St_Fly_Main() {
         if (r1 >= 0x100) {
             r1 = 0x100;
         }
-        mLoopingSoundHandle = func_02012194(mLoopingSoundHandle, 0, 0x104, 3, r1, &mCamSpacePos, 0);
+        mLoopingSoundHandle =
+            Sound_PlayLongWithPitch(mLoopingSoundHandle, 0, 0x104, 3, r1, &mCamSpacePos, 0);
     }
     AdvanceAnims();
     return 1;
@@ -18509,7 +18509,7 @@ void daPly_c::UpdateYoshiFlutter() {
                 mSpeed.y = -0x20000;
             }
             mLoopingSoundHandle =
-                func_02012120(mLoopingSoundHandle, mCharacter, 0x18, &mCamSpacePos, 0);
+                Sound_PlayLongCharVoice(mLoopingSoundHandle, mCharacter, 0x18, &mCamSpacePos, 0);
             mHorzSpeed = FX_MUL(mHorzSpeed, 0xf00);
             if ((mSpeed.y) < 0) {
                 int *p = (&mSpeed.y);
@@ -18572,8 +18572,8 @@ void func_ov002_020e1e70(daPly_c *player) {
         dExtFrameCtrl_c &anim =
             *player->mModels.mBodyModels[player->GetBodyModelID(player->param1 & 0xff, 0)];
         anim.speed = 0x4000;
-        player->mLoopingSoundHandle = func_02012120(player->mLoopingSoundHandle, player->mCharacter,
-                                                    0x18, &player->mCamSpacePos, 0);
+        player->mLoopingSoundHandle = Sound_PlayLongCharVoice(
+            player->mLoopingSoundHandle, player->mCharacter, 0x18, &player->mCamSpacePos, 0);
         if ((player->mHasWings) != 0) {
             player->mVertAccel = player->ScaleGravityByCharFactor(-0x4000) >> 1;
             player->mTerminalVelocity = -0x25800;
@@ -20448,13 +20448,13 @@ void daPly_c::InitModels() {
 }
 
 void daPly_c::LoadCharacterGroup() {
-    func_02011f7c((void *)data_ov002_020ff0f0[mCharacter & 3]);
+    Sound_LoadPlayerVoiceGroup((void *)data_ov002_020ff0f0[mCharacter & 3]);
 }
 
 void daPly_c::LoadCharacterBgmGroup() {
     if (IsVsMode())
         return;
-    func_02011ee4((void *)data_ov002_020ff0f4[param1 & 3]);
+    Sound_LoadPlayerBgmGroup((void *)data_ov002_020ff0f4[param1 & 3]);
 }
 
 void daPly_c::InitBodyClsn() {

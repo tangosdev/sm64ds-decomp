@@ -75,7 +75,7 @@ struct WalkPath {
 
 /* local extern: address-named arm9 routines, no owning header. */
 
-unsigned int func_02012174(unsigned int, unsigned int);
+unsigned int Sound_PlayCharVoice2D(unsigned int, unsigned int);
 extern "C" {
 void func_0203cebc(void *, void *, void *, void *);
 }
@@ -656,7 +656,7 @@ void Presenter::StateIdle() {
 
 void Presenter::PlayMatch() {
     if (mQuiet == 0) {
-        func_02012174(0, 0x1c);
+        Sound_PlayCharVoice2D(0, 0x1c);
     }
     mFace.SetAnim(*(BCA_File *)mWinAnim.filePtr, 4, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mWinTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -687,7 +687,7 @@ void Presenter::StateMistake() {
 
 void Presenter::PlayCheer() {
     if ((mQuiet) == 0) {
-        func_02012174(0, 3);
+        Sound_PlayCharVoice2D(0, 3);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -728,7 +728,7 @@ void Presenter::StateLoseStart() {
 
 void Presenter::PlayCheerLoop() {
     if (mQuiet == 0) {
-        func_02012174(0, 3);
+        Sound_PlayCharVoice2D(0, 3);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, 0x40000000, 0x800, 0);

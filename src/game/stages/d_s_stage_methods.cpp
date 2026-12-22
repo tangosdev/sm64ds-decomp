@@ -4014,7 +4014,7 @@ int dScStage_c::Render() {
 }
 
 void UpdateOpenMessageVS();
-void func_02011c24();
+void Sound_PauseMusicAndStopEffects();
 void OpenMessageVS(int a);
 extern "C" {
 void func_020199a4();
@@ -4060,7 +4060,7 @@ int dScStage_c::Behavior() {
                     if (c9c == 0) {
                         func_02019a58();
                         func_02012790(0x123);
-                        func_02011c24();
+                        Sound_PauseMusicAndStopEffects();
                         func_02030a78();
                         Message::OpenMessageVS(0x13);
                     }

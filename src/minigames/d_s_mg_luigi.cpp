@@ -97,7 +97,7 @@ extern void Hud_RenderSprite(OamAttr *sprite, int b, int c, int d, int e);
 extern void FreeGfxSlotsById(int arg);
 extern void Mg_SetSharedState(int c);
 }
-extern void func_020127a4(int a0, int a1, int a2, int a3);
+extern void Sound_Play2DWithPan(int a0, int a1, int a2, int a3);
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
 extern void Luigi_PrepareScanlines(void);
 extern void Luigi_PushScanlineRecord(void);
@@ -1096,7 +1096,7 @@ void dScMgLuigi_c::CheckTouch() {
                             pan = 0x30;
                         if (pan <= -0x30)
                             pan = -0x30;
-                        func_020127a4(2, (mWanted << 3) + 0xbf, 0xffff, pan);
+                        Sound_Play2DWithPan(2, (mWanted << 3) + 0xbf, 0xffff, pan);
                         func_02012790(0xe);
                     }
                     return;

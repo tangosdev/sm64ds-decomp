@@ -83,9 +83,9 @@ void Ov004_Deallocate(void *x);
 
 /* Defined below. */
 }
-int func_020126e8(int a);
-void func_020126ac(int a0, int a1, int a2, int a3, int s0);
-void func_020127ec(int a0, int a1, int a2, int a3, int a4, int a5);
+int Sound_ScreenXToPan(int a);
+void Sound_PlayBank2WithParams(int a0, int a1, int a2, int a3, int s0);
+void Sound_Play2DWithParams(int a0, int a1, int a2, int a3, int a4, int a5);
 void D3D_InitDualScreen(void);
 void D3D_ClearCaptureTable(void);
 void D3D_DrawSpriteTable(void);
@@ -351,23 +351,23 @@ int dScMgD3DBase_c::GetDisplayMode()
 }
 
 void D3D_PlaySeAtX(int a, int b) {
-    func_02012718(a, b + 0x80000);
+    Sound_PlayBank2AtScreenX(a, b + 0x80000);
 }
 
 void Sound_PlayBank1Panned(int a0, int a1, int a2) {
     a1 += sD3DSoundPanOffsets[a0];
     int pan = D3D_PanForX(a2);
-    func_020127ec(1, a1, 4, 0, 0, pan);
+    Sound_Play2DWithParams(1, a1, 4, 0, 0, pan);
 }
 
 void D3D_PlaySePannedLoop(int a0, int a1, int a2) {
-    int pan = func_020126e8(a1 + 0x80000);
-    func_020126ac(a0, 6, 0, a2, pan);
+    int pan = Sound_ScreenXToPan(a1 + 0x80000);
+    Sound_PlayBank2WithParams(a0, 6, 0, a2, pan);
 }
 
-/* Thunk: func_020126e8(a + 0x80000). */
+/* Thunk: Sound_ScreenXToPan(a + 0x80000). */
 int D3D_PanForX(int a) {
-    return func_020126e8(a + 0x80000);
+    return Sound_ScreenXToPan(a + 0x80000);
 }
 
 /* Slot 27: a long-branch veneer to the base. */

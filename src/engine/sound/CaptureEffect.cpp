@@ -18,15 +18,15 @@ int data_020a4c54[2];
 int data_020a4c5c[2];
 CaptureEffect gCaptureEffect;
 
-extern "C" void func_02049cd8(void *buffer, int size, int mode) {
+extern "C" void NNS_SndCaptureStartOutputEffect(void *buffer, int size, int mode) {
     MI_CpuClear16(&gCaptureEffect.work, sizeof(gCaptureEffect.work));
     gCaptureEffect.kind = mode;
     if (mode == 1)
         SNDi_SetSurroundDecay(0x3000);
-    NNS_SndCaptureStartEffect(buffer, size, 0, 32000, 2, (void *)func_02049ba8, &gCaptureEffect);
+    NNS_SndCaptureStartEffect(buffer, size, 0, 32000, 2, (void *)EffectCallback, &gCaptureEffect);
 }
 
-void func_02049c48(int kind) {
+extern "C" void NNS_SndCaptureChangeOutputEffect(int kind) {
     int current = gCaptureEffect.kind;
     OSIntrMode savedIRQ;
     if (kind == current)
@@ -43,23 +43,23 @@ void func_02049c48(int kind) {
     }
 }
 
-extern "C" void func_02049ba8(s16 *left, s16 *right, unsigned int len, int format,
-                              CaptureEffect *ctx) {
+extern "C" void EffectCallback(s16 *left, s16 *right, unsigned int len, int format,
+                               CaptureEffect *ctx) {
     if (ctx->fn)
         ctx->fn(left, right, len, format, ctx->arg);
     switch (ctx->kind) {
     case 0:
         return;
     case 1:
-        func_020499bc(left, right, len, ctx);
+        SurroundProc(left, right, len, ctx);
         return;
     case 2:
-        func_020497a0(left, right, len, ctx);
+        HeadphoneProc(left, right, len, ctx);
         return;
     }
 }
 
-extern "C" void func_020499bc(s16 *left, s16 *right, unsigned int len, CaptureEffect *ctx) {
+extern "C" void SurroundProc(s16 *left, s16 *right, unsigned int len, CaptureEffect *ctx) {
     s16 carry[2];
     int n = len >> 1;
     int i;
@@ -118,7 +118,7 @@ extern "C" void func_020499bc(s16 *left, s16 *right, unsigned int len, CaptureEf
     DC_FlushRange(right, len);
 }
 
-extern "C" void func_020497a0(s16 *p0, s16 *p1, u32 len, CaptureEffect *st) {
+extern "C" void HeadphoneProc(s16 *p0, s16 *p1, u32 len, CaptureEffect *st) {
     int n = len >> 1;
     int j;
     int pos = 0;
@@ -188,7 +188,7 @@ extern "C" void func_020497a0(s16 *p0, s16 *p1, u32 len, CaptureEffect *st) {
     DC_FlushRange(p1, len);
 }
 
-extern "C" void func_02049764(void) {
+extern "C" void ResetMusicTrackVolumes(void) {
     data_020a4c5c[0] = 0x7f000;
     data_020a4c54[0] = 0x7f000;
     data_020a4c4c[0] = 0;
@@ -203,7 +203,7 @@ extern const int data_02082204;
 extern const int data_02082200;
 extern const int data_02082210;
 
-extern "C" void func_020494cc(NNSSndHandle *a, int mode) {
+extern "C" void FadeMusicToTrackMode(NNSSndHandle *a, int mode) {
     NNSSndSeqPlayer *p;
     int id;
 
@@ -284,7 +284,7 @@ const int data_02082204 = 0x0a28;
 const int data_02082200 = 0x1451;
 const int data_02082210 = 0xcb33;
 
-extern "C" void func_0204921c(NNSSndHandle *a, int mode) {
+extern "C" void SetMusicTrackMode(NNSSndHandle *a, int mode) {
     int i;
     int id;
     NNSSndSeqPlayer *p;
@@ -373,7 +373,7 @@ extern "C" void func_0204921c(NNSSndHandle *a, int mode) {
     }
 }
 
-void func_020490b0(NNSSndHandle *c) {
+void UpdateMusicTrackVolumes(NNSSndHandle *c) {
     s32 t[4];
     s32 i;
     s32 a;

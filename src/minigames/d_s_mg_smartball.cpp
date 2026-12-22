@@ -86,7 +86,7 @@ extern OamAttr *sSmartballCellSprites[];
 extern s32 sSmartballCellOrder[];
 extern OamAttr *sSmartballCellRowSprites[];
 
-extern void func_02012718(int a, int b);
+extern void Sound_PlayBank2AtScreenX(int a, int b);
 extern struct W9 sSmartballCellStartOrder;
 extern OamAttr *sSmartballSlotFrameSprite;
 extern OamAttr *sSmartballSlotReelEndSprite;
@@ -174,8 +174,8 @@ extern OamAttr *sSmartballPakkunSprites[];
 extern OamAttr *sSmartballWingBodySprites[];
 }
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
-extern int func_020126e8(int a);
-extern void func_020126ac(int a0, int a1, int a2, int a3, int s0);
+extern int Sound_ScreenXToPan(int a);
+extern void Sound_PlayBank2WithParams(int a0, int a1, int a2, int a3, int s0);
 
 /* Helpers, some called before their definition. */
 void CopyObjectVel(void *a, void *b);
@@ -965,11 +965,11 @@ void cMgSmartball_board_c::SaveSnapshot() {
                         mpManager->EmitSparks(&a, 0);
                         SetV2(&b, (j * 0x18 + 0x10) << 12, 0x78000);
                         mpManager->EmitSparks(&b, 0);
-                        func_02012718(0x1be, j * 0x18000 + 0x10000);
+                        Sound_PlayBank2AtScreenX(0x1be, j * 0x18000 + 0x10000);
                     } else {
                         SetV2(&d, (j * 0x18 + 0x10) << 12, 0x78000);
                         mpManager->EmitSparks(&d, 1);
-                        func_02012718(0x17a, j * 0x18000 + 0x10000);
+                        Sound_PlayBank2AtScreenX(0x17a, j * 0x18000 + 0x10000);
                     }
                     ClaimCell(j);
                     break;
@@ -1415,7 +1415,7 @@ void cMgSmartball_pakkun_c::SaveSnapshot() {
             mTriggered = 0;
             mpManager->mpWing->Trigger();
             GetObjPakkun(mpManager, i)->mIsActive = 0;
-            func_02012718(0x1a0, mCurrent.x);
+            Sound_PlayBank2AtScreenX(0x1a0, mCurrent.x);
             return;
         }
     }
@@ -1790,7 +1790,7 @@ void cMgSmartball_ana_c::Swallow() {
     scorePos.y = mCurrent.y;
     mpManager->EmitScore(&scorePos, 0x7d0, 0, 1);
     mpManager->CountAna();
-    func_02012718(0xe0, mCurrent.x);
+    Sound_PlayBank2AtScreenX(0xe0, mCurrent.x);
 }
 
 /* Slot 1: draws the hole, with a warning sprite while it holds a ball. */
@@ -1884,7 +1884,7 @@ void cMgSmartball_kinoko_c::SaveSnapshot() {
             pair.y = mCurrent.y;
             mpManager->EmitScore(&pair, 0x12c, 0, 1);
             mpManager->CountKinoko();
-            func_02012718(0x19f, mCurrent.x);
+            Sound_PlayBank2AtScreenX(0x19f, mCurrent.x);
         }
         mWasHit = 0;
         if (mVariant == 1)
@@ -1962,7 +1962,7 @@ void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
         int vol = (spd << 4) >> 12;
         if (vol > 0x7f)
             vol = 0x7f;
-        func_020126ac(a1, 5, vol, 0, func_020126e8(mCurrent.x));
+        Sound_PlayBank2WithParams(a1, 5, vol, 0, Sound_ScreenXToPan(mCurrent.x));
         {
             int pos[2];
             pos[0] = mCurrent.x;
@@ -1975,21 +1975,21 @@ void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
-        func_020126ac(a1, 5, vol, 0, func_020126e8(mCurrent.x));
+        Sound_PlayBank2WithParams(a1, 5, vol, 0, Sound_ScreenXToPan(mCurrent.x));
         break;
     }
     case 0x172: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
-        func_020126ac(a1, 5, vol, 0, func_020126e8(mCurrent.x));
+        Sound_PlayBank2WithParams(a1, 5, vol, 0, Sound_ScreenXToPan(mCurrent.x));
         break;
     }
     case 0x1a3: {
         int vol = (((spd - 0x800) << 2) >> 12) + 0x32;
         if (vol > 0x7f)
             vol = 0x7f;
-        func_020126ac(a1, 5, vol, 0, func_020126e8(mCurrent.x));
+        Sound_PlayBank2WithParams(a1, 5, vol, 0, Sound_ScreenXToPan(mCurrent.x));
         break;
     }
     }
@@ -2812,24 +2812,24 @@ void cMgSmartball_ball_c::UpdatePhysics() {
 
         if (soundTimer == 0) {
             if (mVel.y < -0x6000) {
-                func_02012718(0x16d, mCurrent.x);
-                func_02012718(0x16e, mCurrent.x);
+                Sound_PlayBank2AtScreenX(0x16d, mCurrent.x);
+                Sound_PlayBank2AtScreenX(0x16e, mCurrent.x);
             } else {
                 volume = (-mVel.y << 7) / 0x6000;
                 if (volume > 0x7f)
                     volume = 0x7f;
                 if (volume < 0)
                     volume = 0;
-                func_020126ac(0x16d, 5, volume, 0, func_020126e8(mCurrent.x));
+                Sound_PlayBank2WithParams(0x16d, 5, volume, 0, Sound_ScreenXToPan(mCurrent.x));
                 if (volume >= 0x40)
-                    func_020126ac(0x16e, 5, volume, 0, func_020126e8(mCurrent.x));
+                    Sound_PlayBank2WithParams(0x16e, 5, volume, 0, Sound_ScreenXToPan(mCurrent.x));
             }
             soundTimer = 5;
         }
         if (soundPlayed != 0)
             return;
         if (mVel.y < -0x6000)
-            func_02012718(0x16e, mCurrent.x);
+            Sound_PlayBank2AtScreenX(0x16e, mCurrent.x);
         soundPlayed = 1;
         return;
     }
@@ -3428,7 +3428,7 @@ void dScMgSmartball_c::ServeNextBall() {
             continue;
         get(this, i)->PutInPlay();
         CopyObjectPos(t, get(this, i));
-        func_02012718(0x1a5, t[0]);
+        Sound_PlayBank2AtScreenX(0x1a5, t[0]);
         return;
     }
 }

@@ -81,7 +81,7 @@ struct Presenter {
     s32 mTouchX;      /* 0x19c */
     s32 mTouchY;      /* 0x1a0 */
     s32 mTouchLocked; /* 0x1a4 -- set: turn toward mTouchX/mTouchY, not the live touch */
-    s32 mQuiet;       /* 0x1a8 -- while 0 the Play* calls play their sound (func_02012174) */
+    s32 mQuiet; /* 0x1a8 -- while 0 the Play* calls play their sound (Sound_PlayCharVoice2D) */
 };
 
 typedef char Presenter_size_must_be_0x1ac[sizeof(Presenter) == 0x1ac ? 1 : -1];

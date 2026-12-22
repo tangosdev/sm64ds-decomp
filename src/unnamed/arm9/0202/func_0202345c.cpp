@@ -11,7 +11,7 @@ extern unsigned char data_0209b2fc;
 extern unsigned char gMgSaveDirty;
 extern void ClearKuppaScript(void);
 extern void Wipe_Reset(void);
-extern void func_02011c8c(void);
+extern void RestoreSoundPlayers(void);
 extern "C" {
 
 extern int GetSoundMode(void);
@@ -52,7 +52,7 @@ extern "C" void func_02023544(void) {
     data_0209b2fc = 0;
     gMgSaveDirty = 0;
     Wipe_Reset();
-    func_02011c8c();
+    RestoreSoundPlayers();
     SetSoundMode(GetSoundMode());
 }
 

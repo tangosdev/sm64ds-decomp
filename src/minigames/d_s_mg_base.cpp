@@ -775,7 +775,7 @@ extern void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int
                                       Matrix2x2 *mtx);
 }
 void Banner_Update(MgBanner *e);
-extern void func_02012e1c(void);
+extern void Sound_RestoreMusicVolume(void);
 int func_02013580(int table, int index);
 void func_02013568(int table, int index, int value);
 #include "Message.h"
@@ -1807,7 +1807,7 @@ extern "C" void Mg_DrawSpriteListEntry(GXOamAttr *entry, int x, int y, Matrix2x2
 }
 }
 
-extern void func_02012dd0(void *a);
+extern void Sound_StopMinigameMusicAndEffects(void *a);
 
 static inline short Abs(short v) {
     if (v < 0)
@@ -1886,7 +1886,7 @@ void dScMgBase_c::UpdateMenu() {
         dScene_c::StartSceneFade(5, 0, 0);
         if (mQuitFadeStarted != 0)
             return;
-        func_02012dd0((void *)0x3c);
+        Sound_StopMinigameMusicAndEffects((void *)0x3c);
         mQuitFadeStarted = 1;
         return;
     case 2:
@@ -1976,7 +1976,7 @@ extern void Enable3dEngines();
 
 void dScMgBase_c::CloseMenu() {
     using s20af04c::Enable3dEngines;
-    func_02012e1c();
+    Sound_RestoreMusicVolume();
     mMenuOpen = 0;
     mTouchOptions.Close();
     int r = GetDisplayMode();
@@ -2057,7 +2057,7 @@ void dScMgBase_c::SaveScreenForMenu() {
 void dScMgBase_c::OpenMenu()
 {
     if (mMenuDisabled != 0) return;
-    func_02012e78();
+    Sound_LowerMusicVolume();
     mMenuItem0X = -0x80;
     mMenuItem0Y = 0x30;
     mMenuItem1X = 0x180;
@@ -2691,7 +2691,7 @@ void dScMgBase_c::AfterCleanupResources(u32 vfSuccess)
             sMgWorkBuffer = 0;
         }
         if (mMenuOpen != 0) {
-            func_02012e1c();
+            Sound_RestoreMusicVolume();
             Sound::StopLoadedMusic_Layer1(1);
         }
         Mg_FreeBannerFiles();

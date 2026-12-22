@@ -438,7 +438,7 @@ void dScMgMemory_c::CardSelect(int card) {
     mSelectedCards[mSelectedCount] = (u8)card;
     ++mSelectedCount;
     mCards[card].state = CARD_FLIPPING_UP;
-    func_02012718(0x143, mCards[card].x);
+    Sound_PlayBank2AtScreenX(0x143, mCards[card].x);
     if (mInputSeen != 0) {
         return;
     }

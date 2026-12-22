@@ -58,7 +58,7 @@ static const int kAnimSpeed = 0x800; /* SetAnim speed every install uses */
  * above the first function. */
 extern "C" {
 
-void func_02012718(int a, int b);
+void Sound_PlayBank2AtScreenX(int a, int b);
 
 /* Tuning words, read as plain ints. */
 int sJump3DBounceVy = 0x5000;
@@ -619,7 +619,7 @@ void dMgJump3DMario_c::StateMove()
                     Particle::System::NewSimple(kPtclMgJump3DJumpB, v.x << 3, v.y << 3, v.z << 3);
                     Particle::System::NewSimple(kPtclMgJump3DJumpC, v.x << 3, v.y << 3, v.z << 3);
                     Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
-                    func_02012718(0x1c6, mScreenX << 12);
+                    Sound_PlayBank2AtScreenX(0x1c6, mScreenX << 12);
                     EnterBounce();
                 }
             }
@@ -712,7 +712,7 @@ void dMgJump3DMario_c::StartRiseOut()
     mAnmModel.SetAnim(sJump3DAnimRollJump, 0x40000000, kAnimSpeed, 0);
     mAnmModel.dExtFrameCtrl_c::currFrame = 0;
     Sound::PlayBank2_2D(0x10f);
-    func_02012718(0x1b5, mScreenX << 12);
+    Sound_PlayBank2AtScreenX(0x1b5, mScreenX << 12);
     mState = &dMgJump3DMario_c::StateRiseOut;
 }
 
@@ -721,11 +721,11 @@ void dMgJump3DMario_c::EnterHit()
     mAnmModel.SetAnim(sJump3DAnimRollJump, 0x40000000, kAnimSpeed, 0);
     mAnmModel.dExtFrameCtrl_c::currFrame = 0;
     if (mState == &dMgJump3DMario_c::StateWindUp) {
-        func_02012718(0x110, mScreenX << 12);
+        Sound_PlayBank2AtScreenX(0x110, mScreenX << 12);
     } else {
         Sound_PlayBank1Panned(0, 4, mPos.x);
     }
-    func_02012718(0x1b5, mScreenX << 12);
+    Sound_PlayBank2AtScreenX(0x1b5, mScreenX << 12);
     mState = &dMgJump3DMario_c::StateBounce;
 }
 

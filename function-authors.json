@@ -1291,75 +1291,75 @@
     },
     "arm9:0x02011654": {
       "author": "tangosdev",
-      "name": "_Z13func_02011654PcS_"
+      "name": "_Z18SndRegTable_RemovePcS_"
     },
     "arm9:0x02011698": {
       "author": "tangosdev",
-      "name": "_Z13func_02011698P11SndRegTableP11SndRegEntry"
+      "name": "_Z16SndRegTable_LinkP11SndRegTableP11SndRegEntry"
     },
     "arm9:0x020116c4": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegTable13func_020116c4EiiPK7Vector3is"
+      "name": "_ZN11SndRegTable11PlayAtSpeedEiiPK7Vector3is"
     },
     "arm9:0x0201179c": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegTable13func_0201179cEiiPK7Vector3s"
+      "name": "_ZN11SndRegTable6PlayAtEiiPK7Vector3s"
     },
     "arm9:0x0201186c": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegTable13func_0201186cEiis"
+      "name": "_ZN11SndRegTable4PlayEiis"
     },
     "arm9:0x02011934": {
       "author": "tangosdev",
-      "name": "_Z13func_02011934P11SndRegTablei"
+      "name": "_Z16SndRegTable_FindP11SndRegTablei"
     },
     "arm9:0x02011974": {
       "author": "tangosdev",
-      "name": "_Z13func_02011974Pv"
+      "name": "_Z19SndRegTable_StopAllPv"
     },
     "arm9:0x020119c8": {
       "author": "tangosdev",
-      "name": "_Z13func_020119c8Pv"
+      "name": "_Z22SndRegTable_StopUnusedPv"
     },
     "arm9:0x02011a28": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegTable13func_02011a28Ev"
+      "name": "_ZN11SndRegTable11InitHandlesEv"
     },
     "arm9:0x02011a5c": {
       "author": "tangosdev",
-      "name": "_Z13func_02011a5cPv"
+      "name": "_Z17SndRegTable_ClearPv"
     },
     "arm9:0x02011aa0": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegEntry13func_02011aa0Ev"
+      "name": "_ZN11SndRegEntry4StopEv"
     },
     "arm9:0x02011ac4": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegEntry13func_02011ac4EiiiPK7Vector3is"
+      "name": "_ZN11SndRegEntry12StartAtSpeedEiiiPK7Vector3is"
     },
     "arm9:0x02011af8": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegEntry13func_02011af8EiiiPK7Vector3s"
+      "name": "_ZN11SndRegEntry7StartAtEiiiPK7Vector3s"
     },
     "arm9:0x02011b38": {
       "author": "tangosdev",
-      "name": "_ZN11SndRegEntry13func_02011b38Eiiis"
+      "name": "_ZN11SndRegEntry5StartEiiis"
     },
     "arm9:0x02011b7c": {
       "author": "tangosdev",
-      "name": "_Z13func_02011b7cv"
+      "name": "_Z21Sound_ResetMusicStatev"
     },
     "arm9:0x02011c24": {
       "author": "tangosdev",
-      "name": "_Z13func_02011c24v"
+      "name": "_Z30Sound_PauseMusicAndStopEffectsv"
     },
     "arm9:0x02011c54": {
       "author": "tangosdev",
-      "name": "_Z13func_02011c54v"
+      "name": "_Z31Sound_StopPlayerAndSceneEffectsv"
     },
     "arm9:0x02011c8c": {
       "author": "tangosdev",
-      "name": "_Z13func_02011c8cv"
+      "name": "_Z19RestoreSoundPlayersv"
     },
     "arm9:0x02011cc8": {
       "author": "tangosdev",
@@ -1367,51 +1367,51 @@
     },
     "arm9:0x02011cfc": {
       "author": "ruspecial",
-      "name": "func_02011cfc"
+      "name": "Sound_ResetRange"
     },
     "arm9:0x02011d08": {
       "author": "ruspecial",
-      "name": "func_02011d08"
+      "name": "Sound_SetRangeKingDonketu"
     },
     "arm9:0x02011d14": {
       "author": "ruspecial",
-      "name": "_Z13func_02011d14v"
+      "name": "_Z17Sound_SetRangeTrsv"
     },
     "arm9:0x02011d20": {
       "author": "ruspecial",
-      "name": "_Z13func_02011d20v"
+      "name": "_Z22Sound_SetRangeKuriKingv"
     },
     "arm9:0x02011d2c": {
       "author": "ruspecial",
-      "name": "func_02011d2c"
+      "name": "Sound_SetRangeIwante"
     },
     "arm9:0x02011d38": {
       "author": "ruspecial",
-      "name": "_Z13func_02011d38v"
+      "name": "_Z17Sound_SetRangeBtnv"
     },
     "arm9:0x02011d44": {
       "author": "ruspecial",
-      "name": "func_02011d44"
+      "name": "Sound_SetRangeBombking"
     },
     "arm9:0x02011d50": {
       "author": "ruspecial",
-      "name": "func_02011d50"
+      "name": "Sound_SetRangeKpa"
     },
     "arm9:0x02011d5c": {
       "author": "tangosdev",
-      "name": "func_02011d5c"
+      "name": "Sound_ChangeOutputEffect"
     },
     "arm9:0x02011db4": {
       "author": "ruspecial",
-      "name": "func_02011db4"
+      "name": "Sound_EndSleep"
     },
     "arm9:0x02011dc0": {
       "author": "ruspecial",
-      "name": "func_02011dc0"
+      "name": "Sound_BeginSleep"
     },
     "arm9:0x02011dcc": {
       "author": "andrewboudreau",
-      "name": "_Z13func_02011dccP12NNSSndHandlei"
+      "name": "_Z14Sound_StartSeqP12NNSSndHandlei"
     },
     "arm9:0x02011e28": {
       "author": "tangosdev",
@@ -1419,11 +1419,11 @@
     },
     "arm9:0x02011e94": {
       "author": "tangosdev",
-      "name": "_Z13func_02011e94Pi"
+      "name": "_Z24Sound_AllocRemainingHeapPi"
     },
     "arm9:0x02011ee4": {
       "author": "tangosdev",
-      "name": "_Z13func_02011ee4Pv"
+      "name": "_Z24Sound_LoadPlayerBgmGroupPv"
     },
     "arm9:0x02011f30": {
       "author": "tangosdev",
@@ -1431,7 +1431,7 @@
     },
     "arm9:0x02011f7c": {
       "author": "tangosdev",
-      "name": "_Z13func_02011f7cPv"
+      "name": "_Z26Sound_LoadPlayerVoiceGroupPv"
     },
     "arm9:0x02011fe8": {
       "author": "tangosdev",
@@ -1447,7 +1447,7 @@
     },
     "arm9:0x02012120": {
       "author": "tangosdev",
-      "name": "_Z13func_02012120jjjPK7Vector3s"
+      "name": "_Z23Sound_PlayLongCharVoicejjjPK7Vector3s"
     },
     "arm9:0x02012154": {
       "author": "ruspecial",
@@ -1455,19 +1455,19 @@
     },
     "arm9:0x02012174": {
       "author": "ruspecial",
-      "name": "_Z13func_02012174jj"
+      "name": "_Z21Sound_PlayCharVoice2Djj"
     },
     "arm9:0x02012194": {
       "author": "tangosdev",
-      "name": "func_02012194"
+      "name": "Sound_PlayLongWithPitch"
     },
     "arm9:0x0201226c": {
       "author": "tangosdev",
-      "name": "func_0201226c"
+      "name": "Sound_PlayLongAtSpeed"
     },
     "arm9:0x02012310": {
       "author": "ruspecial",
-      "name": "func_02012310"
+      "name": "Sound_PlayBank2IfNotActive"
     },
     "arm9:0x02012328": {
       "author": "tangosdev",
@@ -1475,11 +1475,11 @@
     },
     "arm9:0x020123c8": {
       "author": "tangosdev",
-      "name": "_Z13func_020123c8P12NNSSndHandleiiPK7Vector3"
+      "name": "_Z23SetVolumeAndPanForSoundP12NNSSndHandleiiPK7Vector3"
     },
     "arm9:0x02012468": {
       "author": "ruspecial",
-      "name": "_Z13func_02012468iiiiiiis"
+      "name": "_Z31Sound_PlayIfNotActiveWithParamsiiiiiiis"
     },
     "arm9:0x020124c4": {
       "author": "tangosdev",
@@ -1487,7 +1487,7 @@
     },
     "arm9:0x0201251c": {
       "author": "tangosdev",
-      "name": "func_0201251c"
+      "name": "Sound_PlayAtSpeed"
     },
     "arm9:0x02012590": {
       "author": "tangosdev",
@@ -1511,15 +1511,15 @@
     },
     "arm9:0x020126ac": {
       "author": "tangosdev",
-      "name": "_Z13func_020126aciiiii"
+      "name": "_Z25Sound_PlayBank2WithParamsiiiii"
     },
     "arm9:0x020126e8": {
       "author": "tangosdev",
-      "name": "_Z13func_020126e8i"
+      "name": "_Z18Sound_ScreenXToPani"
     },
     "arm9:0x02012718": {
       "author": "tangosdev",
-      "name": "func_02012718"
+      "name": "Sound_PlayBank2AtScreenX"
     },
     "arm9:0x02012754": {
       "author": "ruspecial",
@@ -1539,11 +1539,11 @@
     },
     "arm9:0x020127a4": {
       "author": "tangosdev",
-      "name": "_Z13func_020127a4iiii"
+      "name": "_Z19Sound_Play2DWithPaniiii"
     },
     "arm9:0x020127ec": {
       "author": "tangosdev",
-      "name": "_Z13func_020127eciiiiii"
+      "name": "_Z22Sound_Play2DWithParamsiiiiii"
     },
     "arm9:0x02012840": {
       "author": "ruspecial",
@@ -1551,7 +1551,7 @@
     },
     "arm9:0x02012860": {
       "author": "tangosdev",
-      "name": "_Z13func_02012860P12NNSSndHandleiiii"
+      "name": "_Z20Sound_SetTrackParamsP12NNSSndHandleiiii"
     },
     "arm9:0x020128c4": {
       "author": "tangosdev",
@@ -1587,23 +1587,23 @@
     },
     "arm9:0x02012d64": {
       "author": "tangosdev",
-      "name": "_Z13func_02012d64v"
+      "name": "_Z23Sound_UpdateMusicVolumev"
     },
     "arm9:0x02012dbc": {
       "author": "ruspecial",
-      "name": "_Z13func_02012dbci"
+      "name": "_Z25Sound_StopMinigameEffectsi"
     },
     "arm9:0x02012dd0": {
       "author": "tangosdev",
-      "name": "_Z13func_02012dd0Pv"
+      "name": "_Z33Sound_StopMinigameMusicAndEffectsPv"
     },
     "arm9:0x02012e1c": {
       "author": "tangosdev",
-      "name": "_Z13func_02012e1cv"
+      "name": "_Z24Sound_RestoreMusicVolumev"
     },
     "arm9:0x02012e78": {
       "author": "tangosdev",
-      "name": "func_02012e78"
+      "name": "Sound_LowerMusicVolume"
     },
     "arm9:0x02012ee4": {
       "author": "tangosdev",
@@ -1619,7 +1619,7 @@
     },
     "arm9:0x02013078": {
       "author": "ruspecial",
-      "name": "_Z13func_02013078v"
+      "name": "_Z26Sound_UpdateMusicTrackModev"
     },
     "arm9:0x0201320c": {
       "author": "tangosdev",
@@ -1631,7 +1631,7 @@
     },
     "arm9:0x020133bc": {
       "author": "tangosdev",
-      "name": "_Z13func_020133bcv"
+      "name": "_Z10Sound_Initv"
     },
     "arm9:0x020134c8": {
       "author": "ruspecial",
@@ -1639,11 +1639,11 @@
     },
     "arm9:0x020134d8": {
       "author": "tangosdev",
-      "name": "_Z13func_020134d8PvP7SndHeap"
+      "name": "_Z15Sound_LoadGroupPvP7SndHeap"
     },
     "arm9:0x02013524": {
       "author": "ruspecial",
-      "name": "_Z13func_02013524P12NNSSndHandleii"
+      "name": "_Z16Sound_MoveVolumeP12NNSSndHandleii"
     },
     "arm9:0x02013548": {
       "author": "tangosdev",
@@ -7651,19 +7651,19 @@
     },
     "arm9:0x02048528": {
       "author": "tangosdev",
-      "name": "func_02048528"
+      "name": "SetTeresaVolumeAndPan"
     },
     "arm9:0x020485f0": {
       "author": "andrewboudreau",
-      "name": "func_020485f0"
+      "name": "SetBirdAndFallVolumeAndPan"
     },
     "arm9:0x02048720": {
       "author": "tangosdev",
-      "name": "func_02048720"
+      "name": "AllocSoundSlot"
     },
     "arm9:0x02048908": {
       "author": "andrewboudreau",
-      "name": "func_02048908"
+      "name": "SetSlotVolumeAndPan"
     },
     "arm9:0x02048a18": {
       "author": "tangosdev",
@@ -7671,67 +7671,67 @@
     },
     "arm9:0x02048a1c": {
       "author": "tangosdev",
-      "name": "func_02048a1c"
+      "name": "IsSoundInRange"
     },
     "arm9:0x02048af4": {
       "author": "tangosdev",
-      "name": "func_02048af4"
+      "name": "SetVolumePitchAndPanFromPosAndSpeed"
     },
     "arm9:0x02048c30": {
       "author": "tangosdev",
-      "name": "func_02048c30"
+      "name": "SetVolumeAndPanFromPosAndSpeed"
     },
     "arm9:0x02048d80": {
       "author": "tangosdev",
-      "name": "func_02048d80"
+      "name": "SetVolumeAndPanFromPos"
     },
     "arm9:0x02048e54": {
       "author": "ruspecial",
-      "name": "func_02048e54"
+      "name": "SetSceneVoiceCountNormal"
     },
     "arm9:0x02048e74": {
       "author": "ruspecial",
-      "name": "func_02048e74"
+      "name": "SetSceneVoiceCountHeadphone"
     },
     "arm9:0x02048e94": {
       "author": "ruspecial",
-      "name": "func_02048e94"
+      "name": "SetSceneVoiceCountSurround"
     },
     "arm9:0x02048eb4": {
       "author": "ruspecial",
-      "name": "_ZN5Sound13Func_02048eb4Ev"
+      "name": "_ZN5Sound20SetSoundRangeDefaultEv"
     },
     "arm9:0x02048ec4": {
       "author": "ruspecial",
-      "name": "_ZN5Sound13Func_02048ec4Ev"
+      "name": "_ZN5Sound24SetSoundRangeKingDonketuEv"
     },
     "arm9:0x02048ed4": {
       "author": "ruspecial",
-      "name": "func_02048ed4"
+      "name": "SetSoundRangeTrs"
     },
     "arm9:0x02048ee4": {
       "author": "ruspecial",
-      "name": "_ZN5Sound13Func_02048ee4Ev"
+      "name": "_ZN5Sound21SetSoundRangeKuriKingEv"
     },
     "arm9:0x02048ef4": {
       "author": "ruspecial",
-      "name": "func_02048ef4"
+      "name": "SetSoundRangeIwante"
     },
     "arm9:0x02048f04": {
       "author": "ruspecial",
-      "name": "func_02048f04"
+      "name": "SetSoundRangeBtn"
     },
     "arm9:0x02048f14": {
       "author": "ruspecial",
-      "name": "func_02048f14"
+      "name": "SetSoundRangeBombking"
     },
     "arm9:0x02048f24": {
       "author": "ruspecial",
-      "name": "func_02048f24"
+      "name": "SetSoundRangeKpa"
     },
     "arm9:0x02048f34": {
       "author": "tangosdev",
-      "name": "func_02048f34"
+      "name": "InitSoundSlots"
     },
     "arm9:0x02048fd4": {
       "author": "ruspecial",
@@ -7739,43 +7739,43 @@
     },
     "arm9:0x02049018": {
       "author": "tangosdev",
-      "name": "func_02049018"
+      "name": "GetSoundDistance"
     },
     "arm9:0x020490b0": {
       "author": "tangosdev",
-      "name": "_Z13func_020490b0P12NNSSndHandle"
+      "name": "_Z23UpdateMusicTrackVolumesP12NNSSndHandle"
     },
     "arm9:0x0204921c": {
       "author": "ruspecial",
-      "name": "func_0204921c"
+      "name": "SetMusicTrackMode"
     },
     "arm9:0x020494cc": {
       "author": "ruspecial",
-      "name": "func_020494cc"
+      "name": "FadeMusicToTrackMode"
     },
     "arm9:0x02049764": {
       "author": "tangosdev",
-      "name": "func_02049764"
+      "name": "ResetMusicTrackVolumes"
     },
     "arm9:0x020497a0": {
       "author": "tangosdev",
-      "name": "func_020497a0"
+      "name": "HeadphoneProc"
     },
     "arm9:0x020499bc": {
       "author": "ruspecial",
-      "name": "func_020499bc"
+      "name": "SurroundProc"
     },
     "arm9:0x02049ba8": {
       "author": "tangosdev",
-      "name": "func_02049ba8"
+      "name": "EffectCallback"
     },
     "arm9:0x02049c48": {
       "author": "tangosdev",
-      "name": "_Z13func_02049c48i"
+      "name": "NNS_SndCaptureChangeOutputEffect"
     },
     "arm9:0x02049cd8": {
       "author": "tangosdev",
-      "name": "func_02049cd8"
+      "name": "NNS_SndCaptureStartOutputEffect"
     },
     "arm9:0x02049d60": {
       "author": "tangosdev",
@@ -8619,19 +8619,19 @@
     },
     "arm9:0x02051a28": {
       "author": "tangosdev",
-      "name": "func_02051a28"
+      "name": "AllocClearedPlayerHeap"
     },
     "arm9:0x02051a48": {
       "author": "tangosdev",
-      "name": "func_02051a48"
+      "name": "PlayerWaveArcDisposeCallback"
     },
     "arm9:0x02051a68": {
       "author": "tangosdev",
-      "name": "func_02051a68"
+      "name": "PlayerBankDisposeCallback"
     },
     "arm9:0x02051a88": {
       "author": "ruspecial",
-      "name": "func_02051a88"
+      "name": "PlayerSeqDisposeCallback"
     },
     "arm9:0x02051a98": {
       "author": "andrewboudreau",
@@ -8675,11 +8675,11 @@
     },
     "arm9:0x02052234": {
       "author": "tangosdev",
-      "name": "func_02052234"
+      "name": "SndArcStrmEndSleep"
     },
     "arm9:0x0205227c": {
       "author": "tangosdev",
-      "name": "func_0205227c"
+      "name": "SndArcStrmBeginSleep"
     },
     "arm9:0x020522c4": {
       "author": "andrewboudreau",

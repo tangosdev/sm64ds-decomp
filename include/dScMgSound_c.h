@@ -84,7 +84,7 @@ struct dScMgSound_c : dScMgSingle3DBase_c {
     dMgSoundSprite_c mSpriteA;       /* 0x55e8 frame limit 2 */
     dMgSoundSprite_c mSpriteB;       /* 0x55f8 frame limit 3 */
     s32 mState;                      /* 0x5608 */
-    u32 mBank;                       /* 0x560c passed to func_02012174 */
+    u32 mBank;                       /* 0x560c passed to Sound_PlayCharVoice2D */
     u16 mQueue[2];                   /* 0x5610 (slot << 8) | (note + 1) */
     u16 mQueueTimer;                 /* 0x5614 */
     u16 mResultTimer;                /* 0x5616 */

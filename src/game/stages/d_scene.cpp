@@ -67,8 +67,8 @@ extern int func_0203d9b4(void);
 
 extern dFdBrightness_c *data_0209d4ac;
 }
-extern void func_02011b7c(void);
-extern void func_02011974(void *object);
+extern void Sound_ResetMusicState(void);
+extern void SndRegTable_StopAll(void *object);
 
 /* The scene's two global faders: the colour fade every scene change runs
    (SetAndStopColorFader, StartSceneFade) and the plain brightness fade
@@ -232,7 +232,7 @@ bool dScene_c::ResetFadersAndSound()
         return 0;
     SetFaders(&gSceneColorFader);
     gSoftResetFader = 0;
-    func_02011b7c();
+    Sound_ResetMusicState();
     return 1;
 }
 
@@ -253,7 +253,7 @@ int dScene_c::BeforeCleanupResources()
 {
     if (!fBase_c::BeforeCleanupResources())
         return 0;
-    func_02011974(&data_0209b53c);
+    SndRegTable_StopAll(&data_0209b53c);
     return 1;
 }
 

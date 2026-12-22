@@ -364,7 +364,7 @@ OamAttr data_ov006_02139b34[30] = {
 extern "C" {
 extern void RenderOamBothScreens(void *a, int b, int c, int d, int e, Matrix2x2 *f);
 extern OamAttr *sSnowballBitSprites[];
-extern void func_02012718(int a, int b);
+extern void Sound_PlayBank2AtScreenX(int a, int b);
 extern union Matrix4x3 gScratchMtx;
 extern const unsigned char data_ov006_0212f3ac[4] = {1, 2, 0, 0};
 extern const unsigned char data_ov006_0212f3b0[4] = {1, 2, 0, 0};
@@ -869,15 +869,15 @@ void dScMgSnowball_c::UpdateSnowball() {
                 sys->callbackScale = (s16)((mBallSize - 0x4000) * 45 / 10 / 60 + 0x1800);
             }
             if (mState == 1) {
-                func_02012718(0x169, hit.x);
+                Sound_PlayBank2AtScreenX(0x169, hit.x);
                 if (mSoundPending == 1) {
-                    func_02012718(0x16a, mHitSound.x);
+                    Sound_PlayBank2AtScreenX(0x16a, mHitSound.x);
                     mSoundPending = 0;
                 }
             }
         }
     } else if (fastWallHit == 1 && mState == 1) {
-        func_02012718(0x168, hit.x);
+        Sound_PlayBank2AtScreenX(0x168, hit.x);
     }
 
     k = 0;
@@ -1800,11 +1800,11 @@ s32 dScMgSnowball_c::Behavior() {
         if (gate != 0) {
             mSoundPos = mPos;
             if (mBallSize < 0x10000)
-                func_02012718(0x165, mPos.x);
+                Sound_PlayBank2AtScreenX(0x165, mPos.x);
             else if (mBallSize < 0x20000)
-                func_02012718(0x166, mPos.x);
+                Sound_PlayBank2AtScreenX(0x166, mPos.x);
             else
-                func_02012718(0x167, mPos.x);
+                Sound_PlayBank2AtScreenX(0x167, mPos.x);
         }
 
         mScroll.y = mPos.y - 0x190000;
@@ -1942,7 +1942,7 @@ s32 dScMgSnowball_c::Behavior() {
                         p->callbackParam = 0x4b17;
                         p->callbackScale = 0x3999;
                     }
-                    func_02012718(0x16b, mPos.x);
+                    Sound_PlayBank2AtScreenX(0x16b, mPos.x);
                     mCrashTimer += 1;
                 }
             }

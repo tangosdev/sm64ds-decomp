@@ -16,7 +16,7 @@
 #include "nitro/hw/mmap_global.h"
 #include "nitro/mi/memory.h"
 
-extern "C" void func_02011d5c(int mode);
+extern "C" void Sound_ChangeOutputEffect(int mode);
 extern "C" void func_0203bd24(void);
 extern "C" void func_0200f468(void);
 extern "C" void func_0200f46c(void);
@@ -71,13 +71,13 @@ extern "C" void SetSoundMode(int mode) {
     data_0209d4b4.byte = mode;
     switch (mode) {
     case 0:
-        func_02011d5c(1);
+        Sound_ChangeOutputEffect(1);
         break;
     case 1:
-        func_02011d5c(2);
+        Sound_ChangeOutputEffect(2);
         break;
     default:
-        func_02011d5c(0);
+        Sound_ChangeOutputEffect(0);
         break;
     }
 }

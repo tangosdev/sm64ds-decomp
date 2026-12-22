@@ -131,7 +131,7 @@ extern int Mg_CheckBannerButton(int arg);
 extern void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6);
 extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
 }
-extern void func_02012dd0(void *c);
+extern void Sound_StopMinigameMusicAndEffects(void *c);
 extern void Mg_SetNextBanner(int);
 
 extern void (dMgState_c::*__ptmf_null)(); /* the null member pointer */
@@ -386,7 +386,7 @@ void dMgState_c ::RetryPrompt_Update() {
         dScene_c::SetFaders(&gSceneWipe);
         gSceneWipe.SetType(2);
         dScene_c::StartSceneFade(5, 0, 0);
-        func_02012dd0((void *)0x3c);
+        Sound_StopMinigameMusicAndEffects((void *)0x3c);
         return;
     }
     if (mTimer != 0)
@@ -508,7 +508,7 @@ void dMgState_c::UpdateGameOverToMenu() {
     dScene_c::SetFaders(&gSceneWipe);
     gSceneWipe.SetType(2);
     dScene_c::StartSceneFade(5, 0, 0);
-    func_02012dd0((void *)0x3c);
+    Sound_StopMinigameMusicAndEffects((void *)0x3c);
 }
 
 void dMgState_c::LoseResume_Enter() {
@@ -640,7 +640,7 @@ void dMgState_c ::RetryPromptB_Update() {
         dScene_c::SetFaders(&gSceneWipe);
         gSceneWipe.SetType(2);
         dScene_c::StartSceneFade(5, 0, 0);
-        func_02012dd0((void *)0x3c);
+        Sound_StopMinigameMusicAndEffects((void *)0x3c);
         return;
     }
     if (mTimer != 0)
@@ -705,7 +705,7 @@ void dMgState_c::UpdateRetryPrompt() {
         dScene_c::SetFaders(&gSceneWipe);
         gSceneWipe.SetType(2);
         dScene_c::StartSceneFade(5, 0, 0);
-        func_02012dd0((void *)0x3c);
+        Sound_StopMinigameMusicAndEffects((void *)0x3c);
         return;
     }
     Mg_ShowBanner(0, sMgPlayAgainX, sMgPlayAgainY, -1, -1, 0xd);

@@ -113,7 +113,7 @@ namespace Sound {
 void StopLoadedMusic_Layer3();
 void LoadAndSetMusic_Layer3(unsigned int musicId);
 }
-extern "C" void func_02011cfc();
+extern "C" void Sound_ResetRange();
 namespace Sound {
 void ChangeMusicVolume(u32 a, int f);
 }
@@ -486,7 +486,7 @@ void daKuriKing_c::UpdateDefeat() {
         cam->mFlags &= ~8;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_ResetRange();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
         this->mNoShadow = 1;
         this->mTimer = 15;
@@ -721,13 +721,13 @@ void daKuriKing_c::EnterWalk() {
     UpdateMaxWalkSpeed();
 }
 
-void func_02011d20(void);
+void Sound_SetRangeKuriKing(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
     if (this->mTalkPlayer->GetTalkState() != -1)
         return;
     gCamera->mFlags &= ~8;
     Sound::LoadAndSetMusic_Layer3(0x2d);
-    func_02011d20();
+    Sound_SetRangeKuriKing();
     Message::EndTalk();
     ChangeState(2);
 }
