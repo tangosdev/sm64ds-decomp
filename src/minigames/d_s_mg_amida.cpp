@@ -310,7 +310,7 @@ void dScMgAmida_c::ShuffleGoals(int count) {
         count = 1;
         do {
             for (i = 0; i < 4; i++) {
-                t = RandomIntInternal(&data_0209d4b8.value);
+                t = RandomIntInternal(&gMinigameRng.value);
                 u = mLaneResult[i];
                 j = (((t >> 16) & 0x7fff) * 4) >> 15;
                 mLaneResult[i] = mLaneResult[j];
@@ -331,7 +331,7 @@ void dScMgAmida_c::ShuffleGoals(int count) {
         for (; count < 4; count++)
             mLaneResult[count] = 0;
         for (i = 0; i < 4; i++) {
-            t = RandomIntInternal(&data_0209d4b8.value);
+            t = RandomIntInternal(&gMinigameRng.value);
             u = mLaneResult[i];
             j = (((t >> 16) & 0x7fff) * 4) >> 15;
             mLaneResult[i] = mLaneResult[j];
@@ -1335,7 +1335,7 @@ void dScMgAmida_c::InitWalkers() {
         }
         do {
             for (k = 0; k < 4; k++) {
-                rand = (u32)RandomIntInternal(&data_0209d4b8.value) >> 16;
+                rand = (u32)RandomIntInternal(&gMinigameRng.value) >> 16;
                 pick = ((rand & 0x7fff) * 4) >> 15;
                 lane = this->mLanePerm[k];
                 this->mLanePerm[k] = this->mLanePerm[pick];
@@ -1410,7 +1410,7 @@ void dScMgAmida_c::InitWalkers() {
                 this->mLanePerm[i] = i;
             }
             for (k = 0; k < 4; k++) {
-                rand = (u32)RandomIntInternal(&data_0209d4b8.value) >> 16;
+                rand = (u32)RandomIntInternal(&gMinigameRng.value) >> 16;
                 pick = ((rand & 0x7fff) * 4) >> 15;
                 lane = this->mLanePerm[k];
                 this->mLanePerm[k] = this->mLanePerm[pick];
@@ -1999,8 +1999,8 @@ s32 dScMgAmida_c::Behavior() {
                 slot = 0;
                 do {
                     if (mPieces[slot].active != 1) {
-                        randA = RandomIntInternal(&data_0209d4b8.value);
-                        randB = RandomIntInternal(&data_0209d4b8.value);
+                        randA = RandomIntInternal(&gMinigameRng.value);
+                        randB = RandomIntInternal(&gMinigameRng.value);
                         randBits15 = (randB >> 16) & 0x7fff;
                         randAngle15 = (randA >> 16) & 0x7fff;
                         cosB = FX_CosIdx((int)((randBits15 << 15) >> 16) >> 4);

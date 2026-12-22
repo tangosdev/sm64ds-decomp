@@ -3378,7 +3378,7 @@ extern "C" {
 ModelFile gPeachLetterUSModelFile(0x49b);
 ModelFile gPeachHighModelFile(0x3ef);
 ModelFile gPeachLowModelFile(0x3f3);
-AnimFile data_ov002_02110bf8(0x3f4);
+AnimFile gOV002PeachOpWaitAnimationFile(0x3f4);
 AnimFile gPeachEdEnterWaitAnimationFile(0x3d6);
 AnimFile gPeachEdLandingAnimationFile(0x3da);
 AnimFile gPeachEdWaitAnimationFile(0x3ea);
@@ -3417,7 +3417,7 @@ SharedFilePtr *data_ov002_0210b600[1] = {&gPeachOpWinkTextureSequenceFile};
 SharedFilePtr *data_ov002_0210b604[1] = {&gBirdFlyAnimationFile};
 SharedFilePtr *data_ov002_0210b608[1] = {&gCJugemWaitCTextureSequenceFile};
 SharedFilePtr *data_ov002_0210b60c[1] = {&gCJugemWaitAnimationFile};
-SharedFilePtr *data_ov002_0210b610[1] = {&data_ov002_02110bf8};
+SharedFilePtr *data_ov002_0210b610[1] = {&gOV002PeachOpWaitAnimationFile};
 /* The last cue time func_ov002_020f6c60 played sound 0x6a for. */
 int data_ov002_0210b614 = -1;
 OamAttr data_ov002_0210b630[1] = {{0x20f0, 0x81f0, 0x0108, 0xffff}};

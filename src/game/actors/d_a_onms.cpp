@@ -94,7 +94,7 @@ struct daOnms_cStateEntry { daOnms_cState state; };
 /* BMD (dExtSimpleModel_c::LoadFile) and KCL (dBgW_Kc::LoadFile). Cleanup releases both. */
 extern ModelFile gOnimasuModelFile;
 extern ClsnFile gOnimasuCollisionFile;
-extern daOnms_cStateEntry data_ov092_02132568[9];
+extern daOnms_cStateEntry sOnmsStateTable[9];
 
 /* Sound::Play(3, id, pos). The overlay calls this wrapper, not Sound::Play. */
 void func_02012694(unsigned int id, const Vector3 *v);
@@ -524,7 +524,7 @@ int daOnms_c::Behavior()
     mRollDone = 0;
 
     s32 oldState = mMoveDir;
-    (this->*data_ov092_02132568[oldState].state)();
+    (this->*sOnmsStateTable[oldState].state)();
     mStateTimer++;
     if (oldState != mMoveDir)
         mStateTimer = 0;
@@ -619,7 +619,7 @@ daOnms_c *daOnms_c_classInit() {
  * its descriptor needs the cast; the emitted pair is still {addr, 0}. */
 ModelFile gOnimasuModelFile(ASSET_ONIMASU_BMD);
 ClsnFile gOnimasuCollisionFile(ASSET_ONIMASU_KCL);
-daOnms_cStateEntry data_ov092_02132568[9] = {
+daOnms_cStateEntry sOnmsStateTable[9] = {
     &daOnms_c::StateLand,     &daOnms_c::StateWait,
     &daOnms_c::StateRollPosZ, &daOnms_c::StateRollNegZ,
     &daOnms_c::StateRollNegX, &daOnms_c::StateRollPosX,

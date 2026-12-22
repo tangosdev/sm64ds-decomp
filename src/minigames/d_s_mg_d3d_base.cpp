@@ -317,7 +317,8 @@ int dScMgD3DBase_c::OnGraphCallback2()
 {
     if (dScMgBase_c::OnGraphCallback2() == 0) return 0;
     if (mMenuOpen == 0) {
-        if (data_0209d464 == 0) return 0;
+        if (gSwapBuffersRequested == 0)
+            return 0;
         if (mDrawSubScreen == 0)
             mDrawSubScreen = 1;
         else

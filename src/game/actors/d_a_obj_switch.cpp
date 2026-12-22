@@ -34,7 +34,7 @@ namespace Event { int ClearBit(unsigned int bit); void SetBit(unsigned int bit);
 extern "C" {
 extern u32 gNextActorUpdateMask;
 extern signed char gCurrentSublevel;
-extern ModelFile data_ov002_0211092c;
+extern ModelFile gStarBoxModelFile;
 extern daObjSwitch_c::Resources data_ov002_021098e8[];
 extern daObjSwitch_c::StateEntry sObjSwitchStateTable[];
 extern ModelFile gObjBoxSwitchModelFile;
@@ -129,7 +129,7 @@ int daObjSwitch_c::InitResources()
             mStarID = 0;
         mTimeLimit = (param1 >> 8) & 0xff;
         LoadSilverStarAndNumber();
-        dExtSimpleModel_c::LoadFile(data_ov002_0211092c);
+        dExtSimpleModel_c::LoadFile(gStarBoxModelFile);
         mResourceIdx = 1;
     } else {
         mSwitchType = param1 & 3;
@@ -251,7 +251,7 @@ int daObjSwitch_c::CleanupResources()
     data_ov002_021098e8[mResourceIdx].collision->Release();
     if (IsStarSwitch(this)) {
         UnloadSilverStarAndNumber();
-        data_ov002_0211092c.Release();
+        gStarBoxModelFile.Release();
     }
     return 1;
 }

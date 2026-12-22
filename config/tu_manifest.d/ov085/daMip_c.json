@@ -445,56 +445,56 @@
       "evidence": "compiler-generated destructor-registration node for the (0x30000, -0xa000, 0x32000) carry-offset vector"
     },
     {
-      "symbol": "data_ov085_0213066c",
+      "symbol": "sMipStartleState",
       "address": "0x0213066c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x02130084/0x02130094; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_0213067c",
+      "symbol": "sMipFleeState",
       "address": "0x0213067c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021300b4/0x0213003c; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_0213068c",
+      "symbol": "sMipSaveTalkState",
       "address": "0x0213068c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021300ac/0x021300a4; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_0213069c",
+      "symbol": "sMipRestState",
       "address": "0x0213069c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x0213005c/0x02130064; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306ac",
+      "symbol": "sMipCaughtState",
       "address": "0x021306ac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x0213007c/0x0213008c; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306bc",
+      "symbol": "sMipReleasedState",
       "address": "0x021306bc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x02130054/0x0213009c; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306cc",
+      "symbol": "sMipIdleState",
       "address": "0x021306cc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x02130074/0x02130044; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306dc",
+      "symbol": "sMipTalkState",
       "address": "0x021306dc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1101,7 +1101,7 @@
       "source": "0x0212f958",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306cc",
+      "symbol": "sMipIdleState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306cc"
@@ -1131,7 +1131,7 @@
       "source": "0x0212f964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213066c",
+      "symbol": "sMipStartleState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213066c"
@@ -1161,7 +1161,7 @@
       "source": "0x0212f970",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213067c",
+      "symbol": "sMipFleeState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213067c"
@@ -1191,7 +1191,7 @@
       "source": "0x0212f97c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213069c",
+      "symbol": "sMipRestState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213069c"
@@ -1221,7 +1221,7 @@
       "source": "0x0212f988",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306ac",
+      "symbol": "sMipCaughtState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306ac"
@@ -1251,7 +1251,7 @@
       "source": "0x0212f994",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306bc",
+      "symbol": "sMipReleasedState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306bc"
@@ -1281,7 +1281,7 @@
       "source": "0x0212f9a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306dc",
+      "symbol": "sMipTalkState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306dc"
@@ -1311,7 +1311,7 @@
       "source": "0x0212f9ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213068c",
+      "symbol": "sMipSaveTalkState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213068c"
@@ -1753,7 +1753,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2f8' differs between the legacy file that used to hold _ZN7daMip_c6RenderEv and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_02092120' differs between the legacy file that used to hold _ZN7daMip_c6RenderEv and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMipWaitAnimationFile' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021306dc' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sMipTalkState' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7Message11PrepareTalkEv' differs between the legacy file that used to hold func_ov085_0212ae08 and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02013890' differs between the legacy file that used to hold func_ov085_0212ae08 and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",

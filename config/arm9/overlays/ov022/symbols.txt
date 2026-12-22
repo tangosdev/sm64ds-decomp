@@ -294,4 +294,4 @@ gFlLogModelFile kind:bss addr:0x02114668
 gFlLogCollisionFile kind:bss addr:0x02114670
 @415 kind:bss addr:0x02114678
 @416 kind:bss addr:0x02114684
-data_ov022_02114690 kind:bss addr:0x02114690
+sVolcanoCannonFlyState kind:bss addr:0x02114690

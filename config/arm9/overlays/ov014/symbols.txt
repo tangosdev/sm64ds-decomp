@@ -203,10 +203,10 @@ gBAnaShutterCollisionFile kind:bss addr:0x02114940
 gBAnaShutterModelFile kind:bss addr:0x02114948
 @636 kind:bss addr:0x02114950
 @633 kind:bss addr:0x0211495c
-data_ov014_02114968 kind:bss addr:0x02114968
-data_ov014_02114970 kind:bss addr:0x02114970
-data_ov014_02114978 kind:bss addr:0x02114978
-data_ov014_02114980 kind:bss addr:0x02114980
+gWanwanModelFile kind:bss addr:0x02114968
+gWanwanAttackAnimationFile kind:bss addr:0x02114970
+gChainModelFile kind:bss addr:0x02114978
+gWanwanWaitAnimationFile kind:bss addr:0x02114980
 @1165 kind:bss addr:0x02114988
 @1166 kind:bss addr:0x02114994
 @1167 kind:bss addr:0x021149a0

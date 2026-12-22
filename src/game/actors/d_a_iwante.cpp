@@ -280,25 +280,25 @@ extern int data_ov066_0211ad18[];
  *   b01c     pattern 8              021175bc  021171b0
  *   b04c     pattern 9              02117190  02116db0
  * (the address column is the low 16 bits of data_ov066_0211xxxx) */
-extern EyerokState data_ov066_0211afcc;
-extern EyerokState data_ov066_0211afdc;
-extern EyerokState data_ov066_0211afec;
-extern EyerokState data_ov066_0211affc;
-extern EyerokState data_ov066_0211b00c;
-extern EyerokState data_ov066_0211b01c;
-extern EyerokState data_ov066_0211b02c;
-extern EyerokState data_ov066_0211b03c;
-extern EyerokState data_ov066_0211b04c;
-extern EyerokState data_ov066_0211b05c;
-extern EyerokState data_ov066_0211b06c;
-extern EyerokState data_ov066_0211b07c;
-extern EyerokState data_ov066_0211b08c;
-extern EyerokState data_ov066_0211b09c;
-extern EyerokState data_ov066_0211b0ac;
-extern EyerokState data_ov066_0211b0bc;
-extern EyerokState data_ov066_0211b0cc;
-extern EyerokState data_ov066_0211b0dc;
-extern EyerokState data_ov066_0211b0ec;
+extern EyerokState sIwanteBodyPattern5State;
+extern EyerokState sIwanteBodyPattern6State;
+extern EyerokState sIwanteHandPattern7State;
+extern EyerokState sIwanteBodyPattern7State;
+extern EyerokState sIwanteBodyPattern8State;
+extern EyerokState sIwanteHandPattern8State;
+extern EyerokState sIwanteBodyPattern9State;
+extern EyerokState sIwanteBodyPatternRunningState;
+extern EyerokState sIwanteHandPattern9State;
+extern EyerokState sIwanteHandRiseState;
+extern EyerokState sIwanteHandWaitingState;
+extern EyerokState sIwanteHandDefeatState;
+extern EyerokState sIwanteHandPattern4State;
+extern EyerokState sIwanteBodyDormantState;
+extern EyerokState sIwanteBodyTalkState;
+extern EyerokState sIwanteHandPattern5State;
+extern EyerokState sIwanteBodyDecisionState;
+extern EyerokState sIwanteBodyPattern4State;
+extern EyerokState sIwanteHandPattern6State;
 
 /* ---- ov025 .data: CLPS blocks. ov025 is the overlay resident below ov066
  *      at these addresses (tools/overlay_residency.py rules out every other
@@ -372,7 +372,7 @@ daIwante_c::~daIwante_c() {}
  * this hand's bit is XORed into data_ov066_0211abe0 (the mask of hands still
  * alive), the shared completion count data_ov066_0211ae08 goes up by one,
  * data_ov066_0211abe4 is set to -3, SE_HAND_DEFEATED plays and the hand enters
- * the defeat state (data_ov066_0211b07c). Callers read the return value to tell
+ * the defeat state (sIwanteHandDefeatState). Callers read the return value to tell
  * these apart. */
 int daIwante_c::CheckAttacked() {
     daPly_c *actor;
@@ -443,7 +443,7 @@ int daIwante_c::CheckAttacked() {
                 data_ov066_0211abe4 = -3;
             }
             func_02012694(SE_HAND_DEFEATED, &mCamSpacePos);
-            SetState(&data_ov066_0211b07c);
+            SetState(&sIwanteHandDefeatState);
             return 2;
         }
     }
@@ -614,7 +614,7 @@ int daIwante_c::WaitForHandsReady() {
 
 /* Phase check, called by hand states. Returns 0 while the hand is airborne
  * (mVertAccel != 0). If the phase is PHASE_REST and the hand is not already in
- * its waiting state (data_ov066_0211b06c) it is moved into it and 3 is
+ * its waiting state (sIwanteHandWaitingState) it is moved into it and 3 is
  * returned. From the waiting state, once the phase is a pattern number, the hand
  * enters that pattern's state (4: b08c, 5: b0bc, 6: b0ec, 7: afec, 8: b01c,
  * 9: b04c) and the phase is returned. Otherwise 0. */
@@ -623,35 +623,34 @@ int daIwante_c::FollowPhase() {
     if (mVertAccel != 0) return 0;
     m = data_ov066_0211ae04;
     if (m == PHASE_REST) {
-        if (mState != &data_ov066_0211b06c) {
-            SetState(&data_ov066_0211b06c);
+        if (mState != &sIwanteHandWaitingState) {
+            SetState(&sIwanteHandWaitingState);
             return 3;
         }
     }
-    if ((unsigned char)(m + 0xfc) <= 5
-        && mState == &data_ov066_0211b06c) {
+    if ((unsigned char)(m + 0xfc) <= 5 && mState == &sIwanteHandWaitingState) {
         if (m == PATTERN_4) {
-            SetState(&data_ov066_0211b08c);
+            SetState(&sIwanteHandPattern4State);
             return data_ov066_0211ae04;
         }
         if (m == PATTERN_5) {
-            SetState(&data_ov066_0211b0bc);
+            SetState(&sIwanteHandPattern5State);
             return data_ov066_0211ae04;
         }
         if (m == PATTERN_6) {
-            SetState(&data_ov066_0211b0ec);
+            SetState(&sIwanteHandPattern6State);
             return data_ov066_0211ae04;
         }
         if (m == PATTERN_7) {
-            SetState(&data_ov066_0211afec);
+            SetState(&sIwanteHandPattern7State);
             return data_ov066_0211ae04;
         }
         if (m == PATTERN_8) {
-            SetState(&data_ov066_0211b01c);
+            SetState(&sIwanteHandPattern8State);
             return data_ov066_0211ae04;
         }
         if (m == PATTERN_9) {
-            SetState(&data_ov066_0211b04c);
+            SetState(&sIwanteHandPattern9State);
             return data_ov066_0211ae04;
         }
     }
@@ -905,7 +904,7 @@ int daIwante_c::HandPattern9Execute() {
 
     case 5:
         if (data_ov066_0211ae04 != PATTERN_9)
-            SetState(&data_ov066_0211b06c);
+            SetState(&sIwanteHandWaitingState);
         break;
     }
     return 1;
@@ -1062,7 +1061,7 @@ int daIwante_c::HandPattern8Execute() {
         if (data_ov066_0211ae04 == PATTERN_8)
             break;
         mFlags = 0;
-        SetState(&data_ov066_0211b06c);
+        SetState(&sIwanteHandWaitingState);
         break;
     }
     return 1;
@@ -1257,7 +1256,7 @@ int daIwante_c::HandPattern7Execute() {
     case 8:
         if (data_ov066_0211ae04 != PATTERN_7) {
             mFlags = 0;
-            SetState(&data_ov066_0211b06c);
+            SetState(&sIwanteHandWaitingState);
         }
         break;
     }
@@ -1430,7 +1429,7 @@ int daIwante_c::HandPattern6Execute() {
         break;
     case 7:
         if (data_ov066_0211ae04 != PATTERN_6)
-            SetState(&data_ov066_0211b06c);
+            SetState(&sIwanteHandWaitingState);
         break;
     }
     return 1;
@@ -1560,7 +1559,7 @@ int daIwante_c::HandPattern5Execute() {
         if (data_ov066_0211ae04 == PATTERN_5)
             break;
         mFlags = 0;
-        SetState(&data_ov066_0211b06c);
+        SetState(&sIwanteHandWaitingState);
         break;
     }
 
@@ -1663,7 +1662,7 @@ int daIwante_c::HandWaitingEnter() {
  * snapped to rest height and the landing effect plays. Once it has landed, is
  * within 20.0 of the rest X/Z and the animation has finished, its collision is
  * enabled, its bit is ORed into data_ov066_0211ae0c and it enters the waiting
- * state (data_ov066_0211b06c). */
+ * state (sIwanteHandWaitingState). */
 int daIwante_c::HandRiseExecute() {
     if (mStateWork0 == 0) {
         if (data_ov066_0211ae04 == PHASE_RISE) {
@@ -1696,7 +1695,7 @@ int daIwante_c::HandRiseExecute() {
         mBlendAnmModel.Finished()) {
         mMeshCollider2.Enable(this);
         data_ov066_0211ae0c |= mPartIdx;
-        SetState(&data_ov066_0211b06c);
+        SetState(&sIwanteHandWaitingState);
     }
     return 1;
 }
@@ -1724,18 +1723,18 @@ int daIwante_c::HandRiseEnter() {
 
 /* Body state while a pattern runs (enter handler BodyPatternRunningEnter). If both
  * hands are gone (data_ov066_0211abe0 == 0) it sets mTimer2 = 100 and enters the
- * talk state (data_ov066_0211b0ac). Otherwise, once the completion count
+ * talk state (sIwanteBodyTalkState). Otherwise, once the completion count
  * data_ov066_0211ae08 is 2 or more it sets PHASE_REST and returns to the decision
- * state (data_ov066_0211b0cc). */
+ * state (sIwanteBodyDecisionState). */
 int daIwante_c::BodyPatternRunningExecute() {
     if (data_ov066_0211abe0 == 0) {
         mTimer2 = 0x64;
-        SetState(&data_ov066_0211b0ac);
+        SetState(&sIwanteBodyTalkState);
         return 1;
     }
     if (data_ov066_0211ae08 >= 2) {
         data_ov066_0211ae04 = PHASE_REST;
-        SetState(&data_ov066_0211b0cc);
+        SetState(&sIwanteBodyDecisionState);
     }
     return 1;
 }
@@ -1752,7 +1751,7 @@ int daIwante_c::BodyPatternRunningEnter() {
 
 /* Pattern 9, body run handler. Once WaitForHandsReady reports that the hands
  * are in, resets mPickCount and data_ov066_0211ae10 and enters the
- * pattern-running state (data_ov066_0211b03c). No hand is picked. */
+ * pattern-running state (sIwanteBodyPatternRunningState). No hand is picked. */
 s32 daIwante_c::BodyPattern9Execute() {
     s32 r = WaitForHandsReady();
     if (r == 0) {
@@ -1760,7 +1759,7 @@ s32 daIwante_c::BodyPattern9Execute() {
     }
     mPickCount = 0;
     data_ov066_0211ae10 = 0;
-    SetState(&data_ov066_0211b03c);
+    SetState(&sIwanteBodyPatternRunningState);
     return 1;
 }
 
@@ -1776,7 +1775,7 @@ int daIwante_c::BodyPattern9Enter() {
 /* Pattern 8, body run handler. Once WaitForHandsReady reports that the hands are
  * in, picks data_ov066_0211ae0c from the top bit of a random number (0: hand 2,
  * 1: hand 1), resets mPickCount and enters the pattern-running state
- * (data_ov066_0211b03c). */
+ * (sIwanteBodyPatternRunningState). */
 int daIwante_c::BodyPattern8Execute() {
     if (WaitForHandsReady() == 0)
         return 1;
@@ -1785,7 +1784,7 @@ int daIwante_c::BodyPattern8Execute() {
     else
         data_ov066_0211ae0c = PART_HAND_1;
     mPickCount = 0;
-    SetState(&data_ov066_0211b03c);
+    SetState(&sIwanteBodyPatternRunningState);
     return 1;
 }
 
@@ -1802,7 +1801,7 @@ int daIwante_c::BodyPattern8Enter() {
  * in, picks the hand: with both alive it alternates using the low bit of
  * data_ov066_0211ae10 (0: hand 2, 1: hand 1), otherwise it is the surviving hand;
  * then mPickCount += 1, the toggle flips and the body enters the
- * pattern-running state (data_ov066_0211b03c). The pattern 5 and 6 body handlers
+ * pattern-running state (sIwanteBodyPatternRunningState). The pattern 5 and 6 body handlers
  * (BodyPattern5Execute, BodyPattern6Execute) have identical code. */
 s32 daIwante_c::BodyPattern7Execute() {
     s32 r = WaitForHandsReady();
@@ -1816,7 +1815,7 @@ s32 daIwante_c::BodyPattern7Execute() {
     mPickCount += 1;
     data_ov066_0211ae10 += 1;
     data_ov066_0211ae10 &= 1;
-    SetState(&data_ov066_0211b03c);
+    SetState(&sIwanteBodyPatternRunningState);
     return 1;
 }
 
@@ -1842,7 +1841,7 @@ s32 daIwante_c::BodyPattern6Execute() {
     mPickCount += 1;
     data_ov066_0211ae10 += 1;
     data_ov066_0211ae10 &= 1;
-    SetState(&data_ov066_0211b03c);
+    SetState(&sIwanteBodyPatternRunningState);
     return 1;
 }
 
@@ -1868,7 +1867,7 @@ s32 daIwante_c::BodyPattern5Execute() {
     mPickCount += 1;
     data_ov066_0211ae10 += 1;
     data_ov066_0211ae10 &= 1;
-    SetState(&data_ov066_0211b03c);
+    SetState(&sIwanteBodyPatternRunningState);
     return 1;
 }
 
@@ -1897,7 +1896,7 @@ int daIwante_c::BodyPattern4Execute() {
             if (data_ov066_0211ae0c == 0) {
                 data_ov066_0211ae04 = PHASE_REST;
                 mTimer2 = 0x1e;
-                SetState(&data_ov066_0211b0cc);
+                SetState(&sIwanteBodyDecisionState);
             }
             return 1;
         }
@@ -1947,7 +1946,7 @@ int daIwante_c::BodyDecisionExecute() {
 
     if (data_ov066_0211abe0 == 0) {
         mTimer2 = 0x64;
-        SetState(&data_ov066_0211b0ac);
+        SetState(&sIwanteBodyTalkState);
         return 1;
     }
 
@@ -1961,7 +1960,7 @@ int daIwante_c::BodyDecisionExecute() {
     v = GetPlayerDepthBand();
     if (v == -0xc52000) {
         data_ov066_0211ae04 = PATTERN_4;
-        SetState(&data_ov066_0211b0dc);
+        SetState(&sIwanteBodyPattern4State);
         return 1;
     }
 
@@ -1970,11 +1969,11 @@ int daIwante_c::BodyDecisionExecute() {
             data_ov066_0211abe4++;
             data_ov066_0211abe4 &= 1;
             data_ov066_0211ae04 = PATTERN_8;
-            SetState(&data_ov066_0211b00c);
+            SetState(&sIwanteBodyPattern8State);
         } else {
             data_ov066_0211abe4 = -3;
             data_ov066_0211ae04 = PATTERN_9;
-            SetState(&data_ov066_0211b02c);
+            SetState(&sIwanteBodyPattern9State);
         }
         return 1;
     }
@@ -1982,16 +1981,16 @@ int daIwante_c::BodyDecisionExecute() {
     v = GetPlayerDepthBand();
     if (v == -0xb50000) {
         data_ov066_0211ae04 = PATTERN_5;
-        SetState(&data_ov066_0211afcc);
+        SetState(&sIwanteBodyPattern5State);
         return 1;
     }
 
     if (coinFlip == 0) {
         data_ov066_0211ae04 = PATTERN_7;
-        SetState(&data_ov066_0211affc);
+        SetState(&sIwanteBodyPattern7State);
     } else {
         data_ov066_0211ae04 = PATTERN_6;
-        SetState(&data_ov066_0211afdc);
+        SetState(&sIwanteBodyPattern6State);
     }
     return 1;
 }
@@ -2091,7 +2090,7 @@ int daIwante_c::BodyTalkExecute() {
                 if (data_ov066_0211abe0 == HANDS_BOTH) {
                     Sound::LoadAndSetMusic_Layer3(0x2d);
                     func_02011d2c();
-                    SetState(&data_ov066_0211b0cc);
+                    SetState(&sIwanteBodyDecisionState);
                 } else {
                     Sound::ChangeMusicVolume(0x7f, 0x15666);
                     Sound::StopLoadedMusic_Layer3();
@@ -2127,7 +2126,7 @@ int daIwante_c::BodyTalkEnter() {
  * -0x300000 (-768.0) and its mPos.z (playerPos + 8) is below -0xd70000
  * (-3440.0), data_ov066_0211ae08 is incremented. When it exceeds 2 it is reset to
  * 0, the phase becomes PHASE_RISE and the body enters the talk state
- * (data_ov066_0211b0ac). */
+ * (sIwanteBodyTalkState). */
 int daIwante_c::BodyDormantExecute() {
     /* The Vector3 copy owns the 0x10-byte frame; copied from p->mPos
        directly instead of through pos, it is 4 bytes shorter (#821 r72). */
@@ -2143,7 +2142,7 @@ int daIwante_c::BodyDormantExecute() {
     if (data_ov066_0211ae08 > 2) {
         data_ov066_0211ae08 = 0;
         data_ov066_0211ae04 = PHASE_RISE;
-        SetState(&data_ov066_0211b0ac);
+        SetState(&sIwanteBodyTalkState);
     }
     return 1;
 }
@@ -2304,7 +2303,7 @@ int daIwante_c::Behavior() {
             vout.x = 0;
             vout.y = 0;
             vout.z = 0;
-            if (mState != &data_ov066_0211b07c) {
+            if (mState != &sIwanteHandDefeatState) {
                 if (mAngle.y != 0) {
                     vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
                     Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - 0x4000));
@@ -2393,12 +2392,12 @@ int daIwante_c::Behavior() {
  * 0x18c000 (396.0), keeping their uniqueIDs; resets the shared state
  * (data_ov066_0211ae10 = 0, ae08 = 0, ae0c = 0, abe4 = 1, ae04 = PHASE_DORMANT,
  * abe0 = HANDS_BOTH); loads and enables its own collision; mTimer2 = 100; enters
- * the dormant state (data_ov066_0211b09c).
+ * the dormant state (sIwanteBodyDormantState).
  * Hand: the rest and spawn positions are set from the position, then the rest X
  * moves 0x31f000 (799.0) toward -X (hand 1) or +X (hand 2) and the rest Z
  * 0x32000 (50.0) toward -Z; the matching collision file is loaded;
  * mHitPoints = 3; data_ov066_0211ae00 = 0; it enters the rise state
- * (data_ov066_0211b05c). */
+ * (sIwanteHandRiseState). */
 int daIwante_c::InitResources() {
     Vector3 v;
     Vector3 w;
@@ -2502,7 +2501,7 @@ int daIwante_c::InitResources() {
         mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
         mMeshCollider2.Enable(this);
         mTimer2 = 0x64;
-        SetState(&data_ov066_0211b09c);
+        SetState(&sIwanteBodyDormantState);
     } else {
         mRestPos.x = mPos.x;
         mRestPos.y = mPos.y;
@@ -2525,7 +2524,7 @@ int daIwante_c::InitResources() {
         mRestPos.z -= 0x32000;
         mHitPoints = 3;
         data_ov066_0211ae00 = 0;
-        SetState(&data_ov066_0211b05c);
+        SetState(&sIwanteHandRiseState);
     }
     return 1;
 }
@@ -2662,22 +2661,22 @@ ClsnFile gIwanteWaitLCollisionFile(ASSET_IWANTE_WAIT_L_KCL);
 ClsnFile gIwanteWaitRCollisionFile(ASSET_IWANTE_WAIT_R_KCL);
 
 /* The 19 state descriptors, in copy order: { enter, run }. */
-EyerokState data_ov066_0211b09c = { data_ov066_0211ac50, data_ov066_0211ac48 };
-EyerokState data_ov066_0211b0ac = { data_ov066_0211ad10, data_ov066_0211ac68 };
-EyerokState data_ov066_0211b0cc = { data_ov066_0211acb0, data_ov066_0211ace0 };
-EyerokState data_ov066_0211b0dc = { data_ov066_0211acf0, data_ov066_0211acf8 };
-EyerokState data_ov066_0211afcc = { data_ov066_0211ad08, data_ov066_0211acd8 };
-EyerokState data_ov066_0211afdc = { data_ov066_0211acc8, data_ov066_0211ac58 };
-EyerokState data_ov066_0211affc = { data_ov066_0211ac88, data_ov066_0211ac70 };
-EyerokState data_ov066_0211b00c = { data_ov066_0211acb8, data_ov066_0211ac28 };
-EyerokState data_ov066_0211b02c = { data_ov066_0211aca8, data_ov066_0211aca0 };
-EyerokState data_ov066_0211b03c = { data_ov066_0211ac38, data_ov066_0211abf8 };
-EyerokState data_ov066_0211b05c = { data_ov066_0211ac40, data_ov066_0211ac08 };
-EyerokState data_ov066_0211b06c = { data_ov066_0211ac80, data_ov066_0211abf0 };
-EyerokState data_ov066_0211b08c = { data_ov066_0211ac30, data_ov066_0211abe8 };
-EyerokState data_ov066_0211b0bc = { data_ov066_0211ac60, data_ov066_0211ac90 };
-EyerokState data_ov066_0211b0ec = { data_ov066_0211ace8, data_ov066_0211ad00 };
-EyerokState data_ov066_0211afec = { data_ov066_0211acd0, data_ov066_0211acc0 };
-EyerokState data_ov066_0211b01c = { data_ov066_0211ac20, data_ov066_0211ac18 };
-EyerokState data_ov066_0211b04c = { data_ov066_0211ac98, data_ov066_0211ac00 };
-EyerokState data_ov066_0211b07c = { data_ov066_0211ac10, data_ov066_0211ac78 };
+EyerokState sIwanteBodyDormantState = {data_ov066_0211ac50, data_ov066_0211ac48};
+EyerokState sIwanteBodyTalkState = {data_ov066_0211ad10, data_ov066_0211ac68};
+EyerokState sIwanteBodyDecisionState = {data_ov066_0211acb0, data_ov066_0211ace0};
+EyerokState sIwanteBodyPattern4State = {data_ov066_0211acf0, data_ov066_0211acf8};
+EyerokState sIwanteBodyPattern5State = {data_ov066_0211ad08, data_ov066_0211acd8};
+EyerokState sIwanteBodyPattern6State = {data_ov066_0211acc8, data_ov066_0211ac58};
+EyerokState sIwanteBodyPattern7State = {data_ov066_0211ac88, data_ov066_0211ac70};
+EyerokState sIwanteBodyPattern8State = {data_ov066_0211acb8, data_ov066_0211ac28};
+EyerokState sIwanteBodyPattern9State = {data_ov066_0211aca8, data_ov066_0211aca0};
+EyerokState sIwanteBodyPatternRunningState = {data_ov066_0211ac38, data_ov066_0211abf8};
+EyerokState sIwanteHandRiseState = {data_ov066_0211ac40, data_ov066_0211ac08};
+EyerokState sIwanteHandWaitingState = {data_ov066_0211ac80, data_ov066_0211abf0};
+EyerokState sIwanteHandPattern4State = {data_ov066_0211ac30, data_ov066_0211abe8};
+EyerokState sIwanteHandPattern5State = {data_ov066_0211ac60, data_ov066_0211ac90};
+EyerokState sIwanteHandPattern6State = {data_ov066_0211ace8, data_ov066_0211ad00};
+EyerokState sIwanteHandPattern7State = {data_ov066_0211acd0, data_ov066_0211acc0};
+EyerokState sIwanteHandPattern8State = {data_ov066_0211ac20, data_ov066_0211ac18};
+EyerokState sIwanteHandPattern9State = {data_ov066_0211ac98, data_ov066_0211ac00};
+EyerokState sIwanteHandDefeatState = {data_ov066_0211ac10, data_ov066_0211ac78};

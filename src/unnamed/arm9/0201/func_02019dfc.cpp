@@ -19,7 +19,7 @@
 
 extern int data_0209d50c;
 extern unsigned char data_0209d4e8;
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 extern unsigned short data_0209d534[];
 extern int data_0209d51c;
 extern int gGlobalTimer;
@@ -283,7 +283,7 @@ void func_020197b8(void) {
         UpdateTouchInfo();
         data_0209d50c = 0x17;
         UpdatePadData();
-        v = data_020a0e58[gActivePlayerSlot].held;
+        v = gButtonInputs[gActivePlayerSlot].held;
         data_0209d534[data_0209d4e8] = v;
         data_0209d51c = v;
         data_0209d4e8 = (data_0209d4e8 + 1) & 0x1f;

@@ -119,13 +119,13 @@ u8 IsAreaShowing(int idx);
 
 /* The seven file handles __sinit_ov063_0211e29c constructs. The destructor
  * chain records the file ID; actor cleanup releases handles separately. */
-extern ModelFile data_ov063_0211edc4;
-extern AnimFile data_ov063_0211edcc;
-extern AnimFile data_ov063_0211edd4;
-extern AnimFile data_ov063_0211eddc;
-extern AnimFile data_ov063_0211ede4;
-extern ModelFile data_ov063_0211edec;
-extern ModelFile data_ov063_0211edf4;
+extern ModelFile gTeresaModelFile;
+extern AnimFile gBossTeresaFireStAnimationFile;
+extern AnimFile gBossTeresaFireAnimationFile;
+extern AnimFile gTeresaWaitAnimationFile;
+extern AnimFile gBossTeresaWaitAnimationFile;
+extern ModelFile gTBasketModelFile;
+extern ModelFile gBossTeresaModelFile;
 
 extern ModelFile gCoinBluePoly32ModelFile;
 extern ModelFile gCoinRedPoly32ModelFile;
@@ -1193,10 +1193,10 @@ void daTrs_c::UpdateKeyBooAttack() {
 
     if (this->mAnmModel.Finished()) {
         if (VanishOrAppear()) {
-            if (this->mAnmModel.file == (BCA_File *)data_ov063_0211edcc.filePtr) {
+            if (this->mAnmModel.file == (BCA_File *)gBossTeresaFireStAnimationFile.filePtr) {
                 func_02012694(0x158, &this->mCamSpacePos);
-                this->mAnmModel.SetAnim((BCA_File *)data_ov063_0211edd4.filePtr, 0x40000000, 0x1000,
-                                        0);
+                this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireAnimationFile.filePtr,
+                                        0x40000000, 0x1000, 0);
             } else if (this->mAttackRepeats != 0) {
                 this->mAttackRepeats -= 1;
                 this->mAnmModel.currFrame = 0;
@@ -1207,7 +1207,8 @@ void daTrs_c::UpdateKeyBooAttack() {
                 this->mdCcAcPos_c.flags &= ~1;
                 rnd = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x3f;
                 this->mAttackTimer = rnd + 180;
-                this->mAnmModel.SetAnim((BCA_File *)data_ov063_0211ede4.filePtr, 0, 0x1000, 0);
+                this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, 0, 0x1000,
+                                        0);
             }
         } else {
             int rnd;
@@ -1215,10 +1216,10 @@ void daTrs_c::UpdateKeyBooAttack() {
             this->mdCcAcPos_c.flags &= ~1;
             rnd = ((unsigned int)RandomIntInternal(&data_0209e650.value) >> 16) & 0x3f;
             this->mAttackTimer = rnd + 180;
-            this->mAnmModel.SetAnim((BCA_File *)data_ov063_0211ede4.filePtr, 0, 0x1000, 0);
+            this->mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, 0, 0x1000, 0);
         }
     } else {
-        if (this->mAnmModel.file == (BCA_File *)data_ov063_0211edd4.filePtr &&
+        if (this->mAnmModel.file == (BCA_File *)gBossTeresaFireAnimationFile.filePtr &&
             this->mAnmModel.WillHitFrame(6)) {
             Vector3 v = this->mPos;
             v.x += FX_SinIdx((u16)this->mAngle.y >> 4) * 0x78;
@@ -1297,7 +1298,8 @@ void daTrs_c::UpdateKeyBooChase() {
     this->mSpeed.y = 0;
     this->mVertAccel = 0;
     func_02012694(0x159, &this->mCamSpacePos);
-    this->mAnmModel.SetAnim((BCA_File *)data_ov063_0211edcc.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireStAnimationFile.filePtr, 0x40000000, 0x1000,
+                            0);
     {
         unsigned int rnd = RandomIntInternal(&data_0209e650.value);
         this->mAttackRepeats = (u8)((rnd >> 0x10) % 3);
@@ -2508,7 +2510,7 @@ void daTrs_c::Stop() {
 
 int daTBasket_c::CleanupResources()
 {
-    data_ov063_0211edec.Release();
+    gTBasketModelFile.Release();
     return 1;
 }
 
@@ -2534,19 +2536,19 @@ int daTrs_c::CleanupResources()
     if (mCarriedID == TRS_ID_BLUE_COIN)
         UnloadBlueCoinModel();
     else if (mCarriedID == TRS_ID_T_BASKET)
-        data_ov063_0211edec.Release();
+        gTBasketModelFile.Release();
 
     b = (actorID == TRS_ID_TERESA);
     if (b != 0) {
-        data_ov063_0211edc4.Release();
-        data_ov063_0211eddc.Release();
+        gTeresaModelFile.Release();
+        gTeresaWaitAnimationFile.Release();
     } else {
-        data_ov063_0211edf4.Release();
-        data_ov063_0211ede4.Release();
+        gBossTeresaModelFile.Release();
+        gBossTeresaWaitAnimationFile.Release();
         if (mVariant == 0xf) {
             UnloadKeyModels(3);
-            data_ov063_0211edd4.Release();
-            data_ov063_0211edcc.Release();
+            gBossTeresaFireAnimationFile.Release();
+            gBossTeresaFireStAnimationFile.Release();
         }
     }
     UnloadCapModel();
@@ -2921,8 +2923,8 @@ int daTrs_c::InitResources()
         mVariant = (param1 & 0xf) + 0xc;
         if (mVariant == 0xf) {
             LoadKeyModels(3);
-            dExtFrameCtrl_c::LoadFile(data_ov063_0211edd4);
-            dExtFrameCtrl_c::LoadFile(data_ov063_0211edcc);
+            dExtFrameCtrl_c::LoadFile(gBossTeresaFireAnimationFile);
+            dExtFrameCtrl_c::LoadFile(gBossTeresaFireStAnimationFile);
         } else if (mVariant == 0xc) {
             mFoundActor = dActor_c::Spawn(TRS_ID_ICON_TERESA, param1, mPos, 0, mAreaIdx, -1);
             if (mFoundActor != 0) {
@@ -2930,9 +2932,9 @@ int daTrs_c::InitResources()
             }
             mFoundActor = 0;
         }
-        dExtFrameCtrl_c::LoadFile(data_ov063_0211ede4);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov063_0211edf4), 1, 1);
-        mAnmModel.SetAnim((BCA_File *)data_ov063_0211ede4.filePtr, 0, 0x1000, 0);
+        dExtFrameCtrl_c::LoadFile(gBossTeresaWaitAnimationFile);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gBossTeresaModelFile), 1, 1);
+        mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, 0, 0x1000, 0);
         mHitPoints = 3;
         mClsnRadius = 0xc8;
         mClsnHeight = 0x104;
@@ -2949,9 +2951,9 @@ int daTrs_c::InitResources()
         }
     } else {
         mVariant = param1 & 0xf;
-        dExtFrameCtrl_c::LoadFile(data_ov063_0211eddc);
-        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov063_0211edc4), 1, 0x16);
-        mAnmModel.SetAnim((BCA_File *)data_ov063_0211eddc.filePtr, 0, 0x1000, 0);
+        dExtFrameCtrl_c::LoadFile(gTeresaWaitAnimationFile);
+        mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTeresaModelFile), 1, 0x16);
+        mAnmModel.SetAnim((BCA_File *)gTeresaWaitAnimationFile.filePtr, 0, 0x1000, 0);
         mHitPoints = 1;
         if (mVariant == 5) {
             mClsnZBias = -0x24000;
@@ -2981,7 +2983,7 @@ int daTrs_c::InitResources()
     if (mVariant == 5) {
         mBooFlags.carrying = 1;
         mCarriedID = TRS_ID_T_BASKET;
-        dExtSimpleModel_c::LoadFile(data_ov063_0211edec);
+        dExtSimpleModel_c::LoadFile(gTBasketModelFile);
     } else if (mVariant == 0 || mVariant == 1 || mVariant == 2 || mVariant == 6 || (unsigned)(unsigned char)(mVariant + 0xf8) <= 3) {
         mdCcAcPos_c.vulnFlags |= 0x8000;
         mBooFlags.carrying = 1;
@@ -3085,7 +3087,7 @@ int daTrs_c::InitResources()
                 return 1;
             }
         }
-        mCarriedModel.SetFile((BMD_File *)data_ov063_0211edec.filePtr, 1, -1);
+        mCarriedModel.SetFile((BMD_File *)gTBasketModelFile.filePtr, 1, -1);
     } else if (mVariant == 0 || mVariant == 1 || mVariant == 2 || mVariant == 6 || (unsigned)(unsigned char)(mVariant + 0xf8) <= 3) {
         unsigned short t = mCarriedID;
         if (t == TRS_ID_BLUE_COIN) {
@@ -3139,7 +3141,7 @@ int daTrs_c::InitResources()
 
 int daTBasket_c::InitResources()
 {
-    BMD_File *bmd = dExtSimpleModel_c::LoadFile(data_ov063_0211edec);
+    BMD_File *bmd = dExtSimpleModel_c::LoadFile(gTBasketModelFile);
     if (mModel.SetFile(bmd, 1, -1) == 0)
         return 0;
     if (mShadowModel.InitCylinder() == 0)
@@ -3191,13 +3193,13 @@ daTrs_c *daTrs_c_classInit_TERESA() {
  * three model-file handles first, then the four animation-file handles. Each
  * definition emits one construct-and-register pair into .init plus a
  * registration cell in .bss. */
-ModelFile data_ov063_0211edc4(ASSET_TERESA_BMD);
-ModelFile data_ov063_0211edec(ASSET_T_BASKET_BMD);
-ModelFile data_ov063_0211edf4(ASSET_BOSS_TERESA_BMD);
-AnimFile data_ov063_0211eddc(ASSET_TERESA_WAIT_BCA);
-AnimFile data_ov063_0211ede4(ASSET_BOSS_TERESA_WAIT_BCA);
-AnimFile data_ov063_0211edd4(ASSET_BOSS_TERESA_FIRE_BCA);
-AnimFile data_ov063_0211edcc(ASSET_BOSS_TERESA_FIRE_ST_BCA);
+ModelFile gTeresaModelFile(ASSET_TERESA_BMD);
+ModelFile gTBasketModelFile(ASSET_T_BASKET_BMD);
+ModelFile gBossTeresaModelFile(ASSET_BOSS_TERESA_BMD);
+AnimFile gTeresaWaitAnimationFile(ASSET_TERESA_WAIT_BCA);
+AnimFile gBossTeresaWaitAnimationFile(ASSET_BOSS_TERESA_WAIT_BCA);
+AnimFile gBossTeresaFireAnimationFile(ASSET_BOSS_TERESA_FIRE_BCA);
+AnimFile gBossTeresaFireStAnimationFile(ASSET_BOSS_TERESA_FIRE_ST_BCA);
 
 /* The recoil angle ramp and the trailing class typeinfo pointer. */
 extern char data_ov063_0211e7e0_typeinfo[];

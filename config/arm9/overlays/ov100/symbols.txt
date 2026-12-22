@@ -228,10 +228,10 @@ sBtflyStateTable kind:bss addr:0x02148628
 gIronBallModelFile kind:bss addr:0x02148668
 data_ov100_02148670 kind:bss addr:0x02148670
 gIblKindHandlers kind:bss addr:0x0214867c
-data_ov100_021486a4 kind:bss addr:0x021486a4
-data_ov100_021486ac kind:bss addr:0x021486ac
-data_ov100_021486b4 kind:bss addr:0x021486b4
-data_ov100_021486bc kind:bss addr:0x021486bc
+gOV100ChainModelFile kind:bss addr:0x021486a4
+gOV100WanwanWaitAnimationFile kind:bss addr:0x021486ac
+gOV100WanwanAttackAnimationFile kind:bss addr:0x021486b4
+gOV100WanwanModelFile kind:bss addr:0x021486bc
 @169 kind:bss addr:0x021486c4
 @170 kind:bss addr:0x021486d0
 @171 kind:bss addr:0x021486dc

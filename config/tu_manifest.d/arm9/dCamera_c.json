@@ -1145,28 +1145,28 @@
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0c8",
+      "symbol": "sCameraInsideCannonState",
       "address": "0x0209b0c8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0d8",
+      "symbol": "sCameraLookTargetState",
       "address": "0x0209b0d8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0e8",
+      "symbol": "sCameraGoBehindPlayerState",
       "address": "0x0209b0e8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "dCamera_c::State (enter CamPmf, execute CamPmf) plain-copied by __sinit_d_camera.cpp"
     },
     {
-      "symbol": "data_0209b0f8",
+      "symbol": "sCameraLookAtExitState",
       "address": "0x0209b0f8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -1644,7 +1644,7 @@
       "source": "0x02073e1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0c8",
+      "symbol": "sCameraInsideCannonState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0c8"
@@ -1694,7 +1694,7 @@
       "source": "0x02073e30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0d8",
+      "symbol": "sCameraLookTargetState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0d8"
@@ -1704,7 +1704,7 @@
       "source": "0x02073e34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0e8",
+      "symbol": "sCameraGoBehindPlayerState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0e8"
@@ -1804,7 +1804,7 @@
       "source": "0x02073e5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_0209b0f8",
+      "symbol": "sCameraLookAtExitState",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209b0f8"

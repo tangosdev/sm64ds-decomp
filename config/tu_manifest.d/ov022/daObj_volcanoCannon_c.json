@@ -148,7 +148,7 @@
   "rodata": [],
   "bss": [
     {
-      "symbol": "data_ov022_02114690",
+      "symbol": "sVolcanoCannonFlyState",
       "address": "0x02114690",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -277,7 +277,7 @@
       "source": "0x021130f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov022_02114690",
+      "symbol": "sVolcanoCannonFlyState",
       "addend": 0,
       "target_module": "ov022",
       "target_address": "0x02114690"

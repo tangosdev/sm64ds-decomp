@@ -267,7 +267,7 @@
       "evidence": "texture-sequence file handle constructed with file ID 0x3fd"
     },
     {
-      "symbol": "data_ov018_02113c00",
+      "symbol": "gPenguinModelFile",
       "address": "0x02113c00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -850,7 +850,7 @@
       "source": "0x02112d9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113c00",
+      "symbol": "gPenguinModelFile",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113c00"

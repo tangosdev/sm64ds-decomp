@@ -164,7 +164,7 @@ struct daKrb_c : dCapEnemy_c {
         GOOMBA_KING_MINION = 3
     };
 
-    /* mState indexes the five-entry record table data_ov084_02130d74 that
+    /* mState indexes the five-entry record table sKrbStateTable that
        __sinit_ov084_0213035c fills in this order; Behavior calls the record's
        pointer-to-member. States 0..2 are the N64 Goomba's GOOMBA_ACT_WALK,
        ATTACKED_MARIO and JUMP, with the same values; 3 and 4 are DS-only. */

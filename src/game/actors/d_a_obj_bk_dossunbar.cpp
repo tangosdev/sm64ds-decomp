@@ -48,8 +48,8 @@ static inline int IsBigBar(dActor_c *actor) {
     return actor->actorID == kMovingBarBigActorId;
 }
 
-extern StateEntry data_ov015_021149ec[7];
-extern StateEntry data_ov015_02114a24[7];
+extern StateEntry sBkDossunbarExecuteStateTable[7];
+extern StateEntry sBkDossunbarEnterStateTable[7];
 extern StateEntry data_ov015_02114500;
 extern StateEntry data_ov015_021144f0;
 extern StateEntry data_ov015_021144e0;
@@ -120,7 +120,7 @@ s32 daObjBk_Dossunbar_c::InitResources() {
 }
 
 s32 daObjBk_Dossunbar_c::Behavior() {
-    (this->*(data_ov015_021149ec[mState].handler))();
+    (this->*(sBkDossunbarExecuteStateTable[mState].handler))();
     UpdateModelPosAndRotY();
     if (IsClsnInRange(0, 0))
         UpdateClsnPosAndRot();
@@ -142,7 +142,7 @@ s32 daObjBk_Dossunbar_c::CleanupResources() {
 
 /* Install mState and run that state's enter function. */
 void daObjBk_Dossunbar_c::ChangeState(int idx) {
-    (this->*(data_ov015_02114a24[idx].handler))();
+    (this->*(sBkDossunbarEnterStateTable[idx].handler))();
     mState = idx;
 }
 
@@ -287,11 +287,11 @@ SharedFilePtr *data_ov015_02114534[6] = {
     &gBkDossunbarLModelFile, &gBkDossunbarLCollisionFile, (SharedFilePtr *)&data_ov015_02113634,
 };
 
-StateEntry data_ov015_02114a24[7] = {
+StateEntry sBkDossunbarEnterStateTable[7] = {
     data_ov015_021144b0, data_ov015_021144f8, data_ov015_021144c8, data_ov015_021144c0,
     data_ov015_021144a8, data_ov015_021144b8, data_ov015_021144a0,
 };
-StateEntry data_ov015_021149ec[7] = {
+StateEntry sBkDossunbarExecuteStateTable[7] = {
     data_ov015_02114500, data_ov015_021144f0, data_ov015_021144e0, data_ov015_021144d0,
     data_ov015_02114508, data_ov015_021144d8, data_ov015_021144e8,
 };

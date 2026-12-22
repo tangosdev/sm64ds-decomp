@@ -24,8 +24,8 @@ enum daObjTtWater_c_AssetId { ASSET_TT_OBJ_WATER_BMD = 0x06c7, ASSET_TT_OBJ_WATE
 
 /* BSS file homes; Init loads them, Cleanup releases them. Defined at the
    end of this file so the constructors do not enter .text. */
-extern ModelFile data_ov033_021124f0;
-extern ClsnFile data_ov033_021124e8;
+extern ModelFile gTtObjWaterModelFile;
+extern ClsnFile gTtObjWaterCollisionFile;
 
 extern BTA_File data_ov033_02111bc8;
 extern CLPS_Block data_ov033_02111c1c;
@@ -43,8 +43,8 @@ int daObjTtWater_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov033_021124f0.Release();
-    data_ov033_021124e8.Release();
+    gTtObjWaterModelFile.Release();
+    gTtObjWaterCollisionFile.Release();
     return 1;
 }
 
@@ -76,13 +76,13 @@ int daObjTtWater_c::Behavior() {
 }
 
 int daObjTtWater_c::InitResources() {
-    BMD_File *m = dExtSimpleModel_c::LoadFile(data_ov033_021124f0);
+    BMD_File *m = dExtSimpleModel_c::LoadFile(gTtObjWaterModelFile);
     mModel.SetFile(m, 1, 0x14);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov033_021124f0.filePtr, data_ov033_02111bc8);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gTtObjWaterModelFile.filePtr, data_ov033_02111bc8);
     mTextureTransformer.SetFile(data_ov033_02111bc8, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    KCL_File *mc = dBgW_Kc::LoadFile(data_ov033_021124e8);
+    KCL_File *mc = dBgW_Kc::LoadFile(gTtObjWaterCollisionFile);
     mMeshCollider.SetFile(mc, mClsnMat, 0x1000, mAngle.y, data_ov033_02111c1c);
     mMeshCollider.Enable(this);
     mMinPosY = mPos.y - 0x3c000;
@@ -100,5 +100,5 @@ daObjTtWater_c *daObjTtWater_c_classInit() {
 /* Source order is construction order: model file 1735, collision file 1736.
  * __sinit_d_a_obj_tt_water.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov033_021124f0(ASSET_TT_OBJ_WATER_BMD);
-ClsnFile data_ov033_021124e8(ASSET_TT_OBJ_WATER_KCL);
+ModelFile gTtObjWaterModelFile(ASSET_TT_OBJ_WATER_BMD);
+ClsnFile gTtObjWaterCollisionFile(ASSET_TT_OBJ_WATER_KCL);

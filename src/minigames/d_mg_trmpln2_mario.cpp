@@ -104,7 +104,7 @@ extern AnimFile sTrmpMarioSdownAnimFile;
 /* One declaration per symbol for the whole unit. The tuning words and pools
  * are defined at the bottom of this file. */
 /* .data / .rodata owned by other units */
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern const VecFx32 sTrmp2MarioScale = {0x2000, 0x2000, 0x2000};
 extern const VecFx32 sTrmp3DMarioScale = {0x2000, 0x2000, 0x2000};
 extern MgCamera *sMgSubCamera;
@@ -739,9 +739,9 @@ void dMgTrmpln2Mario_c::EnterHidden() {
     mPos.y = 0;
     mPos.x = 0;
     mPos.z = 0;
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
     mGravityStep = 0;
     mWallBumpTimer = 0;
     mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
@@ -1114,9 +1114,9 @@ void dMgTrmpln3DMario_c::StateGoal() {
         mPos.y = p->y;
         mPos.z = p->z;
     }
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
 
     EnterOffstage();
 }
@@ -1151,9 +1151,9 @@ void dMgTrmpln3DMario_c::StateLand() {
 }
 
 void dMgTrmpln3DMario_c::EnterLand() {
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
     mAnmModel.SetAnim(sTrmpAnimHangUp, 0x40000000, 0x800, 0);
     Sound_PlayBank1Panned(0, 0x17, mPos.x);
     mState = &dMgTrmpln3DMario_c::StateLand;
@@ -1827,9 +1827,9 @@ void dMgTrmpln3DMario_c::EnterOffstage() {
     mPos.y = sTrmpRowHeights[0];
     mPos.x = -0x90000;
     mPos.z = 0;
-    mVel.x = data_020a0ebc.x;
-    mVel.y = data_020a0ebc.y;
-    mVel.z = data_020a0ebc.z;
+    mVel.x = gZeroVector3.x;
+    mVel.y = gZeroVector3.y;
+    mVel.z = gZeroVector3.z;
     mGravityStep = 0;
     mAnmModel.SetAnim(sTrmpAnimWalk, 0, 0x800, 0);
     mState = &dMgTrmpln3DMario_c::StateOffstage;

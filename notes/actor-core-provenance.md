@@ -212,7 +212,7 @@ Named from matched bodies only. See `include/dActor_c.h` for the short form.
 | `0x0bc` | `mClipDistance` | `BeforeBehavior` sets flags `0x18` (off screen + far away) when the clipper's answer exceeds it; `data_0209f274` doubles the threshold. |
 | `0x0c0` | `mFarDistance` | the shorter of the two thresholds: exceeding it sets only flag `0x10`, "far away". |
 | `0x0c4` | `mClipResult` | the `u8 *` out-parameter `BeforeBehavior` hands to `Clipper::Func_020150E8`. |
-| `0x0ce` | `mDeathTableID` | `GetBitInDeathTable`, `TrackInDeathTable` and `UntrackInDeathTable` pass it straight to `DeathTable_GetBit`/`SetBit`/`ClearBit`; `dActor_c::Spawn`'s last parameter is `s16 deathTableID` and the constructor seeds it from `data_0208e378`. |
+| `0x0ce` | `mDeathTableID` | `GetBitInDeathTable`, `TrackInDeathTable` and `UntrackInDeathTable` pass it straight to `DeathTable_GetBit`/`SetBit`/`ClearBit`; `dActor_c::Spawn`'s last parameter is `s16 deathTableID` and the constructor seeds it from `gSpawnDeathTableId`. |
 
 `0x0a4` and `0x0ac` are deliberately still `unk_`: `dEnemyBase_c` and `daDoor_c` prove
 they exist and are four bytes, and nothing in the tree shows what they mean.

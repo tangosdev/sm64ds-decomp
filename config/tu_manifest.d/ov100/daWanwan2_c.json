@@ -211,28 +211,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov100_021486a4",
+      "symbol": "gOV100ChainModelFile",
       "address": "0x021486a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x9c01"
     },
     {
-      "symbol": "data_ov100_021486ac",
+      "symbol": "gOV100WanwanWaitAnimationFile",
       "address": "0x021486ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x9c04"
     },
     {
-      "symbol": "data_ov100_021486b4",
+      "symbol": "gOV100WanwanAttackAnimationFile",
       "address": "0x021486b4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x9c03"
     },
     {
-      "symbol": "data_ov100_021486bc",
+      "symbol": "gOV100WanwanModelFile",
       "address": "0x021486bc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -277,7 +277,7 @@
   "notes": [
     "HISTORY: Sixteen-function unit 0x021431c4..0x021442dc: D1 and D0 from the out-of-line destructor, the eight helpers func_ov100_02143370..func_ov100_02143b68, CleanupResources, OnPendingDestroy, Render, Behavior, InitResources and OnAimedAtWithEgg.",
     "Written in ROM order under `#pragma defer_codegen off`, which keeps D1 ahead of D0. None of the legacy shards carried a pragma.",
-    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed on a callee's shape (dActor_c::Spawn's position by reference or pointer, data_ov100_02148008 as a Vector3 or three words, data_ov100_021486ac as a SharedFilePtr or an int array, the void/int return of func_02012694 and dCc_c::Update) the TU keeps one spelling; every caller reproduces with it.",
+    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed on a callee's shape (dActor_c::Spawn's position by reference or pointer, data_ov100_02148008 as a Vector3 or three words, gOV100WanwanWaitAnimationFile as a SharedFilePtr or an int array, the void/int return of func_02012694 and dCc_c::Update) the TU keeps one spelling; every caller reproduces with it.",
     "func_ov100_0214344c, func_ov100_021437d4, func_ov100_02143aa4 and func_ov100_02143ae0 were C shards; they compile as C++ here, and their stack vectors are a plain three-word struct so they carry no destructor.",
     "func_ov100_02143b68 copies the identity matrix through a twelve-word array struct; the C++ Matrix4x3 copy is the struct-copy DIFF described in notes/cpp-class-form.md (0x184 bytes for 0x148 inside this TU).",
     "func_ov100_02143b18 and Behavior share one pointer-to-member pair type (ChompState: enter, execute) over a non-polymorphic stand-in class; the two legacy shards each spelled their own.",
@@ -876,7 +876,7 @@
       "source": "0x02147654",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486bc",
+      "symbol": "gOV100WanwanModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486bc"
@@ -906,7 +906,7 @@
       "source": "0x02147664",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486a4",
+      "symbol": "gOV100ChainModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486a4"
@@ -926,7 +926,7 @@
       "source": "0x02147670",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486ac",
+      "symbol": "gOV100WanwanWaitAnimationFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486ac"
@@ -956,7 +956,7 @@
       "source": "0x02147680",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486b4",
+      "symbol": "gOV100WanwanAttackAnimationFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486b4"

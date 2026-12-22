@@ -211,7 +211,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov062_0211e004",
+      "symbol": "gdaRNkNokonokoJumpEdAnimationFile",
       "address": "0x0211e004",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -225,7 +225,7 @@
       "evidence": "model file handle constructed with file ID 0x3ba"
     },
     {
-      "symbol": "data_ov062_0211e014",
+      "symbol": "gdaRNkNokonokoWalkStAnimationFile",
       "address": "0x0211e014",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -239,14 +239,14 @@
       "evidence": "animation file handle constructed with file ID 0x3c5"
     },
     {
-      "symbol": "data_ov062_0211e024",
+      "symbol": "gdaRNkNokonokoWalkAnimationFile",
       "address": "0x0211e024",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x3c4"
     },
     {
-      "symbol": "data_ov062_0211e02c",
+      "symbol": "gdaRNkNokonokoJumpStAnimationFile",
       "address": "0x0211e02c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -271,7 +271,7 @@
       "address": "0x0211e044",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov062_0211e02c"
+      "evidence": "compiler-local destructor-registration node for gdaRNkNokonokoJumpStAnimationFile"
     },
     {
       "symbol": "@120",
@@ -285,21 +285,21 @@
       "address": "0x0211e05c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov062_0211e004"
+      "evidence": "compiler-local destructor-registration node for gdaRNkNokonokoJumpEdAnimationFile"
     },
     {
       "symbol": "@121",
       "address": "0x0211e068",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov062_0211e014"
+      "evidence": "compiler-local destructor-registration node for gdaRNkNokonokoWalkStAnimationFile"
     },
     {
       "symbol": "@910",
       "address": "0x0211e074",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov062_0211e024"
+      "evidence": "compiler-local destructor-registration node for gdaRNkNokonokoWalkAnimationFile"
     },
     {
       "symbol": "@122",
@@ -1210,7 +1210,7 @@
       "source": "0x211d63c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e014",
+      "symbol": "gdaRNkNokonokoWalkStAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e014"
@@ -1240,7 +1240,7 @@
       "source": "0x211d64c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e024",
+      "symbol": "gdaRNkNokonokoWalkAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e024"
@@ -1320,7 +1320,7 @@
       "source": "0x211d678",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e02c",
+      "symbol": "gdaRNkNokonokoJumpStAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e02c"
@@ -1340,7 +1340,7 @@
       "source": "0x211d684",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov062_0211e004",
+      "symbol": "gdaRNkNokonokoJumpEdAnimationFile",
       "addend": 0,
       "target_module": "ov062",
       "target_address": "0x0211e004"

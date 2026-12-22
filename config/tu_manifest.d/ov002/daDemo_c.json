@@ -1134,7 +1134,7 @@
       "symbol": "data_ov002_0210b610",
       "address": "0x0210b610",
       "size": "0x4",
-      "evidence": "one-entry BCA file list for param1 0x13, {&data_ov002_02110bf8}"
+      "evidence": "one-entry BCA file list for param1 0x13, {&gOV002PeachOpWaitAnimationFile}"
     },
     {
       "symbol": "data_ov002_0210b614",
@@ -2059,7 +2059,7 @@
       "evidence": "bss object inside 0x02110afc..0x02110e24, defined here so the four function-local Vector3 statics keep their retail addresses"
     },
     {
-      "symbol": "data_ov002_02110bf8",
+      "symbol": "gOV002PeachOpWaitAnimationFile",
       "address": "0x02110bf8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -6000,7 +6000,7 @@
       "source": "0x02107cf0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bf8",
+      "symbol": "gOV002PeachOpWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bf8"
@@ -7480,7 +7480,7 @@
       "source": "0x0210b610",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110bf8",
+      "symbol": "gOV002PeachOpWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110bf8"

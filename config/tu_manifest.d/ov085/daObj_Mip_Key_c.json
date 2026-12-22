@@ -195,14 +195,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov085_0213071c",
+      "symbol": "sMipKeyLooseState",
       "address": "0x0213071c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "MipKeyState {enter, execute}; the initializer copies the .data PMF literals at 0x02130184 and 0x0213018c into it"
     },
     {
-      "symbol": "data_ov085_0213072c",
+      "symbol": "sMipKeyCarriedState",
       "address": "0x0213072c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -269,7 +269,7 @@
       "source": "0x0212fa38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213071c",
+      "symbol": "sMipKeyLooseState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213071c"
@@ -279,7 +279,7 @@
       "source": "0x0212fa3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213072c",
+      "symbol": "sMipKeyCarriedState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213072c"
@@ -661,7 +661,7 @@
     "Partial reconstruction remains: seven address-named C-linkage helper entry points are not claimed as original file-static functions. The shared Matrix4x3 copy representation and scalar DropShadowRadHeight bridge retain measured differences. No absolute compiler impossibility is claimed.",
     "Sound::PlaySub uses the current matched definition bool(unsigned,unsigned,unsigned,int,int); func_02012790 uses its actual unsigned return and parameter. dExtSimpleModel_c/dExtShadowModel_c/daPly_c/Message interfaces are called through their real declarations. The two-PMF state names and fields are inferred from use, not recovered original source spellings.",
     "15 functions remain enrolled, with all original per-function attribution overrides unchanged. RTTI/vtable data remain explicitly gap-owned; Vector3 D1 stays an existing licensed duplicate, not a new matched function.",
-    "ACTOR CLEANUP (1028). The seven C-linkage helpers are members of daObj_Mip_Key_c: FinishConversation (0x0212cd0c), StateCarried / StateCarriedEnter (0x0212cd80 / 0x0212d038, the execute / enter words of the carried state record data_ov085_0213072c), StateLoose / StateLooseEnter (0x0212d108 / 0x0212d24c, the loose state record data_ov085_0213071c), ChangeState(MipKeyState*) (0x0212d268) and UpdateModelAndShadow (0x0212d2b8). All byte-identical. Sound::PlaySub comes from Sound.h and the CalcLib / MtxStack helpers from their headers; the dead d_a_obj_mip_keyPlaySubHold declaration is gone."
+    "ACTOR CLEANUP (1028). The seven C-linkage helpers are members of daObj_Mip_Key_c: FinishConversation (0x0212cd0c), StateCarried / StateCarriedEnter (0x0212cd80 / 0x0212d038, the execute / enter words of the carried state record sMipKeyCarriedState), StateLoose / StateLooseEnter (0x0212d108 / 0x0212d24c, the loose state record sMipKeyLooseState), ChangeState(MipKeyState*) (0x0212d268) and UpdateModelAndShadow (0x0212d2b8). All byte-identical. Sound::PlaySub comes from Sound.h and the CalcLib / MtxStack helpers from their headers; the dead d_a_obj_mip_keyPlaySubHold declaration is gone."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

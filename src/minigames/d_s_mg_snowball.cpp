@@ -391,7 +391,7 @@ extern const u16 sSnowballCourseTiles[33][4] = {
 
 /* A random integer in [0, n): the generator's top 15 bits, scaled. */
 static inline u32 MgRandom(u32 n) {
-    return (((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * n >> 15;
+    return (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * n >> 15;
 }
 extern void DrawOamSprite(OamAttr *attr, int x, int y, struct Matrix2x2 *mtx);
 extern void Mg_SetTopScreenYOffset(int);
@@ -399,7 +399,7 @@ extern void SetBg2Offset(int, int);
 extern void SetBg3Offset(int, int);
 extern void SetSubBg2Offset(int, int);
 extern void SetSubBg3Offset(int, int);
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 void Mg_DrawNumberRotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
 s32 GetGameLanguage(void);
@@ -1525,10 +1525,10 @@ void dScMgSnowball_c::ResetScene() {
     mSpinAxis = sUnitY;
     func_0203ce80(&axis, &mSpinAxis);
 
-    mSpinQuat[0] = data_02092768.x;
-    mSpinQuat[1] = data_02092768.y;
-    mSpinQuat[2] = data_02092768.z;
-    mSpinQuat[3] = data_02092768.w;
+    mSpinQuat[0] = gIdentityQuaternion.x;
+    mSpinQuat[1] = gIdentityQuaternion.y;
+    mSpinQuat[2] = gIdentityQuaternion.z;
+    mSpinQuat[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mSpinQuat, &sUnitY, &mSpinAxis);
     Quaternion_Normalize(mSpinQuat);
 
@@ -2406,7 +2406,7 @@ void dScMgSnowball_c::Bit_InitAll() {
 
     for (j = 0; j < BIT_NUM; j++) {
         mBits[j].x = MgRandom(32) << 15;
-        r = RandomIntInternal(&data_0209d4b8.value);
+        r = RandomIntInternal(&gMinigameRng.value);
         q = (((r >> 16) & 0x7fff) * 0x18) >> 15;
         mBits[j].y = mScroll.y - 0x8000 + (q << 15);
         mBits[j].active = 1;
@@ -2414,7 +2414,7 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[j].kind = 0;
         mBits[j].driftState = 0;
         mBits[j].spriteA = MgRandom(5);
-        r = RandomIntInternal(&data_0209d4b8.value);
+        r = RandomIntInternal(&gMinigameRng.value);
         v = mBits[j].spriteA + ((((r >> 16) & 0x7fff) * 4) >> 15) + 1;
         v = v & 0xff;
         if (v >= 5)

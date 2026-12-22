@@ -20,7 +20,7 @@
  * D2 homeless. Under `#pragma defer_codegen off` .text is ROM-ascending.
  *
  * STATES. mState (daObjBlockS_c::State) indexes the table at
- * data_ov098_0213c878, built by __sinit_ov098_0213c058 from fourteen
+ * sBlockSStateTable, built by __sinit_ov098_0213c058 from fourteen
  * member-pointer words in .data (0x0213c458..0x0213c4c0) into seven
  * {enter, update} pairs. Rows read from the ROM:
  *   0 IDLE       enter 02138b18  update 021389f8
@@ -135,15 +135,14 @@ int GetSlideLossFactor(int x);
 
 extern "C" int Math_Function_0203b14c(int *dst, int a, int b, int c, int d);
 
-
-/* The state table: data_ov098_0213c878 holds one {enter, update} pair of
+/* The state table: sBlockSStateTable holds one {enter, update} pair of
    member pointers per state, indexed by mState. */
 typedef void (daObjBlockS_c::*BlockSStateFn)();
 struct BlockSStateEntry {
     BlockSStateFn enter;
     BlockSStateFn update;
 };
-extern BlockSStateEntry data_ov098_0213c878[];
+extern BlockSStateEntry sBlockSStateTable[];
 
 extern ModelFile gBrokenBlockSModelFile;
 extern ClsnFile gBrokenBlockSCollisionFile;
@@ -545,18 +544,18 @@ void daObjBlockS_c::EnterIdle() {
 }
 
 /* Enters state `i`: stores it in mState and calls that row's enter member of
- * the table at data_ov098_0213c878. */
+ * the table at sBlockSStateTable. */
 void daObjBlockS_c::SetState(int state) {
     mState = state;
     int j = mState;
-    (this->*data_ov098_0213c878[j].enter)();
+    (this->*sBlockSStateTable[j].enter)();
 }
 
 /* Runs the update member of the current state's row (called once a frame
  * from the end of Behavior). */
 void daObjBlockS_c::CallStateUpdate() {
     int j = mState;
-    (this->*data_ov098_0213c878[j].update)();
+    (this->*sBlockSStateTable[j].update)();
 }
 
 /* Returns 1 when the crate is on the ground and the floor's CLPS entry has
@@ -1285,12 +1284,12 @@ extern BlockSStateFn data_ov098_0213c460;
 extern BlockSStateFn data_ov098_0213c4c0;
 extern BlockSStateFn data_ov098_0213c4b8;
 
-BlockSStateEntry data_ov098_0213c878[7] = {
-    { data_ov098_0213c4a8, data_ov098_0213c488 },   /* STATE_IDLE */
-    { data_ov098_0213c490, data_ov098_0213c468 },   /* STATE_CARRIED */
-    { data_ov098_0213c498, data_ov098_0213c470 },   /* STATE_THROWN */
-    { data_ov098_0213c4b0, data_ov098_0213c480 },   /* STATE_SPIT_OUT */
-    { data_ov098_0213c4a0, data_ov098_0213c478 },   /* STATE_BOUNCING */
-    { data_ov098_0213c458, data_ov098_0213c460 },   /* STATE_IN_MOUTH */
-    { data_ov098_0213c4c0, data_ov098_0213c4b8 },   /* STATE_BROKEN */
+BlockSStateEntry sBlockSStateTable[7] = {
+    {data_ov098_0213c4a8, data_ov098_0213c488}, /* STATE_IDLE */
+    {data_ov098_0213c490, data_ov098_0213c468}, /* STATE_CARRIED */
+    {data_ov098_0213c498, data_ov098_0213c470}, /* STATE_THROWN */
+    {data_ov098_0213c4b0, data_ov098_0213c480}, /* STATE_SPIT_OUT */
+    {data_ov098_0213c4a0, data_ov098_0213c478}, /* STATE_BOUNCING */
+    {data_ov098_0213c458, data_ov098_0213c460}, /* STATE_IN_MOUTH */
+    {data_ov098_0213c4c0, data_ov098_0213c4b8}, /* STATE_BROKEN */
 };

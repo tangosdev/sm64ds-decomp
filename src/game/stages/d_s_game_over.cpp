@@ -101,7 +101,7 @@ extern int gFrameStep;
  * the spelling the rest of the tree uses for this pair. */
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
-extern u8 data_0209f204;
+extern u8 gVsTimeUp;
 /* u16* spelling for UpdateButtonPalettes' `p += ...` and 16-bit stores, no cast needed.
  * Ergonomics, not a constraint: the void* form compiles to identical bytes
  * at both consumers (see notes/experiments/gameover-2711-bg1scrptr-u16.md).
@@ -287,7 +287,7 @@ s32 dScGameOver_c::InitResources() {
     gSubScreenLayers = 0x14;
     GX_SetVisiblePlane(gMainScreenLayers);
     GXS_SetVisiblePlane(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ);
-    data_0209f204 = 1;
+    gVsTimeUp = 1;
     Sound::LoadInitialGroup(2);
     Sound::LoadAndSetMusic_Layer1(0x15);
     gFrameStep = 1;

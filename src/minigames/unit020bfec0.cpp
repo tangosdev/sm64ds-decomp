@@ -84,8 +84,8 @@ void func_0203cebc(void *, void *, void *, void *);
 Matrix4x3 data_ov006_0213aee8 = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                  0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
 /* The scene-shared start position and rotation of the dealer and the walker. */
-extern Vector3 data_020a0ebc;
-extern Vector3_16 data_020a0edc;
+extern Vector3 gZeroVector3;
+extern Vector3_16 gZeroVector3_16;
 /* Per-record constants and tables in arm9. */
 extern Vector3 sPetalUpAxis;
 /* 20.12 point the paused walker aims at. */
@@ -130,7 +130,7 @@ VecFx32 data_ov006_0213ace0[3] = {
     {0xc000, 0, -0x11000},
     {0x27000, 0, -0x11000},
 };
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 extern dClipper gClipper;
 extern dFdBrightness_c *gSceneFader;
 /* The presenter's BTA images: each name starts a file the face plays. */
@@ -339,10 +339,10 @@ void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
     mAxis.y = sAxis.y;
     mAxis.z = sAxis.z;
     func_0203cd80(&mAxis, RandomIntInternal(&data_0209e650.value));
-    mRot[0] = data_02092768.x;
-    mRot[1] = data_02092768.y;
-    mRot[2] = data_02092768.z;
-    mRot[3] = data_02092768.w;
+    mRot[0] = gIdentityQuaternion.x;
+    mRot[1] = gIdentityQuaternion.y;
+    mRot[2] = gIdentityQuaternion.z;
+    mRot[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mRot, &sAxis, &mAxis);
     mActive = 1;
 }
@@ -380,7 +380,7 @@ void FallingPetal::Update() {
     dir.z = flow.z;
     if (NormalizeVec3IfNonZero(&dir) == 0)
         return;
-    Quaternion turn = data_02092768;
+    Quaternion turn = gIdentityQuaternion;
     Quaternion_FromVector3(&target, &mAxis, &dir);
     Quaternion_SLerp((int *)&turn, (int *)&target, 0x200, (int *)&turn);
     Quaternion_Normalize((int *)&turn);
@@ -938,12 +938,12 @@ int Dealer::Load() {
     dExtFrameCtrl_c::LoadFile(mLoseAnim);
     mModel.SetAnim(*(BCA_File *)mWaitAnim.filePtr, 0, 0, 0x800, 0);
     ResetMatrices();
-    mPos.x = data_020a0ebc.x;
-    mPos.y = data_020a0ebc.y;
-    mPos.z = data_020a0ebc.z;
-    mRot[0] = data_020a0edc.x;
-    mRot[1] = data_020a0edc.y;
-    mRot[2] = data_020a0edc.z;
+    mPos.x = gZeroVector3.x;
+    mPos.y = gZeroVector3.y;
+    mPos.z = gZeroVector3.z;
+    mRot[0] = gZeroVector3_16.x;
+    mRot[1] = gZeroVector3_16.y;
+    mRot[2] = gZeroVector3_16.z;
     mDealCounter = 0;
     mModel.HideMaterial(1, 0);
     PlayIdle();
@@ -1346,12 +1346,12 @@ void MascotWalker::Load() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mPos.x = data_020a0ebc.x;
-    mPos.y = data_020a0ebc.y;
-    mPos.z = data_020a0ebc.z;
-    mAngleX = data_020a0edc.x;
-    mAngleY = data_020a0edc.y;
-    mAngleZ = data_020a0edc.z;
+    mPos.x = gZeroVector3.x;
+    mPos.y = gZeroVector3.y;
+    mPos.z = gZeroVector3.z;
+    mAngleX = gZeroVector3_16.x;
+    mAngleY = gZeroVector3_16.y;
+    mAngleZ = gZeroVector3_16.z;
     StartNextPath();
 }
 

@@ -185,7 +185,7 @@
       "evidence": "sub-screen layer-enable byte committed by func_02019144 and shared with scene/minigame code."
     },
     {
-      "symbol": "data_0209d458",
+      "symbol": "gSubScreenWindows",
       "address": "0x0209d458",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -199,14 +199,14 @@
       "evidence": "main-screen layer-enable byte committed by func_02019144 and shared with scene code."
     },
     {
-      "symbol": "data_0209d460",
+      "symbol": "gMainScreenWindows",
       "address": "0x0209d460",
       "size": "0x1",
       "binding": "STB_GLOBAL",
       "evidence": "main-screen window/visibility byte read by minigame transitions."
     },
     {
-      "symbol": "data_0209d464",
+      "symbol": "gSwapBuffersRequested",
       "address": "0x0209d464",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -339,14 +339,14 @@
       "evidence": "brightness fader pointer cleared during display bring-up."
     },
     {
-      "symbol": "data_0209d4b0",
+      "symbol": "gTransitionFader",
       "address": "0x0209d4b0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "active transition fader pointer cleared during display bring-up."
     },
     {
-      "symbol": "data_0209d4b4",
+      "symbol": "gSoundMode",
       "address": "0x0209d4b4",
       "size": "0x4",
       "binding": "STB_GLOBAL",

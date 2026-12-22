@@ -38,7 +38,7 @@ extern dFdBrightness_c *gSceneFader;
 /* Whether the boot job InitResources starts has finished. d_s_boot's own
    .bss; only InitResources and Behavior read it. */
 extern u8 sBootJobDone;
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 extern int gFrameStep;
 extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
@@ -161,8 +161,8 @@ s32 dScBoot_c::Behavior() {
     int frameStep;
 
     frameStep = gFrameStep;
-    keysHeld = data_020a0e58[gActivePlayerSlot].held;
-    keysPressed = data_020a0e58[gActivePlayerSlot].pressed;
+    keysHeld = gButtonInputs[gActivePlayerSlot].held;
+    keysPressed = gButtonInputs[gActivePlayerSlot].pressed;
 
     if (sBootJobDone == 0) {
         sBootJobDone = func_0201a1bc();
@@ -376,7 +376,7 @@ void dScBoot_c::UpdateButtonPalettes() {
 }
 
 /* Absorbed from the retired arm9 helper at 0x02005324..0x02005348: the
- * Init of the camera state SetLookTargetState enters (data_0209b0d8, whose
+ * Init of the camera state SetLookTargetState enters (sCameraLookTargetState, whose
  * Main is LookTargetState_Main): back the camera up as for a talk and
  * switch to mode 0x19. Defined last because this file emits .text in
  * reverse source order, so the lead body lands at the run's left edge. */

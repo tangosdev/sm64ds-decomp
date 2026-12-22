@@ -107,12 +107,12 @@ extern u8 gLocalPlayerId;              /* CURR_PLAYER_ID */
 extern u8 gGameMode;                   /* CURRENT_GAMEMODE */
 extern daPly_c *gPlayers[];            /* PLAYER_ARR */
 extern u32 gNextActorUpdateMask;       /* NEXT_ACTOR_UPDATE_FLAGS */
-extern dFdBrightness_c *data_0209d4b0; /* KS_FADER */
+extern dFdBrightness_c *gTransitionFader; /* KS_FADER */
 extern dFdBrightness_c *gSceneFader;   /* SCENE_FADER */
 extern u8 gMainScreenLayers;           /* TOP_SCREEN_RELATED */
-extern u8 data_0209d66c;               /* set to close the open message */
+extern u8 gMsgAdvanceRequested;        /* set to close the open message */
 extern s8 gNextSublevel;               /* NEXT_LEVEL_ID */
-extern PadData data_020a0e58[];        /* BUTTON_INPUT_ARR, one per player */
+extern PadData gButtonInputs[];        /* BUTTON_INPUT_ARR, one per player */
 extern dCamera_c *gCamera;             /* CAMERA */
 extern int gWaterfallSoundsDisabled[];
 
@@ -4640,7 +4640,7 @@ void KuppaScript::Process() {
             if (command == KS_SKIP_ON_INPUT) {
                 if (gSceneFader->IsBetweenStartAndEnd() == 0) {
                     u32 i = gActivePlayerSlot;
-                    if (data_020a0e58[i].pressed != 0 || IsTouchJustBegun(i)) {
+                    if (gButtonInputs[i].pressed != 0 || IsTouchJustBegun(i)) {
                         dScene_c::StartSceneFade(1, 0, 0);
                         Sound::StopLoadedMusic_Layer1(0x3c);
                     }
@@ -4664,7 +4664,7 @@ void KuppaScript::Process() {
                         first = 0x16;
                     Message::OpenMessage(first);
                 } else if (last == frame) {
-                    data_0209d66c = 1;
+                    gMsgAdvanceRequested = 1;
                 }
             } else if (command == KS_LOAD_LEVEL) {
                 LoadLevelNoReturn((s8)s[6], s[7], (s8)s[8], 0);
@@ -4672,32 +4672,32 @@ void KuppaScript::Process() {
                 if (!IsCastleFallCutsceneRunning())
                     Sound::StopLoadedMusic_Layer1(0x3c);
                 dScene_c::SetAndStopColorFader();
-                data_0209d4b0 = 0;
+                gTransitionFader = 0;
             } else if (command == KS_WHITE_FADE_FORWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToStart();
                 f->color = 0x7fff;
                 f->SetForwardTime(14, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_WHITE_FADE_BACKWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToEnd();
                 f->color = 0x7fff;
                 f->SetBackwardTime(80, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_BLACK_FADE_FORWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToStart();
                 f->color = 0;
                 f->SetForwardTime(30, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_BLACK_FADE_BACKWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 gMainScreenLayers = DISPLAY_LAYER_OBJ;
                 f->SetToEnd();
                 f->color = 0;
                 f->SetBackwardTime(80, 0);
-                data_0209d4b0 = f;
+                gTransitionFader = f;
             } else if (command == KS_SCENE_FADE) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToEnd();

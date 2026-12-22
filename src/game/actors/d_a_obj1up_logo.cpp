@@ -45,7 +45,7 @@ enum {
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x436, texture-sequence file 0x437). mwcc emits
  * __sinit_d_a_obj1up_logo.cpp from those definitions. */
-extern ModelFile data_ov002_02110aa4;  /* BMD */
+extern ModelFile gBig1upNumberModelFile;            /* BMD */
 extern TexSeqFile gBig1upNumberTextureSequenceFile; /* BTP */
 
 /* Emission order is ROM order. Do not reorder. */
@@ -63,7 +63,7 @@ void daObj1UpLogo_c::SetFollowTarget(dActor_c *owner) {
 }
 
 s32 daObj1UpLogo_c::CleanupResources() {
-    data_ov002_02110aa4.Release();
+    gBig1upNumberModelFile.Release();
     gBig1upNumberTextureSequenceFile.Release();
     return 1;
 }
@@ -134,9 +134,9 @@ s32 daObj1UpLogo_c::InitResources() {
     unsigned int count = param1;
     unsigned short frame = (unsigned short)(count > kFrameCountCap ? kLastFrame : (count - 1));
     dExtAnmTexPat_c::LoadFile(gBig1upNumberTextureSequenceFile);
-    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_02110aa4), 1, -1) == 0)
+    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gBig1upNumberModelFile), 1, -1) == 0)
         return 0;
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov002_02110aa4.filePtr,
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gBig1upNumberModelFile.filePtr,
                              *(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr);
     mTextureSequence.SetFile(*(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr, kBtpFlags, 0,
                              frame);
@@ -173,5 +173,5 @@ extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_OBJ_1UPLOGO = {
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x436), then the texture-sequence handle
  * (file 0x437). */
-ModelFile data_ov002_02110aa4(ASSET_BIG_1UP_NUMBER_BMD);
+ModelFile gBig1upNumberModelFile(ASSET_BIG_1UP_NUMBER_BMD);
 TexSeqFile gBig1upNumberTextureSequenceFile(ASSET_BIG_1UP_NUMBER_BTP);

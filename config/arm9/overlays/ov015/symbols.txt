@@ -275,11 +275,11 @@ gBkDossunbarLModelFile kind:bss addr:0x021149b4
 @939 kind:bss addr:0x021149c8
 @940 kind:bss addr:0x021149d4
 @943 kind:bss addr:0x021149e0
-data_ov015_021149ec kind:bss addr:0x021149ec
+sBkDossunbarExecuteStateTable kind:bss addr:0x021149ec
 data_ov015_021149f0 kind:bss addr:0x021149f0 ambiguous
 data_ov015_021149fc kind:bss addr:0x021149fc ambiguous
 data_ov015_02114a18 kind:bss addr:0x02114a18 ambiguous
-data_ov015_02114a24 kind:bss addr:0x02114a24
+sBkDossunbarEnterStateTable kind:bss addr:0x02114a24
 gBkLift01CollisionFile kind:bss addr:0x02114a5c
 gBkLift01ModelFile kind:bss addr:0x02114a64
 @45 kind:bss addr:0x02114a6c

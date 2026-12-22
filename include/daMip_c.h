@@ -49,10 +49,10 @@ struct daMip_c : dEnemyBase_c {
     dBgCh_Actr                 mWithMeshClsn;         /* 0x144 */
     dExtAnmModel_c mAnmModel;                         /* 0x300 */
     /* The current animation-state descriptor. Behavior compares it by ADDRESS
-       against four file-scope ov085 objects (0213068c / 021306ac / 021306bc /
-       021306dc) and reads a pointer-to-member sequence out of it at +0x08, so it
-       is a pointer with no recovered type; func_ov085_0212bc78(this, record)
-       assigns it. */
+       against sMipSaveTalkState, sMipCaughtState, sMipReleasedState and
+       sMipTalkState and reads a pointer-to-member sequence out of it at +0x08,
+       so it is a pointer with no recovered type; func_ov085_0212bc78(this,
+       record) assigns it. */
     s32                          mState;                /* 0x364 */
     dExtShadowModel_c mShadowModel;                     /* 0x368 */
     /* 0212bcc8 / 0212bdbc copy gScratchMtx here then DropShadowRadHeight. */
@@ -146,21 +146,21 @@ struct daMip_c : dEnemyBase_c {
     /* --- the eight animation states ---
        Each pair is one 16-byte .bss record = {Init, Main}; the pairing and the
        order are proven by __sinit_ov085_0212f5ec, which builds all eight. */
-    int  StateStartleInit();               /* record 0x0213066c */
+    int StateStartleInit(); /* sMipStartleState */
     int  StateStartleMain();
-    int  StateFleeInit();                  /* record 0x0213067c */
+    int StateFleeInit(); /* sMipFleeState */
     int  StateFleeMain();
-    int  StateSaveTalkInit();              /* record 0x0213068c */
+    int StateSaveTalkInit(); /* sMipSaveTalkState */
     int  StateSaveTalkMain();
-    int  StateRestInit();                  /* record 0x0213069c */
+    int StateRestInit(); /* sMipRestState */
     int  StateRestMain();
-    int  StateCaughtInit();                /* record 0x021306ac */
+    int StateCaughtInit(); /* sMipCaughtState */
     int  StateCaughtMain();
-    int  StateReleasedInit();              /* record 0x021306bc */
+    int StateReleasedInit(); /* sMipReleasedState */
     int  StateReleasedMain();
-    int  StateIdleInit();                  /* record 0x021306cc */
+    int StateIdleInit(); /* sMipIdleState */
     int  StateIdleMain();
-    int  StateTalkInit();                  /* record 0x021306dc */
+    int StateTalkInit(); /* sMipTalkState */
     int  StateTalkMain();
 };
 

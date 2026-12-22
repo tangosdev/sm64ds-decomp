@@ -69,7 +69,7 @@ Formerly the coined `Crate`. Bodies read: `InitResources`, `Behavior`, `Render`,
 | --- | --- | --- |
 | 0x4e8 | `mHomePos` | `InitResources` copies `mPosX/mPosY/mPosZ` into it once; `Behavior` passes `&mHomePos` as the second `Vector3 *` of `Vec3_HorzDist(&mPos, …)`. A spawn position kept to measure drift. |
 | 0x500/0x502/0x504 | `mHomeAngleX/Y/Z` | `InitResources` copies `mAngleX/mAngleY/mAngleZ` into them, in the same run as the position triple above. |
-| 0x560 | `mState` | `SetState(i)` writes `i` to 0x560 and immediately dispatches [data_ov098_0213c878](../config/arm9/overlays/ov098/symbols.txt)[i], a table of pointer-to-member functions — so 0x560 is the state index into that table. `Render` short-circuits on `mState == 6`, the value `Kill`, `OnTurnIntoEgg` and the two destruction paths in `Behavior` all park the crate at. |
+| 0x560 | `mState` | `SetState(i)` writes `i` to 0x560 and immediately dispatches [sBlockSStateTable](../config/arm9/overlays/ov098/symbols.txt)[i], a table of pointer-to-member functions — so 0x560 is the state index into that table. `Render` short-circuits on `mState == 6`, the value `Kill`, `OnTurnIntoEgg` and the two destruction paths in `Behavior` all park the crate at. |
 | 0x5e4 | `mHoldingPlayer` | already typed `daPly_c *`; `Behavior` calls `daPly_c::DropActor()` on it when the pause bit `0x4000000` of `data_0209b454` is set and the crate's own `mFlags & 0x4000000` is set. Only a carrying player can be made to drop the actor. |
 | 0x5f4 | `mClsnYOffset` | `Behavior`'s only use: the crate's own position minus this value in Y is what both `dCcAcPos_c` members' `pos` are set to each frame. A vertical offset from the model origin to the collision origin. |
 | 0x5fc | `mParticleHandle1` | `Behavior` passes the field as the first argument of `Particle::System::New(u32, u32, …)` and stores the returned pointer straight back into it — a handle the particle system reads and rewrites. Effect id `0x13a`. |
@@ -252,7 +252,7 @@ members of the promoted `src/game/actors/d_a_iwante.cpp`.
 
 | Offset | Name | Evidence |
 | --- | --- | --- |
-| 0x48c | `mState` | `Behavior` loads the WORD here, tests `*(p + 8)`, and calls the pointer-to-member at `p + 8` through `this`; it also compares the word against `&data_ov066_0211b07c`. A pointer to the current state descriptor. It was declared `u8` plus 0xf bytes of padding. |
+| 0x48c | `mState` | `Behavior` loads the WORD here, tests `*(p + 8)`, and calls the pointer-to-member at `p + 8` through `this`; it also compares the word against `&sIwanteHandDefeatState`. A pointer to the current state descriptor. It was declared `u8` plus 0xf bytes of padding. |
 | 0x49c | `mPartIdx` | `InitResources` sets it from `param1 & 0xff` (`0xff` becomes 0, `> 2` becomes 0) and switches on 0/1/2 to pick the model, the BTP sequences and the KCL. Case 0 is the body: it spawns two more actors of the same actorID `0xb0` with params 1 and 2. Cases 1 and 2 are those two, mirrored `-/+0x31f000` in X. So the field is which part of the boss this actor is. |
 | 0x4a4/0x4a8/0x4ac | `mRestPosX/Y/Z` | seeded from the actor position on every path, then offset — a hand gets `+/-0x31f000` in X and `-0x32000` in Z. `Behavior` re-derives `mRestPosY = mSpawnPosY + 0x8000` every frame. Was two named scalars inside padding. |
 | 0x4b0/0x4b4/0x4b8 | `mSpawnPosX/Y/Z` | the unmoved position, snapshotted only on the two hands and never written again. |
@@ -359,7 +359,7 @@ same nine functions are now compiled and linked into the ROM from one file.
 | 0x334 | `mStateTimer` | the six state-entry bodies seed it with a frame count (20, 10, 5, 0x18, 10, 10) and the state bodies decrement it and test it against 0 before advancing. Offset, width and countdown role are proven by those bodies; the word "Timer" is coined. It is the last word of the 0x338 both factories allocate, and it was `pad_334` before. |
 
 `mVariant` (0x32c) and `mState` (0x330) were already named. `mState` is read by
-`Behavior`'s state dispatch, which indexes `data_ov015_021149ec` by exactly that word
+`Behavior`'s state dispatch, which indexes `sBkDossunbarExecuteStateTable` by exactly that word
 — the local `struct C { char pad[0x330]; int idx; }` shadow existed only to reach it,
 and the index now reads `mState`. The pointer-to-member call itself still goes through
 that shadow: a PMF's representation is not the same for a polymorphic class.

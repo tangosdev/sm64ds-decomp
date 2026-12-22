@@ -173,8 +173,8 @@ _ZTI7daPkn_c kind:data(any) addr:0x02130bf8
 g_profile_PAKUN kind:data(any) addr:0x02130c04
 _ZTV7daPkn_c kind:data(any) addr:0x02130c28
 data_ov084_02130ca4 kind:data(any) addr:0x02130ca4
-data_ov084_02130cc0 kind:bss addr:0x02130cc0
-data_ov084_02130cc8 kind:bss addr:0x02130cc8
+gKuriboUnbalanceAnimationFile kind:bss addr:0x02130cc0
+gKuriboWaitAnimationFile kind:bss addr:0x02130cc8
 gKuriboStretchAnimationFile kind:bss addr:0x02130cd0
 gKuriboRecoverAnimationFile kind:bss addr:0x02130cd8
 gKuriboRollingAnimationFile kind:bss addr:0x02130ce0
@@ -191,7 +191,7 @@ gKuriboLowModelModelFile kind:bss addr:0x02130d00
 @1949 kind:bss addr:0x02130d50
 @1950 kind:bss addr:0x02130d5c
 @1951 kind:bss addr:0x02130d68
-data_ov084_02130d74 kind:bss addr:0x02130d74
+sKrbStateTable kind:bss addr:0x02130d74
 gRedBombheiWaitAnimFile kind:bss addr:0x02130d9c
 gRedBombheiModelFile kind:bss addr:0x02130da4
 data_ov084_02130dac kind:bss addr:0x02130dac

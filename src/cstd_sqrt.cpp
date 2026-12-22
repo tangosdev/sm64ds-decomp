@@ -26,4 +26,4 @@ struct ZeroVector3s {
     ~ZeroVector3s();
 };
 
-ZeroVector3s data_020a0edc;
+ZeroVector3s gZeroVector3_16;

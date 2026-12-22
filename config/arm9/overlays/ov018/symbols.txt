@@ -169,7 +169,7 @@ gSmLiftModelFile kind:bss addr:0x02113bc8
 gPenguinWait1TextureSequenceFile kind:bss addr:0x02113be8
 gPenguinWait1AnimationFile kind:bss addr:0x02113bf0
 gPenguinAngryTextureSequenceFile kind:bss addr:0x02113bf8
-data_ov018_02113c00 kind:bss addr:0x02113c00
+gPenguinModelFile kind:bss addr:0x02113c00
 gPenguinWalkAnimationFile kind:bss addr:0x02113c08
 @733 kind:bss addr:0x02113c10
 @828 kind:bss addr:0x02113c1c

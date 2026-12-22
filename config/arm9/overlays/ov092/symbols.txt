@@ -48,5 +48,5 @@ gOnimasuModelFile kind:bss addr:0x02132540
 gOnimasuCollisionFile kind:bss addr:0x02132548
 @964 kind:bss addr:0x02132550
 @214 kind:bss addr:0x0213255c
-data_ov092_02132568 kind:bss addr:0x02132568
+sOnmsStateTable kind:bss addr:0x02132568
 data_ov092_021325b0 kind:bss addr:0x021325b0

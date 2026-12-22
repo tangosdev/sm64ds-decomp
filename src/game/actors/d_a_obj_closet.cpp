@@ -13,7 +13,7 @@
  * With nobody talking, Behavior offers talk to a colliding PLAYER (actor
  * 0xbf) standing within a quarter turn of the cupboard's front. With a
  * talker, it turns them to face the cupboard, then runs message 0xb09.
- * data_0209d684 picks the ending: 1 waits out the talk (jingle 0x98),
+ * gMessageResult picks the ending: 1 waits out the talk (jingle 0x98),
  * 2 puts up the saving banner (jingle 0x97, text 0x295), and anything
  * else opens the minigame menu while data_0209d660 is clear.
  *
@@ -69,7 +69,7 @@ int AngleDiff(int a, int b);
 }
 void StartMinigameMenu(unsigned char returnToRecRoom);
 
-extern u8 data_0209d684;
+extern u8 gMessageResult;
 extern u8 data_0209d660;
 
 /* Emission order is ROM order: the destructor pair must stay first.
@@ -120,7 +120,7 @@ s32 daObjCloset_c::Behavior() {
             /* The message is up. Wait. */
             break;
         default: {
-            u8 result = data_0209d684;
+            u8 result = gMessageResult;
             if (mMessageID == kMenuMessage) {
                 if (result == kResultFinish) {
                     if (mSoundStarted == 0) {

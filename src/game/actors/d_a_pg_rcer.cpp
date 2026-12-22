@@ -29,7 +29,7 @@
 
 extern "C" {
 
-extern unsigned char data_0209d684;                /* talk-script choice */
+extern unsigned char gMessageResult; /* talk-script choice */
 }
 extern unsigned char NumStars(void);
 
@@ -255,7 +255,7 @@ int daPgRcer_c::StateShowInitText() {
     }
     case 1:
         if (mTalkPlayer->GetTalkState() == 2) {
-            unsigned char choice = data_0209d684;
+            unsigned char choice = gMessageResult;
             if (choice == 1) {
                 func_02012790(0x98);
                 SetState(2);

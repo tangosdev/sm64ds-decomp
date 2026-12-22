@@ -142,7 +142,7 @@
       "evidence": "compiler-generated destructor-registration node for the model handle"
     },
     {
-      "symbol": "data_ov098_0213c8fc",
+      "symbol": "sCnnStateTable",
       "address": "0x0213c8fc",
       "size": "0x00000020",
       "binding": "STB_GLOBAL",
@@ -510,7 +510,7 @@
       "source": "0x0213c2b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c8fc",
+      "symbol": "sCnnStateTable",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c8fc"

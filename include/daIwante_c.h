@@ -65,7 +65,7 @@ struct daIwante_c : dBgActor_c {
     /* Drop-shadow matrix passed to DropShadowRadHeight. */
     Matrix4x3 mShadowMtx; /* 0x45c */
     /* Behavior loads this word and calls through the pointer-to-member at
-       +8 of what it points at, and compares it against &data_ov066_0211b07c --
+       +8 of what it points at, and compares it against &sIwanteHandDefeatState --
        so it is a pointer to the current state descriptor, not a byte.
        SetState is what installs one. */
     EyerokState *mState;                                    /* 0x48c */

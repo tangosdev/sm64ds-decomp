@@ -20,7 +20,7 @@
  * Leftover: CapIconMgr_SetMapIconShown and CapIconMgr_ClearDispatched are
  *   CapIconMgr's; this TU declares them locally.
  * Shared list state is declared in CapIconMgr.h and defined by the manager.
- * Leftover: data_0209f3e8 remains an external slot-table linker name.
+ * Leftover: gMapCapIconActors is an arm9 slot table this TU declares locally.
  */
 #pragma defer_codegen off
 
@@ -40,7 +40,7 @@ typedef struct {
 
 extern "C" {
 
-extern int data_0209f3e8[];
+extern int gMapCapIconActors[];
 }
 extern void CapIconMgr_SetMapIconShown(dCapIcon_c *icon, int shown);
 extern void CapIconMgr_ClearDispatched(int character);
@@ -51,9 +51,9 @@ void dCapIcon_c::Unlink()
         return;
 
     if (mSlot != -1) {
-        if ((dActor_c *)data_0209f3e8[mSlot] == mOwner) {
+        if ((dActor_c *)gMapCapIconActors[mSlot] == mOwner) {
             CapIconMgr_SetMapIconShown(this, 0);
-            data_0209f3e8[mSlot] = 0;
+            gMapCapIconActors[mSlot] = 0;
             CapIconMgr_ClearDispatched(mCharacter);
         }
     }

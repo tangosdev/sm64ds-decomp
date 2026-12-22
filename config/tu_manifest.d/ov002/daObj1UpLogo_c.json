@@ -133,7 +133,7 @@
       "evidence": "texture-sequence file handle constructed with file ID 0x437; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov002_02110aa4",
+      "symbol": "gBig1upNumberModelFile",
       "address": "0x02110aa4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -614,7 +614,7 @@
       "source": "0x021072e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110aa4",
+      "symbol": "gBig1upNumberModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110aa4"

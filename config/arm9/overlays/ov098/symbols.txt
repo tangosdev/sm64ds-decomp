@@ -161,11 +161,11 @@ gBrokenBlockSModelFile kind:bss addr:0x0213c850
 gBrokenBlockSCollisionFile kind:bss addr:0x0213c858
 @1560 kind:bss addr:0x0213c860
 @1561 kind:bss addr:0x0213c86c
-data_ov098_0213c878 kind:bss addr:0x0213c878
+sBlockSStateTable kind:bss addr:0x0213c878
 gHoudaiModelFile kind:bss addr:0x0213c8e8
 @445 kind:bss addr:0x0213c8f0
-data_ov098_0213c8fc kind:bss addr:0x0213c8fc
+sCnnStateTable kind:bss addr:0x0213c8fc
 gWaterBombModelFile kind:bss addr:0x0213c91c
 @513 kind:bss addr:0x0213c924
-data_ov098_0213c930 kind:bss addr:0x0213c930
+sWbmStateTable kind:bss addr:0x0213c930
 data_ov098_0213c948 kind:bss addr:0x0213c948

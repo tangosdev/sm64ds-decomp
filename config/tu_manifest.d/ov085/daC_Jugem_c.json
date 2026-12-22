@@ -375,77 +375,77 @@
       "evidence": "compiler-generated destructor-registration node for the 0x2d9 texture-sequence handle"
     },
     {
-      "symbol": "data_ov085_02130790",
+      "symbol": "sCJugemArriveState",
       "address": "0x02130790",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021302cc/0x021302fc; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_021307a0",
+      "symbol": "sCJugemIntroState",
       "address": "0x021307a0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x0213029c/0x02130274; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_021307b0",
+      "symbol": "sCJugemTurnState",
       "address": "0x021307b0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021302ec/0x0213028c; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_021307c0",
+      "symbol": "sCJugemGuideState",
       "address": "0x021307c0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021302e4/0x021302b4; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_021307d0",
+      "symbol": "sCJugemHoverState",
       "address": "0x021307d0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x0213025c/0x021302d4; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_021307e0",
+      "symbol": "sCJugemHiddenState",
       "address": "0x021307e0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021302bc/0x0213026c; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_021307f0",
+      "symbol": "sCJugemBobState",
       "address": "0x021307f0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021302c4/0x0213027c; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_02130800",
+      "symbol": "sCJugemFlyToPlayerState",
       "address": "0x02130800",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x02130254/0x021302dc; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_02130810",
+      "symbol": "sCJugemTalkState",
       "address": "0x02130810",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021302a4/0x02130294; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_02130820",
+      "symbol": "sCJugemApproachState",
       "address": "0x02130820",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021302ac/0x02130284; SetState indexes it as StateFn[2]"
     },
     {
-      "symbol": "data_ov085_02130830",
+      "symbol": "sCJugemLeaveState",
       "address": "0x02130830",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -732,7 +732,7 @@
       "source": "0x0212fd10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021307d0",
+      "symbol": "sCJugemHoverState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021307d0"
@@ -762,7 +762,7 @@
       "source": "0x0212fd1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021307e0",
+      "symbol": "sCJugemHiddenState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021307e0"
@@ -792,7 +792,7 @@
       "source": "0x0212fd28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130800",
+      "symbol": "sCJugemFlyToPlayerState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130800"
@@ -822,7 +822,7 @@
       "source": "0x0212fd34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130810",
+      "symbol": "sCJugemTalkState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130810"
@@ -852,7 +852,7 @@
       "source": "0x0212fd40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130830",
+      "symbol": "sCJugemLeaveState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130830"
@@ -882,7 +882,7 @@
       "source": "0x0212fd4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130790",
+      "symbol": "sCJugemArriveState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130790"
@@ -912,7 +912,7 @@
       "source": "0x0212fd58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021307b0",
+      "symbol": "sCJugemTurnState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021307b0"
@@ -942,7 +942,7 @@
       "source": "0x0212fd64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021307c0",
+      "symbol": "sCJugemGuideState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021307c0"
@@ -972,7 +972,7 @@
       "source": "0x0212fd70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021307f0",
+      "symbol": "sCJugemBobState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021307f0"
@@ -1002,7 +1002,7 @@
       "source": "0x0212fd7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130820",
+      "symbol": "sCJugemApproachState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130820"
@@ -1032,7 +1032,7 @@
       "source": "0x0212fd88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021307a0",
+      "symbol": "sCJugemIntroState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021307a0"
@@ -1505,8 +1505,8 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold func_ov085_0212d73c and the one that held func_ov085_0212e858; kept the first. RESOLVED: the generated head was discarded rather than kept-with-the-other-commented-out, so nothing is left commented out for review. Vec3_HorzAngle is declared exactly ONCE for the whole TU, in the single reconciled extern \"C\" block at the head of src_tu/actors/d_a_c_jugem.cpp, and every member reaches it through that one spelling. Checked per-note against the assembled source: one declaration line, the remaining occurrences are call sites. tubuild verify then reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it in place.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Matrix4x3_FromRotationY' differs between the legacy file that used to hold func_ov085_0212e5ac and the one that held func_ov085_0212e858; kept the first. RESOLVED: the generated head was discarded rather than kept-with-the-other-commented-out, so nothing is left commented out for review. Matrix4x3_FromRotationY is declared exactly ONCE for the whole TU, in the single reconciled extern \"C\" block at the head of src_tu/actors/d_a_c_jugem.cpp, and every member reaches it through that one spelling. Checked per-note against the assembled source: one declaration line, the remaining occurrences are call sites. tubuild verify then reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it in place.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MulVec3Mat4x3' differs between the legacy file that used to hold func_ov085_0212e5ac and the one that held func_ov085_0212e858; kept the first. RESOLVED: the generated head was discarded rather than kept-with-the-other-commented-out, so nothing is left commented out for review. MulVec3Mat4x3 is declared exactly ONCE for the whole TU, in the single reconciled extern \"C\" block at the head of src_tu/actors/d_a_c_jugem.cpp, and every member reaches it through that one spelling. Checked per-note against the assembled source: one declaration line, the remaining occurrences are call sites. tubuild verify then reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it in place.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021307e0' differs between the legacy file that used to hold func_ov085_0212d5dc and the one that held _ZN11daC_Jugem_c8BehaviorEv; kept the first. RESOLVED: the generated head was discarded rather than kept-with-the-other-commented-out, so nothing is left commented out for review. data_ov085_021307e0 is declared exactly ONCE for the whole TU, in the single reconciled extern \"C\" block at the head of src_tu/actors/d_a_c_jugem.cpp, and every member reaches it through that one spelling, `extern JugemInitPMF data_ov085_021307e0`. This is one of the state objects the class drives itself with, and the two legacy files saw different halves of it: the setter at 0x0212e728 uses the pointer-to-member at offset 0, Behavior the one at offset 8. The reconciled declaration is the union, not either half. Checked per-note against the assembled source: one declaration line, the remaining occurrences are call sites. tubuild verify then reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it in place.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021307d0' differs between the legacy file that used to hold _ZN11daC_Jugem_c8BehaviorEv and the one that held _ZN11daC_Jugem_c13InitResourcesEv; kept the first. RESOLVED: the generated head was discarded rather than kept-with-the-other-commented-out, so nothing is left commented out for review. data_ov085_021307d0 is declared exactly ONCE for the whole TU, in the single reconciled extern \"C\" block at the head of src_tu/actors/d_a_c_jugem.cpp, and every member reaches it through that one spelling, `extern JugemInitPMF data_ov085_021307d0` -- same state-object pair as the other 0x021307xx rows, declared on the union of the two legacy views. Checked per-note against the assembled source: one declaration line, the remaining occurrences are call sites. tubuild verify then reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it in place.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sCJugemHiddenState' differs between the legacy file that used to hold func_ov085_0212d5dc and the one that held _ZN11daC_Jugem_c8BehaviorEv; kept the first. RESOLVED: the generated head was discarded rather than kept-with-the-other-commented-out, so nothing is left commented out for review. sCJugemHiddenState is declared exactly ONCE for the whole TU, in the single reconciled extern \"C\" block at the head of src_tu/actors/d_a_c_jugem.cpp, and every member reaches it through that one spelling, `extern JugemInitPMF sCJugemHiddenState`. This is one of the state objects the class drives itself with, and the two legacy files saw different halves of it: the setter at 0x0212e728 uses the pointer-to-member at offset 0, Behavior the one at offset 8. The reconciled declaration is the union, not either half. Checked per-note against the assembled source: one declaration line, the remaining occurrences are call sites. tubuild verify then reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it in place.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sCJugemHoverState' differs between the legacy file that used to hold _ZN11daC_Jugem_c8BehaviorEv and the one that held _ZN11daC_Jugem_c13InitResourcesEv; kept the first. RESOLVED: the generated head was discarded rather than kept-with-the-other-commented-out, so nothing is left commented out for review. sCJugemHoverState is declared exactly ONCE for the whole TU, in the single reconciled extern \"C\" block at the head of src_tu/actors/d_a_c_jugem.cpp, and every member reaches it through that one spelling, `extern JugemInitPMF sCJugemHoverState` -- same state-object pair as the other 0x021307xx rows, declared on the union of the two legacy views. Checked per-note against the assembled source: one declaration line, the remaining occurrences are call sites. tubuild verify then reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it in place.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 's16') differs between the legacy file that used to hold func_ov085_0212d73c and the one that held func_ov085_0212dbdc; kept the first. RESOLVED: neither legacy typedef was kept. Both were dropped in favour of the tree's own spelling -- include/types.h's `typedef signed short s16;`, reached through common.h -- so the assembled TU declares no local integer typedef at all (its only typedefs are the four local shadow types, none of them scalar). Nothing is left commented out for review. tubuild verify reports 33/33 byte MATCH, objisolate clean and reloc-destinations clean with it.",
     "deslop pass (S41): the 25 func_ov085_* helpers are this class's own state machine -- the module sinit writes twelve {enter,run} pointer-to-member records at 0x02130790..0x02130830, SetState installs one and Behavior calls the run slot -- so they are now daC_Jugem_c members under behavior names (StateHover/StateIntro/StateHidden/StateFlyToPlayer/StateTalk/StateLeave plus the variant-1 lead-in StateArrive/StateTurn/StateGuide/StateBob/StateApproach), and the two per-variant shadow updaters are UpdateShadow/UpdateShadowPlayer. mState is typed StateFn*, and unk_2cc/2d0/2dc became mAuxCounter/mVariant/mHidden. Source re-homed to src/game/actors/d_a_c_jugem.cpp; symbols.txt, delinks, decl_common.h, attribution.json, actor_renames.tsv and the decl-agreement baseline re-keyed. The SharedFilePtr/StateFn/Vector3 extern spellings disagree with the sinit file's S16/void*/S12 on purpose (the C file cannot spell them; this side is byte-proved) -- banked in the baseline.",
     "Static initializer folded: the JugemModelFile handle (file 0x2d7), the JugemAnimationFilePtr handle (file 0x2d8), the JugemTexSequenceFilePtr handle (file 0x2d9), their destructor-registration nodes, the eleven state-pair copies and the two carry-offset vectors with destructor registrations make mwcc emit __sinit_d_a_c_jugem.cpp itself (0x370, raw-byte-identical to retail __sinit_ov085_0212fa40 with the same instruction sequence, literal pool order and relocation sites); the handwritten shard is retired. The eight genuine Vector3 locals (StateApproachMain v[3], the volatile look/pos pair, three look/pos pairs, the in/out pairs and the UpdateShadowPlayer struct quintet) are now the same local POD shadow the TU already used elsewhere, so no local Vector3D1 copy exists and the JugemVec3 destructor alias applies cleanly (33/33 still MATCH). @1063-@1067 are fleet-free, kept with no renames. This fold does NOT license the .data PMF descriptors, the profile/RTTI/vtable rows or any other .data.",

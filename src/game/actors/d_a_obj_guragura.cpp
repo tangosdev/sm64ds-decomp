@@ -5,7 +5,7 @@
  * InitResourcesFrom / CleanupResourcesFrom with their own file tables.
  *
  * The slab tilts mTilt toward mTiltTarget, arms mSettleDelay on a landing,
- * and reloads the rest pose from data_02092768 when that countdown hits 0.
+ * and reloads the rest pose from gIdentityQuaternion when that countdown hits 0.
  *
  * What stays, and why:
  * - StoodOnCallback keeps #pragma long_calls -- the ROM veneer is the
@@ -13,7 +13,7 @@
  *   `b` to TiltToward in this same TU is 0xc.
  * - Quaternion_SLerp / FromVector3 / Normalize stay untyped (mTilt
  *   is s32[4]).
- * - Rest-pose data_02092768 and scratch matrix gScratchMtx (arm9).
+ * - Rest-pose gIdentityQuaternion and scratch matrix gScratchMtx (arm9).
  *   math/MtxStack.h types MTX_Concat43 as const int *, so this file
  *   keeps its own Matrix4x3 * spellings of the matrix helpers.
  * - Toucher position is (Vector3 *)(arg + 0x5c); the callback arg
@@ -31,7 +31,7 @@
 #include "ResourceDescriptor.h"
 #include "math/MtxStack.h"
 
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 
 /* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
  * off screen. This int-returning predicate is what makes the ROM
@@ -103,10 +103,10 @@ s32 daObjGuragura_c::Behavior() {
         return 1;
     }
     if (DecIfAbove0_Byte(&mSettleDelay) == 0) {
-        mTiltTarget[0] = data_02092768.x;
-        mTiltTarget[1] = data_02092768.y;
-        mTiltTarget[2] = data_02092768.z;
-        mTiltTarget[3] = data_02092768.w;
+        mTiltTarget[0] = gIdentityQuaternion.x;
+        mTiltTarget[1] = gIdentityQuaternion.y;
+        mTiltTarget[2] = gIdentityQuaternion.z;
+        mTiltTarget[3] = gIdentityQuaternion.w;
     }
     Quaternion_SLerp(mTilt, mTiltTarget, 0x199, mTilt);
     UpdateModelMatrix();

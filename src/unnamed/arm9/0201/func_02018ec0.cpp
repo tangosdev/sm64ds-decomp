@@ -7,7 +7,7 @@
    (dFdColor_c), which KuppaScript.cpp points it at for KS_WHITE/BLACK_FADE_*
    and clears on KS_LOAD_LEVEL. Both classes derive from dFdBrightness_c. */
 extern dFdBrightness_c *data_0209d4ac;
-extern dFdBrightness_c *data_0209d4b0;
+extern dFdBrightness_c *gTransitionFader;
 
 /* Advance the scene's fader. The frame start (func_02019390) calls it every
    frame. */
@@ -21,7 +21,7 @@ void func_02018efc(void) {
 /* Advance the active transition fader. The frame start (func_02019390) calls
    it when the scene's GraphCallback0 lets the frame through. */
 void func_02018ec0(void) {
-    dFdBrightness_c *fader = data_0209d4b0;
+    dFdBrightness_c *fader = gTransitionFader;
     if (!fader)
         return;
     fader->AdvanceFade();
