@@ -274,7 +274,7 @@ name instead of with `*(int *)(m + 4)`-style pokes. Byte-identical.
 `+0x08` of the 0x10-byte record is a byte size and `+0x0c` is the bytes handed
 to the geometry engine, which is why they are `size` and `data`. `+0x00` and
 `+0x04` are `numTransforms` and `transformIds` (2026-12-20):
-`ModelComponents::func_0204488c` reads the record as a count and a byte list,
+`ModelComponents::RenderDisplayListGroup` reads the record as a count and a byte list,
 maps each byte through `BMD_File::transformBoneMap` and stores the transform
 into matrix-stack slot `j` with `G3_StoreMtx(j)`.
 
@@ -283,7 +283,7 @@ into matrix-stack slot `j` with `G3_StoreMtx(j)`.
 `BMD_Material::name` / `textureId` / `paletteId`, and the matching
 `BMD_Texture::name` and `BMD_Palette::name`, are *empirical*, and the
 distinction is worth keeping straight. No matched function in the tree reads
-any of them — the BMD parse itself is still `func_02046564` / `func_020462d0`.
+any of them — the BMD parse itself is still `GetModelBufferSize` / `func_020462d0`.
 What matched code proves is only that the word at `+0x00` of each record is a
 file-relative pointer, because `UpdateFileOffsets` rebases it.
 

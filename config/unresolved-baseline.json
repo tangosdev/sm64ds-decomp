@@ -84,7 +84,7 @@
    ]
   },
   "arm9:0x02044b30": {
-   "name": "_ZN15ModelComponents13func_02044b30Ei",
+   "name": "_ZN15ModelComponents12BindMaterialEi",
    "missing": [
     "@30"
    ]

@@ -13433,3 +13433,60 @@ ov007	0x020bd4a0	func_ov007_020bd4a0	PrepareTextureVram	coined (behavioural): ph
 ov007	0x020bed60	_Z19func_ov007_020bed60iii	_Z14MeshScene_Pokeiii	coined (behavioural, after sMeshScene): pokes the mesh under screen point (x, y): Ov007Mesh::PickPoint then Mesh_Push around it with strength; MeshScene_Update's stylus and cursor pokes
 ov007	0x020beeb0	func_ov007_020beeb0	MeshScene_Update	coined (behavioural): one frame of the mesh backdrop: pokes (MeshScene_Poke), ripples (MeshWave_Update), steps the mesh, applies each visible item's swing pose, blends material and light colours
 ov007	0x020bfe4c	func_ov007_020bfe4c	Camera_Unproject	coined (behavioural, after Ov007Camera): unprojects a 20.12 screen point at depth c through the camera's fovy and inverse view matrix; the picker, sprites (Sprite_UpdateWorldPos) and Ov007Mesh::PickPoint use it
+arm9	0x0203d7b8	func_0203d7b8	HasFileReadFailed	coined (behavioural): whether link error bit 0x80 of gLinkStatusFlags is set; in src/ only CheckFileResult raises that bit. LoadOverlay, UnloadOverlay, func_0201a5cc and dScMB_c test it after a card read
+arm9	0x0203d7d4	func_0203d7d4	CheckFileResult	coined (behavioural): nonzero result passes (1); 0 raises link error bit 0x80 and returns MB_IsMultiBootChild(). HaltOnFileError and Sound::LoadGroupAndSetBank pass it a load's result
+arm9	0x0203d8fc	func_0203d8fc	IsLoadSignalRaised	coined (behavioural): flag 0x2000 of player 0's input record, which func_0203ea5c sets once every present record carries the load request 0x4000; dScEntry_c latches it as mSawLoadSignal
+arm9	0x0203d918	func_0203d918	RaiseLoadRequest	coined (behavioural): sets flag 0x4000 of the local input record; EnterMatchLoading and InitLink call it, and InitLink then waits on IsLoadSignalRaised
+arm9	0x0203d930	func_0203d930	ClearLoadRequest	coined (behavioural): clears the flag RaiseLoadRequest sets, once the course resources are in (dScEntry_c, dScMB_c)
+arm9	0x0203d974	func_0203d974	IsLinkChild	coined (behavioural): nonzero for a download-play child (MB_IsMultiBootChild) or any local player index but 0, i.e. every console but the parent
+arm9	0x0203da3c	func_0203da3c	GetLinkMode	coined (behavioural): returns data_020a0f04, the mode UpdateLinkInput switches its link step on (0 local, 1 and 2 func_0203ea5c, 3 func_0203e20c's MB parent)
+arm9	0x0203dabc	func_0203dabc	GetPlayerTouch	coined (behavioural, after GetPlayerCount): player idx's TPData in data_020a1154; UpdateTouchInfo reads it
+arm9	0x0203dad4	func_0203dad4	GetLinkFrame	coined (behavioural): the local input record's frame counter, which UpdateLinkInput counts up and sends in the link packet; the VS stage seeds from it
+arm9	0x0203dae4	func_0203dae4	GetPlayerKeys	coined (behavioural, after GetPlayerCount): player idx's held keys in data_020a1154; UpdatePadData reads it
+arm9	0x0203dafc	func_0203dafc	SetLocalInputYaw	coined (behavioural): stores inputYaw in the local input record (data_020a1040); dCamera_c::Behavior passes mAngle.y + mInputYawLag
+arm9	0x0203db0c	func_0203db0c	SetPlayerInputYaw	coined (behavioural): stores inputYaw in player idx's record (data_020a1154), the field GetAngleToCamera reads back
+arm9	0x02042778	func_02042778	WaitForVBlank_Veneer	coined (house *_Veneer form): ldr ip / bx ip tail call to WaitForVBlank
+arm9	0x020427c4	func_020427c4	GetMilliseconds	coined (behavioural, after GetMicroseconds): OS_GetTick() * 64 / (HW_SYSTEM_CLOCK / 1000); ShowCrashScreen prints it with 99h59m59s999
+arm9	0x0203ad84	_Z13func_0203ad84v	_Z13LoadBuildTimev	coined (behavioural): reads the ROM file /BUILDTIME (data_020994d4) into gBuildTimeString; the path string is in the ROM
+arm9	0x0203b684	func_0203b684	ResetGlobalTimer	coined (behavioural): zeroes gGlobalTimer (and the unread data_020a0db4 beside it) at boot
+arm9	0x0203cc28	func_0203cc28	Vec3_RotateZ	coined (after Vec3_RotateY in the same file): out.x = x cos - y sin, out.y = x sin + y cos, z kept
+arm9	0x0203cd80	func_0203cd80	Vec3_RotateX	coined (after Vec3_RotateY in the same file): rotates y and z by the angle, x kept
+arm9	0x0203d024	func_0203d024	Vec3_NotEqual	coined (after Vec3_Equal): 1 when any of x, y, z differs, else 0
+arm9	0x020441bc	_ZN11ProcessList13func_020441bcEi	_ZN11ProcessList15GetLoopProcNameEi	coined (behavioural): the name string for a frame-loop phase, data_02082178[i]; the crash screen prints it for fManager_c::m_nowLoopProc
+arm9	0x02044534	_ZN15ModelComponents13func_02044534EiP9Matrix4x3PK7VecFx32	_ZN15ModelComponents20RenderBillboardGroupEiP9Matrix4x3PK7VecFx32	coined (behavioural): Render's path for a bone whose BMD_Bone flags bit 0 is set: swaps the bone rotation for a view-facing one, then submits the bone's display lists
+arm9	0x0204488c	_ZN15ModelComponents13func_0204488cEiPK7VecFx32	_ZN15ModelComponents22RenderDisplayListGroupEiPK7VecFx32	coined (behavioural): Render's path for an ordinary bone: loads the group's matrix-stack entries from its BMD id list, then submits its display list
+arm9	0x02044b30	_ZN15ModelComponents13func_02044b30Ei	_ZN15ModelComponents12BindMaterialEi	coined (behavioural): sends material i's texture, palette, texture matrix, colour and polygon attribute commands to the geometry engine before Render draws with it
+arm9	0x02044dc4	_Z13func_02044dc4P15ModelComponents	_Z22UpdateWeightedMatricesP15ModelComponents	coined (behavioural): rebuilds the BMD_File numWeightedMatrices matrices that follow the bone matrices in transforms, one BlendWeightedMatrix each
+arm9	0x02044e50	_Z13func_02044e50P15ModelComponentsiiP9Matrix4x3	_Z19BlendWeightedMatrixP15ModelComponentsiiP9Matrix4x3	coined (behavioural): clears out, then sums count weighted bone matrix * inverse bind matrix terms into it (Matrix4x3_AddScaledProduct)
+arm9	0x02044efc	_ZN8BMD_File13func_02044efcEv	_ZN8BMD_File23CalcInverseBindMatricesEv	coined (behavioural): fills the skinning block's matrix table with bind-pose bone matrices (CalcBindMatrices) and inverts each in place with MTX_Inverse43
+arm9	0x02044f74	_Z13func_02044f74PvP4Node	_Z16CalcBindMatricesPvP4Node	coined (behavioural): walks the file's bone tree, concatenating each bone's file pose with its parent's matrix into the skinning block's table
+arm9	0x02045074	_ZN15ModelComponents13func_02045074EP8BMD_Bone	_ZN15ModelComponents20UpdateBoneTransformsEP8BMD_Bone	coined (behavioural): walks the bone tree from fileBone, building each bone's local matrix and concatenating its parent's into transforms
+arm9	0x02045178	_Z13func_02045178P9Matrix4x3iiiiii	_Z33Matrix4x3_FromRotationTranslationP9Matrix4x3iiiiii	coined (after Matrix4x3_FromRotationXYZExt / Matrix4x3_FromTranslation): XYZ rotation from three angles plus a translation row; the form of n64decomp's mtxf_rotate_xyz_and_translate
+arm9	0x0204531c	_ZN15ModelComponents13func_0204531cEi	_ZN15ModelComponents19BlendBoneTransformsEi	coined (behavioural): rebuilds the pose in transforms and Matrix4x3_Blends every bone matrix with blendTransforms by the given weight
+arm9	0x020453c0	_ZN15ModelComponents13func_020453c0EP8BMD_BoneP8BCA_Filei	_ZN15ModelComponents14UpdateBoneTreeEP8BMD_BoneP8BCA_Filei	coined (behavioural): the recursive bone-tree walk UpdateBones starts at the root: samples each bone's BCA track and takes the parent's scaled flag
+arm9	0x0204547c	_Z13func_0204547cP3CtxP3SrciP3Dst	_Z15SampleBoneTrackP3CtxP3SrciP3Dst	coined (behavioural): evaluates one bone's nine BCA channels (scale, rotation, translation) at a frame into the runtime bone
+arm9	0x020456a0	_Z13func_020456a0iiiiPs	_Z18SampleAngleChanneliiiiPs	coined (behavioural): one BCA rotation channel at a frame: interpolates between keys and wraps 12-bit angles the short way round
+arm9	0x020457f0	_Z13func_020457f0iiiiPi	_Z17SampleFx32ChanneliiiiPi	coined (behavioural): one BCA scale or translation channel at a frame: constant, per-frame, or interpolated between 1 << shift spaced keys
+arm9	0x02045a50	_Z13func_02045a50PKvj	_Z20LoadPaletteToVramEndPKvj	coined (after LoadPaletteToVram): the same load, allocated down from sVramPalEnd instead of up from sVramPalStart
+arm9	0x02045ce0	func_02045ce0	GetVramPalEnd	coined (getter): returns sVramPalEnd
+arm9	0x02045cf0	func_02045cf0	GetVramPalStart	coined (getter): returns sVramPalStart
+arm9	0x02045d00	_Z13func_02045d00v	_Z13GetVramTexEndv	coined (getter): returns sVramTexEnd
+arm9	0x02045d10	func_02045d10	GetVramTex4x4TexelDataStart	coined (getter): returns sVramTex4x4TexelDataStart
+arm9	0x02045e2c	func_02045e2c	SetBoneAnim	coined (behavioural): stores a BCA_File and frame in bone i's anim and animFrame, the per-bone override UpdateBoneTree samples; dExtAnm2Model_c sets them
+arm9	0x02046208	_ZN15ModelComponents13func_02046208Eji	_ZN15ModelComponents16SetMaterialAlphaEji	coined (after SetMaterialPolygonMode): sets polygon attribute bits 16-20 (GX alpha) of one material; SetAlpha loops over it
+arm9	0x02046564	func_02046564	GetModelBufferSize	coined (behavioural, after GetBlendBufferSize): bytes for a model's bone and weighted matrices, runtime materials and runtime bones; callers allocate it for ModelComponents
+arm9	0x020469e0	func_020469e0	GetTrimmedModelFileSize	coined (behavioural): the BMD word at +0x38, the size TrimModelFile reallocates the file down to
+arm9	0x02046e28	func_02046e28	UpdateMaterialAnim	coined (behavioural): dExtAnmMaterial_c::Update's body: writes a BMA frame's diffuse, ambient, specular, emission and alpha into each animated material
+arm9	0x02047218	func_02047218	Matrix4x3_AddScaledProduct	coined (behavioural): dst += t * (m1 m0) for 4x3 matrices; BlendWeightedMatrix adds one term per weight
+arm9	0x02048234	func_02048234	Matrix4x3_FromScaleRotationTranslation	coined (after Matrix4x3_FromRotationTranslation): the same XYZ rotation and translation with each row scaled
+arm9	0x0204dab4	func_0204dab4	ParticleTrack_UpdateAll	coined (behavioural): binds free ParticleTrack records to a system's live particles, projects each one's position through the callback, and frees records whose particle is gone
+arm9	0x0204dc84	func_0204dc84	ParticleTrack_Clear	coined (behavioural): zeroes one ParticleTrack record (point, fade, flag bits 0-2, particle)
+arm9	0x02060364	func_02060364	CARDi_IdentifyBackupCore	NitroSDK CARD_backup.c: pret pokediamond CARDi_IdentifyBackupCore, which CARD_IdentifyBackup calls between claiming the card and its request to select the spec for the type
+arm9	0x02060398	func_02060398	CARDi_FindBackupSpec	coined (behavioural): searches the backup spec table data_020867bc for a type; 0 when absent
+arm9	0x02060484	func_02060484	CARDi_ProgramAndVerifyBackup	NitroSDK CARD_backup.h: RushRE Sonic Rush Adventure CARDi_ProgramAndVerifyBackup, same six parameters, CARD_REQ_PROGRAM_BACKUP with 10 retries then verify
+arm9	0x02060558	func_02060558	CARDi_ReadBackup	NitroSDK CARD_backup.h: pret pokediamond CARDi_ReadBackup, same six parameters, CARD_REQ_READ_BACKUP with 1 try in receive mode
+arm9	0x0206062c	func_0206062c	CARDi_ProgramAndVerifyBackupTask	coined (behavioural): the card task CARDi_ProgramAndVerifyBackup runs or hands to CARDi_SetTask
+arm9	0x0206071c	func_0206071c	CARDi_ReadBackupTask	coined (behavioural): the card task CARDi_ReadBackup runs or hands to CARDi_SetTask
+arm9	0x020607e8	func_020607e8	CARDi_IdentifyBackupTask	coined (behavioural): the task CARD_IdentifyBackup runs: sends CARD_REQ_IDENTIFY with the selected type, then CARDi_EndTask
+itcm	0x01ff98f4	func_01ff98f4	_fls	toolchain: the pinned mwccarm (2004/b56) emits `bl _fls` for a float `a < b`; this interior entry of the func_01ff97d8 compare blob returns 1 iff a < b (0 on the NaN path), the ARM fplib float less-than predicate (ARM DUI0475), beside _dls
+itcm	0x01ff99a4	func_01ff99a4	_fgr	toolchain: the pinned mwccarm (2004/b56) emits `bl _fgr` for a float `a > b`; this interior entry of the func_01ff97d8 compare blob returns 1 iff a > b (0 on the NaN path), the ARM fplib float greater-than predicate (ARM DUI0475)

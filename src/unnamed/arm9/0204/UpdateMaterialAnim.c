@@ -13,7 +13,7 @@ struct Model { u8 pad0[4]; struct Material *materials; };
    diffuse and ambient into diffAmb (with bit 15, set vertex colour),
    specular and emission into specEmi, and the alpha into polygon
    attribute bits 16-20. A material index of 0xffff crashes. */
-void func_02046e28(struct Model *model, struct MatAnimData *anim, unsigned short frame) {
+void UpdateMaterialAnim(struct Model *model, struct MatAnimData *anim, unsigned short frame) {
     u16 sel[2];
     int i;
     struct MatAnimEntry *e;

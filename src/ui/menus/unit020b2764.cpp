@@ -823,7 +823,7 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
         data_ov007_02103348[i] = func_ov007_020b3f20(setFiles[i]);
         data_ov007_02103354[i] = func_ov007_020b3f20(figureFiles[i]);
     }
-    ((BMD_File *)file)->func_02044efc();
+    ((BMD_File *)file)->CalcInverseBindMatrices();
     model = func_ov007_020bc6d4(file, 6);
     func_ov007_020bc6b4(model, data_ov007_02103348, 3);
     func_ov007_020bc5fc(model, data_ov007_02103354, 3);

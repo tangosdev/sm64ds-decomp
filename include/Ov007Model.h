@@ -48,7 +48,7 @@ typedef struct Ov007AnimPlayer {
 typedef struct Ov007Model {
     struct ModelComponents *model; /* 0x00: func_ov007_020bc6d4 builds it from the BMD file */
     /* 0x04: the pose model->transforms points at (one matrix per bone);
-     * func_02046564-sized, as dExtSimpleModel_c's transformsBuf */
+     * GetModelBufferSize-sized, as dExtSimpleModel_c's transformsBuf */
     union Matrix4x3 *transforms;
     /* 0x08: flags & 2 only: the next frame's pose; on in-between frames
      * func_ov007_020bc02c averages it into transforms */
@@ -75,7 +75,7 @@ typedef struct Ov007Model {
     union Matrix4x3 matrix;
     /* 0x84, medium confidence: one word per BMD material, allocated by
      * func_ov007_020bc6d4; Model_Init copies each material's +0x1c
-     * into it, the word func_02044b30 writes to REG_TEXIMAGE_PARAM
+     * into it, the word BindMaterial writes to REG_TEXIMAGE_PARAM
      * (0x040004a8). Nothing in ov007 reads it back; func_ov007_020bc53c
      * frees it. */
     s32 *materialTexParams;

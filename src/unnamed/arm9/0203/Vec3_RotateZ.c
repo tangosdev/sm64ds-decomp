@@ -6,7 +6,7 @@
 /* Rotate a vector about the X axis by angle, with the table sine and cosine
    at angle >> 4: y and z turn, x is kept. The
    trampoline Mario (d_mg_trmpln2_mario.cpp) tilts its vectors with it. */
-void func_0203cd80(Vector3 *v, short angle) {
+void Vec3_RotateX(Vector3 *v, short angle) {
     unsigned int i = (unsigned short)angle >> 4;
     short s = FX_SinIdx(i);
     short c = FX_CosIdx(i);
@@ -34,7 +34,7 @@ void Vec3_RotateY(Vector3 *v, short angle) {
 /* The same about the Z axis: x and y turn, z is kept. Vector2.h's
    Vector2::Rotate has the same body over a Vector2. The trampoline minigame
    turns its vectors with it. */
-void func_0203cc28(Vector3 *v, int angle) {
+void Vec3_RotateZ(Vector3 *v, int angle) {
     int i = (unsigned short)angle >> 4;
     int s = FX_SinIdx(i);
     int c = FX_CosIdx(i);

@@ -55,7 +55,7 @@ typedef struct {
 extern B3 data_02099f80;
 extern const struct B3c data_02099f84;
 
-int func_020457f0(int v, int idx, int shift, int flag, int *tbl) {
+int SampleFx32Channel(int v, int idx, int shift, int flag, int *tbl) {
     B3 buf;
     int rem;
     int hi;
@@ -91,7 +91,7 @@ int func_020457f0(int v, int idx, int shift, int flag, int *tbl) {
     return lo;
 }
 
-unsigned short func_020456a0(int a0, int a1, int shift, int a3, short *tbl) {
+unsigned short SampleAngleChannel(int a0, int a1, int shift, int a3, short *tbl) {
     int i, frac;
     short lo, hi, srange, sfrac;
     struct B3c buf;
@@ -130,7 +130,7 @@ unsigned short func_020456a0(int a0, int a1, int shift, int a3, short *tbl) {
     return (unsigned short)((lo * srange + hi * sfrac) >> shift);
 }
 
-void func_0204547c(Ctx *ctx, Src *s, int a2, Dst *d) {
+void SampleBoneTrack(Ctx *ctx, Src *s, int a2, Dst *d) {
     u16 v = ctx->numFrames;
 
     d->scaled = 0;
@@ -146,28 +146,28 @@ void func_0204547c(Ctx *ctx, Src *s, int a2, Dst *d) {
         d->scaleY = 0x1000;
         d->scaleZ = 0x1000;
     } else {
-        d->scaleX = func_020457f0(v, a2, s->scaleXShift, s->scaleXAnimated,
-                                  ctx->scaleValues + s->scaleXIndex);
-        d->scaleY = func_020457f0(v, a2, s->scaleYShift, s->scaleYAnimated,
-                                  ctx->scaleValues + s->scaleYIndex);
-        d->scaleZ = func_020457f0(v, a2, s->scaleZShift, s->scaleZAnimated,
-                                  ctx->scaleValues + s->scaleZIndex);
+        d->scaleX = SampleFx32Channel(v, a2, s->scaleXShift, s->scaleXAnimated,
+                                      ctx->scaleValues + s->scaleXIndex);
+        d->scaleY = SampleFx32Channel(v, a2, s->scaleYShift, s->scaleYAnimated,
+                                      ctx->scaleValues + s->scaleYIndex);
+        d->scaleZ = SampleFx32Channel(v, a2, s->scaleZShift, s->scaleZAnimated,
+                                      ctx->scaleValues + s->scaleZIndex);
     }
 
     d->rotX =
-        func_020456a0(v, a2, s->rotXShift, s->rotXAnimated, ctx->rotationValues + s->rotXIndex)
+        SampleAngleChannel(v, a2, s->rotXShift, s->rotXAnimated, ctx->rotationValues + s->rotXIndex)
         << 4;
     d->rotY =
-        func_020456a0(v, a2, s->rotYShift, s->rotYAnimated, ctx->rotationValues + s->rotYIndex)
+        SampleAngleChannel(v, a2, s->rotYShift, s->rotYAnimated, ctx->rotationValues + s->rotYIndex)
         << 4;
     d->rotZ =
-        func_020456a0(v, a2, s->rotZShift, s->rotZAnimated, ctx->rotationValues + s->rotZIndex)
+        SampleAngleChannel(v, a2, s->rotZShift, s->rotZAnimated, ctx->rotationValues + s->rotZIndex)
         << 4;
 
-    d->transX = func_020457f0(v, a2, s->transXShift, s->transXAnimated,
-                              ctx->translationValues + s->transXIndex);
-    d->transY = func_020457f0(v, a2, s->transYShift, s->transYAnimated,
-                              ctx->translationValues + s->transYIndex);
-    d->transZ = func_020457f0(v, a2, s->transZShift, s->transZAnimated,
-                              ctx->translationValues + s->transZIndex);
+    d->transX = SampleFx32Channel(v, a2, s->transXShift, s->transXAnimated,
+                                  ctx->translationValues + s->transXIndex);
+    d->transY = SampleFx32Channel(v, a2, s->transYShift, s->transYAnimated,
+                                  ctx->translationValues + s->transYIndex);
+    d->transZ = SampleFx32Channel(v, a2, s->transZShift, s->transZAnimated,
+                                  ctx->translationValues + s->transZIndex);
 }

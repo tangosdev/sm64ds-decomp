@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous run 0x0203d7b8..0x02042804, 121 functions, all byte-matched from the one unit source, compiled once with no pragma.",
-    "start edge (high): cstd::sqrt 0x0203d744..0x0203d7b8 is its own unit (its own .init 0x0207511c and .ctors 0x02086bb0); func_0203d7b8 is the next function.",
+    "start edge (high): cstd::sqrt 0x0203d744..0x0203d7b8 is its own unit (its own .init 0x0207511c and .ctors 0x02086bb0); HasFileReadFailed is the next function.",
     "end edge (high): SaveData2 0x02042804..0x02042fe4 is its own unit; its private magic data_020a4b40 is referenced by its three functions and nothing else.",
     "static init: the bare bx lr .init at 0x02075150 and its .ctors word 0x02086bb4 directly follow cstd::sqrt's, the unit before; the next .init (0x02075154) is fListNode's, which comes after SaveData2 and ActorBase in .text, neither of which has one.",
     "data window (relocs.txt): the bss run from 0x020a0ef0 (status words, send packet data_020a1020, input records data_020a1040/data_020a1154, parent parameters data_020a1064, download-play profiles data_020a10a4/10fc) is referenced by the link functions and the wireless functions alike, their words interleaved.",
@@ -47,14 +47,14 @@
   ],
   "functions": [
     {
-      "symbol": "func_0203d7b8",
+      "symbol": "HasFileReadFailed",
       "address": "0x0203d7b8",
       "size": "0x0000001c",
       "legacy_source": "src/unnamed/arm9/0203/func_0203d7b8.c",
       "ordinal": 0
     },
     {
-      "symbol": "func_0203d7d4",
+      "symbol": "CheckFileResult",
       "address": "0x0203d7d4",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/arm9/0203/func_0203d7d4.cpp",
@@ -117,21 +117,21 @@
       "ordinal": 9
     },
     {
-      "symbol": "func_0203d8fc",
+      "symbol": "IsLoadSignalRaised",
       "address": "0x0203d8fc",
       "size": "0x0000001c",
       "legacy_source": "src/unnamed/arm9/0203/func_0203d8fc.c",
       "ordinal": 10
     },
     {
-      "symbol": "func_0203d918",
+      "symbol": "RaiseLoadRequest",
       "address": "0x0203d918",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0203/func_0203d918.c",
       "ordinal": 11
     },
     {
-      "symbol": "func_0203d930",
+      "symbol": "ClearLoadRequest",
       "address": "0x0203d930",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0203/func_0203d930.c",
@@ -145,7 +145,7 @@
       "ordinal": 13
     },
     {
-      "symbol": "func_0203d974",
+      "symbol": "IsLinkChild",
       "address": "0x0203d974",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/arm9/0203/func_0203d974.cpp",
@@ -173,7 +173,7 @@
       "ordinal": 17
     },
     {
-      "symbol": "func_0203da3c",
+      "symbol": "GetLinkMode",
       "address": "0x0203da3c",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0203/func_0203da3c.c",
@@ -208,35 +208,35 @@
       "ordinal": 22
     },
     {
-      "symbol": "func_0203dabc",
+      "symbol": "GetPlayerTouch",
       "address": "0x0203dabc",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0203/func_0203dabc.c",
       "ordinal": 23
     },
     {
-      "symbol": "func_0203dad4",
+      "symbol": "GetLinkFrame",
       "address": "0x0203dad4",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0203/func_0203dad4.c",
       "ordinal": 24
     },
     {
-      "symbol": "func_0203dae4",
+      "symbol": "GetPlayerKeys",
       "address": "0x0203dae4",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0203/func_0203dae4.c",
       "ordinal": 25
     },
     {
-      "symbol": "func_0203dafc",
+      "symbol": "SetLocalInputYaw",
       "address": "0x0203dafc",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0203/func_0203dafc.c",
       "ordinal": 26
     },
     {
-      "symbol": "func_0203db0c",
+      "symbol": "SetPlayerInputYaw",
       "address": "0x0203db0c",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0203/func_0203db0c.c",
@@ -866,7 +866,7 @@
       "ordinal": 116
     },
     {
-      "symbol": "func_02042778",
+      "symbol": "WaitForVBlank_Veneer",
       "address": "0x02042778",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0204/func_02042778.c",
@@ -880,7 +880,7 @@
       "ordinal": 118
     },
     {
-      "symbol": "func_020427c4",
+      "symbol": "GetMilliseconds",
       "address": "0x020427c4",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0204/func_020427c4.c",

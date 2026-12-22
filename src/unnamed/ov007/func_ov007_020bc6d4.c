@@ -2,7 +2,7 @@
 #include "dExtModel_c.h"
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
-extern int func_02046564(void *p);
+extern int GetModelBufferSize(void *p);
 extern int GetBlendBufferSize(void *p);
 extern void *AnimPlayer_Create(void);
 extern void Model_Init(Ov007Model *self);
@@ -29,7 +29,7 @@ Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
     m->numTexSeqAnims = 0;
     m->texSeqAnims = 0;
     m->texSeqAnim = 0;
-    n = func_02046564(file);
+    n = GetModelBufferSize(file);
     m->transforms = func_ov007_020c3df4(0, n);
     if (m->flags & 2)
         m->nextTransforms = func_ov007_020c3df4(0, n);

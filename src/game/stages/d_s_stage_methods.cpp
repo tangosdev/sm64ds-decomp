@@ -486,7 +486,7 @@ void *gUnusedType13Objs;
 dActor_c *gCastleKeyRabbit;
 static LevelInfo *sLevelInfo;
 /* The row of VS_STAR_SPAWN_ORDERS the stars appear in: InitResources picks
-   row func_0203dad4() % 6. */
+   row GetLinkFrame() % 6. */
 u8 *gVsStarSpawnOrder;
 static short *sMinimapScaleObjs;
 static s32 sEventFlags;
@@ -4512,8 +4512,8 @@ int GetSoundGroupID(int level, int mode);
 extern "C" void LoadDebugFont(void);
 int IsLevelInsideCastle(int level);
 int IsLevelTinyHugeIslandOutside(int level);
-extern "C" int func_0203da3c(void);
-extern "C" u32 func_0203dad4(void);
+extern "C" int GetLinkMode(void);
+extern "C" u32 GetLinkFrame(void);
 extern "C" {
 
 void Enable3dEngines(void);
@@ -4766,7 +4766,7 @@ int dScStage_c::InitResources() {
             }
         }
 
-        if (func_0203da3c() != 2 && levelArchive != 0xBF) {
+        if (GetLinkMode() != 2 && levelArchive != 0xBF) {
             UnloadArchive(levelArchive);
         }
         LoadDebugFont();
@@ -4806,9 +4806,9 @@ int dScStage_c::InitResources() {
     }
 
     data_02092778 = 0;
-    func_0203b9b4(&data_0209e650.value, func_0203dad4());
+    func_0203b9b4(&data_0209e650.value, GetLinkFrame());
     gNumVsStarsCollected = 0;
-    u32 idx = func_0203dad4() % 6;
+    u32 idx = GetLinkFrame() % 6;
     gVsStarSpawnOrder = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
 
     return 1;

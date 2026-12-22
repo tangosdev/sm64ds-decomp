@@ -22,7 +22,7 @@
 
 extern "C" void func_020147bc(unsigned short *dst, int glyph);
 extern "C" int vsnprintf(char *s, size_t n, const char *format, char *arg);
-extern "C" u64 func_020427c4(void);
+extern "C" u64 GetMilliseconds(void);
 extern "C" char *GetStageDebugName(void);
 extern "C" int GetActorDebugName(unsigned int i);
 
@@ -122,7 +122,7 @@ void ShowCrashScreen(void) {
     int rr;
     int cc;
 
-    nds_printt(scr + 0x2f4, data_0208e538, (u32)func_020427c4());
+    nds_printt(scr + 0x2f4, data_0208e538, (u32)GetMilliseconds());
     nds_print(scr, data_0208e548);
     nds_print(scr + 3, gBuildTimeString);
     cc = gCurrentSublevel;
@@ -133,7 +133,7 @@ void ShowCrashScreen(void) {
 
     rr = fManager_c::m_nowLoopProc;
     if (rr != 0 && rr < 6)
-        nds_printf(scr + 0xc0, data_0208e58c, rr, ProcessList::func_020441bc(rr));
+        nds_printf(scr + 0xc0, data_0208e58c, rr, ProcessList::GetLoopProcName(rr));
 
     hp = (data_020a4b68 != 0) ? ((fLiNdBaPr_c *)data_020a4b68)->owner->actorID : *&gCurrentSpawnID;
     if (hp != 0xffff) {

@@ -3,7 +3,7 @@
    the Monte Carlo cards blink on gGlobalTimer's low bits, and the star
    select spins a model by it, so it reads as a running frame count. */
 extern int gGlobalTimer, data_020a0db4;
-void func_0203b684(void) {
+void ResetGlobalTimer(void) {
     gGlobalTimer = 0;
     data_020a0db4 = 0;
 }

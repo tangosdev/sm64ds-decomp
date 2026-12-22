@@ -75,7 +75,7 @@ extern "C" void SetSubBg0Offset(int a, int b);
 extern "C" void SetSubBg2Offset(int a, int b);
 extern "C" void SetSubBg3Offset(int a, int b);
 void LoadFont3D(void);
-extern "C" int func_0203da3c(void);
+extern "C" int GetLinkMode(void);
 extern "C" void UnloadArchive(int i);
 extern "C" void func_02030aa4(int arg);
 
@@ -104,7 +104,7 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/mi/memory.h"
 #include "nitro/fx/fx_trig.h"
 
-extern "C" int func_0203d974(void);
+extern "C" int IsLinkChild(void);
 extern "C" int func_0203d890(void);
 extern "C" u32 LoadCompressedFileAt(int, void *);
 int Sound_PlayIfNotActive(int, int, int, short);
@@ -134,12 +134,12 @@ extern dScEntry_c::StepSet data_ov075_0211d8d0;
  * run in ROM order. The declarations below are the union of the six shards'
  * extern blocks, minus names this file already declares. */
 
-extern "C" int func_0203d8fc(void);
+extern "C" int IsLoadSignalRaised(void);
 extern "C" int func_0201a1bc(void);
-extern "C" void func_0203d930(void);
+extern "C" void ClearLoadRequest(void);
 extern unsigned char EntryCourseLoadStarted;
 void PreloadLevelOverlays(int level);
-extern "C" void func_0203d918();
+extern "C" void RaiseLoadRequest();
 extern u8 data_0208a0e0;
 extern s8 data_ov075_0211c6ec[4];
 extern u8 gGameMode;
@@ -470,7 +470,7 @@ s32 dScEntry_c::InitEntryResources() {
     mIconCount = 0;
 
     if (param1 == 0) {
-        if (func_0203da3c() == 0) {
+        if (GetLinkMode() == 0) {
             func_02030aa4(0);
             SetSteps(&data_ov075_0211d888);
         } else {
@@ -1283,7 +1283,7 @@ void dScEntry_c::func_ov075_02118a78() {
 
 void dScEntry_c::UpdateMatchLoading() {
     if (mSawLoadSignal == 0) {
-        if (func_0203d8fc() != 0)
+        if (IsLoadSignalRaised() != 0)
             mSawLoadSignal = 1;
     }
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
@@ -1295,14 +1295,14 @@ void dScEntry_c::UpdateMatchLoading() {
             if (EntryCourseLoadStarted != 0 && func_0201a1bc() != 0) {
                 mStepPhase = MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR;
                 EntryCourseLoadStarted = 0;
-                func_0203d930();
+                ClearLoadRequest();
             }
         } else {
             mStepPhase = MATCH_LOAD_READY;
         }
     }
     if (mStepPhase == MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR && mSawLoadSignal != 0) {
-        if (func_0203d8fc() == 0)
+        if (IsLoadSignalRaised() == 0)
             mStepPhase = MATCH_LOAD_READY;
     }
     if (mStepDelay > 0) {
@@ -1339,7 +1339,7 @@ void dScEntry_c::EnterMatchLoading() {
     mSawLoadSignal = 0;
     if (data_0209fc68 != 0)
         data_0208a0e0 = 4;
-    func_0203d918();
+    RaiseLoadRequest();
 }
 
 void dScEntry_c::RenderCourseSelectTitle() {
@@ -1347,7 +1347,7 @@ void dScEntry_c::RenderCourseSelectTitle() {
 }
 
 void dScEntry_c::UpdateCourseSelect() {
-    if (func_0203d974() && GetParentCourseIndex() != data_0209b2e4) {
+    if (IsLinkChild() && GetParentCourseIndex() != data_0209b2e4) {
         data_0209b2e4 = GetParentCourseIndex();
     }
     if (IsGoSignalRaised()) {
@@ -1451,7 +1451,7 @@ void dScEntry_c::EnterCourseSelect() {
 }
 
 void dScEntry_c::UpdatePlayerSelectIntro() {
-    if (func_0203d974()) {
+    if (IsLinkChild()) {
         if (!mPlayerSelectReady) {
             mEntObj->func_ov075_02115134();
             if (mEntObj->func_ov075_02115098(GetLocalPlayerId()))
@@ -1505,7 +1505,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     gSubScreenLayers |= 4;
     mIconCount = 0;
     mStepDelay = 180;
-    if (func_0203d974()) {
+    if (IsLinkChild()) {
         mStepPhase = 0;
         mPlayerSelectReady = 0;
         mWaiting.syncTicks = 0;
@@ -1537,7 +1537,7 @@ void dScEntry_c::UpdatePlayerSync() {
             ++mStepPhase;
         break;
     case 2: {
-        int hostReady = func_0203d8fc();
+        int hostReady = IsLoadSignalRaised();
         if (hostReady) {
             func_020308b4();
             ++mStepPhase;
@@ -1566,7 +1566,7 @@ void dScEntry_c::UpdatePlayerSync() {
 
 void dScEntry_c::EnterPlayerSync() {
     // Download-play clients and non-host stations install the waiting screen.
-    if (func_0203d974()) {
+    if (IsLinkChild()) {
         gSubScreenLayers &= ~5;
         void *screen = LoadFile(0x8409);
         sEntryGraphCallback.QueueBg2Screen(screen);
@@ -1632,7 +1632,7 @@ void dScEntry_c::UpdateSessionStart() {
         mEntObj->func_ov075_02115134();
         mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
     }
-    if (func_0203da3c() != 0)
+    if (GetLinkMode() != 0)
         return;
     LoadTextNarcs();
     LoadArchive(0);
@@ -1659,7 +1659,7 @@ void dScEntry_c::EnterSessionStart() {
 
 /* Behavior of the solo start steps. */
 void dScEntry_c::UpdateSoloStart() {
-    int linkMode = func_0203da3c();
+    int linkMode = GetLinkMode();
     if (linkMode != 0)
         return;
     Deallocate(data_0209b2e8);
@@ -1879,9 +1879,8 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         mEntObj->mSuspended = 1;
     } else {
         sEntryGraphCallback.SetBg2ScreenBase(6);
-        if ((func_0203d974() && data_0209fc5c[0] == 0) ||
-            (func_0203d9b4() && activePeerMask == 0)) {
-            if (func_0203d974())
+        if ((IsLinkChild() && data_0209fc5c[0] == 0) || (func_0203d9b4() && activePeerMask == 0)) {
+            if (IsLinkChild())
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1b, 0);
             else
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
@@ -2056,7 +2055,7 @@ s32 dScEntry_c::InitResources() {
         if (IsEntryScene(this)) {
             InitEntryResources();
             if (param1 == 0) {
-                if (func_0203da3c() == 0) {
+                if (GetLinkMode() == 0) {
                     data_0209b2e8 = LoadFile(0x8409);
                     UnloadArchive(0);
                     func_02030aa4(3);

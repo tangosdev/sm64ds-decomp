@@ -1577,7 +1577,7 @@ s32 dScMgSnowball_c::Render() {
     light.z = -0xff8;
     light.y = 0;
     light.x = 0;
-    func_0203cd80(&light, -0x2000);
+    Vec3_RotateX(&light, -0x2000);
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
 

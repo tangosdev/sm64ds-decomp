@@ -131,7 +131,7 @@ about. Best tokens-per-match on the board.
 | `CopyInputToAllPlayers` | 352 | 30 | |
 | `func_0201b100` | 648 | 16 | permuter pass did not move it |
 | `func_020412f0` | 1,132 | 27 | |
-| `func_02044534` | 856 | 47 | |
+| `RenderBillboardGroup` | 856 | 47 | |
 | `ScrollTextVS` | 688 | 83 | |
 | `func_0204a730` | 1,788 | 44 | |
 

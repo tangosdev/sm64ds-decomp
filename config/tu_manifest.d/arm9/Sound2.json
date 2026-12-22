@@ -9,7 +9,7 @@
     "contiguous linker run: 0x02048528..0x020490b0, 23 functions, gapless in config/arm9/delinks.txt; one source.",
     "One module by its data: every volume/pan function reads the near/far range words data_02099fa8/data_02099fac that SetSoundRange loads, and the pan channel data_02099fa4; func_02048720 and func_02048f34 own the voice-slot tables data_020a4bf0..data_020a4c18 and the slot-9 count data_02099fb0 that func_02048e54/e74/e94 set. Seven of them call func_02049018, the listener-distance helper, and nothing outside this run calls it.",
     "Sound.cpp (0x02011654..0x02013548) is the only caller of every function here outside the run itself.",
-    "BOTTOM EDGE: func_02048234 (0x02048234..0x02048528) is a rotation-matrix builder whose only caller is ModelComponents.cpp; it shares no data with this run.",
+    "BOTTOM EDGE: Matrix4x3_FromScaleRotationTranslation (0x02048234..0x02048528) is a rotation-matrix builder whose only caller is ModelComponents.cpp; it shares no data with this run.",
     "TOP EDGE: func_020490b0 (0x020490b0) starts the CP15/IRQ code that runs up to Particle_Manager.cpp."
   ],
   "sections": [

@@ -221,7 +221,7 @@ void TrmpItem::MotionSpinHover() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -245,7 +245,7 @@ void TrmpItem::MotionSpinDrift() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -268,7 +268,7 @@ void TrmpItem::MotionSpinSway() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -328,7 +328,7 @@ void TrmpItem::MotionSpin() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -720,7 +720,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mSide.y = normalComponents->y;
         mSide.z = normalComponents->z;
     }
-    func_0203cc28(&mSide, -0x4000);
+    Vec3_RotateZ(&mSide, -0x4000);
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -1627,7 +1627,7 @@ void TrmpLine::DrawAll() {
     light.x = 0;
     light.y = 0;
     light.z = -0xff8;
-    func_0203cd80(&light, -0x2000);
+    Vec3_RotateX(&light, -0x2000);
     G3_LightVector(GX_LIGHTID_1, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     int i;
@@ -1655,7 +1655,7 @@ void TrmpLine::ClearAll(u32) {
 
 void TrmpLine::LoadTextures() {
     sTrmpLineTexAddr = (void *)dExtSimpleModel_c::LoadTextureToVram(sTrmpLineTex, 0x400);
-    sTrmpLinePlttAddr = (void *)func_02045a50(sTrmpLinePltt, 0x20);
+    sTrmpLinePlttAddr = (void *)LoadPaletteToVramEnd(sTrmpLinePltt, 0x20);
 }
 
 /* The start line always takes the fourth slot, which TrmpLine::Create never hands out. */

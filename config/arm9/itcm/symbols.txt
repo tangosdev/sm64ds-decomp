@@ -12,8 +12,8 @@ func_01ff9378 kind:function(arm,size=0x460) addr:0x01ff9378
 _fadd kind:function(arm,size=0x0) addr:0x01ff9378
 _fadd_core kind:label(arm) addr:0x01ff938c
 func_01ff97d8 kind:function(arm,size=0xb6c) addr:0x01ff97d8
-func_01ff98f4 kind:function(arm,size=0xb0) addr:0x01ff98f4
-func_01ff99a4 kind:function(arm,size=0x39c) addr:0x01ff99a4
+_fls kind:function(arm,size=0xb0) addr:0x01ff98f4
+_fgr kind:function(arm,size=0x39c) addr:0x01ff99a4
 _deq kind:function(arm,size=0xec) addr:0x01ff9d40
 _dls kind:function(arm,size=0x518) addr:0x01ff9e2c
 func_01ffa344 kind:function(arm,size=0xfc) addr:0x01ffa344

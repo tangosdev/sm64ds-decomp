@@ -124,9 +124,9 @@ void dPa_c::Initialise() {
         sParticleHeapEnd = end;
     }
 
-    sParticleTex4x4VramCursor = func_02045d10();
-    sParticlePalVramLowCursor = func_02045cf0();
-    sParticlePalVramHighCursor = func_02045ce0();
+    sParticleTex4x4VramCursor = GetVramTex4x4TexelDataStart();
+    sParticlePalVramLowCursor = GetVramPalStart();
+    sParticlePalVramHighCursor = GetVramPalEnd();
 
     mManager = (Particle::Manager *)SPLManager_New(func_02023178, countA, countB, 0x1a, 0x3e);
     mManager->mPolygonAttr = 0x8000;

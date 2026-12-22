@@ -30,7 +30,7 @@ void *dScEntry_c_classInit_ENTRY(void) {
 
 /* local extern: the BMD texture and palette VRAM loaders. */
 unsigned int LoadPaletteToVram(const void *, unsigned int);
-unsigned int func_02045a50(const void *, unsigned int);
+unsigned int LoadPaletteToVramEnd(const void *, unsigned int);
 /* local extern: the camera matrix, declared per consumer (d_ext_model.cpp,
    d_ent_obj.cpp). */
 extern Matrix4x3 gViewMtx;
@@ -95,7 +95,7 @@ int EntryMesh::LoadTexture(BMD_File *file) {
     if (sz <= 8)
         mMaterial.pltAddr = LoadPaletteToVram(pal->data, sz);
     else
-        mMaterial.pltAddr = func_02045a50(pal->data, sz);
+        mMaterial.pltAddr = LoadPaletteToVramEnd(pal->data, sz);
     /* d is the first BMD_Material. */
     mMaterial.difAmb = ((BMDMaterialColors *)d)->difAmb;
     mMaterial.speEmi = ((BMDMaterialColors *)d)->speEmi;

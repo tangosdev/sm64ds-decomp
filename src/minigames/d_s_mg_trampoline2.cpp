@@ -424,7 +424,7 @@ void dScMgTrampoline2_c::StatePlay() {
             vecA.x = 0;
             vecA.y = 0x1000;
             vecA.z = 0;
-            func_0203cc28(&vecA, d->angles[i]);
+            Vec3_RotateZ(&vecA, d->angles[i]);
             TrmpItem::Spawn(&d->positions[i], &vecA, d->itemTypes[i], d->motionTypes[i]);
         }
         if (ApproachLinear(mPattern, 6, 1)) {
@@ -441,7 +441,7 @@ void dScMgTrampoline2_c::StatePlay() {
                 vecB.x = 0;
                 vecB.y = 0x1000;
                 vecB.z = 0;
-                func_0203cc28(&vecB, d->angles[i]);
+                Vec3_RotateZ(&vecB, d->angles[i]);
                 TrmpItem::Spawn(&d->positions[i], &vecB, d->itemTypes[i], d->motionTypes[i]);
             }
             mWaveStep = 0;
@@ -696,7 +696,7 @@ void dScMgTrampoline2_c::SpawnWave() {
         up.y = 0x1000;
         up.z = 0;
         if (kind >= 5 || ((kind & 1) != 0 && (faces[i] == 8 || faces[i] == 5))) {
-            func_0203cc28(&up, 0x4000);
+            Vec3_RotateZ(&up, 0x4000);
         }
 
         variant = 1;
@@ -740,7 +740,7 @@ s32 dScMgTrampoline2_c::Render() {
     m.x = 0;
     m.y = 0;
     m.z = -0xff8;
-    func_0203cd80(&m, -0x4000);
+    Vec3_RotateX(&m, -0x4000);
 
     G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));

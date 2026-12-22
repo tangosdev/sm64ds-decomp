@@ -499,7 +499,7 @@ int dCamera_c::Behavior()
         mFlags |= CAM_FLAG_SNAP_POS;
     }
     mFramedActor = 0;
-    func_0203dafc((short)(mAngleY + mInputYawLag));
+    SetLocalInputYaw((short)(mAngleY + mInputYawLag));
     ApproachLinear2(mInputYawLag, 0, 0x400);
     return 1;
 }

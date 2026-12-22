@@ -21,7 +21,7 @@ void Model_UpdateBlend(Ov007Model *m) {
     if (p->anim != -1)
         model->UpdateBones(entry, p->frame);
 
-    model->func_0204531c(quot);
+    model->BlendBoneTransforms(quot);
 
     if (m->animTick == 0)
         return;

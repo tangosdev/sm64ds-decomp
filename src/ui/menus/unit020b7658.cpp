@@ -45,8 +45,8 @@ extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *, u32 (*allocTexVr
 extern "C" int SPLManager_UploadPalettesEx(Particle::Manager *, u32 (*allocPalVram)(u32, u32));
 extern "C" char *SPLManager_New(char *(*alloc)(int), int, int, int, unsigned short);
 extern "C" void SPLManager_LoadResources(Particle::Manager *, char *);
-int func_02045d00(void);
-extern "C" int func_02045ce0(void);
+int GetVramTexEnd(void);
+extern "C" int GetVramPalEnd(void);
 
 extern int Texture_GetNextTexSlot(void);
 extern int Texture_GetNextPlttSlot(void);
@@ -110,9 +110,9 @@ void MenuEffect_Create(void) {
 
 extern "C" void func_ov007_020b77ac(void) {
     data_ov007_02103440 = Texture_GetNextTexSlot();
-    data_ov007_0210343c = func_02045d00();
+    data_ov007_0210343c = GetVramTexEnd();
     data_ov007_02103438 = Texture_GetNextPlttSlot();
-    data_ov007_02103434 = func_02045ce0();
+    data_ov007_02103434 = GetVramPalEnd();
     SPLManager_UploadTexturesEx(data_ov007_0210344c, func_ov007_020b7948);
     SPLManager_UploadPalettesEx(data_ov007_0210344c, MenuEffect_AllocPalVram);
 }

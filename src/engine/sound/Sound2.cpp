@@ -21,7 +21,7 @@
  *   func_02048a18  returns its first argument unchanged
  *   func_02048720  pick a free (or the weakest) voice slot for a sound
  *
- * Edges: func_02048234 below is a matrix builder ModelComponents calls, and
+ * Edges: Matrix4x3_FromScaleRotationTranslation below is a matrix builder ModelComponents calls, and
  * func_020490b0 above starts the CP15/IRQ code. Folded from fourteen
  * shards; func_02049018 came from the root shard.
  *

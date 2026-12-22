@@ -15,7 +15,7 @@
  *   (UpdateParallelTrackingCamera) compares it to 0xff and shifts it << 12 as a cap, but
  *   what the PathDef byte means is unrecovered; renaming the method would
  *   rename the mangled symbol tree-wide.
- * - func_0203ad84 is unrelated to paths: it reads the ROM file
+ * - LoadBuildTime is unrelated to paths: it reads the ROM file
  *   data_020994d4 names ("/BUILDTIME", here "2005-01-13 08:50:39
  *   Administrator") into gBuildTimeString, at most 0x1f chars plus a forced
  *   NUL, via func_02018434. Both globals keep their linker names. */
@@ -24,7 +24,7 @@
 
 extern "C" {
 void func_02018434(const char *path, void *dst, int size);
-/* ROM path func_0203ad84 passes to func_02018434. The twelfth byte is the NUL pad. */
+/* ROM path LoadBuildTime passes to func_02018434. The twelfth byte is the NUL pad. */
 char data_020994d4[12] = "/BUILDTIME";
 /* PATH_DEFS through the administrator name buffer, then the two words that
  * finish the claimed BSS run at 0x020a0db8. One claim, the symbols.txt names. */
@@ -36,7 +36,7 @@ int gGlobalTimer;
 int data_020a0db4;
 }
 
-void func_0203ad84(void) {
+void LoadBuildTime(void) {
     func_02018434(data_020994d4, gBuildTimeString, 31);
     gBuildTimeString[31] = 0;
 }

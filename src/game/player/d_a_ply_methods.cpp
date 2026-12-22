@@ -787,8 +787,8 @@ extern "C" void FUN_02029934(void);
 extern "C" void FUN_02029980(void);
 extern void FUN_020299f4(void);
 extern "C" {
-extern int func_01ff98f4(int a, int b);
-extern int func_01ff99a4(int a, int b);
+extern int _fls(int a, int b);
+extern int _fgr(int a, int b);
 extern int func_01ffa4bc(int a);
 }
 
@@ -800,7 +800,7 @@ extern "C" int func_02035638(dBgCh_Actr *);
 extern "C" void *func_0203564c(void *);
 extern void func_02035798(dBgCh_Actr *, int);
 extern "C" int func_02037e20(int *);
-extern "C" void func_0203db0c(int idx, unsigned short val);
+extern "C" void SetPlayerInputYaw(int idx, unsigned short val);
 extern int FloorIsSlope(unsigned int sel, int r1);
 #include "daDoor_c.h"
 extern "C" int GiveHealth(int, int);
@@ -1569,7 +1569,7 @@ int daPly_c::WalkToPos(unsigned char *data, int beginFrame, int endFrame) {
     int y, z;
     int idx;
 
-    func_0203db0c(0, 0);
+    SetPlayerInputYaw(0, 0);
     z = ReadUnalignedShort(data + 4) << 12;
     y = ReadUnalignedShort(data + 2) << 12;
     v.x = ReadUnalignedShort(data) << 12;
@@ -16123,11 +16123,11 @@ void daPly_c::UpdateAirWithTurn() {
         ApproachAngle(&mAngle.y, target, 8, 0x4000, 0x10);
     }
 
-    if (func_01ff99a4(func_01ffa4bc(mHorzSpeed), 0x48400000) != 0) {
+    if (_fgr(func_01ffa4bc(mHorzSpeed), 0x48400000) != 0) {
         *ADDR(&mHorzSpeed) -= 0x1000;
     }
 
-    if (func_01ff98f4(func_01ffa4bc(mHorzSpeed), -0x3e800000) != 0) {
+    if (_fls(func_01ffa4bc(mHorzSpeed), -0x3e800000) != 0) {
         *ADDR(&mHorzSpeed) += 0x2000;
     }
 }

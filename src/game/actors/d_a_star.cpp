@@ -101,7 +101,7 @@ enum { CUTSCENE_FLAG = 0x4000000 };
 extern "C" {
 /* dExtAnmModel_c::SetAnim, called with a scalar speed. */
 extern char data_02082714[];
-extern int func_0203d024(struct Vector3*, struct Vector3*);
+extern int Vec3_NotEqual(struct Vector3 *, struct Vector3 *);
 }
 
 extern "C" void DeathTable_ClearBit(int);
@@ -2271,7 +2271,7 @@ Vector3 daStar_c::GetCenter() {
     zero.x = 0;
     zero.y = 0;
     zero.z = 0;
-    if (func_0203d024(&b->mCenter, &zero) != 0) {
+    if (Vec3_NotEqual(&b->mCenter, &zero) != 0) {
         out->x = b->mCenter.x;
         out->y = b->mCenter.y;
         out->z = b->mCenter.z;

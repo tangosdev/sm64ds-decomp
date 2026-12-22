@@ -88,10 +88,10 @@
   "func_02018568": {
    "src/unnamed/arm9/0201/func_0201834c.cpp": ["param:#1 void *"]
   },
-  "func_02045e2c": {
+  "SetBoneAnim": {
    "src/engine/model/d_ext_model.cpp": ["param:#4 int"]
   },
-  "func_02046e28": {
+  "UpdateMaterialAnim": {
    "src/engine/model/d_ext_model.cpp": ["param:#1 ModelComponents *", "param:#2 BMA_File *"]
   },
   "func_ov079_02123d4c": {

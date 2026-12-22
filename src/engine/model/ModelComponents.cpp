@@ -1,60 +1,60 @@
 //cpp
 /* ModelComponents -- the bone/skeleton half of a loaded model (transforms at
  * +0x0c rebuilt from the BMD bone list), arm9 0x020443c8..0x0204547c,
- * 14 functions: Render, func_02044534/0204488c/02044b30, UpdateVertsUsingBones,
- * UpdateBones, func_020453c0 + 10 helpers.
+ * 14 functions: Render, RenderBillboardGroup, RenderDisplayListGroup, BindMaterial,
+ * UpdateVertsUsingBones, UpdateBones, UpdateBoneTree + 7 helpers.
  * The file takes the class name already used in the tree (include/dExtModel_c.h),
  * per Juan 2026-10-11.
  *
  * SCOPE: func_02044334 above Render stays out (a different object, PURE-C).
- * func_020453c0 is the bone-tree walk UpdateBones forwards to. Next above is
- * func_0204547c.c, a dExtSimpleModel_c leftover, and it stays out.
+ * UpdateBoneTree is the bone-tree walk UpdateBones forwards to. Next above is
+ * SampleBoneTrack.cpp, a dExtSimpleModel_c leftover, and it stays out.
  *
  * mwccarm emits .text in reverse source order here, so definitions run from
- * the highest address (func_020453c0) down to the lowest (Render).
+ * the highest address (UpdateBoneTree) down to the lowest (Render).
  * Descending order defines every in-span callee before its callers, so only
  * out-of-span callees need extern declarations.
  *
- * func_02045074 and func_020453c0 read the file bone as BMD_Bone; only
- * func_02044f74 still takes the local Node view of it. The
- * func_02044efc Matrix4x3 typedef is dropped for include/dExtModel_c.h's; both
+ * UpdateBoneTransforms and UpdateBoneTree read the file bone as BMD_Bone; only
+ * CalcBindMatrices still takes the local Node view of it. The
+ * CalcInverseBindMatrices Matrix4x3 typedef is dropped for include/dExtModel_c.h's; both
  * bodies use it opaquely through pointers. Five helpers are ModelComponents
- * members: under melonDS, r0 at func_02044534, func_0204488c and
- * func_02044b30 is always the `this` of the Render that called them, and r0
- * at func_02045074 and func_020453c0 is the `this` of UpdateVertsUsingBones,
+ * members: under melonDS, r0 at RenderBillboardGroup, RenderDisplayListGroup and
+ * BindMaterial is always the `this` of the Render that called them, and r0
+ * at UpdateBoneTransforms and UpdateBoneTree is the `this` of UpdateVertsUsingBones,
  * UpdateBones or dExtSimpleModel_c::Virtual10's embedded components (or the
- * walk's own, recursing). The rest stay extern "C" under their existing
- * names: func_02045178 writes a stack matrix, and the others were not
- * observed. func_0204531c's UpdateVertsUsingBones call is spelled as the member
- * it is (dExtModel_c.h); the mangled extern the shard used would be a new
- * local redeclaration of a header member.
+ * walk's own, recursing). The rest stay free functions:
+ * Matrix4x3_FromRotationTranslation writes a stack matrix, and the others were
+ * not observed. BlendBoneTransforms's UpdateVertsUsingBones call is spelled as
+ * the member it is (dExtModel_c.h); the mangled extern the shard used would be
+ * a new local redeclaration of a header member.
  */
 /* leftovers:
  * - Render is the member dExtModel_c.h declares; it walks modelFile->bones as
  *   BMD_Bone and materials as BMD_Material (BMD_File.h).
- * - MeshPart/MeshEntry are func_02044534's Part/Entry renamed: func_0204488c's
+ * - MeshPart/MeshEntry are RenderBillboardGroup's Part/Entry renamed: RenderDisplayListGroup's
  *   same-named records differ. The default scale is a VecFx32 copy-init of
  *   data_02099f88, the ROM's ldm/stm copy; an assignment scalarizes.
- * - func_02044534 builds its matrices row by row through Matrix4x3's row[]
+ * - RenderBillboardGroup builds its matrices row by row through Matrix4x3's row[]
  *   view, a VecFx32 per row, so VEC_Normalize takes a row as it is. The
  *   transforms, its local copies and the scratch 3x3 are all the SDK's
  *   MtxFx43/MtxFx33 under the game's names (issue #5894). Its
  *   VecFx32 argument is Render's scale (data_02099f88, {1.0, 1.0, 1.0}, when
  *   null); callers hand it a Vector3 or a POD snapshot alike.
- * - func_02044f74 takes `struct Node *`, BMD_Bone under another name (same
+ * - CalcBindMatrices takes `struct Node *`, BMD_Bone under another name (same
  *   fields, same 0x40 stride). Its mangled symbol carries the tag, so
  *   retiring Node renames the symbol.
- * - func_020453c0 passes func_0204547c the bone's BCA_File track record; the
+ * - UpdateBoneTree passes SampleBoneTrack the bone's BCA_File track record; the
  *   int casts at that call fit the local extern's spelling, which is a banked
  *   declaration disagreement with the Ctx/Src definition.
- * - func_02044b30's halfSizes[] is block-copied from data_02099f94 (the
+ * - BindMaterial's halfSizes[] is block-copied from data_02099f94 (the
  *   ROM's +0x284 load relocates against the table, so an init-list's
  *   anonymous .rodata would be a WRONG-DEST), and it reads materials through
  *   the local MaterialState: dExtModel_c.h types the pointer as the file's
  *   BMD_Material, whose layout the runtime record does not share.
- * - Render passes func_02044b30 the material index it already holds in r1,
+ * - Render passes BindMaterial the material index it already holds in r1,
  *   so the call emits no argument move.
- * - func_02044534's z-prefixed zero temps and the two/three constants keep the
+ * - RenderBillboardGroup's z-prefixed zero temps and the two/three constants keep the
  *   ROM's register schedule; the compact human form does not emit them.
  */
 #include "BCA_File.h"
@@ -77,11 +77,11 @@ struct Sub {
     unsigned char *bytes;
     unsigned short *halfs;
     unsigned short *ranges; /* +8: {count, first} pairs, one per BMD_File::numWeightedMatrices
-                               matrix (func_02044dc4) */
+                               matrix (UpdateWeightedMatrices) */
     Matrix4x3 *blk;
 };
 
-/* The file bone (BMD_Bone) as func_02044f74 reads it. The three links count
+/* The file bone (BMD_Bone) as CalcBindMatrices reads it. The three links count
    in bones from this one: parent, first child, next sibling, 0 for none. */
 struct Node {
     s16 id; /* 0x00 - BMD_Bone::id, read as a halfword */
@@ -132,18 +132,18 @@ struct MaterialState {
 };
 
 extern "C" {
-void func_02048234(Matrix4x3 *out, int sa, int sb, int sc, u16 ax, u16 ay, u16 az, int tx, int ty,
-                   int tz);
-void func_02047218(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, fx32 t);
+void Matrix4x3_FromScaleRotationTranslation(Matrix4x3 *out, int sa, int sb, int sc, u16 ax, u16 ay,
+                                            u16 az, int tx, int ty, int tz);
+void Matrix4x3_AddScaledProduct(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, fx32 t);
 void Matrix4x3_Blend(const Matrix4x3 *m0, const Matrix4x3 *m1, Matrix4x3 *dst, int t);
 }
 
 struct Ctx;
 struct Src;
 struct Dst;
-void func_0204547c(Ctx *a, Src *b, int c, Dst *elem);
+void SampleBoneTrack(Ctx *a, Src *b, int c, Dst *elem);
 
-/* Unit scale Render copies, and the half-extent steps func_02044b30 copies. */
+/* Unit scale Render copies, and the half-extent steps BindMaterial copies. */
 #pragma cplusplus off
 VecFx32 data_02099f88 = {0x1000, 0x1000, 0x1000};
 struct Buf8 data_02099f94 = {{4, 8, 16, 32, 64, 128, 256, 512}};
@@ -157,12 +157,11 @@ extern u8 data_020a4bbc;
 extern s16 data_020a4bc0;
 extern s16 data_020a4bc4;
 
-
 /* Bone-tree walk at 0x020453c0. UpdateBones forwards here. Samples each
- * bone's pose with func_0204547c (which stays out) from the model's
+ * bone's pose with SampleBoneTrack (which stays out) from the model's
  * animation, or from the bone's own override once one is met, ORs in the
  * parent's scaled flag, and recurses on the node's child and sibling slots. */
-void ModelComponents::func_020453c0(BMD_Bone *fileBone, BCA_File *file, int frame) {
+void ModelComponents::UpdateBoneTree(BMD_Bone *fileBone, BCA_File *file, int frame) {
     int idx = fileBone->id;
     ModelBone *bone = &bones[idx];
     BCA_File *anim = file;
@@ -170,23 +169,23 @@ void ModelComponents::func_020453c0(BMD_Bone *fileBone, BCA_File *file, int fram
         anim = bone->anim;
         frame = bone->animFrame;
     }
-    func_0204547c((Ctx *)anim, (Src *)&anim->boneTracks[idx], frame, (Dst *)bone);
+    SampleBoneTrack((Ctx *)anim, (Src *)&anim->boneTracks[idx], frame, (Dst *)bone);
     bone->scaled |= bone[fileBone->parentOffset].scaled;
     if (fileBone->childOffset != 0)
-        func_020453c0(fileBone + fileBone->childOffset, anim, frame);
+        UpdateBoneTree(fileBone + fileBone->childOffset, anim, frame);
     if (fileBone->siblingOffset != 0)
-        func_020453c0(fileBone + fileBone->siblingOffset, anim, frame);
+        UpdateBoneTree(fileBone + fileBone->siblingOffset, anim, frame);
 }
 
 /* ModelComponents::UpdateBones(BCA_File*, int) at 0x02045394 -- apply a bone
- * animation frame. Forwards to func_020453c0 with this, the BMD bone table
+ * animation frame. Forwards to UpdateBoneTree with this, the BMD bone table
  * (modelFile->bones), the BCA file, and the frame index. */
 void ModelComponents::UpdateBones(BCA_File *file, int frame)
 {
-    func_020453c0(modelFile->bones, file, frame);
+    UpdateBoneTree(modelFile->bones, file, frame);
 }
 
-void ModelComponents::func_0204531c(int arg) {
+void ModelComponents::BlendBoneTransforms(int arg) {
     unsigned int i;
     Matrix4x3 *save = transforms;
     Matrix4x3 *blend = blendTransforms;
@@ -199,7 +198,8 @@ void ModelComponents::func_0204531c(int arg) {
         Matrix4x3_Blend(&transforms[i], &blend[i], &transforms[i], arg);
 }
 
-void func_02045178(Matrix4x3 *out, int ax, int ay, int az, int tx, int ty, int tz) {
+void Matrix4x3_FromRotationTranslation(Matrix4x3 *out, int ax, int ay, int az, int tx, int ty,
+                                       int tz) {
     int a0 = FX_SinIdx(ax >> 4);
     int a1 = FX_CosIdx(ax >> 4);
     int b0 = FX_SinIdx(ay >> 4);
@@ -225,57 +225,58 @@ void func_02045178(Matrix4x3 *out, int ax, int ay, int az, int tx, int ty, int t
     out->t.z = tz;
 }
 
-void ModelComponents::func_02045074(BMD_Bone *fileBone) {
+void ModelComponents::UpdateBoneTransforms(BMD_Bone *fileBone) {
     Matrix4x3 m;
     int a = fileBone->id;
     ModelBone *bone = &bones[a];
     if (bone->scaled == 0) {
-        func_02045178(&m, bone->rotX, bone->rotY, bone->rotZ, bone->transX, bone->transY,
-                      bone->transZ);
+        Matrix4x3_FromRotationTranslation(&m, bone->rotX, bone->rotY, bone->rotZ, bone->transX,
+                                          bone->transY, bone->transZ);
     } else {
-        func_02048234(&m, bone->scaleX, bone->scaleY, bone->scaleZ, bone->rotX, bone->rotY,
-                      bone->rotZ, bone->transX, bone->transY, bone->transZ);
+        Matrix4x3_FromScaleRotationTranslation(&m, bone->scaleX, bone->scaleY, bone->scaleZ,
+                                               bone->rotX, bone->rotY, bone->rotZ, bone->transX,
+                                               bone->transY, bone->transZ);
     }
     MTX_Concat43(&m, &transforms[a + fileBone->parentOffset], &transforms[a]);
     if (fileBone->childOffset != 0)
-        func_02045074(fileBone + fileBone->childOffset);
+        UpdateBoneTransforms(fileBone + fileBone->childOffset);
     if (fileBone->siblingOffset != 0)
-        func_02045074(fileBone + fileBone->siblingOffset);
+        UpdateBoneTransforms(fileBone + fileBone->siblingOffset);
 }
 
 /* ModelComponents::UpdateVertsUsingBones() at 0x0204504c -- reset the per-bone
  * transform array to identity, then rebuild vertex positions from the BMD
- * bone list via func_02045074. The bones pointer passed to the helper is
+ * bone list via UpdateBoneTransforms. The bones pointer passed to the helper is
  * modelFile->bones (BMD_File @0x08), not the ModelComponents::bones field. */
 void ModelComponents::UpdateVertsUsingBones()
 {
     MTX_Identity43_(transforms);
-    func_02045074(modelFile->bones);
+    UpdateBoneTransforms(modelFile->bones);
 }
 
-void func_02044f74(void *g, struct Node *n)
-{
+void CalcBindMatrices(void *g, struct Node *n) {
     Matrix4x3 m;
     s16 a = n->id;
-    func_02048234(&m, n->scaleX, n->scaleY, n->scaleZ, (u16)((unsigned)n->rotX << 4),
-                  (u16)((unsigned)n->rotY << 4), (u16)((unsigned)n->rotZ << 4), n->transX,
-                  n->transY, n->transZ);
+    Matrix4x3_FromScaleRotationTranslation(
+        &m, n->scaleX, n->scaleY, n->scaleZ, (u16)((unsigned)n->rotX << 4),
+        (u16)((unsigned)n->rotY << 4), (u16)((unsigned)n->rotZ << 4), n->transX, n->transY,
+        n->transZ);
     {
         Matrix4x3 *t = ((struct Sub *)((BMD_File *)g)->skin)->blk;
         MTX_Concat43(&m, &t[a + n->parentOffset], &t[a]);
     }
     if (n->childOffset != 0)
-        func_02044f74(g, n + n->childOffset);
+        CalcBindMatrices(g, n + n->childOffset);
     if (n->siblingOffset != 0)
-        func_02044f74(g, n + n->siblingOffset);
+        CalcBindMatrices(g, n + n->siblingOffset);
 }
 
-void BMD_File::func_02044efc() {
+void BMD_File::CalcInverseBindMatrices() {
     if (!numWeightedMatrices)
         return;
     Matrix4x3 *matrices = ((struct Sub *)skin)->blk;
     MTX_Identity43_(matrices);
-    func_02044f74(this, (struct Node *)bones);
+    CalcBindMatrices(this, (struct Node *)bones);
     for (u32 i = 0; i < numBones; i++) {
         Matrix4x3 *mat = &((struct Sub *)skin)->blk[i];
         MTX_Inverse43(mat, mat);
@@ -283,7 +284,7 @@ void BMD_File::func_02044efc() {
     DC_StoreAll();
 }
 
-void func_02044e50(ModelComponents *self, int count, int base, Matrix4x3 *out) {
+void BlendWeightedMatrix(ModelComponents *self, int count, int base, Matrix4x3 *out) {
     int i;
     BMD_File *in = self->modelFile;
     out->r.m[0][0] = 0;
@@ -303,11 +304,11 @@ void func_02044e50(ModelComponents *self, int count, int base, Matrix4x3 *out) {
         int idx = base + i;
         unsigned short lh = sub->halfs[idx];
         unsigned char b = sub->bytes[idx];
-        func_02047218(&self->transforms[lh], &sub->blk[lh], out, b << 4);
+        Matrix4x3_AddScaledProduct(&self->transforms[lh], &sub->blk[lh], out, b << 4);
     }
 }
 
-void func_02044dc4(ModelComponents *self) {
+void UpdateWeightedMatrices(ModelComponents *self) {
     unsigned int i;
     Matrix4x3 *dst;
     BMD_File *tbl;
@@ -315,7 +316,7 @@ void func_02044dc4(ModelComponents *self) {
     dst = &self->transforms[tbl->numBones];
     for (i = 0; i < tbl->numWeightedMatrices; i++) {
         unsigned short *arr = ((struct Sub *)tbl->skin)->ranges;
-        func_02044e50(self, arr[2 * i], arr[2 * i + 1], dst);
+        BlendWeightedMatrix(self, arr[2 * i], arr[2 * i + 1], dst);
         dst++;
     }
 }
@@ -324,7 +325,7 @@ void func_02044dc4(ModelComponents *self) {
  * sends material idx's polygon attributes, colours and texture parameters to
  * the geometry engine, keeps the texture-coordinate generation mode in
  * data_020a4bbc, and sets up that mode's texture transform. */
-void ModelComponents::func_02044b30(int idx) {
+void ModelComponents::BindMaterial(int idx) {
     const MaterialState &mat = ((const MaterialState *)materials)[idx];
 
     REG_POLYGON_ATTR = mat.polygonAttr;
@@ -400,7 +401,6 @@ void ModelComponents::func_02044b30(int idx) {
     }
 }
 
-
 struct Part {
     int count;
     unsigned char *cmd;
@@ -412,7 +412,7 @@ struct Entry {
     struct Part* parts;
 };
 
-void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
+void ModelComponents::RenderDisplayListGroup(int index, const VecFx32 *scale) {
     Matrix3x3 M;
     MtxFx44 N;
     int i;
@@ -482,7 +482,7 @@ void ModelComponents::func_0204488c(int index, const VecFx32 *scale) {
     }
 }
 
-void ModelComponents::func_02044534(int index, Matrix4x3 *mtx, const VecFx32 *scale) {
+void ModelComponents::RenderBillboardGroup(int index, Matrix4x3 *mtx, const VecFx32 *scale) {
     int i;
     struct MeshEntry* e;
     const VecFx32 *dir;
@@ -597,16 +597,16 @@ void ModelComponents::Render(Matrix4x3 *mat, const VecFx32 *vec) {
                     u8 idx = node->materialIds[j];
                     u32 hidden = ((materials[idx].flags >> 31)) & 1;
                     if (!hidden) {
-                        func_02044b30(idx);
-                        func_02044534(node->displayListIds[j], mat, vec);
+                        BindMaterial(idx);
+                        RenderBillboardGroup(node->displayListIds[j], mat, vec);
                     }
                 }
             } else {
                 for (int j = 0; j < node->numMaterials; j++) {
                     u8 idx = node->materialIds[j];
                     if (!(materials[idx].flags & 0x80000000)) {
-                        func_02044b30(idx);
-                        func_0204488c(node->displayListIds[j], vec);
+                        BindMaterial(idx);
+                        RenderDisplayListGroup(node->displayListIds[j], vec);
                     }
                 }
             }

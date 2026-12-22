@@ -451,7 +451,7 @@ s32 dScMgJump_c::Render()
         m.x = 0;
         m.y = 0;
         m.z = -0xff8;
-        func_0203cd80(&m, -0x2000);
+        Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
         G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
@@ -462,7 +462,7 @@ s32 dScMgJump_c::Render()
         m.x = 0;
         m.y = 0;
         m.z = -0xff8;
-        func_0203cd80(&m, -0x2000);
+        Vec3_RotateX(&m, -0x2000);
         G3_LightVector(GX_LIGHTID_1, m.x, m.y, m.z);
     }
 

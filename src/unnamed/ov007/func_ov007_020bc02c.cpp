@@ -6,7 +6,7 @@
 extern "C" void Model_UpdateMatrix(Ov007Model *m, void *other);
 extern void Model_UpdateAnims(Ov007Model *m);
 extern void Model_UpdateBlend(Ov007Model *m);
-void func_02044dc4(struct ModelComponents *model);
+void UpdateWeightedMatrices(struct ModelComponents *model);
 
 void func_ov007_020bc02c(Ov007Model *m, void *other) {
     struct ModelComponents *model = m->model;
@@ -59,7 +59,7 @@ void func_ov007_020bc02c(Ov007Model *m, void *other) {
         if (m->blendFrames > 0)
             Model_UpdateBlend(m);
         if (model->modelFile->numWeightedMatrices != 0)
-            func_02044dc4(model);
+            UpdateWeightedMatrices(model);
     }
 
     {
