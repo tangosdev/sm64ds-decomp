@@ -29,7 +29,7 @@
     "by_kind": {
       "C1": {
         "draft": 0,
-        "migrated": 101,
+        "migrated": 103,
         "unmigrated": 0
       },
       "C2": {
@@ -44,7 +44,7 @@
       },
       "D1": {
         "draft": 0,
-        "migrated": 442,
+        "migrated": 444,
         "unmigrated": 0
       },
       "D2": {
@@ -54,7 +54,7 @@
       },
       "method": {
         "draft": 0,
-        "migrated": 8049,
+        "migrated": 8045,
         "unmigrated": 0
       }
     },
@@ -71,11 +71,11 @@
     "local_body_no_include_cpp": 2,
     "local_struct_body": 153,
     "local_struct_body_cpp": 138,
-    "pad_layout": 9
+    "pad_layout": 8
   },
   "totals": {
-    "c_extension": 488,
-    "cpp_extension": 661,
-    "src_files": 1149
+    "c_extension": 483,
+    "cpp_extension": 660,
+    "src_files": 1143
   }
 }
