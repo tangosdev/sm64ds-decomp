@@ -20,8 +20,8 @@ typedef struct Ov007PickerParams {
     int maxLen;    /* 0x0c */
     int minTurn;   /* 0x10: degrees; a gentler turn drops the point */
     int word14;    /* 0x14: no reader found */
-    /* 0x18: degrees; func_ov007_020c281c drops each point whose segment
-     * turns by less than it (func_ov007_020c2dfc), and a negative value
+    /* 0x18: degrees; StrokePath_Simplify drops each point whose segment
+     * turns by less than it (StrokePath_IsStraightAt), and a negative value
      * keeps every point (func_ov007_020c6d20) */
     int mergeAngle;
     /* 0x1c: Q12; a group closes when its ends are within its length times
@@ -54,7 +54,7 @@ typedef struct Ov007Picker {
      * (PickerScene_UpdatePicker) */
     int *springConstants;
     Ov007PickerParams *params; /* 0x1c */
-    Ov007StrokePath *path;     /* 0x20: the stroke being drawn (func_ov007_020c2c68) */
+    Ov007StrokePath *path;     /* 0x20: the stroke being drawn (StrokePath_Create) */
     /* 0x24: the path's points; func_ov007_020c65bc unprojects each appended
      * point into it through `camera` */
     VecFx32 *pathPoints;

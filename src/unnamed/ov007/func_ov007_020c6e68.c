@@ -11,14 +11,14 @@
  * posPoint, and the head and tail links.
  *
  * The list's flags are 1 (own points), plus 2 (closed) when the path's
- * length (func_ov007_020c249c) times params->closeFactor is at least the
+ * length (StrokePath_GetLength) times params->closeFactor is at least the
  * distance from the first point to the last. The scaled length has to be
  * computed BEFORE the dx/dz differences: with the multiply after them the
  * compiler colours the two pointer loads the other way round and the whole
  * block moves. The per-point addresses stay int base + byte offset: char *
  * bases lengthen the function by 12 bytes. */
 
-extern int func_ov007_020c249c(Ov007StrokePath *path);
+extern int StrokePath_GetLength(Ov007StrokePath *path);
 extern Ov007Link *func_ov007_020c80a4(void);
 extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 extern void func_ov007_020bfe4c(Ov007Camera *cam, int a, int b, int c, VecFx32 *out);
@@ -43,7 +43,7 @@ void func_ov007_020c6e68(Ov007Picker *self, int idx) {
     fp = self->params;
     count = grp->pointCount;
     flag = 1;
-    scale = func_ov007_020c249c(grp);
+    scale = StrokePath_GetLength(grp);
 
     owner = self->params;
     px = grp->xCoords;

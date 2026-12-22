@@ -28891,11 +28891,11 @@
     },
     "ov007:0x020c0a44": {
       "author": "tangosdev",
-      "name": "func_ov007_020c0a44"
+      "name": "BgLayer_Init"
     },
     "ov007:0x020c0a9c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c0a9c"
+      "name": "BgLayer_Destroy"
     },
     "ov007:0x020c0aa8": {
       "author": "tangosdev",
@@ -28903,19 +28903,19 @@
     },
     "ov007:0x020c0af4": {
       "author": "tangosdev",
-      "name": "func_ov007_020c0af4"
+      "name": "OamList_Append"
     },
     "ov007:0x020c0b20": {
       "author": "tangosdev",
-      "name": "func_ov007_020c0b20"
+      "name": "OamList_Draw"
     },
     "ov007:0x020c0b78": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020c0b78"
+      "name": "OamNode_Draw"
     },
     "ov007:0x020c0d70": {
       "author": "ruspecial",
-      "name": "func_ov007_020c0d70"
+      "name": "OamNode_UpdateAnimation"
     },
     "ov007:0x020c0eb0": {
       "author": "andrewboudreau",
@@ -28923,15 +28923,15 @@
     },
     "ov007:0x020c1048": {
       "author": "tangosdev",
-      "name": "func_ov007_020c1048"
+      "name": "OamList_Init"
     },
     "ov007:0x020c105c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c105c"
+      "name": "OamList_Destroy"
     },
     "ov007:0x020c1068": {
       "author": "tangosdev",
-      "name": "func_ov007_020c1068"
+      "name": "OamList_Create"
     },
     "ov007:0x020c108c": {
       "author": "tangosdev",
@@ -28943,11 +28943,11 @@
     },
     "ov007:0x020c10ec": {
       "author": "tangosdev",
-      "name": "func_ov007_020c10ec"
+      "name": "OamNode_Init"
     },
     "ov007:0x020c1180": {
       "author": "tangosdev",
-      "name": "func_ov007_020c1180"
+      "name": "OamNode_Destroy"
     },
     "ov007:0x020c11ac": {
       "author": "tangosdev",
@@ -28955,7 +28955,7 @@
     },
     "ov007:0x020c121c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c121c"
+      "name": "SpriteBank_Destroy"
     },
     "ov007:0x020c12ac": {
       "author": "tangosdev",
@@ -28963,7 +28963,7 @@
     },
     "ov007:0x020c1384": {
       "author": "tangosdev",
-      "name": "func_ov007_020c1384"
+      "name": "CellAnim_FreeTables"
     },
     "ov007:0x020c13a4": {
       "author": "tangosdev",
@@ -28971,7 +28971,7 @@
     },
     "ov007:0x020c13f4": {
       "author": "ruspecial",
-      "name": "func_ov007_020c13f4"
+      "name": "Cell_FreeEntries"
     },
     "ov007:0x020c1404": {
       "author": "tangosdev",
@@ -28999,7 +28999,7 @@
     },
     "ov007:0x020c1620": {
       "author": "tangosdev",
-      "name": "_ZN12Ov007Texture19func_ov007_020c1620Ev"
+      "name": "_ZN12Ov007Texture7DestroyEv"
     },
     "ov007:0x020c162c": {
       "author": "tangosdev",
@@ -29011,11 +29011,11 @@
     },
     "ov007:0x020c17f4": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020c17f4v"
+      "name": "_Z23Texture_GetNextPlttSlotv"
     },
     "ov007:0x020c1804": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020c1804v"
+      "name": "_Z22Texture_GetNextTexSlotv"
     },
     "ov007:0x020c1814": {
       "author": "tangosdev",
@@ -29043,23 +29043,23 @@
     },
     "ov007:0x020c1db0": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020c1db0"
+      "name": "Touch_Update"
     },
     "ov007:0x020c2018": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2018"
+      "name": "Touch_Destroy"
     },
     "ov007:0x020c2024": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2024"
+      "name": "Touch_Init"
     },
     "ov007:0x020c2068": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2068"
+      "name": "Touch_Create"
     },
     "ov007:0x020c2090": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2090"
+      "name": "Pad_ClearFrameCounts"
     },
     "ov007:0x020c20b8": {
       "author": "lunavyqo",
@@ -29067,19 +29067,19 @@
     },
     "ov007:0x020c22a0": {
       "author": "tangosdev",
-      "name": "func_ov007_020c22a0"
+      "name": "Pad_Init"
     },
     "ov007:0x020c22f8": {
       "author": "tangosdev",
-      "name": "func_ov007_020c22f8"
+      "name": "Pad_Destroy"
     },
     "ov007:0x020c2304": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2304"
+      "name": "Pad_Create"
     },
     "ov007:0x020c232c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c232c"
+      "name": "Light_Load"
     },
     "ov007:0x020c2390": {
       "author": "tangosdev",
@@ -29087,7 +29087,7 @@
     },
     "ov007:0x020c2410": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2410"
+      "name": "Light_Destroy"
     },
     "ov007:0x020c241c": {
       "author": "tangosdev",
@@ -29095,27 +29095,27 @@
     },
     "ov007:0x020c249c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c249c"
+      "name": "StrokePath_GetLength"
     },
     "ov007:0x020c24d0": {
       "author": "tangosdev",
-      "name": "func_ov007_020c24d0"
+      "name": "StrokePath_RemovePoint"
     },
     "ov007:0x020c25fc": {
       "author": "lunavyqo",
-      "name": "func_ov007_020c25fc"
+      "name": "StrokePath_AddPoint"
     },
     "ov007:0x020c26fc": {
       "author": "tangosdev",
-      "name": "func_ov007_020c26fc"
+      "name": "StrokePath_UpdateExtrema"
     },
     "ov007:0x020c27b4": {
       "author": "tangosdev",
-      "name": "func_ov007_020c27b4"
+      "name": "StrokePath_UpdateSegments"
     },
     "ov007:0x020c281c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c281c"
+      "name": "StrokePath_Simplify"
     },
     "ov007:0x020c28ac": {
       "author": "tangosdev",
@@ -29123,43 +29123,43 @@
     },
     "ov007:0x020c29b4": {
       "author": "tangosdev",
-      "name": "func_ov007_020c29b4"
+      "name": "StrokePath_Init"
     },
     "ov007:0x020c2a04": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2a04"
+      "name": "StrokePath_CopyRange"
     },
     "ov007:0x020c2acc": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2acc"
+      "name": "StrokePath_CreateFromBytes"
     },
     "ov007:0x020c2b38": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2b38"
+      "name": "StrokePath_CreateFromFx32"
     },
     "ov007:0x020c2b9c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2b9c"
+      "name": "StrokePath_CreatePlanar"
     },
     "ov007:0x020c2bf8": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2bf8"
+      "name": "StrokePath_Destroy"
     },
     "ov007:0x020c2c68": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2c68"
+      "name": "StrokePath_Create"
     },
     "ov007:0x020c2d44": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2d44"
+      "name": "StrokePath_UpdateSegment"
     },
     "ov007:0x020c2dfc": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2dfc"
+      "name": "StrokePath_IsStraightAt"
     },
     "ov007:0x020c2e90": {
       "author": "tangosdev",
-      "name": "func_ov007_020c2e90"
+      "name": "StrokePath_CanAddPoint"
     },
     "ov007:0x020c2f14": {
       "author": "ruspecial",

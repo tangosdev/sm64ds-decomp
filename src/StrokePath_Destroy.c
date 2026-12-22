@@ -1,6 +1,6 @@
 #include "Ov007MenuMem.h"
 
-/* func_ov007_020c2bf8 at 0x020c2bf8
+/* StrokePath_Destroy at 0x020c2bf8
  *
  * Matched byte-for-byte with mwccarm 1.2/sp2p3 (ov007).
  */
@@ -20,8 +20,7 @@ struct S {
     void *p2c;        /* +0x2c */
 };
 
-void func_ov007_020c2bf8(struct S *s)
-{
+void StrokePath_Destroy(struct S *s) {
     switch (s->state) {
     case 0:
         func_ov007_020c3d1c(s->p24);

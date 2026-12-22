@@ -47,8 +47,8 @@ extern "C" void SPLManager_LoadResources(Particle::Manager *, char *);
 int func_02045d00(void);
 extern "C" int func_02045ce0(void);
 
-extern int func_ov007_020c1804(void);
-extern int func_ov007_020c17f4(void);
+extern int Texture_GetNextTexSlot(void);
+extern int Texture_GetNextPlttSlot(void);
 extern "C" void func_ov007_020b3edc(int);
 extern "C" void *func_ov007_020b3f20(int);
 
@@ -109,9 +109,9 @@ void func_ov007_020b782c(void) {
 }
 
 extern "C" void func_ov007_020b77ac(void) {
-    data_ov007_02103440 = func_ov007_020c1804();
+    data_ov007_02103440 = Texture_GetNextTexSlot();
     data_ov007_0210343c = func_02045d00();
-    data_ov007_02103438 = func_ov007_020c17f4();
+    data_ov007_02103438 = Texture_GetNextPlttSlot();
     data_ov007_02103434 = func_02045ce0();
     SPLManager_UploadTexturesEx(data_ov007_0210344c, func_ov007_020b7948);
     SPLManager_UploadPalettesEx(data_ov007_0210344c, func_ov007_020b7914);

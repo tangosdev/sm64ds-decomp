@@ -9,7 +9,7 @@
     "contiguous run 0x020c1404..0x020c19cc, 13 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020b72a0..0x020cc028 (397 functions), which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     "data window: the four bss words 0x02104bdc..0x02104be8 (the texture and palette VRAM bump allocators) are referenced by these functions and nothing else in the overlay.",
     "module shape: every function builds, frees, uploads or binds the 0x2c-byte texture record or runs the allocators it is uploaded through. func_ov007_020c15ec, 020c16dc and 020c14d4 / 020c1560 are reached only from inside the run; func_ov007_020c1448 and 020c1404 touch no data and are called from func_ov007_020c4684 and func_ov007_020ca5f0, but read the record's VRAM slot, format and size fields that the rest of the run writes.",
-    "start edge (medium): func_ov007_020c13f4 is a callee of func_ov007_020c121c's module. End edge (medium): func_ov007_020c19cc references no ov007 data and is called only from func_ov007_020c4dfc / 020c4e98 / 020c4f50; func_ov007_020c1d78 begins the users of bss 0x02104bec."
+    "start edge (medium): Cell_FreeEntries is a callee of SpriteBank_Destroy's module. End edge (medium): func_ov007_020c19cc references no ov007 data and is called only from func_ov007_020c4dfc / 020c4e98 / 020c4f50; func_ov007_020c1d78 begins the users of bss 0x02104bec."
   ],
   "production_mode": "intact-object",
   "sections": [
@@ -68,7 +68,7 @@
       "ordinal": 5
     },
     {
-      "symbol": "_ZN12Ov007Texture19func_ov007_020c1620Ev",
+      "symbol": "_ZN12Ov007Texture7DestroyEv",
       "address": "0x020c1620",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020c15ec.c",
@@ -89,14 +89,14 @@
       "ordinal": 8
     },
     {
-      "symbol": "_Z19func_ov007_020c17f4v",
+      "symbol": "_Z23Texture_GetNextPlttSlotv",
       "address": "0x020c17f4",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/ov007/func_ov007_020c17f4.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "_Z19func_ov007_020c1804v",
+      "symbol": "_Z22Texture_GetNextTexSlotv",
       "address": "0x020c1804",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/ov007/func_ov007_020c1804.cpp",
@@ -152,7 +152,7 @@
     "The four texture and palette slot words are defined in this unit.",
     "Folded from 8 sources. Two each declared their own partial texture struct (Tex) over the record; the unit has one Ov007Texture (size-asserted 0x2c).",
     "func_ov007_020c1448's one-function source needed #pragma opt_propagation off, and the folded unit carried it file-wide. It went when G3_TexImageParam took NitroSDK's enum-typed parameters from nitro/gx/g3imm.h (#821); the unit is byte-identical without it. func_ov007_020c1560 and 020c14d4 match once their slot / end locals are dropped and the comparison reads the allocator words directly.",
-    "func_ov007_020c1620 is spelled as what it does, freeing a record through func_ov007_020c3d1c (void (void *), as unit020c3ce4 defines it); the source spelled it int (void). Its long_calls bracket is kept."
+    "Ov007Texture::Destroy is spelled as what it does, freeing a record through func_ov007_020c3d1c (void (void *), as unit020c3ce4 defines it); the source spelled it int (void). Its long_calls bracket is kept."
   ],
   "verification": {
     "round": "tools/match.py per function against the one unit source -- text-only, whole TU compiled",
