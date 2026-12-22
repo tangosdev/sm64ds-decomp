@@ -14,7 +14,7 @@
 -       `if` below rewrites the whole 0x16c-byte function. */
 -    int t;
 -
-     if (LoadIntoModel(&data_ov006_02140450, &o->mModelAnim, 1) == 0)
+     if (func_020179b4(&data_ov006_02140450, &o->mModelAnim, 1) == 0)
 ```
 
 ```diff

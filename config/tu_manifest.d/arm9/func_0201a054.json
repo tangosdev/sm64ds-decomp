@@ -26,7 +26,7 @@
       "symbol": "_Z8InitGamev",
       "address": "0x0201a054",
       "size": "0x168",
-      "legacy_source": "src/_Z8InitGamev.cpp",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201a054.cpp",
       "ordinal": 0
     }
   ],

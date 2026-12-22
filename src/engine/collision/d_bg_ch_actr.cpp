@@ -75,9 +75,11 @@ void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *clsn) {
     clsn->mGroundNormal.z = src[2];
 }
 
-/* The ground-snap step run once per landing: when the sphere query flagged a
-   floor hit and the actor is close to a dBgCh_Gnd probed surface, snap the
-   actor's position onto it and raise the on-ground state. */
+/* Snap to the ground on a steep slope against a wall. The player calls this
+   whenever mIsUnderwater is 0. It needs a wall hit from the sphere query, a
+   steep latched ground normal (y below 0xf20) and the player not in the air;
+   then it moves the position down onto the surface a dBgCh_Gnd probe finds
+   less than two radii below, and sets the ground flag. */
 void dBgCh_Actr::SnapToGround() {
     if ((mSphereClsn.flags & 1) == 0)
         return;

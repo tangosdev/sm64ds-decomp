@@ -559,8 +559,7 @@ void dExtAnm2Model_c::Func_020162C4(BCA_File *animFile, int flags, fx32 speed, u
 }
 
 /* Pose bone `bone` from the second animation at its current frame. daPly_c
-   calls it on a body model with bone 8; the int `self` keeps daPly_c's
-   declaration and this definition in agreement. */
+   calls it on a body model with bone 8. */
 void dExtAnm2Model_c::OverrideBoneWithOtherAnim(int bone) {
     s32 frame = otherAnim.currFrame;
     func_02045e2c((int)&data, bone, otherFile, (u32)(frame << 4) >> 16);
