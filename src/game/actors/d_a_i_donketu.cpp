@@ -15,7 +15,7 @@
  * - The TU claims .text and the .data resource block data_ov027_021138f4;
  *   g_profile_ICE_DONKETU stays outside it.
  * - TurnTowardPlayer (run) and daOts_c::UpdateDeathSink (death) are daOts_c
- *   workers in ov064; they keep their labels with that class.
+ *   workers in ov064.
  * - D1/D0 are not written here: the inline destructor in the header
  *   emits them in cartridge order with no homeless D2. Behavior, the
  *   first declared virtual, keeps this TU the key-function TU, so it

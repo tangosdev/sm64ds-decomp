@@ -13,9 +13,8 @@
 //   locals. `pos.y = mPos.y + 0x136000` costs 9 words of Behavior.
 // - The four Play*Sound methods call Sound.h's func_0201267c, the
 //   position-relative sound veneer, with mCamSpacePos.
-// - TurnTowardPlayer and daOts_c::UpdateDeathSink are daOts_c's shared steppers
-//   and keep their labels with that class. g_profile_DONKETU is not in this
-//   TU.
+// - TurnTowardPlayer and daOts_c::UpdateDeathSink are daOts_c's shared steppers.
+//   g_profile_DONKETU is not in this TU.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDonketu_c_AssetId {

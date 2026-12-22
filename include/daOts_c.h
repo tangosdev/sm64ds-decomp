@@ -96,7 +96,7 @@ struct SharedFilePtr;
  * the leaf overlays own the bytes. CleanupResources releases files[0..4];
  * SetAnim loads each file's BCA through filePtr; OnAimedAtWithEgg reads
  * eggAimHeight (slot-29 return, added to pos.y); 02115f98 / 021165d8 /
- * 0211616c read the rest. */
+ * UpdateDeathSink read the rest. */
 struct BullyResourceConfig {
     SharedFilePtr *files[5]; /* +0x00 -- see kFileModel / kAnim* in d_a_ots.cpp */
     /* +0x14 -- dCcAc_c radius; also how far along the aim direction

@@ -63,7 +63,7 @@
  *   mFileTable every time; caching it in a local size-DIFFs.
  * - ActBackUp: `mPrevAngle.y += 0x8000` is the match form (a separate read
  *   and add of the field size-DIFFs).
- * - mStateTimer compares stay unsigned short (ldrh) in 0211616c /
+ * - mStateTimer compares stay unsigned short (ldrh) in UpdateDeathSink /
  *   ActKnockback / ActBackUp; named s16 > / < DIFFs.
  *
  * N64 names. This class is the DS port of the N64 game's bully

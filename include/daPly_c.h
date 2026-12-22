@@ -604,7 +604,7 @@ struct daPly_c : dActor_c {
        ChangeState and St_Respawn_Init clear it. */
     u8 mSkipGroundUpdate; /* 0x716 */
     /* UpdateModelAndShadow skips DropShadowRadHeight while it is set. The
-       Headstand, Climb and Grabbed inits set it, 020e444c itself sets it
+       Headstand, Climb and Grabbed inits set it, UpdateModelAndShadow itself sets it
        when the player is fully transparent, and ChangeState and the balloon
        blink in UpdateModels clear it. */
     u8 mHideShadow;                      /* 0x717 */

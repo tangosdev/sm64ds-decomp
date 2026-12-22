@@ -31,7 +31,7 @@
  * - PlaySecretSound is the dActor_c member, declared in dActor_c.h.
  *   Particle::System::New retains its TU-local scalar ABI declaration.
  * - UpdateModelAndShadow is this class's own shadow helper (writes
- *   mModel.mat4x3, drops mShadowModel; Render is its only caller). It is a
+ *   mModel.mat4x3, drops mShadowModel; Behavior is its only caller). It is a
  *   real member now; its ROM symbol carries the daTBasket_c mangle.
  * - data_ov063_0211edec is the shared model file both this class and daTrs_c
  *   load and release. This TU defines the handle and owns its initializer
