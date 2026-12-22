@@ -56,8 +56,8 @@ struct dPa_c {
              * historical element type name is not present in ROM RTTI. */
             trackingRecordStorage_c trackingRecords[0x40]; /* 0x008 */
             /* Stored into the definition and the system by SpawnParticles. */
-            s32 emissionCount;                            /* 0x308 */
-            s16 initVelPositionAmplifier;                 /* 0x30c */
+            s32 emissionCount;            /* 0x308 */
+            s16 initVelPositionAmplifier; /* 0x30c */
 
             edStarKiraCallback_c();
 

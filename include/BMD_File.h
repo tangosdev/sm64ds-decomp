@@ -43,7 +43,7 @@ struct BMD_Bone {
        bone-tree walks in ModelComponents.cpp read it with ldrsh */
     s16 id;
     u8 pad_02[0x2];
-    void *name;            /* 0x04 - file-relative, fixed up on load */
+    void *name; /* 0x04 - file-relative, fixed up on load */
     /* 0x08 - the tree links, counted in bones from this one: the parent,
        the first child and the next sibling, 0 for none. The walks recurse
        through the last two; func_020462d0 ORs in the parent's scaled flag */

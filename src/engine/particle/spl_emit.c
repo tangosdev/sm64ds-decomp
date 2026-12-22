@@ -147,8 +147,8 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag1 = (sys->initVelPositionAmplifier *
-                    ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            mag1 =
+                (sys->initVelPositionAmplifier * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
             s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
             gSPLRandomState = s;
             b = def->velocityRandom;
