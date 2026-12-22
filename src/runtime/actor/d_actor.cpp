@@ -1153,9 +1153,8 @@ dActor_c *dActor_c::SpawnSoundObj(u32 soundObjParam) {
 
 /* PlaySub's distance for the is-it-finished poll. */
 static const int kPoolDist = 0x8777;
-namespace Sound {
 
-int PlaySecretSound(dActor_c *actor, u16 *counter) {
+int dActor_c::PlaySecretSound(u16 *counter) {
     if (*counter < 75) {
         Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, 0);
         *counter += 1;
@@ -1164,11 +1163,8 @@ int PlaySecretSound(dActor_c *actor, u16 *counter) {
     }
     return 0;
 }
-}
 
-namespace Sound {
-
-int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
+int dActor_c::PlaySmallSecretSound(u16 *counter) {
     if (*counter < 25) {
         Sound::PlaySub(0x29, 0x14, 0x7f, 0x6b000, 0);
         *counter += 1;
@@ -1177,9 +1173,8 @@ int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
     }
     return 0;
 }
-}
 
-int func_0200f7f0(dActor_c *actor, u16 *counter) {
+int dActor_c::func_0200f7f0(u16 *counter) {
     if (*counter < 105) {
         Sound::PlaySub(0x21, 0x14, 0x7f, 0x6b000, 0);
         *counter += 1;

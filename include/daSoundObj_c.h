@@ -34,6 +34,13 @@ struct daSoundObj_c : dActor_c {
 
     virtual int InitResources();        /* slot 0 */
     virtual int Behavior();             /* slot 6 */
+
+    /* The two starters of this class's own, beside dActor_c's three
+       secret-chime ones; Behavior calls the one its param picks through a
+       member pointer. Parameters unnamed: a named one takes an @NNN number
+       in every consumer. */
+    int func_ov002_020f93a8(u16 *);
+    int func_ov002_020f9468(u16 *);
 };
 
 typedef char daSoundObj_c_size_must_be_0xe4[sizeof(daSoundObj_c) == 0xe4 ? 1 : -1];

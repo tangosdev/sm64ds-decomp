@@ -34,7 +34,7 @@ struct daTrsTrap_c : dActor_c {
     s32 mRiseProgress;           /* 0x144 -- KAIDAN rise counter, +8/frame toward the per-step limit */
     u32 mSoundHandle;            /* 0x148 -- Sound::PlayLong in/out handle for the slide/spin loop */
     u16 mStateTimer;             /* 0x14c -- frames in mState; Behavior bumps it, zeroes it on change */
-    u16 mSoundTimer;             /* 0x14e -- Sound::PlaySecretSound progress counter */
+    u16 mSoundTimer;             /* 0x14e -- PlaySecretSound progress counter */
     u8  mState;                  /* 0x150 */
     /* (param1 >> 8) & 3: for KAIDAN the step index (0 master, 1-2 children),
        selecting the rise limit; the secret-chime path is index 2. */

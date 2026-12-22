@@ -728,7 +728,7 @@ void daWanwan_c::StateEscapeDemoMain() {
     s16 angleToAnchor;
     dCamera_c *camera;
 
-    Sound::PlaySecretSound(this, &mSecretSound);
+    PlaySecretSound(&mSecretSound);
     fence = (daObjWanwanShutter_c *)dActor_c::FindWithID(mFenceUniqueID);
     {
         s32 *src = &fence->mPos.x;

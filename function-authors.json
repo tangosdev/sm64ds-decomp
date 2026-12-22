@@ -919,15 +919,15 @@
     },
     "arm9:0x0200f7f0": {
       "author": "tangosdev",
-      "name": "_Z13func_0200f7f0P8dActor_cPt"
+      "name": "_ZN8dActor_c13func_0200f7f0EPt"
     },
     "arm9:0x0200f874": {
       "author": "tangosdev",
-      "name": "_ZN5Sound20PlaySmallSecretSoundEP8dActor_cPt"
+      "name": "_ZN8dActor_c20PlaySmallSecretSoundEPt"
     },
     "arm9:0x0200f8f8": {
       "author": "tangosdev",
-      "name": "_ZN5Sound15PlaySecretSoundEP8dActor_cPt"
+      "name": "_ZN8dActor_c15PlaySecretSoundEPt"
     },
     "arm9:0x0200f97c": {
       "author": "tangosdev",
@@ -18383,11 +18383,11 @@
     },
     "ov002:0x020f93a8": {
       "author": "github-actions[bot]",
-      "name": "_Z19func_ov002_020f93a8P12daSoundObj_cPt"
+      "name": "_ZN12daSoundObj_c19func_ov002_020f93a8EPt"
     },
     "ov002:0x020f9468": {
       "author": "github-actions[bot]",
-      "name": "_Z19func_ov002_020f9468P12daSoundObj_cPt"
+      "name": "_ZN12daSoundObj_c19func_ov002_020f9468EPt"
     },
     "ov002:0x020f94fc": {
       "author": "github-actions[bot]",
@@ -44703,11 +44703,11 @@
     },
     "ov100:0x02143aa4": {
       "author": "tangosdev",
-      "name": "_Z19func_ov100_02143aa4P11daWanwan2_c"
+      "name": "_ZN11daWanwan2_c19func_ov100_02143aa4Ev"
     },
     "ov100:0x02143ae0": {
       "author": "tangosdev",
-      "name": "_Z19func_ov100_02143ae0P11daWanwan2_c"
+      "name": "_ZN11daWanwan2_c19func_ov100_02143ae0Ev"
     },
     "ov100:0x02143b18": {
       "author": "tangosdev",

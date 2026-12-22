@@ -28,7 +28,7 @@
  * there once, out of line: D1 0x02115fc4, D0 0x0211600c, homeless D2 licensed.
  *
  * deslop leftovers:
- * - Sound::PlaySecretSound uses the shared declaration in Sound.h.
+ * - PlaySecretSound is the dActor_c member, declared in dActor_c.h.
  *   Particle::System::New retains its TU-local scalar ABI declaration.
  * - func_ov063_021169c4 is this class's own shadow helper (writes
  *   mModel.mat4x3, drops mShadowModel; Render is its only caller). It is a

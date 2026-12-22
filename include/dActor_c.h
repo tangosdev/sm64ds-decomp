@@ -281,6 +281,17 @@ struct dActor_c : dBase_c {
     /* Returns the spawned daSoundObj_c: r0 is Spawn's result at the return,
        and daStar_c and daPly_c keep or test it. */
     dActor_c *SpawnSoundObj(u32 soundObjParam);
+    /* The secret-chime starters: fade the chime in while *counter runs up to
+       its limit, then poll it until it has finished, and return 1 once it
+       has. None of them reads `this`. They are dActor_c members because
+       daSoundObj_c's starter table holds them as daSoundObj_c member
+       pointers whose this-adjust is 0, and because they sit in dActor_c's
+       own run (0x0200f7f0..0x0200f97c, between MakeVanishLuigiWork and
+       SpawnSoundObj). The parameter is unnamed: a named one takes an @NNN
+       number in every consumer. */
+    int func_0200f7f0(u16 *);
+    int PlaySmallSecretSound(u16 *);
+    int PlaySecretSound(u16 *);
     /* Load and release the blue coin's two shared files, for any actor that
        can drop one. Neither touches `this`, but every caller still sets it up
        in r0 (daEykn_c::InitResources misses without it), so these are

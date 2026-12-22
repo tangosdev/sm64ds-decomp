@@ -1346,7 +1346,7 @@ void daTrs_c::UpdateBigBoo() {
                     this->mSoundCount = 0;
             }
         } else {
-            int r = Sound::PlaySecretSound(this, (&this->mSoundCount));
+            int r = PlaySecretSound(&mSoundCount);
             if (r != 0)
                 this->mSoundCount = 0;
         }
@@ -1777,7 +1777,7 @@ void daTrs_c::UpdateDefeated() {
 
     case 3:
         if (this->mSoundCount != 0) {
-            if (Sound::PlaySecretSound(this, (&this->mSoundCount)) == 0)
+            if (PlaySecretSound(&mSoundCount) == 0)
                 return;
             this->MarkForDestruction();
             if (((this->mCapId) & 0xf) >= 6)
@@ -2862,7 +2862,7 @@ int daTBasket_c::Behavior()
     int secretDone = 1;
 
     if (mMuteSecretSound == 0)
-        secretDone = Sound::PlaySecretSound(this, &mSoundTimer);
+        secretDone = PlaySecretSound(&mSoundTimer);
 
     if (mWithMeshClsn.JustHitGround()) {
         int vertSpeed = mSpeed.y;

@@ -107,7 +107,7 @@ int daBDonketu_c::Behavior() {
     u8 killed = mNumBulliesKilled;
     if (killed >= 4) {
         if (mSecretSoundCounter != 0) {
-            if (Sound::PlaySecretSound(this, &mSecretSoundCounter) != 0)
+            if (PlaySecretSound(&mSecretSoundCounter) != 0)
                 mSecretSoundCounter = 0;
         }
         return BehaviorCommon();
@@ -115,7 +115,7 @@ int daBDonketu_c::Behavior() {
     if (killed == 3) {
         int speed;
         int limit;
-        if (Sound::PlaySecretSound(this, &mSecretSoundCounter) != 0)
+        if (PlaySecretSound(&mSecretSoundCounter) != 0)
             mSecretSoundCounter = 0;
         speed = mSpeed.y + mVertAccel;
         limit = mTerminalVelocity;

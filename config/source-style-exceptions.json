@@ -650,14 +650,6 @@
       "evidence": "origin/cpp/model-family-rom-names:src/minigames/d_mg3d_esp_anim_set.cpp 2x _ZN18TextureTransformerC1Ev; head 2x _ZN15dExtAnmTexSRT_cC1Ev; tools/source_style.py --base origin/cpp/model-family-rom-names"
     },
     {
-      "path": "src/game/actors/d_a_sound_obj.cpp",
-      "rule": "handspelled-member",
-      "match": "_ZN5Sound7PlaySubEjjjib",
-      "count": 3,
-      "reason": "func_ov002_020f9468 passes the u8 mLoop as Sound::PlaySub's last argument. Calling the member converts it to bool and grows the function from 0x94 to 0xac, so this one extern \"C\" callback keeps a declaration under the linker spelling with an int last parameter. The three occurrences are that declaration and the two calls in func_ov002_020f9468; InitResources and Behavior call Sound::PlaySub by name.",
-      "evidence": "The file's banner Leftover note and the comment on the declaration (#4326). Before #4326 the same calls spelled _ZN5Sound7PlaySubEjjj5Fix12IiEb, which the Fix12-by-value exemption covered."
-    },
-    {
       "path": "src/unnamed/arm9/0201/func_02018c00.c",
       "rule": "raw-offset",
       "match": "(int*)(self+0x20",
