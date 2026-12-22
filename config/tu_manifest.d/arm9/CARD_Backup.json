@@ -94,7 +94,7 @@
     {
       "symbol": "CARDi_IdentifyBackupTask",
       "address": "0x020607e8",
-      "size": "0x0000003c",
+      "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0206/func_020607e8.c",
       "ordinal": 9
     },
