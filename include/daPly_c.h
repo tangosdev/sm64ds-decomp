@@ -246,7 +246,7 @@ struct daPly_c : dActor_c {
      * (0x020c16ec) at 0x020c1768 / 0x020c1770 / 0x020c1778, sourced
      * from SurfaceInfo::CopyNormalTo (func_02037dcc). 0x554 and 0x55c were
      * marked padding until those stores were disassembled.
-     * mFloorNormal.y is the slope-test input: func_ov002_020f035c compares it
+     * mFloorNormal.y is the slope-test input: FloorIsSlope compares it
      * against a per-floor-class cosine threshold. */
     Vector3 mFloorNormal; /* 0x554 */
     /* Wall normal, fx12, and the exact counterpart of the floor normal above.
@@ -338,9 +338,9 @@ struct daPly_c : dActor_c {
      * exact even where the meaning is not yet known.
      *
      * mFloorClass is the slipperiness class, 0..5. It drives five separate
-     * tables: the slope threshold (func_ov002_020f035c), slope accel
-     * (ApplySlopeAccel), slide accel (func_ov002_020f02c8), slide loss
-     * factor (func_ov002_020f030c) and slope decel (GetSlopeDecel).
+     * tables: the slope threshold (FloorIsSlope), slope accel
+     * (ApplySlopeAccel), slide accel (GetSlideAccel), slide loss
+     * factor (GetSlideLossFactor) and slope decel (GetSlopeDecel).
      * It is the DS equivalent of N64's SURFACE_CLASS_*, but authored per
      * triangle in the collision data rather than derived from a surface ID.
      * NOTE the latch at 0x020c1738: if mFloorClass is already 1 the function
@@ -1128,7 +1128,7 @@ struct daPly_c : dActor_c {
     int IsFacingDownhill();
     int ApplySlopeAccel();
     int SnapToSlideGround();
-    int func_ov002_020c06fc(const int);
+    int UpdateSliding(const int);
     int FloorIsSlippery();
     int CheckWaterEntry(const int);
     int CheckGroundEvents();
@@ -1259,18 +1259,18 @@ struct daPly_c : dActor_c {
     void TryEnterCameraZoomState();
     int func_ov002_020cac60();
     void LookAtCamera();
-    int func_ov002_020cb354();
-    int func_ov002_020cb400();
-    void func_ov002_020cb474();
+    int PlayClimbUpSound();
+    int PlaySlideDownSound();
+    void AddTreeLeafParticles();
     int func_ov002_020cbea8();
     int func_ov002_020cc01c();
     void func_ov002_020cc05c(const u16);
-    void func_ov002_020cc660(const int);
+    void TiltBodyGroundShell(const int);
     void SplitSpeedByPitch(const int, int *, int *);
     void func_ov002_020cd364();
     void func_ov002_020cd448();
     void UpdateSwimPitch();
-    void func_ov002_020cd71c();
+    void UpdateSwimmingYaw();
     int TryEnterWaterJumpState();
     int UpdateSwimWaterSurface();
     void ClampSwimHeight();
@@ -1297,7 +1297,7 @@ struct daPly_c : dActor_c {
     int HasLowCeiling();
     int CheckCrouchJump();
     int TryCrouchAttack();
-    void func_ov002_020d1f78(const u32);
+    void AnimAndAudioForHoldWalk(const u32);
     int HasSleepBubble();
     void FallAsleep();
     int CheckWaitCancels(const int);
@@ -1350,7 +1350,7 @@ struct daPly_c : dActor_c {
     void SetFirstPunchAttackClsn();
     void func_ov002_020dc020();
     void SetAttackClsn(const Vector3 *, const fx32, const fx32, const u32, const u32);
-    void func_ov002_020dc560();
+    void UpdateAirWithTurn();
     void TiltBodyButtSlide();
     int DeflectSlideOffWall();
     void StartPunchKickStep();

@@ -36,8 +36,8 @@
  *
  * Leftover: no member conversion was reverted. Each of the 25 helpers
  *   matched at its original size.
- * Leftover: NotifyWallAttacked1, func_ov002_020f02c8, func_ov002_020f030c
- *   and func_ov002_020f035c stay calls into ov002.
+ * Leftover: NotifyWallAttacked1, GetSlideAccel, GetSlideLossFactor
+ *   and FloorIsSlope stay calls into ov002.
  * Leftover: mFlags bits 0x100 / 0x400 / 0x2000 / 0x4000 / 0x80000 / 0x4000000 and
  *   dCc_c flags bits 0x2000 / 0x8000 are not named in dActor_c.h / dCc_c.h;
  *   they are written as numbers and described by what reading them does.
@@ -45,7 +45,7 @@
  *   0xe / 0x13a / 0x13b have no names in the tree.
  * Leftover: what func_02035638 tests beyond being a sibling of IsOnWall, what
  *   NotifyWallAttacked1 computes, the result of
- *   func_ov002_020f030c (daPly_c.h names it a slide loss factor; the value
+ *   GetSlideLossFactor (daPly_c.h names it a slide loss factor; the value
  *   is discarded here), the extra arguments of Math_Function_0203b14c and
  *   IsClsnInRangeOnScreen, the 0x199 passed to dBgW_KcMbg::SetFile, and what
  *   daPly_c::Hurt's trailing arguments select.
@@ -131,7 +131,7 @@ void RunningSlidingDustAt(s32, s32, s32);
 }
 int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
-int func_ov002_020f030c(int x);
+int GetSlideLossFactor(int x);
 
 extern "C" int Math_Function_0203b14c(int *dst, int a, int b, int c, int d);
 
@@ -821,7 +821,7 @@ void daObjBlockS_c::HandleWallHit() {
  *
  * The slide: CopyNormalTo fills mFloorNormal.x/Y/Z, n is the floor's CLPS
  * floor class (CLPS::GetFloorClass; include/daPly_c.h calls it the slipperiness class),
- * hl its slide acceleration (func_ov002_020f02c8). a1 is the current
+ * hl its slide acceleration (GetSlideAccel). a1 is the current
  * velocity (mHorzSpeed along mPrevAngle.y, through the sin / cos table at
  * FX_SinCosTable_), a2 is hl in the direction atan2 of the normal's x and z
  * gives (through the same table), scaled by Vec3_HorzLen of the normal;
@@ -829,7 +829,7 @@ void daObjBlockS_c::HandleWallHit() {
  * 0x64000). mSpeed.y is set to -((normalX * mSpeed.x + normalZ * mSpeed.z)
  * / normalY + 8 units); mSpeed.x / mSpeed.z sit either side of mSpeed.y and
  * are treated here as its x and z companions, which this file does not
- * otherwise confirm. When func_ov002_020f035c(n, mFloorNormal.y) (the
+ * otherwise confirm. When FloorIsSlope(n, mFloorNormal.y) (the
  * per-class slope test, include/daPly_c.h) is nonzero, the crate is nearly
  * level (|mAngle.x| and |mAngle.z| below 0x10) and mHorzSpeed is above 5 units
  * (0x5000), sound bank 0x51 plays if mSpeed.y is above 10 units and
@@ -888,9 +888,8 @@ int daObjBlockS_c::UpdateFloorContact() {
     fr->surface.CopyNormalTo(mFloorNormal);
     n = fr->surface.clps.GetFloorClass();
     ang = cstd::atan2(mFloorNormal.x, mFloorNormal.z);
-    hl = func_ov002_020f02c8(n);
-    func_ov002_020f030c(n);
-
+    hl = GetSlideAccel(n);
+    GetSlideLossFactor(n);
 
     {
         int sPrev = (u16)mPrevAngle.y >> 4;
@@ -917,7 +916,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         mSpeed.y = -(FX_Div(m0 + m1, mFloorNormal.y) + 0x8000);
     }
 
-    if (func_ov002_020f035c(n, mFloorNormal.y) != 0 && mHorzSpeed > 0x5000) {
+    if (FloorIsSlope(n, mFloorNormal.y) != 0 && mHorzSpeed > 0x5000) {
         int q0 = mAngle.x;
         int q1;
         int sd;

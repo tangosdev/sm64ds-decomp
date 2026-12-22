@@ -779,7 +779,7 @@ extern "C" void *func_0203564c(void *);
 extern void func_02035798(dBgCh_Actr *, int);
 extern "C" int func_02037e20(int *);
 extern "C" void func_0203db0c(int idx, unsigned short val);
-extern int func_ov002_020f035c(unsigned int sel, int r1);
+extern int FloorIsSlope(unsigned int sel, int r1);
 #include "daDoor_c.h"
 extern "C" int GiveHealth(int, int);
 extern "C" void GiveLives(int);
@@ -954,7 +954,7 @@ extern TexSeqFile data_ov002_0210eca8;
 extern TexSeqFile data_ov002_0210ecb8;
 }
 
-extern int func_ov002_020f030c(int sel);
+extern int GetSlideLossFactor(int sel);
 extern "C" {
 extern void func_ov002_020d7430(daPly_c &player);
 extern void func_ov002_020e6b74(void *model, int *saved);
@@ -970,7 +970,7 @@ extern u8 gShowTouchScreenArrows;
 extern void LoadLevel(int levelID, u32 entranceID, int starID, u32 arg3, s8 returnState);
 extern u8 NumStars(void);
 
-extern int func_ov002_020f02c8(int sel);
+extern int GetSlideAccel(int sel);
 extern "C" {
 extern int AngleDiff(int a, int b);
 extern struct S18a data_0209f4a4[];
@@ -2981,7 +2981,7 @@ int daPly_c::ApplySlopeAccel() {
     }
 
     sel = GetFloorClass();
-    ret = func_ov002_020f035c(sel, mFloorNormal.y);
+    ret = FloorIsSlope(sel, mFloorNormal.y);
     if (ret == 0)
         return ret;
 
@@ -3054,7 +3054,15 @@ int daPly_c::SnapToSlideGround() {
     return 0;
 }
 
-int daPly_c::func_ov002_020c06fc(int arg) {
+/* Super Mario 64's update_sliding with update_sliding_angle folded in
+ * (mario_actions_moving.c): the loss factor is the floor class's base
+ * (GetSlideLossFactor) plus stick magnitude * cos(stick yaw - slide yaw) *
+ * 0.02, the floor pushes by the class's accel (GetSlideAccel) times its
+ * steepness along the downhill angle, the facing yaw turns toward the slide
+ * yaw, and below the stop speed `arg` a floor that is not a slope
+ * (FloorIsSlope) stops the slide. Unlike the N64 it returns 0 when the slide
+ * stopped and 1 while it goes on; the slide-type steering is the DS's own. */
+int daPly_c::UpdateSliding(int arg) {
     extern ControllerInput data_0209f498[];
     Vector3 slide;
     Vector3 rayStart;
@@ -3083,10 +3091,10 @@ int daPly_c::func_ov002_020c06fc(int arg) {
         b = FX_SinCosTable_[j];
     }
 
-    t = func_ov002_020f030c(this->GetFloorClass());
+    t = GetSlideLossFactor(this->GetFloorClass());
     t = t + FX_MUL(data_0209f498[gActivePlayerSlot].mag, FX_MUL(a, 0x52));
 
-    v = func_ov002_020f02c8(this->GetFloorClass());
+    v = GetSlideAccel(this->GetFloorClass());
     {
         int j = ((u16)mPrevAngle.y >> 4) * 2;
         spd = this->mHorzSpeed;
@@ -3178,7 +3186,7 @@ int daPly_c::func_ov002_020c06fc(int arg) {
         if (s < 0)
             s = -s;
         if (s < arg) {
-            if (func_ov002_020f035c(this->GetFloorClass(), this->mFloorNormal.y) == 0) {
+            if (FloorIsSlope(this->GetFloorClass(), this->mFloorNormal.y) == 0) {
                 this->mHorzSpeed = 0;
                 return 0;
             }
@@ -8198,7 +8206,11 @@ int daPly_c::St_Headstand_Init() {
     return 1;
 }
 
-int daPly_c::func_ov002_020cb354() {
+/* The climbing-up half of Super Mario 64's play_climbing_sounds
+ * (mario_actions_automatic.c): once per cycle of the climb-up anim (0x24),
+ * early in the cycle, play the tree sound when the pole is a tree (bit
+ * 0x1000000 of mClimbClsn->flags) and the pole sound otherwise. */
+int daPly_c::PlayClimbUpSound() {
     int a = IsAnim(0x24);
     if (a == 0) return a;
     dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & 0xff, 0)];
@@ -8216,7 +8228,9 @@ int daPly_c::func_ov002_020cb354() {
     return 0;
 }
 
-int daPly_c::func_ov002_020cb400() {
+/* The sliding-down half of play_climbing_sounds: the looping slide sound,
+ * the tree one on a tree, its volume from the yaw speed. */
+int daPly_c::PlaySlideDownSound() {
     int v = mAngleYSpeed / 16;
     if (v >= 0x100)
         v = 0x100;
@@ -8228,7 +8242,10 @@ int daPly_c::func_ov002_020cb400() {
     return r;
 }
 
-void daPly_c::func_ov002_020cb474() {
+/* Super Mario 64's add_tree_leaf_particles (mario_actions_automatic.c):
+ * only on a tree, and only once the player is high enough up it, spawn the
+ * level's leaf (or snow) particle at the player. */
+void daPly_c::AddTreeLeafParticles() {
     dCc_c *r1 = mClimbClsn;
     if ((r1->flags & 0x1000000) == 0)
         return;
@@ -8340,7 +8357,7 @@ int daPly_c::St_Climb_Main() {
         {
             v = data_0209f498[gActivePlayerSlot].ny;
             if (v < -0x400) {
-                func_ov002_020cb354();
+                PlayClimbUpSound();
                 mAngleYSpeed = 0;
                 ApproachLinear(this->mAngle.y, GetAngleToCamera(mPlayerNo), 0x200);
                 if (mClimbClsn->height <= mAttachOffsetY) {
@@ -8373,7 +8390,7 @@ int daPly_c::St_Climb_Main() {
                     mStateWork = 0;
                 }
             } else if (v > 0x200) {
-                func_ov002_020cb400();
+                PlaySlideDownSound();
                 mStateTimer = 30;
                 {
                     s32 mag;
@@ -8443,7 +8460,7 @@ int daPly_c::St_Climb_Main() {
         }
     }
     if (mJumpComboTimer != 0 || (mSpeed.y != 0 && mStateStep == 1)) {
-        func_ov002_020cb474();
+        AddTreeLeafParticles();
     }
     {
         s16 *p8e = &this->mAngle.y;
@@ -8694,7 +8711,7 @@ int daPly_c::St_Shell_Main() {
         s16 angleSave = mPrevAngle.y;
         ApproachAngle(&mPrevAngle.y, target, 8, 0x800, 0x100);
         mAngle.y = mPrevAngle.y;
-        func_ov002_020cc660(angleSave);
+        TiltBodyGroundShell(angleSave);
         {
             int spd = mHorzSpeed;
             int step = 0x1100;
@@ -8757,7 +8774,12 @@ int daPly_c::St_Shell_Main() {
     return 1;
 }
 
-void daPly_c::func_ov002_020cc660(int angle) {
+/* Super Mario 64's tilt_body_ground_shell (mario_actions_moving.c): the
+ * torso leans by -(yaw turned this frame * speed / 12), clamped to +-0x1800,
+ * and pitches by speed * 170, clamped to 0..0x1000, both approached by
+ * 0x200; the head counter-rolls and the body roll follows the torso, and
+ * the model is raised. St_Shell_Main passes the yaw from before its turn. */
+void daPly_c::TiltBodyGroundShell(int angle) {
     s16 v, w;
     int delta;
     int third;
@@ -9163,7 +9185,11 @@ void daPly_c::UpdateSwimPitch() {
     mModelOffsetZ = FX_SinCosTable_[idx * 2 + 1] * -0x30;
 }
 
-void daPly_c::func_ov002_020cd71c() {
+/* Super Mario 64's update_swimming_yaw (mario_actions_submerged.c): the
+ * target yaw speed is minus the stick x; turning against the current yaw
+ * speed first unwinds it by 0x40 a frame, no stick approaches 0 by 0x40,
+ * then the yaw moves by the yaw speed and the roll is -8 times it. */
+void daPly_c::UpdateSwimmingYaw() {
     extern ControllerInput data_0209f498[];
     typedef short s16;
     int ip = data_ov002_020ff1f0[param1];
@@ -9264,7 +9290,7 @@ int daPly_c::St_Swim_Main() {
 
     t4 = (data_0209f498[gActivePlayerSlot].held) & 0x802;
     mAngleXSpeed = mAngle.z;
-    func_ov002_020cd71c();
+    UpdateSwimmingYaw();
     UpdateSwimPitch();
 
     if (mJumpComboTimer != 0) {
@@ -10864,7 +10890,7 @@ int daPly_c::St_Crouch_Main() {
         if ((data_0209f498[gActivePlayerSlot].held & 0x400) != 0 || mHorzSpeed != 0 ||
             HasLowCeiling() != 0) {
             if (mHorzSpeed != 0) {
-                func_ov002_020c06fc(0x4000);
+                UpdateSliding(0x4000);
                 DeflectSlideOffWall();
             } else {
                 if (mIsMega == 0) {
@@ -11002,7 +11028,7 @@ int daPly_c::St_HoldHeavy_Main() {
                 this->SetAnim(data_ov002_020ff254[mStateWork + 2], 0, 0x1000, 0);
             }
         } else {
-            func_ov002_020d1f78(data_ov002_020ff254[mStateWork + 4]);
+            AnimAndAudioForHoldWalk(data_ov002_020ff254[mStateWork + 4]);
         }
     }
     AdvanceAnims();
@@ -11155,7 +11181,7 @@ int daPly_c::St_HoldLight_Main() {
                 this->SetAnim(animId, 0, 0x1000, 0);
             }
         } else {
-            func_ov002_020d1f78(0x48);
+            AnimAndAudioForHoldWalk(0x48);
         }
     }
     AdvanceAnims();
@@ -11188,7 +11214,11 @@ int daPly_c::St_HoldLight_Init() {
     return 1;
 }
 
-void daPly_c::func_ov002_020d1f78(u32 param) {
+/* Super Mario 64's anim_and_audio_for_hold_walk / anim_and_audio_for_heavy_walk
+ * (mario_actions_moving.c), one function for both carry walks: the walk
+ * anim `param` at a speed-scaled rate, and on its two footfall frames the
+ * step sound or, in shallow water, the ripple (play_step_sound). */
+void daPly_c::AnimAndAudioForHoldWalk(u32 param) {
     typedef struct { u8 pad[0x18]; } Rec18;
     extern Rec18 data_0209f4ac[];
     extern Rec18 data_0209f49c[];
@@ -12048,7 +12078,7 @@ int daPly_c::UpdateWalkingSpeed() {
                 }
             }
         }
-        if (func_ov002_020f035c(GetFloorClass(), mFloorNormal.y) != 0) {
+        if (FloorIsSlope(GetFloorClass(), mFloorNormal.y) != 0) {
             acc = 0x1000;
         }
         targetYaw = mDesiredAngleY;
@@ -15447,7 +15477,7 @@ int daPly_c::St_Thrown_Main() {
         if (mIsAirborne == 0) {
             mAngle.x = 0;
             mdCcAcPos_c.flags &= ~0x2000;
-            func_ov002_020c06fc(0x8000);
+            UpdateSliding(0x8000);
             if (mStateArg == 0) {
                 mStateArg = 1;
                 Sound::PlayCharVoice(mCharacter, 6, mCamSpacePos);
@@ -16018,7 +16048,7 @@ int daPly_c::St_SlideKick_Main() {
     PlaySlideSoundAndDust();
     if (mIsAirborne == 0) {
         mIsSlidingOnGround = 1;
-        func_ov002_020c06fc(0x4000);
+        UpdateSliding(0x4000);
         DeflectSlideOffWall();
     }
 
@@ -16118,7 +16148,13 @@ int daPly_c::St_SweepKick_Init() {
 
 #define ADDR(p) ((int *)(p))
 
-void daPly_c::func_ov002_020dc560() {
+/* Super Mario 64's update_air_with_turn (mario_actions_airborne.c), as
+ * act_butt_slide_air calls it: forward speed approaches 0 by 0.35, the stick
+ * adds 1.5 * cos(stick yaw - move yaw) * magnitude to it and turns the move
+ * yaw by 512 * sin(...) * magnitude, then speed above 48 loses 1 and the
+ * reverse-speed check gains 2 (its -16.0f is compared against the unscaled
+ * fixed-point speed). */
+void daPly_c::UpdateAirWithTurn() {
     extern char data_0209f4a0[];
     ApproachLinear(mHorzSpeed, 0, 0x599);
 
@@ -16171,7 +16207,7 @@ int daPly_c::St_ButtSlide_Main() {
         PlaySlideSoundAndDust();
         if (mIsAirborne == 0) {
             mIsSlidingOnGround = 1;
-            func_ov002_020c06fc(0x4000);
+            UpdateSliding(0x4000);
             DeflectSlideOffWall();
         }
         if (mHorzSpeed == 0) {
@@ -16228,7 +16264,7 @@ int daPly_c::St_ButtSlide_Main() {
                 break;
             }
         } else {
-            func_ov002_020dc560();
+            UpdateAirWithTurn();
         }
         (this->mStateStep)++;
         if (mStateStep > 0x1e && mPos.y - mGroundY > 0x1f4000) {
@@ -16311,7 +16347,7 @@ int daPly_c::St_StomachSlide_Main() {
                     u32 arg = 0x4000;
                     if (mSlideType == 0)
                         arg = 0x8000;
-                    func_ov002_020c06fc(arg);
+                    UpdateSliding(arg);
                 }
                 DeflectSlideOffWall();
                 if (this->IsState(data_ov002_021105bc) && (u16)(mStateFlags & 1)) {
@@ -16385,7 +16421,7 @@ int daPly_c::St_StomachSlide_Main() {
             this->SetAnim(0x43, 0x40000000, 0x1000, 0);
             break;
         }
-        func_ov002_020dc560();
+        UpdateAirWithTurn();
         {
             u8 *p = &mStateStep;
             *p = (u8)(*p + 1);
@@ -17870,7 +17906,7 @@ int daPly_c::St_Land_Main() {
     extern s16 data_0209f4a0[];
     if (ShouldBeginSliding()) {
         BeginSliding(3);
-        func_ov002_020c06fc(0x4000);
+        UpdateSliding(0x4000);
         return 1;
     }
 
