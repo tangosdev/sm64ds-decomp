@@ -24,8 +24,7 @@ extern void ItemView_Update(struct Ov007ItemView *view);
 extern "C" void ItemNode_Update(struct Ov007ItemNode *self);
 extern void LayerSlot_Update(struct Ov007LayerSlot *slot);
 
-void Work_Update(void)
-{
+void Work_Update(void) {
     Ov007Work *g = gMenuWork;
     Ov007MenuState *r6 = g->states[0];
     Ov007MenuState *r5 = g->states[1];
