@@ -264,7 +264,7 @@
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the main module is unsegmentable, so there is no create candidate id.",
     "The name Model4 is the tree class dExtSimpleModel_c plus the numeric suffix, per Juan 2026-10-11. It is a second dExtSimpleModel_c translation unit, not a new class.",
     "Default deferred codegen emits .text in reverse source order. The file is written highest address first so the object comes out ROM-ascending.",
-    "LoadPaletteToVramEnd and LoadPaletteToVram stay extern \"C\" under their address names. Both probe C++OK."
+    "LoadPaletteToVramEnd and LoadPaletteToVram are free C++ functions with mangled symbols."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

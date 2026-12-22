@@ -6,9 +6,9 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "contiguous linker run: 0x020443c8..0x0204547c, 14 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start; func_02044b30.c matches 2004/b56 IDENTICAL, lifting the V09 blocker).",
-    "BOTTOM EDGE: func_02044334.cpp (0x02044334..0x020443c8) ends exactly where the run begins but takes a virtual-record Obj*, a different object, so it stays out. TOP EDGE: UpdateBoneTree (0x020453c0..0x0204547c) is the bone-tree walk UpdateBones forwards to and is inside this run. func_0204547c.c begins exactly where the run ends; it is a dExtSimpleModel_c leftover and stays out.",
-    "NAMESPACE-LOCAL COMPLETE: the run is Render, UpdateVertsUsingBones, UpdateBones, the bone-tree walk UpdateBoneTree, and the ten helpers that drive the same DIV/SQRT/matrix registers between them (RenderBillboardGroup/0204488c/02044b30 under Render plus the seven bone-walk helpers). No other ModelComponents run belongs to this job."
+    "contiguous linker run: 0x020443c8..0x0204547c, 14 function(s), gapless in config/arm9/delinks.txt (each entry's end is the next entry's start; BindMaterial matches 2004/b56 IDENTICAL, lifting the V09 blocker).",
+    "BOTTOM EDGE: func_02044334 (0x02044334..0x020443c8) ends exactly where the run begins but takes a virtual-record Obj*, a different object, so it stays out. TOP EDGE: UpdateBoneTree (0x020453c0..0x0204547c) is the bone-tree walk UpdateBones forwards to and is inside this run. src/SampleBoneTrack.cpp begins exactly where the run ends; it is a dExtSimpleModel_c leftover and stays out.",
+    "NAMESPACE-LOCAL COMPLETE: the run is Render, UpdateVertsUsingBones, UpdateBones, the bone-tree walk UpdateBoneTree, and the ten helpers that drive the same DIV/SQRT/matrix registers between them (RenderBillboardGroup/RenderDisplayListGroup/BindMaterial under Render plus the seven bone-walk helpers). No other ModelComponents run belongs to this job."
   ],
   "sections": [
     {
@@ -171,7 +171,7 @@
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the `main` module is unsegmentable, so there is no create candidate id.",
     "ModelComponents is the bone/skeleton half of a loaded model; the file takes the class name already used in the tree (include/dExtModel_c.h), per Juan 2026-10-11. No vtable or RTTI. data_02099f88 and data_02099f94 are this file's .data.",
     "mwccarm emits .text in reverse source order here, so the file runs from the highest address (UpdateBoneTree) down to the lowest (Render). Descending order defines every in-span callee before its callers, so only out-of-span callees need extern declarations.",
-    "No helper is promoted: none has ROM method evidence, so all eleven stay extern \"C\" under their existing names. The two struct Node layouts are one shared definition (exact prefix, identical accessed offsets); the CalcInverseBindMatrices Matrix4x3 typedef is include/dExtModel_c.h's."
+    "The eleven helpers have coined names. Seven are members: six of ModelComponents (RenderBillboardGroup, RenderDisplayListGroup, BindMaterial, UpdateBoneTransforms, BlendBoneTransforms, UpdateBoneTree) and BMD_File::CalcInverseBindMatrices. The other four (UpdateWeightedMatrices, BlendWeightedMatrix, CalcBindMatrices, Matrix4x3_FromRotationTranslation) are free C++ functions. The two struct Node layouts are one shared definition (exact prefix, identical accessed offsets); the CalcInverseBindMatrices Matrix4x3 typedef is include/dExtModel_c.h's."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
