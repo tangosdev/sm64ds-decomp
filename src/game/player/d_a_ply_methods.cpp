@@ -486,212 +486,237 @@ extern AnimFile gWCarryStartAnimationFile;
 extern AnimFile gCarryThrowAnimationFile;
 extern AnimFile gWCarryThrowAnimationFile;
 extern SharedFilePtr *const gPlayerTextureSequenceFiles[100] = {
-    &gTxEdKissWaitTextureSequenceFile, &gLTxWaitTextureSequenceFile, &gWTxWaitTextureSequenceFile, &gYTxWaitTextureSequenceFile,
-    &gTxEdKissToPoseTextureSequenceFile, &gLTxEdAmazedTextureSequenceFile, &gWTxEdAmazedTextureSequenceFile, &gYTxWaitTextureSequenceFile,
-    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
-    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
-    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
-    &gTxGasWaitTextureSequenceFile, &gLTxGasWaitTextureSequenceFile, &gWTxGasWaitTextureSequenceFile, &gYTxGasWaitTextureSequenceFile,
-    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
-    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
-    &gTxLieEndTextureSequenceFile, &gLTxLieEndTextureSequenceFile, &gWTxLieEndTextureSequenceFile, &gYTxLieEndTextureSequenceFile,
-    &gTxLieWaitTextureSequenceFile, &gLTxLieWaitTextureSequenceFile, &gWTxLieWaitTextureSequenceFile, &gYTxLieWaitTextureSequenceFile,
-    &gTxSleepToLieTextureSequenceFile, &gLTxSleepToLieTextureSequenceFile, &gWTxSleepToLieTextureSequenceFile, &gYTxSleepToLieTextureSequenceFile,
-    &gTxSleepEndTextureSequenceFile, &gLTxSleepEndTextureSequenceFile, &gWTxSleepEndTextureSequenceFile, &gYTxSleepEndTextureSequenceFile,
-    &gTxSleepWaitTextureSequenceFile, &gLTxSleepWaitTextureSequenceFile, &gWTxSleepWaitTextureSequenceFile, &gYTxSleepWaitTextureSequenceFile,
-    &gTxSleepStartTextureSequenceFile, &gLTxSleepStartTextureSequenceFile, &gWTxSleepStartTextureSequenceFile, &gYTxSleepStartTextureSequenceFile,
-    &gTxDamageStartTextureSequenceFile, &gLTxDamageStartTextureSequenceFile, &gWTxDamageStartTextureSequenceFile, &gYTxDamageStartTextureSequenceFile,
-    &gTxDamageWaitTextureSequenceFile, &gLTxDamageWaitTextureSequenceFile, &gWTxDamageWaitTextureSequenceFile, &gYTxDamageWaitTextureSequenceFile,
-    &gTxReturnDownTextureSequenceFile, &gLTxReturnDownTextureSequenceFile, &gWTxReturnDownTextureSequenceFile, &gYTxReturnDownTextureSequenceFile,
-    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
-    &gTxSdownTextureSequenceFile, &gLTxSdownTextureSequenceFile, &gWTxSdownTextureSequenceFile, &gYTxSdownTextureSequenceFile,
-    &gTxBkdwnTextureSequenceFile, &gLTxBkdwnTextureSequenceFile, &gWTxBkdwnTextureSequenceFile, &gYTxBkdwnTextureSequenceFile,
-    &gTxSdownTextureSequenceFile, &gLTxSdownTextureSequenceFile, &gWTxSdownTextureSequenceFile, &gYTxSdownTextureSequenceFile,
-    &gTxJfdwnTextureSequenceFile, &gLTxJfdwnTextureSequenceFile, &gWTxJfdwnTextureSequenceFile, &gYTxJfdwnTextureSequenceFile,
-    &gTxFirejmpTextureSequenceFile, &gLTxFirejmpTextureSequenceFile, &gWTxFirejmpTextureSequenceFile, &gYTxFirejmpTextureSequenceFile,
-    &gTxFjpendTextureSequenceFile, &gLTxFjpendTextureSequenceFile, &gWTxFjpendTextureSequenceFile, &gYTxFjpendTextureSequenceFile,
-    &gTxWaitTextureSequenceFile, &gLTxWaitTextureSequenceFile, &gWTxWaitTextureSequenceFile, &gYTxWaitTextureSequenceFile};
+    &gTxEdKissWaitTextureSequenceFile,   &gLTxWaitTextureSequenceFile,
+    &gWTxWaitTextureSequenceFile,        &gYTxWaitTextureSequenceFile,
+    &gTxEdKissToPoseTextureSequenceFile, &gLTxEdAmazedTextureSequenceFile,
+    &gWTxEdAmazedTextureSequenceFile,    &gYTxWaitTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile,      &gLTxFirejmpTextureSequenceFile,
+    &gWTxFirejmpTextureSequenceFile,     &gYTxFirejmpTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile,      &gLTxFirejmpTextureSequenceFile,
+    &gWTxFirejmpTextureSequenceFile,     &gYTxFirejmpTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile,      &gLTxFirejmpTextureSequenceFile,
+    &gWTxFirejmpTextureSequenceFile,     &gYTxFirejmpTextureSequenceFile,
+    &gTxGasWaitTextureSequenceFile,      &gLTxGasWaitTextureSequenceFile,
+    &gWTxGasWaitTextureSequenceFile,     &gYTxGasWaitTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile,      &gLTxFirejmpTextureSequenceFile,
+    &gWTxFirejmpTextureSequenceFile,     &gYTxFirejmpTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile,      &gLTxFirejmpTextureSequenceFile,
+    &gWTxFirejmpTextureSequenceFile,     &gYTxFirejmpTextureSequenceFile,
+    &gTxLieEndTextureSequenceFile,       &gLTxLieEndTextureSequenceFile,
+    &gWTxLieEndTextureSequenceFile,      &gYTxLieEndTextureSequenceFile,
+    &gTxLieWaitTextureSequenceFile,      &gLTxLieWaitTextureSequenceFile,
+    &gWTxLieWaitTextureSequenceFile,     &gYTxLieWaitTextureSequenceFile,
+    &gTxSleepToLieTextureSequenceFile,   &gLTxSleepToLieTextureSequenceFile,
+    &gWTxSleepToLieTextureSequenceFile,  &gYTxSleepToLieTextureSequenceFile,
+    &gTxSleepEndTextureSequenceFile,     &gLTxSleepEndTextureSequenceFile,
+    &gWTxSleepEndTextureSequenceFile,    &gYTxSleepEndTextureSequenceFile,
+    &gTxSleepWaitTextureSequenceFile,    &gLTxSleepWaitTextureSequenceFile,
+    &gWTxSleepWaitTextureSequenceFile,   &gYTxSleepWaitTextureSequenceFile,
+    &gTxSleepStartTextureSequenceFile,   &gLTxSleepStartTextureSequenceFile,
+    &gWTxSleepStartTextureSequenceFile,  &gYTxSleepStartTextureSequenceFile,
+    &gTxDamageStartTextureSequenceFile,  &gLTxDamageStartTextureSequenceFile,
+    &gWTxDamageStartTextureSequenceFile, &gYTxDamageStartTextureSequenceFile,
+    &gTxDamageWaitTextureSequenceFile,   &gLTxDamageWaitTextureSequenceFile,
+    &gWTxDamageWaitTextureSequenceFile,  &gYTxDamageWaitTextureSequenceFile,
+    &gTxReturnDownTextureSequenceFile,   &gLTxReturnDownTextureSequenceFile,
+    &gWTxReturnDownTextureSequenceFile,  &gYTxReturnDownTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile,      &gLTxFirejmpTextureSequenceFile,
+    &gWTxFirejmpTextureSequenceFile,     &gYTxFirejmpTextureSequenceFile,
+    &gTxSdownTextureSequenceFile,        &gLTxSdownTextureSequenceFile,
+    &gWTxSdownTextureSequenceFile,       &gYTxSdownTextureSequenceFile,
+    &gTxBkdwnTextureSequenceFile,        &gLTxBkdwnTextureSequenceFile,
+    &gWTxBkdwnTextureSequenceFile,       &gYTxBkdwnTextureSequenceFile,
+    &gTxSdownTextureSequenceFile,        &gLTxSdownTextureSequenceFile,
+    &gWTxSdownTextureSequenceFile,       &gYTxSdownTextureSequenceFile,
+    &gTxJfdwnTextureSequenceFile,        &gLTxJfdwnTextureSequenceFile,
+    &gWTxJfdwnTextureSequenceFile,       &gYTxJfdwnTextureSequenceFile,
+    &gTxFirejmpTextureSequenceFile,      &gLTxFirejmpTextureSequenceFile,
+    &gWTxFirejmpTextureSequenceFile,     &gYTxFirejmpTextureSequenceFile,
+    &gTxFjpendTextureSequenceFile,       &gLTxFjpendTextureSequenceFile,
+    &gWTxFjpendTextureSequenceFile,      &gYTxFjpendTextureSequenceFile,
+    &gTxWaitTextureSequenceFile,         &gLTxWaitTextureSequenceFile,
+    &gWTxWaitTextureSequenceFile,        &gYTxWaitTextureSequenceFile};
 extern AnimFile *const data_ov002_020ff790[540] = {
-    &gCarryPoseAnimationFile,         &gCarryPoseAnimationFile,         &gWCarryPoseAnimationFile,
-    &gCarryPoseAnimationFile,         &gCarryWalkAnimationFile,         &gCarryWalkAnimationFile,
-    &gCarryWalkAnimationFile,         &gCarryWalkAnimationFile,         &gCarryWaitAnimationFile,
-    &gCarryWaitAnimationFile,         &gWCarryWaitAnimationFile,         &gCarryWaitAnimationFile,
-    &gRideAnimationFile,         &gRideAnimationFile,         &gRideAnimationFile,
-    &gRideAnimationFile,         &gRideStartAnimationFile,         &gRideStartAnimationFile,
-    &gRideStartAnimationFile,         &gRideStartAnimationFile,         &gBrakeAnimationFile,
-    &gBrakeAnimationFile,         &gBrakeAnimationFile,         &gBrakeAnimationFile,
-    &gBrendAnimationFile,         &gBrendAnimationFile,         &gBrendAnimationFile,
-    &gBrendAnimationFile,         &gAttack1AnimationFile,         &gAttack1AnimationFile,
-    &gAttack1AnimationFile,         &gAttack1AnimationFile,         &gAttack2AnimationFile,
-    &gAttack2AnimationFile,         &gAttack2AnimationFile,         &gAttack2AnimationFile,
-    &gAttack3AnimationFile,         &gAttack3AnimationFile,         &gAttack3AnimationFile,
-    &gAttack3AnimationFile,         &gHipsrAnimationFile,         &gHipsrAnimationFile,
-    &gHipsrAnimationFile,         &gHipsrAnimationFile,         &gHipatAnimationFile,
-    &gHipatAnimationFile,         &gHipatAnimationFile,         &gHipatAnimationFile,
-    &gHipedAnimationFile,         &gHipedAnimationFile,         &gHipedAnimationFile,
-    &gHipedAnimationFile,         &gLostAnimationFile,         &gLostAnimationFile,
-    &gLostAnimationFile,         &gLostAnimationFile,         &gRunAnimationFile,
-    &gLRunAnimationFile,         &gWRunAnimationFile,         &gYRunAnimationFile,
-    &gSldctAnimationFile,         &gSldctAnimationFile,         &gSldctAnimationFile,
-    &gSldctAnimationFile,         &gSlipAnimationFile,         &gSlipAnimationFile,
-    &gSlipAnimationFile,         &gSlipAnimationFile,         &gSlipedAnimationFile,
+    &gCarryPoseAnimationFile,      &gCarryPoseAnimationFile,      &gWCarryPoseAnimationFile,
+    &gCarryPoseAnimationFile,      &gCarryWalkAnimationFile,      &gCarryWalkAnimationFile,
+    &gCarryWalkAnimationFile,      &gCarryWalkAnimationFile,      &gCarryWaitAnimationFile,
+    &gCarryWaitAnimationFile,      &gWCarryWaitAnimationFile,     &gCarryWaitAnimationFile,
+    &gRideAnimationFile,           &gRideAnimationFile,           &gRideAnimationFile,
+    &gRideAnimationFile,           &gRideStartAnimationFile,      &gRideStartAnimationFile,
+    &gRideStartAnimationFile,      &gRideStartAnimationFile,      &gBrakeAnimationFile,
+    &gBrakeAnimationFile,          &gBrakeAnimationFile,          &gBrakeAnimationFile,
+    &gBrendAnimationFile,          &gBrendAnimationFile,          &gBrendAnimationFile,
+    &gBrendAnimationFile,          &gAttack1AnimationFile,        &gAttack1AnimationFile,
+    &gAttack1AnimationFile,        &gAttack1AnimationFile,        &gAttack2AnimationFile,
+    &gAttack2AnimationFile,        &gAttack2AnimationFile,        &gAttack2AnimationFile,
+    &gAttack3AnimationFile,        &gAttack3AnimationFile,        &gAttack3AnimationFile,
+    &gAttack3AnimationFile,        &gHipsrAnimationFile,          &gHipsrAnimationFile,
+    &gHipsrAnimationFile,          &gHipsrAnimationFile,          &gHipatAnimationFile,
+    &gHipatAnimationFile,          &gHipatAnimationFile,          &gHipatAnimationFile,
+    &gHipedAnimationFile,          &gHipedAnimationFile,          &gHipedAnimationFile,
+    &gHipedAnimationFile,          &gLostAnimationFile,           &gLostAnimationFile,
+    &gLostAnimationFile,           &gLostAnimationFile,           &gRunAnimationFile,
+    &gLRunAnimationFile,           &gWRunAnimationFile,           &gYRunAnimationFile,
+    &gSldctAnimationFile,          &gSldctAnimationFile,          &gSldctAnimationFile,
+    &gSldctAnimationFile,          &gSlipAnimationFile,           &gSlipAnimationFile,
+    &gSlipAnimationFile,           &gSlipAnimationFile,           &gSlipedAnimationFile,
     &gSlipedAnimationFile,         &gSlipedAnimationFile,         &gSlipedAnimationFile,
-    &gSlpbkAnimationFile,         &gSlpbkAnimationFile,         &gSlpbkAnimationFile,
-    &gSlpbkAnimationFile,         &gSlplaAnimationFile,         &gSlplaAnimationFile,
-    &gSlplaAnimationFile,         &gSlplaAnimationFile,         &gTrnedAnimationFile,
-    &gTrnedAnimationFile,         &gTrnedAnimationFile,         &gTrnedAnimationFile,
-    &gTurnAnimationFile,         &gTurnAnimationFile,         &gTurnAnimationFile,
-    &gTurnAnimationFile,         &gWaitAnimationFile,         &gLWaitAnimationFile,
-    &gWWaitAnimationFile,         &gYWaitAnimationFile,         &gWalkAnimationFile,
-    &gLWalkAnimationFile,         &gWWalkAnimationFile,         &gYWalkAnimationFile,
-    &gFlyPoseAnimationFile,         &gFlyPoseAnimationFile,         &gFlyPoseAnimationFile,
-    &gFlyPoseAnimationFile,         &gJumpToFlyAnimationFile,         &gJumpToFlyAnimationFile,
-    &gJumpToFlyAnimationFile,         &gJumpToFlyAnimationFile,         &gRollJumpAnimationFile,
-    &gRollJumpAnimationFile,         &gRollJumpAnimationFile,         &gRollJumpAnimationFile,
-    &gRollJumpEndAnimationFile,         &gRollJumpEndAnimationFile,         &gRollJumpEndAnimationFile,
-    &gRollJumpEndAnimationFile,         &gTjmp1AnimationFile,         &gTjmp1AnimationFile,
-    &gTjmp1AnimationFile,         &gTjmp1AnimationFile,         &gTjmp2AnimationFile,
-    &gTjmp2AnimationFile,         &gTjmp2AnimationFile,         &gTjmp2AnimationFile,
-    &g2jmp1AnimationFile,         &g2jmp1AnimationFile,         &g2jmp1AnimationFile,
-    &g2jmp1AnimationFile,         &g2jmp2AnimationFile,         &g2jmp2AnimationFile,
-    &g2jmp2AnimationFile,         &g2jmp2AnimationFile,         &g2jmpedAnimationFile,
+    &gSlpbkAnimationFile,          &gSlpbkAnimationFile,          &gSlpbkAnimationFile,
+    &gSlpbkAnimationFile,          &gSlplaAnimationFile,          &gSlplaAnimationFile,
+    &gSlplaAnimationFile,          &gSlplaAnimationFile,          &gTrnedAnimationFile,
+    &gTrnedAnimationFile,          &gTrnedAnimationFile,          &gTrnedAnimationFile,
+    &gTurnAnimationFile,           &gTurnAnimationFile,           &gTurnAnimationFile,
+    &gTurnAnimationFile,           &gWaitAnimationFile,           &gLWaitAnimationFile,
+    &gWWaitAnimationFile,          &gYWaitAnimationFile,          &gWalkAnimationFile,
+    &gLWalkAnimationFile,          &gWWalkAnimationFile,          &gYWalkAnimationFile,
+    &gFlyPoseAnimationFile,        &gFlyPoseAnimationFile,        &gFlyPoseAnimationFile,
+    &gFlyPoseAnimationFile,        &gJumpToFlyAnimationFile,      &gJumpToFlyAnimationFile,
+    &gJumpToFlyAnimationFile,      &gJumpToFlyAnimationFile,      &gRollJumpAnimationFile,
+    &gRollJumpAnimationFile,       &gRollJumpAnimationFile,       &gRollJumpAnimationFile,
+    &gRollJumpEndAnimationFile,    &gRollJumpEndAnimationFile,    &gRollJumpEndAnimationFile,
+    &gRollJumpEndAnimationFile,    &gTjmp1AnimationFile,          &gTjmp1AnimationFile,
+    &gTjmp1AnimationFile,          &gTjmp1AnimationFile,          &gTjmp2AnimationFile,
+    &gTjmp2AnimationFile,          &gTjmp2AnimationFile,          &gTjmp2AnimationFile,
+    &g2jmp1AnimationFile,          &g2jmp1AnimationFile,          &g2jmp1AnimationFile,
+    &g2jmp1AnimationFile,          &g2jmp2AnimationFile,          &g2jmp2AnimationFile,
+    &g2jmp2AnimationFile,          &g2jmp2AnimationFile,          &g2jmpedAnimationFile,
     &g2jmpedAnimationFile,         &g2jmpedAnimationFile,         &g2jmpedAnimationFile,
-    &gJmpedAnimationFile,         &gJmpedAnimationFile,         &gJmpedAnimationFile,
-    &gJmpedAnimationFile,         &gJumpAnimationFile,         &gJumpAnimationFile,
-    &gJumpAnimationFile,         &gJumpAnimationFile,         &gLandAnimationFile,
-    &gLandAnimationFile,         &gLandAnimationFile,         &gLandAnimationFile,
-    &gLaendAnimationFile,         &gLaendAnimationFile,         &gLaendAnimationFile,
-    &gLaendAnimationFile,         &gRollAnimationFile,         &gRollAnimationFile,
-    &gRollAnimationFile,         &gRollAnimationFile,         &gMonkeyWaitLAnimationFile,
-    &gMonkeyWaitLAnimationFile,         &gMonkeyWaitLAnimationFile,         &gMonkeyWaitLAnimationFile,
-    &gMonkeyWaitRAnimationFile,         &gMonkeyWaitRAnimationFile,         &gMonkeyWaitRAnimationFile,
-    &gMonkeyWaitRAnimationFile,         &gMonkeyLToRAnimationFile,         &gMonkeyLToRAnimationFile,
-    &gMonkeyLToRAnimationFile,         &gMonkeyLToRAnimationFile,         &gMonkeyRToLAnimationFile,
-    &gMonkeyRToLAnimationFile,         &gMonkeyRToLAnimationFile,         &gMonkeyRToLAnimationFile,
-    &gMonkeyStartAnimationFile,         &gMonkeyStartAnimationFile,         &gMonkeyStartAnimationFile,
-    &gMonkeyStartAnimationFile,         &gWallWalkLAnimationFile,         &gWallWalkLAnimationFile,
-    &gWallWalkLAnimationFile,         &gWallWalkLAnimationFile,         &gWallWalkRAnimationFile,
-    &gWallWalkRAnimationFile,         &gWallWalkRAnimationFile,         &gWallWalkRAnimationFile,
-    &gWallWaitAnimationFile,         &gWallWaitAnimationFile,         &gWallWaitAnimationFile,
-    &gWallWaitAnimationFile,         &gSpinJumpAnimationFile,         &gSpinJumpAnimationFile,
-    &gSpinJumpAnimationFile,         &gSpinJumpAnimationFile,         &gSpinJumpEndAnimationFile,
-    &gSpinJumpEndAnimationFile,         &gSpinJumpEndAnimationFile,         &gSpinJumpEndAnimationFile,
-    &gSoftStepAnimationFile,         &gSoftStepAnimationFile,         &gSoftStepAnimationFile,
-    &gSoftStepAnimationFile,         &gCrawlEndAnimationFile,         &gCrawlEndAnimationFile,
-    &gCrawlEndAnimationFile,         &gCrawlEndAnimationFile,         &gCrawlAnimationFile,
-    &gCrawlAnimationFile,         &gCrawlAnimationFile,         &gCrawlAnimationFile,
-    &gCrawlStartAnimationFile,         &gCrawlStartAnimationFile,         &gCrawlStartAnimationFile,
-    &gCrawlStartAnimationFile,         &gPushAnimationFile,         &gPushAnimationFile,
-    &gPushAnimationFile,         &gPushAnimationFile,         &gSlidingKickEndAnimationFile,
-    &gSlidingKickEndAnimationFile,         &gSlidingKickEndAnimationFile,         &gSlidingKickEndAnimationFile,
-    &gSlidingKickAnimationFile,         &gSlidingKickAnimationFile,         &gSlidingKickAnimationFile,
-    &gSlidingKickAnimationFile,         &gRollKickAnimationFile,         &gRollKickAnimationFile,
-    &gRollKickAnimationFile,         &gRollKickAnimationFile,         &gSfbdnAnimationFile,
-    &gSfbdnAnimationFile,         &gSfbdnAnimationFile,         &gSfbdnAnimationFile,
-    &gSffdnAnimationFile,         &gSffdnAnimationFile,         &gSffdnAnimationFile,
-    &gSffdnAnimationFile,         &gPutonCapAnimationFile,         &gPutonCapAnimationFile,
-    &gPutonCapAnimationFile,         &gPutonCapAnimationFile,         &gYEatAnimationFile,
-    &gYEatAnimationFile,         &gWGswingStartAnimationFile,         &gYEatAnimationFile,
-    &gYEatOutAnimationFile,         &gYEatOutAnimationFile,         &gWGswingPoseAnimationFile,
-    &gYEatOutAnimationFile,         &gYEatFailAnimationFile,         &gYEatFailAnimationFile,
-    &gWGswingThrowAnimationFile,         &gYEatFailAnimationFile,         &gYEatSuccessAnimationFile,
-    &gYEatSuccessAnimationFile,         &gWGswingEndAnimationFile,         &gYEatSuccessAnimationFile,
-    &gYLayEggAnimationFile,         &gYLayEggAnimationFile,         &gYLayEggAnimationFile,
-    &gYLayEggAnimationFile,         &gStruggleAnimationFile,         &gStruggleAnimationFile,
-    &gStruggleAnimationFile,         &gStruggleAnimationFile,         &gShootToFlyAnimationFile,
-    &gShootToFlyAnimationFile,    &gShootToFlyAnimationFile,    &gShootToFlyAnimationFile,
-    &gShootAnimationFile,         &gShootAnimationFile,         &gShootAnimationFile,
-    &gShootAnimationFile,         &gSdropLegAnimationFile,      &gSdropLegAnimationFile,
-    &gSdropLegAnimationFile,      &gSdropLegAnimationFile,      &gSdropLegWaitAnimationFile,
-    &gSdropLegWaitAnimationFile,  &gSdropLegWaitAnimationFile,  &gSdropLegWaitAnimationFile,
-    &gSdropLegEndAnimationFile,   &gSdropLegEndAnimationFile,   &gSdropLegEndAnimationFile,
-    &gSdropLegEndAnimationFile,   &gSdropHipEndAnimationFile,   &gSdropHipEndAnimationFile,
-    &gSdropHipEndAnimationFile,   &gSdropHipEndAnimationFile,   &gSdropHipAnimationFile,
-    &gSdropHipAnimationFile,      &gSdropHipAnimationFile,      &gSdropHipAnimationFile,
-    &gSdropHipWaitAnimationFile,  &gSdropHipWaitAnimationFile,  &gSdropHipWaitAnimationFile,
-    &gSdropHipWaitAnimationFile,  &gSdropHeadEndAnimationFile,  &gSdropHeadEndAnimationFile,
-    &gSdropHeadEndAnimationFile,  &gSdropHeadEndAnimationFile,  &gSdropHeadWaitAnimationFile,
-    &gSdropHeadWaitAnimationFile, &gSdropHeadWaitAnimationFile, &gSdropHeadWaitAnimationFile,
-    &gSdropHeadAnimationFile,     &gSdropHeadAnimationFile,     &gSdropHeadAnimationFile,
-    &gSdropHeadAnimationFile,     &gSdropWaitAnimationFile,     &gSdropWaitAnimationFile,
-    &gSdropWaitAnimationFile,     &gSdropWaitAnimationFile,     &gSdropWalkAnimationFile,
-    &gSdropWalkAnimationFile,     &gSdropWalkAnimationFile,     &gSdropWalkAnimationFile,
-    &gPKoopaThrowAnimationFile,   &gPKoopaThrowAnimationFile,   &gPKoopaThrowAnimationFile,
-    &gPKoopaThrowAnimationFile,   &gPKoopaHWaitAnimationFile,   &gPKoopaHWaitAnimationFile,
-    &gPKoopaHWaitAnimationFile,   &gPKoopaHWaitAnimationFile,   &gPKoopaHoldAnimationFile,
-    &gPKoopaHoldAnimationFile,    &gPKoopaHoldAnimationFile,    &gPKoopaHoldAnimationFile,
-    &gFallSandAnimationFile,      &gFallSandAnimationFile,      &gFallSandAnimationFile,
-    &gFallSandAnimationFile,      &gSwimDieAnimationFile,       &gSwimDieAnimationFile,
-    &gSwimDieAnimationFile,       &gSwimDieAnimationFile,       &gDrownDieAnimationFile,
-    &gDrownDieAnimationFile,      &gDrownDieAnimationFile,      &gDrownDieAnimationFile,
-    &gReturnStarAnimationFile,    &gReturnStarAnimationFile,    &gReturnStarAnimationFile,
-    &gReturnStarAnimationFile,    &gNCarryStartAnimationFile,   &gNCarryStartAnimationFile,
-    &gNCarryStartAnimationFile,   &gNCarryStartAnimationFile,   &gNCarryWaitAnimationFile,
-    &gNCarryWaitAnimationFile,    &gNCarryWaitAnimationFile,    &gNCarryWaitAnimationFile,
-    &gNCarryWalkAnimationFile,    &gNCarryWalkAnimationFile,    &gNCarryWalkAnimationFile,
-    &gNCarryWalkAnimationFile,    &gNCarryPoseAnimationFile,    &gNCarryPoseAnimationFile,
-    &gNCarryPoseAnimationFile,    &gNCarryPoseAnimationFile,    &gNCarryPutAnimationFile,
-    &gNCarryPutAnimationFile,     &gNCarryPutAnimationFile,     &gNCarryPutAnimationFile,
-    &gNCarryLostAnimationFile,    &gNCarryLostAnimationFile,    &gNCarryLostAnimationFile,
-    &gNCarryLostAnimationFile,    &gDoorPushAnimationFile,      &gDoorPushAnimationFile,
-    &gDoorPushAnimationFile,      &gDoorPushAnimationFile,      &gDoorPullAnimationFile,
-    &gDoorPullAnimationFile,      &gDoorPullAnimationFile,      &gDoorPullAnimationFile,
-    &gHCarryStartAnimationFile,   &gHCarryStartAnimationFile,   &gHCarryStartAnimationFile,
-    &gHCarryStartAnimationFile,   &gHCarryWalkAnimationFile,    &gHCarryWalkAnimationFile,
-    &gHCarryWalkAnimationFile,    &gHCarryWalkAnimationFile,    &gHCarryWaitAnimationFile,
-    &gHCarryWaitAnimationFile,    &gHCarryWaitAnimationFile,    &gHCarryWaitAnimationFile,
-    &gHCarryThrowAnimationFile,   &gHCarryThrowAnimationFile,   &gHCarryThrowAnimationFile,
-    &gHCarryThrowAnimationFile,   &gStarOpenAnimationFile,      &gStarOpenAnimationFile,
-    &gStarOpenAnimationFile,      &gStarOpenAnimationFile,      &gKeyOpenAnimationFile,
-    &gKeyOpenAnimationFile,       &gKeyOpenAnimationFile,       &gKeyOpenAnimationFile,
-    &gKeyGetAnimationFile,        &gKeyGetAnimationFile,        &gKeyGetAnimationFile,
-    &gWKeyGetAnimationFile,       &gColdWaitStartAnimationFile, &gColdWaitStartAnimationFile,
-    &gColdWaitStartAnimationFile, &gColdWaitStartAnimationFile, &gColdWaitAnimationFile,
-    &gColdWaitAnimationFile,      &gColdWaitAnimationFile,      &gColdWaitAnimationFile,
-    &gColdWaitEndAnimationFile,   &gColdWaitEndAnimationFile,   &gColdWaitEndAnimationFile,
-    &gColdWaitEndAnimationFile,   &gPutonTCapAnimationFile,     &gPutonTCapAnimationFile,
-    &gPutonTCapAnimationFile,     &gPutonTCapAnimationFile,     &gFirstChangeAnimationFile,
-    &gLFirstChangeAnimationFile,  &gWFirstChangeAnimationFile,  &gFirstChangeAnimationFile,
-    &gScaleUpAnimationFile,       &gScaleUpAnimationFile,       &gScaleUpAnimationFile,
-    &gScaleUpAnimationFile,       &gSuJumpEndAnimationFile,     &gSuJumpEndAnimationFile,
-    &gSuJumpEndAnimationFile,     &gSuJumpEndAnimationFile,     &gSuJumpAnimationFile,
-    &gSuJumpAnimationFile,        &gSuJumpAnimationFile,        &gSuJumpAnimationFile,
-    &gSuWalkEndAnimationFile,     &gSuWalkEndAnimationFile,     &gSuWalkEndAnimationFile,
-    &gSuWalkEndAnimationFile,     &gSuWalkAnimationFile,        &gSuWalkAnimationFile,
-    &gSuWalkAnimationFile,        &gSuWalkAnimationFile,        &gSuWalkStartAnimationFile,
-    &gSuWalkStartAnimationFile,   &gSuWalkStartAnimationFile,   &gSuWalkStartAnimationFile,
-    &gSuWaitAnimationFile,        &gSuWaitAnimationFile,        &gSuWaitAnimationFile,
-    &gSuWaitAnimationFile,        &gSuHipedAnimationFile,       &gSuHipedAnimationFile,
-    &gSuHipedAnimationFile,       &gSuHipedAnimationFile,       &gSuHipatAnimationFile,
-    &gSuHipatAnimationFile,       &gSuHipatAnimationFile,       &gSuHipatAnimationFile,
-    &gSuHipsrAnimationFile,       &gSuHipsrAnimationFile,       &gSuHipsrAnimationFile,
-    &gSuHipsrAnimationFile,       &gSuRunAnimationFile,         &gSuRunAnimationFile,
-    &gSuRunAnimationFile,         &gSuRunAnimationFile,         &gReturnNocapAnimationFile,
-    &gReturnNocapAnimationFile,   &gReturnNocapAnimationFile,   &gReturnNocapAnimationFile,
-    &gSwimAnimationFile,          &gSwimAnimationFile,          &gSwimAnimationFile,
-    &gSwimAnimationFile,          &gSwimInAnimationFile,        &gSwimInAnimationFile,
-    &gSwimInAnimationFile,        &gSwimInAnimationFile,        &gSwimWaitAnimationFile,
-    &gSwimWaitAnimationFile,      &gSwimWaitAnimationFile,      &gSwimWaitAnimationFile,
-    &gPaddle1AnimationFile,       &gPaddle1AnimationFile,       &gPaddle1AnimationFile,
-    &gPaddle1AnimationFile,       &gPaddle2AnimationFile,       &gPaddle2AnimationFile,
-    &gPaddle2AnimationFile,       &gPaddle2AnimationFile,       &gPaddleEndAnimationFile,
-    &gPaddleEndAnimationFile,     &gPaddleEndAnimationFile,     &gPaddleEndAnimationFile,
-    &gSwimStarGetAnimationFile,   &gSwimStarGetAnimationFile,   &gSwimStarGetAnimationFile,
-    &gSwimStarGetAnimationFile,   &gSwimDamageAnimationFile,    &gSwimDamageAnimationFile,
-    &gSwimDamageAnimationFile,    &gSwimDamageAnimationFile,    &gSwimAttackAnimationFile,
-    &gSwimAttackAnimationFile,    &gSwimAttackAnimationFile,    &gSwimAttackAnimationFile,
-    &gSwimCarryAnimationFile,     &gSwimCarryAnimationFile,     &gSwimCarryAnimationFile,
-    &gSwimCarryAnimationFile,     &gPaddleCarryAnimationFile,   &gPaddleCarryAnimationFile,
-    &gPaddleCarryAnimationFile,   &gPaddleCarryAnimationFile,   &gSwimThrowAnimationFile,
-    &gSwimThrowAnimationFile,     &gSwimThrowAnimationFile,     &gSwimThrowAnimationFile,
-    &gOpGoAnimationFile,          &gLOpNodAnimationFile,        &gWOpNodAnimationFile,
-    &gYOpLieToSitAnimationFile,   &gOpWaitAnimationFile,        &gOpWaitAnimationFile,
-    &gOpWaitAnimationFile,        &gYOpSitToStandAnimationFile, &gYOpSitWaitAnimationFile,
-    &gLOpTurnAnimationFile,       &gWOpTurnAnimationFile,       &gYOpSitWaitAnimationFile,
-    &gYOpStandWaitAnimationFile,  &gLOpLookWarioAnimationFile,  &gWOpLookLuigiAnimationFile,
-    &gYOpStandWaitAnimationFile,  &gWOpPointAnimationFile,      &gWOpPointAnimationFile,
-    &gWOpPointAnimationFile,      &gWOpPointAnimationFile,      &gEdWaitAnimationFile,
-    &gLEdWaitAnimationFile,       &gWEdWaitAnimationFile,       &gYEdWaitAnimationFile};
+    &gJmpedAnimationFile,          &gJmpedAnimationFile,          &gJmpedAnimationFile,
+    &gJmpedAnimationFile,          &gJumpAnimationFile,           &gJumpAnimationFile,
+    &gJumpAnimationFile,           &gJumpAnimationFile,           &gLandAnimationFile,
+    &gLandAnimationFile,           &gLandAnimationFile,           &gLandAnimationFile,
+    &gLaendAnimationFile,          &gLaendAnimationFile,          &gLaendAnimationFile,
+    &gLaendAnimationFile,          &gRollAnimationFile,           &gRollAnimationFile,
+    &gRollAnimationFile,           &gRollAnimationFile,           &gMonkeyWaitLAnimationFile,
+    &gMonkeyWaitLAnimationFile,    &gMonkeyWaitLAnimationFile,    &gMonkeyWaitLAnimationFile,
+    &gMonkeyWaitRAnimationFile,    &gMonkeyWaitRAnimationFile,    &gMonkeyWaitRAnimationFile,
+    &gMonkeyWaitRAnimationFile,    &gMonkeyLToRAnimationFile,     &gMonkeyLToRAnimationFile,
+    &gMonkeyLToRAnimationFile,     &gMonkeyLToRAnimationFile,     &gMonkeyRToLAnimationFile,
+    &gMonkeyRToLAnimationFile,     &gMonkeyRToLAnimationFile,     &gMonkeyRToLAnimationFile,
+    &gMonkeyStartAnimationFile,    &gMonkeyStartAnimationFile,    &gMonkeyStartAnimationFile,
+    &gMonkeyStartAnimationFile,    &gWallWalkLAnimationFile,      &gWallWalkLAnimationFile,
+    &gWallWalkLAnimationFile,      &gWallWalkLAnimationFile,      &gWallWalkRAnimationFile,
+    &gWallWalkRAnimationFile,      &gWallWalkRAnimationFile,      &gWallWalkRAnimationFile,
+    &gWallWaitAnimationFile,       &gWallWaitAnimationFile,       &gWallWaitAnimationFile,
+    &gWallWaitAnimationFile,       &gSpinJumpAnimationFile,       &gSpinJumpAnimationFile,
+    &gSpinJumpAnimationFile,       &gSpinJumpAnimationFile,       &gSpinJumpEndAnimationFile,
+    &gSpinJumpEndAnimationFile,    &gSpinJumpEndAnimationFile,    &gSpinJumpEndAnimationFile,
+    &gSoftStepAnimationFile,       &gSoftStepAnimationFile,       &gSoftStepAnimationFile,
+    &gSoftStepAnimationFile,       &gCrawlEndAnimationFile,       &gCrawlEndAnimationFile,
+    &gCrawlEndAnimationFile,       &gCrawlEndAnimationFile,       &gCrawlAnimationFile,
+    &gCrawlAnimationFile,          &gCrawlAnimationFile,          &gCrawlAnimationFile,
+    &gCrawlStartAnimationFile,     &gCrawlStartAnimationFile,     &gCrawlStartAnimationFile,
+    &gCrawlStartAnimationFile,     &gPushAnimationFile,           &gPushAnimationFile,
+    &gPushAnimationFile,           &gPushAnimationFile,           &gSlidingKickEndAnimationFile,
+    &gSlidingKickEndAnimationFile, &gSlidingKickEndAnimationFile, &gSlidingKickEndAnimationFile,
+    &gSlidingKickAnimationFile,    &gSlidingKickAnimationFile,    &gSlidingKickAnimationFile,
+    &gSlidingKickAnimationFile,    &gRollKickAnimationFile,       &gRollKickAnimationFile,
+    &gRollKickAnimationFile,       &gRollKickAnimationFile,       &gSfbdnAnimationFile,
+    &gSfbdnAnimationFile,          &gSfbdnAnimationFile,          &gSfbdnAnimationFile,
+    &gSffdnAnimationFile,          &gSffdnAnimationFile,          &gSffdnAnimationFile,
+    &gSffdnAnimationFile,          &gPutonCapAnimationFile,       &gPutonCapAnimationFile,
+    &gPutonCapAnimationFile,       &gPutonCapAnimationFile,       &gYEatAnimationFile,
+    &gYEatAnimationFile,           &gWGswingStartAnimationFile,   &gYEatAnimationFile,
+    &gYEatOutAnimationFile,        &gYEatOutAnimationFile,        &gWGswingPoseAnimationFile,
+    &gYEatOutAnimationFile,        &gYEatFailAnimationFile,       &gYEatFailAnimationFile,
+    &gWGswingThrowAnimationFile,   &gYEatFailAnimationFile,       &gYEatSuccessAnimationFile,
+    &gYEatSuccessAnimationFile,    &gWGswingEndAnimationFile,     &gYEatSuccessAnimationFile,
+    &gYLayEggAnimationFile,        &gYLayEggAnimationFile,        &gYLayEggAnimationFile,
+    &gYLayEggAnimationFile,        &gStruggleAnimationFile,       &gStruggleAnimationFile,
+    &gStruggleAnimationFile,       &gStruggleAnimationFile,       &gShootToFlyAnimationFile,
+    &gShootToFlyAnimationFile,     &gShootToFlyAnimationFile,     &gShootToFlyAnimationFile,
+    &gShootAnimationFile,          &gShootAnimationFile,          &gShootAnimationFile,
+    &gShootAnimationFile,          &gSdropLegAnimationFile,       &gSdropLegAnimationFile,
+    &gSdropLegAnimationFile,       &gSdropLegAnimationFile,       &gSdropLegWaitAnimationFile,
+    &gSdropLegWaitAnimationFile,   &gSdropLegWaitAnimationFile,   &gSdropLegWaitAnimationFile,
+    &gSdropLegEndAnimationFile,    &gSdropLegEndAnimationFile,    &gSdropLegEndAnimationFile,
+    &gSdropLegEndAnimationFile,    &gSdropHipEndAnimationFile,    &gSdropHipEndAnimationFile,
+    &gSdropHipEndAnimationFile,    &gSdropHipEndAnimationFile,    &gSdropHipAnimationFile,
+    &gSdropHipAnimationFile,       &gSdropHipAnimationFile,       &gSdropHipAnimationFile,
+    &gSdropHipWaitAnimationFile,   &gSdropHipWaitAnimationFile,   &gSdropHipWaitAnimationFile,
+    &gSdropHipWaitAnimationFile,   &gSdropHeadEndAnimationFile,   &gSdropHeadEndAnimationFile,
+    &gSdropHeadEndAnimationFile,   &gSdropHeadEndAnimationFile,   &gSdropHeadWaitAnimationFile,
+    &gSdropHeadWaitAnimationFile,  &gSdropHeadWaitAnimationFile,  &gSdropHeadWaitAnimationFile,
+    &gSdropHeadAnimationFile,      &gSdropHeadAnimationFile,      &gSdropHeadAnimationFile,
+    &gSdropHeadAnimationFile,      &gSdropWaitAnimationFile,      &gSdropWaitAnimationFile,
+    &gSdropWaitAnimationFile,      &gSdropWaitAnimationFile,      &gSdropWalkAnimationFile,
+    &gSdropWalkAnimationFile,      &gSdropWalkAnimationFile,      &gSdropWalkAnimationFile,
+    &gPKoopaThrowAnimationFile,    &gPKoopaThrowAnimationFile,    &gPKoopaThrowAnimationFile,
+    &gPKoopaThrowAnimationFile,    &gPKoopaHWaitAnimationFile,    &gPKoopaHWaitAnimationFile,
+    &gPKoopaHWaitAnimationFile,    &gPKoopaHWaitAnimationFile,    &gPKoopaHoldAnimationFile,
+    &gPKoopaHoldAnimationFile,     &gPKoopaHoldAnimationFile,     &gPKoopaHoldAnimationFile,
+    &gFallSandAnimationFile,       &gFallSandAnimationFile,       &gFallSandAnimationFile,
+    &gFallSandAnimationFile,       &gSwimDieAnimationFile,        &gSwimDieAnimationFile,
+    &gSwimDieAnimationFile,        &gSwimDieAnimationFile,        &gDrownDieAnimationFile,
+    &gDrownDieAnimationFile,       &gDrownDieAnimationFile,       &gDrownDieAnimationFile,
+    &gReturnStarAnimationFile,     &gReturnStarAnimationFile,     &gReturnStarAnimationFile,
+    &gReturnStarAnimationFile,     &gNCarryStartAnimationFile,    &gNCarryStartAnimationFile,
+    &gNCarryStartAnimationFile,    &gNCarryStartAnimationFile,    &gNCarryWaitAnimationFile,
+    &gNCarryWaitAnimationFile,     &gNCarryWaitAnimationFile,     &gNCarryWaitAnimationFile,
+    &gNCarryWalkAnimationFile,     &gNCarryWalkAnimationFile,     &gNCarryWalkAnimationFile,
+    &gNCarryWalkAnimationFile,     &gNCarryPoseAnimationFile,     &gNCarryPoseAnimationFile,
+    &gNCarryPoseAnimationFile,     &gNCarryPoseAnimationFile,     &gNCarryPutAnimationFile,
+    &gNCarryPutAnimationFile,      &gNCarryPutAnimationFile,      &gNCarryPutAnimationFile,
+    &gNCarryLostAnimationFile,     &gNCarryLostAnimationFile,     &gNCarryLostAnimationFile,
+    &gNCarryLostAnimationFile,     &gDoorPushAnimationFile,       &gDoorPushAnimationFile,
+    &gDoorPushAnimationFile,       &gDoorPushAnimationFile,       &gDoorPullAnimationFile,
+    &gDoorPullAnimationFile,       &gDoorPullAnimationFile,       &gDoorPullAnimationFile,
+    &gHCarryStartAnimationFile,    &gHCarryStartAnimationFile,    &gHCarryStartAnimationFile,
+    &gHCarryStartAnimationFile,    &gHCarryWalkAnimationFile,     &gHCarryWalkAnimationFile,
+    &gHCarryWalkAnimationFile,     &gHCarryWalkAnimationFile,     &gHCarryWaitAnimationFile,
+    &gHCarryWaitAnimationFile,     &gHCarryWaitAnimationFile,     &gHCarryWaitAnimationFile,
+    &gHCarryThrowAnimationFile,    &gHCarryThrowAnimationFile,    &gHCarryThrowAnimationFile,
+    &gHCarryThrowAnimationFile,    &gStarOpenAnimationFile,       &gStarOpenAnimationFile,
+    &gStarOpenAnimationFile,       &gStarOpenAnimationFile,       &gKeyOpenAnimationFile,
+    &gKeyOpenAnimationFile,        &gKeyOpenAnimationFile,        &gKeyOpenAnimationFile,
+    &gKeyGetAnimationFile,         &gKeyGetAnimationFile,         &gKeyGetAnimationFile,
+    &gWKeyGetAnimationFile,        &gColdWaitStartAnimationFile,  &gColdWaitStartAnimationFile,
+    &gColdWaitStartAnimationFile,  &gColdWaitStartAnimationFile,  &gColdWaitAnimationFile,
+    &gColdWaitAnimationFile,       &gColdWaitAnimationFile,       &gColdWaitAnimationFile,
+    &gColdWaitEndAnimationFile,    &gColdWaitEndAnimationFile,    &gColdWaitEndAnimationFile,
+    &gColdWaitEndAnimationFile,    &gPutonTCapAnimationFile,      &gPutonTCapAnimationFile,
+    &gPutonTCapAnimationFile,      &gPutonTCapAnimationFile,      &gFirstChangeAnimationFile,
+    &gLFirstChangeAnimationFile,   &gWFirstChangeAnimationFile,   &gFirstChangeAnimationFile,
+    &gScaleUpAnimationFile,        &gScaleUpAnimationFile,        &gScaleUpAnimationFile,
+    &gScaleUpAnimationFile,        &gSuJumpEndAnimationFile,      &gSuJumpEndAnimationFile,
+    &gSuJumpEndAnimationFile,      &gSuJumpEndAnimationFile,      &gSuJumpAnimationFile,
+    &gSuJumpAnimationFile,         &gSuJumpAnimationFile,         &gSuJumpAnimationFile,
+    &gSuWalkEndAnimationFile,      &gSuWalkEndAnimationFile,      &gSuWalkEndAnimationFile,
+    &gSuWalkEndAnimationFile,      &gSuWalkAnimationFile,         &gSuWalkAnimationFile,
+    &gSuWalkAnimationFile,         &gSuWalkAnimationFile,         &gSuWalkStartAnimationFile,
+    &gSuWalkStartAnimationFile,    &gSuWalkStartAnimationFile,    &gSuWalkStartAnimationFile,
+    &gSuWaitAnimationFile,         &gSuWaitAnimationFile,         &gSuWaitAnimationFile,
+    &gSuWaitAnimationFile,         &gSuHipedAnimationFile,        &gSuHipedAnimationFile,
+    &gSuHipedAnimationFile,        &gSuHipedAnimationFile,        &gSuHipatAnimationFile,
+    &gSuHipatAnimationFile,        &gSuHipatAnimationFile,        &gSuHipatAnimationFile,
+    &gSuHipsrAnimationFile,        &gSuHipsrAnimationFile,        &gSuHipsrAnimationFile,
+    &gSuHipsrAnimationFile,        &gSuRunAnimationFile,          &gSuRunAnimationFile,
+    &gSuRunAnimationFile,          &gSuRunAnimationFile,          &gReturnNocapAnimationFile,
+    &gReturnNocapAnimationFile,    &gReturnNocapAnimationFile,    &gReturnNocapAnimationFile,
+    &gSwimAnimationFile,           &gSwimAnimationFile,           &gSwimAnimationFile,
+    &gSwimAnimationFile,           &gSwimInAnimationFile,         &gSwimInAnimationFile,
+    &gSwimInAnimationFile,         &gSwimInAnimationFile,         &gSwimWaitAnimationFile,
+    &gSwimWaitAnimationFile,       &gSwimWaitAnimationFile,       &gSwimWaitAnimationFile,
+    &gPaddle1AnimationFile,        &gPaddle1AnimationFile,        &gPaddle1AnimationFile,
+    &gPaddle1AnimationFile,        &gPaddle2AnimationFile,        &gPaddle2AnimationFile,
+    &gPaddle2AnimationFile,        &gPaddle2AnimationFile,        &gPaddleEndAnimationFile,
+    &gPaddleEndAnimationFile,      &gPaddleEndAnimationFile,      &gPaddleEndAnimationFile,
+    &gSwimStarGetAnimationFile,    &gSwimStarGetAnimationFile,    &gSwimStarGetAnimationFile,
+    &gSwimStarGetAnimationFile,    &gSwimDamageAnimationFile,     &gSwimDamageAnimationFile,
+    &gSwimDamageAnimationFile,     &gSwimDamageAnimationFile,     &gSwimAttackAnimationFile,
+    &gSwimAttackAnimationFile,     &gSwimAttackAnimationFile,     &gSwimAttackAnimationFile,
+    &gSwimCarryAnimationFile,      &gSwimCarryAnimationFile,      &gSwimCarryAnimationFile,
+    &gSwimCarryAnimationFile,      &gPaddleCarryAnimationFile,    &gPaddleCarryAnimationFile,
+    &gPaddleCarryAnimationFile,    &gPaddleCarryAnimationFile,    &gSwimThrowAnimationFile,
+    &gSwimThrowAnimationFile,      &gSwimThrowAnimationFile,      &gSwimThrowAnimationFile,
+    &gOpGoAnimationFile,           &gLOpNodAnimationFile,         &gWOpNodAnimationFile,
+    &gYOpLieToSitAnimationFile,    &gOpWaitAnimationFile,         &gOpWaitAnimationFile,
+    &gOpWaitAnimationFile,         &gYOpSitToStandAnimationFile,  &gYOpSitWaitAnimationFile,
+    &gLOpTurnAnimationFile,        &gWOpTurnAnimationFile,        &gYOpSitWaitAnimationFile,
+    &gYOpStandWaitAnimationFile,   &gLOpLookWarioAnimationFile,   &gWOpLookLuigiAnimationFile,
+    &gYOpStandWaitAnimationFile,   &gWOpPointAnimationFile,       &gWOpPointAnimationFile,
+    &gWOpPointAnimationFile,       &gWOpPointAnimationFile,       &gEdWaitAnimationFile,
+    &gLEdWaitAnimationFile,        &gWEdWaitAnimationFile,        &gYEdWaitAnimationFile};
 /* Frame windows ahead of the handler PMF band. */
 u8 data_ov002_02109db8[] = {46, 20, 0, 0};
 u16 data_ov002_02109dbc[] = {6, 9, 15, 0};
@@ -803,71 +828,71 @@ extern "C" {
 extern signed char gCurrentSublevel;
 extern const unsigned int data_ov002_020ff220[4] = {71, 72, 45, 100};
 extern SharedFilePtr *const gPlayerAnimationFiles[196] = {
-    &gEdKissWaitAnimationFile,    &gEdKissWaitAnimationFile,   &gEdKissWaitAnimationFile,
-    &gEdKissWaitAnimationFile,    &gEdKissToPoseAnimationFile, &gLEdAmazedAnimationFile,
-    &gWEdAmazedWairAnimationFile, &gYEdShyWaitAnimationFile,   &gEDownAnimationFile,
-    &gEDownAnimationFile,         &gEDownAnimationFile,        &gEDownAnimationFile,
-    &gShfDieAnimationFile,        &gShfDieAnimationFile,       &gShfDieAnimationFile,
-    &gShfDieAnimationFile,        &gSDieAnimationFile,         &gSDieAnimationFile,
-    &gSDieAnimationFile,          &gSDieAnimationFile,         &gGasWaitAnimationFile,
-    &gGasWaitAnimationFile,       &gGasWaitAnimationFile,      &gGasWaitAnimationFile,
-    &gGasDieAnimationFile,        &gGasDieAnimationFile,       &gGasDieAnimationFile,
-    &gGasDieAnimationFile,        &gFallDieAnimationFile,      &gFallDieAnimationFile,
-    &gFallDieAnimationFile,       &gFallDieAnimationFile,      &gLieEndAnimationFile,
-    &gLLieEndAnimationFile,       &gWLieEndAnimationFile,      &gYLieEndAnimationFile,
-    &gLieWaitAnimationFile,       &gLLieWaitAnimationFile,     &gWLieWaitAnimationFile,
-    &gYLieWaitAnimationFile,      &gSleepToLieAnimationFile,   &gLSleepToLieAnimationFile,
-    &gWSleepToLieAnimationFile,   &gYSleepToLieAnimationFile,  &gSleepEndAnimationFile,
-    &gLSleepEndAnimationFile,     &gWSleepEndAnimationFile,    &gYSleepEndAnimationFile,
-    &gSleepWaitAnimationFile,     &gLSleepWaitAnimationFile,   &gWSleepWaitAnimationFile,
-    &gYSleepWaitAnimationFile,    &gSleepStartAnimationFile,   &gLSleepStartAnimationFile,
-    &gWSleepStartAnimationFile,   &gYSleepStartAnimationFile,  &gDamageStartAnimationFile,
-    &gDamageStartAnimationFile,   &gDamageStartAnimationFile,  &gDamageStartAnimationFile,
-    &gDamageWaitAnimationFile,    &gDamageWaitAnimationFile,   &gDamageWaitAnimationFile,
-    &gDamageWaitAnimationFile,    &gReturnDownAnimationFile,   &gReturnDownAnimationFile,
-    &gReturnDownAnimationFile,    &gReturnDownAnimationFile,   &gEShockAnimationFile,
-    &gEShockAnimationFile,         &gEShockAnimationFile,        &gEShockAnimationFile,
-    &gSdownAnimationFile,         &gSdownAnimationFile,        &gSdownAnimationFile,
-    &gSdownAnimationFile,         &gBkdwnAnimationFile,        &gBkdwnAnimationFile,
-    &gBkdwnAnimationFile,         &gBkdwnAnimationFile,        &gShfdnAnimationFile,
-    &gShfdnAnimationFile,         &gShfdnAnimationFile,        &gShfdnAnimationFile,
-    &gJfdwnAnimationFile,         &gJfdwnAnimationFile,        &gJfdwnAnimationFile,
-    &gJfdwnAnimationFile,         &gFirejmpAnimationFile,        &gFirejmpAnimationFile,
-    &gFirejmpAnimationFile,         &gFirejmpAnimationFile,        &gFjpendAnimationFile,
-    &gFjpendAnimationFile,         &gFjpendAnimationFile,        &gFjpendAnimationFile,
-    &gCarryLostAnimationFile,         &gCarryLostAnimationFile,        &gWCarryLostAnimationFile,
-    &gCarryLostAnimationFile,         &gStarGetAnimationFile,        &gStarGetAnimationFile,
-    &gStarGetAnimationFile,         &gStarGetAnimationFile,        &gBroadJumpAnimationFile,
-    &gBroadJumpAnimationFile,         &gBroadJumpAnimationFile,        &gBroadJumpAnimationFile,
-    &gBroadJumpEndAnimationFile,         &gBroadJumpEndAnimationFile,        &gBroadJumpEndAnimationFile,
-    &gBroadJumpEndAnimationFile,         &gHandstandJumpAnimationFile,        &gHandstandJumpAnimationFile,
-    &gHandstandJumpAnimationFile,         &gHandstandJumpAnimationFile,        &gHandstandWaitAnimationFile,
-    &gHandstandWaitAnimationFile,         &gHandstandWaitAnimationFile,        &gHandstandWaitAnimationFile,
-    &gHandstandStartAnimationFile,         &gHandstandStartAnimationFile,        &gHandstandStartAnimationFile,
-    &gHandstandStartAnimationFile,         &gHandstandEndAnimationFile,        &gHandstandEndAnimationFile,
-    &gHandstandEndAnimationFile,         &gHandstandEndAnimationFile,        &gHangJumpUpAnimationFile,
-    &gHangJumpUpAnimationFile,         &gHangJumpUpAnimationFile,        &gHangJumpUpAnimationFile,
-    &gHangWaitAnimationFile,         &gHangWaitAnimationFile,        &gHangWaitAnimationFile,
-    &gHangWaitAnimationFile,         &gHangStartAnimationFile,        &gHangStartAnimationFile,
-    &gHangStartAnimationFile,         &gHangStartAnimationFile,        &gHangUpAnimationFile,
-    &gHangUpAnimationFile,         &gHangUpAnimationFile,        &gHangUpAnimationFile,
-    &gTreeClimbAnimationFile,         &gTreeClimbAnimationFile,        &gTreeClimbAnimationFile,
-    &gTreeClimbAnimationFile,         &gTreePoseAnimationFile,        &gTreePoseAnimationFile,
-    &gTreePoseAnimationFile,         &gTreePoseAnimationFile,        &gTreeWaitAnimationFile,
-    &gTreeWaitAnimationFile,         &gTreeWaitAnimationFile,        &gTreeWaitAnimationFile,
-    &gTreeStartAnimationFile,         &gTreeStartAnimationFile,        &gTreeStartAnimationFile,
-    &gTreeStartAnimationFile,         &gWjmpAnimationFile,        &gWjmpAnimationFile,
-    &gWjmpAnimationFile,         &gWjmpAnimationFile,        &gWsldAnimationFile,
-    &gWsldAnimationFile,         &gWsldAnimationFile,        &gWsldAnimationFile,
-    &gBackJumpAnimationFile,         &gBackJumpAnimationFile,        &gBackJumpAnimationFile,
-    &gBackJumpAnimationFile,         &gBackJumpEndAnimationFile,        &gBackJumpEndAnimationFile,
-    &gBackJumpEndAnimationFile,         &gBackJumpEndAnimationFile,        &gSquatWaitAnimationFile,
-    &gSquatWaitAnimationFile,         &gSquatWaitAnimationFile,        &gSquatWaitAnimationFile,
-    &gSquatStartAnimationFile,         &gSquatStartAnimationFile,        &gSquatStartAnimationFile,
-    &gSquatStartAnimationFile,         &gSquatEndAnimationFile,        &gSquatEndAnimationFile,
-    &gSquatEndAnimationFile,         &gSquatEndAnimationFile,        &gCarryStartAnimationFile,
-    &gCarryStartAnimationFile,         &gWCarryStartAnimationFile,        &gCarryStartAnimationFile,
-    &gCarryThrowAnimationFile,         &gCarryThrowAnimationFile,        &gWCarryThrowAnimationFile,
+    &gEdKissWaitAnimationFile,     &gEdKissWaitAnimationFile,     &gEdKissWaitAnimationFile,
+    &gEdKissWaitAnimationFile,     &gEdKissToPoseAnimationFile,   &gLEdAmazedAnimationFile,
+    &gWEdAmazedWairAnimationFile,  &gYEdShyWaitAnimationFile,     &gEDownAnimationFile,
+    &gEDownAnimationFile,          &gEDownAnimationFile,          &gEDownAnimationFile,
+    &gShfDieAnimationFile,         &gShfDieAnimationFile,         &gShfDieAnimationFile,
+    &gShfDieAnimationFile,         &gSDieAnimationFile,           &gSDieAnimationFile,
+    &gSDieAnimationFile,           &gSDieAnimationFile,           &gGasWaitAnimationFile,
+    &gGasWaitAnimationFile,        &gGasWaitAnimationFile,        &gGasWaitAnimationFile,
+    &gGasDieAnimationFile,         &gGasDieAnimationFile,         &gGasDieAnimationFile,
+    &gGasDieAnimationFile,         &gFallDieAnimationFile,        &gFallDieAnimationFile,
+    &gFallDieAnimationFile,        &gFallDieAnimationFile,        &gLieEndAnimationFile,
+    &gLLieEndAnimationFile,        &gWLieEndAnimationFile,        &gYLieEndAnimationFile,
+    &gLieWaitAnimationFile,        &gLLieWaitAnimationFile,       &gWLieWaitAnimationFile,
+    &gYLieWaitAnimationFile,       &gSleepToLieAnimationFile,     &gLSleepToLieAnimationFile,
+    &gWSleepToLieAnimationFile,    &gYSleepToLieAnimationFile,    &gSleepEndAnimationFile,
+    &gLSleepEndAnimationFile,      &gWSleepEndAnimationFile,      &gYSleepEndAnimationFile,
+    &gSleepWaitAnimationFile,      &gLSleepWaitAnimationFile,     &gWSleepWaitAnimationFile,
+    &gYSleepWaitAnimationFile,     &gSleepStartAnimationFile,     &gLSleepStartAnimationFile,
+    &gWSleepStartAnimationFile,    &gYSleepStartAnimationFile,    &gDamageStartAnimationFile,
+    &gDamageStartAnimationFile,    &gDamageStartAnimationFile,    &gDamageStartAnimationFile,
+    &gDamageWaitAnimationFile,     &gDamageWaitAnimationFile,     &gDamageWaitAnimationFile,
+    &gDamageWaitAnimationFile,     &gReturnDownAnimationFile,     &gReturnDownAnimationFile,
+    &gReturnDownAnimationFile,     &gReturnDownAnimationFile,     &gEShockAnimationFile,
+    &gEShockAnimationFile,         &gEShockAnimationFile,         &gEShockAnimationFile,
+    &gSdownAnimationFile,          &gSdownAnimationFile,          &gSdownAnimationFile,
+    &gSdownAnimationFile,          &gBkdwnAnimationFile,          &gBkdwnAnimationFile,
+    &gBkdwnAnimationFile,          &gBkdwnAnimationFile,          &gShfdnAnimationFile,
+    &gShfdnAnimationFile,          &gShfdnAnimationFile,          &gShfdnAnimationFile,
+    &gJfdwnAnimationFile,          &gJfdwnAnimationFile,          &gJfdwnAnimationFile,
+    &gJfdwnAnimationFile,          &gFirejmpAnimationFile,        &gFirejmpAnimationFile,
+    &gFirejmpAnimationFile,        &gFirejmpAnimationFile,        &gFjpendAnimationFile,
+    &gFjpendAnimationFile,         &gFjpendAnimationFile,         &gFjpendAnimationFile,
+    &gCarryLostAnimationFile,      &gCarryLostAnimationFile,      &gWCarryLostAnimationFile,
+    &gCarryLostAnimationFile,      &gStarGetAnimationFile,        &gStarGetAnimationFile,
+    &gStarGetAnimationFile,        &gStarGetAnimationFile,        &gBroadJumpAnimationFile,
+    &gBroadJumpAnimationFile,      &gBroadJumpAnimationFile,      &gBroadJumpAnimationFile,
+    &gBroadJumpEndAnimationFile,   &gBroadJumpEndAnimationFile,   &gBroadJumpEndAnimationFile,
+    &gBroadJumpEndAnimationFile,   &gHandstandJumpAnimationFile,  &gHandstandJumpAnimationFile,
+    &gHandstandJumpAnimationFile,  &gHandstandJumpAnimationFile,  &gHandstandWaitAnimationFile,
+    &gHandstandWaitAnimationFile,  &gHandstandWaitAnimationFile,  &gHandstandWaitAnimationFile,
+    &gHandstandStartAnimationFile, &gHandstandStartAnimationFile, &gHandstandStartAnimationFile,
+    &gHandstandStartAnimationFile, &gHandstandEndAnimationFile,   &gHandstandEndAnimationFile,
+    &gHandstandEndAnimationFile,   &gHandstandEndAnimationFile,   &gHangJumpUpAnimationFile,
+    &gHangJumpUpAnimationFile,     &gHangJumpUpAnimationFile,     &gHangJumpUpAnimationFile,
+    &gHangWaitAnimationFile,       &gHangWaitAnimationFile,       &gHangWaitAnimationFile,
+    &gHangWaitAnimationFile,       &gHangStartAnimationFile,      &gHangStartAnimationFile,
+    &gHangStartAnimationFile,      &gHangStartAnimationFile,      &gHangUpAnimationFile,
+    &gHangUpAnimationFile,         &gHangUpAnimationFile,         &gHangUpAnimationFile,
+    &gTreeClimbAnimationFile,      &gTreeClimbAnimationFile,      &gTreeClimbAnimationFile,
+    &gTreeClimbAnimationFile,      &gTreePoseAnimationFile,       &gTreePoseAnimationFile,
+    &gTreePoseAnimationFile,       &gTreePoseAnimationFile,       &gTreeWaitAnimationFile,
+    &gTreeWaitAnimationFile,       &gTreeWaitAnimationFile,       &gTreeWaitAnimationFile,
+    &gTreeStartAnimationFile,      &gTreeStartAnimationFile,      &gTreeStartAnimationFile,
+    &gTreeStartAnimationFile,      &gWjmpAnimationFile,           &gWjmpAnimationFile,
+    &gWjmpAnimationFile,           &gWjmpAnimationFile,           &gWsldAnimationFile,
+    &gWsldAnimationFile,           &gWsldAnimationFile,           &gWsldAnimationFile,
+    &gBackJumpAnimationFile,       &gBackJumpAnimationFile,       &gBackJumpAnimationFile,
+    &gBackJumpAnimationFile,       &gBackJumpEndAnimationFile,    &gBackJumpEndAnimationFile,
+    &gBackJumpEndAnimationFile,    &gBackJumpEndAnimationFile,    &gSquatWaitAnimationFile,
+    &gSquatWaitAnimationFile,      &gSquatWaitAnimationFile,      &gSquatWaitAnimationFile,
+    &gSquatStartAnimationFile,     &gSquatStartAnimationFile,     &gSquatStartAnimationFile,
+    &gSquatStartAnimationFile,     &gSquatEndAnimationFile,       &gSquatEndAnimationFile,
+    &gSquatEndAnimationFile,       &gSquatEndAnimationFile,       &gCarryStartAnimationFile,
+    &gCarryStartAnimationFile,     &gWCarryStartAnimationFile,    &gCarryStartAnimationFile,
+    &gCarryThrowAnimationFile,     &gCarryThrowAnimationFile,     &gWCarryThrowAnimationFile,
     &gCarryThrowAnimationFile};
 extern unsigned int data_ov002_0210e158;
 extern TexSeqFile gTxSdownTextureSequenceFile;
@@ -1115,7 +1140,8 @@ extern AnimFile gYHeadEatFailAnimationFile;
 extern AnimFile gYHeadEatSuccessAnimationFile;
 }
 
-struct P2 gYoshiEatResultHeadAnimationFiles = {{&gYHeadEatFailAnimationFile, &gYHeadEatSuccessAnimationFile}};
+struct P2 gYoshiEatResultHeadAnimationFiles = {
+    {&gYHeadEatFailAnimationFile, &gYHeadEatSuccessAnimationFile}};
 extern "C" {
 AnimScriptStep data_ov002_0210a1d4[1] = {{0xb7, 0}};
 }
@@ -1925,8 +1951,8 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     mModels.mBodyModels[m1]->Copy(*mModels.mBodyModels[m2],
                                   (char *)gPlayerAnimationFiles[mCharFileBase + chr]->filePtr, 0);
     m1 = this->GetBodyModelID(chr, 0);
-    mModels.mBodyModels[m1]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[chr + 0xc4]->filePtr, 0,
-                                           0x1000, 0);
+    mModels.mBodyModels[m1]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[chr + 0xc4]->filePtr,
+                                           0, 0x1000, 0);
 }
 
 void daPly_c::TurnOffToonShading(unsigned int j) {
@@ -1993,8 +2019,8 @@ void daPly_c::UpdateCharacterChange() {
             headModel = mModels.mHeadModels[GetHeadModelID((u8)(this->param1), 0)];
             if ((mCapTimer % (flickerPeriod * 2)) == 0) {
                 RestoreTexImageParams(bodyModel, mModels.mBodyTexParams[this->param1]);
-                RestoreTexImageParams(headModel,
-                                    mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
+                RestoreTexImageParams(
+                    headModel, mModels.mHeadTexParams[GetHeadModelID((u8)(this->param1), 0)]);
             } else {
                 ClearTexImageParams(bodyModel);
                 ClearTexImageParams(headModel);
@@ -2052,12 +2078,12 @@ void daPly_c::UpdateCharacterChange() {
             {
                 unsigned int hatId = this->GetBodyModelID(mHatCharacter, 0);
                 RestoreTexImageParams(mModels.mBodyModels[hatId],
-                                    mModels.mBodyTexParams[this->mHatCharacter]);
+                                      mModels.mBodyTexParams[this->mHatCharacter]);
             }
             {
                 unsigned int prevId = this->GetBodyModelID(mPrevCharacter, 0);
                 RestoreTexImageParams(mModels.mBodyModels[prevId],
-                                    mModels.mBodyTexParams[this->mPrevCharacter]);
+                                      mModels.mBodyTexParams[this->mPrevCharacter]);
             }
             {
                 int h1 = GetHeadModelID(mHatCharacter, 0);
@@ -2084,9 +2110,9 @@ void daPly_c::UpdateCharacterChange() {
                 b = mHatCharacter;
             }
             idxA = this->GetBodyModelID(a, 0);
-            mModels.mBodyModels[idxA]->Copy(*mModels.mBodyModels[this->GetBodyModelID(b, 0)],
-                                            (char *)gPlayerAnimationFiles[mCharFileBase + a]->filePtr,
-                                            0);
+            mModels.mBodyModels[idxA]->Copy(
+                *mModels.mBodyModels[this->GetBodyModelID(b, 0)],
+                (char *)gPlayerAnimationFiles[mCharFileBase + a]->filePtr, 0);
         }
         break;
     case 5:
@@ -2323,8 +2349,8 @@ void daPly_c::SetAnim(u32 animId, int flags, fx32 speed, u16 startFrame) {
     texFlags = 0;
     if ((texIdx >> 2) == 1)
         texFlags = 0x40000000;
-    mModels.mTexSeqBody[character].SetFile(*(BTP_File *)gPlayerTextureSequenceFiles[texIdx]->filePtr,
-                                           texFlags, 0x1000, 0);
+    mModels.mTexSeqBody[character].SetFile(
+        *(BTP_File *)gPlayerTextureSequenceFiles[texIdx]->filePtr, texFlags, 0x1000, 0);
 
     mCharFileBase = fileBase;
 }
@@ -2474,11 +2500,13 @@ int daPly_c::LoopEndlessStairs() {
 
 int daPly_c::Heal(int amt) {
 
-  int r = this->IsState(ST_DEAD_HIT);
-  if(r) return r;
-  r = this->IsState(ST_DEAD_PIT);
-  if(r) return r;
-  return GiveHealth(mPlayerNo, amt);
+    int r = this->IsState(ST_DEAD_HIT);
+    if (r)
+        return r;
+    r = this->IsState(ST_DEAD_PIT);
+    if (r)
+        return r;
+    return GiveHealth(mPlayerNo, amt);
 }
 
 int daPly_c::GetHealth() {
@@ -2690,7 +2718,8 @@ int daPly_c::ApplyCurrentFlow() {
                 mPos.z += FX_MUL(k, dir.z);
             }
         } else {
-            if (this->IsState(ST_FALL) || this->IsState(ST_CANNON)) return 1;
+            if (this->IsState(ST_FALL) || this->IsState(ST_CANNON))
+                return 1;
             vel.x = FX_MUL(mHorzSpeed, SIN(mPrevAngle.y));
             vel.x += FX_MUL(dir.x, 0x2800);
             vel.z = FX_MUL(mHorzSpeed, COS(mPrevAngle.y));
@@ -2780,7 +2809,8 @@ int daPly_c::ApplyFloorPathPush(int p1) {
     typedef short s16;
     typedef unsigned int u32;
     typedef int s32;
-    if (this->mIsMetal != 0 || (this->mIsNoControl != 0 && p1 != 0) || this->IsState(ST_SHELL) || this->IsState(ST_DEBUG_FLY))
+    if (this->mIsMetal != 0 || (this->mIsNoControl != 0 && p1 != 0) || this->IsState(ST_SHELL) ||
+        this->IsState(ST_DEBUG_FLY))
         return 0;
 
     if (this->mSurfaceType == 0xb)
@@ -2845,8 +2875,10 @@ int daPly_c::GetFloorClass() {
 void daPly_c::BeginSliding(u32 arg) {
     int buttSlide;
 
-    if (this->IsState(ST_BUTT_SLIDE)) return;
-    if (this->IsState(ST_STOMACH_SLIDE)) return;
+    if (this->IsState(ST_BUTT_SLIDE))
+        return;
+    if (this->IsState(ST_STOMACH_SLIDE))
+        return;
 
     buttSlide = 0;
     if (arg == 3) {
@@ -3172,7 +3204,9 @@ int daPly_c::CheckWaterEntry(int y) {
     if (this->mSpeed.y > 0)
         return 0;
 
-    if (this->mIsBalloon != 0 || (this->IsState(ST_CANNON) && this->mStateStep < 2) || this->mIsUnderwater != 0 || this->IsState(ST_METAL_WATER_GROUND) || this->IsState(ST_METAL_WATER_WATER) || this->IsState(ST_TELEPORT)) {
+    if (this->mIsBalloon != 0 || (this->IsState(ST_CANNON) && this->mStateStep < 2) ||
+        this->mIsUnderwater != 0 || this->IsState(ST_METAL_WATER_GROUND) ||
+        this->IsState(ST_METAL_WATER_WATER) || this->IsState(ST_TELEPORT)) {
         return 0;
     }
 
@@ -3537,7 +3571,8 @@ int daPly_c::TryEnterOnWall(int ang) {
         return 0;
     }
     if (!this->IsState(ST_WALK)) {
-        if (!this->IsState(ST_ON_WALL)) return 0;
+        if (!this->IsState(ST_ON_WALL))
+            return 0;
     }
     if (this->IsWallAhead(0x50, 0x32) == 0)
         return 0;
@@ -3670,9 +3705,8 @@ int daPly_c::TryWallBonk(int arg) {
     if (this->mIsNoControl)
         return 0;
 
-    if (this->IsState(ST_DIVE) || this->IsState(ST_STOMACH_SLIDE) ||
-        this->IsState(ST_BUTT_SLIDE) || this->IsState(ST_LONG_JUMP) ||
-        this->IsBeingShotOutOfCannon() || this->IsState(ST_FLY)) {
+    if (this->IsState(ST_DIVE) || this->IsState(ST_STOMACH_SLIDE) || this->IsState(ST_BUTT_SLIDE) ||
+        this->IsState(ST_LONG_JUMP) || this->IsBeingShotOutOfCannon() || this->IsState(ST_FLY)) {
         if (this->mHorzSpeed <= 0x10000)
             return 0;
 
@@ -3759,8 +3793,9 @@ int daPly_c::SnapToFloor() {
     if (mWaterSurfaceY != (s32)0x80000000)
         return 0;
 
-    if (this->IsState(ST_WALK) || this->IsState(ST_TURN_AROUND) || this->IsState(ST_SHELL) || (this->IsState(ST_HOLD_LIGHT) && (this->IsAnim(0x33) | this->IsAnim(0x87)) == 0) || this->IsState(ST_CROUCH) || this->IsState(ST_CRAWL) || this->IsState(ST_BURN_FIRE))
-    {
+    if (this->IsState(ST_WALK) || this->IsState(ST_TURN_AROUND) || this->IsState(ST_SHELL) ||
+        (this->IsState(ST_HOLD_LIGHT) && (this->IsAnim(0x33) | this->IsAnim(0x87)) == 0) ||
+        this->IsState(ST_CROUCH) || this->IsState(ST_CRAWL) || this->IsState(ST_BURN_FIRE)) {
         if (mFloorClass == 1 && mFloorNormal.y < 0xfff) {
             p644 = mGroundY;
             p60 = this->mPos.y;
@@ -4946,9 +4981,8 @@ int daPly_c::ShowMessage2(fBase_c &actor_, unsigned int msg, const Vector3 *pos,
             return 0;
     } else {
         r7 = 0;
-        if (IsState(ST_WALK) || IsState(ST_HOLD_LIGHT) ||
-            IsState(ST_ON_WALL) || IsState(daPly_c::ST_WAIT) ||
-            IsState(ST_LAND) || IsState(ST_CROUCH) ||
+        if (IsState(ST_WALK) || IsState(ST_HOLD_LIGHT) || IsState(ST_ON_WALL) ||
+            IsState(daPly_c::ST_WAIT) || IsState(ST_LAND) || IsState(ST_CROUCH) ||
             IsState(ST_CRAWL)) {
             r7 = 1;
         }
@@ -5051,16 +5085,15 @@ int daPly_c::StartTalk(fBase_c &actor_, bool b_) {
         return 0;
     }
 
-    if (!(IsState(ST_WALK) || IsState(daPly_c::ST_WAIT) ||
-          IsState(ST_CROUCH) || IsState(ST_CRAWL) ||
-          IsState(ST_HOLD_LIGHT) || IsState(ST_LAND) ||
+    if (!(IsState(ST_WALK) || IsState(daPly_c::ST_WAIT) || IsState(ST_CROUCH) ||
+          IsState(ST_CRAWL) || IsState(ST_HOLD_LIGHT) || IsState(ST_LAND) ||
           IsState(ST_GROUND_POUND) || IsState(ST_ON_WALL)))
         return 0;
 
     if (b_ == 0) {
         if (((data_0209f498[gActivePlayerSlot].pressed) & 3) &&
-            ((IsState(ST_WALK) && mHorzSpeed < 0x8000) ||
-             IsState(ST_ON_WALL) || IsState(daPly_c::ST_WAIT))) {
+            ((IsState(ST_WALK) && mHorzSpeed < 0x8000) || IsState(ST_ON_WALL) ||
+             IsState(daPly_c::ST_WAIT))) {
             mStateStep = 0;
             ChangeState(ST_TALK);
             mTalkActor = actor;
@@ -5597,7 +5630,9 @@ int daPly_c::TryEnterSquishState() {
 
     if ((mClsnFlags & 5) == 0)
         return 0;
-    if (this->IsState(ST_SQUISH) || this->IsState(ST_CLIMB) || this->IsState(ST_HEADSTAND) || this->IsState(ST_TORNADO_SPIN) || this->IsState(ST_LEDGE_HANG) || this->IsState(ST_CEILING_GRATE) || mIsUnderwater != 0)
+    if (this->IsState(ST_SQUISH) || this->IsState(ST_CLIMB) || this->IsState(ST_HEADSTAND) ||
+        this->IsState(ST_TORNADO_SPIN) || this->IsState(ST_LEDGE_HANG) ||
+        this->IsState(ST_CEILING_GRATE) || mIsUnderwater != 0)
         return 0;
     if ((mClsnFlags & 5) == 5) {
         if (mIsBalloon != 0 || mIsMega != 0) {
@@ -5860,7 +5895,8 @@ int daPly_c::Unk_020c6a10(unsigned int arg_) {
     int flag;
 
     if (!(mClsnFlags & 1)) return 0;
-    if (this->IsState(ST_SQUISH)) return 0;
+    if (this->IsState(ST_SQUISH))
+        return 0;
     if (!IsVulnerable())
         return 0;
 
@@ -7626,7 +7662,8 @@ int daPly_c::SetNoControlState(unsigned char a_, int b, unsigned char c_) {
 
     u8 flag;
 
-    if (this->IsState(ST_DEAD_HIT) || this->IsState(ST_DEAD_PIT)) return 0;
+    if (this->IsState(ST_DEAD_HIT) || this->IsState(ST_DEAD_PIT))
+        return 0;
 
     flag = 0;
     if (a <= 3) {
@@ -7671,8 +7708,7 @@ int daPly_c::JumpIntoBooCage(Vector3 &v_) {
 }
 
 int daPly_c::TryTalkToDoor(unsigned char a) {
-    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) ||
-        this->IsState(ST_ON_WALL)) {
+    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) || this->IsState(ST_ON_WALL)) {
         mStateArg = a;
         this->SetNoControlState(0xe, -1, 0);
         return 1;
@@ -7685,8 +7721,7 @@ int daPly_c::IsOpeningDoorWithStar() {
 }
 
 int daPly_c::TryTalkToKeyDoor() {
-    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) ||
-        this->IsState(ST_ON_WALL)) {
+    if (this->IsState(ST_WALK) || this->IsState(ST_WAIT) || this->IsState(ST_ON_WALL)) {
         this->SetNoControlState(0xb, -1, 0);
         return 1;
     }
@@ -7850,8 +7885,7 @@ void daPly_c::UpdateCameraMode() {
         case 2:
             if (mIsMega == 0) {
                 if (!IsVsMode()) {
-                    if (IsState(ST_WALK) || IsState(ST_ON_WALL) ||
-                        IsState(daPly_c::ST_WAIT)) {
+                    if (IsState(ST_WALK) || IsState(ST_ON_WALL) || IsState(daPly_c::ST_WAIT)) {
                         mStateFlags |= 4;
                         break;
                     }
@@ -8032,9 +8066,9 @@ void daPly_c::ClearClimbCollider() {
  * coined. */
 
 int daPly_c::StartClimb(dCc_c *clsn) {
-    if (IsState(ST_WALK) != 0 || mClimbCooldown != 0 || IsRidingShell(this) ||
-        mClimbClsn != 0 || IsHoldingObject(this) || mIsTakingDamage != 0 || mIsNoControl != 0 ||
-        mIsUnderwater != 0 || mIsMega != 0)
+    if (IsState(ST_WALK) != 0 || mClimbCooldown != 0 || IsRidingShell(this) || mClimbClsn != 0 ||
+        IsHoldingObject(this) || mIsTakingDamage != 0 || mIsNoControl != 0 || mIsUnderwater != 0 ||
+        mIsMega != 0)
         return 0;
 
     if (IsInAir() != 0 || IsBeingShotOutOfCannon() != 0 || IsState(ST_DIVE) != 0 ||
@@ -11483,8 +11517,8 @@ int daPly_c::St_Wait_Main() {
                 if (!IsVsMode() && ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 ||
                                     IsCastleFallCutsceneRunning()))
                     break;
-                if (CheckWakeUp() == 1 || mSleepBubbleScale.x >= 0x3000 ||
-                    mIsInShallowWater != 0 || (unsigned short)(mStateFlags & 4)) {
+                if (CheckWakeUp() == 1 || mSleepBubbleScale.x >= 0x3000 || mIsInShallowWater != 0 ||
+                    (unsigned short)(mStateFlags & 4)) {
                     (this)->func_ov002_020d2e74();
                     mSleepStage = 0;
                     this->SetAnim(8, 0x40000000, 0x1000, 0);
@@ -12531,8 +12565,8 @@ int daPly_c::St_BurnLava_Init() {
 
 int daPly_c::TryEnterBurnLavaState() {
 
-    if (this->IsState(ST_SHELL) || this->IsState(ST_CRAZED_CRATE) ||
-        this->mIsMetal != 0 || this->mIsNoControl != 0)
+    if (this->IsState(ST_SHELL) || this->IsState(ST_CRAZED_CRATE) || this->mIsMetal != 0 ||
+        this->mIsNoControl != 0)
         return 0;
     this->ChangeState(ST_BURN_LAVA);
     return 1;
@@ -14068,8 +14102,7 @@ int daPly_c::func_ov002_020d853c(dActor_c *o) {
 
 int daPly_c::TryBeGrabbed(daPly_c *arg, int flags) {
     if ((flags & 0x1000) && arg->param1 == 2 &&
-        (this->IsState(ST_DIZZY_STARS) ||
-         (this->IsState(ST_HURT) && this->mStateTimer != 0)) &&
+        (this->IsState(ST_DIZZY_STARS) || (this->IsState(ST_HURT) && this->mStateTimer != 0)) &&
         arg->TryGrab(*this)) {
         (this)->GrabbedBy(arg);
         return 1;
@@ -15157,10 +15190,8 @@ int daPly_c::DropActor() {
 
             mHeldObj = 0;
 
-            if (this->IsState(ST_HOLD_LIGHT) ||
-                this->IsState(ST_HOLD_HEAVY) ||
-                this->IsState(ST_SWING_PLAYER))
-            {
+            if (this->IsState(ST_HOLD_LIGHT) || this->IsState(ST_HOLD_HEAVY) ||
+                this->IsState(ST_SWING_PLAYER)) {
                 this->ChangeState(ST_WALK);
             }
         } else {
@@ -17165,8 +17196,8 @@ int daPly_c::CheckVerticalWind() {
         SpawnCurrentFlowParticle(v);
     }
     mSurfaceSoundHandle = Sound::PlayLong(mSurfaceSoundHandle, 3, 0x90, mCamSpacePos, 0);
-    if (IsState(ST_WIND_CARRY) || IsState(ST_CANNON) || IsState(daPly_c::ST_OWL) ||
-        mIsMetal || mIsMega || mIsNoControl || mIsAirborne == 0)
+    if (IsState(ST_WIND_CARRY) || IsState(ST_CANNON) || IsState(daPly_c::ST_OWL) || mIsMetal ||
+        mIsMega || mIsNoControl || mIsAirborne == 0)
         return 0;
     if (IsFlying() != 0 || mIsBalloon != 0) {
         if (t < 0x898000)
@@ -17816,8 +17847,8 @@ int daPly_c::St_Land_Main() {
     if ((u16)(stateFlags & 0x40) == 0) {
         if ((data_0209f498[gActivePlayerSlot].pressed & 2) || (u16)(stateFlags & 0x100) != 0) {
             mStateFlags &= ~0x100;
-            if (WasState(&ST_LONG_JUMP) != 0 &&
-                (data_0209f498[gActivePlayerSlot].held & 0x400) && mHorzSpeed >= 0) {
+            if (WasState(&ST_LONG_JUMP) != 0 && (data_0209f498[gActivePlayerSlot].held & 0x400) &&
+                mHorzSpeed >= 0) {
                 this->ChangeState(ST_LONG_JUMP);
                 return 1;
             }
@@ -17948,7 +17979,7 @@ int daPly_c::GetLandingAnim() {
 int daPly_c::St_SmallLaunchUp_Main() {
 
   if(mIsAirborne==0){
-    this->ChangeState(ST_LAND);
+      this->ChangeState(ST_LAND);
   }
   AdvanceAnims();
   return 1;
@@ -18773,9 +18804,8 @@ int daPly_c::CheckAirCancels() {
             if (BeginAttack())
                 return 1;
         } else {
-            if (IsState(ST_FALL) || IsState(ST_HEADSTAND_JUMP) ||
-                IsState(ST_SLIDE_KICK_RECOVER) || IsState(ST_BACK_FLIP) ||
-                IsState(ST_LONG_JUMP) || IsState(ST_WATER_JUMP))
+            if (IsState(ST_FALL) || IsState(ST_HEADSTAND_JUMP) || IsState(ST_SLIDE_KICK_RECOVER) ||
+                IsState(ST_BACK_FLIP) || IsState(ST_LONG_JUMP) || IsState(ST_WATER_JUMP))
                 return 0;
 
             if (IsState(ST_SIDE_FLIP)) {
@@ -19069,14 +19099,9 @@ int daPly_c::ChangeState(daPly_c::State &state) {
         if (!ok) return 0;
     }
 
-    if (mState == &ST_NO_CONTROL
-        && (unsigned short)(mStateFlags & 0x400) == 0
-        && mIsNoControl != 0
-        && newState != &ST_WALK
-        && newState != &ST_SWIM
-        && newState != &ST_METAL_WATER_GROUND
-        && newState != &ST_NO_CONTROL)
-    {
+    if (mState == &ST_NO_CONTROL && (unsigned short)(mStateFlags & 0x400) == 0 &&
+        mIsNoControl != 0 && newState != &ST_WALK && newState != &ST_SWIM &&
+        newState != &ST_METAL_WATER_GROUND && newState != &ST_NO_CONTROL) {
         return 0;
     }
 
@@ -19857,13 +19882,9 @@ int daPly_c::Behavior() {
     mMeshClsn.SetHeight(size);
     mdCcAcPos_c.radius = scale * 0x28;
     mul = 0x96;
-    if (IsState(ST_CROUCH)
-        || IsState(ST_CRAWL)
-        || IsState(ST_BUTT_SLIDE)
-        || IsState(ST_STOMACH_SLIDE)
-        || IsState(ST_DIVE)
-        || IsState(ST_SWEEP_KICK)
-        || IsState(ST_SLIDE_KICK)) {
+    if (IsState(ST_CROUCH) || IsState(ST_CRAWL) || IsState(ST_BUTT_SLIDE) ||
+        IsState(ST_STOMACH_SLIDE) || IsState(ST_DIVE) || IsState(ST_SWEEP_KICK) ||
+        IsState(ST_SLIDE_KICK)) {
         mul = 0x5a;
     }
     mdCcAcPos_c.height = mul * scale;
@@ -20324,9 +20345,10 @@ void daPly_c::InitModels() {
     i = 0;
     do {
         mModels.mBodyModels[i] = new dExtAnm2Model_c;
-        mModels.mBodyModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerBodyModelFiles[i]), 1, 1);
-        mModels.mBodyModels[i]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[i + 0xC4]->filePtr, 0,
-                                              0x1000, 0);
+        mModels.mBodyModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerBodyModelFiles[i]), 1,
+                                        1);
+        mModels.mBodyModels[i]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[i + 0xC4]->filePtr,
+                                              0, 0x1000, 0);
         mModels.mBodyTexParams[i] = SaveTexImageParams(mModels.mBodyModels[i]);
         i++;
     } while (i < 4);
@@ -20337,14 +20359,14 @@ void daPly_c::InitModels() {
     do {
         if (i == 3) {
             mModels.mHeadModels[i] = new dExtAnmModel_c;
-            mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerHeadCapModelFiles[i]), 1,
-                                            1);
+            mModels.mHeadModels[i]->SetFile(
+                dExtSimpleModel_c::LoadFile(*gPlayerHeadCapModelFiles[i]), 1, 1);
             ((dExtAnmModel_c *)mModels.mHeadModels[i])
                 ->SetAnim((BCA_File *)gYHeadEatAnimationFile.filePtr, 0, 0x1000, 0);
         } else {
             mModels.mHeadModels[i] = new dExtSimpleModel_c;
-            mModels.mHeadModels[i]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerHeadCapModelFiles[i]), 1,
-                                            1);
+            mModels.mHeadModels[i]->SetFile(
+                dExtSimpleModel_c::LoadFile(*gPlayerHeadCapModelFiles[i]), 1, 1);
         }
         mModels.mHeadTexParams[i] = SaveTexImageParams(mModels.mHeadModels[i]);
         i++;
@@ -20356,8 +20378,8 @@ void daPly_c::InitModels() {
         {
             s32 idx = j + 4;
             mModels.mHeadModels[idx] = (dExtSimpleModel_c *)p;
-            mModels.mHeadModels[idx]->SetFile(dExtSimpleModel_c::LoadFile(*gPlayerHeadNocapModelFiles[j]),
-                                              1, 1);
+            mModels.mHeadModels[idx]->SetFile(
+                dExtSimpleModel_c::LoadFile(*gPlayerHeadNocapModelFiles[j]), 1, 1);
             mModels.mHeadTexParams[idx] = SaveTexImageParams(mModels.mHeadModels[idx]);
         }
         j++;
@@ -20370,10 +20392,10 @@ void daPly_c::InitModels() {
         if (gCurrentSublevel != 2 && gCurrentSublevel != 5 && gCurrentSublevel != 4) {
             mLoadedResourceFlags |= 0x20;
             mModels.mBodyModels[4] = new dExtAnm2Model_c;
-            mModels.mBodyModels[4]->SetFile(dExtSimpleModel_c::LoadFile(gWarioMetalModelModelFile), 1,
-                                            -1);
-            mModels.mBodyModels[4]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[0xC6]->filePtr, 0,
-                                                  0x1000, 0);
+            mModels.mBodyModels[4]->SetFile(dExtSimpleModel_c::LoadFile(gWarioMetalModelModelFile),
+                                            1, -1);
+            mModels.mBodyModels[4]->Func_020162C4((BCA_File *)gPlayerAnimationFiles[0xC6]->filePtr,
+                                                  0, 0x1000, 0);
             mModels.mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gBMarioAllModelFile), 1, 1);
             mModels.mAnmModel1.SetAnim((BCA_File *)gBMarioStartAnimationFile.filePtr, 0, 0x1000, 0);
             mModels.mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(gWingModelModelFile), 1, 1);
@@ -20417,10 +20439,12 @@ void daPly_c::InitModels() {
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelModelFile.filePtr,
                              *(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr);
-    mModels.mTexSeqPlayer[0].SetFile(*(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mModels.mTexSeqPlayer[0].SetFile(*(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr, 0,
+                                     0x1000, 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiHeadCapModelFile.filePtr,
                              *(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr);
-    mModels.mTexSeqPlayer[1].SetFile(*(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    mModels.mTexSeqPlayer[1].SetFile(*(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr, 0,
+                                     0x1000, 0);
 }
 
 void daPly_c::LoadCharacterGroup() {

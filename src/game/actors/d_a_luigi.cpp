@@ -112,10 +112,12 @@ int daLuigi_c::InitResources() {
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiModelModelFile.filePtr,
                              *(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr);
-    mTextureSequences[0].SetFile(*(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr, 0, kFxOne, 0);
+    mTextureSequences[0].SetFile(*(BTP_File *)gLTxBodytransTextureSequenceFile.filePtr, 0, kFxOne,
+                                 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gLuigiHeadCapModelFile.filePtr,
                              *(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr);
-    mTextureSequences[1].SetFile(*(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr, 0, kFxOne, 0);
+    mTextureSequences[1].SetFile(*(BTP_File *)gLTxHeadtransTextureSequenceFile.filePtr, 0, kFxOne,
+                                 0);
 
     mShadowModel.InitCylinder();
 
