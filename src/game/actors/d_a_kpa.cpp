@@ -414,7 +414,8 @@ int daKpa_c::InitResources()
     dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                              *(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr);
 
-    this->mTextureSequence.SetFile(*(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr, 0, 0x1000, 0);
+    this->mTextureSequence.SetFile(*(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr, 0, 0x1000,
+                                   0);
 
     this->mTextureSequence.SetFlags(0x40000000);
 
@@ -2885,39 +2886,45 @@ void daKpa_c::InitAnimation(int idx, int animFlags) {
     case 1:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)sKoopaDamage2StTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDamage2StTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDamage2StTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case 2:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)sKoopaDamage2EdTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDamage2EdTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDamage2EdTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case 3:
     case 5:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)sKoopaDeadTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDeadTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDeadTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     case 14:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)sKoopaThrowTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaThrowTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaThrowTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     case 10:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)sKoopaHoldTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaHoldTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaHoldTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case 0:
     default:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr, 0, 0x1000, 0);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     }
@@ -3063,8 +3070,9 @@ extern const unsigned char data_ov060_02119264[] = {1, 1, 3, 0};
 extern const unsigned char data_ov060_02119268[] = {1, 0, 0, 1, 0, 0, 0, 1, 1, 1,
                                                     1, 1, 0, 0, 1, 1, 1, 0, 1, 1};
 extern SharedFilePtr *const sKoopaTextureSequenceFiles[] = {
-    &sKoopaDamage2StTextureSequenceFile, &sKoopaDamage2EdTextureSequenceFile, &sKoopaDeadTextureSequenceFile,
-    &sKoopaThrowTextureSequenceFile, &sKoopaWaitTextureSequenceFile, &sKoopaHoldTextureSequenceFile};
+    &sKoopaDamage2StTextureSequenceFile, &sKoopaDamage2EdTextureSequenceFile,
+    &sKoopaDeadTextureSequenceFile,      &sKoopaThrowTextureSequenceFile,
+    &sKoopaWaitTextureSequenceFile,      &sKoopaHoldTextureSequenceFile};
 /* Arena-tilt rows: sign, scale and end frame; the final row's zero end frame
  * terminates the walk. */
 extern const short sBowsertiltPlatformData[][3] = {
@@ -3072,13 +3080,16 @@ extern const short sBowsertiltPlatformData[][3] = {
     {-1, -40, 174}, {1, -80, 179}, {-1, 80, 184},  {1, 160, 186}, {-1, -160, 186}, {1, 0, 0},
 };
 extern SharedFilePtr *const sKoopaAnimationFiles[] = {
-    &sKoopaDamageAnimationFile, &sKoopaDamage2StAnimationFile, &sKoopaDamage2EdAnimationFile, &sKoopaDeadAnimationFile,
-    &sKoopaDeadEdAnimationFile, &sKoopaDeadStAnimationFile, &sKoopaFireAnimationFile, &sKoopaFireEdAnimationFile,
-    &sKoopaFireStAnimationFile, &sKoopaHoldAnimationFile, &sKoopaHoldStAnimationFile, &sKoopaJump1AnimationFile,
-    &sKoopaJump2AnimationFile, &sKoopaStandUpAnimationFile, &sKoopaThrowAnimationFile, &sKoopaVexingAnimationFile,
-    &sKoopaWait1AnimationFile, &sKoopaWalkAnimationFile, &sKoopaWalkEdAnimationFile, &sKoopaWalkStAnimationFile,
-    &sKoopaFire2AnimationFile, &sKoopaFire3AnimationFile, &sKoopaFire3StAnimationFile, &sKoopaFire3EdAnimationFile,
-    &sKoopaDushStAnimationFile, &sKoopaDushAnimationFile, &sKoopaDushEdAnimationFile, &sKoopaStretchAnimationFile};
+    &sKoopaDamageAnimationFile, &sKoopaDamage2StAnimationFile, &sKoopaDamage2EdAnimationFile,
+    &sKoopaDeadAnimationFile,   &sKoopaDeadEdAnimationFile,    &sKoopaDeadStAnimationFile,
+    &sKoopaFireAnimationFile,   &sKoopaFireEdAnimationFile,    &sKoopaFireStAnimationFile,
+    &sKoopaHoldAnimationFile,   &sKoopaHoldStAnimationFile,    &sKoopaJump1AnimationFile,
+    &sKoopaJump2AnimationFile,  &sKoopaStandUpAnimationFile,   &sKoopaThrowAnimationFile,
+    &sKoopaVexingAnimationFile, &sKoopaWait1AnimationFile,     &sKoopaWalkAnimationFile,
+    &sKoopaWalkEdAnimationFile, &sKoopaWalkStAnimationFile,    &sKoopaFire2AnimationFile,
+    &sKoopaFire3AnimationFile,  &sKoopaFire3StAnimationFile,   &sKoopaFire3EdAnimationFile,
+    &sKoopaDushStAnimationFile, &sKoopaDushAnimationFile,      &sKoopaDushEdAnimationFile,
+    &sKoopaStretchAnimationFile};
 s16 data_ov060_0211a4e0[] = {0x00cc, 0x00ce, 0x00d0, 0};
 }
 

@@ -25,8 +25,8 @@ enum d_a_obj_mc_metalnet_AssetId { ASSET_MC_METALNET_BMD = 0x0691, ASSET_MC_META
 /* The net's collision properties. */
 extern CLPS_Block data_ov009_02112bf8;
 
-extern ModelFile gMcMetalnetModelFile; /* the net's BMD        */
-extern ClsnFile gMcMetalnetCollisionFile;  /* its collision KCL    */
+extern ModelFile gMcMetalnetModelFile;    /* the net's BMD        */
+extern ClsnFile gMcMetalnetCollisionFile; /* its collision KCL    */
 
 /* The global mode byte. Unnamed in config; compared against 1 in fifty-odd
    places across the tree, always to mean "not the ordinary single-player run". */

@@ -55,8 +55,8 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
-extern ClsnFile gBkLift01CollisionFile;  /* collision KCL */
-extern ModelFile gBkLift01ModelFile; /* step BMD */
+extern ClsnFile gBkLift01CollisionFile; /* collision KCL */
+extern ModelFile gBkLift01ModelFile;    /* step BMD */
 extern struct CLPS_Block data_ov015_02113594;
 
 extern s8 gCurrentSublevel;

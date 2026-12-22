@@ -38,9 +38,9 @@ enum daBasabasa_c_AssetId {
 void func_02012694(unsigned int id, const Vector3 *pos);
 
 extern AnimFile gBasabasaFlyAnimationFile;  /* flying animation */
-extern ModelFile gBasabasaModelFile; /* flying model */
-extern AnimFile gBasabasaWaitAnimationFile;  /* hanging animation */
-extern ModelFile gBasabasaWaitModelFile; /* hanging model */
+extern ModelFile gBasabasaModelFile;        /* flying model */
+extern AnimFile gBasabasaWaitAnimationFile; /* hanging animation */
+extern ModelFile gBasabasaWaitModelFile;    /* hanging model */
 
 /* The four states, by the address of their .bss record. */
 extern daBasabasa_c::State sBasabasaChaseState; /* chase */

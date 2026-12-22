@@ -35,8 +35,8 @@ enum d_a_obj_km1_ukishima_AssetId {
 struct KCL_File;
 struct CLPS_Block;
 
-extern ClsnFile gKm1UkishimaCollisionFile;  /* the KCL  */
-extern ModelFile gKm1UkishimaModelFile; /* the BMD  */
+extern ClsnFile gKm1UkishimaCollisionFile; /* the KCL  */
+extern ModelFile gKm1UkishimaModelFile;    /* the BMD  */
 
 /* The island's floor and wall pair. */
 extern CLPS_Block data_ov043_02111c00;

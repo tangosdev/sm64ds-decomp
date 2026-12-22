@@ -497,8 +497,8 @@ void daDossy_c::UpdateHeadDown() {
                     ((daPly_c *)mClsnPlayer)->SetNoControlState(5, -1, 0) != 0) {
                     mState++;
                     mStateState = 0;
-                    mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000, 0x1000,
-                                      0);
+                    mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000,
+                                      0x1000, 0);
                     mRider = mClsnPlayer;
                 }
             }
