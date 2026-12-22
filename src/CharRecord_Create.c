@@ -3,7 +3,7 @@
 
 /* Allocates a character record (the menu's alloc hook) and fills it. */
 Ov007CharRecord *CharRecord_Create(const void *tiles, int width, int height, int is8bpp) {
-    Ov007CharRecord *rec = func_ov007_020c3df4(0, sizeof(Ov007CharRecord));
+    Ov007CharRecord *rec = MenuMem_Alloc(0, sizeof(Ov007CharRecord));
     rec->tiles = tiles;
     rec->width = width;
     rec->height = height;

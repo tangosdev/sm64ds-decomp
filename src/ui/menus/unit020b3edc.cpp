@@ -10,13 +10,13 @@
  * What the code does. The module keeps 0x2e file slots,
  * data_ov007_02103370, and the pair of callbacks that load and release a
  * file, data_ov007_02103368 and data_ov007_0210336c. MenuFile_Init
- * empties the slots and installs the callbacks; func_ov007_020b3f20 returns
+ * empties the slots and installs the callbacks; MenuFile_Get returns
  * slot idx, loading it on first use through the load callback with the
  * file id from data_ov007_020d7584[idx]. On a load it prepares the file:
  * slots 0x26..0x2a and 0x2c are LZ16-compressed and are decompressed into
  * a new buffer (the compressed file is released), and the model,
  * animation and texture-pattern slots have their file offsets resolved.
- * func_ov007_020b3edc releases one slot and MenuFile_ReleaseAll releases
+ * MenuFile_Release releases one slot and MenuFile_ReleaseAll releases
  * them all and clears the callbacks.
  *
  * Edges: the bss words 0x02103368..0x02103428 are referenced by these
@@ -48,7 +48,7 @@ extern const u16 data_ov007_020d7584[];
 
 extern "C" void DecompressLZ16(void *src, void *dst);
 
-extern "C" void func_ov007_020b3edc(int idx);
+extern "C" void MenuFile_Release(int idx);
 
 void MenuFile_Init(int load, int release) {
     int i;
@@ -62,12 +62,12 @@ void MenuFile_Init(int load, int release) {
 void MenuFile_ReleaseAll(void) {
     int i;
     for (i = 0; i < 46; i++)
-        func_ov007_020b3edc(i);
+        MenuFile_Release(i);
     data_ov007_02103368 = 0;
     data_ov007_0210336c = 0;
 }
 
-extern "C" void *func_ov007_020b3f20(int idx) {
+extern "C" void *MenuFile_Get(int idx) {
     if (idx == 0) {
         return 0;
     }
@@ -84,7 +84,7 @@ extern "C" void *func_ov007_020b3f20(int idx) {
         case 0x2c: {
             /* LZ16 header: the decompressed size in the top 24 bits */
             u32 hv = (*((u32 *)obj)) >> 8;
-            void *dst = func_ov007_020c3df4(0, hv);
+            void *dst = MenuMem_Alloc(0, hv);
             DecompressLZ16(obj, dst);
             data_ov007_0210336c(obj);
             DC_StoreRange(dst, hv);
@@ -134,7 +134,7 @@ extern "C" void *func_ov007_020b3f20(int idx) {
     return data_ov007_02103370[idx];
 }
 
-void func_ov007_020b3edc(int idx) {
+void MenuFile_Release(int idx) {
     void *file = data_ov007_02103370[idx];
     if (file == 0)
         return;

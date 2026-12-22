@@ -8,8 +8,8 @@
   "boundary_evidence": [
     "contiguous run 0x020bd9e4..0x020be0dc, 11 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020b72a0..0x020cc028 (397 functions), which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     "data window: the bss words 0x02104ba4..0x02104bc0 are referenced by functions 0x020bd9e4..0x020be098 and by nothing else in the overlay; the .data it reads (the sound-id table 0x02103134 and the heap-name strings \"sound\" 0x02103218 and \"sound request\" 0x02103220) is referenced by nothing else.",
-    "module shape: init MenuSound_Create is a direct callee of the menu's init dispatcher func_ov007_020b7138 and teardown MenuSound_Destroy of the teardown dispatcher func_ov007_020b6f4c, as for the other menu modules.",
-    "start edge: MenuGfx_ResetVram is a leaf helper of func_ov007_020b7138 with no data references. End edge: ParticleSprites_Update references bss 0x02104bc0, the next block, whose users run to ParticleSprites_InitAffine."
+    "module shape: init MenuSound_Create is a direct callee of the menu's init dispatcher Ov007MenuHooks::CreateMenu and teardown MenuSound_Destroy of the teardown dispatcher Menu_Destroy, as for the other menu modules.",
+    "start edge: MenuGfx_ResetVram is a leaf helper of Ov007MenuHooks::CreateMenu with no data references. End edge: ParticleSprites_Update references bss 0x02104bc0, the next block, whose users run to ParticleSprites_InitAffine."
   ],
   "sections": [
     {

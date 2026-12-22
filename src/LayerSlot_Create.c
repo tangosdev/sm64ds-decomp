@@ -14,7 +14,7 @@ extern void BgScreen_Fill(void *screen, int rows, unsigned short tile);
  * BG list: 6/7 take prebuilt screen pairs, 1 keeps the loaded screen as its
  * source behind a fresh buffer, 5 starts from a blank (tile 0x300) screen. */
 Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer) {
-    Ov007LayerSlot *slot = func_ov007_020c3df4(0, sizeof(Ov007LayerSlot));
+    Ov007LayerSlot *slot = MenuMem_Alloc(0, sizeof(Ov007LayerSlot));
     Ov007Display *display = gMenuWork->display;
     slot->kind = type;
     slot->layer = layer;
@@ -32,7 +32,7 @@ Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer) {
         break;
     case 1:
         layer->source = layer->screen;
-        layer->screen = func_ov007_020c3df4(0, 0x800);
+        layer->screen = MenuMem_Alloc(0, 0x800);
         BgList_Append(display->bgListMain, layer);
         break;
     case 2:
@@ -43,7 +43,7 @@ Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer) {
         BgList_Append(display->bgListSub, layer);
         break;
     case 5:
-        layer->screen = func_ov007_020c3df4(0, 0x800);
+        layer->screen = MenuMem_Alloc(0, 0x800);
         BgScreen_Fill(layer->screen, 24, 0x300);
         BgList_Append(display->bgListSub, layer);
         break;

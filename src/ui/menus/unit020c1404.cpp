@@ -35,9 +35,8 @@
  * the reverse of source order, so the highest-address function is written
  * first here and the functions come out in ROM order.
  *
- * The Texture_ names are coined from the
- * bodies, after the in-tree Ov007Texture (include/Ov007Texture.h); the
- * other three keep their address names for now.
+ * The Texture_ names are coined from the bodies, after the in-tree
+ * Ov007Texture (include/Ov007Texture.h).
  */
 #include "types.h"
 #include "nitro/gx/gx_vramcnt.h"
@@ -179,7 +178,7 @@ void Texture_GetSizes(int fmt, int width, int height, int colorCount, u32 *texSi
  * colours at plttSrc. */
 Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int plttSrc,
                              unsigned short plttColorCount) {
-    Ov007Texture *tex = (Ov007Texture *)func_ov007_020c3df4(0, sizeof(Ov007Texture));
+    Ov007Texture *tex = (Ov007Texture *)MenuMem_Alloc(0, sizeof(Ov007Texture));
     int width = 8 << sizeS;
     int height = 8 << sizeT;
     tex->Init();
@@ -202,7 +201,7 @@ Ov007Texture *Texture_Create(int fmt, int texSrc, int sizeS, int sizeT, int pltt
  * positional. */
 #pragma long_calls on
 void Ov007Texture::Destroy() {
-    func_ov007_020c3d1c(this);
+    MenuMem_Free(this);
 }
 #pragma long_calls off
 

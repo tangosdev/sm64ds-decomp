@@ -6,7 +6,7 @@ extern "C" {
 
 /* Frees a cell animation's two tables. */
 void CellAnim_FreeTables(Ov007CellAnim *anim) {
-    func_ov007_020c3d1c(anim->frames);
-    func_ov007_020c3d1c(anim->durations);
+    MenuMem_Free(anim->frames);
+    MenuMem_Free(anim->durations);
 }
 }

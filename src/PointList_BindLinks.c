@@ -3,7 +3,7 @@
 extern void Link_Bind(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 
 /* Binds each link i to points i and i + 1 (the last wraps to point 0 when
- * the list is closed), for the four spring modes func_ov007_020c7560 runs. */
+ * the list is closed), for the four spring modes PointList_ApplySprings runs. */
 void PointList_BindLinks(Ov007PointList *list) {
     int count = list->count;
     int n;

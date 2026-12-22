@@ -254,7 +254,7 @@
       "address": "0x02103290",
       "size": "0x18",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: the six menu hooks dScDSMT_c::InitResources hands func_ov007_020b7138 in Ov007MenuHooks order."
+      "evidence": "Complete native object: the six menu hooks dScDSMT_c::InitResources hands Ov007MenuHooks::CreateMenu in Ov007MenuHooks order."
     }
   ],
   "bss": [],
@@ -1084,7 +1084,7 @@
       "address": "0x020ccc20",
       "size": "0x24",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: the 3x3 selection-to-target item id table func_ov007_020af84c indexes."
+      "evidence": "Complete native object: the 3x3 selection-to-target item id table FileSelect_UpdateCopy indexes."
     },
     {
       "symbol": "data_ov007_020ccc44",

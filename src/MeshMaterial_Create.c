@@ -5,7 +5,7 @@
 /* Allocates a material, copied from src when given, else the defaults:
  * opaque, white diffuse, no texture. */
 Ov007MeshMaterial *MeshMaterial_Create(const Ov007MeshMaterial *src) {
-    Ov007MeshMaterial *mat = func_ov007_020c3df4(0, sizeof(Ov007MeshMaterial));
+    Ov007MeshMaterial *mat = MenuMem_Alloc(0, sizeof(Ov007MeshMaterial));
     if (src != 0) {
         *mat = *src;
     } else {

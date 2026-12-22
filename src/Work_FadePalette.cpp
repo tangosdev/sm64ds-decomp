@@ -10,7 +10,7 @@
 extern u16 data_ov007_02102f28[8][32];
 
 extern "C" {
-extern void func_ov007_020c92d0(Ov007MenuState *state);
+extern void MenuState_Update(Ov007MenuState *state);
 extern void PaletteBuf_Reload(Ov007PaletteBuf *buf);
 extern void PaletteBuf_Blend(int t, Ov007PaletteBuf *from, Ov007PaletteBuf *to,
                              Ov007PaletteBuf *out);
@@ -25,7 +25,7 @@ extern "C" void Work_FadePalette(short n, int frames) {
     int t;
 
     gMenuWork->paletteState->requestedState = n;
-    func_ov007_020c92d0(gMenuWork->paletteState);
+    MenuState_Update(gMenuWork->paletteState);
 
     t = gMenuWork->paletteState->stateTicks;
     if (t == 0) {

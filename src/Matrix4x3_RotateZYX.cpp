@@ -9,7 +9,7 @@ extern "C" {
    (nitro/fx/fx_trig.h) each index is doubled at its own call instead, and
    the function grows by 8 bytes, whether the shifted angles are locals (in
    either order, declared together or at each call) or inline arguments. */
-void func_ov007_020c39f8(union Matrix4x3 *mat, int rx, int ry, int rz) {
+void Matrix4x3_RotateZYX(union Matrix4x3 *mat, int rx, int ry, int rz) {
     union Matrix4x3 t;
     int ix = (rx >> 4) * 2;
     int iy = (ry >> 4) * 2;

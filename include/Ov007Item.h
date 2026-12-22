@@ -74,7 +74,7 @@ typedef struct Ov007Item {
 } Ov007Item;
 
 /* The 8-byte record ItemNode_Create builds: an item and the OAM node
- * drawn for it. func_ov007_020b6d40 keeps nine in Ov007Work::itemNodes. */
+ * drawn for it. Work_CreateDisplay keeps nine in Ov007Work::itemNodes. */
 typedef struct Ov007ItemNode {
     Ov007Item *item;    /* 0x00: Item_Create */
     Ov007OamNode *node; /* 0x04: OamNode_Create; OamNode_SetAnimation's target */
@@ -86,7 +86,8 @@ struct Ov007Tween;
 /* The 0x1c-byte record func_ov007_020b4c04 returns (freed by
  * func_ov007_020b4bd4, stored in Ov007Work's itemViews by
  * Work_CreateItemViews): an item, its sprite, and the slide
- * func_ov007_020b5f64 moves it along, from slideFrom to slideTo by slideT. */
+ * ItemView_UpdateSlotSlide moves it along, from slideFrom to slideTo by
+ * slideT. */
 typedef struct Ov007ItemView {
     Ov007Item *item;               /* 0x00 */
     struct Ov007Sprite *sprite;    /* 0x04: Sprite_Create */

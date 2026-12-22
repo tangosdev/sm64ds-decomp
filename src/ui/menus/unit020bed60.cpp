@@ -22,7 +22,7 @@
  * nothing else in the overlay; Ov007Mesh::PickPoint references no data and
  * is called only by MeshScene_Poke. The previous function,
  * Ov007Figure::AimParticles, references no ov007 data and is called only from
- * func_ov007_020be9ac; the next one, func_ov007_020bf690, starts the
+ * Ov007Figure::Update; the next one, ScreenFade_Update, starts the
  * screen-fade module (unit020bf690, bss 0x02104bd8).
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -129,7 +129,7 @@ extern "C" void MeshScene_Create(void) {
     if (sMeshScene != 0)
         return;
 
-    sMeshScene = (Ov007MeshScene *)func_ov007_020c3df4(0, sizeof(Ov007MeshScene));
+    sMeshScene = (Ov007MeshScene *)MenuMem_Alloc(0, sizeof(Ov007MeshScene));
     sMeshScene->mesh = Mesh_Create(15, 14, 0x6000, &data_ov007_020d7cb0);
 
     w = data_ov007_020d7cf8;
@@ -187,7 +187,7 @@ extern "C" void MeshScene_Destroy(void) {
 
     for (i = 0; i < 2; i++) {
         if (sMeshScene->materials[i] != 0) {
-            func_ov007_020c3d1c(sMeshScene->materials[i]);
+            MenuMem_Free(sMeshScene->materials[i]);
             sMeshScene->materials[i] = 0;
         }
     }
@@ -203,7 +203,7 @@ extern "C" void MeshScene_Destroy(void) {
         }
     }
 
-    func_ov007_020c3d1c(sMeshScene);
+    MenuMem_Free(sMeshScene);
     sMeshScene = 0;
 }
 

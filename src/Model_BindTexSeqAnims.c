@@ -7,7 +7,7 @@ extern void PrepareTexPatAnim(struct BMD_File *model, struct BTP_File *file);
 /* Binds the model's texture-sequence animations: n BTP files, a fresh
  * AnimPlayer_Create player, and each nonzero file prepared against the
  * model's BMD file. */
-void func_ov007_020bc5fc(Ov007Model *m, struct BTP_File **files, int n) {
+void Model_BindTexSeqAnims(Ov007Model *m, struct BTP_File **files, int n) {
     int i;
 
     m->numTexSeqAnims = n;

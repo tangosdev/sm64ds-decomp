@@ -2,7 +2,7 @@
 #include "nitro/fx/fx.h"
 #include "Ov007Spring.h"
 
-/* func_ov007_020c7560's mode 3: a damped spring along z only. The z offset
+/* PointList_ApplySprings's mode 3: a damped spring along z only. The z offset
  * of from - to past dir.z, times stiffness (Q12), pulls it back toward
  * dir.z: from gets -stiffness * (offset - dir.z) and to the opposite. Each
  * end is damped by its own z velocity times damping. */

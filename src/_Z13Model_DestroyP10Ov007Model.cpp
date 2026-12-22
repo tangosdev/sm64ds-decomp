@@ -6,8 +6,8 @@ extern "C" void AnimPlayer_Destroy(void *p);
 
 /* Frees a model record: the four animation players go back through
    AnimPlayer_Destroy, the buffers and the record through
-   func_ov007_020c3d1c. */
-void func_ov007_020bc53c(Ov007Model *m) {
+   MenuMem_Free. */
+void Model_Destroy(Ov007Model *m) {
     if (m->boneAnim) {
         AnimPlayer_Destroy(m->boneAnim);
         m->boneAnim = 0;
@@ -25,15 +25,15 @@ void func_ov007_020bc53c(Ov007Model *m) {
         m->blendAnim = 0;
     }
     if (m->blendBuffer) {
-        func_ov007_020c3d1c(m->blendBuffer);
+        MenuMem_Free(m->blendBuffer);
         m->blendBuffer = 0;
     }
     if (m->nextTransforms) {
-        func_ov007_020c3d1c(m->nextTransforms);
+        MenuMem_Free(m->nextTransforms);
         m->nextTransforms = 0;
     }
-    func_ov007_020c3d1c(m->materialTexParams);
-    func_ov007_020c3d1c(m->transforms);
-    func_ov007_020c3d1c(m->model);
-    func_ov007_020c3d1c(m);
+    MenuMem_Free(m->materialTexParams);
+    MenuMem_Free(m->transforms);
+    MenuMem_Free(m->model);
+    MenuMem_Free(m);
 }

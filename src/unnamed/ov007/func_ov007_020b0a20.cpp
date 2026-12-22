@@ -14,7 +14,7 @@
 
 extern "C" int func_ov007_020aebac(void);
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern "C" void func_ov007_020b1fa4(int preset);
+extern "C" void Work_SetCameraPreset(int preset);
 extern "C" void func_ov007_020b0da0(Ov007Figure *figure);
 extern "C" void BgLayer_ScrollTo(void *layer, int x, int y, unsigned short tile);
 extern void MenuText_ClearMainPlane(void);
@@ -46,9 +46,9 @@ extern "C" void func_ov007_020b0a20(void) {
 
     if (ticks == 0) {
         RequestScreenFade(4, 6, 0);
-        func_ov007_020b1fa4(4);
+        Work_SetCameraPreset(4);
         gMenuWork->figure->update = func_ov007_020b0da0;
-        gMenuWork->figure->func_ov007_020be980(1, 0);
+        gMenuWork->figure->StartAnim(1, 0);
         gMenuWork->figure->HoldAnim();
         BgLayer_ScrollTo(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         MenuText_ClearMainPlane();
@@ -69,7 +69,7 @@ extern "C" void func_ov007_020b0a20(void) {
     }
     if (gMenuWork->figure->update == 0) {
         if (model->boneAnim->state != 0) {
-            gMenuWork->figure->func_ov007_020be980(1, 0);
+            gMenuWork->figure->StartAnim(1, 0);
         } else if (noSaveFiles != 0) {
             /* scale falls from 0x1770 to 0xdac over frames 0x10..0x14 */
             int shrink = RangeRatio(model->boneAnim->frame, 0x10, 0x14);

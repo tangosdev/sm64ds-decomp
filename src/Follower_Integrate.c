@@ -1,9 +1,9 @@
 #include "nitro/fx/fx_vec.h"
 #include "Ov007Spring.h"
 
-/* One damped Euler step in x, y and z, the 3D form of func_ov007_020c81a0;
+/* One damped Euler step in x, y and z, the 3D form of Follower_IntegrateXY;
  * here the direct path replaces velocity with the damped force. */
-void func_ov007_020c831c(Ov007Follower *f, int damping, int shift) {
+void Follower_Integrate(Ov007Follower *f, int damping, int shift) {
     if ((f->flags & 1) == 0) {
         VEC_MultAdd(-damping, &f->velocity, &f->force, &f->force);
         if (f->invMass == 0x1000) {

@@ -8,7 +8,7 @@ extern void BgLayer_ScrollTo(struct Ov007BgLayer *layer, int x, int y, u16 tile)
 /* Resets the slot choice: requests state 5 on slot items 14..16, clears
  * selectedSlot/targetSlot, parks both tweens with their outputs at
  * 0x20000/0x30000, and scrolls layers 6 and 7 back to the origin. */
-void func_ov007_020b0244(void) {
+void FileSelect_ResetChoice(void) {
     gMenuWork->itemViews[14]->item->state->requestedState = 5;
     gMenuWork->itemViews[15]->item->state->requestedState = 5;
     gMenuWork->itemViews[16]->item->state->requestedState = 5;

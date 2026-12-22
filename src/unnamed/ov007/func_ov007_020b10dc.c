@@ -3,7 +3,7 @@
 
 extern int func_ov007_020bdeb0(int x);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern void func_ov007_020b1fa4(int preset);
+extern void Work_SetCameraPreset(int preset);
 extern void FigureScene_SetScreenBlend(int x);
 extern void func_ov007_020b16f0(void);
 
@@ -35,7 +35,7 @@ void func_ov007_020b10dc(void) {
     }
     if (ticks == 60) {
         RequestScreenFade(5, 3, func_ov007_020b16f0);
-        func_ov007_020b1fa4(1);
+        Work_SetCameraPreset(1);
         return;
     }
     if (ticks == 61) {

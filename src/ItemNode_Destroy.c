@@ -12,5 +12,5 @@ void ItemNode_Destroy(Ov007ItemNode *in) {
         OamNode_Destroy(in->node->head);
     Item_Destroy(in->item);
     OamNode_Destroy(in->node);
-    func_ov007_020c3d1c(in);
+    MenuMem_Free(in);
 }

@@ -9,24 +9,24 @@ extern void StrokePath_Clear(void *c);
  * alternate one its 12-byte point storage; every path gets segment lengths,
  * and progress thresholds when flags has OV007_PATH_HAS_PROGRESS. */
 Ov007StrokePath *StrokePath_Create(int a, int b, int cc) {
-    Ov007StrokePath *path = func_ov007_020c3df4(0, 0x30);
+    Ov007StrokePath *path = MenuMem_Alloc(0, 0x30);
     StrokePath_Init(path);
     path->representation = a;
     path->flags = cc;
     path->capacity = b;
     switch (a) {
     case OV007_PATH_PLANAR:
-        path->xCoords = func_ov007_020c3df4(0, b << 2);
-        path->yCoords = func_ov007_020c3df4(0, b << 2);
-        path->segmentAngles = func_ov007_020c3df4(0, b << 1);
+        path->xCoords = MenuMem_Alloc(0, b << 2);
+        path->yCoords = MenuMem_Alloc(0, b << 2);
+        path->segmentAngles = MenuMem_Alloc(0, b << 1);
         break;
     case 1:
-        path->pointStorage = func_ov007_020c3df4(0, b * 0xc);
+        path->pointStorage = MenuMem_Alloc(0, b * 0xc);
         break;
     }
-    path->segmentLengths = func_ov007_020c3df4(0, b << 2);
+    path->segmentLengths = MenuMem_Alloc(0, b << 2);
     if (path->flags & OV007_PATH_HAS_PROGRESS) {
-        path->progressThresholds = func_ov007_020c3df4(0, b << 2);
+        path->progressThresholds = MenuMem_Alloc(0, b << 2);
     }
     StrokePath_Clear(path);
     return path;

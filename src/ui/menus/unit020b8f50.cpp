@@ -31,7 +31,7 @@
  * file, the intact object ov007/AnimationPathSets that owns the portrait
  * stroke tables. The .rodata layout does not let one TU hold both: the
  * tables these functions read (0x020d7b54..0x020d7c28) lie between the
- * ones unit020b797c and func_ov007_020bd1c0 read, in text order, while
+ * ones unit020b797c and Work_LoadScene read, in text order, while
  * the stroke counts at 0x020cdb34 lie inside the portrait coordinate
  * block that follows the .rodata unit020b2764's functions read. The
  * previous function, MenuText_MessageIDToIndex, touches no data and is called
@@ -101,7 +101,7 @@ extern void MenuSound_RequestLoop(int idx);
 extern "C" int func_ov007_020bdeb0(int a);
 extern "C" void Camera_Unproject(Ov007Camera *cam, int x, int y, int z, VecFx32 *out);
 extern int InputLock_IsSet(int i);
-extern "C" int func_ov007_020c3ba8(int);
+extern "C" int Menu_RandomBelow(int);
 extern "C" unsigned short BlendColor(int t, int a, int b);
 extern "C" void Picker_DrawStrokes(void *c, int a1, int a2, int a3, int a4);
 extern "C" void Picker_DrawStrokesHighlighted(Ov007Picker *c, int a1, int a2, int a3, int a4,
@@ -119,7 +119,7 @@ extern "C" void Picker_ResetSprings(void *o);
 extern "C" int Tween_Update(void *p);
 extern "C" void Tween_Destroy(void *);
 extern "C" Ov007Tween *Tween_Create(s32 *out);
-extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
+extern "C" void MenuState_Update(Ov007MenuState *state);
 extern "C" void MenuState_Destroy(void *state);
 extern "C" void *MenuState_Create(int a);
 
@@ -556,7 +556,7 @@ void PickerScene_UpdateScaleAnim(void) {
 
     mgr = sPickerScene;
     r6 = mgr->picker;
-    func_ov007_020c92d0(mgr->states[2]);
+    MenuState_Update(mgr->states[2]);
 
     obj = sPickerScene->states[2];
     r5 = obj->stateTicks;
@@ -672,7 +672,7 @@ void PickerScene_UpdateMoveAnim(void) {
     menu = sPickerScene->states[3];
     dx = a->boundsMax.x - a->boundsMin.x;
     dy = a->boundsMax.y - a->boundsMin.y;
-    func_ov007_020c92d0(menu);
+    MenuState_Update(menu);
     menu = sPickerScene->states[3];
     state = menu->currentState;
     counter = menu->stateTicks;
@@ -691,11 +691,11 @@ void PickerScene_UpdateMoveAnim(void) {
         v = ProgressRatio(m, 60);
         s = FX_SinIdx((u16)((v * 0xffff) >> 12) >> 4);
         if (state == 2) {
-            a->posOffset.x = -dx / 48 + func_ov007_020c3ba8(dx / 48 - -dx / 48);
+            a->posOffset.x = -dx / 48 + Menu_RandomBelow(dx / 48 - -dx / 48);
             a->posOffset.y = FX_MUL(s, (dy / 2 - dy / 8));
         } else if (state == 1) {
             a->posOffset.x = FX_MUL(s, (dx / 3));
-            a->posOffset.y = -dy / 32 + func_ov007_020c3ba8(dy / 32 - -dy / 32);
+            a->posOffset.y = -dy / 32 + Menu_RandomBelow(dy / 32 - -dy / 32);
         }
         return;
     }
@@ -724,9 +724,9 @@ void PickerScene_UpdateMoveAnim(void) {
     case 6:
         if (counter == 0) {
             int t;
-            t = -dx / 2 + func_ov007_020c3ba8(dx / 2 - -dx / 2);
+            t = -dx / 2 + Menu_RandomBelow(dx / 2 - -dx / 2);
             a->pos.x = FX_MUL(t, 0x5dcLL);
-            t = -dy / 2 + func_ov007_020c3ba8(dy / 2 - -dy / 2);
+            t = -dy / 2 + Menu_RandomBelow(dy / 2 - -dy / 2);
             a->pos.y = FX_MUL(t, 0x5dcLL);
             a->posOffset.y = 0;
             a->posOffset.x = a->posOffset.y;
@@ -1131,8 +1131,8 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
     if (sPickerScene != 0)
         return;
 
-    sPickerScene = (Ov007PickerScene *)func_ov007_020c3df4(0, 0x4c);
-    sPickerSprites = (Ov007PickerSprites *)func_ov007_020c3df4(0, 0x14);
+    sPickerScene = (Ov007PickerScene *)MenuMem_Alloc(0, 0x4c);
+    sPickerSprites = (Ov007PickerSprites *)MenuMem_Alloc(0, 0x14);
 
     sPickerScene->picker = Picker_Create(0xc8, 0x1f4, 0x1f4, gMenuWork->cameras[0],
                                          (void *)&data_ov007_020d7b60, (void *)data_ov007_020d7b80);
@@ -1251,9 +1251,9 @@ extern "C" void PickerScene_Destroy(void) {
 
     Sprite_Destroy(sPickerSprites->sprites[2]);
     Sprite_Destroy(sPickerSprites->sprites[3]);
-    func_ov007_020c3d1c(sPickerScene);
+    MenuMem_Free(sPickerScene);
     sPickerScene = 0;
-    func_ov007_020c3d1c(sPickerSprites);
+    MenuMem_Free(sPickerSprites);
     sPickerSprites = 0;
 }
 
@@ -1262,7 +1262,7 @@ extern "C" void PickerScene_Update(void) {
     short st;
     int ticks;
 
-    func_ov007_020c92d0(sPickerScene->states[0]);
+    MenuState_Update(sPickerScene->states[0]);
     p = sPickerScene->states[0];
     st = p->currentState;
     ticks = p->stateTicks;
@@ -1306,7 +1306,7 @@ void PickerScene_UpdateDisplay(void) {
     short st;
     int t;
     r6 = sPickerScene->picker;
-    func_ov007_020c92d0(sPickerScene->states[1]);
+    MenuState_Update(sPickerScene->states[1]);
     r4 = sPickerScene->states[1]->stateTicks;
     Tween_Update(sPickerScene->tweens[0]);
     Tween_Update(sPickerScene->tweens[1]);

@@ -9,7 +9,7 @@ extern void Item_ResetPosition(Ov007Item *item);
  * slideOut at 0x1000, visible; then seeds its position from the
  * layout's home (Item_ResetPosition). */
 Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox) {
-    Ov007Item *item = func_ov007_020c3df4(0, sizeof(Ov007Item));
+    Ov007Item *item = MenuMem_Alloc(0, sizeof(Ov007Item));
     item->state = MenuState_Create(1);
     item->id = id;
     item->half02 = 0;

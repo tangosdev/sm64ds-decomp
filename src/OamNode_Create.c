@@ -7,11 +7,11 @@ extern void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, in
 /* Allocates an OAM node with room for n animations, resets it
  * (OamNode_Init) and starts animation 0 looping. */
 Ov007OamNode *OamNode_Create(int n) {
-    Ov007OamNode *node = func_ov007_020c3df4(0, sizeof(Ov007OamNode));
+    Ov007OamNode *node = MenuMem_Alloc(0, sizeof(Ov007OamNode));
     if (n == 0) {
         node->anims = 0;
     } else {
-        node->anims = func_ov007_020c3df4(0, n * sizeof(Ov007CellAnim *));
+        node->anims = MenuMem_Alloc(0, n * sizeof(Ov007CellAnim *));
     }
     OamNode_Init(node);
     node->animCount = n;

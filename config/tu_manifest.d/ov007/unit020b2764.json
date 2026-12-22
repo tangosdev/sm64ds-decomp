@@ -503,7 +503,7 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so a TU that builds a Vector3 local re-emits it with vague linkage; FigureScene_Create builds one (the zero position it hands func_ov007_020b7708). The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by the enrolled src/engine/view/d_camera_dtor.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
+      "reason": "include/types.h gives Vector3 an empty inline destructor, so a TU that builds a Vector3 local re-emits it with vague linkage; FigureScene_Create builds one (the zero position it hands MenuEffect_AddSystem). The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by the enrolled src/engine/view/d_camera_dtor.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
     }
   ],
   "notes": [

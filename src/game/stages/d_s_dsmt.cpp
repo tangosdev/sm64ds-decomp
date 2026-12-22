@@ -97,7 +97,7 @@ dScDSMT_c *dScDSMT_c_classInit(void) {
     return new dScDSMT_c;
 }
 
-/* The menu hooks. InitResources hands func_ov007_020b7138 the table at
+/* The menu hooks. InitResources hands Ov007MenuHooks::CreateMenu the table at
  * data_ov007_02103290, which holds them in Ov007MenuHooks order: alloc,
  * free, query, fileLoad, fileRelease, callback.
  *
@@ -235,7 +235,7 @@ s32 dScDSMT_c::InitResources() {
     gFrameStep = 1;
     GX::DisableAllBanks();
     data_ov007_02103260 = -1;
-    data_ov007_02103290.func_ov007_020b7138(&data_0209b340);
+    data_ov007_02103290.CreateMenu(&data_0209b340);
     Menu_Update(0, 0, 0, 0, 0);
     Sound::LoadInitialGroup(2);
     return 1;
@@ -245,7 +245,7 @@ s32 dScDSMT_c::InitResources() {
 s32 dScDSMT_c::CleanupResources() {
     gGraphCallback = 0;
     dScene_c::SetAndStopColorFader();
-    data_0209b340.bootFlags = func_ov007_020b6f4c();
+    data_0209b340.bootFlags = Menu_Destroy();
     data_0209b340.status = 2;
     Sound::UnsetPlayerVoiceGroup();
     ::operator delete[](data_0209b33c);
@@ -301,7 +301,7 @@ s32 dScDSMT_c::Behavior() {
 
 /* Render: forward to the overlay's draw routine. */
 s32 dScDSMT_c::Render() {
-    func_ov007_020b7040();
+    Menu_Draw();
     return 1;
 }
 
@@ -385,7 +385,7 @@ BaseSpawnInfo<dScDSMT_c> g_profile_DSMT = {dScDSMT_c_classInit, 1, 3};
 
 /* The menu's memory and file hooks plus its command callback, in
  * Ov007MenuHooks order. InitResources hands the record to
- * func_ov007_020b7138, which installs the six entries. */
+ * Ov007MenuHooks::CreateMenu, which installs the six entries. */
 Ov007MenuHooks data_ov007_02103290 = {
     (int)DSMT_MenuAlloc,    (int)DSMT_MenuFree,        (int)DSMT_MenuMaxAllocSize,
     (int)DSMT_MenuLoadFile, (int)DSMT_MenuReleaseFile, (int (*)(int))DSMT_MenuCallback,

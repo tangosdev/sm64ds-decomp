@@ -24,7 +24,7 @@ extern void Work_MakeChoice(int a);
  * 0x16 (erase the files not in use) / 0x17 (save the minigame data) return,
  * and MessageWindow_Close runs; once MessageWindow_IsActive reads 0 it
  * replays the pending choice (Work_MakeChoice). */
-void func_ov007_020b0834(void) {
+void Work_UpdateDataLossDialog(void) {
     if (gMenuWork->states[1]->stateTicks == 0) {
         BgLayer_ScrollTo(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         MessageWindow_Open(gMenuWork->settings->dialogKind);

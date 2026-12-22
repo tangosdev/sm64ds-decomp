@@ -25,8 +25,8 @@ extern "C" void FigureScene_StartAnim(int anim, int startFrame, int fadeFrames) 
     Model_StartTexSeqAnim(gMenuWork->model, anim, startFrame);
     Model_StartTexSrtAnim(gMenuWork->model, anim, startFrame);
     if (anim == 0) {
-        gMenuWork->figure->func_ov007_020be980(0, startFrame);
-        gMenuWork->altFigure->func_ov007_020be980(0, startFrame);
+        gMenuWork->figure->StartAnim(0, startFrame);
+        gMenuWork->altFigure->StartAnim(0, startFrame);
     } else {
         gMenuWork->figure->HoldAnim();
         gMenuWork->altFigure->HoldAnim();

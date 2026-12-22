@@ -23,7 +23,7 @@ Ov007Mesh *Mesh_Create(int columns, int rows, int width, const Ov007MeshParams *
     int cellWidth, cellHeight, t, halfWidth, halfHeight, cellRows, cellColumns, j, i;
     Ov007Mesh *mesh;
 
-    mesh = (Ov007Mesh *)func_ov007_020c3df4(0, sizeof(Ov007Mesh));
+    mesh = (Ov007Mesh *)MenuMem_Alloc(0, sizeof(Ov007Mesh));
     cellColumns = columns - 1;
     cellWidth = FX_DivS32(width, cellColumns);
     t = FX_MUL(width, 0x16a1);
@@ -35,15 +35,14 @@ Ov007Mesh *Mesh_Create(int columns, int rows, int width, const Ov007MeshParams *
     halfWidth = (cellWidth * cellColumns) / 2;
     cellRows = rows - 1;
     halfHeight = (cellHeight * cellRows) / 2;
-    mesh->verts = (VecFx32 *)func_ov007_020c3df4(0, columns * 0xc * rows);
-    mesh->faceNormals = (Vector3_16 *)func_ov007_020c3df4(0, cellColumns * 6 * cellRows * 2);
-    mesh->vertexNormals = (Vector3_16 *)func_ov007_020c3df4(0, columns * 6 * rows);
-    mesh->texOffsetS = (int *)func_ov007_020c3df4(0, columns * 4);
-    mesh->texOffsetT = (int *)func_ov007_020c3df4(0, columns * 4);
+    mesh->verts = (VecFx32 *)MenuMem_Alloc(0, columns * 0xc * rows);
+    mesh->faceNormals = (Vector3_16 *)MenuMem_Alloc(0, cellColumns * 6 * cellRows * 2);
+    mesh->vertexNormals = (Vector3_16 *)MenuMem_Alloc(0, columns * 6 * rows);
+    mesh->texOffsetS = (int *)MenuMem_Alloc(0, columns * 4);
+    mesh->texOffsetT = (int *)MenuMem_Alloc(0, columns * 4);
     mesh->cellWidth = cellWidth;
     mesh->cellHeight = cellHeight;
-    mesh->cellLinks =
-        (Ov007Link **)func_ov007_020c3df4(0, cellColumns * sizeof(Ov007Link) * cellRows);
+    mesh->cellLinks = (Ov007Link **)MenuMem_Alloc(0, cellColumns * sizeof(Ov007Link) * cellRows);
     mesh->grid = Grid_Create(3, columns, rows, params->pointMass);
 
     for (i = 0; i < rows; i++) {

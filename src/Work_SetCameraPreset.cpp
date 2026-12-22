@@ -10,7 +10,7 @@ extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 extern void Camera_LoadProjection(Ov007Camera *cam);
 
 /* preset: 1 (func_ov007_020b10dc), 4 (func_ov007_020b0a20), 2 and 3. */
-extern "C" void func_ov007_020b1fa4(int preset) {
+extern "C" void Work_SetCameraPreset(int preset) {
     Ov007Camera *cam = gMenuWork->cameras[0];
     Camera_Reset(cam);
     switch (preset) {

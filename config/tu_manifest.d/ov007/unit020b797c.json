@@ -8,8 +8,8 @@
   "boundary_evidence": [
     "contiguous run 0x020b797c..0x020b8f50, 27 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020b72a0..0x020cc028, which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     "data window (relocs.txt): the bss words 0x02103458..0x02103488 and the screens 0x02103998, 0x02103f98 and 0x02104598, the .data words 0x02102dd8, 0x02102ddc, 0x02102df8 and 0x02102ef8, and the .rodata tables 0x020d7a34..0x020d7b04 are referenced by functions 0x020b797c..0x020b8d48 and by nothing else in the overlay.",
-    "start edge (high): func_ov007_020b7948 references bss 0x0210343c / 0x02103440 and ends unit020b7658 (bss 0x02103434..0x02103458); func_ov007_020b797c references 0x02103478 and 0x02102ddc, in this block.",
-    "end edge (medium): func_ov007_020b8ec0 touches no overlay data (it reads the arm9 range table data_0208eeec). It sits between this block's last user, func_ov007_020b8d48, and unit020b8f50 (bss 0x02104b98..0x02104ba4), whose start edge leaves it out, and its only callers are in this run."
+    "start edge (high): MenuEffect_AllocTexVram references bss 0x0210343c / 0x02103440 and ends unit020b7658 (bss 0x02103434..0x02103458); MenuText_ClearMainPlane references 0x02103478 and 0x02102ddc, in this block.",
+    "end edge (medium): MenuText_MessageIDToIndex touches no overlay data (it reads the arm9 range table data_0208eeec). It sits between this block's last user, MenuText_DrawGlyph, and unit020b8f50 (bss 0x02104b98..0x02104ba4), whose start edge leaves it out, and its only callers are in this run."
   ],
   "sections": [
     {
@@ -402,7 +402,7 @@
   "notes": [
     "The .data and .rodata.menu stay as already claimed. BSS 0x0210345c..0x02104b98 is defined here. data_ov007_02103458 stays extern: it is a u16 and the next symbol is 4 bytes later.",
     "Folded from 27 sources (7 C, 20 C++). Their shadow layouts are merged: the window record data_ov007_02102ddc is one Ov007MessageWindow (it was an int array, a char array and three partial structs), the window's two sprites are Ov007Sprite (they were char *, int and two shadow structs), and the plane table data_ov007_02103478 is one s32 *[3] (it was spelled int, int [], int *[], u32 *[] and a three-int struct).",
-    "The unit is compiled under one file-level #pragma opt_loop_invariants off, which func_ov007_020b8d48 needs (its glyph loop) and the other 26 functions tolerate; there is no per-function pragma bracket. MessageWindow_Destroy keeps the pragma-free null-guard shape from notes/mwccarm-codegen.md 6dh."
+    "The unit is compiled under one file-level #pragma opt_loop_invariants off, which MenuText_DrawGlyph needs (its glyph loop) and the other 26 functions tolerate; there is no per-function pragma bracket. MessageWindow_Destroy keeps the pragma-free null-guard shape from notes/mwccarm-codegen.md 6dh."
   ],
   "verification": {
     "round": "tools/match.py per function against the one unit source -- text-only, whole TU compiled",

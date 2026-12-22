@@ -15,7 +15,7 @@ struct Ov007Camera;
  * (PickerScene_Create passes it to Picker_Create). */
 typedef struct Ov007PickerParams {
     int pointMass; /* 0x00: Q12, each group's points (PointList_Create) */
-    int damping;   /* 0x04: func_ov007_020c81a0's damping for every point */
+    int damping;   /* 0x04: Follower_IntegrateXY's damping for every point */
     int minLen;    /* 0x08: pixels between appended points (Picker_AddPoint) */
     int maxLen;    /* 0x0c */
     int minTurn;   /* 0x10: degrees; a gentler turn drops the point */
@@ -48,7 +48,7 @@ typedef struct Ov007Picker {
      * and redo take a group's capacity out or put it back */
     int totalPoints;
     /* 0x18: three (stiffness, damping) pairs that Picker_StepSprings hands
-     * to the spring steps: [0..1] func_ov007_020c7560 per point list, [2..3]
+     * to the spring steps: [0..1] PointList_ApplySprings per point list, [2..3]
      * Link_ApplyOffsetSpringXY per groupLinks entry, [4..5] the same for
      * headLinks/tailLinks. One six-int row of data_ov007_020d7b80
      * (PickerScene_UpdatePicker) */
