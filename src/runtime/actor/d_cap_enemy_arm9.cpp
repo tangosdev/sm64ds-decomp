@@ -248,8 +248,7 @@ void dCapEnemy_c::UnlinkCapIcon() {
     mCapIcon.Unlink();
 }
 
-int dCapEnemy_c::IsCapCharacterInPlay()
-{
+int dCapEnemy_c::IsCapCharacterInPlay() {
     int i;
     int n;
     if (IsVsMode()) {
