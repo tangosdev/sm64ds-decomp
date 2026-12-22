@@ -126,8 +126,8 @@ extern const s16 data_ov002_021000a8[];
    clash with these. */
 
 extern int func_02035638(dBgCh_Actr *clsn);
-extern ModelFile data_ov002_0210e7d8;
-extern ModelFile data_ov002_0210e3a0;
+extern ModelFile gYoshiEggModelFile;
+extern ModelFile gYoshiCubeEggModelFile;
 extern SharedFilePtr *const data_ov002_021000a0[2];
 /* Was spelled `func_02123804`, a name no symbols.txt defines. ov002's relocs
    record the call at 0x020ec718 as `overlays(77,78,79,80)`: four same-base
@@ -1405,8 +1405,8 @@ Entry data_ov002_02110a5c[4] = {
 
 /* The two egg models, normal then the other variant. */
 SharedFilePtr *const data_ov002_021000a0[2] = {
-    &data_ov002_0210e7d8,
-    &data_ov002_0210e3a0,
+    &gYoshiEggModelFile,
+    &gYoshiCubeEggModelFile,
 };
 
 /* Initialized data this file is the only complete referrer for. */
