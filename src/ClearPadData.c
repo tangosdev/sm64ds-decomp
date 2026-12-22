@@ -5,8 +5,7 @@
 
 extern PadData data_020a0e58[];
 
-void ClearPadData(void)
-{
+void ClearPadData(void) {
     PadData *p = data_020a0e58;
     int i;
     for (i = 0; i < 4; i++) {
