@@ -57,6 +57,10 @@ struct dBase_c : fBase_c {
        rule for a forwarder: its return type is unobservable at its definition
        and observable only where it is called. */
     static fBase_c *Spawn(u32 actorID, fBase_c *parent, int a, int b);
+
+    /* The scene-spawn veneer to fBase_c::createRoot, with its int return and
+       parameters. Unnamed parameters, as in fBase_c. */
+    static int createRoot(int, u32, int);
 };
 
 /* dBase_c adds no members -- it exists to carry one overridden slot -- so it

@@ -7,8 +7,7 @@
 
 extern TPData *func_0203dabc(int idx);
 
-void func_0203bb60(void)
-{
+void UpdateTouchInfo(void) {
     TouchInfo *p = gTouchInfo;
     int i;
     for (i = 0; i < 4; i++) {

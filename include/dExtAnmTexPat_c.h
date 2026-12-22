@@ -14,8 +14,8 @@
  * to it. D0 stays a C file.
  *
  * PREPARE IS STATIC. Its ROM body is a 0xc long-call veneer (ldr ip, [pc];
- * bx ip; .word func_02046d50) that shuffles no arguments, so the real body's
- * register use IS the call surface -- and func_02046d50 reads only r0 and r1:
+ * bx ip; .word PrepareTexPatAnim) that shuffles no arguments, so the real body's
+ * register use IS the call surface -- and PrepareTexPatAnim reads only r0 and r1:
  *
  *     push {r4-r7,lr} / sub sp,sp,#4
  *     mov  r6, r1      <- ldrh [r6,#2], ldr [r6,#4], ldrh [r6,#8],

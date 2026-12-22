@@ -21,7 +21,7 @@
  * - FS_EndOverlay takes a destructor in the image or an object in the bss,
  *   where the later SDK takes either anywhere in the overlay.
  * The game keeps its own copies of the loaders: FS_LoadOverlay at
- * 0x02018ad0, func_02018b64 (FS_LoadOverlayImage) and func_02018c00
+ * 0x02018ad0, FS_LoadOverlayImage at 0x02018b64 and func_02018c00
  * (FS_LoadOverlayInfo).
  */
 #include "types.h"

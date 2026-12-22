@@ -328,7 +328,7 @@ typedef struct WMMeasureChannelCallback {
     unsigned short channel;      /* 0x8 */
     unsigned short ccaBusyRatio; /* 0xa -- percent */
 #ifdef __cplusplus
-    void func_0203f714();
+    void OnMeasured();
 #endif
 } WMMeasureChannelCallback;
 

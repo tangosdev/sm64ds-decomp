@@ -1,8 +1,8 @@
 {
  "id": "arm9/func_0203bb14",
  "module": "arm9",
- "source": "src/unnamed/arm9/0203/func_0203bb14.c",
- "promoted_source": "src/unnamed/arm9/0203/func_0203bb14.c",
+ "source": "src/ClearTouchInfo.c",
+ "promoted_source": "src/ClearTouchInfo.c",
  "status": "promoted",
  "production_mode": "intact-object",
  "boundary_confidence": "high",
@@ -23,10 +23,10 @@
  ],
  "functions": [
   {
-   "symbol": "func_0203bb14",
+   "symbol": "ClearTouchInfo",
    "address": "0x0203bb14",
    "size": "0x48",
-   "legacy_source": "src/unnamed/arm9/0203/func_0203bb14.c",
+   "legacy_source": "src/ClearTouchInfo.c",
    "ordinal": 0
   }
  ],

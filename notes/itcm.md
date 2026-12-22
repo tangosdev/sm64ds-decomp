@@ -50,7 +50,7 @@ python tools/match.py --c src/<sym>.cpp --func <sym> --addr 0x01ff…  --size 0x
 **`--module itcm`, not `--module arm9/itcm`.** The path-style spelling makes
 `--strict-relocs` silently pass: `check_destinations` finds no rows, `bad` is empty, and a
 deliberately wrong callee still reports MATCH. Verified with a negative control — swapping
-`func_020381cc` for `func_02036acc` in `GetSurfaceInfo` reported MATCH under `arm9/itcm`
+`GetCLPSEntry` for `func_02036acc` in `GetSurfaceInfo` reported MATCH under `arm9/itcm`
 and correctly reported no match under `itcm`. Any ITCM result recorded with the path-style
 name is unverified, not verified.
 
@@ -394,9 +394,9 @@ Type names are the ROM's own: `KCL_File` and `CLPS_Block` appear verbatim inside
 `_ZN5Actor13SpawnFireballERK7Vector3PK10Vector3_16…`. Nothing here came from a vendor SDK
 header.
 
-**Neighbours worth knowing.** `func_020381cc` is the CLPS lookup (`entry = block->data + 8 +
+**Neighbours worth knowing.** `GetCLPSEntry` is the CLPS lookup (`entry = block->data + 8 +
 idx*8`, with a shared default when the block is absent or the wrong version).
-`func_02037eb0` writes a `SurfaceInfo` (`{ CLPS entry at 0x0, Vector3 normal at 0x8 }`,
+`SetSurfaceInfo` writes a `SurfaceInfo` (`{ CLPS entry at 0x0, Vector3 normal at 0x8 }`,
 layout pinned by `SurfaceInfo::CopyNormalTo` at 0x02037dcc). Both are still `func_`-named.
 
 ## The one lever that was needed

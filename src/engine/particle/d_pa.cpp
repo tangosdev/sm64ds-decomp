@@ -46,7 +46,7 @@ void func_0204dab4(void *system, void *records, int count, u32 mask, void *callb
  * name is not. Keep that single unresolved ABI boundary explicit. */
 void func_0204dc84(char *record);
 }
-void func_02049d60(Particle::Manager *manager, Particle::System *system);
+extern "C" void SPLManager_Emit(Particle::Manager *manager, Particle::System *system);
 
 void dPa_c::level_c::callback_c::SpawnParticles(Particle::System&)
 {
@@ -70,7 +70,7 @@ void dPa_c::level_c::simpleCallback_c::SpawnParticles(
 {
     system.stopGenerate = 1;
     system.emissionCountFractional = value;
-    func_02049d60(gParticleControl->mManager, &system);
+    SPLManager_Emit(gParticleControl->mManager, &system);
 }
 
 int dPa_c::level_c::simpleCallback_c::OnUpdate(
@@ -210,7 +210,7 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
 }
 
 /* The projection func_0204dab4 runs for each tracked particle in place of
- * its default func_0204dcc0: the record's 2D point and its 20.12 scale. */
+ * its default DefaultTrackProjection: the record's 2D point and its 20.12 scale. */
 extern "C" void func_02022260(int *position, short *screenX, short *screenY, int *scale) {
     *screenX = position[0] >> 9;
     *screenY = position[1] >> 9;

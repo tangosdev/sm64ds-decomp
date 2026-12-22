@@ -5,7 +5,7 @@
 
 /* The collision-property entry a KCL triangle's attribute word indexes into.
  *
- * EIGHT BYTES, two words, pinned by the lookup func_020381cc:
+ * EIGHT BYTES, two words, pinned by the lookup GetCLPSEntry:
  *
  *     e = *(u8 **)block;
  *     if (e == 0 || *(u16 *)(e + 4) != 8) -> the default entry at data_020a0c78

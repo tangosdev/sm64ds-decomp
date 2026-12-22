@@ -24,7 +24,7 @@
 #include "Memory.h"
 #include "private/particle_resource_header.h"
 
-void func_02049ee8(Particle::Manager *manager, Matrix4x3 *renderState);
+extern "C" void SPLManager_Draw(Particle::Manager *manager, Matrix4x3 *renderState);
 extern "C" {
 
 void DecompressLZ16(const void* src, void* dst);
@@ -172,7 +172,7 @@ void RenderAll()
     if (!particle)
         return;
 
-    func_02049ee8(particle->mManager, &gViewMtx);
+    SPLManager_Draw(particle->mManager, &gViewMtx);
 }
 
 void *System::NewSimple(u32 uniqueID, fx32 x, fx32 y, fx32 z) {

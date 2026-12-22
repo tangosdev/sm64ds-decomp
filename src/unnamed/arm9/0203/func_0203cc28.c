@@ -19,7 +19,7 @@ void func_0203cd80(Vector3 *v, short angle) {
 }
 
 /* The same about the Y axis: x and z turn, y is kept. */
-void func_0203ccd4(Vector3 *v, short angle) {
+void Vec3_RotateY(Vector3 *v, short angle) {
     unsigned int i = (unsigned short)angle >> 4;
     short s = FX_SinIdx(i);
     short c = FX_CosIdx(i);

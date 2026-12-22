@@ -8,7 +8,7 @@
  * the record drives. dExtAnmTexSRT_c (src/engine/model/d_ext_model.cpp) calls
  * it with the model's ModelComponents, its BTA_File and the integer frame.
  *
- * The 0x30-byte runtime material (MaterialState here, as in func_02046bbc.c;
+ * The 0x30-byte runtime material (MaterialState here, as in UpdateTexPatAnim.c;
  * dExtModel_c.h types ModelComponents::materials as BMD_Material, but its
  * builder in Model4.cpp lays it out differently) holds the texture SRT words
  * at 0x08..0x18. */
@@ -23,7 +23,7 @@ struct MaterialState {
     char pad_1c[0x30 - 0x1c];
 };
 
-extern "C" void func_020469e8(struct ModelComponents *model, BTA_File *file, int frame) {
+extern "C" void UpdateTexSRTAnim(struct ModelComponents *model, BTA_File *file, int frame) {
     int i;
     for (i = 0; i < file->numMaterialRecords; i++) {
         BTAMaterialRecord *rec = &file->materialRecords[i];
@@ -31,7 +31,7 @@ extern "C" void func_020469e8(struct ModelComponents *model, BTA_File *file, int
         if (rec->materialId == 0xffff)
             OS_Terminate();
         mat = &((struct MaterialState *)model->materials)[rec->materialId];
-        model->func_02045e44(1, rec->materialId);
+        model->SetMaterialTexGen(1, rec->materialId);
         if (rec->scaleS.numKeys == 1)
             mat->texScaleS = file->keyScales[rec->scaleS.firstKey];
         else

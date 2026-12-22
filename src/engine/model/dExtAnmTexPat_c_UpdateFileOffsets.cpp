@@ -2,14 +2,14 @@
 /* dExtAnmTexPat_c::UpdateFileOffsets -- the BTP load-time fixup, arm9
  * 0x020468a0..0x020469ac. Every record table is stored file-relative; this
  * walks the header in order, rebasing each table pointer and the name word
- * inside each record (the same words func_02046d50 later reads through
+ * inside each record (the same words PrepareTexPatAnim later reads through
  * Prepare).
  *
  * The records are walked through the shared views of their layout. The old
  * `{ int v = *(int *)(p + 4); if (v) ... = v + base; }` spelling was kept
  * for a CSE problem that a plain typed name-pointer assignment no longer
  * shows: through typed record pointers it builds the same bytes. The three
- * key-table pointers are now named from func_02046bbc's indexed reads.
+ * key-table pointers are now named from UpdateTexPatAnim's indexed reads.
  */
 #include "dExtAnmTexPat_c.h"
 

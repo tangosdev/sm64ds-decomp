@@ -6,10 +6,10 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "Contiguous .text 0x02049d60..0x0204a5bc. Nine functions tile the span with no hole and no tail: func_02049d60, func_02049d78, Particle::Manager::AddSystem, func_02049ee8, SPLManager_Update, SPLManager_UploadPalettesEx, SPLManager_UploadTexturesEx, SPLManager_LoadResources, SPLManager_New.",
+    "Contiguous .text 0x02049d60..0x0204a5bc. Nine functions tile the span with no hole and no tail: SPLManager_Emit, SPLManager_DeleteEmitter, Particle::Manager::AddSystem, SPLManager_Draw, SPLManager_Update, SPLManager_UploadPalettesEx, SPLManager_UploadTexturesEx, SPLManager_LoadResources, SPLManager_New.",
     "TOP EDGE: func_02049cd8 (0x02049cd8..0x02049d60) is the sound-context switch Sound.cpp calls (data_020a4c64 / data_020a4c70). It is not a Particle::Manager method.",
     "BOTTOM EDGE: SPLEmitter_Emit (0x0204a5bc..0x0204a5c8) is a 12-byte tail veneer to SPLEmitter_EmitParticles. Its arguments are (system, list), not the manager, and the system draw/update helpers continue from SPLManager_DoDraw.",
-    "Every function in the span takes the 0x3c manager (or returns one). Initialise calls SPLManager_New then SPLManager_LoadResources, SPLManager_UploadTexturesEx and SPLManager_UploadPalettesEx; SysTracker::Update calls SPLManager_Update; RenderAll calls func_02049ee8; dPa_c callbacks call func_02049d60; ov007 calls func_02049d78 to retire a system. AddSystem is the named spawn in the middle of that run.",
+    "Every function in the span takes the 0x3c manager (or returns one). Initialise calls SPLManager_New then SPLManager_LoadResources, SPLManager_UploadTexturesEx and SPLManager_UploadPalettesEx; SysTracker::Update calls SPLManager_Update; RenderAll calls SPLManager_Draw; dPa_c callbacks call SPLManager_Emit; ov007 calls SPLManager_DeleteEmitter to retire a system. AddSystem is the named spawn in the middle of that run.",
     "The callees AddSystem names are outside the span: SPLEmitter_Init at 0x0204ae2c, SPLList_PopFront at 0x0204d958, SPLList_PushFront at 0x0204d9a0. Particle.cpp is 0x020226d4..0x020233d4 and Particle_Behavior.cpp is 0x0204d4d0..0x0204d8e8, so this run is its own TU."
   ],
   "sections": [
@@ -21,17 +21,17 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_02049d60PN8Particle7ManagerEPNS_6SystemE",
+      "symbol": "SPLManager_Emit",
       "address": "0x02049d60",
       "size": "0x18",
-      "legacy_source": "src/unnamed/arm9/0204/func_02049d60.c",
+      "legacy_source": "src/unnamed/arm9/0204/SPLManager_Emit.c",
       "ordinal": 0
     },
     {
-      "symbol": "_Z13func_02049d78PN8Particle7ManagerEPNS_6SystemE",
+      "symbol": "SPLManager_DeleteEmitter",
       "address": "0x02049d78",
       "size": "0x94",
-      "legacy_source": "src/unnamed/arm9/0204/func_02049d78.c",
+      "legacy_source": "src/unnamed/arm9/0204/SPLManager_DeleteEmitter.c",
       "ordinal": 1
     },
     {
@@ -42,10 +42,10 @@
       "ordinal": 2
     },
     {
-      "symbol": "_Z13func_02049ee8PN8Particle7ManagerEP9Matrix4x3",
+      "symbol": "SPLManager_Draw",
       "address": "0x02049ee8",
       "size": "0x70",
-      "legacy_source": "src/unnamed/arm9/0204/func_02049ee8.c",
+      "legacy_source": "src/unnamed/arm9/0204/SPLManager_Draw.c",
       "ordinal": 3
     },
     {

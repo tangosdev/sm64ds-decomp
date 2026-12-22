@@ -6,8 +6,8 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One function, .text 0x0201a054..0x0201a1bc, gapless in config/arm9/delinks.txt between func_0201a03c.cpp (0x0201a03c..0x0201a054) and func_0201a1bc.cpp (0x0201a1bc..0x0201a244), and the decoder's kind:function(arm,size=0x168) record.",
-    "The TU owns its string: .data 0x0208ee50..0x0208ee5c is the 12-byte \"ds mario\" save magic the function writes to the 64-Kbit EEPROM (0xd01) through func_02042f68."
+    "One function, .text 0x0201a054..0x0201a1bc, gapless in config/arm9/delinks.txt between UserExceptionHandler.cpp (0x0201a03c..0x0201a054) and func_0201a1bc.cpp (0x0201a1bc..0x0201a244), and the decoder's kind:function(arm,size=0x168) record.",
+    "The TU owns its string: .data 0x0208ee50..0x0208ee5c is the 12-byte \"ds mario\" save magic the function writes to the 64-Kbit EEPROM (0xd01) through InitCartBackup."
   ],
   "sections": [
     {
@@ -36,7 +36,7 @@
       "address": "0x0208ee50",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "The \"ds mario\" save magic, zero padded to 12 bytes; func_0201a054 passes it to func_02042f68 for the 64-Kbit EEPROM device 0xd01."
+      "evidence": "The \"ds mario\" save magic, zero padded to 12 bytes; func_0201a054 passes it to InitCartBackup for the 64-Kbit EEPROM device 0xd01."
     }
   ],
   "bss": [],

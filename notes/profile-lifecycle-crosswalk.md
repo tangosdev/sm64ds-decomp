@@ -62,7 +62,7 @@ int func_02043098(int idx, SceneNode *parent, int param, u8 groupType)
 {
     data_020a4b50 = idx;                    /* the id being constructed */
     data_020a4b4c = 2;                      /* creation-phase state machine */
-    if (func_02043060(idx) == 3) return 0;
+    if (CallCreateHook(idx) == 3) return 0;
     data_020a4b4c = 3;
     func_02043180(idx, parent, param, groupType);   /* stash all four in globals */
     data_020a4b4c = 4;

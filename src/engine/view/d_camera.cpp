@@ -1504,7 +1504,7 @@ extern void Matrix4x3_ApplyInPlaceToRotationY(Matrix4x3 *m, short angle);
 
 extern int NormalizeVec3IfNonZero(Vector3 *v);
 /* The 64-bit squared distance between two points. */
-extern long long func_0203cf94(int *a, int *b);
+extern long long Vec3_DistSq(int *a, int *b);
 }
 
 extern void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2,
@@ -1512,8 +1512,9 @@ extern void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, V
 
 extern void FUN_02029ab0(void);
 extern int Sound_PlayIfNotActive(int handle, int bank, int id, short arg);
-extern void func_020070e8(dCamera_c *cam, int distTarget, int distStep, short vertTarget,
-                          short vertDiv, short horzTarget, short horzDiv);
+extern void ApproachOrbitAroundPlayer(dCamera_c *cam, int distTarget, int distStep,
+                                      short vertTarget, short vertDiv, short horzTarget,
+                                      short horzDiv);
 extern void StarDanceBoundYaw(dCamera_c *cam, short ang, int threshold);
 
 extern dActor_c *STAR_MARKERS[12];
@@ -2896,7 +2897,7 @@ int dCamera_c::IsTargetNearStarMarker() {
     for (i = 0; i < 12; i++) {
         dActor_c *marker = STAR_MARKERS[i];
         if (marker != 0) {
-            if (func_0203cf94(&mTargetPos.x, &marker->mPos.x) < 0x40000000LL) {
+            if (Vec3_DistSq(&mTargetPos.x, &marker->mPos.x) < 0x40000000LL) {
                 return 1;
             }
         }
@@ -3520,7 +3521,7 @@ int FocusInFrontOfMario(dCamera_c *cam, u8 *rec) {
     return 1;
 }
 
-/* Script op: orbit pos around the target player (func_020070e8) toward the
+/* Script op: orbit pos around the target player (ApproachOrbitAroundPlayer) toward the
    record's distance, pitch and yaw; a yaw of -1 means mOrbitTargetYaw. */
 int dCamera_c::ApproachOrbit(u8 *data) {
     fx32 distTarget = ReadUnalignedShort(data) << 12;
@@ -3530,7 +3531,7 @@ int dCamera_c::ApproachOrbit(u8 *data) {
     short horzTarget = ReadUnalignedShort(data + 6);
     if (horzTarget == -1)
         horzTarget = this->mOrbitTargetYaw;
-    func_020070e8(this, distTarget, distStep, vertTarget, vertDiv, horzTarget, data[8]);
+    ApproachOrbitAroundPlayer(this, distTarget, distStep, vertTarget, vertDiv, horzTarget, data[8]);
     return 1;
 }
 
@@ -3614,7 +3615,7 @@ int CutsceneDanceCloseupFlyAbove(dCamera_c *cam) {
     int level = SublevelToLevel(gCurrentSublevel);
     if ((level == 9 && data_0209f224 == 6) || (level == 0xd && data_0209f224 == 4))
         amt = 0x800;
-    func_020070e8(cam, 0x320000, 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
+    ApproachOrbitAroundPlayer(cam, 0x320000, 0xcc, amt, 0x10, cam->mOrbitTargetYaw, 8);
     return 1;
 }
 
@@ -3658,7 +3659,7 @@ int CutsceneGrandStarStart(dCamera_c *cam) {
 }
 
 /* Script op, Super Mario 64's cutscene_grand_star_front_of_mario: orbit pos
-   (func_020070e8) from the target player toward savedLookAt's distance and
+   (ApproachOrbitAroundPlayer) from the target player toward savedLookAt's distance and
    angles, swung 0x1200 to the side. */
 int CutsceneGrandStarFrontOfMario(dCamera_c *cam) {
     int dist;
@@ -3666,7 +3667,7 @@ int CutsceneGrandStarFrontOfMario(dCamera_c *cam) {
     short horzAng;
 
     Vec3fGetDistAndAngle(&cam->mTargetPlayer->mPos, &cam->savedLookAt, &dist, &vertAng, &horzAng);
-    func_020070e8(cam, dist, 0x199, vertAng, 0x20, (horzAng + 0x1200), 0x14);
+    ApproachOrbitAroundPlayer(cam, dist, 0x199, vertAng, 0x20, (horzAng + 0x1200), 0x14);
     return 1;
 }
 

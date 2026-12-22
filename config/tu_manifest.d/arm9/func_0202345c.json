@@ -6,9 +6,9 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "The soft reset TU: func_0202345c, func_02023498 and func_02023544, .text 0x0202345c..0x02023598, gapless in config/arm9/delinks.txt between func_0202341c and d_s_boot.cpp (dScBoot_c_classInit at 0x02023598).",
+    "The soft reset TU: func_0202345c, UpdateSoftReset and func_02023544, .text 0x0202345c..0x02023598, gapless in config/arm9/delinks.txt between func_0202341c and d_s_boot.cpp (dScBoot_c_classInit at 0x02023598).",
     "arm9 .bss follows .text TU order, and each TU's data objects are ALIGNALL(4) slots sorted by ascending size (notes/mwccarm-codegen.md 6dg), so a size drop marks a TU boundary. 0x0209f1d8..0x0209f1e8 is u8, u8, u8, then a 4-byte pointer. Below it, data_0209ee90 is the 0x348-byte Particle object (a drop to 1 byte at 0x0209f1d8). Above it, sBootJobDone is a u8 again (a drop from 4 to 1), d_s_boot's dScBoot_c task handle; the stage TU's run follows it.",
-    "Readers (config/arm9/relocs.txt and the overlay relocs): 0x0209f1dc is loaded only by func_02023498 (0x02023538), so it is file-local. 0x0209f1d8 is also loaded by the lid-close handler func_02019ac4 (0x02019dd4), func_02030a38 (0x02030a68), func_02030aa4 (0x02030b54) and ov005's MiniGm_SaveIfDirty and dScMiniGm_c::InitResources (0x020bffc4, 0x020c21dc). 0x0209f1e0 by dScene_c::BeforeBehavior (0x0202e5b0) and ov007's dScDSMT_c::InitResources (0x020cc5c8). 0x0209f1e4 by dScene_c::BeforeBehavior (0x0202e5b8) and ResetFadersAndSound (0x0202e6c4). Those three stay global.",
+    "Readers (config/arm9/relocs.txt and the overlay relocs): 0x0209f1dc is loaded only by UpdateSoftReset (0x02023538), so it is file-local. 0x0209f1d8 is also loaded by the lid-close handler func_02019ac4 (0x02019dd4), func_02030a38 (0x02030a68), func_02030aa4 (0x02030b54) and ov005's MiniGm_SaveIfDirty and dScMiniGm_c::InitResources (0x020bffc4, 0x020c21dc). 0x0209f1e0 by dScene_c::BeforeBehavior (0x0202e5b0) and ov007's dScDSMT_c::InitResources (0x020cc5c8). 0x0209f1e4 by dScene_c::BeforeBehavior (0x0202e5b8) and ResetFadersAndSound (0x0202e6c4). Those three stay global.",
     "Separate objects, not one struct: every reader reaches each at +0 of its own address (its own literal-pool word, none at an offset from a shared base), and a struct of three u8 would pack them into bytes 0..2 of one word, where the ROM gives each a 4-aligned slot."
   ],
   "sections": [
@@ -32,7 +32,7 @@
       "ordinal": 0
     },
     {
-      "symbol": "_Z13func_02023498v",
+      "symbol": "_Z15UpdateSoftResetv",
       "address": "0x02023498",
       "size": "0xac",
       "legacy_source": "src/unnamed/arm9/0202/func_0202345c.cpp",
@@ -53,21 +53,21 @@
       "address": "0x0209f1d8",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8 that turns the combo off: func_02023498 returns before reading the combo while it is nonzero. func_02030aa4 sets it when a link session starts and func_02030a38 clears it; dScMiniGm_c::InitResources sets it while gMgSaveDirty is 1 and MiniGm_SaveIfDirty clears it. The lid-close handler func_02019ac4 reads it. Read outside this TU, so global."
+      "evidence": "u8 that turns the combo off: UpdateSoftReset returns before reading the combo while it is nonzero. func_02030aa4 sets it when a link session starts and func_02030a38 clears it; dScMiniGm_c::InitResources sets it while gMgSaveDirty is 1 and MiniGm_SaveIfDirty clears it. The lid-close handler func_02019ac4 reads it. Read outside this TU, so global."
     },
     {
       "symbol": "sSoftResetComboHeld",
       "address": "0x0209f1dc",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8 latch: func_02023498 sets it with the request and clears it once data_020a0e44 (the combo) reads 0, so a held combo fires once. No reader outside this TU (one relocation, 0x02023538), so the source makes it static; the binding rewrite below publishes it at its configured address."
+      "evidence": "u8 latch: UpdateSoftReset sets it with the request and clears it once data_020a0e44 (the combo) reads 0, so a held combo fires once. No reader outside this TU (one relocation, 0x02023538), so the source makes it static; the binding rewrite below publishes it at its configured address."
     },
     {
       "symbol": "gSoftResetPending",
       "address": "0x0209f1e0",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "u8 request: func_02023498 sets it on a fresh combo and blanks input while it is set; func_02023544 clears it. dScene_c::BeforeBehavior and dScDSMT_c::InitResources read it, so global."
+      "evidence": "u8 request: UpdateSoftReset sets it on a fresh combo and blanks input while it is set; func_02023544 clears it. dScene_c::BeforeBehavior and dScDSMT_c::InitResources read it, so global."
     },
     {
       "symbol": "gSoftResetFader",

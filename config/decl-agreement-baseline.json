@@ -57,7 +57,7 @@
    "src/minigames/d_s_mg_trampoline2.cpp": ["return:Vec2s"]
   },
   "data_020a0dd8": {
-   "src/unnamed/arm9/0203/func_0203b9bc.c": ["return:TPData"]
+   "src/ReadTouchPanel.c": ["return:TPData"]
   },
   "data_020a0ebc": {
    "src/game/actors/d_a_ch_room.cpp": ["return:Vector3"],

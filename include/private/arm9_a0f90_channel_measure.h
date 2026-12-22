@@ -2,9 +2,9 @@
 #define PRIVATE_ARM9_A0F90_CHANNEL_MEASURE_H
 
 /*
- * The wireless channel measurement func_0203e20c starts with func_0203f9d4
+ * The wireless channel measurement func_0203e20c starts with ChannelMeasure_Start
  * (the shape of the NitroSDK wireless sample library's): the reply it ends
- * with, and the caller's callback that receives it, which data_020a0f90
+ * with, and the caller's callback that receives it, which gChannelMeasureCallback
  * keeps until WM_End. Coined names; plain C types.
  */
 
@@ -20,9 +20,9 @@ typedef void (*ChannelMeasureCallback)(ChannelMeasureReply *);
 extern "C" {
 #endif
 
-extern ChannelMeasureCallback data_020a0f90;
+extern ChannelMeasureCallback gChannelMeasureCallback;
 
-void func_0203f9d4(void *, ChannelMeasureCallback);
+void ChannelMeasure_Start(void *, ChannelMeasureCallback);
 
 #ifdef __cplusplus
 }

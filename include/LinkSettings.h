@@ -60,7 +60,7 @@
  * Which byte was meant is not recoverable. It was not 0x11: the link
  * exchanges only the first 0x11 settings bytes (0x12..0x22), which fill the
  * last 0x11 bytes of the 0x20-byte packet data_020a1020, and 0x20 bytes per
- * console is what func_0203fa50 shares, so record byte 0x23 had no room to
+ * console is what Wireless_StartDataSharing shares, so record byte 0x23 had no room to
  * travel. Settings bytes 5..0x0f are never used and would have fit. */
 #define LINK_BYTE_SYNC_POSITION 0x10
 #define LINK_BYTE_SYNC_WINGS    0x10 /* presumably meant to differ (see above) */

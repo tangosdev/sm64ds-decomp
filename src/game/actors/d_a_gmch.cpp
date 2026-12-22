@@ -98,7 +98,8 @@ struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = 0x2000; v.z = 0; }
  * not redeclare the member constructors.
  *
  * Of the original 54 declarations, exactly NINE had more than one type spelling
- * across the 36 shards: Vec3_Dist, dActor_c::DistToCPlayer, func_02038414,
+ * across the 36 shards: Vec3_Dist, dActor_c::DistToCPlayer,
+ * dBgCh_Actr::UpdateDiscreteNoLava_2_Veneer,
  * dExtAnmModel_c::SetAnim, Vec3_HorzAngle, DecIfAbove0_Byte, Sound::PlayBank0,
  * ApproachLinear and RandomIntInternal.  Collapsing each onto ONE spelling was
  * measured, not assumed, and eight of the nine cost nothing:
@@ -108,7 +109,8 @@ struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = 0x2000; v.z = 0; }
  *   the same declaration written twice.
  *
  *   FIVE disagreed only about something no call site can see: a return value
- *   that every caller discards or compares against zero (func_02038414,
+ *   that every caller discards or compares against zero
+ *   (dBgCh_Actr::UpdateDiscreteNoLava_2_Veneer,
  *   dExtAnmModel_c::SetAnim, DecIfAbove0_Byte) or which pointer type spells the same
  *   address (Vec3_HorzAngle, dExtAnmModel_c::SetAnim, and ApproachLinear, which
  *   takes the short & its mangled name encodes).
@@ -276,7 +278,7 @@ void daGmch_c::CheckPlayerContact()
 void daGmch_c::ApplySlopeToVertSpeed(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava_2_Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(floorNormal);
         if (floorNormal.y != 0) {
@@ -349,7 +351,7 @@ int daGmch_c::UpdateState8()
     mAngle.x = mAngle.x - 0x1000;
     mAnmModel.Advance();
     UpdatePos(&mdCcAc_c);
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     if (mWithMeshClsn.JustHitGround() != 0 || DecIfAbove0_Byte(&mTimer) == 0) {
         SpawnCoinsAndDie();
     }
@@ -378,7 +380,7 @@ int daGmch_c::EnterState8()
 /* The angle reset is on the IsOnGround path, not the JustHitGround one. */
 int daGmch_c::UpdateState7()
 {
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     mAngle.x = mAngle.x + 0x1000;
     if (mWithMeshClsn.JustHitGround() != 0) {
         mSpeed.y = mSpeed.y * -0x3c / 100;

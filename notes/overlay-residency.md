@@ -91,7 +91,7 @@ backwards, which is why `possible()` takes the referring function.
 | 5 | [ov005](../config/arm9/overlays/ov005/symbols.txt) |
 | 0x169..0x186 (minigames, `IsMinigameActorID`) | [ov006](../config/arm9/overlays/ov006/symbols.txt) |
 
-`func_0201a694` unloads the previous one before loading the next and tracks it in a
+`SceneOverlayCreateHook` unloads the previous one before loading the next and tracks it in a
 single word `data_0208ee4c`, so **exactly one of {[ov002](../config/arm9/overlays/ov002/symbols.txt), [ov003](../config/arm9/overlays/ov003/symbols.txt), [ov005](../config/arm9/overlays/ov005/symbols.txt), [ov006](../config/arm9/overlays/ov006/symbols.txt), [ov007](../config/arm9/overlays/ov007/symbols.txt)}
 is resident**. Scene 6 additionally loads [ov075](../config/arm9/overlays/ov075/symbols.txt) once (file select).
 
@@ -101,7 +101,7 @@ And `src/unnamed/arm9/0201/func_0201a5cc.c:8`:
 if (id == (int)&overlay_6) LoadOverlay((int)&overlay_4);
 ```
 
-**[ov006](../config/arm9/overlays/ov006/symbols.txt) always drags [ov004](../config/arm9/overlays/ov004/symbols.txt) in with it** (`func_0201a754` mirrors the unload). Since
+**[ov006](../config/arm9/overlays/ov006/symbols.txt) always drags [ov004](../config/arm9/overlays/ov004/symbols.txt) in with it** (`UnloadSceneOverlay` mirrors the unload). Since
 [ov004](../config/arm9/overlays/ov004/symbols.txt) overlaps [ov000](../config/arm9/overlays/ov000/symbols.txt), that is a second, independent proof for the [ov006](../config/arm9/overlays/ov006/symbols.txt) -> [ov004](../config/arm9/overlays/ov004/symbols.txt)
 family.
 

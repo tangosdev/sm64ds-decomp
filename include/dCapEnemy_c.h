@@ -68,8 +68,8 @@ struct dCapEnemy_c : dEnemyBase_c {
     void UpdateCapPos(const Vector3 & pos, const Vector3_16 & rot);
     /* 0x02005e28 / 0x02005ed8. Address names: the cartridge has no English ones.
        Both take this enemy (mCapId, mCapIcon), not another class. */
-    int func_02005e28();
-    void func_02005ed8();
+    int IsCapCharacterInPlay();
+    void UnlinkCapIcon();
 };
 
 typedef char dCapEnemy_c_size_must_be_0x180[sizeof(dCapEnemy_c) == 0x180 ? 1 : -1];

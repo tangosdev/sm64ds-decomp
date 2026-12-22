@@ -53,16 +53,16 @@ typedef struct Ov007Model {
     /* 0x08: flags & 2 only: the next frame's pose; on in-between frames
      * func_ov007_020bc02c averages it into transforms */
     union Matrix4x3 *nextTransforms;
-    /* 0x0c: flags & 4 only; func_020462bc-sized, as dExtBlendAnmModel_c's */
+    /* 0x0c: flags & 4 only; GetBlendBufferSize-sized, as dExtBlendAnmModel_c's */
     void *blendBuffer;
     s32 numBoneAnims;              /* 0x10 */
     struct BCA_File **boneAnims;   /* 0x14: boneAnim->anim indexes it (UpdateBones) */
     Ov007AnimPlayer *boneAnim;     /* 0x18 */
     s32 numTexSrtAnims;            /* 0x1c */
-    struct BTA_File **texSrtAnims; /* 0x20: func_020469e8, dExtAnmTexSRT_c */
+    struct BTA_File **texSrtAnims; /* 0x20: UpdateTexSRTAnim, dExtAnmTexSRT_c */
     Ov007AnimPlayer *texSrtAnim;   /* 0x24 */
     s32 numTexSeqAnims;            /* 0x28 */
-    struct BTP_File **texSeqAnims; /* 0x2c: func_02046bbc, dExtAnmTexPat_c */
+    struct BTP_File **texSeqAnims; /* 0x2c: UpdateTexPatAnim, dExtAnmTexPat_c */
     Ov007AnimPlayer *texSeqAnim;   /* 0x30 */
     Vector3 pos;   /* 0x34: Model_UpdateMatrix copies it into the matrix translation */
     Vector3 scale; /* 0x40: ModelComponents::Render's scale (Model_Draw) */

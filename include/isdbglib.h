@@ -4,7 +4,7 @@
 /* The IS-NITRO debugger library's overlay registration, as NitroSDK's
  * fs_overlay.c calls it from <isdbglib.h> (outside SDK_FINALROM builds).
  * isdoverlay.cpp defines both; this ROM's FS_EndOverlay and the game's
- * FS_LoadOverlayImage copy (func_02018b64) call them. Only the names
+ * FS_LoadOverlayImage copy (0x02018b64) call them. Only the names
  * fs_overlay.c uses are declared here. */
 
 #include "types.h"

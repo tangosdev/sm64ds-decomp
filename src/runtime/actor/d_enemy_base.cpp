@@ -103,13 +103,13 @@ dEnemyBase_c::~dEnemyBase_c()
 void dEnemyBase_c::UpdateWMClsn(dBgCh_Actr &clsn, unsigned int sel) {
     switch (sel) {
     case 1:
-        func_020383f0(&clsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&clsn);
         break;
     case 2:
         dBgCh_Actr_UpdateDiscreteNoLava_veneer(&clsn);
         break;
     case 3:
-        clsn.func_02038414();
+        clsn.UpdateDiscreteNoLava_2_Veneer();
         break;
     default:
         dBgCh_Actr_UpdateContinuous_Veneer(&clsn);

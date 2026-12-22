@@ -2,7 +2,7 @@
 #include "Ov007Model.h"
 
 extern void *AnimPlayer_Create(void);
-extern void func_02046d50(struct BMD_File *model, struct BTP_File *file);
+extern void PrepareTexPatAnim(struct BMD_File *model, struct BTP_File *file);
 
 /* Binds the model's texture-sequence animations: n BTP files, a fresh
  * AnimPlayer_Create player, and each nonzero file prepared against the
@@ -15,6 +15,6 @@ void func_ov007_020bc5fc(Ov007Model *m, struct BTP_File **files, int n) {
     m->texSeqAnim = AnimPlayer_Create();
     for (i = 0; i < n; i++) {
         if (m->texSeqAnims[i])
-            func_02046d50(m->model->modelFile, m->texSeqAnims[i]);
+            PrepareTexPatAnim(m->model->modelFile, m->texSeqAnims[i]);
     }
 }

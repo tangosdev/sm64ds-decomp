@@ -113,8 +113,8 @@ struct MeshEntry {
 /* The 0x30-byte runtime material ModelComponents::materials points at.
    func_020462d0 (Model4.cpp) builds one from each file BMD_Material, so the
    layout is not BMD_Material's: dExtModel_c.h types the pointer as the file
-   record, and func_02046bbc reads the same record as its MaterialState. The
-   texture SRT words at 0x08..0x18 are the ones func_020469e8 (BTA) animates. */
+   record, and UpdateTexPatAnim reads the same record as its MaterialState. The
+   texture SRT words at 0x08..0x18 are the ones UpdateTexSRTAnim (BTA) animates. */
 struct MaterialState {
     u32 textureId;     /* 0x00 - index into BMD_File::textures */
     u32 paletteId;     /* 0x04 - index into BMD_File::palettes */

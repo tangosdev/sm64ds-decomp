@@ -27,26 +27,26 @@
    ]
   },
   "arm9:0x0201a614": {
-   "name": "func_0201a614",
+   "name": "SceneOverlayDeleteHook",
    "missing": [
     "overlay_75"
    ]
   },
   "arm9:0x0201a694": {
-   "name": "func_0201a694",
+   "name": "SceneOverlayCreateHook",
    "missing": [
     "overlay_75"
    ]
   },
   "arm9:0x0201a754": {
-   "name": "func_0201a754",
+   "name": "UnloadSceneOverlay",
    "missing": [
     "overlay_4",
     "overlay_6"
    ]
   },
   "arm9:0x0201a798": {
-   "name": "func_0201a798",
+   "name": "LoadSceneOverlay",
    "missing": [
     "overlay_4",
     "overlay_6"

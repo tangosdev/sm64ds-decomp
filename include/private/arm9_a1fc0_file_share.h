@@ -40,7 +40,7 @@ typedef struct WFSiFileList {
      * loading, by AID bit */
     int req_bitmap;
     /* 0x88 -- WFSi_TaskThread opens the file by it; WFSi_OnParentSystemCallback hands it to
-     * the requesting child. Seeded per node in func_02040c34 */
+     * the requesting child. Seeded per node in WFS_Init */
     int own_id;
     /* 0x8c / 0x90 -- the region's extent in the ROM archive: a child's request
      * (offset, length) is stored here when no ready node holds it
@@ -102,7 +102,7 @@ typedef struct WFSParentContext {
     /* 0x2710 -- children answered as one group, by AID bit: WFSi_SendAck
      * sends to exactly this set once all of it is in ack_bitmap, leaves
      * it out of any other send, and clears it when a member's reply no
-     * longer matches; func_02040c34 zeroes it */
+     * longer matches; WFS_Init zeroes it */
     int sync_bitmap;
     /* 0x2714 -- WFSi_SendAck sets it after a send and waits; the send
      * callback WFSi_OnSendMessageDone clears it */
@@ -113,7 +113,7 @@ typedef struct WFSParentContext {
     /* 0x271c -- children with a region open, by AID bit: WFSi_OnParentSystemCallback sets
      * the bit on each open request (message kind 0); WFSi_SendAck clears it
      * when it answers that child's release (kind 2) and masks it by
-     * all_bitmap; func_02040c34 zeroes it */
+     * all_bitmap; WFS_Init zeroes it */
     int busy_bitmap;
     /* 0x2720 -- WFSi_OnParentSystemCallback: a request named another packet size;
      * WFSi_SendAck applies new_packet_size once busy_count is 0 */
@@ -128,7 +128,7 @@ typedef struct WFSParentContext {
 
 /* Child area at +0x440. */
 typedef struct WFSChildContext {
-    /* 0x000 -- a WBTBlockInfoTable: func_02040c34 points entry i at the 0x28-byte
+    /* 0x000 -- a WBTBlockInfoTable: WFS_Init points entry i at the 0x28-byte
      * WBTBlockInfo at 0xc0 + i * 0x28; WFSi_OnChildSystemCallback passes the table to
      * WBT_GetBlockInfo (WBT_GetBlockInfo) */
     void *block_info_table[0x10];
@@ -139,7 +139,7 @@ typedef struct WFSChildContext {
      * points entry 0 at recv_pkt_bmp_buf */
     void *recv_buf_packet_bmp_table[0x10];
     /* 0x0c0 -- the sixteen 0x28-byte WBTBlockInfo block_info_table points at
-     * (func_02040c34) */
+     * (WFS_Init) */
     unsigned char block_info[0x10][0x28];
     /* 0x340 -- WFS_Start's WM_ReadStatus copy of the WM status block;
      * it reads the aid */
@@ -153,7 +153,7 @@ typedef struct WFSChildContext {
     int block_id;
 } WFSChildContext;
 
-/* The wireless file-sharing work block at data_020a1fc0. func_02040c34 stores
+/* The wireless file-sharing work block at data_020a1fc0. WFS_Init stores
  * its five arguments in the fields whose comments name them. */
 typedef struct WFSWork {
     int is_parent;           /* 0x00 -- isParent; the parent builds the node pool at +0x440,

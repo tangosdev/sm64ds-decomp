@@ -9,7 +9,7 @@
  *
  * 0x14 BYTES, and the two halves are pinned by different functions.
  *
- * The writer is func_02037eb0, which takes the CLPS entry BY VALUE as a pair of
+ * The writer is SetSurfaceInfo, which takes the CLPS entry BY VALUE as a pair of
  * words and the normal by pointer:
  *
  *     o->a = ab.a;  o->b = ab.b;                 -> 0x00, 0x04   the CLPS entry

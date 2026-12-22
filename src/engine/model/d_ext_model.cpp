@@ -88,10 +88,10 @@ extern "C" void func_02045e2c(int obj, int i, BCA_File *a, int b);
 
 /* local extern: no header declares it; sizes the mBlendBuffer blend buffer off the
    file: numBones matrices. */
-extern "C" int func_020462bc(void *file);
+extern "C" int GetBlendBufferSize(void *file);
 /* local extern: no header declares it; initializes ModelComponents' side of
-   the blend buffer. Spelled (int *, int) the way func_020462b4.c defines it */
-void func_020462b4(int *data, int buf);
+   the blend buffer. Spelled (int *, int) the way SetBlendBuffer.c defines it */
+void SetBlendBuffer(int *data, int buf);
 /* local extern: dExtShadowModel_c's live list head, and the flag RenderAll
    sets once it has drawn the list (InitModel stops linking until CleanAll) */
 /* sShadowModelList is defined with the common-model pool below.
@@ -110,11 +110,11 @@ void func_0203c178(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz);
 /* local extern: the texture-animation helpers. Each Prepare's ROM body is a
    0xc long-call veneer (ldr ip, [pc]; bx ip); the registers pass through
    untouched, so the helper's own two-argument signature is the call surface. */
-void func_02046d50(BMD_File *model, BTP_File *file);
-void func_02046bbc(ModelComponents *model, BTP_File *file, unsigned int frame);
-void func_02046b64(BMD_File *model, BTA_File *file);
-void func_020469e8(ModelComponents *model, BTA_File *file, int frame);
-void func_020470e8(BMD_File *model, BMA_File *file);
+void PrepareTexPatAnim(BMD_File *model, BTP_File *file);
+void UpdateTexPatAnim(ModelComponents *model, BTP_File *file, unsigned int frame);
+void PrepareTexSRTAnim(BMD_File *model, BTA_File *file);
+void UpdateTexSRTAnim(ModelComponents *model, BTA_File *file, int frame);
+void PrepareMaterialAnim(BMD_File *model, BMA_File *file);
 void func_02046e28(ModelComponents *model, BMA_File *file, unsigned short frame);
 }
 
@@ -328,7 +328,7 @@ void dExtSimpleModel_c::SetPolygonID(int id) {
     data.SetPolygonID(id);
 }
 
-void dExtSimpleModel_c::func_02016aac(int id, int index) {
+void dExtSimpleModel_c::SetMaterialPolygonID(int id, int index) {
     data.SetMaterialPolygonID(id, index);
 }
 
@@ -366,7 +366,7 @@ void dExtSimpleModel_c::func_020169f4(int color) {
     data.SetEmission(color);
 }
 
-void dExtSimpleModel_c::func_020169d8(int index, unsigned int value) {
+void dExtSimpleModel_c::SetMaterialEmission(int index, unsigned int value) {
     data.SetMaterialEmission(value, index);
 }
 
@@ -464,14 +464,14 @@ int dExtBlendAnmModel_c::DoSetFile(char *file, int a, int b) {
 }
 
 /* DoSetFile's tail: allocates the mBlendBuffer blend buffer sized off the file and
-   hands it plus the ModelComponents member to func_020462b4. It sits between
+   hands it plus the ModelComponents member to SetBlendBuffer. It sits between
    UpdateVerts and DoSetFile in the ROM. Coined name. */
 int dExtBlendAnmModel_c::InitBlendBuffer(char *file) {
-    mBlendBuffer = ::operator new[](func_020462bc(file));
+    mBlendBuffer = ::operator new[](GetBlendBufferSize(file));
     void *p = mBlendBuffer;
     if (p == 0)
         return 0;
-    func_020462b4((int *)&data, (int)p);
+    SetBlendBuffer((int *)&data, (int)p);
     return 1;
 }
 
@@ -878,12 +878,12 @@ void dExtAnmTexPat_c::SetFile(BTP_File &animFile, int flags, fx32 speed, u16 sta
 }
 
 void dExtAnmTexPat_c::Update(ModelComponents &model) {
-    func_02046bbc(&model, file, (u16)((u32)currFrame >> 12));
+    UpdateTexPatAnim(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmTexPat_c::Prepare(BMD_File &model, BTP_File &animFile) {
-    func_02046d50(&model, &animFile);
+    PrepareTexPatAnim(&model, &animFile);
 }
 
 /* ---------------------------------------------------------------------------
@@ -908,12 +908,12 @@ void dExtAnmTexSRT_c::SetFile(BTA_File &animFile, int flags, fx32 speed, u16 sta
 }
 
 void dExtAnmTexSRT_c::Update(ModelComponents &model) {
-    func_020469e8(&model, file, (u16)((u32)currFrame >> 12));
+    UpdateTexSRTAnim(&model, file, (u16)((u32)currFrame >> 12));
 }
 
 /* Static: no this. */
 void dExtAnmTexSRT_c::Prepare(BMD_File &model, BTA_File &animFile) {
-    func_02046b64(&model, &animFile);
+    PrepareTexSRTAnim(&model, &animFile);
 }
 
 /* ---------------------------------------------------------------------------
@@ -943,5 +943,5 @@ void dExtAnmMaterial_c::Update(ModelComponents &model) {
 
 /* Static: no this. */
 void dExtAnmMaterial_c::Prepare(BMD_File &model, BMA_File &animFile) {
-    func_020470e8(&model, &animFile);
+    PrepareMaterialAnim(&model, &animFile);
 }

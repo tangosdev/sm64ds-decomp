@@ -18,7 +18,7 @@
  *   names. Helpers those ticks call take the same Ukiki, so they are
  *   methods too.
  * - func_0201267c and PlayBank3 are the bank-3 wrappers.
- *   func_02012790 is Sound::Play2D(2, id). func_020383f0 and
+ *   func_02012790 is Sound::Play2D(2, id). dBgCh_Actr_UpdateContinuousNoLava_Veneer and
  *   dBgCh_Actr_UpdateContinuous_Veneer are the tail-call veneers the
  *   bl targets. dBgCh_Actr::GetSphereResult returns its argument plus 0x30;
  *   GetFloorResult is the previous symbol, and this TU still calls
@@ -334,7 +334,7 @@ void daMky_c::UpdateFloorAndWalls(dBgCh_Actr *w) {
     if (IsFlagSet(this, 0x4000))
         return;
     if (IsUkikiThief(this) && this->mState != 9)
-        func_020383f0(&this->mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&this->mWithMeshClsn);
     else
         dBgCh_Actr_UpdateContinuous_Veneer(&this->mWithMeshClsn);
     if (w->IsOnGround() != 0) {

@@ -18,7 +18,7 @@
  * real argument lands in r1 either way.
  *
  * deslop leftovers:
- *   - func_02038414 is the veneer onto
+ *   - UpdateDiscreteNoLava_2_Veneer is the veneer onto
  *   dBgCh_Actr::UpdateDiscreteNoLava_2 (UpdateKnockback,
  *   UpdateMegaKill, UpdateFloorAndWalls).
  *   - UpdateFloorAndWalls copies the floor and wall collision normals;
@@ -359,7 +359,7 @@ int daSanbo_c::UpdateKnockback() {
         if (p1)
             p1->callbackScale = 0x7fff;
     }
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     if (mWithMeshClsn.JustHitGround() != 0)
         PoofAndDestroy();
     return 1;
@@ -441,7 +441,7 @@ int daSanbo_c::UpdateMegaKill() {
     if (IsActorID(this, SANBO_HEAD))
         mAngle.x = (mAngle.x - 0x1000);
     UpdatePos(&mdCcAc_c);
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     if (mWithMeshClsn.JustHitGround() || !DecIfAbove0_Byte(&mTimer))
         PoofAndDestroy();
     return 1;
@@ -490,7 +490,7 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 n0;
     Vector3 n1;
 
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava_2_Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(n0);
         if (n0.y != 0) {

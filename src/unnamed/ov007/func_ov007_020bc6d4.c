@@ -3,7 +3,7 @@
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
 extern int func_02046564(void *p);
-extern int func_020462bc(void *p);
+extern int GetBlendBufferSize(void *p);
 extern void *AnimPlayer_Create(void);
 extern void Model_Init(Ov007Model *self);
 
@@ -36,7 +36,7 @@ Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
     else
         m->nextTransforms = 0;
     if (m->flags & 4) {
-        m->blendBuffer = func_ov007_020c3df4(0, func_020462bc(file));
+        m->blendBuffer = func_ov007_020c3df4(0, GetBlendBufferSize(file));
         m->blendAnim = AnimPlayer_Create();
     } else {
         m->blendBuffer = 0;

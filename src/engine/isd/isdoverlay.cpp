@@ -7,8 +7,8 @@
  * m_info[i].m_VMA, m_info[i].m_SIZE, nVMA, nIndex and nWrapSize.
  *
  * The debugger keeps two tables, one for each processor, and data_020a9ec0
- * points at them. Only the two editors here read that pointer. FS_LoadOverlayImage
- * (func_02018b64) records each overlay it loads with _ISDbgLib_RegistOverlayInfo, and
+ * points at them. Only the two editors here read that pointer. The game's FS_LoadOverlayImage
+ * copy (0x02018b64) records each overlay it loads with _ISDbgLib_RegistOverlayInfo, and
  * FS_EndOverlay removes it again with _ISDbgLib_UnregistOverlayInfo.
  *
  * Why these six functions are one file:
@@ -68,7 +68,7 @@ extern "C" {
 
 struct OverlayInfo {
     u32 m_VMA;     /* load address */
-    u32 romOffset; /* func_02018b64 passes the overlay's ROM offset */
+    u32 romOffset; /* FS_LoadOverlayImage passes the overlay's ROM offset */
     u32 m_SIZE;
     u32 unused; /* zeroed on insert, never read */
 };
@@ -178,7 +178,7 @@ void SavedIntState::func_0206d868() const {
 /* Record [nVMA, nVMA + size) at ROM offset lma in table type, in address
  * order. Entries it covers are deleted or trimmed, an entry it starts
  * inside is split, and an entry with the same start takes the new ROM
- * offset and size. func_02018b64 (FS_LoadOverlayImage) calls it for each
+ * offset and size. The game's FS_LoadOverlayImage calls it for each
  * overlay it loads. Returns 0 for a bad type.
  *
  * The asserts index the entries after i as m_info[i + j]. Here j is the

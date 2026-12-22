@@ -1,0 +1,143 @@
+{
+  "id": "arm9/WatchdogAlarm",
+  "module": "arm9",
+  "source": "src/WatchdogAlarm.cpp",
+  "promoted_source": "src/WatchdogAlarm.cpp",
+  "status": "promoted",
+  "boundary_confidence": "medium",
+  "boundary_evidence": [
+    "Seven functions, .text 0x0201aa18..0x0201ab04, gapless in config/arm9/delinks.txt between func_0201a9fc.c (0x0201a9fc..0x0201aa18) and Message2.cpp (Message::EndTalk at 0x0201ab04, a different class).",
+    "TOP and BOTTOM EDGE: the watchdog's own constructor (0x0201aa18) and destructor (0x0201aaec) enclose the Alarm members, and each calls the Alarm structor beside it (0x0201aad4, 0x0201aab0); __sinit_func_0201a96c.cpp calls the first and registers the last.",
+    "Every one of the seven is one out-of-line member of WatchdogAlarm or its Alarm, in reverse source order, each a complete-object structor or a plain member; the base-object twins mwcc also emits have no cartridge copy (compiler_only_output).",
+    "Confidence medium: the class names are coined and no ROM RTTI or file name ties the run; func_0201a9fc (0x0201a9fc..0x0201aa18, a plain C function over the same object) may belong to the same original file."
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "start": "0x0201aa18",
+      "end": "0x0201ab04"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "_ZN13WatchdogAlarmC1Ev",
+      "address": "0x0201aa18",
+      "size": "0x38",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201aa18.cpp",
+      "ordinal": 0
+    },
+    {
+      "symbol": "_ZN5Alarm3SetExPFvPvES0_",
+      "address": "0x0201aa50",
+      "size": "0x54",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201aa50.c",
+      "ordinal": 1
+    },
+    {
+      "symbol": "_ZN5Alarm6CancelEv",
+      "address": "0x0201aaa4",
+      "size": "0xc",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201aaa4.c",
+      "ordinal": 2
+    },
+    {
+      "symbol": "_ZN5AlarmD1Ev",
+      "address": "0x0201aab0",
+      "size": "0x18",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201aab0.c",
+      "ordinal": 3
+    },
+    {
+      "symbol": "_ZN5Alarm6CreateEv",
+      "address": "0x0201aac8",
+      "size": "0xc",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201aac8.c",
+      "ordinal": 4
+    },
+    {
+      "symbol": "_ZN5AlarmC1Ev",
+      "address": "0x0201aad4",
+      "size": "0x18",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201aad4.c",
+      "ordinal": 5
+    },
+    {
+      "symbol": "_ZN13WatchdogAlarmD1Ev",
+      "address": "0x0201aaec",
+      "size": "0x18",
+      "legacy_source": "src/unnamed/arm9/0201/func_0201aaec.cpp",
+      "ordinal": 6
+    }
+  ],
+  "data": [],
+  "bss": [],
+  "compiler_only_output": [
+    {
+      "symbol": "_ZN13WatchdogAlarmD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object variant mwcc emits alongside WatchdogAlarm::~WatchdogAlarm (D1 _ZN13WatchdogAlarmD1Ev) from the one out-of-line destructor src/WatchdogAlarm.cpp defines; the retail link kept only D1 _ZN13WatchdogAlarmD1Ev and no configured symbol names this copy."
+    },
+    {
+      "symbol": "_ZN5AlarmC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object variant mwcc emits alongside Alarm::Alarm (C1 _ZN5AlarmC1Ev) from the one out-of-line constructor src/WatchdogAlarm.cpp defines; the retail link kept only C1 _ZN5AlarmC1Ev and no configured symbol names this copy."
+    },
+    {
+      "symbol": "_ZN5AlarmD2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object variant mwcc emits alongside Alarm::~Alarm (D1 _ZN5AlarmD1Ev) from the one out-of-line destructor src/WatchdogAlarm.cpp defines; the retail link kept only D1 _ZN5AlarmD1Ev and no configured symbol names this copy."
+    },
+    {
+      "symbol": "_ZN13WatchdogAlarmC2Ev",
+      "disposition": "deadstrip",
+      "reason": "Base-object variant mwcc emits alongside WatchdogAlarm::WatchdogAlarm (C1 _ZN13WatchdogAlarmC1Ev) from the one out-of-line constructor src/WatchdogAlarm.cpp defines; the retail link kept only C1 _ZN13WatchdogAlarmC1Ev and no configured symbol names this copy."
+    }
+  ],
+  "notes": [
+    "Hand-built manifest entry: the arm9 main module is unsegmentable, so tools/tubuild.py create has no candidate id for this range.",
+    "Promoted from seven one-symbol files (func_0201aa18..func_0201aaec) that held these bodies as free functions taking the object and returning it."
+  ],
+  "verification": {
+    "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
+    "toolchain": "tools/mwccarm/2004/b56/mwccarm.exe",
+    "flags": "-O4,p -enum int -lang c++ -char signed -interworking -proc arm946e -gccext,on -msgstyle gcc -Cpp_exceptions off",
+    "object": "build/tu/arm9-WatchdogAlarm/WatchdogAlarm.o (gitignored)",
+    "comparison": "tools/match.py extract_func+compare (bytes/relocs) AND tools/objisolate.py plan() (relocation type/addend) AND tools/reloc_audit.py check_destinations() (relocation target identity)",
+    "functions_matched": 7,
+    "functions_declared": 7,
+    "compilerOnlyOutput": {
+      "requested": [
+        "_ZN13WatchdogAlarmD2Ev",
+        "_ZN5AlarmC2Ev",
+        "_ZN5AlarmD2Ev",
+        "_ZN13WatchdogAlarmC2Ev"
+      ],
+      "deadstripped": [
+        "_ZN13WatchdogAlarmC2Ev",
+        "_ZN13WatchdogAlarmD2Ev",
+        "_ZN5AlarmC2Ev",
+        "_ZN5AlarmD2Ev"
+      ],
+      "droppedSections": [
+        7,
+        8,
+        13,
+        14,
+        21,
+        22,
+        23,
+        24
+      ],
+      "data": [],
+      "dataExternalized": [],
+      "canonicalDuplicates": []
+    },
+    "criteria": {
+      "every_declared_function_defined": "PASS",
+      "every_declared_function_bytes_match": "PASS",
+      "declared_function_set_equals_defined_function_set": "PASS",
+      "functions_occur_in_expected_order": "PASS",
+      "relocation_destinations_verified": "PASS"
+    }
+  }
+}

@@ -3,16 +3,16 @@
 
 #include "nitro/spi/tp.h"
 
-/* One frame's input as the link exchanges it, 0x24 bytes. func_0203df40
+/* One frame's input as the link exchanges it, 0x24 bytes. UpdateLinkInput
  * samples this console's into data_020a1040 every frame; data_020a1154 holds
- * the four players' (func_0203db64 clears all 0x90 bytes). The layout is
- * func_0203df40's. Every user is in src/engine/link/unit0203d7b8.cpp. */
+ * the four players' (InitLink clears all 0x90 bytes). The layout is
+ * UpdateLinkInput's. Every user is in src/engine/link/unit0203d7b8.cpp. */
 typedef struct PlayerInputRecord {
-    s32 frame;    /* 0x00 -- counted up once per frame by func_0203df40 */
-    TPData touch; /* 0x04 -- the calibrated sample func_0203b9bc returns */
-    /* 0x0c -- 0x8000 set every frame (func_0203df40), 0x4000 the load request
+    s32 frame;    /* 0x00 -- counted up once per frame by UpdateLinkInput */
+    TPData touch; /* 0x04 -- the calibrated sample ReadTouchPanel returns */
+    /* 0x0c -- 0x8000 set every frame (UpdateLinkInput), 0x4000 the load request
      * (func_0203d918, func_0203d930), 0x1000 the link handshake
-     * (func_0203d868, func_0203d81c), bit 0 a handshake wait (func_0203db64) */
+     * (func_0203d868, func_0203d81c), bit 0 a handshake wait (InitLink) */
     u16 flags;
     u16 keys;          /* 0x0e -- pressed buttons */
     u16 inputYaw;      /* 0x10 -- the camera's input yaw (func_0203dafc) */

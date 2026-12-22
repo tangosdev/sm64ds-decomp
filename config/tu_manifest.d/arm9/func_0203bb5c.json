@@ -46,7 +46,7 @@
       "address": "0x020a0de8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
-      "evidence": "TouchInfo gTouchInfo[4], the per-player touch records. func_0203bb60 writes all four (0x020a0de8..0x020a0df7) and func_0203bb14 clears them. The touch .bss runs TPData (8), TPCalibrateParam (8), gTouchInfo (0x10), TPData[9] (0x48) in ascending size order. Readers' pool words name gTouchInfo+1..+3, which lcf_interior defines as the interior labels data_020a0de9/dea/deb."
+      "evidence": "TouchInfo gTouchInfo[4], the per-player touch records. UpdateTouchInfo writes all four (0x020a0de8..0x020a0df7) and ClearTouchInfo clears them. The touch .bss runs TPData (8), TPCalibrateParam (8), gTouchInfo (0x10), TPData[9] (0x48) in ascending size order. Readers' pool words name gTouchInfo+1..+3, which lcf_interior defines as the interior labels data_020a0de9/dea/deb."
     }
   ],
   "init": [
@@ -103,7 +103,7 @@
     }
   ],
   "notes": [
-    "Folded __sinit_020750b4. One static EmptyInit, empty inline constructor, no destructor, so no registration node; the linker drops the object. The .bss claim 0x020a0df0..0x020a0df4 (data_020a0df0, called padding) is retired: that word is gTouchInfo[2], which func_0203bb60 writes and func_0203bb14 clears.",
+    "Folded __sinit_020750b4. One static EmptyInit, empty inline constructor, no destructor, so no registration node; the linker drops the object. The .bss claim 0x020a0df0..0x020a0df4 (data_020a0df0, called padding) is retired: that word is gTouchInfo[2], which UpdateTouchInfo writes and ClearTouchInfo clears.",
     "Defines gTouchInfo[4] over .bss 0x020a0de8..0x020a0df8. It became definable once the flat lane names (gTouchHeld at the object's start, gTouchEdge/X/Y inside it) were retired: a .bss alias at an object's start cannot be linked, interior labels can."
   ],
   "production_mode": "intact-object",

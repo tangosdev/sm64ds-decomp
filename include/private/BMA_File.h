@@ -12,7 +12,7 @@ typedef struct BMAKey {
 } BMAKey;
 
 /* A material's colour animation, resolved by name to a BMD material
- * (func_020470e8): diffuse, ambient, specular and emission RGB, then alpha. */
+ * (PrepareMaterialAnim): diffuse, ambient, specular and emission RGB, then alpha. */
 typedef struct BMAMaterialRecord {
     u16 materialId;
     u16 pad_02;
@@ -21,10 +21,10 @@ typedef struct BMAMaterialRecord {
 } BMAMaterialRecord;
 
 /* Pointers in a BMA file are relative until UpdateFileOffsets rebases them.
- * Layout read from func_020470e8 and func_02046e28; nothing past
+ * Layout read from PrepareMaterialAnim and func_02046e28; nothing past
  * materialRecords is established, so do not size or allocate this view.
  * The key values are only read (func_02046e28); the material records are not
- * const because Prepare (func_020470e8) writes each record's materialId. */
+ * const because Prepare (PrepareMaterialAnim) writes each record's materialId. */
 typedef struct BMA_File {
     u16 numFrames;
     u16 pad_02;

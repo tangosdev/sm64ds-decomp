@@ -3,7 +3,7 @@
 #include "Ov007Model.h"
 
 #include "Dst.h"
-void func_020462b4(int *p, int v);
+void SetBlendBuffer(int *p, int v);
 extern "C" void Model_ResetTransform(Ov007Model *m);
 
 /* Binds the model's file, loads its textures and palettes unless flags & 8,
@@ -18,7 +18,7 @@ extern "C" void Model_Init(Ov007Model *self) {
     }
     ((RuntimeModel *)m)->func_020462d0((Desc *)m->modelFile, (ElemA *)self->transforms);
     if ((self->flags & 4) != 0) {
-        func_020462b4((int *)m, (int)self->blendBuffer);
+        SetBlendBuffer((int *)m, (int)self->blendBuffer);
     }
     Model_ResetTransform(self);
 

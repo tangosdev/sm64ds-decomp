@@ -115,7 +115,7 @@
     },
     "arm9:0x02005324": {
       "author": "tangosdev",
-      "name": "_Z13func_02005324Pv"
+      "name": "_ZN9dCamera_c20LookTargetState_InitEv"
     },
     "arm9:0x02005348": {
       "author": "tangosdev",
@@ -135,11 +135,11 @@
     },
     "arm9:0x02005e28": {
       "author": "tangosdev",
-      "name": "_ZN11dCapEnemy_c13func_02005e28Ev"
+      "name": "_ZN11dCapEnemy_c20IsCapCharacterInPlayEv"
     },
     "arm9:0x02005ed8": {
       "author": "tangosdev",
-      "name": "_ZN11dCapEnemy_c13func_02005ed8Ev"
+      "name": "_ZN11dCapEnemy_c13UnlinkCapIconEv"
     },
     "arm9:0x02005f0c": {
       "author": "tangosdev",
@@ -199,7 +199,7 @@
     },
     "arm9:0x020070e8": {
       "author": "tangosdev",
-      "name": "_Z13func_020070e8P9dCamera_ciissss"
+      "name": "_Z25ApproachOrbitAroundPlayerP9dCamera_ciissss"
     },
     "arm9:0x020071a8": {
       "author": "tangosdev",
@@ -1751,7 +1751,7 @@
     },
     "arm9:0x02013944": {
       "author": "tangosdev",
-      "name": "_Z13func_02013944v"
+      "name": "_Z21AddGlowingRabbitFoundv"
     },
     "arm9:0x02013984": {
       "author": "tangosdev",
@@ -1839,7 +1839,7 @@
     },
     "arm9:0x02013edc": {
       "author": "ruspecial",
-      "name": "_Z13func_02013edciii"
+      "name": "_ZN7dBase_c10createRootEiji"
     },
     "arm9:0x02013ee8": {
       "author": "andrewboudreau",
@@ -1851,7 +1851,7 @@
     },
     "arm9:0x02013f28": {
       "author": "tangosdev",
-      "name": "_ZN9FatalSpin13func_02013f28Ev"
+      "name": "_ZN9FatalSpin5EnterEv"
     },
     "arm9:0x02013f4c": {
       "author": "tangosdev",
@@ -2355,7 +2355,7 @@
     },
     "arm9:0x020169d8": {
       "author": "ruspecial",
-      "name": "_ZN17dExtSimpleModel_c13func_020169d8Eij"
+      "name": "_ZN17dExtSimpleModel_c19SetMaterialEmissionEij"
     },
     "arm9:0x020169f4": {
       "author": "ruspecial",
@@ -2387,7 +2387,7 @@
     },
     "arm9:0x02016aac": {
       "author": "ruspecial",
-      "name": "_ZN17dExtSimpleModel_c13func_02016aacEii"
+      "name": "_ZN17dExtSimpleModel_c20SetMaterialPolygonIDEii"
     },
     "arm9:0x02016abc": {
       "author": "ruspecial",
@@ -2627,7 +2627,7 @@
     },
     "arm9:0x0201787c": {
       "author": "tangosdev",
-      "name": "_ZN13SharedFilePtr13func_0201787cEv"
+      "name": "_ZN13SharedFilePtr13LoadModelFileEv"
     },
     "arm9:0x020178b4": {
       "author": "tangosdev",
@@ -2719,7 +2719,7 @@
     },
     "arm9:0x02017c24": {
       "author": "tangosdev",
-      "name": "_ZN13SharedFilePtr13func_02017c24Ev"
+      "name": "_ZN13SharedFilePtr6UnloadEv"
     },
     "arm9:0x02017c54": {
       "author": "tangosdev",
@@ -2727,7 +2727,7 @@
     },
     "arm9:0x02017e0c": {
       "author": "tangosdev",
-      "name": "_ZN13SharedFilePtr13func_02017e0cEj"
+      "name": "_ZN13SharedFilePtr4InitEj"
     },
     "arm9:0x02017e34": {
       "author": "tangosdev",
@@ -2883,7 +2883,7 @@
     },
     "arm9:0x02018b64": {
       "author": "andrewboudreau",
-      "name": "func_02018b64"
+      "name": "FS_LoadOverlayImage"
     },
     "arm9:0x02018c00": {
       "author": "tangosdev",
@@ -2915,7 +2915,7 @@
     },
     "arm9:0x02018e68": {
       "author": "tangosdev",
-      "name": "func_02018e68"
+      "name": "HaltOnFileError"
     },
     "arm9:0x02018ea0": {
       "author": "andrewboudreau",
@@ -3079,11 +3079,11 @@
     },
     "arm9:0x02019dfc": {
       "author": "tangosdev",
-      "name": "func_02019dfc"
+      "name": "RestoreBacklights"
     },
     "arm9:0x02019e60": {
       "author": "tangosdev",
-      "name": "func_02019e60"
+      "name": "SaveAndTurnOffBacklights"
     },
     "arm9:0x02019ebc": {
       "author": "ruspecial",
@@ -3091,27 +3091,27 @@
     },
     "arm9:0x02019ed0": {
       "author": "tangosdev",
-      "name": "func_02019ed0"
+      "name": "SleepWhileLidClosed"
     },
     "arm9:0x02019f10": {
       "author": "tangosdev",
-      "name": "func_02019f10"
+      "name": "OnCardPulledOut"
     },
     "arm9:0x02019f64": {
       "author": "tangosdev",
-      "name": "_Z13func_02019f64Pv"
+      "name": "_Z19CardPulledOutThreadPv"
     },
     "arm9:0x02019ff4": {
       "author": "tangosdev",
-      "name": "_Z13func_02019ff4v"
+      "name": "_Z21TerminateForPulledOutv"
     },
     "arm9:0x0201a028": {
       "author": "tangosdev",
-      "name": "_Z13func_0201a028v"
+      "name": "_Z11HaltForeverv"
     },
     "arm9:0x0201a03c": {
       "author": "tangosdev",
-      "name": "func_0201a03c"
+      "name": "UserExceptionHandler"
     },
     "arm9:0x0201a054": {
       "author": "tangosdev",
@@ -3147,15 +3147,15 @@
     },
     "arm9:0x0201a4bc": {
       "author": "ruspecial",
-      "name": "func_0201a4bc"
+      "name": "WaitForFrame"
     },
     "arm9:0x0201a4d0": {
       "author": "ruspecial",
-      "name": "func_0201a4d0"
+      "name": "WaitForVBlank"
     },
     "arm9:0x0201a4e4": {
       "author": "tangosdev",
-      "name": "_Z13func_0201a4e4v"
+      "name": "_Z17InitVBlankHandlerv"
     },
     "arm9:0x0201a534": {
       "author": "tangosdev",
@@ -3163,7 +3163,7 @@
     },
     "arm9:0x0201a5cc": {
       "author": "tangosdev",
-      "name": "func_0201a5cc"
+      "name": "InstallSceneOverlayHooks"
     },
     "arm9:0x0201a5f8": {
       "author": "tangosdev",
@@ -3171,19 +3171,19 @@
     },
     "arm9:0x0201a614": {
       "author": "tangosdev",
-      "name": "func_0201a614"
+      "name": "SceneOverlayDeleteHook"
     },
     "arm9:0x0201a694": {
       "author": "tangosdev",
-      "name": "func_0201a694"
+      "name": "SceneOverlayCreateHook"
     },
     "arm9:0x0201a754": {
       "author": "tangosdev",
-      "name": "func_0201a754"
+      "name": "UnloadSceneOverlay"
     },
     "arm9:0x0201a798": {
       "author": "tangosdev",
-      "name": "func_0201a798"
+      "name": "LoadSceneOverlay"
     },
     "arm9:0x0201a7dc": {
       "author": "andrewboudreau",
@@ -3195,7 +3195,7 @@
     },
     "arm9:0x0201a8b4": {
       "author": "tangosdev",
-      "name": "func_0201a8b4"
+      "name": "WatchdogAlarmHandler"
     },
     "arm9:0x0201a96c": {
       "author": "tangosdev",
@@ -3211,31 +3211,31 @@
     },
     "arm9:0x0201aa18": {
       "author": "tangosdev",
-      "name": "_Z13func_0201aa18P13WatchdogAlarm"
+      "name": "_ZN13WatchdogAlarmC1Ev"
     },
     "arm9:0x0201aa50": {
       "author": "tangosdev",
-      "name": "func_0201aa50"
+      "name": "_ZN5Alarm3SetExPFvPvES0_"
     },
     "arm9:0x0201aaa4": {
       "author": "ruspecial",
-      "name": "func_0201aaa4"
+      "name": "_ZN5Alarm6CancelEv"
     },
     "arm9:0x0201aab0": {
       "author": "tangosdev",
-      "name": "func_0201aab0"
+      "name": "_ZN5AlarmD1Ev"
     },
     "arm9:0x0201aac8": {
       "author": "ruspecial",
-      "name": "func_0201aac8"
+      "name": "_ZN5Alarm6CreateEv"
     },
     "arm9:0x0201aad4": {
       "author": "tangosdev",
-      "name": "func_0201aad4"
+      "name": "_ZN5AlarmC1Ev"
     },
     "arm9:0x0201aaec": {
       "author": "tangosdev",
-      "name": "_Z13func_0201aaecP13WatchdogAlarm"
+      "name": "_ZN13WatchdogAlarmD1Ev"
     },
     "arm9:0x0201ab04": {
       "author": "tangosdev",
@@ -3527,7 +3527,7 @@
     },
     "arm9:0x0202044c": {
       "author": "tangosdev",
-      "name": "func_0202044c"
+      "name": "SetOamAnimationFrame"
     },
     "arm9:0x0202048c": {
       "author": "andrewboudreau",
@@ -3867,7 +3867,7 @@
     },
     "arm9:0x02023498": {
       "author": "tangosdev",
-      "name": "_Z13func_02023498v"
+      "name": "_Z15UpdateSoftResetv"
     },
     "arm9:0x02023544": {
       "author": "tangosdev",
@@ -4563,7 +4563,7 @@
     },
     "arm9:0x0202fd2c": {
       "author": "tangosdev",
-      "name": "_Z13func_0202fd2cv"
+      "name": "_Z16ClearKuppaScriptv"
     },
     "arm9:0x0202fd4c": {
       "author": "ruspecial",
@@ -5415,7 +5415,7 @@
     },
     "arm9:0x02037eb0": {
       "author": "tangosdev",
-      "name": "_Z13func_02037eb0P11SurfaceInfo4CLPSP7Vector3"
+      "name": "_Z14SetSurfaceInfoP11SurfaceInfo4CLPSP7Vector3"
     },
     "arm9:0x02037ee4": {
       "author": "tangosdev",
@@ -5503,7 +5503,7 @@
     },
     "arm9:0x020381cc": {
       "author": "tangosdev",
-      "name": "_Z13func_020381ccPviPS_"
+      "name": "_Z12GetCLPSEntryPviPS_"
     },
     "arm9:0x0203821c": {
       "author": "tangosdev",
@@ -5535,7 +5535,7 @@
     },
     "arm9:0x020383f0": {
       "author": "ruspecial",
-      "name": "func_020383f0"
+      "name": "dBgCh_Actr_UpdateContinuousNoLava_Veneer"
     },
     "arm9:0x020383fc": {
       "author": "andrewboudreau",
@@ -5543,11 +5543,11 @@
     },
     "arm9:0x02038408": {
       "author": "ruspecial",
-      "name": "_Z13func_02038408P10dBgCh_Actr"
+      "name": "_Z45dBgCh_Actr_UpdateContinuousExceptSlot0_VeneerP10dBgCh_Actr"
     },
     "arm9:0x02038414": {
       "author": "ruspecial",
-      "name": "_ZN10dBgCh_Actr13func_02038414Ev"
+      "name": "_ZN10dBgCh_Actr29UpdateDiscreteNoLava_2_VeneerEv"
     },
     "arm9:0x02038420": {
       "author": "andrewboudreau",
@@ -6143,11 +6143,11 @@
     },
     "arm9:0x0203b9bc": {
       "author": "tangosdev",
-      "name": "func_0203b9bc"
+      "name": "ReadTouchPanel"
     },
     "arm9:0x0203bb14": {
       "author": "tangosdev",
-      "name": "func_0203bb14"
+      "name": "ClearTouchInfo"
     },
     "arm9:0x0203bb5c": {
       "author": "tangosdev",
@@ -6155,19 +6155,19 @@
     },
     "arm9:0x0203bb60": {
       "author": "tangosdev",
-      "name": "func_0203bb60"
+      "name": "UpdateTouchInfo"
     },
     "arm9:0x0203bbc0": {
       "author": "tangosdev",
-      "name": "func_0203bbc0"
+      "name": "InitTouchPanel"
     },
     "arm9:0x0203bc50": {
       "author": "tangosdev",
-      "name": "func_0203bc50"
+      "name": "ClearPadData"
     },
     "arm9:0x0203bc7c": {
       "author": "andrewboudreau",
-      "name": "func_0203bc7c"
+      "name": "UpdatePadData"
     },
     "arm9:0x0203bd24": {
       "author": "tangosdev",
@@ -6535,7 +6535,7 @@
     },
     "arm9:0x0203ccd4": {
       "author": "tangosdev",
-      "name": "func_0203ccd4"
+      "name": "Vec3_RotateY"
     },
     "arm9:0x0203cd80": {
       "author": "tangosdev",
@@ -6567,7 +6567,7 @@
     },
     "arm9:0x0203cf94": {
       "author": "tangosdev",
-      "name": "func_0203cf94"
+      "name": "Vec3_DistSq"
     },
     "arm9:0x0203cfdc": {
       "author": "tangosdev",
@@ -6783,7 +6783,7 @@
     },
     "arm9:0x0203daac": {
       "author": "tangosdev",
-      "name": "func_0203daac"
+      "name": "GetPlayerCount"
     },
     "arm9:0x0203dabc": {
       "author": "tangosdev",
@@ -6819,15 +6819,15 @@
     },
     "arm9:0x0203db64": {
       "author": "tangosdev",
-      "name": "func_0203db64"
+      "name": "InitLink"
     },
     "arm9:0x0203df40": {
       "author": "andrewboudreau",
-      "name": "func_0203df40"
+      "name": "UpdateLinkInput"
     },
     "arm9:0x0203e0ac": {
       "author": "andrewboudreau",
-      "name": "func_0203e0ac"
+      "name": "CopyInputToAllPlayers"
     },
     "arm9:0x0203e20c": {
       "author": "tangosdev",
@@ -6835,11 +6835,11 @@
     },
     "arm9:0x0203e978": {
       "author": "tangosdev",
-      "name": "func_0203e978"
+      "name": "OnChannelMeasured"
     },
     "arm9:0x0203e9a8": {
       "author": "tangosdev",
-      "name": "func_0203e9a8"
+      "name": "MBParentStateCallback"
     },
     "arm9:0x0203ea5c": {
       "author": "tangosdev",
@@ -6847,67 +6847,67 @@
     },
     "arm9:0x0203f604": {
       "author": "tangosdev",
-      "name": "func_0203f604"
+      "name": "Wireless_WfsAlloc"
     },
     "arm9:0x0203f644": {
       "author": "ruspecial",
-      "name": "func_0203f644"
+      "name": "Wireless_OnWfsState"
     },
     "arm9:0x0203f650": {
       "author": "tangosdev",
-      "name": "func_0203f650"
+      "name": "ChannelMeasure_Report"
     },
     "arm9:0x0203f6a4": {
       "author": "tangosdev",
-      "name": "func_0203f6a4"
+      "name": "ChannelMeasure_SetState"
     },
     "arm9:0x0203f6b4": {
       "author": "tangosdev",
-      "name": "func_0203f6b4"
+      "name": "ChannelMeasure_EndWm"
     },
     "arm9:0x0203f6e8": {
       "author": "tangosdev",
-      "name": "func_0203f6e8"
+      "name": "ChannelMeasure_Finish"
     },
     "arm9:0x0203f714": {
       "author": "tangosdev",
-      "name": "_ZN24WMMeasureChannelCallback13func_0203f714Ev"
+      "name": "_ZN24WMMeasureChannelCallback10OnMeasuredEv"
     },
     "arm9:0x0203f818": {
       "author": "tangosdev",
-      "name": "func_0203f818"
+      "name": "ChannelMeasure_MeasureNext"
     },
     "arm9:0x0203f8a4": {
       "author": "tangosdev",
-      "name": "func_0203f8a4"
+      "name": "ChannelMeasure_Begin"
     },
     "arm9:0x0203f920": {
       "author": "tangosdev",
-      "name": "func_0203f920"
+      "name": "ChannelMeasure_WmCallback"
     },
     "arm9:0x0203f9d4": {
       "author": "tangosdev",
-      "name": "func_0203f9d4"
+      "name": "ChannelMeasure_Start"
     },
     "arm9:0x0203fa50": {
       "author": "tangosdev",
-      "name": "func_0203fa50"
+      "name": "Wireless_StartDataSharing"
     },
     "arm9:0x0203faa8": {
       "author": "tangosdev",
-      "name": "func_0203faa8"
+      "name": "Wireless_StartMP"
     },
     "arm9:0x0203fb5c": {
       "author": "tangosdev",
-      "name": "func_0203fb5c"
+      "name": "Wireless_StartConnect"
     },
     "arm9:0x0203fb98": {
       "author": "tangosdev",
-      "name": "func_0203fb98"
+      "name": "Wireless_StartParent"
     },
     "arm9:0x0203fbc4": {
       "author": "tangosdev",
-      "name": "func_0203fbc4"
+      "name": "Wireless_SetParentParameter"
     },
     "arm9:0x0203fbfc": {
       "author": "tangosdev",
@@ -6915,107 +6915,107 @@
     },
     "arm9:0x0203fc38": {
       "author": "tangosdev",
-      "name": "func_0203fc38"
+      "name": "Wireless_SetIndCallback"
     },
     "arm9:0x0203fc74": {
       "author": "tangosdev",
-      "name": "func_0203fc74"
+      "name": "Wireless_PowerOff"
     },
     "arm9:0x0203fcb0": {
       "author": "tangosdev",
-      "name": "func_0203fcb0"
+      "name": "Wireless_PowerOn"
     },
     "arm9:0x0203fcec": {
       "author": "tangosdev",
-      "name": "func_0203fcec"
+      "name": "Wireless_Disable"
     },
     "arm9:0x0203fd28": {
       "author": "tangosdev",
-      "name": "func_0203fd28"
+      "name": "Wireless_Enable"
     },
     "arm9:0x0203fd64": {
       "author": "tangosdev",
-      "name": "func_0203fd64"
+      "name": "Wireless_SetEntry"
     },
     "arm9:0x0203fdac": {
       "author": "tangosdev",
-      "name": "func_0203fdac"
+      "name": "Wireless_OnStartMP"
     },
     "arm9:0x0203fec4": {
       "author": "tangosdev",
-      "name": "func_0203fec4"
+      "name": "Wireless_OnStartConnect"
     },
     "arm9:0x02040014": {
       "author": "tangosdev",
-      "name": "func_02040014"
+      "name": "Wireless_OnStartParent"
     },
     "arm9:0x020401e8": {
       "author": "andrewboudreau",
-      "name": "func_020401e8"
+      "name": "Wireless_OnSetParentParameter"
     },
     "arm9:0x020402a0": {
       "author": "tangosdev",
-      "name": "func_020402a0"
+      "name": "Wireless_OnReset"
     },
     "arm9:0x02040384": {
       "author": "tangosdev",
-      "name": "func_02040384"
+      "name": "Wireless_OnIndication"
     },
     "arm9:0x02040388": {
       "author": "tangosdev",
-      "name": "func_02040388"
+      "name": "Wireless_OnPowerOff"
     },
     "arm9:0x02040408": {
       "author": "tangosdev",
-      "name": "func_02040408"
+      "name": "Wireless_OnPowerOn"
     },
     "arm9:0x02040504": {
       "author": "tangosdev",
-      "name": "func_02040504"
+      "name": "Wireless_OnDisable"
     },
     "arm9:0x020405b4": {
       "author": "tangosdev",
-      "name": "func_020405b4"
+      "name": "Wireless_OnEnable"
     },
     "arm9:0x02040634": {
       "author": "tangosdev",
-      "name": "func_02040634"
+      "name": "Wireless_OnSetEntry"
     },
     "arm9:0x02040638": {
       "author": "tangosdev",
-      "name": "func_02040638"
+      "name": "Wireless_InitParentParam"
     },
     "arm9:0x0204068c": {
       "author": "ruspecial",
-      "name": "func_0204068c"
+      "name": "Wireless_GetSharedData"
     },
     "arm9:0x020406b4": {
       "author": "tangosdev",
-      "name": "func_020406b4"
+      "name": "Wireless_StepDataSharing"
     },
     "arm9:0x02040704": {
       "author": "tangosdev",
-      "name": "func_02040704"
+      "name": "Wireless_GetAid"
     },
     "arm9:0x02040714": {
       "author": "tangosdev",
-      "name": "func_02040714"
+      "name": "Wireless_GetStatus"
     },
     "arm9:0x02040724": {
       "author": "tangosdev",
-      "name": "func_02040724"
+      "name": "Wireless_Stop"
     },
     "arm9:0x02040790": {
       "author": "tangosdev",
-      "name": "func_02040790"
+      "name": "Wireless_ConnectAsChild"
     },
     "arm9:0x02040820": {
       "author": "tangosdev",
-      "name": "func_02040820"
+      "name": "Wireless_ConnectAsParent"
     },
     "arm9:0x020408b0": {
       "author": "mitchellcairns",
-      "name": "func_020408b0"
+      "name": "Wireless_Init"
     },
     "arm9:0x02040a5c": {
       "author": "tangosdev",
@@ -7039,7 +7039,7 @@
     },
     "arm9:0x02040c34": {
       "author": "aitddlabs",
-      "name": "func_02040c34"
+      "name": "WFS_Init"
     },
     "arm9:0x02040f30": {
       "author": "tangosdev",
@@ -7155,11 +7155,11 @@
     },
     "arm9:0x0204271c": {
       "author": "tangosdev",
-      "name": "func_0204271c"
+      "name": "IsMacAddressZero"
     },
     "arm9:0x02042748": {
       "author": "tangosdev",
-      "name": "func_02042748"
+      "name": "IsMacAddressEqual"
     },
     "arm9:0x02042778": {
       "author": "ruspecial",
@@ -7167,7 +7167,7 @@
     },
     "arm9:0x02042784": {
       "author": "tangosdev",
-      "name": "func_02042784"
+      "name": "GetMicroseconds"
     },
     "arm9:0x020427c4": {
       "author": "tangosdev",
@@ -7175,7 +7175,7 @@
     },
     "arm9:0x020427f8": {
       "author": "ruspecial",
-      "name": "func_020427f8"
+      "name": "InitTimer"
     },
     "arm9:0x02042804": {
       "author": "tangosdev",
@@ -7187,7 +7187,7 @@
     },
     "arm9:0x02042f68": {
       "author": "tangosdev",
-      "name": "_Z13func_02042f68iPh"
+      "name": "_Z14InitCartBackupiPh"
     },
     "arm9:0x02042fe4": {
       "author": "ruspecial",
@@ -7199,11 +7199,11 @@
     },
     "arm9:0x0204302c": {
       "author": "tangosdev",
-      "name": "_Z13func_0204302ci"
+      "name": "_Z14CallDeleteHooki"
     },
     "arm9:0x02043060": {
       "author": "tangosdev",
-      "name": "_Z13func_02043060i"
+      "name": "_Z14CallCreateHooki"
     },
     "arm9:0x02043098": {
       "author": "tangosdev",
@@ -7347,11 +7347,11 @@
     },
     "arm9:0x02043fdc": {
       "author": "tangosdev",
-      "name": "_ZN14Absorb02043fdc21ProcessListDescriptor13func_02043fdcEv"
+      "name": "_ZN14Absorb02043fdc21ProcessListDescriptor12lineListProcEv"
     },
     "arm9:0x0204405c": {
       "author": "andrewboudreau",
-      "name": "_ZN14Absorb0204405c1L13func_0204405cEPv"
+      "name": "_ZN14Absorb0204405c1L22insertLineNodePriorityEPv"
     },
     "arm9:0x020440e8": {
       "author": "tangosdev",
@@ -7371,7 +7371,7 @@
     },
     "arm9:0x020441cc": {
       "author": "andrewboudreau",
-      "name": "_ZN11ProcessTree5Thing13func_020441ccEv"
+      "name": "_ZN11ProcessTree5Thing12treeListProcEv"
     },
     "arm9:0x0204424c": {
       "author": "tangosdev",
@@ -7467,7 +7467,7 @@
     },
     "arm9:0x02045ad8": {
       "author": "tangosdev",
-      "name": "_Z13func_02045ad8PKvj"
+      "name": "_Z17LoadPaletteToVramPKvj"
     },
     "arm9:0x02045b58": {
       "author": "tangosdev",
@@ -7511,7 +7511,7 @@
     },
     "arm9:0x02045e44": {
       "author": "lplaat",
-      "name": "_ZN15ModelComponents13func_02045e44Eji"
+      "name": "_ZN15ModelComponents17SetMaterialTexGenEji"
     },
     "arm9:0x02045e70": {
       "author": "tangosdev",
@@ -7571,11 +7571,11 @@
     },
     "arm9:0x020462b4": {
       "author": "tangosdev",
-      "name": "_Z13func_020462b4Pii"
+      "name": "_Z14SetBlendBufferPii"
     },
     "arm9:0x020462bc": {
       "author": "tangosdev",
-      "name": "func_020462bc"
+      "name": "GetBlendBufferSize"
     },
     "arm9:0x020462d0": {
       "author": "ruspecial",
@@ -7587,7 +7587,7 @@
     },
     "arm9:0x02046590": {
       "author": "tangosdev",
-      "name": "func_02046590"
+      "name": "FindMaterialIndex"
     },
     "arm9:0x020465fc": {
       "author": "ruspecial",
@@ -7607,19 +7607,19 @@
     },
     "arm9:0x020469e8": {
       "author": "ruspecial",
-      "name": "func_020469e8"
+      "name": "UpdateTexSRTAnim"
     },
     "arm9:0x02046b64": {
       "author": "tangosdev",
-      "name": "func_02046b64"
+      "name": "PrepareTexSRTAnim"
     },
     "arm9:0x02046bbc": {
       "author": "andrewboudreau",
-      "name": "func_02046bbc"
+      "name": "UpdateTexPatAnim"
     },
     "arm9:0x02046d50": {
       "author": "tangosdev",
-      "name": "func_02046d50"
+      "name": "PrepareTexPatAnim"
     },
     "arm9:0x02046e28": {
       "author": "tangosdev",
@@ -7627,15 +7627,15 @@
     },
     "arm9:0x020470e8": {
       "author": "tangosdev",
-      "name": "func_020470e8"
+      "name": "PrepareMaterialAnim"
     },
     "arm9:0x02047144": {
       "author": "tangosdev",
-      "name": "func_02047144"
+      "name": "FindPaletteIndex"
     },
     "arm9:0x020471ac": {
       "author": "tangosdev",
-      "name": "func_020471ac"
+      "name": "FindTextureIndex"
     },
     "arm9:0x02047218": {
       "author": "andrewboudreau",
@@ -7779,11 +7779,11 @@
     },
     "arm9:0x02049d60": {
       "author": "tangosdev",
-      "name": "_Z13func_02049d60PN8Particle7ManagerEPNS_6SystemE"
+      "name": "SPLManager_Emit"
     },
     "arm9:0x02049d78": {
       "author": "tangosdev",
-      "name": "_Z13func_02049d78PN8Particle7ManagerEPNS_6SystemE"
+      "name": "SPLManager_DeleteEmitter"
     },
     "arm9:0x02049e0c": {
       "author": "ruspecial",
@@ -7791,7 +7791,7 @@
     },
     "arm9:0x02049ee8": {
       "author": "tangosdev",
-      "name": "_Z13func_02049ee8PN8Particle7ManagerEP9Matrix4x3"
+      "name": "SPLManager_Draw"
     },
     "arm9:0x02049f58": {
       "author": "andrewboudreau",
@@ -7971,7 +7971,7 @@
     },
     "arm9:0x0204dcc0": {
       "author": "tangosdev",
-      "name": "func_0204dcc0"
+      "name": "DefaultTrackProjection"
     },
     "arm9:0x0204dcfc": {
       "author": "tangosdev",

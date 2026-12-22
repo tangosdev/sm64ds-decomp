@@ -20,23 +20,23 @@ static inline int OS_EnableIrq(void) {
     return prep;
 }
 
-extern "C" void func_020427f8(void);
-extern "C" u64 func_02042784(void);
+extern "C" void InitTimer(void);
+extern "C" u64 GetMicroseconds(void);
 extern "C" {
 
 extern void func_0203d740(void);
 }
 
 extern void ClearSaveBlock(void);
-extern void func_0201a4e4(void);
+extern void InitVBlankHandler(void);
 extern "C" {
 
-extern void func_0203bbc0(void);
+extern void InitTouchPanel(void);
 }
 
 extern void func_0203bb5c(void);
 extern void func_0201fec8(void);
-extern void func_02042f68(int backupType, unsigned char *magic);
+extern void InitCartBackup(int backupType, unsigned char *magic);
 extern "C" {
 
 extern void func_02018aa4(void);
@@ -50,7 +50,7 @@ extern "C" {
 extern void func_0203b684(void);
 extern void func_020233f0(void);
 extern void func_020196cc(void);
-extern void func_0201a5cc(void);
+extern void InstallSceneOverlayHooks(void);
 }
 
 char data_0208ee50[12] = "ds mario";
@@ -66,31 +66,31 @@ extern struct S0209ee90 data_0209ee90;
 /* The game's start-up, run once from main before the frame loop
    (func_020197b8). On a download-play child (MB_IsMultiBootChild) it
    leaves out func_0201fec8 (which reads the owner's language and starts the
-   link through func_0203db64), the file system (func_02018aa4) and
+   link through InitLink), the file system (func_02018aa4) and
    func_020134c8; the boot job func_0201a2f8 runs those three later for a
    child. The /BUILDTIME read (func_0203ad84) is the one step a child never
    makes, and it masks the card IREQ interrupt (bit 20). Every console
-   calls the save setup (func_02042f68) and sets up the game heap, the
+   calls the save setup (InitCartBackup) and sets up the game heap, the
    display (func_02019440), the actor spawn table and the boot scene. */
 void func_0201a054(void) {
     int isChild = MB_IsMultiBootChild();
-    func_020427f8();
-    func_02042784();
+    InitTimer();
+    GetMicroseconds();
     FX_Init();
     GX_Init();
     PXI_Init();
     func_0203d740();
     ClearSaveBlock();
-    func_0201a4e4();
+    InitVBlankHandler();
     OS_EnableIrqMask(OS_IE_V_BLANK);
     OS_EnableIrq();
     OS_EnableInterrupts();
     GX_VBlankIntr(1);
-    func_0203bbc0();
+    InitTouchPanel();
     func_0203bb5c();
     if (!isChild)
         func_0201fec8();
-    func_02042f68(0xd01, (unsigned char *)data_0208ee50); /* 0xd01: a 64-Kbit EEPROM */
+    InitCartBackup(0xd01, (unsigned char *)data_0208ee50); /* 0xd01: a 64-Kbit EEPROM */
     if (!isChild)
         func_02018aa4();
     if (isChild)
@@ -113,5 +113,5 @@ void func_0201a054(void) {
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     REG_DIF_AMB = GX_RGB(31, 31, 31);
     REG_SPE_EMI = 0;
-    func_0201a5cc();
+    InstallSceneOverlayHooks();
 }

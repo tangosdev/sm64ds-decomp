@@ -204,7 +204,7 @@
       "address": "0x0211d980",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "file 0x8418 handle. EntryMesh::Init loads it through func_0201787c."
+      "evidence": "file 0x8418 handle. EntryMesh::Init loads it through LoadModelFile."
     },
     {
       "symbol": "@962",
