@@ -7,8 +7,7 @@ extern void ItemView_ResetSprite(struct Ov007ItemView *view, struct Ov007Camera 
 /* Resets the manager's per-visit state, re-aims camera 1
  * (func_ov007_020b20e8) and puts every item view back at its home point
  * under it. */
-void Work_Reset(void)
-{
+void Work_Reset(void) {
     func_ov007_020c1d8c(0);
     gMenuWork->pendingCapture = 0;
     gMenuWork->pendingBgMode = 1;
