@@ -1097,7 +1097,7 @@ struct daPly_c : dActor_c {
     void UpdateScaleAnim();              /* func_ov002_020db704 */
     int TryEnterCannonState();           /* func_ov002_020df34c */
     int TryEnterBigFallLanding();        /* func_ov002_020e2ea0 */
-    void PlayCharacterSound();           /* func_ov002_020e6330 */
+    void LoadCharacterGroup();           /* func_ov002_020e6330 */
 
     void EndAllPowerups();
     void ReleaseHeldAndMouthObjs(const int);

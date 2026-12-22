@@ -2916,7 +2916,7 @@
       "ordinal": 408
     },
     {
-      "symbol": "func_ov002_020d7430",
+      "symbol": "EatMouthObject",
       "address": "0x020d7430",
       "size": "0x000000d4",
       "legacy_source": "src/unnamed/ov002/func_ov002_020d7430.cpp",
@@ -4302,7 +4302,7 @@
       "ordinal": 606
     },
     {
-      "symbol": "_ZN7daPly_c18PlayCharacterSoundEv",
+      "symbol": "_ZN7daPly_c18LoadCharacterGroupEv",
       "address": "0x020e6330",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/ov002/func_ov002_020e6330.c",
@@ -6353,7 +6353,7 @@
       "evidence": "four SetAnim id/value pairs. UpdateAnimScript reaches this list through data_ov002_0210a7a0."
     },
     {
-      "symbol": "data_ov002_0210a760",
+      "symbol": "gRainbowToonTable",
       "address": "0x0210a760",
       "size": "0x40",
       "binding": "STB_GLOBAL",

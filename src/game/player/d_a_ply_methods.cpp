@@ -20,8 +20,6 @@
  *   func_ov002_020c9de4, func_ov002_020e1e70 and func_ov002_020e200c stay
  *   free: each address is a static {ptr,0} slot, and the member form emits
  *   a dynamic initializer. func_ov002_020e3e00 takes a model, not the player.
- *   RotateToonTable rotates
- *   data_ov002_0210a760, which has no recovered name.
  * - The byte at 0x6da is pad_6da. InitResources writes it and nothing reads
  *   it; it has no honest name.
  * - The eight `MTX_MultVec43(&bone->t, ...)` calls read a bone matrix's
@@ -955,7 +953,7 @@ extern TexSeqFile data_ov002_0210ecb8;
 
 extern int GetSlideLossFactor(int sel);
 extern "C" {
-extern void func_ov002_020d7430(daPly_c &player);
+extern void EatMouthObject(daPly_c &player);
 extern void RestoreTexImageParams(void *model, int *saved);
 extern int *SaveTexImageParams(void *model);
 }
@@ -1241,7 +1239,7 @@ AnimScriptStep data_ov002_0210a4bc[] = {{191, 0}};
 
 /* Player animation scripts, frame windows, hurt tables, and body-model
  * pointer tables. All values and pointer targets are read by the state
- * handlers below; the three SharedFilePtr* arrays feed func_ov002_020e5948. */
+ * handlers below; the three SharedFilePtr* arrays feed InitModels. */
 extern ModelFile data_ov002_0210ec50;
 extern ModelFile data_ov002_0210ebb8;
 extern ModelFile data_ov002_0210ec60;
@@ -1351,10 +1349,11 @@ AnimScriptStep data_ov002_0210a740[4] = {
     {187, 0x40000000},
     {188, 0},
 };
-/* The 32-colour RGB555 toon table: RotateToonTable rotates it two
+/* The 32-colour RGB555 rainbow (red, orange, yellow, green, cyan, blue,
+ * violet, magenta: four entries each) toon table: RotateToonTable rotates it two
  * entries per call and BlendToonTable blends the player ramp toward it
  * before passing it to G3X_SetToonTable. */
-u16 data_ov002_0210a760[32] = {
+u16 gRainbowToonTable[32] = {
     0x3e1f, 0x3e1f, 0x3e1f, 0x3e1f, 0x3f1f, 0x3f1f, 0x3f1f, 0x3f1f, 0x43ff, 0x43ff, 0x43ff,
     0x43ff, 0x4bef, 0x4bef, 0x4bef, 0x4bef, 0x7fef, 0x7fef, 0x7fef, 0x7fef, 0x7df0, 0x7df0,
     0x7df0, 0x7df0, 0x7df8, 0x7df8, 0x7df8, 0x7df8, 0x69ff, 0x69ff, 0x69ff, 0x69ff,
@@ -1995,7 +1994,7 @@ void daPly_c::SetRealCharacter(unsigned int chr_) {
     data_02092128[mPlayerNo] = (u8)param1;
     gSaveBlock.file.mCharacter = (u8)param1;
     dExtFrameCtrl_c::LoadFile(*data_ov002_020ff480[mCharFileBase + (param1 & 3)]);
-    PlayCharacterSound();
+    LoadCharacterGroup();
     this->Heal(0x880);
     mCapFlags = 0;
 
@@ -2657,7 +2656,7 @@ void daPly_c::SpawnMegaFootstep() {
 }
 
 /* Starts kPtclCurrentFlow 0x2bc behind the player along the flow direction. Called from
- * ApplyCurrentFlow and func_ov002_020dec70. */
+ * ApplyCurrentFlow and CheckVerticalWind. */
 void daPly_c::SpawnCurrentFlowParticle(Vector3_16f v) {
     Vector3 pos(mPos.x - v.x * 0x2bc, mPos.y - v.y * 0x2bc, mPos.z - v.z * 0x2bc);
     mParticle1 = Particle::System::New(mParticle1, kPtclCurrentFlow, pos.x, pos.y, pos.z, &v, 0);
@@ -13287,7 +13286,7 @@ int daPly_c::func_ov002_020d6790() {
     switch (o->OnYoshiTryEat()) {
     case 2:
     case 4:
-        func_ov002_020d7430(*this);
+        EatMouthObject(*this);
         break;
     case 5: {
         if (IsActorID(mObjInMouth, 0x132)) {
@@ -13549,7 +13548,7 @@ dActor_c *daPly_c::FindEatTarget() {
 
 /* Zeroes mObjInMouth and calls ResetYoshiMouthAnim to reset head model 3's anim. Called from
  * daBmb_c::Explode, daStar_c::Behavior, St_YoshiPower_Cleanup, St_YoshiPower_Main,
- * St_CrazedCrate_Main and func_ov002_020d7430. */
+ * St_CrazedCrate_Main and EatMouthObject. */
 void daPly_c::ClearMouthObject() {
 
     this->mObjInMouth = 0;
@@ -13639,7 +13638,7 @@ int daPly_c::St_YoshiPower_Cleanup() {
 
 // State globals still have incompatible declarations across the legacy callers.
 extern "C" {
-void func_ov002_020d7430(daPly_c &player) {
+void EatMouthObject(daPly_c &player) {
     dActor_c *mouthActor = player.mObjInMouth;
     if (mouthActor->OnYoshiTryEat() == 2) {
         Vector3 pos;
@@ -13813,7 +13812,7 @@ int daPly_c::St_YoshiPower_Main() {
                     this->ChangeState(data_ov002_0211013c);
                 }
             } else {
-                func_ov002_020d7430(*this);
+                EatMouthObject(*this);
             }
             return 1;
         }
@@ -20217,7 +20216,7 @@ s32 daPly_c::InitResources() {
         (IsVsMode() || (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) != 0 ||
          IsKuppaScriptRunning())) {
         if (mPlayerNo == gLocalPlayerId) {
-            PlayCharacterSound();
+            LoadCharacterGroup();
             LoadCharacterBgmGroup();
         }
     }
@@ -20522,7 +20521,7 @@ void daPly_c::InitModels() {
     mModels.mTexSeqPlayer[1].SetFile(*(BTP_File *)data_ov002_0210ebd8.filePtr, 0, 0x1000, 0);
 }
 
-void daPly_c::PlayCharacterSound() {
+void daPly_c::LoadCharacterGroup() {
     func_02011f7c((void *)data_ov002_020ff0f0[mCharacter & 3]);
 }
 
@@ -20672,9 +20671,9 @@ int daPly_c::OnYoshiTryEat() {
 }
 
 extern "C" {
-extern unsigned short data_ov002_0210a760[];
+extern unsigned short gRainbowToonTable[];
 void RotateToonTable(void *) {
-    unsigned short *dst = data_ov002_0210a760;
+    unsigned short *dst = gRainbowToonTable;
     unsigned short a = *dst;
     unsigned short b = dst[1];
     /* byte +4 kept: &dst[2] adds a word (measured). */
@@ -20719,12 +20718,12 @@ int Color_Interp(int unused, int from, int to, int t) {
 }
 
 extern "C" {
-/* Blends the 32-entry ramp toward data_ov002_0210a760 (which
+/* Blends the 32-entry ramp toward gRainbowToonTable (which
  * RotateToonTable rotates) by blend, into the ramp's second half,
  * and hands that half to G3X_SetToonTable. */
 void BlendToonTable(void *ramp, int blend) {
     unsigned short *src = ((ColorRamp *)ramp)->base;
-    unsigned short *target = data_ov002_0210a760;
+    unsigned short *target = gRainbowToonTable;
     unsigned short *dst = ((ColorRamp *)ramp)->blended;
     int i;
     for (i = 0; i < 32; i++) {
