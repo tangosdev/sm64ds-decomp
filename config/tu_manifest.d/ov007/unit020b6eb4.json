@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "contiguous run 0x020b6eb4..0x020b72a0, 5 functions, all byte-matched from the one unit source. It is exactly the gap build/tu_map.json leaves between its unattributed ov007 units 0x020ad660..0x020b6eb4 and 0x020b72a0..0x020cc028.",
     "data window: the bss word sFrameReady (clear while an entry point runs, set once it is done) is referenced by these five functions and nothing else in the overlay.",
-    "module shape: the menu's five entry points, all called from dScDSMT_c (src/game/stages/d_s_dsmt.cpp): bring-up (Ov007MenuHooks::CreateMenu), per-frame logic (Menu_Update), per-frame draw (020b7040), per-frame display work (Menu_UpdateDisplay) and teardown (020b6f4c).",
+    "module shape: the menu's five entry points, all called from dScDSMT_c (src/game/stages/d_s_dsmt.cpp): bring-up (Ov007MenuHooks::CreateMenu), per-frame logic (Menu_Update), per-frame draw (Menu_Draw), per-frame display work (Menu_UpdateDisplay) and teardown (Menu_Destroy).",
     "start edge (high): Work_CreateDisplay, the previous function, is one of the bring-up's builders and does not touch 0x02103430. End edge (high): Display_Upload is the display hook Menu_UpdateDisplay calls and opens the next tu_map unit."
   ],
   "sections": [

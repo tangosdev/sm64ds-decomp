@@ -22,7 +22,8 @@ typedef struct Ov007Work {
     int pendingChoice; /* 0x010 */
     /* func_ov007_020b0548 sets it in main state 7, func_ov007_020b1604 and
      * Work_Reset clear it; while it is set Menu_Update
-     * returns pendingChoice and Menu_Destroy fades out to white */
+     * returns pendingChoice and Menu_Destroy turns both screens white at once,
+     * except for choices 0xa and 0xb */
     int choiceReady; /* 0x014 */
     /* Menu_UpdateDisplay starts a display capture (MenuGfx_StartCapture
      * writes DISPCAPCNT) while it is set, and clears it */
@@ -62,8 +63,8 @@ typedef struct Ov007Work {
      * FileSelect_UpdateCopy indexes data_ov007_020ccc20[selectedSlot][targetSlot] */
     int selectedSlot; /* 0x058 */
     int targetSlot;   /* 0x05c */
-    /* FileSelect_UpdateRecords passes it as func_ov007_020b8188's `alt`: the
-     * record board's second heading is 0x1f62 when it is set, else 0x1f58.
+    /* FileSelect_UpdateRecords passes it as MenuText_DrawRecordBoard's `alt`:
+     * the record board's second heading is 0x1f62 when it is set, else 0x1f58.
      * FileSelect_ResetChoice zeroes it; no ov007 writer sets it. */
     int recordBoardAlt; /* 0x060 */
     /* bound as tweens[i]->out (func_ov007_020b6a84) */

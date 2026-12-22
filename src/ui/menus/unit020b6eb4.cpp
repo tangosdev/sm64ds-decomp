@@ -14,7 +14,8 @@
  * Menu_Draw runs the frame's drawing; Menu_UpdateDisplay runs the
  * frame's display work (the screen fade, a queued display capture or
  * background mode) under a saved divider and square-root context; Menu_Destroy
- * fades out, tears every module down and returns the flags to hand back.
+ * turns both screens white or black, tears every module down and returns the
+ * flags to hand back.
  * sFrameReady is cleared as the bring-up, the frame's logic and the teardown
  * start, and set once the bring-up or the frame's drawing is done;
  * Menu_UpdateDisplay does nothing until it is set.

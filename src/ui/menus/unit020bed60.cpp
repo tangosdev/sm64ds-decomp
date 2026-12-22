@@ -22,7 +22,7 @@
  * nothing else in the overlay; Ov007Mesh::PickPoint references no data and
  * is called only by MeshScene_Poke. The previous function,
  * Ov007Figure::AimParticles, references no ov007 data and is called only from
- * Ov007Figure::Update; the next one, func_ov007_020bf690, starts the
+ * Ov007Figure::Update; the next one, ScreenFade_Update, starts the
  * screen-fade module (unit020bf690, bss 0x02104bd8).
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
