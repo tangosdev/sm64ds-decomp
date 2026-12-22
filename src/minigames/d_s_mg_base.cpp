@@ -120,8 +120,8 @@ extern MgEntry gMgMenuRow;
 extern unsigned char gMainScreenWindows;
 extern unsigned char gSubScreenWindows;
 
-/* The scene's five saved records: func_02013580(table, i) reads record i of
-   save table `table`, func_02013568(table, i, v) writes it, and
+/* The scene's five saved records: GetMinigameRecord(table, i) reads record i of
+   save table `table`, SetMinigameRecord(table, i, v) writes it, and
    GetSaveTable() picks the table from byte 1 of param1. */
 
 /* One table of OAM sprite lists per language, indexed by
@@ -142,7 +142,7 @@ extern int Mg_GetTopRecord(void);
 extern int Mg_GetSessionBest(void);
 extern void Mg_SetSessionBest(int);
 extern void *LoadFile(int handle);
-extern void *func_020182bc(const char *path);
+extern void *LoadFileByPath(const char *path);
 extern int sMgSparkleSpritesGuard;
 /* Five one-entry OamAttr templates; attr3 = 0xffff ends each list.
    DrawSparkle interleaves them into the 16-frame sMgSparkleSprites. */
@@ -776,8 +776,8 @@ extern void Mg_RenderMainSpritePalMtx(void *attr, int x, int y, int palette, int
 }
 void Banner_Update(MgBanner *e);
 extern void Sound_RestoreMusicVolume(void);
-int func_02013580(int table, int index);
-void func_02013568(int table, int index, int value);
+int GetMinigameRecord(int table, int index);
+void SetMinigameRecord(int table, int index, int value);
 #include "Message.h"
 extern void Banner_Free(MgBanner *e);
 extern void Banner_Press(MgBanner *e);
@@ -854,12 +854,12 @@ int dScMgBase_c::FindRecordRank(int value) {
     if (gMgMenuRow.scoringMode == 5) {
         if (value <= 0) return -1;
         for (i = 0; i < 5; i++) {
-            if (func_02013580(GetSaveTable(), i) > (unsigned)value)
+            if (GetMinigameRecord(GetSaveTable(), i) > (unsigned)value)
                 return i;
         }
     } else {
         for (i = 0; i < 5; i++) {
-            if (func_02013580(GetSaveTable(), i) < (unsigned)value)
+            if (GetMinigameRecord(GetSaveTable(), i) < (unsigned)value)
                 return i;
         }
     }
@@ -890,8 +890,8 @@ void Mg_SaveRecordPair(int first, int second) {
     if (v0 == Mg_GetSavedRecord0()) {
         if (v1 == Mg_GetSavedRecord1()) return;
     }
-    func_02013568(gMgScene->GetSaveTable(), 0, v0);
-    func_02013568(gMgScene->GetSaveTable(), 1, v1);
+    SetMinigameRecord(gMgScene->GetSaveTable(), 0, v0);
+    SetMinigameRecord(gMgScene->GetSaveTable(), 1, v1);
     gMgSaveDirty = 1;
 }
 }
@@ -903,7 +903,7 @@ extern "C" {
 int Mg_GetSavedRecord1(void) {
     dScMgBase_c *scene = gMgScene;
     if (scene == 0) return 0;
-    return func_02013580(scene->GetSaveTable(), 1);
+    return GetMinigameRecord(scene->GetSaveTable(), 1);
 }
 }
 }
@@ -914,7 +914,7 @@ extern "C" {
    row's record default 0. 0 with no scene. */
 int Mg_GetSavedRecord0(void) {
     if (gMgScene != 0) {
-        int r = func_02013580(gMgScene->GetSaveTable(), 0);
+        int r = GetMinigameRecord(gMgScene->GetSaveTable(), 0);
         if (r == 0)
             return gMgMenuRow.recordDefaults.v[0];
         return r;
@@ -962,12 +962,12 @@ void dScMgBase_c::RankSessionBest() {
     for (i = 4; i > mLastRecordRank; i--) {
         int a = GetSaveTable();
         int b = GetSaveTable();
-        int v = func_02013580(b, i-1);
-        func_02013568(a, i, v);
+        int v = GetMinigameRecord(b, i - 1);
+        SetMinigameRecord(a, i, v);
     }
     int a = GetSaveTable();
     int v = Mg_GetSubmittedScore();
-    func_02013568(a, mLastRecordRank, v);
+    SetMinigameRecord(a, mLastRecordRank, v);
     gMgSaveDirty = 1;
     Mg_ClearNewRecordFlag();
     mRankedScore = Mg_GetSessionBest();
@@ -1137,7 +1137,7 @@ void *Ov004_LoadFile(int id) {
 namespace s20adc74 {
 extern "C" {
 void *Ov004_LoadFileByPath(const char *path) {
-    return func_020182bc(path);
+    return LoadFileByPath(path);
 }
 }
 }
@@ -3167,7 +3167,7 @@ void dScMgBase_c::DrawRecordTable() {
         if (n > 0) {
             do {
                 if (mRecordRevealTimer >= i * 20)
-                    DrawRecordRow(0xa8, a2, func_02013580(GetSaveTable(), i));
+                    DrawRecordRow(0xa8, a2, GetMinigameRecord(GetSaveTable(), i));
                 a2 += 0x18;
                 i++;
             } while (i < n);
@@ -3187,7 +3187,7 @@ void dScMgBase_c::DrawRecordTable() {
         do
         {
             if (mRecordRevealTimer >= j * 20)
-                DrawRecordRow(0xa8, a2, func_02013580(GetSaveTable(), j));
+                DrawRecordRow(0xa8, a2, GetMinigameRecord(GetSaveTable(), j));
             a2 += 0x18;
             j++;
         } while (j < 5);
@@ -3198,7 +3198,7 @@ void dScMgBase_c::DrawRecordTable() {
     do
     {
         if (mRecordRevealTimer >= k * 20)
-            DrawRecordRow(0xa8, a2, func_02013580(GetSaveTable(), k));
+            DrawRecordRow(0xa8, a2, GetMinigameRecord(GetSaveTable(), k));
         a2 += 0x18;
         k++;
     } while (k < 5);
@@ -4005,7 +4005,7 @@ dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), unk_0c2(1) {
     mRankedScore = 0;
     mLastRecordRank = -1;
 
-    Mg_SetTopRecord(func_02013580(GetSaveTable(), 0));
+    Mg_SetTopRecord(GetMinigameRecord(GetSaveTable(), 0));
 }
 
 /* The destructor clears the shared minigame pointer; CodeWarrior supplies the

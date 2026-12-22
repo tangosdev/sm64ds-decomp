@@ -89,7 +89,7 @@ s32 daChair_c::InitResources() {
 }
 
 s32 daChair_c::Behavior() {
-    func_0200f760(&mCylinder);
+    MakeVanishLuigiWork(&mCylinder);
     switch (mState) {
     case 0:
         State0();

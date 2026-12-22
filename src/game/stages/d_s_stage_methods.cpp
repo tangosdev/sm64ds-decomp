@@ -103,7 +103,7 @@ extern "C" int SublevelToLevel(int lv);
 extern "C" int GetOwnerLanguage(void);
 extern "C" void GiveLives(int n);
 extern "C" void Deallocate(void *ptr);
-int func_02029408(void);
+int CanLocalPlayerPause(void);
 void SetControllerMode(unsigned char m);
 int IsStarCollected(int lv, int star);
 extern "C" {
@@ -143,7 +143,7 @@ extern u16 data_020755c4[];
 extern s16 data_020756d0[];
 extern u8 data_0209d660;
 /* The main engine's enabled layers, the same byte for DISPCNT bits 8..12:
-   func_02019144 commits it every VBlank. BG0 is the 3D scene, BG3 the message
+   CommitDisplayState commits it every VBlank. BG0 is the 3D scene, BG3 the message
    text and OBJ the top-screen sprites. */
 extern u8 gMainScreenLayers;
 /* The sub engine's enabled layers, DISPCNT_SUB bits 8..12 shifted down to bit
@@ -205,7 +205,7 @@ struct LevelInfo {
     unsigned char count;    /* 0x14 */
     /* Bit 0: StartWithFarCamera. */
     u8 cameraFlags; /* 0x15 */
-    /* func_0202a958; dMap_c stores it as mScale. */
+    /* GetLevelMinimapScale; dMap_c stores it as mScale. */
     s16 minimapScale; /* 0x16 */
 };
 
@@ -258,9 +258,9 @@ extern LevelInfo *data_02092208[];
 extern s32 data_0209cef0;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginDisplayFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, func_02019100). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 /* The stage's .bss, 0x0209f1ec..0x0209f5b8: the pause, VS-exit and
@@ -502,7 +502,7 @@ static u16 sMenuButtonTileOffsets[4];
    frame, so CheckCameraInput reports a press only when it changes. */
 static u16 sCameraTouchMasks[4];
 /* Per cap slot (gMapCapIconActors, nine of them): the character whose cap it is,
-   0 Mario, 1 Luigi, 2 Wario. func_0202a8e0 stores its caller's byte when it
+   0 Mario, 1 Luigi, 2 Wario. ClaimMapCapIconSlot stores its caller's byte when it
    claims the slot, and dMap_c::Render picks the map icon by it. */
 u8 gMapCapIconCharacters[9];
 /* Per STAR_MARKERS slot: the marker type SetStarMarker stores. dMap_c::Render
@@ -518,7 +518,7 @@ dActor_c *gSpikeBombs[8];
 /* The graph callback's minimap descriptor, its +4. */
 extern MinimapDesc data_0209f3c8;
 /* The cap slots: the actor whose cap each of the nine holds, 0 when free.
-   func_0202a8e0 claims one, dCapIcon_c::Unlink frees it. */
+   ClaimMapCapIconSlot claims one, dCapIcon_c::Unlink frees it. */
 int gMapCapIconActors[9];
 /* The map's star markers, twelve slots: SetStarMarker stores the actor and
    gStarMarkerTypes its type; InitResources clears them. */
@@ -573,7 +573,7 @@ extern u16 gVsTimerTickTimer;
    (the ones decl_common.h and the block above already declare are not
    repeated). */
 struct ObjTeleport;
-int func_02029600(int x);
+int IsActorOnCurrentMinimap(int x);
 void UpdateMinimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d);
 void StartEntranceFaderWipe(int index);
 void StartExitCharacterWipe(void);
@@ -596,8 +596,8 @@ int GiveRedCoins(int i, int amt);
 short NumCoins(void);
 void GiveCoins(int idx, int amount);
 void InitControllerMode(int idx, u8 val);
-int func_0202a8e0(int a, unsigned char b);
-int func_0202a958(void);
+int ClaimMapCapIconSlot(int a, unsigned char b);
+int GetLevelMinimapScale(void);
 int GetMinimapPaletteFile(void);
 int GetMinimapTilesFile(void);
 void HideArea(int idx);
@@ -1179,7 +1179,7 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
     }
 }
 void dScStage_c::PS_Render() {
-    if (func_02029408() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != 0xb &&
+    if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != 0xb &&
         sPauseState != 0xe && sPauseState != 0xf && (sPauseState < 7U || sPauseState > 8U)) {
         dScStage_c::RenderBouncingArrows();
     }
@@ -1787,7 +1787,7 @@ void dScStage_c::PS_Update() {
         dScStage_c::UpdateMenuButtons(1);
         SetBg3Offset(0, 0);
         gMainScreenLayers |= DISPLAY_LAYER_BG3;
-        if (func_02029408() != 0 && gPlayerHealth[gLocalPlayerId] != 0) {
+        if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0) {
             SetBg2Offset(0, 0);
             SetSubBg0Offset(0, 0);
             SetSubBg1Offset(0, 0);
@@ -1889,7 +1889,7 @@ void dScStage_c::PS_Update() {
         sNumMenuButtons = 3;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
-        if (func_02029408() == 0) {
+        if (CanLocalPlayerPause() == 0) {
             sNextPauseState = 0xb;
             return;
         }
@@ -2708,7 +2708,7 @@ void dScStage_c::PS_Update() {
  * entry of the live player list (gPlayers, indexed by gLocalPlayerId).
  * dScStage_c polls it before opening the pause menu. */
 
-int func_02029408(void) {
+int CanLocalPlayerPause(void) {
     return gPlayers[gLocalPlayerId]->CanPause();
 }
 
@@ -2774,7 +2774,7 @@ void dScStage_c::PS_Init() {
     G2S_SetBlendBrightness(subBlendTargets | 0x20, -7);
 }
 
-int func_02029600(int x) {
+int IsActorOnCurrentMinimap(int x) {
     if (!IsCastleFallCutsceneRunning()) {
         unsigned char saved = *&gCurrentMinimapID;
         int r = GetMinimapID((dActor_c *)x, -1);
@@ -3300,7 +3300,7 @@ extern "C" int GiveHealth(int idx, int amt) {
     return v;
 }
 
-extern "C" void func_0202a850(int a, int b) {
+extern "C" void SetLevelYBounds(int a, int b) {
     gLevelMinY = a;
     gLevelMaxY = b;
     gLevelMinY -= 0x64000;
@@ -3320,7 +3320,7 @@ void SetControllerMode(unsigned char mode) {
     gSaveBlock.file.controllerMode = mode;
 }
 
-int func_0202a8e0(int a, unsigned char b) {
+int ClaimMapCapIconSlot(int a, unsigned char b) {
     int i;
     for (i = 0; i < 9; i++) {
         if (gMapCapIconActors[i] == 0) {
@@ -3341,7 +3341,7 @@ int dScStage_c::GetSkyboxID() {
     return (p[6] >> 4) & 0x1f;
 }
 
-int func_0202a958(void) {
+int GetLevelMinimapScale(void) {
     return sLevelInfo->minimapScale;
 }
 
@@ -4509,7 +4509,7 @@ void ResetInput(void);
 extern "C" int SublevelToLevel(int i);
 extern "C" void Initialise3dGraphics(int arg);
 extern "C" void InitialiseVramGlobals(void);
-void func_02039218(void);
+void ClearActiveMeshColliders(void);
 int GetSoundGroupID(int level, int mode);
 extern "C" void LoadDebugFont(void);
 int IsLevelInsideCastle(int level);
@@ -4653,7 +4653,7 @@ int dScStage_c::InitResources() {
         gVsTimeUp = 0;
         gGraphCallback = &sStageGraphCallback;
         gNextActorUpdateMask = 0;
-        func_02039218();
+        ClearActiveMeshColliders();
         KuppaScript::Reset();
 
         if (IsVsMode()) {

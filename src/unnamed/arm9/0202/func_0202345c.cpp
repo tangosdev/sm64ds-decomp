@@ -33,7 +33,7 @@ static u8 sSoftResetComboHeld;
 /* Turns the combo off. func_02030aa4 raises it for a link session and
    func_02030a38 drops it; the minigame scene raises it while gMgSaveDirty is
    1 and drops it once the records are saved. The lid-close handler
-   func_02019ac4 reads it too: while it is set, closing the lid only turns
+   UpdateLidSleep reads it too: while it is set, closing the lid only turns
    the screens off. */
 u8 gSoftResetDisabled;
 
@@ -79,8 +79,8 @@ void UpdateSoftReset(void) {
     }
 }
 
-/* Step the soft reset's fader, if one is running (func_02019390). */
-void func_0202345c(void) {
+/* Step the soft reset's fader, if one is running (BeginDisplayFrame). */
+void AdvanceSoftResetFader(void) {
     dFader_c *fader = gSoftResetFader;
     if (!fader)
         return;

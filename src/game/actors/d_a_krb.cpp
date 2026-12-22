@@ -165,7 +165,7 @@ extern AnimFile gKuriboRunAnimationFile;
 extern ModelFile gKuriboModelModelFile;
 extern ModelFile gKuriboLowModelModelFile;
 extern StateHandler sKrbStateTable[];
-extern "C" int func_02037e20(int *p);
+extern "C" int SurfaceInfo_IsToxic(int *p);
 void func_02012694(unsigned int id, const Vector3 *pos);
 int SurfaceInfo_TestFlag0x20(int *p);
 extern u8 gNumVsStarsCollected;
@@ -276,7 +276,7 @@ void daKrb_c::EnterTumble(dActor_c *actor) {
 /* Water / toxic-floor check, run every frame while the Goomba is off the
  * ground. A probe is cast from 400.0 units above it that looks only for water
  * and toxic surfaces (ordinary ground is switched off). If it finds a surface
- * for which func_02037e20 (CLPS bit 0x2000000, see CLPS.h) is nonzero, and
+ * for which SurfaceInfo_IsToxic (CLPS bit 0x2000000, see CLPS.h) is nonzero, and
  * the Goomba is below the height of the hit, the Goomba is lost: it drops its
  * coin, poofs, is removed (RemoveSelf), has its cap released and is
  * put back at mHomePos (RespawnIfHasCap). */
@@ -300,7 +300,7 @@ void daKrb_c::CheckHazardBelow() {
         rg.StopDetectingOrdinary();
         rg.SetObjAndPos(pos, this);
         if (rg.DetectClsn() != 0) {
-            if (func_02037e20((int *)&rg.surface) != 0) {
+            if (SurfaceInfo_IsToxic((int *)&rg.surface) != 0) {
                 if (rg.clsnY != 0x80000000) {
                     if (mPos.y < rg.clsnY) {
                         SpawnCoin();

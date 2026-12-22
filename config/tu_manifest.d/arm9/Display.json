@@ -6,7 +6,7 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One contiguous frame/display run, 0x02018f38..0x02019584: BG scroll setters, 3D engine power and VBlank helpers, graph callbacks, display bring-up, and sound-mode accessors are gapless in config/arm9/delinks.txt between func_02018ec0 and Timer.",
+    "One contiguous frame/display run, 0x02018f38..0x02019584: BG scroll setters, 3D engine power and VBlank helpers, graph callbacks, display bring-up, and sound-mode accessors are gapless in config/arm9/delinks.txt between AdvanceTransitionFader and Timer.",
     "The run shares one bss block at 0x0209d454..0x0209d4b5: screen-layer bytes, BG scroll shadow halfwords in retail order, graph/fader pointers, and the sound-mode byte. The final byte is followed only by linker alignment padding before Timer bss.",
     "mwccarm emits deferred bodies in reverse source order, so the highest sound-mode accessors are first in source and the lowest sub-screen scroll setter is last."
   ],
@@ -89,7 +89,7 @@
       "ordinal": 7
     },
     {
-      "symbol": "func_02019018",
+      "symbol": "Are3dEnginesEnabled",
       "address": "0x02019018",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0201/func_02019018.c",
@@ -110,7 +110,7 @@
       "ordinal": 10
     },
     {
-      "symbol": "func_020190b8",
+      "symbol": "Swap3dBuffers",
       "address": "0x020190b8",
       "size": "0x00000048",
       "legacy_source": "src/unnamed/arm9/0201/func_020190b8.c",
@@ -124,28 +124,28 @@
       "ordinal": 12
     },
     {
-      "symbol": "_Z13func_02019144v",
+      "symbol": "_Z18CommitDisplayStatev",
       "address": "0x02019144",
       "size": "0x0000024c",
       "legacy_source": "src/unnamed/arm9/0201/func_02019144.cpp",
       "ordinal": 13
     },
     {
-      "symbol": "_Z13func_02019390v",
+      "symbol": "_Z17BeginDisplayFramev",
       "address": "0x02019390",
       "size": "0x00000074",
       "legacy_source": "src/unnamed/arm9/0201/func_02019390.cpp",
       "ordinal": 14
     },
     {
-      "symbol": "_Z13func_02019404v",
+      "symbol": "_Z17RunGraphCallback1v",
       "address": "0x02019404",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0201/func_02019404.cpp",
       "ordinal": 15
     },
     {
-      "symbol": "_Z13func_02019440v",
+      "symbol": "_Z11InitDisplayv",
       "address": "0x02019440",
       "size": "0x000000d0",
       "legacy_source": "src/unnamed/arm9/0201/func_02019440.cpp",
@@ -172,7 +172,7 @@
       "address": "0x0208ee00",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "3D-engine power flag. Enable3dEngines stores 1, Disable3dEngines stores 0, and func_02019018 returns it. Initial value is 1."
+      "evidence": "3D-engine power flag. Enable3dEngines stores 1, Disable3dEngines stores 0, and Are3dEnginesEnabled returns it. Initial value is 1."
     }
   ],
   "rodata": [],
@@ -182,7 +182,7 @@
       "address": "0x0209d454",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "sub-screen layer-enable byte committed by func_02019144 and shared with scene/minigame code."
+      "evidence": "sub-screen layer-enable byte committed by CommitDisplayState and shared with scene/minigame code."
     },
     {
       "symbol": "gSubScreenWindows",
@@ -196,7 +196,7 @@
       "address": "0x0209d45c",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "main-screen layer-enable byte committed by func_02019144 and shared with scene code."
+      "evidence": "main-screen layer-enable byte committed by CommitDisplayState and shared with scene code."
     },
     {
       "symbol": "gMainScreenWindows",
@@ -210,119 +210,119 @@
       "address": "0x0209d464",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "3D buffer-swap request byte: func_020190b8 sets it, func_02019100 clears it."
+      "evidence": "3D buffer-swap request byte: Swap3dBuffers sets it, func_02019100 clears it."
     },
     {
       "symbol": "gBg0HOffset",
       "address": "0x0209d468",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gBg0VOffset",
       "address": "0x0209d46c",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg2VOffset",
       "address": "0x0209d470",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg3HOffset",
       "address": "0x0209d474",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gBg2VOffset",
       "address": "0x0209d478",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg2HOffset",
       "address": "0x0209d47c",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg1VOffset",
       "address": "0x0209d480",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg1HOffset",
       "address": "0x0209d484",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg3VOffset",
       "address": "0x0209d488",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gBg3HOffset",
       "address": "0x0209d48c",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gBg3VOffset",
       "address": "0x0209d490",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg0HOffset",
       "address": "0x0209d494",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gSubBg0VOffset",
       "address": "0x0209d498",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gBg2HOffset",
       "address": "0x0209d49c",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gBg1VOffset",
       "address": "0x0209d4a0",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gBg1HOffset",
       "address": "0x0209d4a4",
       "size": "0x2",
       "binding": "STB_GLOBAL",
-      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by func_02019144."
+      "evidence": "shadow BG scroll halfword written by a Set*Offset helper and committed by CommitDisplayState."
     },
     {
       "symbol": "gGraphCallback",

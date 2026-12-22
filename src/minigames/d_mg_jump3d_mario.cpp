@@ -110,7 +110,7 @@ extern fBase_c *gCurrentScene;
 
 } /* extern "C" */
 void Sound_PlayBank1Panned(int a, int b, int c);
-int func_020179b4(SharedFilePtr *f, dExtModel_c *m, int extra);
+int LoadIntoModel(SharedFilePtr *f, dExtModel_c *m, int extra);
 void D3D_PlaySeAtX(int a, int b);
 void Puff_Spawn(int a, int b);
 void Puff_DrawAll(void);
@@ -863,7 +863,7 @@ int dMgJump3DMario_c::LoadResources()
        (notes/experiments/jump3d-2711-87d0-int-temp.md). */
     int t;
 
-    if (gMarioModelMgModelFile.func_020179b4(&mAnmModel, 1) == 0)
+    if (gMarioModelMgModelFile.LoadIntoModel(&mAnmModel, 1) == 0)
         return 0;
 
     sJump3DAnimJump = dExtFrameCtrl_c::LoadFile(sJump3DMarioJumpAnimFile);
@@ -879,8 +879,8 @@ int dMgJump3DMario_c::LoadResources()
 
     t = gCurrentScene->actorID == 0x175;
     if (t != 0) {
-        mAnmModel.func_02016a14(0x7fff);
-        mAnmModel.func_02016a04(0x210);
+        mAnmModel.SetDiffuse(0x7fff);
+        mAnmModel.SetAmbient(0x210);
     }
     mAnmModel.SetAnim(sJump3DAnimJump, 0x40000000, kAnimSpeed, 0);
 

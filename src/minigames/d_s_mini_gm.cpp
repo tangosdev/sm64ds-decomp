@@ -15,12 +15,10 @@
  * Leftover: helpers stay func_ov005_* offset soup. This TU's Behavior
  *   and Render call them. Naming belongs with recovered members, not
  *   coined here.
- * Leftover: func_02013568 / func_02013580 / func_02013598 /
- *   func_020135d0 / IsMinigameUnlocked are arm9 save-table helpers. This
- *   TU's InitResources, IsUnlocked, IsNew,
- *   ClearNew, GetRecord, SetRecord
- *   call them; GetSaveTable reads the table's save-slot byte
- *   and hands it over. Naming belongs in arm9.
+ * SetMinigameRecord / GetMinigameRecord / SetMinigameSeen / IsMinigameNew /
+ *   IsMinigameUnlocked are arm9 save-table helpers. This TU's InitResources,
+ *   IsUnlocked, IsNew, ClearNew, GetRecord, SetRecord call them; GetSaveTable
+ *   reads the table's save-slot byte and hands it over.
  * Leftover: func_02012790 is still the linker name of Sound::Play2D(2,
  *   id). This TU's Behavior and tap handlers (UpdateGameSelect /
  *   UpdatePageArrows / UpdateExitButton / UpdateGroupTabs)
@@ -250,10 +248,10 @@ OamAttr *sMiniGmSavingCaption = data_ov005_020c2f8c;
 OamAttr *sMiniGmCaption = data_ov005_020c2fd0;
 }
 /* ---- arm9 / cross-overlay externals ---- */
-void func_02013568(int a, int b, int v);
-int  func_02013580(int a, int b);
-void func_02013598(int x);
-int  func_020135d0(int r0);
+void SetMinigameRecord(int a, int b, int v);
+int GetMinigameRecord(int a, int b);
+void SetMinigameSeen(int x);
+int IsMinigameNew(int r0);
 int IsMinigameUnlocked(int n);
 extern "C" void *LoadFile(int id);
 extern "C" void DecompressLZ16(void *src, void *dst);
@@ -1173,9 +1171,9 @@ int dScMiniGm_c::IsUnlocked(int n) {
 
 int dScMiniGm_c::IsNew(int n) {
     if (n < 8) {
-        return func_020135d0(n + 0x1c);
+        return IsMinigameNew(n + 0x1c);
     } else {
-        return func_020135d0(n - 8);
+        return IsMinigameNew(n - 8);
     }
 }
 
@@ -1184,9 +1182,9 @@ void dScMiniGm_c::ClearNew(int n) {
     if (seen == 0)
         return;
     if (n < 8)
-        func_02013598(n + 0x1c);
+        SetMinigameSeen(n + 0x1c);
     else
-        func_02013598(n - 8);
+        SetMinigameSeen(n - 8);
     gMgSaveDirty = 1;
 }
 
@@ -1196,14 +1194,14 @@ int dScMiniGm_c::GetSaveTable(int i) {
 
 int dScMiniGm_c::GetRecord(int b, int c) {
     int res = GetSaveTable(b);
-    return func_02013580(res, c);
+    return GetMinigameRecord(res, c);
 }
 
 void dScMiniGm_c::SetRecord(int a1, int r2, int r3) {
     int r5 = r2;
     int r4 = r3;
     int r0 = GetSaveTable(a1);
-    func_02013568(r0, r5, r4);
+    SetMinigameRecord(r0, r5, r4);
 }
 
 void dScMiniGm_c::SaveIfDirty() {

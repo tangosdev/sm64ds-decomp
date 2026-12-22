@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports the arm9 main module as one unit, so there is no tubuild create id. The cut is the existing delinks entry.",
-    "CONTIGUOUS: func_0201fec8 is 0x0201fec8..0x0201ffcc (0x104). Message::LoadText ends at 0x0201fec8. func_0201ffcc starts at 0x0201ffcc.",
+    "CONTIGUOUS: InitLinkForOwnerLanguage is 0x0201fec8..0x0201ffcc (0x104). Message::LoadText ends at 0x0201fec8. func_0201ffcc starts at 0x0201ffcc.",
     "This function is the only writer of data_0209e64c. The actor RNG data_0209e650 is the next bss word (0x0209e650..0x0209e654) and its registration node is 0x0209e654..0x0209e660. Readers of the seed (actors, d_s_stage_methods) do not own it. The rest of 0x0201fec8..0x02020820 is still separate shards and does not reference the seed.",
     "static initializer: __sinit_02074e44 (.init 0x02074e44..0x02074e80, .ctor word 0x02086b80) calls func_0203b9b4(&data_0209e650, 1) and registers func_0201973c on the node. __sinit_02074e0c ends at 0x02074e44. The empty __sinit_02074e80 starts at 0x02074e80."
   ],
@@ -45,7 +45,7 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_0201fec8v",
+      "symbol": "_Z24InitLinkForOwnerLanguagev",
       "address": "0x0201fec8",
       "size": "0x00000104",
       "legacy_source": "src/unnamed/arm9/0201/func_0201fec8.c",

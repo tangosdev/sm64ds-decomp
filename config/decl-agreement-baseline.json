@@ -32,8 +32,8 @@
    "src/game/stages/d_s_entry_methods.cpp": ["return:unsigned char"]
   },
   "data_0209d5b8": {
-   "src/unnamed/arm9/0201/func_0201a1bc.cpp": ["return:OSThread"],
-   "src/unnamed/arm9/0201/func_0201a244.cpp": ["return:OSThread"]
+   "src/IsAsyncJobDone.cpp": ["return:OSThread"],
+   "src/StartAsyncJob.cpp": ["return:OSThread"]
   },
   "gCurrentMsgText": {
    "src/Message2.cpp": ["return:unsigned char *"]
@@ -75,7 +75,7 @@
   "data_020a4bb8": {
    "src/runtime/actor/ActorBase.cpp": ["return:fBaseActorInfo * *"],
    "src/runtime/actor/d_actor.cpp": ["return:void *"],
-   "src/unnamed/arm9/0201/func_0201a054.cpp": ["return:void *"]
+   "src/_Z8InitGamev.cpp": ["return:void *"]
   },
   "data_020a94c0": {
    "src/WBT_InitChild.cpp": ["return:int"],
@@ -85,7 +85,7 @@
   "gBirikyuElecStopAnimationFile": {
    "include/decl_common.h": ["return:int []"]
   },
-  "func_02018568": {
+  "IsLZ77Tagged": {
    "src/unnamed/arm9/0201/func_0201834c.cpp": ["param:#1 void *"]
   },
   "func_02045e2c": {

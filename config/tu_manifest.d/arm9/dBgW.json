@@ -58,7 +58,7 @@
    "ordinal": 3
   },
   {
-   "symbol": "_Z13func_02039218v",
+   "symbol": "_Z24ClearActiveMeshCollidersv",
    "address": "0x02039218",
    "size": "0x00000024",
    "legacy_source": "src/func_02039218.c",

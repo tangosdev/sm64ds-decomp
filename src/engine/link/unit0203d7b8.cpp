@@ -3130,7 +3130,7 @@ void UpdateLinkInput(void) {
 
 /* The owner settings OS_GetOwnerInfo copies out of the firmware's user info at
    0x27ffc80: NitroSDK's OSOwnerInfo, which OS_GetOwnerInfo fills in (the
-   language there is the one func_0201fec8 switches on). This is the older
+   language there is the one InitLinkForOwnerLanguage switches on). This is the older
    SDK's 0x50-byte layout: nickName and comment have no terminator slot. */
 typedef struct {
     u8 language;        /* 0x00 */
@@ -3142,7 +3142,7 @@ typedef struct {
     u16 commentLength;  /* 0x4e */
 } OwnerInfo;
 
-/* Start the link (func_0201fec8 passes per-language data): keep the 0x40 and
+/* Start the link (InitLinkForOwnerLanguage passes per-language data): keep the 0x40 and
    0x1c bytes it is given, clear the input records, profiles and link state.
    A download-play child (MB_IsMultiBootChild) takes mode 2 and runs the
    link step (UpdateLinkInput) until each of four handshake waits is met, 0x4b0
@@ -3468,7 +3468,7 @@ int func_0203d7d4(int arg) {
 }
 
 /* Whether a file read has failed (link error bit 0x80 of gLinkStatusFlags,
-   set by func_0203d7d4). LoadOverlay, UnloadOverlay and func_02017e94
+   set by func_0203d7d4). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
    then leave the overlay's RAM alone, and dScMb_c waits on it. */
 int func_0203d7b8(void) {
     return (gLinkStatusFlags & 0x80) != 0;

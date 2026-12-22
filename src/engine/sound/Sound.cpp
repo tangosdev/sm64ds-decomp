@@ -132,7 +132,7 @@ static int sLayer3Music = -1;
 
 static signed char sSubVolumeTarget;
 
-/* Raised and dropped again by the lid-close handler func_02019ac4. While it
+/* Raised and dropped again by the lid-close handler UpdateLidSleep. While it
    is set, Sound_MoveVolume moves every volume to 0 at once. */
 unsigned char gSoundMuted;
 
@@ -243,10 +243,10 @@ void Sound_MoveVolume(NNSSndHandle *handle, int b, int c) {
 }
 
 int Sound_LoadGroup(void *a, struct SndHeap *heap) {
-    int s = func_0201a9ec(&gWatchdog);
+    int s = WatchdogAlarm_Suspend(&gWatchdog);
     int r = NNS_SndArcLoadGroup((u32)a, heap);
-    func_0201a9fc(&gWatchdog);
-    func_0201a96c(&gWatchdog, s);
+    WatchdogAlarm_Reset(&gWatchdog);
+    WatchdogAlarm_SetSuspended(&gWatchdog, s);
     return r;
 }
 
@@ -260,14 +260,14 @@ void Sound_Init(void) {
     NNS_SndInit();
     sSndHeap = NNS_SndHeapCreate((u32)Memory::Allocate(0x100000), 0x100000);
     path = "/data/sound_data.sdat";
-    func_0201a9fc(&gWatchdog);
+    WatchdogAlarm_Reset(&gWatchdog);
     NNS_SndArcInit((data_020a5bb8_t *)&sSndArc, path, sSndHeap, 0);
-    func_0201a9fc(&gWatchdog);
+    WatchdogAlarm_Reset(&gWatchdog);
     NNS_SndArcPlayerSetup(func_0203d974() == 0 ? sSndHeap : 0);
     if (func_0203d974() == 0) {
-        func_0201a9fc(&gWatchdog);
+        WatchdogAlarm_Reset(&gWatchdog);
         Sound_LoadGroup((void *)1, sSndHeap);
-        func_0201a9fc(&gWatchdog);
+        WatchdogAlarm_Reset(&gWatchdog);
     }
     NNS_SndHandleInit(&sMusicHandle);
     NNS_SndHandleInit(&sSubHandle);

@@ -63,7 +63,7 @@ int SurfaceInfo_TestFlag0x20(int *);
 /* maths and the still-unnamed helpers */
 extern "C" int AngleDiff(int, int);
 u8 NumStars(void);
-extern "C" int func_02013890(int, int);
+extern "C" int IsMinigameKeyCollected(int, int);
 void AddGlowingRabbitFound(void);
 void func_02012694(unsigned int id, const Vector3 *pos);
 extern "C" void func_0203c178(void *, int, int, int);
@@ -428,7 +428,7 @@ int daMip_c::StateCaughtMain()
             soundId = 0;
 
             if (mRabbitId != 7) {
-                if (func_02013890(mRabbitId, pl->param1) == 0) {
+                if (IsMinigameKeyCollected(mRabbitId, pl->param1) == 0) {
                     if (pl->param1 != 3) {
                         Message::PrepareTalk();
                         Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, false);
@@ -500,7 +500,8 @@ int daMip_c::StateCaughtMain()
 
     if (pl->GetTalkState() != -1) {
         if (data_0209d660 != 0 && data_0209d6bc == 9 &&
-            (mRabbitId == 7 || func_02013890(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
+            (mRabbitId == 7 || IsMinigameKeyCollected(mRabbitId, pl->param1) == 0 ||
+             mIsGlowing != 0)) {
             Sound::PlaySub(0x27, 0x12, 0, 0x8777, false);
         }
         return 1;
@@ -525,7 +526,7 @@ int daMip_c::StateCaughtMain()
         return 1;
     }
 
-    if (func_02013890(mRabbitId, pl->param1) == 0 ||
+    if (IsMinigameKeyCollected(mRabbitId, pl->param1) == 0 ||
         (mIsGlowing != 0 && SaveData::NumGlowingRabbitsFound() == 7)) {
         posR = mPos;
         {
@@ -1084,7 +1085,7 @@ int daMip_c::Behavior()
                         Message::PrepareTalk();
                         t = mRabbitId;
                         if (t != 7) {
-                            if (func_02013890(t, talker->param1) == 0) {
+                            if (IsMinigameKeyCollected(t, talker->param1) == 0) {
                                 Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, 0);
                                 if (mRabbitId != 6) { soundId = 0x162; messageId = 0x11e; }
                                 else { soundId = 0x160; messageId = 0x126; }
@@ -1288,7 +1289,7 @@ int daMip_c::InitResources()
             v = ((daPly_c *)closest)->param1;
             if (gCurrentSublevel == 0x32)
                 v = 1;
-            if (func_02013890(mRabbitId, v) != 0 && data_ov085_021305ac < 8) {
+            if (IsMinigameKeyCollected(mRabbitId, v) != 0 && data_ov085_021305ac < 8) {
                 u32 rnd = (u32)RandomIntInternal(&data_0209e650.value) >> 8;
                 if (NumStars() >= 0x51) {
                     if (((daPly_c *)closest)->param1 == 3) {

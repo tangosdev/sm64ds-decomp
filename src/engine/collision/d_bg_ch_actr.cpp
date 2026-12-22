@@ -32,7 +32,7 @@ extern "C" {
 /* Checker-family helpers shared across the collision TUs, spelled as
    defined. */
 }
-int func_02037dc4(int p); /* SurfaceInfo * -> Vector3 * (the hit normal) */
+int SurfaceInfo_GetNormal(int p); /* SurfaceInfo * -> Vector3 * (the hit normal) */
 void dBgS_RideCallBack(dBgPi *hit, dActor_c *rider);
 void dBgS_MoveBgCrrPos(dBgPi *hit, Vector3 *pos, Vector3_16 *motionAng, Vector3_16 *ang);
 int  SurfaceInfo_TestFlag0x20(int *p);
@@ -59,8 +59,8 @@ void dBgCh_Actr::Init(dActor_c *actor, fx32 radius, fx32 height, Vector3_16 *a, 
 
 /* Latch the sphere query's floor normal (the floor contact with the greatest
    Y, see dBgCh_SphCrr.h) into mGroundNormal on a grounded frame. Flag 0x100
-   marks the latched normal valid; func_020371fc reads it. */
-void func_02037318(dBgCh_Actr *clsn) {
+   marks the latched normal valid; SnapToGround reads it. */
+void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *clsn) {
     const int *src;
 
     clsn->mFlags &= ~0x100;
@@ -75,10 +75,12 @@ void func_02037318(dBgCh_Actr *clsn) {
     clsn->mGroundNormal.z = src[2];
 }
 
-/* The ground-snap step run once per landing: when the sphere query flagged a
-   floor hit and the actor is close to a dBgCh_Gnd probed surface, snap the
-   actor's position onto it and raise the on-ground state. */
-void dBgCh_Actr::func_020371fc() {
+/* Snap to the ground on a steep slope against a wall. The player calls this
+   whenever mIsUnderwater is 0. It needs a wall hit from the sphere query, a
+   steep latched ground normal (y below 0xf20) and the player not in the air;
+   then it moves the position down onto the surface a dBgCh_Gnd probe finds
+   less than two radii below, and sets the ground flag. */
+void dBgCh_Actr::SnapToGround() {
     if ((mSphereClsn.flags & 1) == 0)
         return;
     if ((mSphereClsn.flags & 8) == 0)
@@ -705,7 +707,7 @@ void dBgCh_Actr::UpdateExtraContinous()
             mRaycastLine.SetObjAndLine(prevCentre, newCentre, mActor);
 
             if (mRaycastLine.DetectClsn() &&
-                ((Vector3 *)func_02037dc4((int)&mRaycastLine.surface))->y >= 0) {
+                ((Vector3 *)SurfaceInfo_GetNormal((int)&mRaycastLine.surface))->y >= 0) {
                 Vector3 *hit = &mRaycastLine.lineEnd;
                 pos->x = hit->x;
                 pos->y = hit->y;
@@ -770,7 +772,7 @@ void dBgCh_Actr::UpdateExtraContinous()
                 mRaycastLine.SetObjAndLine(top, foot, mActor);
                 if (mRaycastLine.DetectClsn()) {
                     Vector3 *hit = &mRaycastLine.lineEnd;
-                    Vector3 *normal = (Vector3 *)func_02037dc4((int)&mRaycastLine.surface);
+                    Vector3 *normal = (Vector3 *)SurfaceInfo_GetNormal((int)&mRaycastLine.surface);
                     pos->x = hit->x + (normal->x >> 2);
                     pos->y = hit->y + (normal->y >> 2);
                     pos->z = hit->z + (normal->z >> 2);
@@ -781,7 +783,7 @@ void dBgCh_Actr::UpdateExtraContinous()
             if (!(flags & 4) && (flags & 8)) {
                 dBgPi wallResult(*mSphereClsn.GetWallResult());
 
-                if (((Vector3 *)func_02037dc4((int)&wallResult.surface))->y >= 0) {
+                if (((Vector3 *)SurfaceInfo_GetNormal((int)&wallResult.surface))->y >= 0) {
                     Vector3 top;
                     V3D(top, pos, (height << 1))
                     Vector3 foot;
@@ -789,7 +791,8 @@ void dBgCh_Actr::UpdateExtraContinous()
                     mRaycastLine.SetObjAndLine(top, foot, mActor);
                     if (mRaycastLine.DetectClsn()) {
                         Vector3 *hit = &mRaycastLine.lineEnd;
-                        Vector3 *normal = (Vector3 *)func_02037dc4((int)&mRaycastLine.surface);
+                        Vector3 *normal =
+                            (Vector3 *)SurfaceInfo_GetNormal((int)&mRaycastLine.surface);
                         pos->x = hit->x + (normal->x >> 2);
                         pos->y = hit->y + (normal->y >> 2);
                         pos->z = hit->z + (normal->z >> 2);
@@ -825,7 +828,8 @@ void dBgCh_Actr::UpdateExtraContinous()
                     mRaycastLine.SetObjAndLine(foot, top, mActor);
                     if (mRaycastLine.DetectClsn()) {
                         Vector3 *hit = &mRaycastLine.lineEnd;
-                        Vector3 *normal = (Vector3 *)func_02037dc4((int)&mRaycastLine.surface);
+                        Vector3 *normal =
+                            (Vector3 *)SurfaceInfo_GetNormal((int)&mRaycastLine.surface);
                         pos->x = hit->x + (normal->x >> 2);
                         pos->y = hit->y + (normal->y >> 2) - twiceHeight;
                         pos->z = hit->z + (normal->z >> 2);
@@ -839,7 +843,7 @@ void dBgCh_Actr::UpdateExtraContinous()
                 mRaycastLine.SetObjAndLine(prevCentre, newCentre, mActor);
                 if (mRaycastLine.DetectClsnSlot0()) {
                     Vector3 *hit = &mRaycastLine.lineEnd;
-                    Vector3 *normal = (Vector3 *)func_02037dc4((int)&mRaycastLine.surface);
+                    Vector3 *normal = (Vector3 *)SurfaceInfo_GetNormal((int)&mRaycastLine.surface);
                     pos->x = hit->x + (normal->x >> 2);
                     pos->y = hit->y + (normal->y >> 2);
                     pos->z = hit->z + (normal->z >> 2);
@@ -859,7 +863,7 @@ void dBgCh_Actr::Unk_0203589c()
 }
 
 /* Copy a vector into the actor's current and previous position fields. */
-void func_02035860(dBgCh_Actr *self, const Vector3 *src) {
+void dBgCh_Actr_SetActorPosAndPrevPos(dBgCh_Actr *self, const Vector3 *src) {
     dActor_c *base = self->mActor;
     struct Vector3 *d1 = &base->mPos;
     d1->x = src->x;
@@ -906,7 +910,7 @@ void dBgCh_Actr::StopIgnoringType14Walls() {
     mSphereClsn.StopIgnoringType14Walls();
 }
 
-void func_02035798(dBgCh_Actr *self, fx32 maxNormalY) {
+void dBgCh_Actr_SetMaxNormalY(dBgCh_Actr *self, fx32 maxNormalY) {
     self->mMaxNormalY = maxNormalY;
 }
 
@@ -1002,7 +1006,7 @@ dBgPi *dBgCh_Actr::GetWallResult() const {
     return const_cast<dBgCh_SphCrr &>(mSphereClsn).GetWallResult();
 }
 
-extern "C" void *func_0203564c(void *p) {
+extern "C" void *dBgCh_Actr_GetUnderResult(void *p) {
     return ((dBgCh_Actr *)p)->mSphereClsn.GetUnderResult();
 }
 
@@ -1010,8 +1014,8 @@ void func_02035644(int *p, int v) {
     p[67] = v; /* mSphereClsn's wall-rejection half extent (its +0xec) */
 }
 
-extern "C" int func_02035638(dBgCh_Actr *clsn) {
-    return clsn->mSphereClsn.flags & 0x10; /* the ceiling bit */
+extern "C" int dBgCh_Actr_HasUnderResult(dBgCh_Actr *clsn) {
+    return clsn->mSphereClsn.flags & 0x10; /* hit from underneath */
 }
 
 /* Returns 0 or 8, the mask itself -- no normalisation. */

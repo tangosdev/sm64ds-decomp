@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports the arm9 `main` module as UNDER-SEGMENTED: one unit covering the whole module text with dozens of class labels, so there is no tu_map boundary or `tubuild.py create` candidate id here; every line below is hand-derived and independently checkable.",
-    "contiguous linker run 0x020147bc..0x0201489c: the seven delinks entries tile it exactly once -- func_020147bc 0x020147bc, Init 0x020147d4, GetOwnerID 0x02014818, GetPos 0x02014820, D0 0x02014828, D1 0x02014854, C1 0x02014878 -- with no interior hole.",
+    "contiguous linker run 0x020147bc..0x0201489c: the seven delinks entries tile it exactly once -- PutFontGlyph 0x020147bc, Init 0x020147d4, GetOwnerID 0x02014818, GetPos 0x02014820, D0 0x02014828, D1 0x02014854, C1 0x02014878 -- with no interior hole.",
     "class-label homogeneity: every named symbol in the run is a member of dCcPos_c (the dCc_c leaf that carries its own position, include/dCcPos_c.h).",
     "ROM evidence says one object: the emitted vtable lands at 0x0208e6bc (_ZTV8dCcPos_c) whose slots read [D1 0x02014854, D0 0x02014828, GetPos 0x02014820, GetOwnerID 0x02014818] -- all inside this run; _ZTS8dCcPos_c 0x0208e674 and _ZTI8dCcPos_c 0x0208e68c (a __si_class_type_info whose base pointer names dCc_c) exist in the cartridge and externalize at their configured homes.",
     "neighbour below: nds_print.c at 0x02014770..0x020147bc (a named print TU, the expected stop). Neighbour above: _ZN10dCcAcPos_c21SetPosRelativeToActorERK7Vector3 at 0x0201489c (the dCcAcPos_c sibling class). The run is bracketed rather than cut out of a uniform stretch."
@@ -21,7 +21,7 @@
   ],
   "functions": [
     {
-      "symbol": "func_020147bc",
+      "symbol": "PutFontGlyph",
       "address": "0x020147bc",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0201/func_020147bc.c",

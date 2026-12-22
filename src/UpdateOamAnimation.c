@@ -1,15 +1,15 @@
 #include "OamAnimation.h"
 
 extern int SetOamAnimationFrame(struct OamAnimation *anim, int idx);
-extern int func_0202043c(struct OamAnimation *anim);
+extern int RestartOamAnimation(struct OamAnimation *anim);
 
 extern int gFrameStep;
 
 /* Advance an enabled animation by gFrameStep ticks: once elapsed reaches
  * frameDuration, step to the next frame (SetOamAnimationFrame); past the last one,
- * restart (func_0202043c) -- forever with loops 0, otherwise until loops
+ * restart (RestartOamAnimation) -- forever with loops 0, otherwise until loops
  * counts down to 1, where it stops. */
-void func_02020768(struct OamAnimation *anim) {
+void UpdateOamAnimation(struct OamAnimation *anim) {
     if (anim->enabled == 0)
         return;
 
@@ -24,7 +24,7 @@ void func_02020768(struct OamAnimation *anim) {
         return;
 
     if (anim->loops == 0) {
-        func_0202043c(anim);
+        RestartOamAnimation(anim);
         return;
     }
 
@@ -34,5 +34,5 @@ void func_02020768(struct OamAnimation *anim) {
     }
 
     anim->loops -= 1;
-    func_0202043c(anim);
+    RestartOamAnimation(anim);
 }

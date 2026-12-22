@@ -38,7 +38,7 @@ int func_02018cbc(FSOverlayInfo *info, int flag, int index, FSArchive *archive, 
 }
 
 /* The game's copy of NitroSDK FS_LoadOverlayInfo(info, target, id), which
-   LoadOverlay, UnloadOverlay, func_02017e94 and FS_LoadOverlay call: fill
+   LoadOverlay, UnloadOverlay, UnloadOverlayIfLoaded and FS_LoadOverlay call: fill
    the 0x24-byte FSOverlayInfo with overlay `index`'s 0x20-byte table entry,
    then the target processor (0 ARM9, 1 ARM7) at +0x20. The entry comes from the
    in-memory table if there is one, else from the card, with the table's ROM

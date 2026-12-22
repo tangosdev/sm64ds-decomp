@@ -20,7 +20,7 @@
 #include "nitro/mi/memory.h"
 #include "dScene_c.h"
 
-extern "C" void func_020147bc(unsigned short *dst, int glyph);
+extern "C" void PutFontGlyph(unsigned short *dst, int glyph);
 extern "C" int vsnprintf(char *s, size_t n, const char *format, char *arg);
 extern "C" u64 func_020427c4(void);
 extern "C" char *GetStageDebugName(void);
@@ -67,7 +67,7 @@ char data_0209cde8[0x100];
 
 extern "C" void nds_print(unsigned short *dst, const char *str) {
     while (*str != 0) {
-        func_020147bc(dst++, *str++);
+        PutFontGlyph(dst++, *str++);
     }
 }
 
@@ -101,7 +101,7 @@ void nds_printt(unsigned short *dest, const char *str, int value) {
         } else {
             out = (int)(c);
         }
-        func_020147bc(p, (char)out);
+        PutFontGlyph(p, (char)out);
     }
     if (len == 0)
         return;
@@ -111,7 +111,7 @@ void nds_printt(unsigned short *dest, const char *str, int value) {
         do {
             q--;
             len--;
-            func_020147bc(q, space);
+            PutFontGlyph(q, space);
         } while (len != 0);
     }
 }
@@ -219,7 +219,7 @@ void InitCrashScreen(void) {
     GXS_DispOff();
 }
 
-void func_02013f4c(void) {
+void UpdateCrashScreen(void) {
     u32 cur;
     u32 old;
     u8 sel;

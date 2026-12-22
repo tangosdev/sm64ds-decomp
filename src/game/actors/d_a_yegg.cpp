@@ -123,7 +123,7 @@ extern const s16 data_ov002_021000a8[];
 /* local extern: math/MtxStack.h's spellings of the Matrix4x3_ calls below
    clash with these. */
 
-extern int func_02035638(dBgCh_Actr *clsn);
+extern int dBgCh_Actr_HasUnderResult(dBgCh_Actr *clsn);
 extern ModelFile gYoshiEggModelFile;
 extern ModelFile gYoshiCubeEggModelFile;
 extern SharedFilePtr *const data_ov002_021000a0[2];
@@ -459,7 +459,7 @@ void daYegg_c::SeekStraight() {
                 if (HandleCylinderHit() != 0)
                     return;
                 onwall = mWithMeshClsn.IsOnWall();
-                if ((onwall | func_02035638(&mWithMeshClsn)) != 0) {
+                if ((onwall | dBgCh_Actr_HasUnderResult(&mWithMeshClsn)) != 0) {
                     this->Burst();
                     return;
                 }

@@ -29,7 +29,7 @@
  *    the gotos in ActHolding; the sBowsertiltPlatformData[i][0..2] reads; and
  *    the `obj` copy of `this` in Bowser_IsAnimAtLastFrame.
  *  - Address-named callees with a known body but no header: func_020092c4 eases
- *    a camera vector toward a target (d_camera.cpp); func_0200fa04 spawns the
+ *    a camera vector toward a target (d_camera.cpp); BossLandingDustAt spawns the
  *    boss landing dust (d_actor.cpp); dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer is the
  *    UpdateContinuousExceptSlot0 veneer; Sound_SetRangeKpa / Sound_ResetRange are the
  *    Sound.cpp init/cleanup veneers; HitByBowserLanding is a daPly_c state
@@ -1517,7 +1517,7 @@ int daKpa_c::SetAnimJump() {
 
 /*
 Jump landing check. If the floor collider says he is on the ground: zero both
-speeds, call func_0200fa04 with his position, play animation 0xc once, play sound
+speeds, call BossLandingDustAt with his position, play animation 0xc once, play sound
 0xb6; for variant 0 also call HitByBowserLanding with the target daPly_c and
 (mDistToTarget >= 0x352000, 850 units) when that daPly_c is not in the air; return
 1. Otherwise return 0. */
@@ -1530,7 +1530,7 @@ int daKpa_c::BowserLand() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        func_0200fa04(&v, 0);
+        BossLandingDustAt(&v, 0);
         InitAnimation(0xc, 0x40000000);
         func_02012694(BOWSER_SND_LAND, &mCamSpacePos);
         if(this->mVariantID == 0){
@@ -1601,7 +1601,7 @@ void daKpa_c::ActBigJump() {
         }
         if (this->mSpeed.y != 0) {
             vec = this->mPos;
-            func_0200fa04(&vec, 0);
+            BossLandingDustAt(&vec, 0);
             InitAnimation(0xc, 0x40000000);
         }
         this->mCondFlags &= ~BOWSER_COND_RECOVERING;

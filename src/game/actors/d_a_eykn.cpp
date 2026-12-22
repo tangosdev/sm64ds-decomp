@@ -11,7 +11,7 @@
  *   id, Vector3 &) is +4 a call: St_Die_Init 0xd4->0xd8, St_Attack_Main
  *   0x314->0x318, St_Die_Main (two calls) 0x3dc->0x3e4. &mCamSpacePos
  *   does not bind to Vector3 &.
- * - dActor_c::func_0200f760 clears cylinder +0x18 bit 2 unless the closest
+ * - dActor_c::MakeVanishLuigiWork clears cylinder +0x18 bit 2 unless the closest
  *   player's byte at +0x6fb is set. No recovered name.
  * - UpdateCircling `if (actorID == kBigMrI)` is 0x154->0x148, so it goes
  *   through IsActorID. CheckAttacks' egg test and its player test go
@@ -649,7 +649,7 @@ int daEykn_c::Render()
 int daEykn_c::Behavior()
 {
     RunState();
-    func_0200f760(&mdCcAcPos_c);
+    MakeVanishLuigiWork(&mdCcAcPos_c);
     mTurnRefAngleY = mAngle.y;
     mdCcAcPos_c.Clear();
     mdCcAcPos_c.Update();

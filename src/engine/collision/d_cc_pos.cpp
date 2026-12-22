@@ -1,8 +1,7 @@
 //cpp
 /* leftovers:
- * func_020147bc keeps its address name: a print helper shared with
- * nds_print.c and nds_printt.cpp, which keep their own declarations and call
- * sites.
+ * PutFontGlyph is a print helper shared with nds_print.c and nds_printt.cpp,
+ * which keep their own declarations and call sites.
  * data_0208e500 keeps its address name: ROM data resolved from
  * config/arm9/symbols.txt, defined by no TU.
  */
@@ -70,6 +69,6 @@ void dCcPos_c::Init(const Vector3 &pos, fx32 radius, fx32 height, u32 flags, u32
  * nds_printt.cpp, which keep their own matching extern declarations and call
  * sites; only the definition moves. Body as recovered. */
 
-extern "C" void func_020147bc(unsigned short *dst, int glyph) {
+extern "C" void PutFontGlyph(unsigned short *dst, int glyph) {
     *dst = (data_0208e500 + glyph);
 }

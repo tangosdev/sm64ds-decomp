@@ -87,14 +87,14 @@ static inline int IsPlayer(dActor_c *actor) {
     return actor->actorID == PLAYER_ACTOR_ID;
 }
 
-void dCc_c::func_02014f5c(u32 id) {
+void dCc_c::StartPlayerClimb(u32 id) {
     dActor_c *actor = dActor_c::FindWithID(id);
     if (actor && IsPlayer(actor))
         static_cast<daPly_c *>(actor)->StartClimb(this);
 }
 
-void func_02014f44(u32 id, dCc_c *self) {
-    self->func_02014f5c(id);
+void dCc_c_StartPlayerClimb(u32 id, dCc_c *self) {
+    self->StartPlayerClimb(id);
 }
 
 void dCc_c::Process() {
@@ -191,7 +191,7 @@ void dCc_c::Process() {
                                 overlap = 0;
                             else
                                 overlap = FX_Div(adjustedOverlap, horizontalDistance);
-                            func_02014f44(listHead->otherOwner, listHead);
+                            dCc_c_StartPlayerClimb(listHead->otherOwner, listHead);
                         } else
                             overlap = FX_Div(overlap, horizontalDistance);
                         other->pushback.x = FX_MUL(separation.x, overlap);
@@ -211,7 +211,7 @@ void dCc_c::Process() {
                             overlap = 0;
                         else
                             overlap = FX_Div(adjustedOverlap, horizontalDistance);
-                        func_02014f44(other->otherOwner, other);
+                        dCc_c_StartPlayerClimb(other->otherOwner, other);
                     } else
                         overlap = FX_Div(overlap, horizontalDistance);
                     listHead->pushback.x = -FX_MUL(separation.x, overlap);

@@ -18,13 +18,13 @@
  * - func_0203ad84 is unrelated to paths: it reads the ROM file
  *   data_020994d4 names ("/BUILDTIME", here "2005-01-13 08:50:39
  *   Administrator") into gBuildTimeString, at most 0x1f chars plus a forced
- *   NUL, via func_02018434. Both globals keep their linker names. */
+ *   NUL, via ReadFileByPath. Both globals keep their linker names. */
 #include "PathPtr.h"
 #include "common.h"
 
 extern "C" {
-void func_02018434(const char *path, void *dst, int size);
-/* ROM path func_0203ad84 passes to func_02018434. The twelfth byte is the NUL pad. */
+void ReadFileByPath(const char *path, void *dst, int size);
+/* ROM path func_0203ad84 passes to ReadFileByPath. The twelfth byte is the NUL pad. */
 char data_020994d4[12] = "/BUILDTIME";
 /* PATH_DEFS through the administrator name buffer, then the two words that
  * finish the claimed BSS run at 0x020a0db8. One claim, the symbols.txt names. */
@@ -37,7 +37,7 @@ int data_020a0db4;
 }
 
 void func_0203ad84(void) {
-    func_02018434(data_020994d4, gBuildTimeString, 31);
+    ReadFileByPath(data_020994d4, gBuildTimeString, 31);
     gBuildTimeString[31] = 0;
 }
 

@@ -481,7 +481,7 @@ void UnknownVsPlayer::Render() {
     BMD_File *file;
     BMD_Material *mat;
 
-    mModel.func_020167a4();
+    mModel.UpdateBones();
     RestoreBoneTranslations();
     mModel.data.func_0204531c(mModel.blendWeight);
 

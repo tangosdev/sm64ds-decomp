@@ -35,7 +35,7 @@ struct FileSaveData {
        the width. */
     s32 flags2;
     /* 0x00c -- one bit per minigame rabbit caught, bit (rabbit << 2) | b.
-       daMip_c tests it with func_02013890(mRabbitId, player->param1), where
+       daMip_c tests it with IsMinigameKeyCollected(mRabbitId, player->param1), where
        b < 0 asks for all four; func_02013868 sets it and unlocks the minigame
        bit of the same index in MinigameSaveData. ReadFileData ANDs it with
        that unlock word when a file is loaded. */

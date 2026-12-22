@@ -565,7 +565,7 @@ int daKing_Donketu_c::UpdateDefeat() {
         Sound_ResetRange();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
         pos.y = pos.y + 0x190000;
-        func_0200fa8c(1);
+        BossLandingDust(1);
 
         /* Kept (#821 r20, measured against ov073 0x0211fa74, 0x178). rot is
            built and never read; the ROM still stores all four halfwords.

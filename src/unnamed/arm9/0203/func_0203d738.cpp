@@ -1,6 +1,6 @@
 extern "C" {
 
-/* Empty. func_0201a054 calls it during boot, between PXI_Init and
+/* Empty. InitGame calls it during boot, between PXI_Init and
    ClearSaveBlock. */
 void func_0203d740(void) {}
 

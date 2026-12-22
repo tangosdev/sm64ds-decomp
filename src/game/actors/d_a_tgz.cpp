@@ -156,7 +156,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
         rc.StartDetectingToxic();
         rc.SetObjAndPos(pos, this);
         if (rc.DetectClsn()) {
-            if (func_02037e20((int *)&rc.surface) != 0 && this->mPos.y < rc.clsnY) {
+            if (SurfaceInfo_IsToxic((int *)&rc.surface) != 0 && this->mPos.y < rc.clsnY) {
                 this->PoofDust();
                 func_02012694(0xc4, &this->mCamSpacePos);
                 this->MarkForDestruction();

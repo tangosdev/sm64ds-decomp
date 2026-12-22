@@ -29,7 +29,7 @@ struct OamAnimation {
     u8  enabled;                 /* 0x25 */
     u8  affine;                  /* 0x26 */
     u8  pad_027;                 /* 0x27 */
-    /* 0x28 -- which engine draws it: func_0202048c renders on the main
+    /* 0x28 -- which engine draws it: DrawOamAnimation renders on the main
        screen for 0, the sub screen for 1, and both for 2 (the main copy
        0xc0 lower). Init stores its second argument here. Was
        unk_028. */

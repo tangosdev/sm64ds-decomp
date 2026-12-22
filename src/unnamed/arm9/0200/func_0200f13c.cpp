@@ -60,8 +60,8 @@ u32 data_0208a134[5] = {0xa004, 0xa404, 0xa804, 0xac04, 0xb004}; /* sub BG3 char
 u32 data_0208a148[5] = {0xa00f, 0xa40f, 0xa80f, 0xac0f, 0xb00f}; /* main BG2 characters */
 u32 data_0208a15c[5] = {0xa00e, 0xa40e, 0xa80e, 0xac0e, 0xb00e}; /* main OBJ characters */
 
-/* Both empty in this build. func_02019390 calls func_0200f468 every frame,
-   after OAM::Reset; func_02019440 calls func_0200f46c last. */
+/* Both empty in this build. BeginDisplayFrame calls func_0200f468 every frame,
+   after OAM::Reset; InitDisplay calls func_0200f46c last. */
 void func_0200f46c(void) {}
 
 void func_0200f468(void) {}

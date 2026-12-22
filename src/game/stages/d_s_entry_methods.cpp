@@ -81,9 +81,9 @@ extern "C" void func_02030aa4(int arg);
 
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginDisplayFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, func_02019100). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern u8 gMainScreenLayers;
@@ -135,7 +135,7 @@ extern dScEntry_c::StepSet data_ov075_0211d8d0;
  * extern blocks, minus names this file already declares. */
 
 extern "C" int func_0203d8fc(void);
-extern "C" int func_0201a1bc(void);
+extern "C" int IsAsyncJobDone(void);
 extern "C" void func_0203d930(void);
 extern unsigned char EntryCourseLoadStarted;
 void PreloadLevelOverlays(int level);
@@ -209,8 +209,8 @@ void SetControllerMode(unsigned char mode);
 void DisplayControlSettingsTextVS(int a);
 extern "C" void UnloadOverlay(int id);
 extern "C" void func_02030994(void);
-void func_0202048c(OamAnimation *dst, int a, int b);
-extern "C" void func_02020768(OamAnimation *anim);
+void DrawOamAnimation(OamAnimation *dst, int a, int b);
+extern "C" void UpdateOamAnimation(OamAnimation *anim);
 void DisplayPlayerNameVS(int a, int b, int c);
 void PrepareVsMode(void);
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode);
@@ -1161,14 +1161,14 @@ void dScEntry_c::RenderResults() {
     }
 
     if (*p != 0) {
-        func_0202048c(&mOamAnimations[2], 128, 136);
-        func_0202048c(&mOamAnimations[0], 128, 136);
+        DrawOamAnimation(&mOamAnimations[2], 128, 136);
+        DrawOamAnimation(&mOamAnimations[0], 128, 136);
     } else {
-        func_0202048c(&mOamAnimations[0], 128, 136);
-        func_0202048c(&mOamAnimations[3], 108, 110);
-        func_0202048c(&mOamAnimations[2], 166, 110);
+        DrawOamAnimation(&mOamAnimations[0], 128, 136);
+        DrawOamAnimation(&mOamAnimations[3], 108, 110);
+        DrawOamAnimation(&mOamAnimations[2], 166, 110);
     }
-    func_0202048c(&mOamAnimations[1], 128, 136);
+    DrawOamAnimation(&mOamAnimations[1], 128, 136);
 }
 
 void dScEntry_c::UpdateResults() {
@@ -1215,12 +1215,12 @@ void dScEntry_c::UpdateResults() {
             func_02012790(0xe);
     }
 
-    func_02020768(&mOamAnimations[0]);
-    func_02020768(&mOamAnimations[1]);
-    func_02020768(&mOamAnimations[2]);
+    UpdateOamAnimation(&mOamAnimations[0]);
+    UpdateOamAnimation(&mOamAnimations[1]);
+    UpdateOamAnimation(&mOamAnimations[2]);
     p = data_0209b2f0 + id;
     if (*p == 0)
-        func_02020768(&mOamAnimations[3]);
+        UpdateOamAnimation(&mOamAnimations[3]);
     if (mOamAnimations[0].enabled == 0) {
         if (mOamAnimations[1].enabled == 0) {
             mOamAnimations[0].affine = 0;
@@ -1289,10 +1289,10 @@ void dScEntry_c::UpdateMatchLoading() {
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
         if (data_0209fc68 != 0) {
             if (EntryCourseLoadStarted == 0) {
-                func_0201a244(&dScEntry_c::LoadCourseResources, data_0209b2e4, 0xf, 0, 0x1000);
+                StartAsyncJob(&dScEntry_c::LoadCourseResources, data_0209b2e4, 0xf, 0, 0x1000);
                 EntryCourseLoadStarted = 1;
             }
-            if (EntryCourseLoadStarted != 0 && func_0201a1bc() != 0) {
+            if (EntryCourseLoadStarted != 0 && IsAsyncJobDone() != 0) {
                 mStepPhase = MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR;
                 EntryCourseLoadStarted = 0;
                 func_0203d930();

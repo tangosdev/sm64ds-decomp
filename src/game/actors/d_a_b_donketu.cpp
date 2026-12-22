@@ -125,7 +125,7 @@ int daBDonketu_c::Behavior() {
         mPos.y = mPos.y + mSpeed.y;
         UpdateWMClsn(mWithMeshClsn, 0);
         if (mWithMeshClsn.IsOnGround() != 0) {
-            func_0200fa8c(0);
+            BossLandingDust(0);
             /* Kept as the ROM-matching spelling: a pointer increment. */
             mNumBulliesKilled++;
         }

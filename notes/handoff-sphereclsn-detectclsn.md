@@ -95,7 +95,7 @@ constant-hoisting block — the frame slots the four inlined sqrt expansions sha
 ```text
 1  three edge-normal rejects (`tri+0x8`, `+0xa`, `+0xc`), then the *face reject* (`tri+0x6`)
 2  `depth = rsc - faceDot`
-3  triID via `func_020396dc`; `GetSurfaceInfo` (REAL virtual call); `CopyNormalTo`; classify
+3  triID via `dBgW_Kc_GetTriIndex`; `GetSurfaceInfo` (REAL virtual call); `CopyNormalTo`; classify
 4  `dBgCh::ShouldPassThroughImpl` -> reject
 5  Voronoi dispatch: face, or the edge/vertex distance -- sqrt'd, not compared
 6  record into the class slot, set the class bit, accumulate depth x normal

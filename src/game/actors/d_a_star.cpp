@@ -130,7 +130,7 @@ static inline int IsSilverStar(dActor_c *actor) {
     return actor->actorID == ACTOR_SILVER_STAR;
 }
 
-extern void func_02035860(dBgCh_Actr *o, const Vector3 *src);
+extern void dBgCh_Actr_SetActorPosAndPrevPos(dBgCh_Actr *o, const Vector3 *src);
 extern "C" {
 extern dCamera_c *gCamera;
 }
@@ -1991,7 +1991,7 @@ void daStar_c::ReturnToHome() {
 
     if (mHomeState == STATE_WAIT_MARKER) {
         mPos = mHomePos;
-        func_02035860((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
+        dBgCh_Actr_SetActorPosAndPrevPos((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
         mState = mHomeState;
         StopMotion();
         mdCc_c.flags |= 1;
@@ -2017,7 +2017,7 @@ void daStar_c::ReturnToHome() {
     }
 
     mPos = mHomePos;
-    func_02035860((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
+    dBgCh_Actr_SetActorPosAndPrevPos((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
     mState = mHomeState;
     mSpeed.y = 0x20000;
     SetDefaultGravity();
@@ -2704,7 +2704,7 @@ void daStar_c::RelinkMarker() {
     mPos.x = s[0];
     mPos.y = s[1];
     mPos.z = s[2];
-    func_02035860((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
+    dBgCh_Actr_SetActorPosAndPrevPos((dBgCh_Actr *)(void *)&mWithMeshClsn, &mPos);
     if (a->mState == STATE_LAND) {
         mHomeState = a->mLinkedStarState;
         mState = mHomeState;

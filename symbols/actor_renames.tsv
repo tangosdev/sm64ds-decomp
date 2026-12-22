@@ -13772,3 +13772,91 @@ ov100	0x021437d4	_ZN11daWanwan2_c19func_ov100_021437d4Ev	_ZN11daWanwan2_c11Updat
 ov100	0x02143aa4	_ZN11daWanwan2_c19func_ov100_02143aa4Ev	_ZN11daWanwan2_c16StateWalkExecuteEv	coined (behavioural): execute member of the class's only state record; advances the walk animation and runs UpdateChain, HandleContact and UpdateChainEndActor; Enter/Execute spelling of daSnowman_c
 ov100	0x02143ae0	_ZN11daWanwan2_c19func_ov100_02143ae0Ev	_ZN11daWanwan2_c14StateWalkEnterEv	coined (behavioural): enter member of the class's only state record; starts the walk animation; spelling of daSnowman_c::StateWalkEnter
 ov100	0x02143b68	_ZN11daWanwan2_c19func_ov100_02143b68Ev	_ZN11daWanwan2_c20UpdateModelAndShadowEv	coined (behavioural): builds the body and six link matrices and drops their shadows; the spelling used by daTrs_c, daSpd_c and others
+arm9	0x02013568	_Z13func_02013568iii	_Z17SetMinigameRecordiii	coined (behavioural): stores value in the minigame record table data_0209caf4[table][index]; dScMiniGm_c::SetRecord and d_s_mg_base are the callers
+arm9	0x02013580	_Z13func_02013580ii	_Z17GetMinigameRecordii	coined (behavioural): reads the minigame record table data_0209caf4[table][index]; counterpart of SetMinigameRecord, called by dScMiniGm_c::GetRecord
+arm9	0x02013598	_Z13func_02013598i	_Z15SetMinigameSeeni	coined (behavioural): sets the minigame's bit in gSaveBlock.mg.seenLo/seenHi; dScMiniGm_c::ClearNew calls it
+arm9	0x020135d0	_Z13func_020135d0i	_Z13IsMinigameNewi	coined (behavioural): true while the minigame's seenLo/seenHi bit is clear; dScMiniGm_c::IsNew calls it, SetMinigameSeen clears the state
+arm9	0x02013890	func_02013890	IsMinigameKeyCollected	coined (behavioural): tests the rabbit/character bit of file.minigameRabbits that CollectMinigameKey sets; character < 0 asks for all four
+arm9	0x02013a00	_Z13func_02013a00v	_Z16SetCapHeldByToadv	coined (behavioural): sets the flags1 bit (0x8000000 << character) that ClearCapHeldByToad clears; daPly_c calls it on return to the castle capless
+arm9	0x02013a44	func_02013a44	IsCapHeldByToad	coined (behavioural): tests the flags1 bit SetCapHeldByToad sets and ClearCapHeldByToad clears; daKinopio_c wears and returns the cap by it
+arm9	0x02013a88	_Z13func_02013a88v	_Z16PlayerRecoverCapv	coined (behavioural): clears the lost-cap bit SaveData::PlayerLoseCap sets, then ClearCapHeldByToad; the cap actor calls it on pickup
+arm9	0x02018a24	func_02018a24	GetAssetHandleFileID	coined (behavioural): returns the file id SetAssetHandleFileID stored for handle i; an id of 0x8000 or more passes through
+arm9	0x020189f0	func_020189f0	GetFileIDByPath	coined (behavioural): myFS_ConvertPathToFileID on path, returns the file_id; InitializeAssetHandleTable stores the result per handle
+arm9	0x02018934	func_02018934	LoadAndMountArchive	coined (behavioural): reads the .narc at path into one heap block and mounts it with NNS_FndMountArchive; LoadArchive's loader
+arm9	0x02018908	func_02018908	UnmountAndFreeArchive	coined (behavioural): NNS_FndUnmountArchive, then frees the block LoadAndMountArchive allocated; UnloadArchive and UnloadArchives call it
+arm9	0x02018770	func_02018770	UnloadAutoMountedArchive	coined (behavioural): UnloadArchive on the index data_0208eb54, which only a file lookup that had to mount an archive sets, then resets it to -1
+arm9	0x020186c0	func_020186c0	GetArchivedFileData	coined (behavioural): NNS_FndGetArchiveFileByIndex on the archive whose id range holds the file, mounting it if needed; 0 for a FAT id
+arm9	0x020185c0	func_020185c0	OpenFileByID	coined (behavioural): opens a FAT id with myFS_OpenFileFast or an archived id with NNS_FndOpenArchiveFileByIndex; failure is fatal
+arm9	0x02018598	func_02018598	MakeFSFileID	coined (behavioural): builds the FSFileID {data_0209d3b4, file_id} for a FAT id and returns it by value
+arm9	0x02018568	func_02018568	IsLZ77Tagged	coined (behavioural): memcmp of the first four file bytes with the LZ77 tag; the loaders decompress when it is true
+arm9	0x020184e0	func_020184e0	ReadFileAndClose	coined (behavioural): reads up to n bytes of an open file into buf, closes it and unloads an auto-mounted archive; returns the length read
+arm9	0x02018474	func_02018474	ReadFileByFSFileID	coined (behavioural): opens the file an FSFileID names and reads it into dst through ReadFileAndClose
+arm9	0x02018434	func_02018434	ReadFileByPath	coined (behavioural): myFS_ConvertPathToFileID, then ReadFileByFSFileID into dst; reads /BUILDTIME
+arm9	0x0201834c	func_0201834c	LoadOpenFile	coined (behavioural): reads an open file into a new heap block, decompressing an LZ77-tagged one, and closes it
+arm9	0x020182ec	func_020182ec	LoadFileByFSFileID	coined (behavioural): opens the file an FSFileID names and returns LoadOpenFile's new block
+arm9	0x020182bc	func_020182bc	LoadFileByPath	coined (behavioural): myFS_ConvertPathToFileID, then LoadFileByFSFileID with flush 1; Ov004_LoadFileByPath forwards to it
+arm9	0x02018270	func_02018270	ReadFileByHandle	coined (behavioural): resolves an asset handle, opens it and reads up to size bytes into dest; LoadFileAt is this with size -1
+arm9	0x0201817c	func_0201817c	LoadFileNoFlush	coined (behavioural): the call LoadFile makes with flush 0 instead of 1, so the block is not written back from the data cache
+arm9	0x02017fd0	func_02017fd0	PoisonOverlayMemory	coined (behavioural): fills an unloaded overlay's code and bss with the undefined instruction 0xe6000010 after invalidating both caches
+arm9	0x02017e94	func_02017e94	UnloadOverlayIfLoaded	coined (behavioural): UnloadOverlay that returns, instead of terminating, when the overlay has no gLoadedOverlays slot
+arm9	0x02017e60	func_02017e60	ClearLoadedOverlays	coined (behavioural): resets all twelve gLoadedOverlays slots to id -1, start 0, size 0
+arm9	0x02018aa4	func_02018aa4	InitFileSystem	coined (behavioural): FS_Init(2), then ClearLoadedOverlays; the start-up's file system step
+arm9	0x02018ac4	func_02018ac4	GetLZDecompressedSize	coined (behavioural): returns bits 8-31 of the LZ header word, which the loaders allocate before DecompressLZ16
+arm9	0x02019018	func_02019018	Are3dEnginesEnabled	coined (behavioural): returns data_0208ee00, which Enable3dEngines sets to 1 and Disable3dEngines to 0
+arm9	0x020190b8	func_020190b8	Swap3dBuffers	coined (behavioural): G3_SwapBuffers if the 3D engines are enabled, marking the swap in data_0209d464; the main loop and the engine toggles call it
+arm9	0x02019440	_Z13func_02019440v	_Z11InitDisplayv	coined (behavioural): powers the engines, clears VRAM, OAM and palettes, clears the graph callback and faders and sets up 3D; start-up calls it once
+arm9	0x02019404	_Z13func_02019404v	_Z17RunGraphCallback1v	coined (behavioural): calls gGraphCallback->GraphCallback1() if a callback is registered, and nothing else
+arm9	0x02019390	_Z13func_02019390v	_Z17BeginDisplayFramev	coined (behavioural): the main loop's frame start: GraphCallback0, OAM::Reset, 3D state reset, then the soft-reset, scene and transition faders
+arm9	0x02019144	_Z13func_02019144v	_Z18CommitDisplayStatev	coined (behavioural): in the VBlank IRQ: GraphCallback2, OAM flush and load, then the layer masks and all BG offsets to the registers
+arm9	0x02018efc	_Z13func_02018efcv	_Z17AdvanceSceneFaderv	coined (behavioural): AdvanceFade on data_0209d4ac, the fader dScene_c registers
+arm9	0x02018ec0	_Z13func_02018ec0v	_Z22AdvanceTransitionFaderv	coined (behavioural): AdvanceFade on data_0209d4b0, the active stage wipe or KuppaScript fader
+arm9	0x0202345c	_Z13func_0202345cv	_Z21AdvanceSoftResetFaderv	coined (behavioural): AdvanceFade on gSoftResetFader, if one is running
+arm9	0x02019ac4	func_02019ac4	UpdateLidSleep	coined (behavioural): PAD_DetectFold state machine: mutes sound and turns the backlights off when the lid closes, and undoes it when it opens
+arm9	0x0201a054	_Z13func_0201a054v	_Z8InitGamev	coined (behavioural): the start-up run once from main before the frame loop: SDK, input, link, save, file system, heap, display, spawn table
+arm9	0x0201a244	func_0201a244	StartAsyncJob	coined (behavioural): starts the callback on the worker thread data_0209d5b8, or runs it at once when the worker is busy (AsyncJob.h)
+arm9	0x0201a1bc	func_0201a1bc	IsAsyncJobDone	coined (behavioural): 1 when no job StartAsyncJob started is running, freeing a finished job's stack; the boot, entry and download-play scenes poll it
+arm9	0x0201a2f8	func_0201a2f8	LoadBootResources	coined (behavioural): the job dScBoot_c starts: asset handle table, overlay 1, first sound group and font; sibling of LoadMultiBootResources
+arm9	0x0201a5f8	func_0201a5f8	PreloadSceneOverlay	coined (behavioural): SceneOverlayCreateHook loads the scene's overlay, then SceneOverlayDeleteHook keeps it loaded for the next create hook
+arm9	0x0201a458	func_0201a458	CreateOverlayGapHeap	coined (behavioural): builds the root heap data_0209d524 from the end of overlay 75 to the start of overlay 100
+arm9	0x0201a428	func_0201a428	DestroyOverlayGapHeap	coined (behavioural): destroys the heap CreateOverlayGapHeap built and clears data_0209d524
+arm9	0x0201a96c	func_0201a96c	WatchdogAlarm_SetSuspended	coined (behavioural): stores WatchdogAlarm::suspended, cancelling or re-arming the alarm on a change, and returns the old value
+arm9	0x0201a9ec	func_0201a9ec	WatchdogAlarm_Suspend	coined (behavioural): WatchdogAlarm_SetSuspended(w, 1)
+arm9	0x0201a9fc	func_0201a9fc	WatchdogAlarm_Reset	coined (behavioural): sets the watchdog's base to the current tick, so its limit counts from now; long jobs call it between steps
+arm9	0x0201fec8	_Z13func_0201fec8v	_Z24InitLinkForOwnerLanguagev	coined (behavioural): once only: InitLink with the string block picked by OS_GetOwnerInfo's language, the watchdog suspended meanwhile
+arm9	0x0202043c	func_0202043c	RestartOamAnimation	coined (behavioural): SetOamAnimationFrame(anim, 0); UpdateOamAnimation calls it when a looping animation ends
+arm9	0x02020768	func_02020768	UpdateOamAnimation	coined (behavioural): advances an enabled OamAnimation by gFrameStep, stepping frames and counting loops down
+arm9	0x0202048c	_Z13func_0202048cP12OamAnimationii	_Z16DrawOamAnimationP12OamAnimationii	coined (behavioural): OAM::Render or RenderSub of an OamAnimation's current frame at (x, y) with its scale and rotation
+arm9	0x02023178	func_02023178	AllocParticleHeap	coined (behavioural): bump-allocates size bytes from sParticleHeapCursor; the allocator handed to SPLManager_New
+arm9	0x02029408	_Z13func_02029408v	_Z19CanLocalPlayerPausev	coined (behavioural): returns gPlayers[gLocalPlayerId]->CanPause()
+arm9	0x02029600	_Z13func_02029600i	_Z23IsActorOnCurrentMinimapi	coined (behavioural): whether GetMinimapID of the actor equals gCurrentMinimapID; false during the castle fall cutscene
+arm9	0x0202a850	func_0202a850	SetLevelYBounds	coined (behavioural): stores gLevelMinY and gLevelMaxY widened by 100.0 each way; LevelObjects passes the level octree's Y extent
+arm9	0x0202a8e0	_Z13func_0202a8e0ih	_Z19ClaimMapCapIconSlotih	coined (behavioural): puts a cap actor and its character in the first free of the nine map cap slots; dCapIcon_c::Unlink frees it
+arm9	0x0202a958	_Z13func_0202a958v	_Z20GetLevelMinimapScalev	coined (behavioural): returns sLevelInfo->minimapScale; dMap_c scales the map by it
+arm9	0x0200fa04	_ZN8dActor_c13func_0200fa04EP7Vector3i	_ZN8dActor_c17BossLandingDustAtEP7Vector3i	coined (behavioural): spawns kPtclBossLandingDust above pos, optionally dropped to the ground first
+arm9	0x0200fa8c	_ZN8dActor_c13func_0200fa8cEi	_ZN8dActor_c15BossLandingDustEi	coined (behavioural): BossLandingDustAt at the actor's own position
+arm9	0x0200fc44	_ZN8dActor_c13func_0200fc44EP7Vector3i	_ZN8dActor_c12GroundPuffAtEP7Vector3i	coined (behavioural): spawns kPtclGroundPuff above pos, optionally dropped to the ground first
+arm9	0x0200fccc	_ZN8dActor_c13func_0200fcccEi	_ZN8dActor_c10GroundPuffEi	coined (behavioural): GroundPuffAt at the actor's own position
+arm9	0x0200f760	_ZN8dActor_c13func_0200f760EP5dCc_c	_ZN8dActor_c19MakeVanishLuigiWorkEP5dCc_c	coined (behavioural): same body as MakeVanishLuigiWork(dCc_c &), taking the cylinder by pointer: an overload
+arm9	0x020105cc	_ZN8dActor_c13func_020105ccEj	_ZN8dActor_c18PlayAttackHitSoundEj	coined (behavioural): plays bank 0 sound 9 for hit flag 0x40 (punch) or 0xa for 0x380; every caller passes the hitFlags of an attack that landed
+arm9	0x02035638	func_02035638	dBgCh_Actr_HasUnderResult	coined (behavioural): returns bit 0x10 (hit from underneath) of the sphere query's result flags, the bit that gates GetUnderResult; IsOnWall does the same for bit 8
+arm9	0x0203564c	func_0203564c	dBgCh_Actr_GetUnderResult	coined (behavioural): forwards mSphereClsn.GetUnderResult(), as GetFloorResult and GetWallResult do theirs
+arm9	0x02035798	_Z13func_02035798P10dBgCh_Actri	_Z24dBgCh_Actr_SetMaxNormalYP10dBgCh_Actri	coined (behavioural): stores dBgCh_Actr::mMaxNormalY
+arm9	0x02035860	_Z13func_02035860P10dBgCh_ActrPK7Vector3	_Z32dBgCh_Actr_SetActorPosAndPrevPosP10dBgCh_ActrPK7Vector3	coined (behavioural): copies a vector to the checked actor's mPos and mPrevPos
+arm9	0x02037318	_Z13func_02037318P10dBgCh_Actr	_Z28dBgCh_Actr_LatchGroundNormalP10dBgCh_Actr	coined (behavioural): copies the sphere query's floor normal to mGroundNormal on a grounded frame and marks it valid with flag 0x100
+arm9	0x020371fc	_ZN10dBgCh_Actr13func_020371fcEv	_ZN10dBgCh_Actr12SnapToGroundEv	coined (behavioural): probes below the actor on a slope and moves mPos.y onto the surface, setting the ground flag
+arm9	0x020383e4	func_020383e4	dBgCh_Actr_UpdateExtraContinous_Veneer	coined (behavioural): tail-call veneer to dBgCh_Actr::UpdateExtraContinous; spelled like its sibling veneers
+arm9	0x02037dc4	_Z13func_02037dc4i	_Z21SurfaceInfo_GetNormali	coined (behavioural): returns the address of the normal at SurfaceInfo +8; dBgCh_Actr reads the hit normal through it
+arm9	0x02037e20	func_02037e20	SurfaceInfo_IsToxic	coined (behavioural): tests CLPS bit 0x02000000: queries see it only while IsDetectingToxic, and daPly_c takes mToxicSurfaceY from it
+arm9	0x02039218	_Z13func_02039218v	_Z24ClearActiveMeshCollidersv	coined (behavioural): zeroes all 24 gActiveMeshColliders slots; dScStage_c calls it at level start
+arm9	0x020396dc	_Z13func_020396dcP7dBgW_KcP7KCL_Tri	_Z19dBgW_Kc_GetTriIndexP7dBgW_KcP7KCL_Tri	coined (behavioural): (tri - kclFile->tris) / 0x10, a KCL prism's index in its file
+arm9	0x02014f5c	_ZN5dCc_c13func_02014f5cEj	_ZN5dCc_c16StartPlayerClimbEj	coined (behavioural): finds the actor by id and, if it is a player, calls StartClimb with this cylinder
+arm9	0x02014f44	_Z13func_02014f44jP5dCc_c	_Z22dCc_c_StartPlayerClimbjP5dCc_c	coined (behavioural): free wrapper of dCc_c::StartPlayerClimb
+arm9	0x020147bc	func_020147bc	PutFontGlyph	coined (behavioural): writes the font's base BG cell data_0208e500 plus the glyph to a map cell; nds_print and the crash screen print by it
+arm9	0x02013f4c	_Z13func_02013f4cv	_Z17UpdateCrashScreenv	coined (behavioural): the fatal spin's step: reads the key sequence that opens the crash screen, then initialises and shows it
+arm9	0x02016a14	_ZN17dExtSimpleModel_c13func_02016a14Ei	_ZN17dExtSimpleModel_c10SetDiffuseEi	coined (behavioural): forwards ModelComponents::SetDiffuse on data
+arm9	0x02016a04	_ZN17dExtSimpleModel_c13func_02016a04Ei	_ZN17dExtSimpleModel_c10SetAmbientEi	coined (behavioural): forwards ModelComponents::SetAmbient on data
+arm9	0x020169f4	_ZN17dExtSimpleModel_c13func_020169f4Ei	_ZN17dExtSimpleModel_c11SetEmissionEi	coined (behavioural): forwards ModelComponents::SetEmission on data
+arm9	0x020167a4	_ZN14dExtAnmModel_c13func_020167a4Ev	_ZN14dExtAnmModel_c11UpdateBonesEv	coined (behavioural): data.UpdateBones(file, current frame), the first half of UpdateVerts
+arm9	0x020162a4	_ZN15dExtAnm2Model_c13func_020162a4Ei	_ZN15dExtAnm2Model_c25OverrideBoneWithOtherAnimEi	coined (behavioural): poses one bone from otherFile at otherAnim's frame while the rest follow the main animation; daPly_c does it for a held object
+arm9	0x0201628c	_ZN15dExtAnm2Model_c13func_0201628cEi	_ZN15dExtAnm2Model_c17ClearBoneOverrideEi	coined (behavioural): the call OverrideBoneWithOtherAnim makes with no file and frame 0, giving the bone back
+arm9	0x020179b4	_ZN13SharedFilePtr13func_020179b4EP11dExtModel_ci	_ZN13SharedFilePtr13LoadIntoModelEP11dExtModel_ci	coined (behavioural): loads the BMD through the handle and SetFile()s it on the model, releasing the reference if that fails

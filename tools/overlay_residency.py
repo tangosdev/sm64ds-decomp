@@ -88,7 +88,7 @@ def conflict(a, b):
 
 # --------------------------------------------------------------------------- E1
 # ov000 is loaded, entered at its own base address, and unloaded again inside one
-# function -- src/func_0201a2f8.cpp:44-46 --
+# function -- src/LoadBootResources.cpp:44-46 --
 #
 #     LoadOverlay((int)&overlay_0);
 #     func_020aa420();                 /* == ov000's base address */
@@ -99,9 +99,9 @@ def conflict(a, b):
 # Those are the ROM's only LoadOverlay(0)/UnloadOverlay(0) sites: all 17
 # Load/UnloadOverlay call sites in the ROM are decompiled in src/ and only this one
 # names overlay 0. So ov000 is never resident alongside another overlay, and the
-# only arm9 code that can see it is func_0201a2f8 itself.
+# only arm9 code that can see it is LoadBootResources itself.
 OV000_MODULE = "arm9"
-OV000_WINDOW = "func_0201a2f8"
+OV000_WINDOW = "LoadBootResources"
 
 # ov001 is loaded on line 49 above and there is no UnloadOverlay(1) anywhere in the
 # ROM, so it is resident from boot onwards. Nothing needs excluding for it -- it

@@ -369,7 +369,7 @@ void dScStage_c::LoadClsnAndObjects(LVL_Overlay &overlay, u32 entranceIndex,
         KCL_File *collisionFile = static_cast<KCL_File *>(LoadFile(overlay.kclFileId));
         dBgW_Kc::UpdateFileOffsets(*collisionFile);
         meshCollider.SetFile(collisionFile, *overlay.clps);
-        func_0202a850(meshCollider.GetOctreeOriginY(), meshCollider.GetUnkOctreeY());
+        SetLevelYBounds(meshCollider.GetOctreeOriginY(), meshCollider.GetUnkOctreeY());
         meshCollider.Enable(0);
     }
 

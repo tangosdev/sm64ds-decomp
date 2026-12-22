@@ -192,9 +192,9 @@ void func_0201ffcc(void) {
     unsigned char saved;
     if (data_0209e64c == 0)
         return;
-    saved = func_0201a9ec(&gWatchdog);
+    saved = WatchdogAlarm_Suspend(&gWatchdog);
     UpdateLinkInput();
     data_0208f274 = GetPlayerCount();
-    func_0201a9fc(&gWatchdog);
-    func_0201a96c(&gWatchdog, saved);
+    WatchdogAlarm_Reset(&gWatchdog);
+    WatchdogAlarm_SetSuspended(&gWatchdog, saved);
 }

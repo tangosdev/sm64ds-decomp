@@ -114,7 +114,7 @@ int daObjFm_Battan_c::Behavior() {
             dustPos.x = offset.x;
             dustPos.y = offset.y;
             dustPos.z = offset.z;
-            func_0200fa04(&dustPos, 1);
+            BossLandingDustAt(&dustPos, 1);
             mState++;
         }
         break;

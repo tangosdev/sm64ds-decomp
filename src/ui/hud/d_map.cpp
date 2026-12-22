@@ -820,7 +820,7 @@ void DecompressLZ16(void *src, void *dst);
 extern "C" void Deallocate(void *ptr);
 int GetMinimapPaletteFile(void);
 
-int func_0202a958(void);
+int GetLevelMinimapScale(void);
 extern "C" {
 extern u8 gNumMinimapTileObjs;
 extern u16 *gMinimapTileObjs;
@@ -949,7 +949,7 @@ int dMap_c::InitResources() {
     unk_098 = 0;
     unk_09c = 0;
 
-    mScale = func_0202a958();
+    mScale = GetLevelMinimapScale();
     mScale = ((mMapWidth) << 12) / (mScale) / 10;
 
     return 1;

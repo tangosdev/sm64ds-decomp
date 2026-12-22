@@ -62,7 +62,7 @@ extern "C" {
    and the normal into 0x8.
    local extern: no header in include/ declares them. */
 }
-s16 func_020396dc(dBgW_Kc *self, KCL_Tri *tri); /* prism -> triangle index */
+s16 dBgW_Kc_GetTriIndex(dBgW_Kc *self, KCL_Tri *tri); /* prism -> triangle index */
 void GetCLPSEntry(void *block, int idx, void **out);
 void SetSurfaceInfo(SurfaceInfo *info, CLPS clps, Vector3 *normal);
 
@@ -319,7 +319,7 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
             if ((s64)dx * normal[0] + (s64)dyv * normal[1]
               + (s64)dz * normal[2] < 0) continue;
 
-            GetSurfaceInfo(func_020396dc(this, tri), data_020a0cec.surface);
+            GetSurfaceInfo(dBgW_Kc_GetTriIndex(this, tri), data_020a0cec.surface);
             if (dBgCh::ShouldPassThroughImpl(this, data_020a0cec.surface.clps, ray, false))
                 continue;
 
@@ -332,7 +332,7 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
             /* through the REFERENCE: a pointer-level upcast makes mwcc emit
                the null-checked MI adjustment (movs/addne), the ROM's is
                unconditional */
-            ((dBgPi &)ray).RecordHit(func_020396dc(this, tri), &data_020a0cec.surface);
+            ((dBgPi &)ray).RecordHit(dBgW_Kc_GetTriIndex(this, tri), &data_020a0cec.surface);
         }
 
         /* Snap to the bottom of the node just tested and drop one cell. */
@@ -642,7 +642,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         /* Accepted. The overlap along the face normal is what gets
                            accumulated; depth * normal is the pushback vector. */
                         depth = rsc - faceDot;
-                        triID = func_020396dc(this, tri);
+                        triID = dBgW_Kc_GetTriIndex(this, tri);
 
                         /* A REAL virtual call -- slot 3. Same lever as
                            dBgW_Kc::GetSurfaceInfo and the dBgCh_Gnd twin:
@@ -1129,7 +1129,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         {
                             dBgPc pc;
                             Vector3 normal;
-                            triIdx = func_020396dc(this, prism);
+                            triIdx = dBgW_Kc_GetTriIndex(this, prism);
                             GetSurfaceInfo(triIdx, pc.surface);
                             pc.surface.CopyNormalTo(normal);
                             if (!dBgCh::ShouldPassThroughImpl(this, pc.surface.clps, ray,

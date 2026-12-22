@@ -72,7 +72,7 @@ void DecompressLZ16(void *src, void *dst);
 
 void func_020308b4(void);
 
-void func_0201a5f8(int t);
+void PreloadSceneOverlay(int t);
 /* Linker-defined overlay IDs: the address is the overlay number. */
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
@@ -83,9 +83,9 @@ extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginDisplayFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, func_02019100). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gFrameStep;
@@ -93,8 +93,8 @@ extern int gFrameStep;
 void *func_0201a3e4(void);
 
 /* Whether the loader job Behavior waits on has finished: InitResources seeds
-   it from func_0201a244's return value (1 when the job ran synchronously) and
-   Behavior's step 1 polls func_0201a1bc into it. It is this TU's .bss, sorted
+   it from StartAsyncJob's return value (1 when the job ran synchronously) and
+   Behavior's step 1 polls IsAsyncJobDone into it. It is this TU's .bss, sorted
    between LoadMultiBootResources's static and sMBGraphCallback. d_s_boot keeps
    the same flag for its own job as sBootJobDone. */
 int sMBJobDone;
@@ -214,7 +214,7 @@ s32 dScMB_c::Behavior() {
         break;
 
     case 1: {
-        int done = func_0201a1bc();
+        int done = IsAsyncJobDone();
         sMBJobDone = done;
         if (done == 0)
             break;
@@ -228,11 +228,11 @@ s32 dScMB_c::Behavior() {
         mStep++;
         /* fallthrough */
     case 4:
-        func_0201a244(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
+        StartAsyncJob(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
         mStep++;
         /* fallthrough */
     case 5:
-        if (func_0201a1bc() == 0)
+        if (IsAsyncJobDone() == 0)
             break;
         mStep++;
         /* fallthrough */
@@ -266,13 +266,13 @@ s32 dScMB_c::Behavior() {
 
 void LoadMultiBootResources(int unused) {
     LoadArchive(0);
-    mHeap::Heap_t *heap = (mHeap::Heap_t *)func_0201a458();
+    mHeap::Heap_t *heap = (mHeap::Heap_t *)CreateOverlayGapHeap();
     /* The default heap to restore after each load. */
     static mHeap::Heap_t *sPrevHeap = heap->SetDefault();
     LoadTextNarcs();
     LoadArchive(1);
     sPrevHeap->SetDefault();
-    func_0201a5f8(6);
+    PreloadSceneOverlay(6);
     LoadOverlay((int)&OVERLAY_100_ID);
     LoadOverlay((int)&OVERLAY_102_ID);
     sPrevHeap = ((mHeap::Heap_t *)func_0201a3e4())->SetDefault();
@@ -325,7 +325,7 @@ s32 dScMB_c::InitResources() {
 
     fader.color = 0x7fff;
     gFrameStep = 1;
-    sMBJobDone = func_0201a244(func_0201a2f8, 0, 0xf, 0, 0x1000);
+    sMBJobDone = StartAsyncJob(LoadBootResources, 0, 0xf, 0, 0x1000);
 
     return 1;
 }

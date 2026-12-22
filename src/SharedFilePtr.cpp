@@ -47,13 +47,13 @@ extern "C" {
    so a crash mid-load names the file. */
 extern unsigned int gLastUsedFileID;
 
-unsigned int func_02018a24(unsigned int);
-unsigned char *func_020186c0(unsigned int val);
-int func_02018568(const void *a);
-unsigned int func_02018ac4(const void *p);
+unsigned int GetAssetHandleFileID(unsigned int);
+unsigned char *GetArchivedFileData(unsigned int val);
+int IsLZ77Tagged(const void *a);
+unsigned int GetLZDecompressedSize(const void *p);
 void DecompressLZ16(void *src, void *dst);
-int func_020185c0(void *buf, unsigned int x);
-void func_02018770(void);
+int OpenFileByID(void *buf, unsigned int x);
+void UnloadAutoMountedArchive(void);
 int myFS_ReadFile(void *a, void *b, int c);
 }
 
@@ -69,11 +69,11 @@ SharedFilePtr::~SharedFilePtr() {
 }
 
 /* Stamps a fresh handle: no file, no holders, and the FAT file ID that
-   func_02018a24 resolves from the overlay-0 file ID. */
+   GetAssetHandleFileID resolves from the overlay-0 file ID. */
 void SharedFilePtr::Init(unsigned int id) {
     filePtr = 0;
     numRefs = 0;
-    fileID = func_02018a24(id);
+    fileID = GetAssetHandleFileID(id);
 }
 
 /* Resolve fileID to its bytes, either already resident in the overlay-file
@@ -81,24 +81,24 @@ void SharedFilePtr::Init(unsigned int id) {
    and stash and return the buffer. */
 void *SharedFilePtr::Load() {
     gLastUsedFileID = fileID;
-    unsigned char *p = func_020186c0(fileID);
+    unsigned char *p = GetArchivedFileData(fileID);
     if (p != 0) {
         unsigned int size;
         void *mem;
-        if (func_02018568(p)) {
+        if (IsLZ77Tagged(p)) {
             unsigned char *q = p + 4;
-            size = func_02018ac4(q);
+            size = GetLZDecompressedSize(q);
             mem = Memory::Allocate(size);
             DecompressLZ16(q, mem);
         } else {
             FSFile obj;
-            func_020185c0(&obj, fileID);
+            OpenFileByID(&obj, fileID);
             size = FS_GetLength(&obj);
             FS_CloseFile(&obj);
             mem = Memory::Allocate(size, 0x20);
             MI_CpuCopy8(p, mem, size);
         }
-        func_02018770();
+        UnloadAutoMountedArchive();
         DC_StoreRange(mem, size);
         filePtr = mem;
         return filePtr;
@@ -110,7 +110,7 @@ void *SharedFilePtr::Load() {
     unsigned char *raw;
     int fsize;
 
-    func_020185c0(&obj2, fileID);
+    OpenFileByID(&obj2, fileID);
     fsize = FS_GetLength(&obj2);
     if (fsize <= 8)
         OS_Terminate();
@@ -120,11 +120,11 @@ void *SharedFilePtr::Load() {
     if (r != fsize)
         return 0;
     FS_CloseFile(&obj2);
-    func_02018770();
-    if (func_02018568(raw) != 0) {
+    UnloadAutoMountedArchive();
+    if (IsLZ77Tagged(raw) != 0) {
         unsigned int t;
         cp = raw + 4;
-        t = func_02018ac4(cp);
+        t = GetLZDecompressedSize(cp);
         csize = fsize - 4;
         fsize = t;
         void *compressed = Memory::Allocate(csize);
@@ -226,7 +226,7 @@ ModelFileA::~ModelFileA() {}
 
 /* Loads a BMD through the handle and gives it to a dExtModel_c. If SetFile
    refuses it, the reference is handed back. */
-int SharedFilePtr::func_020179b4(dExtModel_c *model, int arg) {
+int SharedFilePtr::LoadIntoModel(dExtModel_c *model, int arg) {
     int result = 0;
     if (model) {
         BMD_File *file = dExtSimpleModel_c::LoadFile(*this);

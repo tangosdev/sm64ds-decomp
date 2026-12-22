@@ -545,7 +545,7 @@ The accept path, in order:
 
 ```arm
 sub  r0, rsc, faceDot ; str [sp,#0x9c]     penetration depth along the face normal
-bl   func_020396dc    ; str [sp,#0xa0]     triID
+bl   dBgW_Kc_GetTriIndex    ; str [sp,#0xa0]     triID
 ldr  r3,[r3,#0xc] ; blx r3                 GetSurfaceInfo -- REAL virtual call, slot 3
 bl   0x2037dcc                             SurfaceInfo::CopyNormalTo -> sp+0x180
 ldr  r0,[sp,#0x184] ; bl 0x2039794         classify on normal.Y

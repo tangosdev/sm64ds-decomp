@@ -120,7 +120,7 @@
       "address": "0x020994d4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "ROM path func_0203ad84 passes to func_02018434. Twelve bytes: /BUILDTIME and a trailing NUL."
+      "evidence": "ROM path func_0203ad84 passes to ReadFileByPath. Twelve bytes: /BUILDTIME and a trailing NUL."
     }
   ],
   "bss": [

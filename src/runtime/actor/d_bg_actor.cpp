@@ -59,15 +59,15 @@
  * Leftovers: C linkage and each caller's own scalar spelling of these names
  * are kept (decl_common.h declares three of them and daObjBlockS_c a fourth;
  * their parameter types stay agreeable with those). The ceiling and any-hit
- * queries on dBgCh_Actr have no member declaration yet and are called by ROM
- * label. The ray and ceiling hits are copied into a local dBgPi by its
+ * queries on dBgCh_Actr have no member declaration yet and are called as free
+ * functions. The ray and ceiling hits are copied into a local dBgPi by its
  * implicit copy constructor, and its destructor runs on every exit. */
 
 extern "C" {
 /* dBgCh_Actr queries (src/engine/collision/d_bg_ch_actr.cpp), not yet
    declared in dBgCh_Actr.h. */
-int func_02035638(dBgCh_Actr *clsn); /* mSphereClsn.flags & 0x10: the ceiling bit */
-void *func_0203564c(void *clsn); /* mSphereClsn.GetUnderResult(): the ceiling hit */
+int dBgCh_Actr_HasUnderResult(dBgCh_Actr *clsn); /* mSphereClsn.flags & 0x10: the ceiling bit */
+void *dBgCh_Actr_GetUnderResult(void *clsn);     /* mSphereClsn.GetUnderResult(): the ceiling hit */
 /* d_a_ply_methods.cpp: sets 0x20 in daPly_c::mStateFlags. */
 void func_ov002_020d8838(daPly_c *player);
 }
@@ -226,7 +226,7 @@ int BgChEvt::NotifyHitByMegaChar(daPly_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dBgPi *hit;
     dActor_c *owner;
-    if (clsn->IsOnWall() || clsn->IsOnGround() || func_02035638(clsn)) {
+    if (clsn->IsOnWall() || clsn->IsOnGround() || dBgCh_Actr_HasUnderResult(clsn)) {
         hit = clsn->GetSphereResult();
         if (hit->GetClsnID() != -1) {
             owner = dActor_c::FindWithID(hit->GetClsnID());
@@ -241,7 +241,7 @@ int BgChEvt::NotifyHitByMegaChar(daPly_c *player) {
 
 int BgChEvt::NotifyCeilingHitFromUnderneath(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    if (func_02035638(clsn)) {
+    if (dBgCh_Actr_HasUnderResult(clsn)) {
         dBgPi *hit = clsn->GetSphereResult();
         if (hit->GetClsnID() != -1) {
             dActor_c *owner = dActor_c::FindWithID(hit->GetClsnID());
@@ -269,8 +269,8 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
     if (!IsActorID(player, 0xbf))
         return 0;
 
-    if (func_02035638(clsn)) {
-        dBgPi hit(*(const dBgPi *)func_0203564c(clsn));
+    if (dBgCh_Actr_HasUnderResult(clsn)) {
+        dBgPi hit(*(const dBgPi *)dBgCh_Actr_GetUnderResult(clsn));
         if (hit.GetClsnID() != -1) {
             owner = dActor_c::FindWithID(hit.GetClsnID());
             if (owner != 0 && IsActorID(owner, 0x3a)) {

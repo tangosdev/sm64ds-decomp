@@ -194,7 +194,7 @@ void daObjPowerUpItem_c::BeginOpening()
  * an amount that grows with its vertical speed (towards the speed's sign), and
  * moves it with the mesh collision. Touching water either dissolves it in a
  * puff (when the ground probe under it is missing or more than 0x64000 away) or
- * stops the water detection. Landing calls func_0200fccc(1) and enters
+ * stops the water detection. Landing calls GroundPuff(1) and enters
  * FLOWER_STATE_OPENING. */
 void daObjPowerUpItem_c::StateLaunched()
 {
@@ -255,7 +255,7 @@ void daObjPowerUpItem_c::StateLaunched()
 
     if (!mWithMeshClsn.IsOnGround())
         return;
-    func_0200fccc(1);
+    GroundPuff(1);
     SetState(FLOWER_STATE_OPENING);
 }
 

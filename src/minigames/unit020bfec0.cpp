@@ -210,8 +210,8 @@ void FlowerFace::Draw() {
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
 
-    mModel.func_02016a14(0x2bff);
-    mModel.func_02016a04(0x1211);
+    mModel.SetDiffuse(0x2bff);
+    mModel.SetAmbient(0x1211);
 
     mModel.mat4x3 = data_ov006_0213aee8;
 
@@ -583,7 +583,7 @@ void Presenter::Draw() {
     fillLight.x = 0;
     fillLight.y = 0;
     fillLight.z = -0xff8;
-    mFace.func_02016a04(0x3d6d);
+    mFace.SetAmbient(0x3d6d);
     func_0203cd80(&keyLight, -0x2000);
     Vec3_RotateY(&keyLight, 0x2000);
     func_0203cd80(&fillLight, 0x4200);
@@ -997,8 +997,8 @@ void Dealer::Draw() {
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
     G3_LightVector(GX_LIGHTID_1, spinLight.x, spinLight.y, spinLight.z);
 
-    mModel.func_02016a14(0x7fff);
-    mModel.func_02016a04(0x4210);
+    mModel.SetDiffuse(0x7fff);
+    mModel.SetAmbient(0x4210);
 
     {
         short pattern = mLampPattern;

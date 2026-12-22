@@ -6,7 +6,7 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One function, 0x0202043c..0x0202044c, between func_0201fec8 (the RNG run) and d_s_stage_methods.cpp.",
+    "One function, 0x0202043c..0x0202044c, between InitLinkForOwnerLanguage (the RNG run) and d_s_stage_methods.cpp.",
     "arm9 .init follows that TU order. The RNG initializer occupies 0x02074e44..0x02074e80 and d_s_stage_methods.cpp begins at 0x02074e84, so this file owns the empty slot at 0x02074e80 and the .ctor word at 0x02086b84."
   ],
   "sections": [
@@ -28,7 +28,7 @@
   ],
   "functions": [
     {
-      "symbol": "func_0202043c",
+      "symbol": "RestartOamAnimation",
       "address": "0x0202043c",
       "size": "0x10",
       "legacy_source": "src/unnamed/arm9/0202/func_0202043c.c",

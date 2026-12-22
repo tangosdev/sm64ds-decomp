@@ -17,7 +17,7 @@ because the shots are screenshots of the game and must not be committed.
   python tools/particle_lab.py shoot 0x9c 0xa4 --force
   python tools/particle_lab.py catalog && python tools/particle_lab.py gallery
 
-How a spawn works: func_0200fc44 (arm9 0x0200fc44) is the landing helper; its
+How a spawn works: dActor_c::GroundPuffAt (arm9 0x0200fc44) is the landing helper; its
 `mov r0,#0xb3` at 0x0200fca4 feeds NewSimple.  The lab patches that instruction (and
 0x0200fca8 for ids >= 256), stops at 0x0200fc9c after a jump, moves the position the
 helper is about to use, and lets it run.  Reloading the savestate undoes every patch;
@@ -48,7 +48,7 @@ DEFAULT_WORK = "C:/tmp/ptcl-lab"
 DEFAULT_STATE = "C:/tmp/melonds-ai-controller/work/library/states/bob_king_bobomb_fight.ml"
 ARM9 = os.path.join(HERE, "..", "extracted", "arm9_dec.bin")
 
-# func_0200fc44 internals (see the module docstring)
+# GroundPuffAt internals (see the module docstring)
 MOV_ID = 0x0200FCA4        # mov r0,#0xb3   (0xE3A000B3)
 ADD_Y = 0x0200FCA8         # add r1,r1,#0x19000 (+25.0 up)
 HOOK = 0x0200FC9C          # stop here: r4 -> the Vector3 about to be used

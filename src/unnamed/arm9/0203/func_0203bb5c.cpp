@@ -5,7 +5,7 @@
    rebuilds them every frame and ClearTouchInfo clears them. */
 TouchInfo gTouchInfo[4];
 
-/* Empty. Boot (func_0201a054) calls it right after the touch-panel setup
+/* Empty. Boot (InitGame) calls it right after the touch-panel setup
    (InitTouchPanel). */
 void func_0203bb5c(void) {}
 

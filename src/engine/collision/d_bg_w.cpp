@@ -85,7 +85,7 @@ bool dBgCh::ShouldPassThroughImpl(void *unused, const CLPS &surfaceProperties, c
         if (query.IsDetectingWater() == 0)
             return true;
     }
-    if (func_02037e20(clpsWords)) {
+    if (SurfaceInfo_IsToxic(clpsWords)) {
         ruleApplies = true;
         if (query.IsDetectingToxic() == 0)
             return true;
@@ -253,7 +253,7 @@ void dBgW::UpdatePosWithVelocity(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, Ve
     pos.z += velocity.z;
 }
 
-void func_02039218(void) {
+void ClearActiveMeshColliders(void) {
     int slot;
     for (slot = 0; slot < 24; slot++)
         gActiveMeshColliders[slot] = 0;

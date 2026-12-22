@@ -3,7 +3,7 @@
 
 extern "C" {
 
-/* func_0201a458 -- create the root heap over 0x0211d9c0..0x02140d80, store it in
+/* CreateOverlayGapHeap -- create the root heap over 0x0211d9c0..0x02140d80, store it in
  * data_0209d524 and return it, like func_0201a3e4. Both callers (LoadMultiBootResources in
  * d_s_mb.cpp and dScDSMT_c's result-6 path) use the returned heap, then load
  * overlays 100 and 102, and 0x02140d80 is where ov100 is
@@ -17,14 +17,14 @@ extern "C" {
 extern char OV075_BSS_END;
 extern char OV100_TEXT_START;
 
-void *func_0201a458(void) {
+void *CreateOverlayGapHeap(void) {
     data_0209d524 =
         mHeap::Heap_t::CreateRootHeap(&OV075_BSS_END, &OV100_TEXT_START - &OV075_BSS_END);
     return data_0209d524;
 }
 
-/* Destroy the overlay-gap heap func_0201a458 made and forget it. */
-void func_0201a428(void) {
+/* Destroy the overlay-gap heap CreateOverlayGapHeap made and forget it. */
+void DestroyOverlayGapHeap(void) {
     data_0209d524->Destroy();
     data_0209d524 = 0;
 }

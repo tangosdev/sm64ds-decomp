@@ -9,18 +9,18 @@
 extern dFdBrightness_c *data_0209d4ac;
 extern dFdBrightness_c *gTransitionFader;
 
-/* Advance the scene's fader. The frame start (func_02019390) calls it every
+/* Advance the scene's fader. The frame start (BeginDisplayFrame) calls it every
    frame. */
-void func_02018efc(void) {
+void AdvanceSceneFader(void) {
     dFdBrightness_c *fader = data_0209d4ac;
     if (!fader)
         return;
     fader->AdvanceFade();
 }
 
-/* Advance the active transition fader. The frame start (func_02019390) calls
+/* Advance the active transition fader. The frame start (BeginDisplayFrame) calls
    it when the scene's GraphCallback0 lets the frame through. */
-void func_02018ec0(void) {
+void AdvanceTransitionFader(void) {
     dFdBrightness_c *fader = gTransitionFader;
     if (!fader)
         return;

@@ -80,7 +80,7 @@ extern "C" void Deallocate(void *ptr);
    the same word. */
 extern int data_0209cef0;
 u32 TrimModelFile(void *ptr);
-/* int frame: a short parameter sign-extends func_020162a4 and that function
+/* int frame: a short parameter sign-extends OverrideBoneWithOtherAnim and that function
    no longer reproduces. C linkage matches Model4.cpp. */
 extern "C" void func_02045e2c(int obj, int i, BCA_File *a, int b);
 /* local extern: blends verts toward the old pose in Virtual10/UpdateVerts
@@ -354,15 +354,15 @@ void dExtSimpleModel_c::ShowMaterial(int boneID, int listIdx) {
     mats[ids[listIdx]].flags &= 0x7fffffff;
 }
 
-void dExtSimpleModel_c::func_02016a14(int color) {
+void dExtSimpleModel_c::SetDiffuse(int color) {
     data.SetDiffuse(color);
 }
 
-void dExtSimpleModel_c::func_02016a04(int color) {
+void dExtSimpleModel_c::SetAmbient(int color) {
     data.SetAmbient(color);
 }
 
-void dExtSimpleModel_c::func_020169f4(int color) {
+void dExtSimpleModel_c::SetEmission(int color) {
     data.SetEmission(color);
 }
 
@@ -411,7 +411,7 @@ void dExtAnmModel_c::Virtual18(u32 mat, const Vector3 *scale) {
 
 /* Refresh bones without touching verts -- UpdateVerts' first half kept
    file-local; daMoray_c calls it on a dExtBlendAnmModel_c*. */
-void dExtAnmModel_c::func_020167a4() {
+void dExtAnmModel_c::UpdateBones() {
     s32 frame = currFrame;
     data.UpdateBones(file, (u32)(frame << 4) >> 16);
 }
@@ -559,15 +559,14 @@ void dExtAnm2Model_c::Func_020162C4(BCA_File *animFile, int flags, fx32 speed, u
 }
 
 /* Pose bone `bone` from the second animation at its current frame. daPly_c
-   calls it on a body model with bone 8; the int `self` keeps daPly_c's
-   declaration and this definition in agreement. */
-void dExtAnm2Model_c::func_020162a4(int bone) {
+   calls it on a body model with bone 8. */
+void dExtAnm2Model_c::OverrideBoneWithOtherAnim(int bone) {
     s32 frame = otherAnim.currFrame;
     func_02045e2c((int)&data, bone, otherFile, (u32)(frame << 4) >> 16);
 }
 
 /* Release bone `bone` back to the primary animation (no file, frame 0). */
-void dExtAnm2Model_c::func_0201628c(int bone) {
+void dExtAnm2Model_c::ClearBoneOverride(int bone) {
     func_02045e2c((int)&data, bone, 0, 0);
 }
 

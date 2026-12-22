@@ -54,7 +54,7 @@
       "ordinal": 2
     },
     {
-      "symbol": "func_02019ac4",
+      "symbol": "UpdateLidSleep",
       "address": "0x02019ac4",
       "size": "0x00000338",
       "legacy_source": "src/unnamed/arm9/0201/func_020199a4.c",

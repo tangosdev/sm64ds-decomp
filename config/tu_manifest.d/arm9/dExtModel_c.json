@@ -716,14 +716,14 @@
       "ordinal": 47
     },
     {
-      "symbol": "_ZN15dExtAnm2Model_c13func_0201628cEi",
+      "symbol": "_ZN15dExtAnm2Model_c17ClearBoneOverrideEi",
       "address": "0x0201628c",
       "size": "0x00000018",
       "legacy_source": "src/engine/model/d_ext_anm2_model.cpp",
       "ordinal": 48
     },
     {
-      "symbol": "_ZN15dExtAnm2Model_c13func_020162a4Ei",
+      "symbol": "_ZN15dExtAnm2Model_c25OverrideBoneWithOtherAnimEi",
       "address": "0x020162a4",
       "size": "0x00000020",
       "legacy_source": "src/engine/model/d_ext_anm2_model.cpp",
@@ -849,7 +849,7 @@
       "ordinal": 66
     },
     {
-      "symbol": "_ZN14dExtAnmModel_c13func_020167a4Ev",
+      "symbol": "_ZN14dExtAnmModel_c11UpdateBonesEv",
       "address": "0x020167a4",
       "size": "0x00000020",
       "legacy_source": "src/engine/model/d_ext_anm_model.cpp",
@@ -926,21 +926,21 @@
       "ordinal": 77
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_020169f4Ei",
+      "symbol": "_ZN17dExtSimpleModel_c11SetEmissionEi",
       "address": "0x020169f4",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",
       "ordinal": 78
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_02016a04Ei",
+      "symbol": "_ZN17dExtSimpleModel_c10SetAmbientEi",
       "address": "0x02016a04",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",
       "ordinal": 79
     },
     {
-      "symbol": "_ZN17dExtSimpleModel_c13func_02016a14Ei",
+      "symbol": "_ZN17dExtSimpleModel_c10SetDiffuseEi",
       "address": "0x02016a14",
       "size": "0x00000010",
       "legacy_source": "src/engine/model/d_ext_simple_model.cpp",

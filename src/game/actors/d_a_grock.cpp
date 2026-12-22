@@ -241,7 +241,7 @@ int daGrock_c::Render() {
 
 int daGrock_c::Behavior() {
     if (mType >= kGrockRolling) {
-        func_0200f760(&mdCcAcPos_c);
+        MakeVanishLuigiWork(&mdCcAcPos_c);
         HandleCylinderHit();
         if (mDeathState == 8)
             return 1;

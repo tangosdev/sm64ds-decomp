@@ -5,10 +5,10 @@
 #include "nitro/fs/archive.h"
 #include "nitro/mb/mb.h"
 
-extern void func_0201fec8(void);
+extern void InitLinkForOwnerLanguage(void);
 extern "C" {
 
-extern void func_02018aa4(void);
+extern void InitFileSystem(void);
 }
 
 extern void func_020134c8(void);
@@ -33,19 +33,19 @@ extern int OVERLAY_1_ID;
 extern char data_0208ee5c[];
 
 /* The boot job (dScBoot_c and the download-play scene start it through
- * func_0201a244). A download-play child first runs the start-up steps
- * func_0201a054 left out: the link start (func_0201fec8), the file system
- * (func_02018aa4) and func_020134c8, then reapplies the sound mode. A card
+ * StartAsyncJob). A download-play child first runs the start-up steps
+ * InitGame left out: the link start (InitLinkForOwnerLanguage), the file system
+ * (InitFileSystem) and func_020134c8, then reapplies the sound mode. A card
  * boot loads the FS table into a heap block for the duration. Overlay 0
  * builds the asset handle table and is unloaded again, and overlay 1 stays.
  * A child loads sound group 0x2f with bank 0x36 and no font; a card boot
  * loads the initial sound group and font 0. */
-extern "C" void func_0201a2f8(int unused) {
+extern "C" void LoadBootResources(int unused) {
     int isChild = MB_IsMultiBootChild();
     void *ptr;
     if (isChild) {
-        func_0201fec8();
-        func_02018aa4();
+        InitLinkForOwnerLanguage();
+        InitFileSystem();
         func_020134c8();
         SetSoundMode(GetSoundMode());
     }

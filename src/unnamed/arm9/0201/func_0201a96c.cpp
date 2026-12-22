@@ -9,7 +9,7 @@ extern "C" {
 /* Set the suspended flag and return the old one. Clearing it re-arms the
    alarm for the full limit with WatchdogAlarmHandler as the handler; setting it
    cancels the alarm. */
-u8 func_0201a96c(WatchdogAlarm *self, int suspended) {
+u8 WatchdogAlarm_SetSuspended(WatchdogAlarm *self, int suspended) {
     OSIntrMode saved = OS_DisableInterrupts();
     u8 oldVal = self->suspended;
     self->suspended = suspended;
@@ -36,7 +36,7 @@ typedef char WatchdogAlarm_must_be_0x44[sizeof(WatchdogAlarm) == 0x44 ? 1 : -1];
 unsigned short data_0209d534[32];
 WatchdogAlarm gWatchdog;
 
-/* The OSThread func_0201a1bc runs the card/IRQ work on, laid out after this
-   file's own .bss (data_0209d528..data_0209d5b8). One object so the thread
+/* The OSThread StartAsyncJob runs its job on and IsAsyncJobDone polls, laid
+   out after this file's own .bss (data_0209d528..data_0209d5b8). One object so the thread
    structure's configured interior labels keep their addresses. */
 u8 data_0209d5b8[0x94];

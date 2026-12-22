@@ -63,7 +63,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200f760EP5dCc_c",
+      "symbol": "_ZN8dActor_c19MakeVanishLuigiWorkEP5dCc_c",
       "address": "0x0200f760",
       "size": "0x00000048",
       "legacy_source": "src/func_0200f760.c",
@@ -133,14 +133,14 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fa04EP7Vector3i",
+      "symbol": "_ZN8dActor_c17BossLandingDustAtEP7Vector3i",
       "address": "0x0200fa04",
       "size": "0x00000088",
       "legacy_source": "src/func_0200fa04.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fa8cEi",
+      "symbol": "_ZN8dActor_c15BossLandingDustEi",
       "address": "0x0200fa8c",
       "size": "0x00000038",
       "legacy_source": "src/func_0200fa8c.c",
@@ -175,14 +175,14 @@
       "ordinal": 17
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fc44EP7Vector3i",
+      "symbol": "_ZN8dActor_c12GroundPuffAtEP7Vector3i",
       "address": "0x0200fc44",
       "size": "0x00000088",
       "legacy_source": "src/func_0200fc44.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fcccEi",
+      "symbol": "_ZN8dActor_c10GroundPuffEi",
       "address": "0x0200fccc",
       "size": "0x00000038",
       "legacy_source": "src/func_0200fccc.c",
@@ -462,7 +462,7 @@
       "ordinal": 58
     },
     {
-      "symbol": "_ZN8dActor_c13func_020105ccEj",
+      "symbol": "_ZN8dActor_c18PlayAttackHitSoundEj",
       "address": "0x020105cc",
       "size": "0x00000050",
       "legacy_source": "src/func_020105cc.c",

@@ -14,7 +14,7 @@ extern unsigned char gBacklightEnabled;
 extern struct LevelRng gMinigameRng;
 extern unsigned char gSoundMode;
 
-/* Boot setup (func_0201a054). If both screens' backlights read off
+/* Boot setup (InitGame). If both screens' backlights read off
    (PM_GetBackLight), the backlight setting gBacklightEnabled, which
    TurnBacklightOff clears and the pause menu's option screen shows,
    starts off. Then seed the random state gMinigameRng with 1234 and

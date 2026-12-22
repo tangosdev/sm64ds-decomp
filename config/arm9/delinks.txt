@@ -244,11 +244,11 @@ src/FileLoader.cpp:
     .data start:0x0208eb54 end:0x0208eb58
     .bss start:0x0209d3b0 end:0x0209d454
 
-src/unnamed/arm9/0201/func_02018aa4.c:
+src/InitFileSystem.c:
     complete
     .text start:0x02018aa4 end:0x02018ac4
 
-src/unnamed/arm9/0201/func_02018ac4.c:
+src/GetLZDecompressedSize.c:
     complete
     .text start:0x02018ac4 end:0x02018ad0
 
@@ -319,20 +319,20 @@ src/UserExceptionHandler.cpp:
     complete
     .text start:0x0201a03c end:0x0201a054
 
-src/unnamed/arm9/0201/func_0201a054.cpp:
+src/_Z8InitGamev.cpp:
     complete
     .text start:0x0201a054 end:0x0201a1bc
     .data start:0x0208ee50 end:0x0208ee5c
 
-src/unnamed/arm9/0201/func_0201a1bc.cpp:
+src/IsAsyncJobDone.cpp:
     complete
     .text start:0x0201a1bc end:0x0201a244
 
-src/unnamed/arm9/0201/func_0201a244.cpp:
+src/StartAsyncJob.cpp:
     complete
     .text start:0x0201a244 end:0x0201a2f8
 
-src/func_0201a2f8.cpp:
+src/LoadBootResources.cpp:
     complete
     .text start:0x0201a2f8 end:0x0201a3e4
 
@@ -366,11 +366,11 @@ src/unnamed/arm9/0201/func_0201a96c.cpp:
     .ctor start:0x02086b7c end:0x02086b80
     .bss start:0x0209d528 end:0x0209d64c
 
-src/unnamed/arm9/0201/func_0201a9ec.c:
+src/WatchdogAlarm_Suspend.c:
     complete
     .text start:0x0201a9ec end:0x0201a9fc
 
-src/unnamed/arm9/0201/func_0201a9fc.c:
+src/WatchdogAlarm_Reset.c:
     complete
     .text start:0x0201a9fc end:0x0201aa18
 
@@ -411,11 +411,11 @@ src/SetOamAnimationFrame.c:
     complete
     .text start:0x0202044c end:0x0202048c
 
-src/unnamed/arm9/0202/func_0202048c.cpp:
+src/_Z16DrawOamAnimationP12OamAnimationii.cpp:
     complete
     .text start:0x0202048c end:0x02020768
 
-src/unnamed/arm9/0202/func_02020768.c:
+src/UpdateOamAnimation.c:
     complete
     .text start:0x02020768 end:0x02020820
 

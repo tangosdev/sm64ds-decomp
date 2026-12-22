@@ -124,8 +124,9 @@ void SceneOverlayDeleteHook(int id) {
     data_0208ee4c = id;
 }
 
-/* Run both create hooks for one scene ID. */
-void func_0201a5f8(int actorID) {
+/* Load one scene ID's overlay ahead of its process: the create hook loads it,
+   then the delete hook keeps it loaded for the next create hook. */
+void PreloadSceneOverlay(int actorID) {
     SceneOverlayCreateHook(actorID);
     SceneOverlayDeleteHook(actorID);
 }
