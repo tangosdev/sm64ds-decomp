@@ -22,7 +22,7 @@ typedef char Ov007CharBlock_size_must_be_0xc[sizeof(Ov007CharBlock) == 0xc ? 1 :
 extern Ov007CharRecord *func_ov007_020c3550(const void *tiles, int width, int height, int is8bpp);
 
 /* Builds the character record for file x: its tiles follow block 0's header. */
-Ov007CharRecord *func_ov007_020c99d8(int x) {
+Ov007CharRecord *func_ov007_020c99d8(void *x) {
     Ov007BinFile buf;
     Ov007CharBlock *ip;
     unsigned char a;

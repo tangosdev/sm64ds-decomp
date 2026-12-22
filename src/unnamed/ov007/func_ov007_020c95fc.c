@@ -15,7 +15,7 @@ extern Ov007BgLayer *func_ov007_020c0aa8(void *screen, int bg, int priority, u16
 
 /* Builds a BG layer around file a's screen (a blank 0x20 x 0x18-tile layer
  * when there is no file). */
-Ov007BgLayer *func_ov007_020c95fc(int a, int b, int c) {
+Ov007BgLayer *func_ov007_020c95fc(void *a, int b, int c) {
     Ov007ScreenBlock f;
     Ov007BinFile file;
     Ov007ScreenBlock *p;

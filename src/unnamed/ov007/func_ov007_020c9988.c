@@ -11,7 +11,7 @@ extern Ov007Palette *func_ov007_020c3398(const void *colors, int colorCount);
 
 /* Builds the palette record for file x: its colours follow block 0's
  * header. */
-Ov007Palette *func_ov007_020c9988(int x) {
+Ov007Palette *func_ov007_020c9988(void *x) {
     Ov007BinFile buf;
     Ov007PaletteBlock *block;
     if (x == 0) {

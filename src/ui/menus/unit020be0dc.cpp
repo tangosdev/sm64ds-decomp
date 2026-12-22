@@ -152,7 +152,7 @@ extern void *func_ov007_020b7690(int i);
 extern void func_ov007_020bfd70(struct Ov007Camera *cam, void *pos, int *outX, int *outY);
 extern void func_ov007_020c3e7c(Ov007SpriteGroup *grp);
 extern "C" void func_ov007_020c3ee8(Ov007SpriteGroup *grp, Ov007OamList *list);
-extern "C" Ov007SpriteGroup *func_ov007_020c3f00(int *layout, int extraAnims);
+extern "C" Ov007SpriteGroup *func_ov007_020c3f00(const int *layout, int extraAnims);
 extern "C" void func_ov007_020c3fe4(Ov007SpriteItem *item);
 
 /* the figure and its files */

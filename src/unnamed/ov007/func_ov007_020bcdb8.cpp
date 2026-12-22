@@ -7,7 +7,7 @@
 extern void func_ov007_020c33d0(Ov007CharRecord *rec, int target, unsigned int offset);
 extern void func_ov007_020c32e8(Ov007Palette *pal, int target, unsigned int row, int skip);
 extern "C" void *func_ov007_020b3f20(int idx);
-extern "C" Ov007CharRecord *func_ov007_020c99d8(int x);
+extern "C" Ov007CharRecord *func_ov007_020c99d8(void *x);
 extern "C" void func_ov007_020c3544(void *p);
 extern "C" void func_ov007_020b3edc(int idx);
 
@@ -29,7 +29,7 @@ void func_ov007_020bcdb8(int idx) {
         return;
 
     int slot = idx + 0x17 + (k << 1);
-    Ov007CharRecord *rec = func_ov007_020c99d8((int)func_ov007_020b3f20(slot));
+    Ov007CharRecord *rec = func_ov007_020c99d8(func_ov007_020b3f20(slot));
     func_ov007_020c33d0(rec, 5, 0);
     GX_LoadOBJ(rec->tiles, 0, 0x2000);
     func_ov007_020c3544(rec);

@@ -1,17 +1,17 @@
 #include "Ov007BinFile.h"
 
-void func_ov007_020c9a2c(Ov007BinFile *f, int file) {
+void func_ov007_020c9a2c(Ov007BinFile *f, void *file) {
     Ov007BinFileHeader *base;
     int i;
 
-    f->header = (Ov007BinFileHeader *)file;
+    f->header = file;
     base = f->header;
-    file += sizeof(*base);
+    file = (char *)file + sizeof(*base);
     for (i = 0; i < base->dataBlocks; i++) {
         Ov007BinBlockHeader *q;
-        f->blocks[i] = (Ov007BinBlockHeader *)file;
+        f->blocks[i] = file;
         q = f->blocks[i];
-        f->blockData[i] = (void *)(file + sizeof(*q));
-        file += q->size;
+        f->blockData[i] = (char *)file + sizeof(*q);
+        file = (char *)file + q->size;
     }
 }
