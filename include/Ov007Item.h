@@ -49,8 +49,8 @@ typedef struct Ov007HitBox {
 
 /* The 0x2c-byte item Item_Create allocates. */
 typedef struct Ov007Item {
-    u16 id;     /* 0x00: func_ov007_020b4c04's index (Item_Create's first argument) */
-    s16 half02; /* 0x02: cleared by Item_Create; no reader found */
+    u16 id;                /* 0x00: func_ov007_020b4c04's index (Item_Create's first argument) */
+    s16 half02;            /* 0x02: cleared by Item_Create; no reader found */
     Ov007MenuState *state; /* 0x04: MenuState_Create(1); ticked by Item_Update */
     s32 posX;              /* 0x08: Q12; Item_ResetPosition seeds it from the layout's home */
     s32 posY;              /* 0x0c: Q12 */
