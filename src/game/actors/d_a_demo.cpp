@@ -589,8 +589,8 @@ void StaffRoll::DrawSparkles() {
 }
 
 void StaffRoll::SpawnSparkle(int p1, int p2, int p3, s16 p4) {
-    kira.unk308 = p3;
-    kira.unk30c = p4;
+    kira.emissionCount = p3;
+    kira.initVelPositionAmplifier = p4;
     kiraParticle = Particle::System::New(kiraParticle, kPtclEndingStarSparkle, p1 << 12, p2 << 12,
                                          0, 0, &kira);
 }

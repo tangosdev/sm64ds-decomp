@@ -17,9 +17,9 @@ struct System;
 struct SystemDefinition {
     struct Data {
         u32 flags;          /* 0x00 - bit 14 requests self-destruction */
-        u32 callbackParam;  /* 0x04 - written by edStarKiraCallback_c */
+        u32 emissionCount;  /* 0x04 - particles per emission, 20.12 */
         u8 pad_008[0x20];
-        u16 callbackValue;  /* 0x28 - loaned to a live System */
+        u16 emitterLifeTime; /* 0x28 - frames; 0 never expires */
     };
 
     Data *data;          /* 0x00 - 0x38-byte record */

@@ -266,8 +266,8 @@ extern "C" void SPLManager_Update(Particle::Manager *manager) {
         if (system->skipUpdate == 0) {
             SPLEmitter_Update(manager, system);
         }
-        if (((data->flags << 17) >> 31 != 0 && data->callbackValue != 0 &&
-             system->age > data->callbackValue) ||
+        if (((data->flags << 17) >> 31 != 0 && data->emitterLifeTime != 0 &&
+             system->age > data->emitterLifeTime) ||
             system->terminate != 0) {
             if (system->particles.count == 0 && system->particles2.count == 0) {
                 SPLList_PushFront(&manager->mFreeSystems,

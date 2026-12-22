@@ -39,9 +39,28 @@
  */
 
 struct BMD_Bone {
-    u32 id;     /* 0x00 - the bone's own index in BMD_File::bones */
+    /* 0x00 - the bone's own index in BMD_File::bones. A halfword: the
+       bone-tree walks in ModelComponents.cpp read it with ldrsh */
+    s16 id;
+    u8 pad_02[0x2];
     void *name; /* 0x04 - file-relative, fixed up on load */
-    u8 pad_08[0x1c];
+    /* 0x08 - the tree links, counted in bones from this one: the parent,
+       the first child and the next sibling, 0 for none. The walks recurse
+       through the last two; func_020462d0 ORs in the parent's scaled flag */
+    s16 parentOffset;
+    s16 childOffset;
+    s16 siblingOffset;
+    u8 pad_0e[0x2];
+    /* 0x10 - rest-pose scale, 0x1000 is 1.0: func_020462d0 copies it into
+       the ModelBone and marks it scaled when an axis is not 1.0 */
+    s32 scaleX;
+    s32 scaleY;
+    s32 scaleZ;
+    /* 0x1c - rest-pose rotation; << 4 is the binary angle ModelBone holds */
+    u16 rotX;
+    u16 rotY;
+    u16 rotZ;
+    u8 pad_22[0x2];
     /* 0x24 - rest-pose translation: func_020462d0 copies it into the runtime
        ModelBone (dExtModel_c.h), and RestoreBoneTranslations and
        func_ov002_020e640c copy it again to put animated bones back at rest */

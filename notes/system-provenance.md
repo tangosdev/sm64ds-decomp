@@ -318,6 +318,10 @@ way as the material names above: in all 1073 file bones across the cartridge's
 `ModelComponents.cpp` read `+0x08/+0x0a/+0x0c` as parent, first-child and
 next-sibling offsets; rebuilding each tree from the child and sibling links
 reproduces every `+0x08` parent offset in the same 1073 bones.
+Those three are `BMD_Bone::parentOffset` / `childOffset` / `siblingOffset` now,
+with the rest-pose `scaleX..Z` at 0x10 and `rotX..Z` at 0x1c that
+`func_020462d0` copies into the `ModelBone` (2026-12-21). `id` is an `s16`
+because all three walks load it with `ldrsh`.
 
 ---
 
