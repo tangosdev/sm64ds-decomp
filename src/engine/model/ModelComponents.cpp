@@ -88,15 +88,16 @@ struct Sub {
 /* The file bone (BMD_Bone) as the tree walks read it. The three links count
    in bones from this one: parent, first child, next sibling, 0 for none. */
 struct Node {
-    s16 id;            /* 0x00 - BMD_Bone::id, read as a halfword */
+    s16 id; /* 0x00 - BMD_Bone::id, read as a halfword */
     s16 pad_02[3];
     s16 parentOffset;  /* 0x08 */
     s16 childOffset;   /* 0x0a */
     s16 siblingOffset; /* 0x0c */
     s16 pad_0e;
-    int scaleX, scaleY, scaleZ;          /* 0x10 */
-    u16 rotX, rotY, rotZ; s16 pad_22;   /* 0x1c - << 4 is the binary angle */
-    int transX, transY, transZ;          /* 0x24 */
+    int scaleX, scaleY, scaleZ; /* 0x10 */
+    u16 rotX, rotY, rotZ;
+    s16 pad_22;                 /* 0x1c - << 4 is the binary angle */
+    int transX, transY, transZ; /* 0x24 */
     u8 pad_30[0x10];
 };
 

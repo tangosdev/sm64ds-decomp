@@ -332,7 +332,8 @@ s32 daStar_c::InitResources()
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
         if (mAnmModel.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0 ||
-            mTransparentAnmModel.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, 0x18) == 0)
+            mTransparentAnmModel.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, 0x18) ==
+                0)
             ret = 0;
     } else {
         LoadSilverStarAndNumber();
@@ -2912,7 +2913,8 @@ void daStar_c::InitKind8() {
     struct Vector3 v;
     mKind = KIND_8;
     mAnmModel.SetAnim((struct BCA_File *)data_ov002_02110934.filePtr, 0x40000000, 0x1000, 0);
-    mTransparentAnmModel.SetAnim((struct BCA_File *)data_ov002_02110934.filePtr, 0x40000000, 0x1000, 0);
+    mTransparentAnmModel.SetAnim((struct BCA_File *)data_ov002_02110934.filePtr, 0x40000000, 0x1000,
+                                 0);
     v.x = data_ov002_0210aa0c[0];
     v.y = data_ov002_0210aa0c[1];
     v.z = data_ov002_0210aa0c[2];
