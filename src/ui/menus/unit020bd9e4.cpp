@@ -10,19 +10,18 @@
  * data_ov007_02104bbc[0..0x38], one per entry of the sound-id table
  * data_ov007_02103134, and four request flags, data_ov007_02104bb8[0..3],
  * for the looping sounds on handles 0x35..0x38. MenuSound_Create (called
- * from the init dispatcher, func_ov007_020b7138) takes the handles from the
- * "sound" heap and the flags from the "sound request" heap;
- * MenuSound_Destroy (called from func_ov007_020b6f4c, which tears every
- * menu module down) stops and releases them. MenuSound_Play plays one
- * sound on its own handle and func_ov007_020bdeb0 is the out-of-module
- * entry to it: a tail-call veneer the rest of the menu calls. A looping
- * sound is kept alive by MenuSound_RequestLoop, which starts it if it is not
- * playing and sets its request flag; MenuSound_UpdateLoops (called from
- * Menu_Update) stops every loop that was not requested since its
- * last run and clears the flags. MenuSound_UpdateStrokeLoop,
- * MenuSound_UpdateVibratoLoop and MenuSound_UpdatePitchLoop keep loops
- * 0x35, 0x36 and 0x37 alive and set their parameters from their callers'
- * values. MenuSound_Stop stops one sound and
+ * from the init dispatcher, Ov007MenuHooks::CreateMenu) takes the handles from
+ * the "sound" heap and the flags from the "sound request" heap;
+ * MenuSound_Destroy (called from Menu_Destroy, which tears every menu module
+ * down) stops and releases them. MenuSound_Play plays one sound on its own
+ * handle and func_ov007_020bdeb0 is the out-of-module entry to it: a tail-call
+ * veneer the rest of the menu calls. A looping sound is kept alive by
+ * MenuSound_RequestLoop, which starts it if it is not playing and sets its
+ * request flag; MenuSound_UpdateLoops (called from Menu_Update) stops every
+ * loop that was not requested since its last run and clears the flags.
+ * MenuSound_UpdateStrokeLoop, MenuSound_UpdateVibratoLoop and
+ * MenuSound_UpdatePitchLoop keep loops 0x35, 0x36 and 0x37 alive and set their
+ * parameters from their callers' values. MenuSound_Stop stops one sound and
  * MenuSound_StopAll stops all of them, with the caller's fade argument.
  *
  * Edges: every function here touches this module's bss block
@@ -69,8 +68,8 @@ void MenuSound_Create(void) {
     int i;
     int j;
 
-    data_ov007_02104bbc = (NNSSndHandle *)func_ov007_020c3df4(data_ov007_02103218, 0xe4);
-    data_ov007_02104bb8 = (int *)func_ov007_020c3df4(data_ov007_02103220, 0x10);
+    data_ov007_02104bbc = (NNSSndHandle *)MenuMem_Alloc(data_ov007_02103218, 0xe4);
+    data_ov007_02104bb8 = (int *)MenuMem_Alloc(data_ov007_02103220, 0x10);
 
     for (i = 0; i < 57; i++)
         NNS_SndHandleInit(&data_ov007_02104bbc[i]);
@@ -88,11 +87,11 @@ void MenuSound_Destroy(void) {
         NNS_SndHandleReleaseSeq(&data_ov007_02104bbc[i]);
     }
     if (data_ov007_02104bb8 != 0) {
-        func_ov007_020c3d1c(data_ov007_02104bb8);
+        MenuMem_Free(data_ov007_02104bb8);
         data_ov007_02104bb8 = 0;
     }
     if (data_ov007_02104bbc != 0) {
-        func_ov007_020c3d1c(data_ov007_02104bbc);
+        MenuMem_Free(data_ov007_02104bbc);
         data_ov007_02104bbc = 0;
     }
 }

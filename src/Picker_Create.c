@@ -13,7 +13,7 @@ extern Ov007StrokePath *StrokePath_Create(int a, int b, int c);
  * Picker_ClearStrokes then clears the groups. */
 Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
                            struct Ov007Camera *camera, void *params, void *springConstants) {
-    Ov007Picker *p = func_ov007_020c3df4(0, 0xd0);
+    Ov007Picker *p = MenuMem_Alloc(0, 0xd0);
     int n4 = maxGroups << 2;
     int n2;
     int i;
@@ -24,21 +24,21 @@ Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
     p->params = params;
     p->camera = camera;
 
-    p->groupPoints = func_ov007_020c3df4(0, n4);
-    p->groupPointCopies = func_ov007_020c3df4(0, n4);
+    p->groupPoints = MenuMem_Alloc(0, n4);
+    p->groupPointCopies = MenuMem_Alloc(0, n4);
     p->word30 = 0;
-    p->groups = func_ov007_020c3df4(0, n4);
-    p->pointLists = func_ov007_020c3df4(0, n4);
+    p->groups = MenuMem_Alloc(0, n4);
+    p->pointLists = MenuMem_Alloc(0, n4);
 
     n2 = maxGroups << 1;
-    p->headLinkGroups = func_ov007_020c3df4(0, n2);
-    p->tailLinkGroups = func_ov007_020c3df4(0, n2);
-    p->headLinkPoints = func_ov007_020c3df4(0, n2);
-    p->tailLinkPoints = func_ov007_020c3df4(0, n2);
+    p->headLinkGroups = MenuMem_Alloc(0, n2);
+    p->tailLinkGroups = MenuMem_Alloc(0, n2);
+    p->headLinkPoints = MenuMem_Alloc(0, n2);
+    p->tailLinkPoints = MenuMem_Alloc(0, n2);
 
-    p->groupLinks = func_ov007_020c3df4(0, n4);
-    p->headLinks = func_ov007_020c3df4(0, n4);
-    p->tailLinks = func_ov007_020c3df4(0, n4);
+    p->groupLinks = MenuMem_Alloc(0, n4);
+    p->headLinks = MenuMem_Alloc(0, n4);
+    p->tailLinks = MenuMem_Alloc(0, n4);
 
     Picker_Init(p);
 
@@ -56,7 +56,7 @@ Ov007Picker *Picker_Create(int maxGroups, int maxPoints, int pathCapacity,
     Link_Bind(p->link, p->anchorPoint, p->posPoint);
 
     p->path = StrokePath_Create(0, pathCapacity, 1);
-    p->pathPoints = func_ov007_020c3df4(0, pathCapacity * 0xc);
+    p->pathPoints = MenuMem_Alloc(0, pathCapacity * 0xc);
 
     Picker_ClearStrokes(p, 1);
     return p;

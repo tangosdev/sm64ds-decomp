@@ -13,7 +13,7 @@ extern void Work_Reset(void);
 extern void Display_LoadScreenSet(int i);
 extern void Display_ShowLayerSet(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
-extern void func_ov007_020bd1c0(int i);
+extern void Work_LoadScene(int i);
 extern void func_ov007_020b131c(void);
 }
 
@@ -67,7 +67,7 @@ void func_ov007_020b066c(void) {
     else
         gMenuWork->nextFigureIndex = 0;
 
-    func_ov007_020bd1c0(0);
+    Work_LoadScene(0);
 
     gMenuWork->model->visible = 0;
     gMenuWork->figure->model->visible = 0;

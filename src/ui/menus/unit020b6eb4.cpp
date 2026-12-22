@@ -7,22 +7,22 @@
  * name.
  *
  * What the code does. These are the five functions dScDSMT_c calls into the
- * menu through. func_ov007_020b7138 brings the menu up: it installs the
+ * menu through. Ov007MenuHooks::CreateMenu brings the menu up: it installs the
  * caller's memory and file hooks, builds every module and seeds the work
  * block from the caller's boot flags. Menu_Update runs one frame of
  * input and menu logic and returns the choice once one is made;
- * func_ov007_020b7040 runs the frame's drawing; Menu_UpdateDisplay runs the
+ * Menu_Draw runs the frame's drawing; Menu_UpdateDisplay runs the
  * frame's display work (the screen fade, a queued display capture or
- * background mode) under a saved divider and square-root context; func_ov007_020b6f4c fades
- * out, tears every module down and returns the flags to hand back.
- * sFrameReady is cleared as the bring-up, the frame's logic and the
- * teardown start, and set once the bring-up or the frame's drawing is done;
+ * background mode) under a saved divider and square-root context; Menu_Destroy
+ * fades out, tears every module down and returns the flags to hand back.
+ * sFrameReady is cleared as the bring-up, the frame's logic and the teardown
+ * start, and set once the bring-up or the frame's drawing is done;
  * Menu_UpdateDisplay does nothing until it is set.
  *
  * Edges: the bss word 0x02103430 is referenced by these five functions and
  * nothing else in the overlay, and the range is the one build/tu_map.json
  * cuts between its unattributed ov007 units 0x020ad660..0x020b6eb4 and
- * 0x020b72a0..0x020cc028. The previous function, func_ov007_020b6d40, is one
+ * 0x020b72a0..0x020cc028. The previous function, Work_CreateDisplay, is one
  * of the init dispatcher's builders; the next, Display_Upload, is the
  * display hook Menu_UpdateDisplay calls.
  *
@@ -30,9 +30,8 @@
  * the reverse of source order, so the highest-address function is written
  * first here and the functions come out in ROM order.
  *
- * Menu_Update and Menu_UpdateDisplay are coined from their bodies; the
- * other three entry points keep their address names while
- * include/decl_common.h, which declares them, is held by another branch.
+ * The entry points' names (Ov007MenuHooks::CreateMenu, Menu_Update,
+ * Menu_Draw, Menu_UpdateDisplay, Menu_Destroy) are coined from their bodies.
  * The callee names (Work_Create, MenuGfx_*, MenuSound_*, ScreenFade_*,
  * Display_*, Pad_Update) are coined from their bodies; ov007 records no
  * names.
@@ -87,7 +86,7 @@ extern "C" void Touch_Update(Ov007Touch *touch, TPData *sample);
 extern "C" void Pad_Update(struct Ov007Pad *pad, void *src);
 extern void func_ov007_020c3bc8(void);
 
-int Ov007MenuHooks::func_ov007_020b7138(Ov007BootArgs *bootArgs) {
+int Ov007MenuHooks::CreateMenu(Ov007BootArgs *bootArgs) {
     int flags;
 
     sFrameReady = 0;
@@ -145,7 +144,7 @@ int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     return choice;
 }
 
-extern "C" int func_ov007_020b7040(void) {
+extern "C" int Menu_Draw(void) {
     Work_Draw3D();
     Display_DrawOam(gMenuWork->display);
     gMenuWork->frameCount++;
@@ -153,7 +152,7 @@ extern "C" int func_ov007_020b7040(void) {
     return 1;
 }
 
-int func_ov007_020b6f4c(void) {
+int Menu_Destroy(void) {
     Ov007Work *work = gMenuWork;
     int flags = work->nextFigureIndex;
     unsigned int strokeBits = (work->strokeStage[0] << 1) | (work->strokeStage[1] << 3);

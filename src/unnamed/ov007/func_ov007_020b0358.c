@@ -6,7 +6,7 @@ extern void Display_ShowLayerSet(int i);
 extern void Display_LoadScreenSet(int i);
 extern void FigureScene_Destroy(void);
 extern void MenuEffect_RemoveAllSystems(void);
-extern void func_ov007_020bd1c0(int i);
+extern void Work_LoadScene(int i);
 extern Ov007MenuState *PickerScene_GetDisplayState(void);
 
 typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->transitionMode == 0x20
@@ -50,7 +50,7 @@ void func_ov007_020b0358(void)
         if (r5 == 0) {
             FigureScene_Destroy();
             MenuEffect_RemoveAllSystems();
-            func_ov007_020bd1c0(1);
+            Work_LoadScene(1);
         }
         if (r5 == 40) {
             gMenuWork->states[2]->requestedState = 7;

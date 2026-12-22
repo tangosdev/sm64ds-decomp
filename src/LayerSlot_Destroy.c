@@ -9,7 +9,7 @@ extern void MenuState_Destroy(void *state);
 void LayerSlot_Destroy(Ov007LayerSlot *slot) {
     unsigned char kind = slot->kind;
     if (kind == 1 || kind == 5)
-        func_ov007_020c3d1c(slot->layer->screen);
+        MenuMem_Free(slot->layer->screen);
     MenuState_Destroy(slot->state);
-    func_ov007_020c3d1c(slot);
+    MenuMem_Free(slot);
 }

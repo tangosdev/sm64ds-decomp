@@ -30,13 +30,13 @@ typedef struct Ov007CharRecord {
     u8 reserved;       /* 0x0a: cleared by CharRecord_Create; nothing in ov007 reads it */
 } Ov007CharRecord;
 
-/* The 0x48-byte display record func_ov007_020b7594 builds: the manager's
+/* The 0x48-byte display record Display_Create builds: the manager's
  * +0x74 (Ov007Work::display). Each table's count sits in the word before
  * it, and Display_Destroy frees every table with its own record's free.
  * Display_AllocCharsAndPalettes (characters, palettes), Display_AllocBgLayers (BG
  * layers) and Display_AllocSpriteBanks (sprite banks) size four of the six
- * tables, and func_ov007_020b6d40 fills them. Nothing in ov007 sizes or
- * fills transitions or oamNodes; func_ov007_020b7594 zeroes them. Their
+ * tables, and Work_CreateDisplay fills them. Nothing in ov007 sizes or
+ * fills transitions or oamNodes; Display_Create zeroes them. Their
  * record types are inferred from Display_Destroy's frees. It frees
  * transitions with Transition_Destroy, the free ScreenFade_Destroy uses
  * on Transition_Create's record. It frees oamNodes with

@@ -5,7 +5,7 @@
 #include "Ov007Model.h"
 #include "Ov007Figure.h"
 
-void func_ov007_020bc02c(Ov007Model *a, void *b);
+void Model_Update(Ov007Model *a, void *b);
 void Model_Draw(Ov007Model *c);
 
 /* Poses the manager model and both figures against camera 0's view matrix,
@@ -14,9 +14,9 @@ void FigureScene_Draw(void) {
     Ov007Work *g = gMenuWork;
     Ov007Model *model = g->model;
     Ov007Figure **figures = &g->figure; /* figure, altFigure */
-    func_ov007_020bc02c(model, &g->cameras[0]->viewMatrix);
-    figures[0]->func_ov007_020be9ac(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
-    figures[1]->func_ov007_020be9ac(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
+    Model_Update(model, &g->cameras[0]->viewMatrix);
+    figures[0]->Update(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
+    figures[1]->Update(gMenuWork->model, &gMenuWork->cameras[0]->viewMatrix);
     {
         int t = gMenuWork->modelGrowth;
         long long v = ((long long)(0x1000 - t) << 8) + ((long long)t << 12);

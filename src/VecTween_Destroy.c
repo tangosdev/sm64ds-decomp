@@ -5,5 +5,5 @@
 #pragma long_calls on
 
 void VecTween_Destroy(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }

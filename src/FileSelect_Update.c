@@ -3,16 +3,15 @@
 
 extern void func_ov007_020b01f4(void);
 extern void func_ov007_020b01a4(void);
-extern void func_ov007_020afc44(void);
-extern void func_ov007_020af84c(void);
-extern void func_ov007_020af59c(void);
+extern void FileSelect_UpdateRecords(void);
+extern void FileSelect_UpdateCopy(void);
+extern void FileSelect_UpdateErase(void);
 extern void func_ov007_020af4dc(void);
 extern void MeshScene_Update(void);
 
 /* Runs the handler for states[1]'s current state; state 12 just marks the
  * choice ready. Then MeshScene_Update. */
-void func_ov007_020af390(void)
-{
+void FileSelect_Update(void) {
     Ov007Work *w = gMenuWork;
     short state = w->states[1]->currentState;
 
@@ -28,15 +27,15 @@ void func_ov007_020af390(void)
     case 4:
     case 5:
     case 6:
-        func_ov007_020afc44();
+        FileSelect_UpdateRecords();
         break;
     case 7:
     case 8:
-        func_ov007_020af84c();
+        FileSelect_UpdateCopy();
         break;
     case 9:
     case 10:
-        func_ov007_020af59c();
+        FileSelect_UpdateErase();
         break;
     case 11:
         func_ov007_020af4dc();

@@ -5,11 +5,11 @@
 #include "nitro/gx/gx_bgcnt.h"
 #include "nitro/gx/gx_load.h"
 
-extern "C" void *func_ov007_020b3f20(int n);
+extern "C" void *MenuFile_Get(int n);
 extern void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1,
                           int plane2, void *bank);
 extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);
-extern "C" void func_ov007_020b3edc(int r0);
+extern "C" void MenuFile_Release(int r0);
 extern void Display_LoadObjSheet(int idx);
 extern void CharRecord_Load(Ov007CharRecord *rec, int target, unsigned int offset);
 extern void MenuText_LoadFontPalette(void);
@@ -27,7 +27,7 @@ extern "C" void Display_LoadScreenSet(int idx) {
     case 0:
         return;
     case 1: {
-        void *sheet = func_ov007_020b3f20(0x25);
+        void *sheet = MenuFile_Get(0x25);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
         void *messages = g->settings->bootArgs->messages;
@@ -36,17 +36,17 @@ extern "C" void Display_LoadScreenSet(int idx) {
 
         GX_LoadOBJ(s->characters[1]->tiles, 0, 0x2000);
         Palette_Load(s->palettes[1], 0, 0, 0);
-        GX_LoadOBJ(func_ov007_020b3f20(0x2c), 0x2000, 0x2000);
+        GX_LoadOBJ(MenuFile_Get(0x2c), 0x2000, 0x2000);
         /* file 0x2d is 16-colour rows; its row 6 becomes OBJ palette 15 */
-        GX_LoadOBJPltt(((const u16(*)[16])func_ov007_020b3f20(0x2d))[6], 0x1e0, 0x20);
-        func_ov007_020b3edc(0x2c);
-        func_ov007_020b3edc(0x2d);
+        GX_LoadOBJPltt(((const u16(*)[16])MenuFile_Get(0x2d))[6], 0x1e0, 0x20);
+        MenuFile_Release(0x2c);
+        MenuFile_Release(0x2d);
 
         langFile = gMenuWork->settings->language + 0x25;
-        GX_LoadBG3Char(func_ov007_020b3f20(langFile), 0, 0x4000);
-        GX_LoadBGPltt(func_ov007_020b3f20(0x2b), 0, 0x200);
-        func_ov007_020b3edc(langFile);
-        func_ov007_020b3edc(0x2b);
+        GX_LoadBG3Char(MenuFile_Get(langFile), 0, 0x4000);
+        GX_LoadBGPltt(MenuFile_Get(0x2b), 0, 0x200);
+        MenuFile_Release(langFile);
+        MenuFile_Release(0x2b);
 
         Display_LoadObjSheet(1);
         CharRecord_Load(s->characters[0], 8, 0);
@@ -54,7 +54,7 @@ extern "C" void Display_LoadScreenSet(int idx) {
         MenuText_LoadFontPalette();
     } break;
     case 3: {
-        void *sheet = func_ov007_020b3f20(0x25);
+        void *sheet = MenuFile_Get(0x25);
         void *mainBg1 = G2_GetBG1CharPtr();
         void *subBg1 = G2S_GetBG1CharPtr();
         int mainBg3 = (int)G2_GetBG3CharPtr();

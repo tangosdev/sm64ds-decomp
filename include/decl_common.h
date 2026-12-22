@@ -336,12 +336,12 @@ extern int Trmp3DMario_InitPool(unsigned char *, int);
 /* The former func_ov006_020f9000..020f9f40 range is owned by the real
    dScMgMCarlo2_c / dMgMCarlo2CardObj_c classes. Every caller is in that
    original TU, so none of those private members belongs in this header. */
-extern int func_ov007_020c3ba8(int);
+extern int Menu_RandomBelow(int);
 /* ov007's allocator: (name, size). The parameters stay unnamed here on
    purpose: named, they renumbered compiler @NNN labels in this header's C++
    consumers, and the intact-TU stage refused ten or more actor TUs
    ("rename source @555 has 0 symbols"). */
-extern void *func_ov007_020c3df4(const char *, int);
+extern void *MenuMem_Alloc(const char *, int);
 /* Returns nothing: ov018 0x02111d18..0x02111d24 pops straight to bx lr with no
    r0 set. Definition in src/game/actors/d_a_pg_mthr.cpp. */
 extern int func_ov080_0212714c(void *, void *);
@@ -667,14 +667,13 @@ extern void Trmp3DMario_ResetAll(unsigned int, int);
    now defines it, references the symbol, so the wrong declaration is
    dropped rather than corrected. */
 extern void Petal_ElemDtor();
-extern int func_ov007_020b7040(void);
-extern int func_ov007_020b7138(void *, void *);
+extern int Menu_Draw(void);
 extern int func_ov007_020bdeb0(int);
-extern void func_ov007_020c39f8(void *, int, int, int);
-extern void func_ov007_020c7560(void *, int, int);
-extern void func_ov007_020c81a0(void *, int, int);
-extern void func_ov007_020c831c(void *, int, int);
-extern void func_ov007_020c92d0(struct Ov007MenuState *);
+extern void Matrix4x3_RotateZYX(void *, int, int, int);
+extern void PointList_ApplySprings(void *, int, int);
+extern void Follower_IntegrateXY(void *, int, int);
+extern void Follower_Integrate(void *, int, int);
+extern void MenuState_Update(struct Ov007MenuState *);
 /* No longer defined (now daObjRc_Tikuwa_c::StoodOnCallback); kept because its
    three named parameters hold @NNN numbers in every includer. */
 extern void func_ov036_02111cc4(void *dBgW, void *self, void *clsn);
@@ -793,7 +792,7 @@ extern void UnloadSilverStarAndNumber(void);
 extern unsigned int func_02045a50(const void *, unsigned int);
 extern int GetSlideAccel(int);
 extern int FloorIsSlope(u32, int);
-extern int func_ov007_020b6f4c(void);
+extern int Menu_Destroy(void);
 extern int func_ov070_0211f0a4(struct daPropeller_Heyho_c *);
 extern void func_ov092_02131a88(char *);
 extern void func_ov100_0214344c(struct daWanwan2_c *);

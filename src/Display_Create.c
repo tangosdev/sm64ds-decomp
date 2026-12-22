@@ -8,10 +8,10 @@ extern Ov007BgList *BgList_Create(int engines, int mask);
 /* Builds the display record: two OAM node lists, a BG layer list per
  * engine (each with its own layer mask) and two cleared 128-entry OAM
  * buffers; every table starts empty. */
-Ov007Display *func_ov007_020b7594(int maskMain, int maskSub) {
-    Ov007Display *d = func_ov007_020c3df4(0, sizeof(Ov007Display));
-    d->oamMain = func_ov007_020c3df4(0, 0x400);
-    d->oamSub = func_ov007_020c3df4(0, 0x400);
+Ov007Display *Display_Create(int maskMain, int maskSub) {
+    Ov007Display *d = MenuMem_Alloc(0, sizeof(Ov007Display));
+    d->oamMain = MenuMem_Alloc(0, 0x400);
+    d->oamSub = MenuMem_Alloc(0, 0x400);
     OamBuffer_Clear((int(*)[2])d->oamMain, 128);
     OamBuffer_Clear((int(*)[2])d->oamSub, 128);
     d->oamListMain = OamList_Create();

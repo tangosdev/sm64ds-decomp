@@ -3,7 +3,7 @@
 
 /* One damped Euler step in x and y, as Follower_IntegrateZ does z:
  * damping is the factor, shift the step shift. Force is cleared either way. */
-void func_ov007_020c81a0(Ov007Follower *f, int damping, int shift) {
+void Follower_IntegrateXY(Ov007Follower *f, int damping, int shift) {
     if (!(f->flags & 1)) {
         if (f->invMass == 0x1000) {
             f->velocity.x += (f->force.x - FX_MUL(damping, f->velocity.x)) >> shift;

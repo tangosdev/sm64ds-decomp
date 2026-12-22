@@ -7,10 +7,10 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 
-extern "C" int func_ov007_020c3ba8(int);
+extern "C" int Menu_RandomBelow(int);
 extern "C" void *MenuState_Create(int initialState);
 extern "C" void MenuState_Destroy(void *state);
-extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
+extern "C" void MenuState_Update(Ov007MenuState *state);
 
 /* Steps wave i over the mesh: while it holds a line and keepChance wins it
  * adds a travelling sine to the z force of every point on that line;
@@ -36,7 +36,7 @@ void MeshWave_StepWave(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     amplitude = params->amplitude;
 
     if (state->stateTicks == 0)
-        wave->waves[i]->stateTicks = func_ov007_020c3ba8(60);
+        wave->waves[i]->stateTicks = Menu_RandomBelow(60);
     ticks = wave->waves[i]->stateTicks;
 
     if (i == 0 || i == 2) {
@@ -51,7 +51,7 @@ void MeshWave_StepWave(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
 
     if (line >= 0 && line < lines) {
         int keep = params->keepChance;
-        if (func_ov007_020c3ba8(10000) <= keep * 10 - 1) {
+        if (Menu_RandomBelow(10000) <= keep * 10 - 1) {
             u16 base;
             u16 step = (u16)FX_DivS32(spread, count);
             base = (u16)(ticks * speed);
@@ -76,18 +76,18 @@ void MeshWave_StepWave(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     }
     {
         int idle = params->idleChance;
-        if (func_ov007_020c3ba8(10000) <= idle * 10 - 1) {
+        if (Menu_RandomBelow(10000) <= idle * 10 - 1) {
             wave->waves[i]->requestedState = -1;
             return;
         }
     }
-    wave->waves[i]->requestedState = func_ov007_020c3ba8(lines);
+    wave->waves[i]->requestedState = Menu_RandomBelow(lines);
 }
 
 /* Allocates a mesh wave over the template params: four idle waves
  * (MenuState_Create(-2)), no delay. */
 Ov007MeshWave *MeshWave_Create(const Ov007MeshWaveParams *params) {
-    Ov007MeshWave *wave = (Ov007MeshWave *)func_ov007_020c3df4(0, sizeof(Ov007MeshWave));
+    Ov007MeshWave *wave = (Ov007MeshWave *)MenuMem_Alloc(0, sizeof(Ov007MeshWave));
     int i;
     for (i = 0; i < 4; i++) {
         wave->waves[i] = (Ov007MenuState *)MenuState_Create(-2);
@@ -104,7 +104,7 @@ void MeshWave_Destroy(Ov007MeshWave *wave) {
     for (i = 0; i < 4; i++) {
         MenuState_Destroy(wave->waves[i]);
     }
-    func_ov007_020c3d1c(wave);
+    MenuMem_Free(wave);
 }
 
 /* One tick of a mesh wave over mesh: once the delay has run out, ticks the
@@ -114,7 +114,7 @@ void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh) {
     int i;
     if (wave->delay <= 0) {
         for (i = 0; i < 4; i++) {
-            func_ov007_020c92d0(wave->waves[i]);
+            MenuState_Update(wave->waves[i]);
             switch (i) {
             case 0:
             case 1:

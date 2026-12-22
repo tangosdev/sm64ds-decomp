@@ -7,7 +7,7 @@ extern void PrepareTexSRTAnim(void *modelFile, void *file);
 /* Binds the model's texture-SRT animations: n BTA files, a fresh
  * AnimPlayer_Create player, and each nonzero file prepared against the
  * model's BMD file. */
-void func_ov007_020bc658(Ov007Model *m, struct BTA_File **files, int n) {
+void Model_BindTexSrtAnims(Ov007Model *m, struct BTA_File **files, int n) {
     int i;
 
     m->numTexSrtAnims = n;

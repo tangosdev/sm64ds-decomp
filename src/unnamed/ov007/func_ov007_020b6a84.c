@@ -27,7 +27,7 @@ void func_ov007_020b6a84(void) {
     gMenuWork->tweens[0] = Tween_Create(&gMenuWork->tweenOut[0]);
     gMenuWork->tweens[1] = Tween_Create(&gMenuWork->tweenOut[1]);
 
-    gMenuWork->settings = func_ov007_020c3df4(0, sizeof(Ov007Settings));
+    gMenuWork->settings = MenuMem_Alloc(0, sizeof(Ov007Settings));
 
     /* The owner-info language (0 Japanese ... 5 Spanish) to the menu's own
      * numbering. */

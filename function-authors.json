@@ -27851,11 +27851,11 @@
     },
     "ov007:0x020af390": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020af390"
+      "name": "FileSelect_Update"
     },
     "ov007:0x020af434": {
       "author": "tangosdev",
-      "name": "func_ov007_020af434"
+      "name": "FileSelect_Enter"
     },
     "ov007:0x020af4dc": {
       "author": "tangosdev",
@@ -27867,15 +27867,15 @@
     },
     "ov007:0x020af59c": {
       "author": "tangosdev",
-      "name": "func_ov007_020af59c"
+      "name": "FileSelect_UpdateErase"
     },
     "ov007:0x020af84c": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020af84c"
+      "name": "FileSelect_UpdateCopy"
     },
     "ov007:0x020afc44": {
       "author": "tangosdev",
-      "name": "func_ov007_020afc44"
+      "name": "FileSelect_UpdateRecords"
     },
     "ov007:0x020b01a4": {
       "author": "tangosdev",
@@ -27887,7 +27887,7 @@
     },
     "ov007:0x020b0244": {
       "author": "tangosdev",
-      "name": "func_ov007_020b0244"
+      "name": "FileSelect_ResetChoice"
     },
     "ov007:0x020b0324": {
       "author": "tangosdev",
@@ -27915,7 +27915,7 @@
     },
     "ov007:0x020b0834": {
       "author": "tangosdev",
-      "name": "func_ov007_020b0834"
+      "name": "Work_UpdateDataLossDialog"
     },
     "ov007:0x020b0a20": {
       "author": "tangosdev",
@@ -27991,7 +27991,7 @@
     },
     "ov007:0x020b1fa4": {
       "author": "tangosdev",
-      "name": "func_ov007_020b1fa4"
+      "name": "Work_SetCameraPreset"
     },
     "ov007:0x020b20e8": {
       "author": "tangosdev",
@@ -28095,11 +28095,11 @@
     },
     "ov007:0x020b3edc": {
       "author": "tangosdev",
-      "name": "func_ov007_020b3edc"
+      "name": "MenuFile_Release"
     },
     "ov007:0x020b3f20": {
       "author": "tangosdev",
-      "name": "func_ov007_020b3f20"
+      "name": "MenuFile_Get"
     },
     "ov007:0x020b40c0": {
       "author": "tangosdev",
@@ -28171,7 +28171,7 @@
     },
     "ov007:0x020b5f64": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020b5f64"
+      "name": "ItemView_UpdateSlotSlide"
     },
     "ov007:0x020b6134": {
       "author": "tangosdev",
@@ -28231,7 +28231,7 @@
     },
     "ov007:0x020b6d40": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020b6d40"
+      "name": "Work_CreateDisplay"
     },
     "ov007:0x020b6eb4": {
       "author": "tangosdev",
@@ -28239,11 +28239,11 @@
     },
     "ov007:0x020b6f4c": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020b6f4cv"
+      "name": "_Z12Menu_Destroyv"
     },
     "ov007:0x020b7040": {
       "author": "tangosdev",
-      "name": "func_ov007_020b7040"
+      "name": "Menu_Draw"
     },
     "ov007:0x020b7090": {
       "author": "ruspecial",
@@ -28251,7 +28251,7 @@
     },
     "ov007:0x020b7138": {
       "author": "andrewboudreau",
-      "name": "_ZN14Ov007MenuHooks19func_ov007_020b7138EP13Ov007BootArgs"
+      "name": "_ZN14Ov007MenuHooks10CreateMenuEP13Ov007BootArgs"
     },
     "ov007:0x020b72a0": {
       "author": "tangosdev",
@@ -28283,7 +28283,7 @@
     },
     "ov007:0x020b7594": {
       "author": "tangosdev",
-      "name": "func_ov007_020b7594"
+      "name": "Display_Create"
     },
     "ov007:0x020b7658": {
       "author": "tangosdev",
@@ -28291,7 +28291,7 @@
     },
     "ov007:0x020b7690": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020b7690i"
+      "name": "_Z20MenuEffect_GetSystemi"
     },
     "ov007:0x020b76a0": {
       "author": "tangosdev",
@@ -28303,7 +28303,7 @@
     },
     "ov007:0x020b7708": {
       "author": "ruspecial",
-      "name": "_Z19func_ov007_020b7708iPv"
+      "name": "_Z20MenuEffect_AddSystemiPv"
     },
     "ov007:0x020b7764": {
       "author": "tangosdev",
@@ -28311,7 +28311,7 @@
     },
     "ov007:0x020b77ac": {
       "author": "tangosdev",
-      "name": "func_ov007_020b77ac"
+      "name": "MenuEffect_UploadTextures"
     },
     "ov007:0x020b782c": {
       "author": "ruspecial",
@@ -28327,7 +28327,7 @@
     },
     "ov007:0x020b7948": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020b7948jj"
+      "name": "_Z23MenuEffect_AllocTexVramjj"
     },
     "ov007:0x020b797c": {
       "author": "tangosdev",
@@ -28547,7 +28547,7 @@
     },
     "ov007:0x020bc02c": {
       "author": "andrewboudreau",
-      "name": "_Z19func_ov007_020bc02cP10Ov007ModelPv"
+      "name": "_Z12Model_UpdateP10Ov007ModelPv"
     },
     "ov007:0x020bc2e4": {
       "author": "tangosdev",
@@ -28575,23 +28575,23 @@
     },
     "ov007:0x020bc53c": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020bc53cP10Ov007Model"
+      "name": "_Z13Model_DestroyP10Ov007Model"
     },
     "ov007:0x020bc5fc": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020bc5fc"
+      "name": "Model_BindTexSeqAnims"
     },
     "ov007:0x020bc658": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020bc658"
+      "name": "Model_BindTexSrtAnims"
     },
     "ov007:0x020bc6b4": {
       "author": "tangosdev",
-      "name": "func_ov007_020bc6b4"
+      "name": "Model_BindBoneAnims"
     },
     "ov007:0x020bc6d4": {
       "author": "tangosdev",
-      "name": "func_ov007_020bc6d4"
+      "name": "Model_Create"
     },
     "ov007:0x020bc7dc": {
       "author": "ruspecial",
@@ -28631,7 +28631,7 @@
     },
     "ov007:0x020bd1c0": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020bd1c0"
+      "name": "Work_LoadScene"
     },
     "ov007:0x020bd4a0": {
       "author": "tangosdev",
@@ -28719,7 +28719,7 @@
     },
     "ov007:0x020be684": {
       "author": "tangosdev",
-      "name": "_Z19func_ov007_020be684PvP16Ov007SpriteGroup"
+      "name": "_Z30ParticleSprites_TrackParticlesPvP16Ov007SpriteGroup"
     },
     "ov007:0x020be7a8": {
       "author": "tangosdev",
@@ -28739,11 +28739,11 @@
     },
     "ov007:0x020be980": {
       "author": "tangosdev",
-      "name": "_ZN11Ov007Figure19func_ov007_020be980Eii"
+      "name": "_ZN11Ov007Figure9StartAnimEii"
     },
     "ov007:0x020be9ac": {
       "author": "tangosdev",
-      "name": "_ZN11Ov007Figure19func_ov007_020be9acEP10Ov007ModelPv"
+      "name": "_ZN11Ov007Figure6UpdateEP10Ov007ModelPv"
     },
     "ov007:0x020bea44": {
       "author": "tangosdev",
@@ -28803,7 +28803,7 @@
     },
     "ov007:0x020bfbdc": {
       "author": "tangosdev",
-      "name": "_ZN11Ov007Camera19func_ov007_020bfbdcEv"
+      "name": "_ZN11Ov007Camera14ResetFadeModelEv"
     },
     "ov007:0x020bfc54": {
       "author": "andrewboudreau",
@@ -29211,7 +29211,7 @@
     },
     "ov007:0x020c39f8": {
       "author": "tangosdev",
-      "name": "func_ov007_020c39f8"
+      "name": "Matrix4x3_RotateZYX"
     },
     "ov007:0x020c3abc": {
       "author": "tangosdev",
@@ -29219,7 +29219,7 @@
     },
     "ov007:0x020c3ba8": {
       "author": "tangosdev",
-      "name": "func_ov007_020c3ba8"
+      "name": "Menu_RandomBelow"
     },
     "ov007:0x020c3bc8": {
       "author": "tangosdev",
@@ -29235,7 +29235,7 @@
     },
     "ov007:0x020c3d1c": {
       "author": "andrewboudreau",
-      "name": "func_ov007_020c3d1c"
+      "name": "MenuMem_Free"
     },
     "ov007:0x020c3d40": {
       "author": "tangosdev",
@@ -29243,7 +29243,7 @@
     },
     "ov007:0x020c3df4": {
       "author": "tangosdev",
-      "name": "func_ov007_020c3df4"
+      "name": "MenuMem_Alloc"
     },
     "ov007:0x020c3e1c": {
       "author": "tangosdev",
@@ -29507,7 +29507,7 @@
     },
     "ov007:0x020c7560": {
       "author": "tangosdev",
-      "name": "func_ov007_020c7560"
+      "name": "PointList_ApplySprings"
     },
     "ov007:0x020c7694": {
       "author": "tangosdev",
@@ -29571,11 +29571,11 @@
     },
     "ov007:0x020c81a0": {
       "author": "aitddlabs",
-      "name": "func_ov007_020c81a0"
+      "name": "Follower_IntegrateXY"
     },
     "ov007:0x020c831c": {
       "author": "tangosdev",
-      "name": "func_ov007_020c831c"
+      "name": "Follower_Integrate"
     },
     "ov007:0x020c83fc": {
       "author": "tangosdev",
@@ -29691,7 +29691,7 @@
     },
     "ov007:0x020c92d0": {
       "author": "aitddlabs",
-      "name": "func_ov007_020c92d0"
+      "name": "MenuState_Update"
     },
     "ov007:0x020c934c": {
       "author": "tangosdev",

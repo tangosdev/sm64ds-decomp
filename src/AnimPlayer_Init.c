@@ -4,7 +4,7 @@
 extern void AnimPlayer_Init(Ov007AnimPlayer *p);
 
 void *AnimPlayer_Create(void) {
-    void *c = func_ov007_020c3df4(0, 0x1c);
+    void *c = MenuMem_Alloc(0, 0x1c);
     AnimPlayer_Init(c);
     return c;
 }
@@ -13,13 +13,13 @@ void *AnimPlayer_Create(void) {
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
 void AnimPlayer_Destroy(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 #pragma long_calls off
 
 /* The 0x1c-byte animation player AnimPlayer_Create allocates and this
  * function resets. state, anim, frame and frameCount are named as in
- * func_ov007_020bc02c; the rest from AnimPlayer_Start (which starts an
+ * Model_Update; the rest from AnimPlayer_Start (which starts an
  * animation) and AnimPlayer_Update (which ticks one). */
 /* Resets a player: stopped (state 2), one-shot, no animation, at frame 0.
  */

@@ -4,7 +4,7 @@
 #include "Ov007Work.h"
 #include "Ov007Item.h"
 
-void func_ov007_020b5f64(Ov007ItemView *view) {
+void ItemView_UpdateSlotSlide(Ov007ItemView *view) {
     Ov007Item *p;
     Ov007Work *g;
     int slot;

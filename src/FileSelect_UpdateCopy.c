@@ -8,7 +8,7 @@
 extern int data_ov007_020ccc20[];
 
 extern void InputLock_Clear(int i);
-extern void func_ov007_020b0244(void);
+extern void FileSelect_ResetChoice(void);
 extern void MessageWindow_Open(int kind);
 extern void TwoWayChoice_Open(int kind);
 extern int MessageWindow_IsActive(void);
@@ -19,8 +19,7 @@ extern void Settings_CountStars(void);
 extern int func_ov007_020bdeb0(int idx);
 extern void MessageWindow_Close(void);
 
-void func_ov007_020af84c(void)
-{
+void FileSelect_UpdateCopy(void) {
     Ov007Work *b = gMenuWork;
     Ov007MenuState *s2 = b->states[1];
     int state = s2->currentState;
@@ -31,7 +30,7 @@ void func_ov007_020af84c(void)
     case 7:
         if (r2var == 0) {
             InputLock_Clear(0);
-            func_ov007_020b0244();
+            FileSelect_ResetChoice();
             gMenuWork->states[2]->requestedState = 0xc;
         }
         switch (s2->stateWork) {

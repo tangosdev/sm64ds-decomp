@@ -6,7 +6,7 @@
 
 extern int Tween_Update(void *p);
 extern void InputLock_Clear(int i);
-extern void func_ov007_020b0244(void);
+extern void FileSelect_ResetChoice(void);
 extern void MessageWindow_Open(int kind);
 extern int MessageWindow_IsActive(void);
 extern void InputLock_Set(int i);
@@ -15,12 +15,13 @@ extern void MenuText_DrawRecordBoard(int slot, void *records, int alt);
 extern void BgLayer_ScrollTo(struct Ov007BgLayer *layer, int x, int y, u16 tile);
 extern void MenuText_ScrollRecordBoard(int n);
 
-/* states[1]'s save-file states 2..6 (func_ov007_020af390): 3 waits for a
+/* states[1]'s save-file states 2..6 (FileSelect_Update): 3 waits for a
  * slot to be picked (an unused one opens message 3), 4 draws the picked
  * file's record board (MenuText_DrawRecordBoard) and slides it in, 2 waits for
  * another slot, 5 slides over to it, 6 slides the board out. Tween 0 drives
- * the scroll of layers 6 and 7, tween 1 the board's (MenuText_ScrollRecordBoard). */
-void func_ov007_020afc44(void) {
+ * the scroll of layers 6 and 7, tween 1 the board's
+ * (MenuText_ScrollRecordBoard). */
+void FileSelect_UpdateRecords(void) {
     Ov007MenuState *menu = gMenuWork->states[1];
     unsigned char *fileUsed = gMenuWork->settings->bootArgs->fileUsed;
     int ticks = menu->stateTicks;
@@ -36,7 +37,7 @@ void func_ov007_020afc44(void) {
     case 3:
         if (ticks == 0) {
             InputLock_Clear(0);
-            func_ov007_020b0244();
+            FileSelect_ResetChoice();
             gMenuWork->states[2]->requestedState = 0xa;
         }
         switch (menu->stateWork) {

@@ -8,7 +8,7 @@ extern void Light_UpdateDirection(Ov007Light *light);
 /* Builds hardware light `id`: white, enabled, shining from
  * sDefaultLightSource towards the origin. */
 Ov007Light *Light_Create(int id) {
-    Ov007Light *light = func_ov007_020c3df4(0, sizeof(Ov007Light));
+    Ov007Light *light = MenuMem_Alloc(0, sizeof(Ov007Light));
     light->id = id;
     light->source = sDefaultLightSource;
     {

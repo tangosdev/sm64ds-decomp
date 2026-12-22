@@ -2,7 +2,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Item.h"
 /* Per-frame state step for a menu item. Before ticking the item's state
- * (func_ov007_020c92d0) it retires requests: request 3 while idle or request
+ * (MenuState_Update) it retires requests: request 3 while idle or request
  * 4 while in state 1 becomes -1, request 7 in state 1 becomes 3. On the frame
  * a state is entered (stateTicks == 0) the wiggle timer is cleared and the
  * state drives the item: 0 shows it; 1 hides it, resets fade to 0x1000 and
@@ -21,7 +21,7 @@
  * one OR so the request-0 store is emitted once; the function is void.
  */
 
-extern void func_ov007_020c92d0(Ov007MenuState *state);
+extern void MenuState_Update(Ov007MenuState *state);
 extern int Item_GetStateProgress(Ov007Item *item, int flag, int lo, int hi);
 extern void Item_ResetPosition(Ov007Item *item);
 extern void Item_SetSlide(Ov007Item *item, int t);
@@ -40,7 +40,7 @@ void Item_Update(Ov007Item *item) {
         s->requestedState = 3;
     }
 
-    func_ov007_020c92d0(s);
+    MenuState_Update(s);
     ticks = s->stateTicks;
     st = s->currentState;
     if (ticks == 0)

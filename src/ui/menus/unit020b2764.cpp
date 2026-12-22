@@ -13,8 +13,8 @@
  * figure and altFigure around it (Figure_Create), and builds the
  * three screenSprites, then sets modelReady. FigureScene_LoadModel loads the
  * model's file and its two sets of three animation files through the file
- * cache (func_ov007_020b3f20), builds the 0xa0-byte model record
- * (func_ov007_020bc6d4) and binds the animation sets to it.
+ * cache (MenuFile_Get), builds the 0xa0-byte model record
+ * (Model_Create) and binds the animation sets to it.
  * FigureScene_Destroy releases those files and frees everything
  * FigureScene_Create built. FigureScene_SetScreenBlend sets the corner colours
  * of screenSprites[0] and [1] for a Q12 blend and fades [1]'s alpha with
@@ -786,15 +786,15 @@ extern const BTA_File *data_ov007_020d7ee8[3][3]; /* [set]: animation data in th
 void *data_ov007_02103348[3];                     /* data_ov007_020ccc68[set + 2], loaded */
 void *data_ov007_02103354[3];                     /* data_ov007_020ccc68[figureIndex], loaded */
 
-extern "C" void func_ov007_020b3edc(int idx);
-extern "C" void *func_ov007_020b3f20(int idx);
-extern void func_ov007_020b7708(int idx, void *pos);
+extern "C" void MenuFile_Release(int idx);
+extern "C" void *MenuFile_Get(int idx);
+extern void MenuEffect_AddSystem(int idx, void *pos);
 extern "C" void Model_SetLightMask(Ov007Model *model, unsigned int lights);
-extern void func_ov007_020bc53c(Ov007Model *model);
-extern "C" void func_ov007_020bc5fc(Ov007Model *model, void *files, int count);
-extern "C" void func_ov007_020bc658(Ov007Model *model, void *files, int count);
-extern "C" void func_ov007_020bc6b4(Ov007Model *model, void *files, int count);
-extern "C" Ov007Model *func_ov007_020bc6d4(void *bmd, int flags);
+extern void Model_Destroy(Ov007Model *model);
+extern "C" void Model_BindTexSeqAnims(Ov007Model *model, void *files, int count);
+extern "C" void Model_BindTexSrtAnims(Ov007Model *model, void *files, int count);
+extern "C" void Model_BindBoneAnims(Ov007Model *model, void *files, int count);
+extern "C" Ov007Model *Model_Create(void *bmd, int flags);
 extern Ov007Figure *Figure_Create(int index, int figureIndex);
 extern "C" unsigned short BlendColor(int t, int a, int b);
 
@@ -802,8 +802,8 @@ extern "C" void FigureScene_Destroy(void);
 
 /* Loads figure figureIndex's model at the given stroke stage and returns
  * its model record: the model file, the two sets of three animation files
- * bound with func_ov007_020bc6b4 and func_ov007_020bc5fc, and the overlay's
- * set bound with func_ov007_020bc658. SetAmbient and SetPolygonMode then
+ * bound with Model_BindBoneAnims and Model_BindTexSeqAnims, and the overlay's
+ * set bound with Model_BindTexSrtAnims. SetAmbient and SetPolygonMode then
  * set 0x3def and 2 (toon) on every material and Model_SetLightMask sets 3 in each
  * one's low four bits. */
 Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
@@ -816,18 +816,18 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
         set = 2;
     else
         set = figureIndex;
-    file = func_ov007_020b3f20(data_ov007_020ccc48[figureIndex]);
+    file = MenuFile_Get(data_ov007_020ccc48[figureIndex]);
     setFiles = (&data_ov007_020ccc68[2])[set];
     figureFiles = data_ov007_020ccc68[figureIndex];
     for (i = 0; i < 3; i++) {
-        data_ov007_02103348[i] = func_ov007_020b3f20(setFiles[i]);
-        data_ov007_02103354[i] = func_ov007_020b3f20(figureFiles[i]);
+        data_ov007_02103348[i] = MenuFile_Get(setFiles[i]);
+        data_ov007_02103354[i] = MenuFile_Get(figureFiles[i]);
     }
     ((BMD_File *)file)->func_02044efc();
-    model = func_ov007_020bc6d4(file, 6);
-    func_ov007_020bc6b4(model, data_ov007_02103348, 3);
-    func_ov007_020bc5fc(model, data_ov007_02103354, 3);
-    func_ov007_020bc658(model, data_ov007_020d7ee8[set], 3);
+    model = Model_Create(file, 6);
+    Model_BindBoneAnims(model, data_ov007_02103348, 3);
+    Model_BindTexSeqAnims(model, data_ov007_02103354, 3);
+    Model_BindTexSrtAnims(model, data_ov007_020d7ee8[set], 3);
     model->model->SetAmbient(0x3def);
     model->model->SetPolygonMode(2);
     Model_SetLightMask(model, 3);
@@ -849,8 +849,8 @@ extern "C" void FigureScene_Create(void) {
     gMenuWork->figure = Figure_Create(0, gMenuWork->figureIndex);
     gMenuWork->altFigure = Figure_Create(1, gMenuWork->figureIndex);
     pos.x = pos.y = pos.z = 0;
-    func_ov007_020b7708(0, &pos);
-    func_ov007_020b7708(1, &pos);
+    MenuEffect_AddSystem(0, &pos);
+    MenuEffect_AddSystem(1, &pos);
     gMenuWork->modelGrowth = 0x1000;
     for (i = 0; i < 3; i++) {
         gMenuWork->screenSprites[i] = Sprite_Create(1);
@@ -907,18 +907,18 @@ void FigureScene_Destroy(void) {
     set = figureIndex;
     if (figureIndex == 0 && stage == 0)
         set = 2;
-    func_ov007_020b3edc(data_ov007_020ccc48[figureIndex]);
+    MenuFile_Release(data_ov007_020ccc48[figureIndex]);
     {
         const int *setFiles = (&data_ov007_020ccc68[2])[set];
         const int *figureFiles = data_ov007_020ccc68[set];
         for (i = 0; i < 3; i++) {
-            func_ov007_020b3edc(setFiles[i]);
-            func_ov007_020b3edc(figureFiles[i]);
+            MenuFile_Release(setFiles[i]);
+            MenuFile_Release(figureFiles[i]);
         }
     }
 
     if (gMenuWork->model != 0) {
-        func_ov007_020bc53c(gMenuWork->model);
+        Model_Destroy(gMenuWork->model);
         gMenuWork->model = 0;
     }
     if (gMenuWork->figure != 0) {

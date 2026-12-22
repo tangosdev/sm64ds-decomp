@@ -3,7 +3,7 @@
 
 /* Allocates a palette record (the menu's alloc hook) and fills it. */
 Ov007Palette *Palette_Create(const void *colors, int colorCount) {
-    Ov007Palette *pal = func_ov007_020c3df4(0, sizeof(Ov007Palette));
+    Ov007Palette *pal = MenuMem_Alloc(0, sizeof(Ov007Palette));
     pal->colors = colors;
     pal->colorCount = colorCount;
     pal->reserved = 0;

@@ -12,10 +12,10 @@ void SpriteBank_Destroy(Ov007SpriteBank *bank) {
     for (i = 0; i < bank->cellCount; i++) {
         Cell_FreeEntries(&bank->cells[i]);
     }
-    func_ov007_020c3d1c(bank->cells);
+    MenuMem_Free(bank->cells);
     for (j = 0; j < bank->animCount; j++) {
         CellAnim_FreeTables(&bank->anims[j]);
     }
-    func_ov007_020c3d1c(bank->anims);
-    func_ov007_020c3d1c(bank);
+    MenuMem_Free(bank->anims);
+    MenuMem_Free(bank);
 }

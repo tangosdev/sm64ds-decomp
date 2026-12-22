@@ -19,7 +19,7 @@ void Touch_Init(Ov007Touch *t);
 
 // @symbol Touch_Create
 Ov007Touch *Touch_Create(void) {
-    Ov007Touch *t = func_ov007_020c3df4(data_ov007_02103240, sizeof(Ov007Touch));
+    Ov007Touch *t = MenuMem_Alloc(data_ov007_02103240, sizeof(Ov007Touch));
     Touch_Init(t);
     return t;
 }
@@ -41,7 +41,7 @@ void Touch_Init(Ov007Touch *t) {
 
 // @symbol Touch_Destroy
 void Touch_Destroy(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 
 // @symbol Touch_Update

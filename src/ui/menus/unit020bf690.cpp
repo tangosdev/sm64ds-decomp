@@ -9,17 +9,17 @@
  * What the code does. The fade is one 0x14-byte record, sScreenFade
  * (bss 0x02104bd8), holding a screen transition (Transition_Create's
  * Ov007Transition) and a full-screen model (menu file 0x24 built by
- * func_ov007_020bc6d4). ScreenFade_Create (called from the init
- * dispatcher, func_ov007_020b7138) builds both; ScreenFade_Destroy (called
- * from func_ov007_020b6f4c, which tears every menu module down) frees them.
- * RequestScreenFade, which the rest of the menu calls, queues a fade kind
- * with its flags and end callback; ScreenFade_Update (called from
- * Menu_UpdateDisplay) starts a queued fade through ScreenFade_Start,
- * which loads the kind's effect, curve and step into the transition, then
- * runs the transition one frame and, while flag 1 is set, scales the model
- * by its progress. func_ov007_020bfbdc places the model in front of a
- * camera and ScreenFade_Draw sizes it to fill that camera's view and
- * renders it while it is visible.
+ * Model_Create). ScreenFade_Create (called from the init
+ * dispatcher, Ov007MenuHooks::CreateMenu) builds both; ScreenFade_Destroy
+ * (called from Menu_Destroy, which tears every menu module down) frees them.
+ * RequestScreenFade, which the rest of the menu calls, queues a fade kind with
+ * its flags and end callback; ScreenFade_Update (called from
+ * Menu_UpdateDisplay) starts a queued fade through ScreenFade_Start, which
+ * loads the kind's effect, curve and step into the transition, then runs the
+ * transition one frame and, while flag 1 is set, scales the model by its
+ * progress. Ov007Camera::ResetFadeModel places the model in front of a camera
+ * and ScreenFade_Draw sizes it to fill that camera's view and renders it while
+ * it is visible.
  *
  * Edges: the bss word 0x02104bd8 is referenced by these functions and
  * nothing else in the overlay. The previous function, Ov007Mesh::PickPoint,
@@ -32,9 +32,8 @@
  * first here and the functions come out in ROM order.
  *
  * The ScreenFade_* names are coined from the bodies, after the module's
- * RequestScreenFade entry; ov007 records no names.
- * func_ov007_020bfbdc keeps its address name while a file another branch
- * holds calls it.
+ * RequestScreenFade entry, and so is Ov007Camera::ResetFadeModel; ov007
+ * records no names.
  */
 #include "types.h"
 #include "common.h"
@@ -66,13 +65,13 @@ typedef char Ov007Fade_size_must_be_0x14[sizeof(Ov007Fade) == 0x14 ? 1 : -1];
 Ov007Fade *sScreenFade;
 
 extern "C" void InitialiseVramGlobals(void);
-extern "C" void func_ov007_020b3edc(int size);
-extern "C" void *func_ov007_020b3f20(int idx);
+extern "C" void MenuFile_Release(int size);
+extern "C" void *MenuFile_Get(int idx);
 extern void Model_Draw(Ov007Model *c);
-extern void func_ov007_020bc02c(Ov007Model *a, void *b);
+extern void Model_Update(Ov007Model *a, void *b);
 extern "C" void Model_Init(Ov007Model *thiz);
-extern void func_ov007_020bc53c(Ov007Model *p);
-extern "C" Ov007Model *func_ov007_020bc6d4(void *file, int flags);
+extern void Model_Destroy(Ov007Model *p);
+extern "C" Ov007Model *Model_Create(void *file, int flags);
 extern "C" int func_ov007_020bdeb0(int a);
 extern "C" void Transition_Update(Ov007Transition *tr);
 extern "C" void Transition_StartBackward(Ov007Transition *tr, int v);
@@ -83,11 +82,11 @@ extern "C" Ov007Transition *Transition_Create(void);
 void ScreenFade_Create(void) {
     void *file;
 
-    sScreenFade = (Ov007Fade *)func_ov007_020c3df4(0, sizeof(Ov007Fade));
+    sScreenFade = (Ov007Fade *)MenuMem_Alloc(0, sizeof(Ov007Fade));
     sScreenFade->transition = Transition_Create();
     InitialiseVramGlobals();
-    file = func_ov007_020b3f20(0x24);
-    sScreenFade->model = func_ov007_020bc6d4(file, 0);
+    file = MenuFile_Get(0x24);
+    sScreenFade->model = Model_Create(file, 0);
     sScreenFade->model->visible = 0;
     sScreenFade->request = 0;
     sScreenFade->flags = 0;
@@ -95,7 +94,7 @@ void ScreenFade_Create(void) {
 }
 
 void ScreenFade_Destroy(void) {
-    func_ov007_020b3edc(0x24);
+    MenuFile_Release(0x24);
 
     if (sScreenFade->transition != 0) {
         Transition_Destroy(sScreenFade->transition);
@@ -103,21 +102,21 @@ void ScreenFade_Destroy(void) {
     }
 
     if (sScreenFade->model != 0) {
-        func_ov007_020bc53c(sScreenFade->model);
+        Model_Destroy(sScreenFade->model);
         sScreenFade->model = 0;
     }
 
     if (sScreenFade == 0)
         return;
 
-    func_ov007_020c3d1c(sScreenFade);
+    MenuMem_Free(sScreenFade);
     sScreenFade = 0;
 }
 
 /* Turns the model to face the screen and puts it 0x1064 in front of the
  * camera: the point (0, 0, -0x1064) taken back through the inverse of the
  * camera's view matrix. */
-void Ov007Camera::func_ov007_020bfbdc() {
+void Ov007Camera::ResetFadeModel() {
     Ov007Model *model = sScreenFade->model;
     Vector3 vec;
     Matrix4x3 mat;
@@ -148,7 +147,7 @@ void ScreenFade_Draw(Ov007Camera *cam) {
     fx32 extent = FX_Div(scaled, cosScaled);
     model->scale.z = FX_Div(extent, 0x5000);
     model->scale.x = model->scale.z;
-    func_ov007_020bc02c(model, &cam->viewMatrix);
+    Model_Update(model, &cam->viewMatrix);
     Model_Draw(model);
 }
 

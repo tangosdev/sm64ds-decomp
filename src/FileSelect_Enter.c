@@ -5,12 +5,12 @@ extern void FigureScene_Destroy(void);
 extern void MenuEffect_RemoveAllSystems(void);
 extern void Display_LoadScreenSet(int i);
 extern void Display_ShowLayerSet(int i);
-extern void func_ov007_020bd1c0(int i);
+extern void Work_LoadScene(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void Settings_CountStars(void);
 extern void InputLock_Clear(int i);
 
-void func_ov007_020af434(void) {
+void FileSelect_Enter(void) {
     Ov007BgLayer **layers;
     Ov007BgLayer *a;
     gMenuWork->callback(0x12);
@@ -18,7 +18,7 @@ void func_ov007_020af434(void) {
     MenuEffect_RemoveAllSystems();
     Display_LoadScreenSet(3);
     Display_ShowLayerSet(3);
-    func_ov007_020bd1c0(2);
+    Work_LoadScene(2);
     RequestScreenFade(1, 2, 0);
     Settings_CountStars();
     layers = gMenuWork->display->bgLayers;

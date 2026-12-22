@@ -43,7 +43,7 @@ const u8 data_ov007_020d7a24[8][2] = {
     {1, 1}, {3, 1}, {3, 0}, {2, 3}, {2, 2}, {0, 1}, {1, 1}, {1, 0},
 };
 
-extern Ov007Display *func_ov007_020b7594(int maskMain, int maskSub);
+extern Ov007Display *Display_Create(int maskMain, int maskSub);
 extern void Display_AllocCharsAndPalettes(Ov007Display *d, int a, int b);
 extern Ov007CharRecord *CharRecord_CreateFromFile(void *x);
 extern Ov007Palette *Palette_CreateFromFile(void *x);
@@ -54,11 +54,11 @@ extern void Display_AllocBgLayers(Ov007Display *d, int n);
 extern Ov007BgLayer *BgLayer_CreateFromFile(void *a, int b, int c);
 extern struct Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer);
 
-void func_ov007_020b6d40(void) {
+void Work_CreateDisplay(void) {
     Ov007Display *c;
     int i;
 
-    gMenuWork->display = func_ov007_020b7594(0x1f, 0x1f);
+    gMenuWork->display = Display_Create(0x1f, 0x1f);
     c = gMenuWork->display;
     Display_AllocCharsAndPalettes(c, 4, 6);
 

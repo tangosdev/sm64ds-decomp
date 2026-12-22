@@ -121,14 +121,14 @@ void Transition_ApplyBrightness(Ov007Transition *tr, int t) {
 
 // @symbol Transition_Create
 Ov007Transition *Transition_Create(void) {
-    Ov007Transition *tr = func_ov007_020c3df4(0, sizeof(Ov007Transition));
+    Ov007Transition *tr = MenuMem_Alloc(0, sizeof(Ov007Transition));
     Transition_Init(tr);
     return tr;
 }
 
 // @symbol Transition_Destroy
 void Transition_Destroy(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 
 // @symbol Transition_Init

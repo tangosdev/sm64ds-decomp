@@ -6,7 +6,7 @@ extern "C" {
 /* Consume a pending request, detect entry (including direct state changes),
  * then advance the saturating state timer. Requesting the current state does
  * not restart it. The previous entered state survives subsequent ticks. */
-void func_ov007_020c92d0(Ov007MenuState *state) {
+void MenuState_Update(Ov007MenuState *state) {
     s16 pending = state->requestedState;
 
     if (pending != -1) {

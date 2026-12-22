@@ -36,7 +36,7 @@
 extern "C" int FindNearestVec(VecFx32 *points, int count, VecFx32 *target, int maxDist,
                               int *outDist);
 extern "C" void PointList_Integrate(Ov007PointList *list, int damping, int shift);
-extern "C" void func_ov007_020c7560(Ov007PointList *list, int stiffness, int damping);
+extern "C" void PointList_ApplySprings(Ov007PointList *list, int stiffness, int damping);
 extern "C" void PointList_BindLinks(Ov007PointList *list);
 extern "C" void PointList_Destroy(void *p);
 extern "C" Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
@@ -87,13 +87,13 @@ Ov007Swing *Ov007SwingParams::CreateSwing() const {
     int j;
     Ov007PointList *chain;
 
-    swing = (Ov007Swing *)func_ov007_020c3df4(0, sizeof(Ov007Swing));
+    swing = (Ov007Swing *)MenuMem_Alloc(0, sizeof(Ov007Swing));
     swing->mesh = 0;
     swing->params = this;
     chainLength = this->chainLength;
     /* A temporary, not a named zero: the ROM gives it the frame's last slot. */
     (Vector3Bits &)swing->anchor = Vector3Bits();
-    swing->chainPositions = (VecFx32 *)func_ov007_020c3df4(0, chainLength * sizeof(VecFx32));
+    swing->chainPositions = (VecFx32 *)MenuMem_Alloc(0, chainLength * sizeof(VecFx32));
     swing->chain = PointList_Create(2, this->chainLength, this->chainPointMass, 1);
     chain = swing->chain;
     for (i = 0; i < this->chainLength; i++) {
@@ -135,8 +135,8 @@ void Ov007Swing::Destroy() {
         Link_Destroy(this->yLinks[i]);
     }
     PointList_Destroy(this->chain);
-    func_ov007_020c3d1c(this->chainPositions);
-    func_ov007_020c3d1c(this);
+    MenuMem_Free(this->chainPositions);
+    MenuMem_Free(this);
 }
 
 /* Places the swing at pos: the anchor there, the x side pair w apart along
@@ -229,7 +229,7 @@ void Ov007Swing::Step(int shift) {
     this->chain->items[0]->target->x = FX_MUL(nx, this->params->normalScale);
     this->chain->items[0]->target->y = FX_MUL(ny, this->params->normalScale);
 
-    func_ov007_020c7560(this->chain, this->params->chainStiffness, this->params->chainDamping);
+    PointList_ApplySprings(this->chain, this->params->chainStiffness, this->params->chainDamping);
     PointList_Integrate(this->chain, 0, shift);
 }
 

@@ -37,7 +37,7 @@
  * 0x02103f98 and 0x02104598, the .data words 0x02102dd8..0x02102ef8 and the
  * .rodata tables 0x020d7a34..0x020d7b04 are referenced by functions in
  * 0x020b797c..0x020b8ec0 and by nothing else in the overlay. The previous
- * function, func_ov007_020b7948, ends unit020b7658 (bss
+ * function, MenuEffect_AllocTexVram, ends unit020b7658 (bss
  * 0x02103434..0x02103458). MenuText_MessageIDToIndex touches no overlay
  * data; it sits between this block's last user and unit020b8f50, whose start
  * edge leaves it out, and every caller of it is here.

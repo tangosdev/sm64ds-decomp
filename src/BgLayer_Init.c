@@ -6,7 +6,7 @@ extern void BgLayer_Init(Ov007BgLayer *layer);
 /* Allocates a BG layer for BG bg at priority, over the width x height-tile
  * screen buffer screen. */
 Ov007BgLayer *BgLayer_Create(void *screen, int bg, int priority, u16 width, u16 height) {
-    Ov007BgLayer *layer = func_ov007_020c3df4(0, sizeof(Ov007BgLayer));
+    Ov007BgLayer *layer = MenuMem_Alloc(0, sizeof(Ov007BgLayer));
     BgLayer_Init(layer);
     layer->screen = screen;
     layer->width = width;
@@ -20,7 +20,7 @@ Ov007BgLayer *BgLayer_Create(void *screen, int bg, int priority, u16 width, u16 
  * absolute tail-call; bracketed because the pragma is positional. */
 #pragma long_calls on
 void BgLayer_Destroy(void *p) {
-    func_ov007_020c3d1c(p);
+    MenuMem_Free(p);
 }
 #pragma long_calls off
 

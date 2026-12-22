@@ -8,7 +8,7 @@ extern void Model_UpdateAnims(Ov007Model *m);
 extern void Model_UpdateBlend(Ov007Model *m);
 void func_02044dc4(struct ModelComponents *model);
 
-void func_ov007_020bc02c(Ov007Model *m, void *other) {
+void Model_Update(Ov007Model *m, void *other) {
     struct ModelComponents *model = m->model;
     int advance = 0;
 

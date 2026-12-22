@@ -4,7 +4,7 @@
 /* The per-record frees; the long-branch veneers (OamList_Destroy,
  * BgList_Destroy, Transition_Destroy, CharRecord_Destroy,
  * Palette_Destroy, BgLayer_Destroy) all tail-call the menu's free
- * hook, func_ov007_020c3d1c. */
+ * hook, MenuMem_Free. */
 extern void OamList_Destroy(void *p);
 extern void BgList_Destroy(void *p);
 extern void Transition_Destroy(void *p);
@@ -21,8 +21,8 @@ void Display_Destroy(Ov007Display *d) {
     void **arr;
     int i;
 
-    func_ov007_020c3d1c(d->oamMain);
-    func_ov007_020c3d1c(d->oamSub);
+    MenuMem_Free(d->oamMain);
+    MenuMem_Free(d->oamSub);
     OamList_Destroy(d->oamListMain);
     OamList_Destroy(d->oamListSub);
     BgList_Destroy(d->bgListMain);
@@ -33,7 +33,7 @@ void Display_Destroy(Ov007Display *d) {
         for (i = 0; i < d->transitionCount; i++)
             if (arr[i])
                 Transition_Destroy(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->characterCount > 0) {
@@ -41,7 +41,7 @@ void Display_Destroy(Ov007Display *d) {
         for (i = 0; i < d->characterCount; i++)
             if (arr[i])
                 CharRecord_Destroy(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->paletteCount > 0) {
@@ -49,7 +49,7 @@ void Display_Destroy(Ov007Display *d) {
         for (i = 0; i < d->paletteCount; i++)
             if (arr[i])
                 Palette_Destroy(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->spriteBankCount > 0) {
@@ -57,7 +57,7 @@ void Display_Destroy(Ov007Display *d) {
         for (i = 0; i < d->spriteBankCount; i++)
             if (arr[i])
                 SpriteBank_Destroy(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->oamNodeCount > 0) {
@@ -65,7 +65,7 @@ void Display_Destroy(Ov007Display *d) {
         for (i = 0; i < d->oamNodeCount; i++)
             if (arr[i])
                 OamNode_Destroy(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
     if (d->bgLayerCount > 0) {
@@ -73,8 +73,8 @@ void Display_Destroy(Ov007Display *d) {
         for (i = 0; i < d->bgLayerCount; i++)
             if (arr[i])
                 BgLayer_Destroy(arr[i]);
-        func_ov007_020c3d1c(arr);
+        MenuMem_Free(arr);
     }
 
-    func_ov007_020c3d1c(d);
+    MenuMem_Free(d);
 }
