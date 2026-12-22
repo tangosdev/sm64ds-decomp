@@ -9,7 +9,7 @@
  * sensor touches the daPly_c it enters the Grab state, which launches them
  * (KnockBack sets the daPly_c's heading, horizontal speed 0x28000 and
  * vertical speed 0x70000, then calls daPly_c::ChangeState with
- * data_ov002_02110094, which symbols/verified.tsv names _ZN7daPly_c7ST_HURTE).
+ * daPly_c::ST_HURT, which symbols/verified.tsv names _ZN7daPly_c7ST_HURTE).
  * It is driven by a five-record state table of {enter, update} PMF pairs on
  * this class, described with the fields in include/daPopoi_c.h; the state names
  * there and in the comments below say what the handlers do, they are not

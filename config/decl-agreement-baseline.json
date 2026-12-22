@@ -38,9 +38,6 @@
   "data_0209d6f4": {
    "src/Message2.cpp": ["return:unsigned char *"]
   },
-  "data_0209e660": {
-   "src/minigames/d_s_mg_d3d_base.cpp": ["return:unsigned char"]
-  },
   "data_0209ee90": {
    "src/engine/view/d_camera.cpp": ["return:int []"],
    "src/unnamed/arm9/0201/func_020197b8.cpp": ["return:unsigned char []"]

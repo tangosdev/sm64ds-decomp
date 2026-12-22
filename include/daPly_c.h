@@ -159,8 +159,8 @@ struct daPly_c : dActor_c {
            tests `i != 9 && i != 8`, so the ROM itself reads one word past this run in
            those two cases. Kept as written; the read lands in mAnmModel2 below and
            its result is discarded. [0..3] are the per-character head_cap models
-           (Yoshi: yoshi_head) from data_ov002_0210a69c, [4..7] the head_nocap ones
-           (Yoshi: yoshi_head_fill) from data_ov002_0210a6ac; Render pins each to body
+           (Yoshi: yoshi_head) from gPlayerHeadCapModelFiles, [4..7] the head_nocap ones
+           (Yoshi: yoshi_head_fill) from gPlayerHeadNocapModelFiles; Render pins each to body
            bone 15 (face_1). */
         dExtSimpleModel_c *mHeadModels[8]; /* 0x154 */
         /* The other dExtAnmModel_c, destroyed FIRST of the two. 0x174..0x1d8, closing
@@ -658,7 +658,7 @@ struct daPly_c : dActor_c {
        SetAnimScript stores its parameter byte here (1-based, 0 for
        none) and zeroes mAnimScriptStep, after ChangeAnimScript has
        closed the old one; UpdateAnimScript plays entry mAnimScriptStep of
-       data_ov002_0210a7a0[mAnimScriptId - 1] (anim id, parameter) and steps
+       gPlayerAnimScripts[mAnimScriptId - 1] (anim id, parameter) and steps
        to the next when the animation finishes, until an id of 0. */
     u8 mAnimScriptId;   /* 0x727 */
     u8 mAnimScriptStep; /* 0x728 */
@@ -717,7 +717,9 @@ struct daPly_c : dActor_c {
        mHeadRotMode. Every access is a halfword. */
     s16 mHeadRot[3]; /* 0x762 */
     /* methods */
-    /* Two of the State objects, as the static members they are. `ST_WAIT`
+    /* The State objects, as the static members they are: the 78 records of
+       the 0x18-stride .bss run from 0x0210ffec, ST_WAIT and ST_OWL first,
+       then the rest in address order. `ST_WAIT`
        mangles to _ZN7daPly_c7ST_WAITE and `ST_OWL` to _ZN7daPly_c6ST_OWLE --
        which is what those two symbols always were, and the reason they read
        as ALL_CAPS constants rather than St_Foo_Bar handlers.
@@ -735,6 +737,82 @@ struct daPly_c : dActor_c {
        extern "C" block there ([dcl.link]/4). */
     static State ST_WAIT;
     static State ST_OWL;
+    static State ST_LEDGE_HANG;
+    static State ST_LEDGE_GRAB;
+    static State ST_CEILING_GRATE;
+    static State ST_YOSHI_POWER;
+    static State ST_SWALLOW;
+    static State ST_IN_YOSHI_MOUTH;
+    static State ST_SMALL_LAUNCH_UP;
+    static State ST_HURT;
+    static State ST_HURT_WATER;
+    static State ST_ELECTROCUTE;
+    static State ST_BURN_FIRE;
+    static State ST_BURN_LAVA;
+    static State ST_DEAD_HIT;
+    static State ST_DEAD_PIT;
+    static State ST_WALK;
+    static State ST_GRABBED;
+    static State ST_TURN_AROUND;
+    static State ST_JUMP;
+    static State ST_FALL;
+    static State ST_THROWN;
+    static State ST_SIDE_FLIP;
+    static State ST_SLIDE_KICK_RECOVER;
+    static State ST_FLY;
+    static State ST_NO_CONTROL;
+    static State ST_DEBUG_FLY;
+    static State ST_WIND_CARRY;
+    static State ST_BALLOON;
+    static State ST_TELEPORT;
+    static State ST_TORNADO_SPIN;
+    static State ST_CANNON;
+    static State ST_SQUISH;
+    static State ST_SHELL;
+    static State ST_STOMACH_SLIDE;
+    static State ST_BUTT_SLIDE;
+    static State ST_DIZZY_STARS;
+    static State ST_HOLD_LIGHT;
+    static State ST_BONK;
+    static State ST_HOLD_HEAVY;
+    static State ST_WALL_SLIDE;
+    static State ST_BOWSER_EARTHQUAKE;
+    static State ST_WALL_JUMP;
+    static State ST_SLOPE_JUMP;
+    static State ST_STUCK_IN_GROUND;
+    static State ST_LAND;
+    static State ST_ON_WALL;
+    static State ST_SPIN;
+    static State ST_TALK;
+    static State ST_CRAZED_CRATE;
+    static State ST_WAIT_QUICKSAND;
+    static State ST_LEVEL_ENTER;
+    static State ST_JUMP_QUICKSAND;
+    static State ST_CROUCH;
+    static State ST_RESPAWN;
+    static State ST_CRAWL;
+    static State ST_BACK_FLIP;
+    static State ST_OPENING_WAKE_UP;
+    static State ST_LONG_JUMP;
+    static State ST_PUNCH_KICK;
+    static State ST_ENDING_FLY;
+    static State ST_GROUND_POUND;
+    static State ST_DIVE;
+    static State ST_THROW;
+    static State ST_GRAB_BOWSER_TAIL;
+    static State ST_SWING_PLAYER;
+    static State ST_SWEEP_KICK;
+    static State ST_SLIDE_KICK;
+    static State ST_CAMERA_ZOOM;
+    static State ST_NULL;
+    static State ST_SWIM;
+    static State ST_WATER_JUMP;
+    static State ST_METAL_WATER_GROUND;
+    static State ST_METAL_WATER_WATER;
+    static State ST_CLIMB;
+    static State ST_HEADSTAND;
+    static State ST_POLE_JUMP;
+    static State ST_HEADSTAND_JUMP;
 
     /* --- vtable. _ZTV7daPly_c (0x0210a83c, ov002) is dActor_c's 31 slots with
            eight overridden and NO new virtuals; see notes/actor-vtables.md.
