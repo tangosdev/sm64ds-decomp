@@ -263,7 +263,7 @@ struct C {
     /* 0x0c */ int fc;      /* bit 0: on sStrmList, bit 1: timer started */
     /* 0x10 */ int bufSize; /* split into blockCount blocks */
     /* 0x14 */ int blockCount;
-    /* 0x18 */ FP callback; /* called by func_0204fce8 once per block */
+    /* 0x18 */ FP callback; /* called by StrmCallback once per block */
     /* 0x1c */ int unk1c;   /* passed through to callback */
     /* 0x20 */ int f20;     /* current block, wraps at blockCount */
     /* 0x24 */ int volume;  /* NNS_SndStrmSetVolume: plus each channel's sStrmChannel entry */
@@ -307,7 +307,7 @@ struct Obj_205212c : C {
     /* 0x0f0 */ u32 uf0;
     /* NNSi_SndArcStrmMain reads the next two only while uf0 bit 0 is set: a nonzero
        stopPending stops the stream at once (func_02052208), and a nonzero
-       startReady lets a pending start (bit 2) go through func_0204ffcc, after
+       startReady lets a pending start (bit 2) go through NNS_SndStrmStart, after
        which NNSi_SndArcStrmMain swaps bit 2 for bit 1. Nothing in this file writes either (medium
        confidence). */
     /* 0x0f4 */ int stopPending;

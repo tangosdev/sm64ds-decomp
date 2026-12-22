@@ -6,13 +6,14 @@
 /* A pair of 16-bit screen coordinates, the 4-byte sibling of Vector2. The name
    is coined (Vector2's pattern); the ROM records none.
 
-   WHERE IT SHOWS. src/Vec3_ApproachHorz.cpp is the one translation unit that
-   builds Short2 objects: it owns the two statics data_020a0dbc = (0, 0) (the
-   trampoline scenes' touch origin) and data_020a0db8 = (1, 1), the
-   initializer that registers ~Short2() for each with __register_global_object,
-   and the destructor itself, 0x0203b98c, emitted ahead of everything else the
-   TU defines because the statics are its first use. SetDiff (0x0203b958) is
-   its one member.
+   WHERE IT SHOWS. src/Vec3_ApproachHorz.cpp owns the out-of-line half: the two
+   statics data_020a0dbc = (0, 0) (the trampoline scenes' touch origin) and
+   data_020a0db8 = (1, 1), the initializer that registers ~Short2() for each
+   with __register_global_object, and the destructor itself, 0x0203b98c,
+   emitted ahead of everything else the TU defines because the statics are its
+   first use. SetDiff (0x0203b958) is its one member. Elsewhere it is a local:
+   screen positions and offsets in dScEntry_c, dMgPsOpt_c, dScMgBase_c, the
+   trampoline scenes and TrmpLine.
 
    THE DESTRUCTOR IS THE SHARED EMPTY ONE. Retail has a single 4-byte `bx lr`
    at 0x0203b98c and every other registration of a destructor-bearing pair of
