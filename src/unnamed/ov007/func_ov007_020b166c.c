@@ -1,7 +1,7 @@
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 
-extern void func_ov007_020c1d8c(int i);
+extern void InputLock_Set(int i);
 extern void FigureScene_SetScreenBlend(int n);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void func_ov007_020b16f0(void);
@@ -14,7 +14,7 @@ void func_ov007_020b166c(void) {
     int fromState6 = (w->states[0]->previousState == 6);
     if (w->states[1]->stateTicks != 0)
         return;
-    func_ov007_020c1d8c(0);
+    InputLock_Set(0);
     FigureScene_SetScreenBlend(0x1000);
     if (fromState6)
         RequestScreenFade(1, 2, func_ov007_020b16f0);

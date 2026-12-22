@@ -18,7 +18,7 @@ typedef struct Ov007BootArgs {
     int status;
     /* 0x08: the sound-mode option, 0..2; func_ov007_020cc168 maps
      * GetSoundMode 0/1/2 to 1/2/0, Settings_StepSoundMode steps it and
-     * func_ov007_020b7eec shows its message */
+     * Ov007BootArgs::DrawHeader shows its message */
     u8 soundModeItem;
     /* 0x09: the backlight setting (gBacklightEnabled); picks which of menu
      * items 0xc and 0xd is live */
@@ -38,7 +38,7 @@ typedef struct Ov007BootArgs {
      * message file Message.cpp reads */
     void *messages;
 #ifdef __cplusplus
-    void func_ov007_020b7eec();
+    void DrawHeader();
 #endif
 } Ov007BootArgs;
 
@@ -62,7 +62,7 @@ typedef struct Ov007Settings {
      * (0x15), as func_ov007_020b066c stores them */
     u8 filesFailed;
     u8 minigamesFailed;
-    /* 0x39: func_ov007_020b7d94's kind, the window menu state 9 opens before
+    /* 0x39: MessageWindow_Open's kind, the window menu state 9 opens before
      * the choice goes through (func_ov007_020b0834); 0 = none */
     u8 dialogKind;
     u8 language; /* 0x3a: func_ov007_020b6a84 seeds it from the owner-info language */

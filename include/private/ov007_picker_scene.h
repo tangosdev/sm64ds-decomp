@@ -10,7 +10,7 @@
  * sPickerScene. */
 typedef struct Ov007PickerScene {
     Ov007Picker *picker; /* 0x00: Picker_Create; freed by Picker_Destroy */
-    /* 0x04: func_ov007_020c9388; [0] runs the scene, [1] the display, [2]
+    /* 0x04: MenuState_Create; [0] runs the scene, [1] the display, [2]
      * and [3] the picker's animations */
     Ov007MenuState *states[4];
     /* 0x14: Picker_GetPointTotal's point total over the stroke and every
@@ -37,7 +37,7 @@ typedef struct Ov007PickerScene {
      * it >> 12 as the new point's progress threshold */
     int strokeTime;
     /* 0x38, medium confidence: the frames a replay of the drawing takes;
-     * func_ov007_020bbe60 sets it when it loads a portrait drawing,
+     * PickerScene_LoadPortrait sets it when it loads a portrait drawing,
      * PickerScene_Create clears it */
     int replayFrames;
     s32 tweenOut[2];       /* 0x3c: bound as tweens[i]->out */

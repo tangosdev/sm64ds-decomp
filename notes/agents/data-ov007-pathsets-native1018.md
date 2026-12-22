@@ -2,7 +2,7 @@
 
 Issue [#4112](https://github.com/tangosdev/sm64ds-decomp/issues/4112), task `data-ov007-pathsets-native1018`. Tested base `43ad1f4dd7e296a9d783078cc77b637c01d135da`; source branch `data/ov007-pathsets-native1018`. Producer: `codex-ov007-pathsets-native1018`. Predecessor: `ov002-030-language1017`; all four inherited findings and their original text are retained in the experiment.
 
-Five complete native objects supply 120 bytes: `020cdb34..020cdb4c` contains six stroke counts and `020d7e68..020d7ec8` contains four six-pointer tables. All five symbols retain native local linkage. The existing `func_ov007_020bbe60.c` is admitted as an intact compiler object with these two complete data ranges and its existing 312-byte text range. No neighboring source is absorbed, and this is not a historical-TU or class-identity claim.
+Five complete native objects supply 120 bytes: `020cdb34..020cdb4c` contains six stroke counts and `020d7e68..020d7ec8` contains four six-pointer tables. All five symbols retain native local linkage. The existing `PickerScene_LoadPortrait.c` is admitted as an intact compiler object with these two complete data ranges and its existing 312-byte text range. No neighboring source is absorbed, and this is not a historical-TU or class-identity claim.
 
 ## Names and formats
 

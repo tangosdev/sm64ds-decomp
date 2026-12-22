@@ -1070,14 +1070,14 @@
       "address": "0x020ccb7c",
       "size": "0x48",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: nine Ov007NodeSprites rows read by func_ov007_020ade58, each animIndices word a real relocation to the arrays above."
+      "evidence": "Complete native object: nine Ov007NodeSprites rows read by ItemNode_Create, each animIndices word a real relocation to the arrays above."
     },
     {
       "symbol": "data_ov007_020ccbc4",
       "address": "0x020ccbc4",
       "size": "0x5a",
       "binding": "STB_GLOBAL",
-      "evidence": "Complete native object: nine Ov007ItemLayout rows func_ov007_020ade58 passes Item_Create."
+      "evidence": "Complete native object: nine Ov007ItemLayout rows ItemNode_Create passes Item_Create."
     },
     {
       "symbol": "data_ov007_020ccc20",

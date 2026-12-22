@@ -23,5 +23,5 @@ extern "C" void Settings_StepSoundMode(int step) {
         gMenuWork->callback(3);
         break;
     }
-    gMenuWork->settings->bootArgs->func_ov007_020b7eec();
+    gMenuWork->settings->bootArgs->DrawHeader();
 }

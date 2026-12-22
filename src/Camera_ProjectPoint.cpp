@@ -1,0 +1,47 @@
+//cpp
+/* recovered: project a world point into DS screen pixels through an ov007 camera.
+ *
+ * The point at `pos` is transformed by the camera's viewMatrix into a local
+ * camera-space triple. The camera's 16-bit fovy, reduced by >> 4, indexes the
+ * arm9 SINE_TABLE (FX_SinCosTable_) in PAIRS: the even half multiplies the absolute depth
+ * out.z to give the denominator, and FX_Div divides the odd half by it. Everything
+ * is 1.12 fixed point, so each product is rounded with + 0x800 and shifted down by 12.
+ * The resulting factor scales the x and y components, and the last two lines land them
+ * on the screen: x times 0x60 about the 0x80 centre column, y negated about the 0x60
+ * centre row.
+ *
+ * Both callers (ParticleSprites_Update, ParticleSprites_ProjectParticle) pass the manager's
+ * cameras[0].
+ *
+ * ONE SPELLING IS LOAD-BEARING and it is a declaration RANK, not a type (notes 6cc/6k):
+ * `z` and its absolute-value fix-up are read FIRST, ahead of the angle, the table base
+ * and the two table reads. With `z` read in its natural place next to the table reads
+ * the function is still exactly 0xdc bytes with every instruction shape, immediate and
+ * branch right, and seven words differ as a pure four-register rotation (the pool base
+ * ip vs r0, `j` r2 vs ip, the second byte offset lr vs ip, the 0x800 constant r0 vs r1).
+ * Hoisting the `z` pair to the top of the block is the whole match; widening any local
+ * to `long` on top of it is byte-inert, and no launder, transposition or pragma reaches
+ * it (492-cell pragma sweep and ~6,000 permuter iterations, both flat at 7).
+ */
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "Ov007Camera.h"
+#include "nitro/fx/fx_cp.h"
+#include "math/MtxStack.h"
+
+void Camera_ProjectPoint(Ov007Camera *cam, void *pos, int *outX, int *outY) {
+    Vector3 out;
+    MTX_MultVec43((Vector3 *)pos, &cam->viewMatrix, &out);
+    int z = out.z;
+    if (z < 0)
+        z = -z;
+    int ang = cam->fovy >> 4;
+    int sinv = FX_SinIdx(ang);
+    int cosv = FX_CosIdx(ang);
+    int r = FX_MUL(sinv, z);
+    int f = FX_Div(cosv, r);
+    int a = FX_MUL(f, out.y);
+    int b = FX_MUL(f, out.x);
+    outX[0] = ((b * 96) >> 0xc) + 128;
+    outY[0] = ((-a * 96) >> 0xc) + 96;
+}

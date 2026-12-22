@@ -3,7 +3,7 @@
 #include "Ov007MenuMem.h"
 #include "Ov007Texture.h"
 
-extern "C" void func_ov007_020c937c(void *state);
+extern "C" void MenuState_Destroy(void *state);
 extern "C" void Camera_Destroy(struct Ov007Camera *cam);
 extern "C" void Light_Destroy(void *p);
 extern "C" void Touch_Destroy(void *p);
@@ -12,25 +12,25 @@ extern "C" void Tween_Destroy(void *p);
 extern "C" void func_ov007_020b3edc(int a);
 extern "C" void PaletteBuf_Destroy(void *p);
 extern "C" void ItemView_Destroy(struct Ov007ItemView *view);
-extern "C" void func_ov007_020b6cd0(void);
-extern "C" void func_ov007_020b283c(void);
+extern "C" void Work_DestroyDisplay(void);
+extern "C" void FigureScene_Destroy(void);
 extern "C" void PickerScene_Destroy(void);
-extern "C" void func_ov007_020bf304(void);
+extern "C" void MeshScene_Destroy(void);
 
 /* Teardown of the gMenuWork manager. */
 extern "C" void Work_Destroy(void) {
     int i;
 
     if (gMenuWork->states[0] != 0) {
-        func_ov007_020c937c(gMenuWork->states[0]);
+        MenuState_Destroy(gMenuWork->states[0]);
         gMenuWork->states[0] = 0;
     }
     if (gMenuWork->states[1] != 0) {
-        func_ov007_020c937c(gMenuWork->states[1]);
+        MenuState_Destroy(gMenuWork->states[1]);
         gMenuWork->states[1] = 0;
     }
     if (gMenuWork->states[2] != 0) {
-        func_ov007_020c937c(gMenuWork->states[2]);
+        MenuState_Destroy(gMenuWork->states[2]);
         gMenuWork->states[2] = 0;
     }
     if (gMenuWork->cameras[0] != 0) {
@@ -80,7 +80,7 @@ extern "C" void Work_Destroy(void) {
     func_ov007_020b3edc(0x16);
 
     if (gMenuWork->paletteState != 0) {
-        func_ov007_020c937c(gMenuWork->paletteState);
+        MenuState_Destroy(gMenuWork->paletteState);
         gMenuWork->paletteState = 0;
     }
 
@@ -98,10 +98,10 @@ extern "C" void Work_Destroy(void) {
         }
     }
 
-    func_ov007_020b6cd0();
-    func_ov007_020b283c();
+    Work_DestroyDisplay();
+    FigureScene_Destroy();
     PickerScene_Destroy();
-    func_ov007_020bf304();
+    MeshScene_Destroy();
 
     if (gMenuWork == 0) {
         return;

@@ -22,9 +22,9 @@
  * renders it while it is visible.
  *
  * Edges: the bss word 0x02104bd8 is referenced by these functions and
- * nothing else in the overlay. The previous function, func_ov007_020bf630,
- * and the next one, func_ov007_020bfd70, reference no ov007 data; the next
- * one is called only from func_ov007_020be0dc / 020be7a0 (the module whose
+ * nothing else in the overlay. The previous function, Ov007Mesh::PickPoint,
+ * and the next one, Camera_ProjectPoint, reference no ov007 data; the next
+ * one is called only from ParticleSprites_Update / 020be7a0 (the module whose
  * bss block is 0x02104bc0), so the right edge is medium.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in

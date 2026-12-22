@@ -1,9 +1,9 @@
 #include "Ov007Display.h"
 
-extern void func_ov007_020c03b0(Ov007BgList *list);
+extern void BgList_Upload(Ov007BgList *list);
 
-/* Applies the main and sub BG layer lists (func_ov007_020c03b0). */
+/* Applies the main and sub BG layer lists (BgList_Upload). */
 void Display_UploadBg(Ov007Display *d) {
-    func_ov007_020c03b0(d->bgListMain);
-    func_ov007_020c03b0(d->bgListSub);
+    BgList_Upload(d->bgListMain);
+    BgList_Upload(d->bgListSub);
 }

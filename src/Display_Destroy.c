@@ -2,13 +2,13 @@
 #include "Ov007MenuMem.h"
 
 /* The per-record frees; the long-branch veneers (OamList_Destroy,
- * BgList_Destroy, Transition_Destroy, func_ov007_020c3544,
+ * BgList_Destroy, Transition_Destroy, CharRecord_Destroy,
  * Palette_Destroy, BgLayer_Destroy) all tail-call the menu's free
  * hook, func_ov007_020c3d1c. */
 extern void OamList_Destroy(void *p);
 extern void BgList_Destroy(void *p);
 extern void Transition_Destroy(void *p);
-extern void func_ov007_020c3544(void *p);
+extern void CharRecord_Destroy(void *p);
 extern void Palette_Destroy(void *p);
 extern void SpriteBank_Destroy(void *p);
 extern void OamNode_Destroy(Ov007OamNode *node);
@@ -40,7 +40,7 @@ void Display_Destroy(Ov007Display *d) {
         arr = (void **)d->characters;
         for (i = 0; i < d->characterCount; i++)
             if (arr[i])
-                func_ov007_020c3544(arr[i]);
+                CharRecord_Destroy(arr[i]);
         func_ov007_020c3d1c(arr);
     }
 

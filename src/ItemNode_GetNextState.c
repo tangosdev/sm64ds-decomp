@@ -4,7 +4,7 @@
 #include "Ov007OamNode.h"
 #include "Ov007Item.h"
 
-extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
+extern void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
 /* Picks the next state for one item node from the menu state and the item's
  * own state. */
@@ -30,7 +30,7 @@ int ItemNode_GetNextState(Ov007ItemNode *self) {
     case 1:
         if (entering) {
             if (id == 1)
-                Sprite_SetAnimation(self->node, 0, 0, 0, 0);
+                OamNode_SetAnimation(self->node, 0, 0, 0, 0);
         }
         break;
     case 3:
@@ -82,14 +82,14 @@ int ItemNode_GetNextState(Ov007ItemNode *self) {
                     if (id != 2) {
                         ret = 0;
                         if (id == 1)
-                            Sprite_SetAnimation(self->node, 4, 0, 0, 0);
+                            OamNode_SetAnimation(self->node, 4, 0, 0, 0);
                     } else
                         ret = 1;
                 } else
                     ret = 7;
             } else if (kind == 5) {
                 ret = 0;
-                Sprite_SetAnimation(self->node, 0, 1, 0, 0);
+                OamNode_SetAnimation(self->node, 0, 1, 0, 0);
             } else
                 ret = 1;
         }

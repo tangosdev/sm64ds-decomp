@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 
 extern int FindNearestPoint(int *xs, int *ys, int n, int x, int y, int maxDist, int *dist);
-extern void func_ov007_020c8010(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
+extern void Link_Bind(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 
 /* Ties each group's ends to the other groups: the head link joins its first
  * point to the nearest point of any other group, the tail link its last
@@ -48,14 +48,14 @@ void Picker_LinkGroupEnds(Ov007Picker *c) {
         if (best1 != -1) {
             c->headLinkGroups[i] = bj1;
             c->headLinkPoints[i] = best1;
-            func_ov007_020c8010(c->headLinks[i], c->pointLists[i]->items[0],
-                                c->pointLists[bj1]->items[best1]);
+            Link_Bind(c->headLinks[i], c->pointLists[i]->items[0],
+                      c->pointLists[bj1]->items[best1]);
         }
         if (best2 != -1) {
             c->tailLinkGroups[i] = bj2;
             c->tailLinkPoints[i] = best2;
-            func_ov007_020c8010(c->tailLinks[i], c->pointLists[i]->items[self->pointCount - 1],
-                                c->pointLists[bj2]->items[best2]);
+            Link_Bind(c->tailLinks[i], c->pointLists[i]->items[self->pointCount - 1],
+                      c->pointLists[bj2]->items[best2]);
         }
     }
 }

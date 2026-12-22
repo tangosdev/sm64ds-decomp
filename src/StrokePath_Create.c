@@ -2,7 +2,7 @@
 #include "Ov007MenuMem.h"
 
 extern void StrokePath_Init(Ov007StrokePath *path);
-extern void func_ov007_020c28ac(void* c);
+extern void StrokePath_Clear(void *c);
 
 /* Allocates a stroke path of representation a with room for b points:
  * planar paths get their X/Y coordinate and segment-angle arrays, the
@@ -28,6 +28,6 @@ Ov007StrokePath *StrokePath_Create(int a, int b, int cc) {
     if (path->flags & OV007_PATH_HAS_PROGRESS) {
         path->progressThresholds = func_ov007_020c3df4(0, b << 2);
     }
-    func_ov007_020c28ac(path);
+    StrokePath_Clear(path);
     return path;
 }

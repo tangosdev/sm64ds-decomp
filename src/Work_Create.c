@@ -4,12 +4,12 @@
 
 /* "global data": the heap name func_ov007_020c3df4 is handed (and does not
  * forward) */
-extern char data_ov007_02102dc4[];
+char data_ov007_02102dc4[12] = "global data";
 
 extern void func_ov007_020b6a84(void);
-extern void func_ov007_020b697c(void);
-extern void func_ov007_020b69c4(void);
-extern void func_ov007_020b693c(void);
+extern void Work_CreateTextures(void);
+extern void Work_CreatePalettes(void);
+extern void Work_CreateItemViews(void);
 extern void func_ov007_020b6d40(void);
 
 /* Allocates the work block and builds its parts: the settings, textures,
@@ -17,9 +17,9 @@ extern void func_ov007_020b6d40(void);
 void Work_Create(void) {
     gMenuWork = func_ov007_020c3df4(data_ov007_02102dc4, sizeof(Ov007Work));
     func_ov007_020b6a84();
-    func_ov007_020b697c();
-    func_ov007_020b69c4();
-    func_ov007_020b693c();
+    Work_CreateTextures();
+    Work_CreatePalettes();
+    Work_CreateItemViews();
     func_ov007_020b6d40();
     gMenuWork->pad_184 = 0;
 }

@@ -14,7 +14,7 @@ struct Ov007Camera;
 /* The 0x20-byte picker parameters, data_ov007_020d7b60
  * (PickerScene_Create passes it to Picker_Create). */
 typedef struct Ov007PickerParams {
-    int pointMass; /* 0x00: Q12, each group's points (func_ov007_020c798c) */
+    int pointMass; /* 0x00: Q12, each group's points (PointList_Create) */
     int damping;   /* 0x04: func_ov007_020c81a0's damping for every point */
     int minLen;    /* 0x08: pixels between appended points (Picker_AddPoint) */
     int maxLen;    /* 0x0c */
@@ -49,7 +49,7 @@ typedef struct Ov007Picker {
     int totalPoints;
     /* 0x18: three (stiffness, damping) pairs that Picker_StepSprings hands
      * to the spring steps: [0..1] func_ov007_020c7560 per point list, [2..3]
-     * func_ov007_020c7b2c per groupLinks entry, [4..5] the same for
+     * Link_ApplyOffsetSpringXY per groupLinks entry, [4..5] the same for
      * headLinks/tailLinks. One six-int row of data_ov007_020d7b80
      * (PickerScene_UpdatePicker) */
     int *springConstants;
@@ -65,7 +65,7 @@ typedef struct Ov007Picker {
     int word30;                  /* 0x30: Picker_Create clears it; no reader found */
     Ov007Link ***groupLinks;     /* 0x34: per group, one link per point from posPoint */
     Ov007StrokePath **groups;    /* 0x38: committed strokes (Picker_CommitStrokeAt) */
-    Ov007PointList **pointLists; /* 0x3c: per group (func_ov007_020c798c) */
+    Ov007PointList **pointLists; /* 0x3c: per group (PointList_Create) */
     /* 0x40: per group, the link Picker_BuildGroup appends after the
      * per-point ones; Picker_MeasureStrokeLinks measures it from the group's first
      * point to groupPointCopies[headLinkGroups[i]][headLinkPoints[i]] */
@@ -78,20 +78,20 @@ typedef struct Ov007Picker {
     int hitGroup;            /* 0x58: picked group, -1 = none */
     int hitIndex;            /* 0x5c: picked point in that group, -1 = none */
     VecFx32 hitOffset;       /* 0x60 */
-    Ov007Follower *posPoint; /* 0x6c: func_ov007_020c844c's follower over pos */
+    Ov007Follower *posPoint; /* 0x6c: Follower_Create's follower over pos */
     VecFx32 pos;             /* 0x70 */
-    /* 0x7c: Picker_SaveRestPose snapshots pos here; func_ov007_020c5dec
+    /* 0x7c: Picker_SaveRestPose snapshots pos here; Picker_ResetPoints
      * copies it back, Picker_MeasureGroupLinks measures rest link lengths from it */
     VecFx32 restPos;
     /* 0x88: Picker_StepSprings adds it to pos for one simulation step and
      * then restores pos; PickerScene_UpdateMoveAnim sweeps it per menu state */
     VecFx32 posOffset;
-    /* 0x94: func_ov007_020c844c's follower over anchorPos; `link`'s from end */
+    /* 0x94: Follower_Create's follower over anchorPos; `link`'s from end */
     Ov007Follower *anchorPoint;
     /* 0x98: Picker_MeasureAllGroupLinks copies pos into it; mode 2 of
      * Picker_PickPoint moves it to the hit point */
     VecFx32 anchorPos;
-    Ov007Link *link;            /* 0xa4: func_ov007_020c80a4; from anchorPoint to posPoint */
+    Ov007Link *link;            /* 0xa4: Link_Create; from anchorPoint to posPoint */
     struct Ov007Camera *camera; /* 0xa8: Picker_AddPoint unprojects through it */
     /* 0xac/0xb0: the draw limit. Picker_DrawStrokesToLimit draws whole groups
      * before limitGroup, then that group's first limitIndex points;

@@ -5,7 +5,7 @@ extern void SetStrokeStyle(int r0, int r1);
 extern void DrawStrokeRibbon(int count, VecFx32 *pts, int half, int t);
 
 /* Draws every committed stroke and then the stroke being drawn, each in
- * full, through DrawStrokeRibbon. Both callers (func_ov007_020b91b4) pass
+ * full, through DrawStrokeRibbon. Both callers (PickerScene_UpdateDisplay) pass
  * a fifth argument, 1, on the stack; this body never reads it. */
 void Picker_DrawStrokes(Ov007Picker *self, int half, int r2, int r3, int unused) {
     int i;

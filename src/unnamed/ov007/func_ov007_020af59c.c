@@ -3,14 +3,14 @@
 #include "Ov007Settings.h"
 #include "nitro/os/system.h"
 
-extern void func_ov007_020c1d78(int i);
+extern void InputLock_Clear(int i);
 extern void func_ov007_020b0244(void);
-extern void func_ov007_020b7d94(int kind);
+extern void MessageWindow_Open(int kind);
 extern void TwoWayChoice_Open(int kind);
-extern int func_ov007_020b79e4(void);
+extern int MessageWindow_IsActive(void);
 extern int TwoWayChoice_GetAnswer(void);
-extern void func_ov007_020c1d8c(int i);
-extern int func_ov007_020b79c8(void);
+extern void InputLock_Set(int i);
+extern int MessageWindow_IsShown(void);
 extern void Settings_CountStars(void);
 
 /* states[1]'s erase states (func_ov007_020af390): 9 waits for a slot to
@@ -28,7 +28,7 @@ void func_ov007_020af59c(void) {
     switch (state) {
     case 9:
         if (ticks == 0) {
-            func_ov007_020c1d78(0);
+            InputLock_Clear(0);
             func_ov007_020b0244();
             gMenuWork->states[2]->requestedState = 0xd;
         }
@@ -38,7 +38,7 @@ void func_ov007_020af59c(void) {
             if (idx == -1)
                 return;
             if (fileUsed[idx] == 0) {
-                func_ov007_020b7d94(3);
+                MessageWindow_Open(3);
                 gMenuWork->selectedSlot = -1;
                 menu->stateWork = 1;
             } else {
@@ -48,13 +48,13 @@ void func_ov007_020af59c(void) {
             return;
         }
         case 1:
-            if (func_ov007_020b79e4() == 0)
+            if (MessageWindow_IsActive() == 0)
                 menu->stateWork = 0;
             return;
         case 2:
             if (TwoWayChoice_GetAnswer() == 2) {
                 menu->requestedState = 0xa;
-                func_ov007_020c1d8c(0);
+                InputLock_Set(0);
                 return;
             }
             if (TwoWayChoice_GetAnswer() != 3)
@@ -67,13 +67,13 @@ void func_ov007_020af59c(void) {
 
     case 10:
         if (ticks == 0) {
-            func_ov007_020b7d94(0xa);
-            func_ov007_020c1d8c(0);
+            MessageWindow_Open(0xa);
+            InputLock_Set(0);
         }
         switch (menu->stateWork) {
         case 0: {
             int r;
-            if (func_ov007_020b79c8() == 0)
+            if (MessageWindow_IsShown() == 0)
                 return;
             /* ids 8..10: the owner erases save file 0..2 (DSMT_MenuCallback) */
             r = gMenuWork->callback(gMenuWork->selectedSlot + 8);
@@ -94,13 +94,13 @@ void func_ov007_020af59c(void) {
         }
         case 1:
         case 2:
-            if (func_ov007_020b79e4() != 0)
+            if (MessageWindow_IsActive() != 0)
                 return;
-            func_ov007_020b7d94(0xb);
+            MessageWindow_Open(0xb);
             menu->stateWork = 3;
             return;
         case 3:
-            if (func_ov007_020b79e4() == 0) {
+            if (MessageWindow_IsActive() == 0) {
                 menu->requestedState = 0;
                 menu->requestedState = 9;
             }

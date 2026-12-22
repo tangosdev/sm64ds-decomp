@@ -2,7 +2,7 @@
 #include "Ov007Work.h"
 #include "Ov007Item.h"
 
-extern void func_ov007_020c1d8c(int i);
+extern void InputLock_Set(int i);
 
 void ItemView_Choose(Ov007ItemView *view);
 
@@ -16,7 +16,7 @@ void ItemView_Choose(Ov007ItemView *view) {
     } else if (id == 9) {
         gMenuWork->itemViews[11]->item->state->requestedState = 2;
     }
-    func_ov007_020c1d8c(0);
+    InputLock_Set(0);
     view->item->state->requestedState = 2;
     gMenuWork->chosenItemId = view->item->id;
 }

@@ -66,8 +66,8 @@ extern void MenuGfx_Init3D(void);
 extern "C" void Display_Upload(void);
 extern void MenuEffect_Destroy(void);
 extern void MenuEffect_Create(void);
-extern void func_ov007_020b8690(void);
-extern void func_ov007_020b8714(int a0, int a1, int a2);
+extern void MessageWindow_Destroy(void);
+extern void MessageWindow_Create(int a0, int a1, int a2);
 extern void Display_DrawOam(Ov007Display *d);
 extern void Work_Draw3D(void);
 extern void MenuGfx_StartCapture(void);
@@ -78,8 +78,8 @@ extern void MenuGfx_ResetVram(void);
 extern int *MenuSound_UpdateLoops(void);
 extern void MenuSound_Destroy(void);
 extern void MenuSound_Create(void);
-extern void func_ov007_020be47c(void);
-extern void func_ov007_020be50c(void);
+extern void ParticleSprites_Destroy(void);
+extern void ParticleSprites_Create(void);
 extern void ScreenFade_Update(void);
 extern void ScreenFade_Destroy(void);
 extern void ScreenFade_Create(void);
@@ -112,11 +112,11 @@ int Ov007MenuHooks::func_ov007_020b7138(Ov007BootArgs *bootArgs) {
     gMenuWork->callback = this->callback;
     Cursor_Create();
     MenuSound_Create();
-    func_ov007_020b8714((int)gMenuWork->cameras[1], (int)gMenuWork->textures[10],
-                        gMenuWork->settings->language);
+    MessageWindow_Create((int)gMenuWork->cameras[1], (int)gMenuWork->textures[10],
+                         gMenuWork->settings->language);
     MenuEffect_Create();
     ScreenFade_Create();
-    func_ov007_020be50c();
+    ParticleSprites_Create();
     Work_Reset();
     flags = bootArgs->bootFlags;
     gMenuWork->nextFigureIndex = flags & 1;
@@ -173,9 +173,9 @@ int func_ov007_020b6f4c(void) {
     Cursor_Destroy();
     MenuEffect_Destroy();
     MenuSound_Destroy();
-    func_ov007_020b8690();
+    MessageWindow_Destroy();
     ScreenFade_Destroy();
-    func_ov007_020be47c();
+    ParticleSprites_Destroy();
     MenuFile_ReleaseAll();
     return flags;
 }

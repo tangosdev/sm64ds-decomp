@@ -24,12 +24,12 @@
  * the font palette.
  *
  * The message window is two Ov007Sprites, a tiled frame and a translucent
- * fill, built by func_ov007_020b8714 and freed by func_ov007_020b8690.
- * func_ov007_020b7d94 opens it for a message kind (placing and sizing the
+ * fill, built by MessageWindow_Create and freed by MessageWindow_Destroy.
+ * MessageWindow_Open opens it for a message kind (placing and sizing the
  * frame, MessageWindow_LayoutFrame laying out the frame's tile map),
  * MessageWindow_Update runs it each frame (grow, hold, show, shrink) and
  * draws the message once the window is nearly open, MessageWindow_Close
- * starts closing it and func_ov007_020b7a00 draws it. func_ov007_020b7eec
+ * starts closing it and MessageWindow_Draw draws it. Ov007BootArgs::DrawHeader
  * draws the file-select header and MenuText_DrawRecordBoard the record board;
  * MenuText_ScrollRecordBoard scrolls the record board through planes 0 and 1.
  *
@@ -50,8 +50,7 @@
  *
  * The MenuText_ and MessageWindow_ names are
  * coined from the bodies (MessageWindow after the in-tree
- * Ov007MessageWindow); the ones still called from files in open PRs keep
- * their ROM names.
+ * Ov007MessageWindow).
  */
 #include "types.h"
 #include "nitro/gx/gx_load.h"
@@ -70,7 +69,7 @@ enum Ov007MessageWindowState {
 
 /* The window record at data_ov007_02102ddc. */
 typedef struct Ov007MessageWindow {
-    s32 kind;      /* 0x00: the message kind func_ov007_020b7d94 opened */
+    s32 kind;      /* 0x00: the message kind MessageWindow_Open opened */
     s32 state;     /* 0x04: Ov007MessageWindowState */
     s32 timer;     /* 0x08: frames in the holding / shown state */
     s32 scale;     /* 0x0c: Q12 open amount, 0..0x1000 */
@@ -120,16 +119,16 @@ extern const u32 data_ov007_020d7ac4[];  /* colour masks per text colour */
 extern const u8 data_ov007_020d7b04[80]; /* first text line per kind and language */
 
 extern "C" int func_ov007_020bdeb0(int sound);
-extern void func_ov007_020c0308(unsigned short *dst, int b, int c);
-extern "C" void func_ov007_020c1d78(int i);
-extern "C" void func_ov007_020c1d8c(int i);
-extern int func_ov007_020c3598(int value, int count, char *digits, int base);
-extern int func_ov007_020c94a0(int unused, unsigned int messageIndex);
-extern void func_ov007_020c94e4(void);
+extern void BgScreen_FillTileIndices(unsigned short *dst, int b, int c);
+extern "C" void InputLock_Clear(int i);
+extern "C" void InputLock_Set(int i);
+extern int SplitDigits(int value, int count, char *digits, int base);
+extern int MessageBank_GetText(int unused, unsigned int messageIndex);
+extern void MessageBank_Unbind(void);
 /* local extern: the definition (unit020c94a0.cpp) takes two parameters;
  * this call passes the bank's name as a third, which retail never reads. */
 struct MessageBank;
-extern void func_ov007_020c951c(int unused, struct MessageBank *bank, const char *name);
+extern void MessageBank_Bind(int unused, struct MessageBank *bank, const char *name);
 
 extern "C" void MessageWindow_Close(void);
 void MenuText_ClearMainPlane(void);
@@ -315,7 +314,7 @@ void MenuText_DrawNumber(int plane, int value) {
     int count;
     char *p;
     saved = data_ov007_02103464;
-    count = func_ov007_020c3598(value, 3, buf, 10);
+    count = SplitDigits(value, 3, buf, 10);
     p = buf + 2;
     for (i = 2; i >= 0; i--) {
         if (*p >= 0)
@@ -332,7 +331,7 @@ void MenuText_DrawSlotHeading(int plane, int slot) {
 
     if (slot >= 0) {
         msg = MenuText_MessageIDToIndex(0x1f63);
-        msg = func_ov007_020c94a0(0, msg);
+        msg = MessageBank_GetText(0, msg);
         MenuText_DrawString(plane, (u8 *)msg, 1);
 
         data_ov007_02103464 = data_ov007_02103464 + 4;
@@ -385,10 +384,10 @@ void MessageWindow_LayoutFrame(void) {
     data_ov007_0210346c->width = (data_ov007_02103460->width - 2);
     data_ov007_0210346c->height = (data_ov007_02103460->height - 2);
 
-    func_ov007_020c43bc(data_ov007_0210346c, data_ov007_02103470);
-    func_ov007_020c4388(data_ov007_0210346c, data_ov007_02103470);
-    func_ov007_020c43bc(data_ov007_02103460, data_ov007_02103470);
-    func_ov007_020c4388(data_ov007_02103460, data_ov007_02103470);
+    Sprite_UpdateWorldSize(data_ov007_0210346c, data_ov007_02103470);
+    Sprite_UpdateWorldPos(data_ov007_0210346c, data_ov007_02103470);
+    Sprite_UpdateWorldSize(data_ov007_02103460, data_ov007_02103470);
+    Sprite_UpdateWorldPos(data_ov007_02103460, data_ov007_02103470);
 }
 
 /* Starts the window for message kind `kind` in state `state` and clears
@@ -400,28 +399,28 @@ void MessageWindow_Start(int kind, int state) {
     data_ov007_02102ddc.scale = 0;
     data_ov007_02102ddc.textDrawn = 0;
     MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
-    func_ov007_020c1d8c(0);
+    InputLock_Set(0);
 }
 
 /* Marks the window closed. */
 void MessageWindow_SetClosed(void) {
     data_ov007_02102ddc.kind = 0;
     data_ov007_02102ddc.state = OV007_WINDOW_CLOSED;
-    func_ov007_020c1d78(0);
+    InputLock_Clear(0);
 }
 
 /* Builds the window's sprites once (the fill: plain translucent quad; the
  * frame: tiled from data_ov007_02103484 with texture `texture`) and resets
  * the window to closed. */
-void func_ov007_020b8714(int camera, int texture, int language) {
+void MessageWindow_Create(int camera, int texture, int language) {
     if (data_ov007_0210346c == 0 && data_ov007_02103460 == 0) {
-        data_ov007_0210346c = func_ov007_020c44e4(1);
+        data_ov007_0210346c = Sprite_Create(1);
         data_ov007_0210346c->depth = 0xffffec04;
         data_ov007_0210346c->alpha = 0x18000;
         data_ov007_0210346c->drawFlags |= 1;
         data_ov007_0210346c->polygonId = 0x1d;
         data_ov007_0210346c->polygonAttr = 0x800;
-        data_ov007_02103460 = func_ov007_020c44e4(1);
+        data_ov007_02103460 = Sprite_Create(1);
         data_ov007_02103460->depth = 0xffffec04;
         data_ov007_02103460->polygonId = 0x1e;
         data_ov007_02103460->texColor0 = 1;
@@ -439,7 +438,7 @@ void func_ov007_020b8714(int camera, int texture, int language) {
 }
 
 /* Unbinds the glyph sheet and the bank and frees the window's sprites. */
-void func_ov007_020b8690(void) {
+void MessageWindow_Destroy(void) {
     // The guard folds away, but it keeps sheet and baseTile alive through
     // propagation, so both addresses load before the zero (ROM: zero in r0,
     // baseTile in r1, sheet in r2). notes/mwccarm-codegen.md 6dh.
@@ -449,13 +448,13 @@ void func_ov007_020b8690(void) {
         *sheet = 0;
         *baseTile = 0;
     }
-    func_ov007_020c94e4();
+    MessageBank_Unbind();
     if (data_ov007_0210346c != 0) {
-        func_ov007_020c44c4(data_ov007_0210346c);
+        Sprite_Destroy(data_ov007_0210346c);
         data_ov007_0210346c = 0;
     }
     if (data_ov007_02103460 != 0) {
-        func_ov007_020c44c4(data_ov007_02103460);
+        Sprite_Destroy(data_ov007_02103460);
         data_ov007_02103460 = 0;
     }
 }
@@ -465,7 +464,7 @@ void func_ov007_020b8690(void) {
  * screen and its two copies, and opens no window. */
 void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *plane1, int plane2,
                    void *bank) {
-    func_ov007_020c951c(0, (struct MessageBank *)bank, data_ov007_02102ef8);
+    MessageBank_Bind(0, (struct MessageBank *)bank, data_ov007_02102ef8);
 
     data_ov007_02103458 = baseTile;
     data_ov007_0210345c = (u32 *)sheet;
@@ -485,7 +484,7 @@ void MenuText_Init(void *unused, void *sheet, int baseTile, void *plane0, void *
         MI_CpuClearFast(data_ov007_02103478[2], data_ov007_020d7a5c[2]);
     }
 
-    func_ov007_020c0308(data_ov007_02103998, 0x18, 0xf);
+    BgScreen_FillTileIndices(data_ov007_02103998, 0x18, 0xf);
     MI_CpuCopyFast(data_ov007_02103998, data_ov007_02104598, 0x600);
     MI_CpuCopyFast(data_ov007_02103998, data_ov007_02103f98, 0x600);
 
@@ -551,21 +550,21 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
             break;
         case 1:
             data_ov007_02103464 = 0x30;
-            MenuText_DrawString(2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x1f57)),
+            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f57)),
                                 1);
             if (alt != 0) {
                 data_ov007_02103464 = 0xc0;
                 MenuText_DrawString(
-                    2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x1f62)), 1);
+                    2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f62)), 1);
             } else {
                 data_ov007_02103464 = 0xc0;
                 MenuText_DrawString(
-                    2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x1f58)), 1);
+                    2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x1f58)), 1);
             }
             break;
         case 0x11:
             data_ov007_02103464 = 0xc;
-            MenuText_DrawString(2, (u8 *)func_ov007_020c94a0(0, MenuText_MessageIDToIndex(0x13b0)),
+            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, MenuText_MessageIDToIndex(0x13b0)),
                                 1);
             data_ov007_02103464 = 0x9c;
             MenuText_DrawGlyph(2, 0xf0);
@@ -581,7 +580,7 @@ extern "C" void MenuText_DrawRecordBoard(int slot, char *records, int alt) {
             bc = m[0x3e];
             b10 = m[0x6b];
             data_ov007_02103464 = 6;
-            MenuText_DrawString(2, (u8 *)func_ov007_020c94a0(0, row), 1);
+            MenuText_DrawString(2, (u8 *)MessageBank_GetText(0, row), 1);
             data_ov007_02103464 = 0x9c;
             MenuText_DrawGlyph(2, 0xf0);
             MenuText_DrawGlyph(2, 0xef);
@@ -630,16 +629,16 @@ extern "C" void MenuText_ScrollRecordBoard(int n) {
 /* Draws the file-select header into plane 0 from the boot arguments: the
  * message for soundModeItem, then messages 0x1f51 and 0x1f52 in colours 0xb
  * and 0xc, swapped when backlightOn is clear. */
-void Ov007BootArgs::func_ov007_020b7eec() {
+void Ov007BootArgs::DrawHeader() {
     int r;
-    func_ov007_020c0308(data_ov007_02103998, 0x18, 0xf);
-    func_ov007_020c0308(data_ov007_02104598, 0x18, 0xf);
+    BgScreen_FillTileIndices(data_ov007_02103998, 0x18, 0xf);
+    BgScreen_FillTileIndices(data_ov007_02104598, 0x18, 0xf);
     MI_CpuClearFast(data_ov007_02103478[0], data_ov007_020d7a5c[0]);
     data_ov007_02102dd8 = 0xb;
     data_ov007_02103464 = 0xac;
     data_ov007_02103468 = 4;
     r = MenuText_MessageIDToIndex(data_ov007_020d7a50[this->soundModeItem]);
-    r = func_ov007_020c94a0(0, r);
+    r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
     data_ov007_02103464 = 0x8c;
     data_ov007_02103468 = 0xa;
@@ -649,7 +648,7 @@ void Ov007BootArgs::func_ov007_020b7eec() {
         data_ov007_02102dd8 = 0xc;
     }
     r = MenuText_MessageIDToIndex(0x1f51);
-    r = func_ov007_020c94a0(0, r);
+    r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
     data_ov007_02103464 = 0xcc;
     data_ov007_02103468 = 0xa;
@@ -660,14 +659,14 @@ void Ov007BootArgs::func_ov007_020b7eec() {
         data_ov007_02102dd8 = 0xb;
     }
     r = MenuText_MessageIDToIndex(0x1f52);
-    r = func_ov007_020c94a0(0, r);
+    r = MessageBank_GetText(0, r);
     MenuText_DrawString(0, (u8 *)r, 0);
 }
 
 /* Opens the window for message kind `kind` (0 opens nothing): places and
  * sizes the frame for the kind, picks the first text line for the kind and
  * language, and lays the frame out. */
-extern "C" void func_ov007_020b7d94(int kind) {
+extern "C" void MessageWindow_Open(int kind) {
     switch (kind) {
     case 0:
         return;
@@ -726,7 +725,7 @@ void MessageWindow_Update(void) {
                 data_ov007_02103464 = 0x80;
                 data_ov007_02103468 = data_ov007_02102ddc.textLine;
                 MenuText_DrawString(0,
-                                    (u8 *)func_ov007_020c94a0(
+                                    (u8 *)MessageBank_GetText(
                                         0, MenuText_MessageIDToIndex(
                                                data_ov007_020d7a68[data_ov007_02102ddc.kind])),
                                     0);
@@ -760,7 +759,7 @@ void MessageWindow_Update(void) {
     case OV007_WINDOW_SHOWN:
         if (data_ov007_02102ddc.timer == 0 &&
             (data_ov007_02102ddc.kind == 9 || data_ov007_02102ddc.kind == 0xC)) {
-            func_ov007_020c1d78(0);
+            InputLock_Clear(0);
         }
         {
             short shownFrames = data_ov007_020d7a84[data_ov007_02102ddc.kind];
@@ -774,7 +773,7 @@ void MessageWindow_Update(void) {
         break;
     case OV007_WINDOW_CLOSING:
         if (data_ov007_02102ddc.kind == 9 || data_ov007_02102ddc.kind == 0xC) {
-            func_ov007_020c1d8c(0);
+            InputLock_Set(0);
         }
         if (data_ov007_02102ddc.textDrawn != 0 && data_ov007_02102ddc.scale <= 0xAF0) {
             data_ov007_02102ddc.textDrawn = 0;
@@ -810,21 +809,21 @@ void MessageWindow_Close(void) {
     data_ov007_02102ddc.scale = 0x1000;
 }
 
-int func_ov007_020b7a34(void) {
+int MessageWindow_GetKind(void) {
     return data_ov007_02102ddc.kind;
 }
 
 /* Draws the window: the fill, then the frame. */
-void func_ov007_020b7a00(void) {
-    func_ov007_020c421c(data_ov007_0210346c);
-    func_ov007_020c421c(data_ov007_02103460);
+void MessageWindow_Draw(void) {
+    Sprite_Draw(data_ov007_0210346c);
+    Sprite_Draw(data_ov007_02103460);
 }
 
-extern "C" int func_ov007_020b79e4(void) {
+extern "C" int MessageWindow_IsActive(void) {
     return data_ov007_02102ddc.state != OV007_WINDOW_CLOSED;
 }
 
-extern "C" int func_ov007_020b79c8(void) {
+extern "C" int MessageWindow_IsShown(void) {
     return data_ov007_02102ddc.state == OV007_WINDOW_SHOWN;
 }
 

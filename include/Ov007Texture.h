@@ -4,10 +4,10 @@
 #include "types.h"
 
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
- * vtable; plain C helpers). The 0x2c-byte texture record func_ov007_020c15ec
- * fills and func_ov007_020c1448 / Texture_BindPalette bind for drawing
+ * vtable; plain C helpers). The 0x2c-byte texture record Ov007Texture::Init
+ * fills and Ov007Texture::BindTexels / Texture_BindPalette bind for drawing
  * (unit020c1404);
- * func_ov007_020c4684 and func_ov007_020ca5f0 read its size. */
+ * Sprite_DrawQuad and Mesh_Draw read its size. */
 typedef struct Ov007Texture {
     /* 0x00: bit 0 = has texels (Texture_LoadTexels loads them),
      * bit 1 = has a palette (Texture_LoadPalette loads it) */
@@ -23,10 +23,10 @@ typedef struct Ov007Texture {
     u32 plttAddr;        /* 0x24: VRAM slot the palette was loaded at */
     u16 plttColorCount;  /* 0x28 */
 #ifdef __cplusplus
-    void func_ov007_020c15ec();
+    void Init();
     void Destroy();
-    void func_ov007_020c14b8();
-    void func_ov007_020c1448(u32 texGen, u32 repeat, u32 flip, u32 color0);
+    void Load();
+    void BindTexels(u32 texGen, u32 repeat, u32 flip, u32 color0);
 #endif
 } Ov007Texture;
 

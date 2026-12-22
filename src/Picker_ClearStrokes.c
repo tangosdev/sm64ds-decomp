@@ -1,6 +1,6 @@
 #include "Ov007Picker.h"
 
-extern void func_ov007_020c28ac(void* a);
+extern void StrokePath_Clear(void *a);
 
 /* Resets the picker: when flag is set frees every group slot
  * (Picker_FreeGroup), then clears the path and both counts. */
@@ -11,7 +11,7 @@ void Picker_ClearStrokes(Ov007Picker *picker, int flag) {
             Picker_FreeGroup(picker, i);
         }
     }
-    func_ov007_020c28ac(picker->path);
+    StrokePath_Clear(picker->path);
     picker->groupCount = 0;
     picker->totalPoints = 0;
 }

@@ -1,0 +1,32 @@
+#include "types.h"
+#include "Ov007MenuState.h"
+#include "Ov007Work.h"
+#include "Ov007PaletteBuf.h"
+
+extern void *MenuState_Create(int initialState);
+extern Ov007PaletteBuf *PaletteBuf_Create(const void *source);
+
+/* Resets the figure slots and the per-figure stroke stages, then builds the
+ * palette state and the three palette buffers: buffer 0 reloads from buffer
+ * 2's colours and buffer 1 from buffer 0's. */
+void Work_CreatePalettes(void) {
+    int i;
+
+    gMenuWork->model = 0;
+    gMenuWork->figure = 0;
+    gMenuWork->altFigure = 0;
+    gMenuWork->figureIndex = gMenuWork->nextFigureIndex = 0;
+
+    for (i = 0; i < 2; i++) {
+        gMenuWork->strokeStage[i] = 0;
+    }
+
+    gMenuWork->paletteState = (Ov007MenuState *)MenuState_Create(0);
+
+    for (i = 0; i < 3; i++) {
+        gMenuWork->paletteBufs[i] = PaletteBuf_Create(0);
+    }
+
+    gMenuWork->paletteBufs[0]->source = gMenuWork->paletteBufs[2]->colors;
+    gMenuWork->paletteBufs[1]->source = gMenuWork->paletteBufs[0]->colors;
+}

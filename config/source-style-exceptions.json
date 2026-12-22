@@ -702,7 +702,7 @@
       "rule": "raw-offset",
       "match": "(char*)o+0x1c",
       "count": 1,
-      "reason": "func_ov007_020c0aa8 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "reason": "BgLayer_Create moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
       "evidence": "present on origin/main in src/unnamed/ov007/func_ov007_020c0aa8.c; folded into src/BgLayer_Init.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
     },
     {
@@ -710,7 +710,7 @@
       "rule": "raw-offset",
       "match": "(char*)o+0x1e",
       "count": 1,
-      "reason": "func_ov007_020c0aa8 moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
+      "reason": "BgLayer_Create moved here verbatim from its own shard; the offset is carried unchanged because no struct for that object exists yet. Follow-up: replace with the field once the struct is reconstructed.",
       "evidence": "present on origin/main in src/unnamed/ov007/func_ov007_020c0aa8.c; folded into src/BgLayer_Init.c with the rest of its contiguous run. rombuild 106/106 exact and prepush_linkcheck VERIFIED for every folded function."
     },
     {

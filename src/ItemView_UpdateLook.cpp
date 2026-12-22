@@ -10,7 +10,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
+extern "C" unsigned short BlendColor(int t, int a, int b);
 extern "C" void func_ov007_020b5f64(Ov007ItemView *view);
 extern "C" int Tween_Update(struct Ov007Tween *tw);
 
@@ -130,7 +130,7 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
             } else if (level <= 0) {
                 view->sprite->color = 0x4210;
             } else {
-                view->sprite->color = func_ov007_020c3be0(level, 0x4210, 0x7fff);
+                view->sprite->color = BlendColor(level, 0x4210, 0x7fff);
             }
         }
     }

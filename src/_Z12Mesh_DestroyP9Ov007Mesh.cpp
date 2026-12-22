@@ -1,0 +1,31 @@
+//cpp
+#include "Ov007Mesh.h"
+#include "Ov007MenuMem.h"
+
+/* Link_Destroy is a long-branch veneer to func_ov007_020c3d1c, the
+ * free hook. */
+extern "C" void Link_Destroy(void *p);
+extern "C" void Grid_Destroy(Ov007Grid *grid);
+
+/* Frees the mesh Mesh_Create builds: its buffers, every cell link,
+ * the link table, the grid (Grid_Destroy) and the mesh itself. */
+void Mesh_Destroy(Ov007Mesh *mesh) {
+    func_ov007_020c3d1c(mesh->verts);
+    func_ov007_020c3d1c(mesh->faceNormals);
+    func_ov007_020c3d1c(mesh->vertexNormals);
+    func_ov007_020c3d1c(mesh->texOffsetS);
+    func_ov007_020c3d1c(mesh->texOffsetT);
+
+    int i = 0;
+    Ov007Grid *grid = mesh->grid;
+    if ((grid->rows - 1) * (grid->columns - 1) > 0) {
+        do {
+            Link_Destroy(mesh->cellLinks[i]);
+            i++;
+            grid = mesh->grid;
+        } while (i < (grid->rows - 1) * (grid->columns - 1));
+    }
+    func_ov007_020c3d1c(mesh->cellLinks);
+    Grid_Destroy(mesh->grid);
+    func_ov007_020c3d1c(mesh);
+}

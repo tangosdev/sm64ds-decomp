@@ -96,7 +96,7 @@ src/LayerSlot_Destroy.c:
     .text start:0x020adbc8 end:0x020adc08
 
 
-src/unnamed/ov007/func_ov007_020adc08.c:
+src/LayerSlot_Create.c:
     complete
     .text start:0x020adc08 end:0x020add3c
 
@@ -111,7 +111,7 @@ src/ItemNode_Destroy.c:
     .text start:0x020ade14 end:0x020ade58
 
 
-src/unnamed/ov007/func_ov007_020ade58.c:
+src/ItemNode_Create.c:
     complete
     .text start:0x020ade58 end:0x020ae070
 
@@ -319,6 +319,7 @@ src/unnamed/ov007/func_ov007_020b0a20.cpp:
 src/unnamed/ov007/func_ov007_020b0da0.c:
     complete
     .text start:0x020b0da0 end:0x020b10dc
+    .bss start:0x02103340 end:0x02103348
 
 
 src/unnamed/ov007/func_ov007_020b10dc.c:
@@ -406,17 +407,17 @@ src/unnamed/ov007/func_ov007_020b1fa4.cpp:
     .text start:0x020b1fa4 end:0x020b20e8
 
 
-src/unnamed/ov007/func_ov007_020b20e8.cpp:
+src/Work_ResetCamera1.cpp:
     complete
     .text start:0x020b20e8 end:0x020b2160
 
 
-src/unnamed/ov007/func_ov007_020b2160.cpp:
+src/Work_LoadCamera.cpp:
     complete
     .text start:0x020b2160 end:0x020b22e0
 
 
-src/unnamed/ov007/func_ov007_020b22e0.c:
+src/Texture_BindBmdData.c:
     complete
     .text start:0x020b22e0 end:0x020b2308
 
@@ -426,7 +427,7 @@ src/Texture_CreateFromBmd.cpp:
     .text start:0x020b2308 end:0x020b2370
 
 
-src/unnamed/ov007/func_ov007_020b2370.cpp:
+src/FigureScene_Draw.cpp:
     complete
     .text start:0x020b2370 end:0x020b2454
 
@@ -436,7 +437,7 @@ src/unnamed/ov007/func_ov007_020b2454.c:
     .text start:0x020b2454 end:0x020b257c
 
 
-src/unnamed/ov007/func_ov007_020b257c.c:
+src/FigureScene_HoldAnims.c:
     complete
     .text start:0x020b257c end:0x020b2614
 
@@ -446,7 +447,7 @@ src/FigureScene_StartAnim.cpp:
     .text start:0x020b2614 end:0x020b2728
 
 
-src/unnamed/ov007/func_ov007_020b2728.c:
+src/FigureScene_DrawScreenSprites.c:
     complete
     .text start:0x020b2728 end:0x020b2764
 
@@ -479,6 +480,7 @@ src/ui/menus/unit020b2764.cpp:
     .rodata.gap25 start:0x020cfdec end:0x020cfe94
     .rodata.menu start:0x020d0194 end:0x020d7584
     .bss start:0x02103348 end:0x02103360
+    .data.gap0 start:0x020d7e00 end:0x020d7e28
 
 
 src/ui/menus/unit020b2cdc.cpp:
@@ -555,19 +557,20 @@ src/Work_Destroy.cpp:
 src/Work_Create.c:
     complete
     .text start:0x020b68e8 end:0x020b693c
+    .data start:0x02102dc4 end:0x02102dd0
 
 
-src/unnamed/ov007/func_ov007_020b693c.c:
+src/Work_CreateItemViews.c:
     complete
     .text start:0x020b693c end:0x020b697c
 
 
-src/unnamed/ov007/func_ov007_020b697c.c:
+src/Work_CreateTextures.c:
     complete
     .text start:0x020b697c end:0x020b69c4
 
 
-src/unnamed/ov007/func_ov007_020b69c4.c:
+src/Work_CreatePalettes.c:
     complete
     .text start:0x020b69c4 end:0x020b6a84
 
@@ -582,7 +585,7 @@ src/MenuGfx_Init3D.cpp:
     .text start:0x020b6c54 end:0x020b6cd0
 
 
-src/unnamed/ov007/func_ov007_020b6cd0.c:
+src/Work_DestroyDisplay.c:
     complete
     .text start:0x020b6cd0 end:0x020b6d40
 
@@ -590,6 +593,9 @@ src/unnamed/ov007/func_ov007_020b6cd0.c:
 src/unnamed/ov007/func_ov007_020b6d40.c:
     complete
     .text start:0x020b6d40 end:0x020b6eb4
+    .data.gap0 start:0x020d7e28 end:0x020d7e68
+    .rodata.menu start:0x020d7a24 end:0x020d7a34
+    .data.gap1 start:0x020d7ec8 end:0x020d7ee8
 
 
 src/ui/menus/unit020b6eb4.cpp:
@@ -603,17 +609,17 @@ src/Display_Upload.c:
     .text start:0x020b72a0 end:0x020b72d8
 
 
-src/unnamed/ov007/func_ov007_020b72d8.c:
+src/Display_AllocBgLayers.c:
     complete
     .text start:0x020b72d8 end:0x020b72fc
 
 
-src/unnamed/ov007/func_ov007_020b72fc.c:
+src/Display_AllocSpriteBanks.c:
     complete
     .text start:0x020b72fc end:0x020b7320
 
 
-src/unnamed/ov007/func_ov007_020b7320.c:
+src/Display_AllocCharsAndPalettes.c:
     complete
     .text start:0x020b7320 end:0x020b7364
 
@@ -660,7 +666,7 @@ src/ui/menus/unit020b8f50.cpp:
     .bss start:0x02104b9c end:0x02104ba0
 
 
-src/unnamed/ov007/func_ov007_020bbe60.c:
+src/PickerScene_LoadPortrait.c:
     complete
     .text start:0x020bbe60 end:0x020bbf98
     .rodata.data_ov007_020ccca4 start:0x020ccca4 end:0x020cccd4
@@ -701,7 +707,7 @@ src/unnamed/ov007/func_ov007_020bbe60.c:
     .data.strokeTbl start:0x020d7e68 end:0x020d7ec8
     .data.portraits start:0x020d7f0c end:0x020d87b8
 
-src/unnamed/ov007/func_ov007_020bbf98.c:
+src/Model_SetLightMask.c:
     complete
     .text start:0x020bbf98 end:0x020bbff0
 
@@ -731,7 +737,7 @@ src/Model_FadeToBoneAnim.c:
     .text start:0x020bc374 end:0x020bc3dc
 
 
-src/unnamed/ov007/func_ov007_020bc3dc.c:
+src/Model_StartBoneAnim.c:
     complete
     .text start:0x020bc3dc end:0x020bc434
 
@@ -801,14 +807,15 @@ src/Display_LoadScreenSet.cpp:
     .text start:0x020bcba8 end:0x020bcdb8
 
 
-src/unnamed/ov007/func_ov007_020bcdb8.cpp:
+src/Display_LoadObjSheet.cpp:
     complete
     .text start:0x020bcdb8 end:0x020bce70
 
 
-src/unnamed/ov007/func_ov007_020bce70.cpp:
+src/Work_FadePalette.cpp:
     complete
     .text start:0x020bce70 end:0x020bcf90
+    .data start:0x02102f28 end:0x02103134
 
 
 src/Work_Draw3D.cpp:
@@ -819,9 +826,10 @@ src/Work_Draw3D.cpp:
 src/unnamed/ov007/func_ov007_020bd1c0.cpp:
     complete
     .text start:0x020bd1c0 end:0x020bd4a0
+    .rodata.menu start:0x020d7c28 end:0x020d7c58
 
 
-src/unnamed/ov007/func_ov007_020bd4a0.cpp:
+src/PrepareTextureVram.cpp:
     complete
     .text start:0x020bd4a0 end:0x020bd4e8
 
@@ -841,7 +849,7 @@ src/ui/menus/unit020bd9e4.cpp:
 src/ui/menus/unit020be0dc.cpp:
     complete
     .text start:0x020be0dc end:0x020bed60
-    .rodata.menu start:0x020d7c58 end:0x020d7c6c
+    .rodata.menu start:0x020d7c58 end:0x020d7c98
     .data start:0x02103230 end:0x02103240
     .bss start:0x02104bc0 end:0x02104bc4
 
@@ -850,6 +858,7 @@ src/ui/menus/unit020bed60.cpp:
     complete
     .text start:0x020bed60 end:0x020bf690
     .bss start:0x02104bd4 end:0x02104bd8
+    .rodata.menu start:0x020d7c98 end:0x020d7d6c
 
 
 src/ui/menus/unit020bf690.cpp:
@@ -858,12 +867,12 @@ src/ui/menus/unit020bf690.cpp:
     .bss start:0x02104bd8 end:0x02104bdc
 
 
-src/unnamed/ov007/func_ov007_020bfd70.cpp:
+src/Camera_ProjectPoint.cpp:
     complete
     .text start:0x020bfd70 end:0x020bfe4c
 
 
-src/unnamed/ov007/func_ov007_020bfe4c.cpp:
+src/Camera_Unproject.cpp:
     complete
     .text start:0x020bfe4c end:0x020bff38
 
@@ -903,17 +912,17 @@ src/BgScreen_SetPalette.cpp:
     .text start:0x020c0288 end:0x020c02d8
 
 
-src/unnamed/ov007/func_ov007_020c02d8.cpp:
+src/BgScreen_Fill.cpp:
     complete
     .text start:0x020c02d8 end:0x020c0308
 
 
-src/unnamed/ov007/func_ov007_020c0308.cpp:
+src/BgScreen_FillTileIndices.cpp:
     complete
     .text start:0x020c0308 end:0x020c0354
 
 
-src/unnamed/ov007/func_ov007_020c0354.cpp:
+src/OamBuffer_Clear.cpp:
     complete
     .text start:0x020c0354 end:0x020c0384
 
@@ -923,9 +932,10 @@ src/BgList_Append.c:
     .text start:0x020c0384 end:0x020c03b0
 
 
-src/unnamed/ov007/func_ov007_020c03b0.c:
+src/BgList_Upload.c:
     complete
     .text start:0x020c03b0 end:0x020c05e4
+    .rodata.menu start:0x020d7d6c end:0x020d7d7c
 
 
 src/BgList_Clear.c:
@@ -943,12 +953,12 @@ src/BgList_Create.c:
     .text start:0x020c0604 end:0x020c0638
 
 
-src/unnamed/ov007/func_ov007_020c0638.c:
+src/BgLayer_ScrollTo.c:
     complete
     .text start:0x020c0638 end:0x020c076c
 
 
-src/unnamed/ov007/func_ov007_020c076c.cpp:
+src/BgLayer_Upload.cpp:
     complete
     .text start:0x020c076c end:0x020c0a44
 
@@ -977,21 +987,22 @@ src/OamNode_UpdateAnimation.c:
     .text start:0x020c0d70 end:0x020c0eb0
 
 
-src/unnamed/ov007/func_ov007_020c0eb0.cpp:
+src/CellEntry_BuildOam.cpp:
     complete
     .text start:0x020c0eb0 end:0x020c1048
+    .rodata.menu start:0x020d7d7c end:0x020d7dac
 
 
 src/OamList_Init.c:
     complete
     .text start:0x020c1048 end:0x020c108c
 
-src/Sprite_SetAnimation.c:
+src/OamNode_SetAnimation.c:
     complete
     .text start:0x020c108c end:0x020c10b0
 
 
-src/unnamed/ov007/func_ov007_020c10b0.c:
+src/OamNode_AddChild.c:
     complete
     .text start:0x020c10b0 end:0x020c10ec
 
@@ -1006,7 +1017,7 @@ src/OamNode_Destroy.cpp:
     .text start:0x020c1180 end:0x020c11ac
 
 
-src/unnamed/ov007/func_ov007_020c11ac.c:
+src/OamNode_Create.c:
     complete
     .text start:0x020c11ac end:0x020c121c
 
@@ -1016,7 +1027,7 @@ src/SpriteBank_Destroy.c:
     .text start:0x020c121c end:0x020c12ac
 
 
-src/unnamed/ov007/func_ov007_020c12ac.c:
+src/SpriteBank_Create.c:
     complete
     .text start:0x020c12ac end:0x020c1384
 
@@ -1026,7 +1037,7 @@ src/CellAnim_FreeTables.cpp:
     .text start:0x020c1384 end:0x020c13a4
 
 
-src/unnamed/ov007/func_ov007_020c13a4.c:
+src/CellAnim_AllocTables.c:
     complete
     .text start:0x020c13a4 end:0x020c13f4
 
@@ -1082,7 +1093,7 @@ src/Light_Load.c:
     .text start:0x020c232c end:0x020c2390
 
 
-src/unnamed/ov007/func_ov007_020c2390.c:
+src/Light_UpdateDirection.c:
     complete
     .text start:0x020c2390 end:0x020c2410
 
@@ -1092,9 +1103,10 @@ src/Light_Destroy.c:
     .text start:0x020c2410 end:0x020c241c
 
 
-src/unnamed/ov007/func_ov007_020c241c.c:
+src/Light_Create.c:
     complete
     .text start:0x020c241c end:0x020c249c
+    .rodata.menu start:0x020d7dac end:0x020d7db8
 
 
 src/StrokePath_GetLength.c:
@@ -1127,7 +1139,7 @@ src/StrokePath_Simplify.cpp:
     .text start:0x020c281c end:0x020c28ac
 
 
-src/unnamed/ov007/func_ov007_020c28ac.c:
+src/StrokePath_Clear.c:
     complete
     .text start:0x020c28ac end:0x020c29b4
 
@@ -1181,7 +1193,7 @@ src/FindMinMaxIndices.cpp:
     .text start:0x020c3054 end:0x020c30ac
 
 
-src/unnamed/ov007/func_ov007_020c30ac.cpp:
+src/FindNearestVec.cpp:
     complete
     .text start:0x020c30ac end:0x020c31e0
 
@@ -1191,7 +1203,7 @@ src/FindNearestPoint.cpp:
     .text start:0x020c31e0 end:0x020c32e8
 
 
-src/unnamed/ov007/func_ov007_020c32e8.cpp:
+src/_Z12Palette_LoadP12Ov007Paletteiji.cpp:
     complete
     .text start:0x020c32e8 end:0x020c338c
 
@@ -1201,27 +1213,27 @@ src/Palette_Destroy.c:
     .text start:0x020c338c end:0x020c3398
 
 
-src/unnamed/ov007/func_ov007_020c3398.c:
+src/Palette_Create.c:
     complete
     .text start:0x020c3398 end:0x020c33d0
 
 
-src/unnamed/ov007/func_ov007_020c33d0.cpp:
+src/_Z15CharRecord_LoadP15Ov007CharRecordij.cpp:
     complete
     .text start:0x020c33d0 end:0x020c3544
 
 
-src/unnamed/ov007/func_ov007_020c3544.c:
+src/CharRecord_Destroy.c:
     complete
     .text start:0x020c3544 end:0x020c3550
 
 
-src/unnamed/ov007/func_ov007_020c3550.c:
+src/CharRecord_Create.c:
     complete
     .text start:0x020c3550 end:0x020c3598
 
 
-src/unnamed/ov007/func_ov007_020c3598.cpp:
+src/_Z11SplitDigitsiiPci.cpp:
     complete
     .text start:0x020c3598 end:0x020c368c
 
@@ -1251,7 +1263,7 @@ src/unnamed/ov007/func_ov007_020c3bc8.cpp:
     .text start:0x020c3bc8 end:0x020c3be0
 
 
-src/unnamed/ov007/func_ov007_020c3be0.cpp:
+src/BlendColor.cpp:
     complete
     .text start:0x020c3be0 end:0x020c3ce4
 
@@ -1263,81 +1275,82 @@ src/ui/menus/unit020c3ce4.cpp:
     .bss start:0x02104c14 end:0x02104c18
 
 
-src/unnamed/ov007/func_ov007_020c3e7c.cpp:
+src/_Z19SpriteGroup_DestroyP16Ov007SpriteGroup.cpp:
     complete
     .text start:0x020c3e7c end:0x020c3ee8
 
 
-src/unnamed/ov007/func_ov007_020c3ee8.c:
+src/SpriteGroup_AddToList.c:
     complete
     .text start:0x020c3ee8 end:0x020c3f00
 
 
-src/unnamed/ov007/func_ov007_020c3f00.c:
+src/SpriteGroup_Create.c:
     complete
     .text start:0x020c3f00 end:0x020c4090
 
-src/unnamed/ov007/func_ov007_020c4090.c:
+src/SpriteItem_Reset.c:
     complete
     .text start:0x020c4090 end:0x020c40b4
 
 
-src/unnamed/ov007/func_ov007_020c40b4.cpp:
+src/_Z18SpriteItem_DestroyP15Ov007SpriteItem.cpp:
     complete
     .text start:0x020c40b4 end:0x020c40d4
 
 
-src/unnamed/ov007/func_ov007_020c40d4.cpp:
+src/SpriteItem_Create.cpp:
     complete
     .text start:0x020c40d4 end:0x020c4128
 
 
-src/unnamed/ov007/func_ov007_020c4128.c:
+src/Sprite_DrawChild.c:
     complete
     .text start:0x020c4128 end:0x020c41dc
 
 
-src/unnamed/ov007/func_ov007_020c41dc.c:
+src/Sprite_UpdateChildWorldSize.c:
     complete
     .text start:0x020c41dc end:0x020c421c
 
 
-src/unnamed/ov007/func_ov007_020c421c.c:
+src/Sprite_Draw.c:
     complete
     .text start:0x020c421c end:0x020c42f8
 
 
-src/unnamed/ov007/func_ov007_020c42f8.c:
+src/Sprite_ApplyTransform.c:
     complete
     .text start:0x020c42f8 end:0x020c4388
 
 
-src/unnamed/ov007/func_ov007_020c4388.cpp:
+src/Sprite_UpdateWorldPos.cpp:
     complete
     .text start:0x020c4388 end:0x020c43bc
 
 
-src/unnamed/ov007/func_ov007_020c43bc.cpp:
+src/Sprite_UpdateWorldSize.cpp:
     complete
     .text start:0x020c43bc end:0x020c44c4
 
 
-src/unnamed/ov007/func_ov007_020c44c4.cpp:
+src/_Z14Sprite_DestroyP11Ov007Sprite.cpp:
     complete
     .text start:0x020c44c4 end:0x020c44e4
 
 
-src/unnamed/ov007/func_ov007_020c44e4.c:
+src/Sprite_Create.c:
     complete
     .text start:0x020c44e4 end:0x020c4684
 
 
-src/unnamed/ov007/func_ov007_020c4684.cpp:
+src/Sprite_DrawQuad.cpp:
     complete
     .text start:0x020c4684 end:0x020c49bc
+    .data start:0x0210325c end:0x02103260
 
 
-src/unnamed/ov007/func_ov007_020c49bc.cpp:
+src/DrawCellQuads.cpp:
     complete
     .text start:0x020c49bc end:0x020c4dfc
 
@@ -1422,7 +1435,7 @@ src/Picker_GetPointTotal.c:
     .text start:0x020c5db0 end:0x020c5dec
 
 
-src/unnamed/ov007/func_ov007_020c5dec.c:
+src/Picker_ResetPoints.c:
     complete
     .text start:0x020c5dec end:0x020c5ef0
 
@@ -1527,12 +1540,12 @@ src/Grid_StepZ.c:
     .text start:0x020c71c0 end:0x020c7240
 
 
-src/unnamed/ov007/func_ov007_020c7240.c:
+src/Grid_ApplySprings.c:
     complete
     .text start:0x020c7240 end:0x020c72d0
 
 
-src/unnamed/ov007/func_ov007_020c72d0.c:
+src/Grid_BindLinks.c:
     complete
     .text start:0x020c72d0 end:0x020c7348
 
@@ -1547,12 +1560,12 @@ src/Grid_Destroy.c:
     .text start:0x020c7368 end:0x020c73f0
 
 
-src/unnamed/ov007/func_ov007_020c73f0.c:
+src/Grid_Create.c:
     complete
     .text start:0x020c73f0 end:0x020c7504
 
 
-src/unnamed/ov007/func_ov007_020c7504.c:
+src/PointList_Integrate.c:
     complete
     .text start:0x020c7504 end:0x020c7560
 
@@ -1572,32 +1585,32 @@ src/PointList_MeasureLinks.c:
     .text start:0x020c775c end:0x020c7804
 
 
-src/unnamed/ov007/func_ov007_020c7804.c:
+src/PointList_BindLinks.c:
     complete
     .text start:0x020c7804 end:0x020c78b0
 
 
-src/unnamed/ov007/func_ov007_020c78b0.c:
+src/PointList_Init.c:
     complete
     .text start:0x020c78b0 end:0x020c78dc
 
 
-src/unnamed/ov007/func_ov007_020c78dc.c:
+src/PointList_Destroy.c:
     complete
     .text start:0x020c78dc end:0x020c798c
 
 
-src/unnamed/ov007/func_ov007_020c798c.c:
+src/PointList_Create.c:
     complete
     .text start:0x020c798c end:0x020c7a84
 
 
-src/unnamed/ov007/func_ov007_020c7a84.c:
+src/Link_ApplyOffsetSpringZ.c:
     complete
     .text start:0x020c7a84 end:0x020c7b2c
 
 
-src/unnamed/ov007/func_ov007_020c7b2c.c:
+src/Link_ApplyOffsetSpringXY.c:
     complete
     .text start:0x020c7b2c end:0x020c7c60
 
@@ -1612,16 +1625,16 @@ src/Link_ApplyLengthSpring.c:
     .text start:0x020c7d60 end:0x020c8010
 
 
-src/unnamed/ov007/func_ov007_020c8010.cpp:
+src/Link_Bind.cpp:
     complete
     .text start:0x020c8010 end:0x020c806c
 
 
-src/unnamed/ov007/func_ov007_020c806c.c:
+src/Link_Init.c:
     complete
     .text start:0x020c806c end:0x020c80c8
 
-src/unnamed/ov007/func_ov007_020c80c8.c:
+src/Follower_IntegrateZ.c:
     complete
     .text start:0x020c80c8 end:0x020c81a0
 
@@ -1636,17 +1649,17 @@ src/unnamed/ov007/func_ov007_020c831c.c:
     .text start:0x020c831c end:0x020c83fc
 
 
-src/unnamed/ov007/func_ov007_020c83fc.c:
+src/Follower_Init.c:
     complete
     .text start:0x020c83fc end:0x020c8440
 
 
-src/unnamed/ov007/func_ov007_020c8440.c:
+src/Follower_Destroy.c:
     complete
     .text start:0x020c8440 end:0x020c844c
 
 
-src/unnamed/ov007/func_ov007_020c844c.c:
+src/Follower_Create.c:
     complete
     .text start:0x020c844c end:0x020c8498
 
@@ -1720,12 +1733,12 @@ src/_Z14MenuState_InitP14Ov007MenuStatei.cpp:
     .text start:0x020c934c end:0x020c937c
 
 
-src/unnamed/ov007/func_ov007_020c937c.c:
+src/MenuState_Destroy.c:
     complete
     .text start:0x020c937c end:0x020c9388
 
 
-src/unnamed/ov007/func_ov007_020c9388.cpp:
+src/MenuState_Create.cpp:
     complete
     .text start:0x020c9388 end:0x020c93b4
 
@@ -1735,12 +1748,12 @@ src/PaletteBuf_SetToonTable.c:
     .text start:0x020c93b4 end:0x020c93c4
 
 
-src/unnamed/ov007/func_ov007_020c93c4.c:
+src/PaletteBuf_Blend.c:
     complete
     .text start:0x020c93c4 end:0x020c940c
 
 
-src/unnamed/ov007/func_ov007_020c940c.c:
+src/PaletteBuf_Reload.c:
     complete
     .text start:0x020c940c end:0x020c9460
 
@@ -1761,27 +1774,27 @@ src/ui/menus/unit020c94a0.cpp:
     .bss start:0x02104c18 end:0x02104c28
 
 
-src/unnamed/ov007/func_ov007_020c95fc.c:
+src/BgLayer_CreateFromFile.c:
     complete
     .text start:0x020c95fc end:0x020c9688
 
 
-src/unnamed/ov007/func_ov007_020c9688.c:
+src/SpriteBank_CreateFromFile.c:
     complete
     .text start:0x020c9688 end:0x020c9988
 
 
-src/unnamed/ov007/func_ov007_020c9988.c:
+src/Palette_CreateFromFile.c:
     complete
     .text start:0x020c9988 end:0x020c99d8
 
 
-src/unnamed/ov007/func_ov007_020c99d8.c:
+src/CharRecord_CreateFromFile.c:
     complete
     .text start:0x020c99d8 end:0x020c9a2c
 
 
-src/unnamed/ov007/func_ov007_020c9a2c.c:
+src/BinFile_Init.c:
     complete
     .text start:0x020c9a2c end:0x020c9a84
 
@@ -1791,16 +1804,16 @@ src/ui/menus/unit020c9a84.cpp:
     .text start:0x020c9a84 end:0x020ca1d4
 
 
-src/unnamed/ov007/func_ov007_020ca1d4.cpp:
+src/_Z15MeshWave_UpdateP13Ov007MeshWaveP9Ov007Mesh.cpp:
     complete
     .text start:0x020ca1d4 end:0x020ca578
 
-src/unnamed/ov007/func_ov007_020ca578.c:
+src/Mesh_Push.c:
     complete
     .text start:0x020ca578 end:0x020ca5f0
 
 
-src/unnamed/ov007/func_ov007_020ca5f0.cpp:
+src/Mesh_Draw.cpp:
     complete
     .text start:0x020ca5f0 end:0x020ca86c
 
@@ -1810,42 +1823,42 @@ src/_Z17DrawGridTrianglesP7VecFx32P10Vector3_16iii.cpp:
     .text start:0x020ca86c end:0x020caeac
 
 
-src/unnamed/ov007/func_ov007_020caeac.cpp:
+src/_Z22DrawGridTexturedStripsP7VecFx32P10Vector3_16PiS3_iiiiiiiii.cpp:
     complete
     .text start:0x020caeac end:0x020cb3dc
 
 
-src/unnamed/ov007/func_ov007_020cb3dc.c:
+src/Mesh_UpdateNormals.c:
     complete
     .text start:0x020cb3dc end:0x020cb4b0
 
 
-src/unnamed/ov007/func_ov007_020cb4b0.cpp:
+src/ComputeVertexNormal.cpp:
     complete
     .text start:0x020cb4b0 end:0x020cb7c0
 
 
-src/unnamed/ov007/func_ov007_020cb7c0.cpp:
+src/ComputeFaceNormals.cpp:
     complete
     .text start:0x020cb7c0 end:0x020cba78
 
 
-src/unnamed/ov007/func_ov007_020cba78.c:
+src/Mesh_StepSprings.c:
     complete
     .text start:0x020cba78 end:0x020cbb04
 
 
-src/unnamed/ov007/func_ov007_020cbb04.cpp:
+src/_Z12Mesh_DestroyP9Ov007Mesh.cpp:
     complete
     .text start:0x020cbb04 end:0x020cbbb0
 
 
-src/unnamed/ov007/func_ov007_020cbbb0.c:
+src/Mesh_Create.c:
     complete
     .text start:0x020cbbb0 end:0x020cbf8c
 
 
-src/unnamed/ov007/func_ov007_020cbf8c.c:
+src/MeshMaterial_Create.c:
     complete
     .text start:0x020cbf8c end:0x020cc028
 

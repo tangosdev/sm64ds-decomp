@@ -3,7 +3,7 @@
 #include "Ov007Work.h"
 #include "Ov007OamNode.h"
 #include "Ov007Item.h"
-extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
+extern void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
 typedef char
     Ov007Work_selectedSlot_must_be_at_0x58[(int)&((Ov007Work *)0)->selectedSlot == 0x58 ? 1 : -1];
@@ -25,40 +25,40 @@ void func_ov007_020ae070(Ov007ItemNode *icon) {
 
     switch (mode) {
     case 3:
-        Sprite_SetAnimation(icon->node, 0, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 0, 0, 0, 0);
         break;
     case 14:
-        Sprite_SetAnimation(icon->node, 3, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 3, 0, 0, 0);
         break;
     case 4:
-        Sprite_SetAnimation(icon->node, 2, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 2, 0, 0, 0);
         break;
     case 5:
-        Sprite_SetAnimation(icon->node, 1, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 1, 0, 0, 0);
         break;
     case 7:
         if (g->transitionMode == 1)
-            Sprite_SetAnimation(icon->node, 1, 0, 0, 0);
+            OamNode_SetAnimation(icon->node, 1, 0, 0, 0);
         else
-            Sprite_SetAnimation(icon->node, 2, 0, 0, 0);
+            OamNode_SetAnimation(icon->node, 2, 0, 0, 0);
         break;
     case 8:
-        Sprite_SetAnimation(icon->node, 4, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 4, 0, 0, 0);
         break;
     case 9:
-        Sprite_SetAnimation(icon->node, 5, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 5, 0, 0, 0);
         break;
     case 10:
-        Sprite_SetAnimation(icon->node, 6, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 6, 0, 0, 0);
         break;
     case 12:
         if (g->selectedSlot == -1)
-            Sprite_SetAnimation(icon->node, 7, 0, 0, 0);
+            OamNode_SetAnimation(icon->node, 7, 0, 0, 0);
         else
-            Sprite_SetAnimation(icon->node, 8, 0, 0, 0);
+            OamNode_SetAnimation(icon->node, 8, 0, 0, 0);
         break;
     case 13:
-        Sprite_SetAnimation(icon->node, 9, 0, 0, 0);
+        OamNode_SetAnimation(icon->node, 9, 0, 0, 0);
         break;
     }
 }

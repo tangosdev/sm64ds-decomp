@@ -4,7 +4,7 @@
 
 /* Returns the picker scene's states[0] (unit020b8f50). */
 extern Ov007MenuState *PickerScene_GetMainState(void);
-extern void func_ov007_020c1d78(int i);
+extern void InputLock_Clear(int i);
 extern void PickerScene_Update(void);
 
 /* Steps the picker alongside states[1]: in state 0 it starts the picker
@@ -31,7 +31,7 @@ void func_ov007_020af12c(void) {
         if (ticks == 0) {
             picker = PickerScene_GetMainState();
             picker->requestedState = 2;
-            func_ov007_020c1d78(0);
+            InputLock_Clear(0);
         }
         picker = PickerScene_GetMainState();
         if (picker->currentState == 3)

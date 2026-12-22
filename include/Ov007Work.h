@@ -15,7 +15,7 @@
 typedef struct Ov007Work {
     /* func_ov007_020b7040 adds one per drawn frame */
     int frameCount; /* 0x000 */
-    /* func_ov007_020c9388; Work_Destroy frees them with func_ov007_020c937c */
+    /* MenuState_Create; Work_Destroy frees them with MenuState_Destroy */
     struct Ov007MenuState *states[3]; /* 0x004 */
     /* the choice Work_MakeChoice was last given; func_ov007_020b0834
      * replays it once the state-9 window closes */
@@ -42,16 +42,16 @@ typedef struct Ov007Work {
      * minigame data, 0x16 erases the files not in use, 0x17 saves the
      * minigame data; it returns 1 when a save read or copy failed */
     int (*callback)(int id); /* 0x02c */
-    /* both built by Camera_Create; func_ov007_020b2160 loads [0] into
+    /* both built by Camera_Create; Work_LoadCamera loads [0] into
      * the hardware projection and computes [1] into its own matrices */
     struct Ov007Camera *cameras[2]; /* 0x030 */
-    /* func_ov007_020c241c(0/1); Light_Load writes them to
+    /* Light_Create(0/1); Light_Load writes them to
      * LIGHT_VECTOR / LIGHT_COLOR */
     struct Ov007Light *lights[2]; /* 0x038 */
-    /* func_ov007_020bce70 requests palette n on it and blends over its stateTicks */
+    /* Work_FadePalette requests palette n on it and blends over its stateTicks */
     struct Ov007MenuState *paletteState; /* 0x040 */
-    /* func_ov007_020b69c4 allocates them with PaletteBuf_Create and chains
-     * them; func_ov007_020bce70 blends palettes through them;
+    /* Work_CreatePalettes allocates them with PaletteBuf_Create and chains
+     * them; Work_FadePalette blends palettes through them;
      * Work_Destroy releases them with PaletteBuf_Destroy */
     struct Ov007PaletteBuf *paletteBufs[3]; /* 0x044 */
     /* Touch_Create's 0x44-byte touch-panel record, updated by
@@ -70,36 +70,36 @@ typedef struct Ov007Work {
     int tweenOut[2];              /* 0x064 */
     struct Ov007Tween *tweens[2]; /* 0x06c: Tween_Create */
     struct Ov007Display *display; /* 0x074: func_ov007_020b7594's record */
-    /* func_ov007_020b697c builds them from the BMD textures */
+    /* Work_CreateTextures builds them from the BMD textures */
     void *textures[11]; /* 0x078 */
-    /* func_ov007_020b6d40, one per func_ov007_020ade58 */
+    /* func_ov007_020b6d40, one per ItemNode_Create */
     struct Ov007ItemNode *itemNodes[9]; /* 0x0a4 */
-    /* func_ov007_020b6d40 stores func_ov007_020adc08(i, ...) for i = 0..7 */
+    /* func_ov007_020b6d40 stores LayerSlot_Create(i, ...) for i = 0..7 */
     struct Ov007LayerSlot *layerSlots[8]; /* 0x0c8 */
-    /* func_ov007_020b6a84 clears it and func_ov007_020b2998 sets it once the
-     * model and screen sprites are built; func_ov007_020be850 picks no
+    /* func_ov007_020b6a84 clears it and FigureScene_Create sets it once the
+     * model and screen sprites are built; Figure_GetActive picks no
      * figure while it is 0 */
     int modelReady; /* 0x0e8 */
-    /* 0 or 1: which of figure / altFigure is shown (func_ov007_020be850
+    /* 0 or 1: which of figure / altFigure is shown (Figure_GetActive
      * returns altFigure when it is 1); copied from nextFigureIndex */
     int figureIndex; /* 0x0ec */
     /* seeded by func_ov007_020b7138 from its flags' bit 0, toggled by
      * func_ov007_020b066c */
     int nextFigureIndex;      /* 0x0f0 */
-    struct Ov007Model *model; /* 0x0f4: func_ov007_020b2998 stores func_ov007_020b2bd4's */
-    /* Q12; func_ov007_020b2370 scales the model from 1/16 at 0 to 1 at
+    struct Ov007Model *model; /* 0x0f4: FigureScene_Create stores FigureScene_LoadModel's */
+    /* Q12; FigureScene_Draw scales the model from 1/16 at 0 to 1 at
      * 0x1000; func_ov007_020b1b74 drives it past 0x1000 */
     int modelGrowth; /* 0x0f8 */
-    /* per figureIndex: which of three portrait drawings func_ov007_020bbe60
+    /* per figureIndex: which of three portrait drawings PickerScene_LoadPortrait
      * strokes next (it steps 0, 1, 2, 0); seeded by func_ov007_020b7138 */
     u8 strokeStage[2]; /* 0x0fc */
     u8 pad_0fe[2];
-    struct Ov007Figure *figure;    /* 0x100: func_ov007_020beaa0 */
+    struct Ov007Figure *figure;    /* 0x100: Figure_Create */
     struct Ov007Figure *altFigure; /* 0x104 */
-    /* the three full-screen quads func_ov007_020b2998 builds: [0] a
+    /* the three full-screen quads FigureScene_Create builds: [0] a
      * corner-colour fill, [1] textured, [2] plain white */
     struct Ov007Sprite *screenSprites[3]; /* 0x108 */
-    /* func_ov007_020b693c, one per func_ov007_020b4c04 */
+    /* Work_CreateItemViews, one per func_ov007_020b4c04 */
     struct Ov007ItemView *itemViews[0x18]; /* 0x114 */
     /* medium confidence: func_ov007_020b42d8 builds them; ItemView_DrawNumber
      * draws a number with them */

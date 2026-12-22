@@ -1,7 +1,7 @@
 #include "Ov007Model.h"
 #include "private/BTA_File.h"
 
-/* Unprototyped, as in func_ov007_020bc3dc. */
+/* Unprototyped, as in Model_StartBoneAnim. */
 extern void AnimPlayer_Start();
 
 /* Starts texture-SRT animation i at startFrame, wrapping, at one frame per

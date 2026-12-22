@@ -1,7 +1,7 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
 
-int func_ov007_020c30ac(VecFx32 *arr, int count, VecFx32 *target, int arg4, int *out);
+int FindNearestVec(VecFx32 *arr, int count, VecFx32 *target, int arg4, int *out);
 
 /* Picks the stroke point nearest target over every group (with flag set,
    only points before limitGroup/limitIndex). Mode 0 then moves pos onto it,
@@ -14,8 +14,8 @@ void Picker_PickPoint(Ov007Picker *self, VecFx32 *target, int flag) {
     int carry = -1;
     int out;
     for (i = 0; i < self->groupCount; i++) {
-        int best = func_ov007_020c30ac(self->groupPoints[i], self->groups[i]->pointCount, target,
-                                       carry, &out);
+        int best =
+            FindNearestVec(self->groupPoints[i], self->groups[i]->pointCount, target, carry, &out);
         /* The ROM tests flag twice (cmp r7,#0 / beq twice), so the
            redundant `flag != 0` stays. */
         if (best != -1 &&
