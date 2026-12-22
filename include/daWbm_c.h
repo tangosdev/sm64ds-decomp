@@ -80,7 +80,7 @@ struct daWbm_c : dEnemyBase_c {
     void Land();
     void Burst();
     void UpdateModelAndShadow();
-    int func_ov098_0213b6e0();
+    int CheckContact();
 
     void StateDrop();
     void StateFall();

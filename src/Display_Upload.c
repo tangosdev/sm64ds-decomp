@@ -1,12 +1,12 @@
 #include "Ov007Work.h"
 
-extern void func_ov007_020b7384(struct Ov007Display *d);
-extern void func_ov007_020b7364(struct Ov007Display *d);
+extern void Display_UploadOam(struct Ov007Display *d);
+extern void Display_UploadBg(struct Ov007Display *d);
 
-/* The display hook func_ov007_020b6eb4 calls: func_ov007_020b7384 loads the
- * display record's two OAM buffers and func_ov007_020b7364 uploads its main
+/* The display hook Menu_UpdateDisplay calls: Display_UploadOam loads the
+ * display record's two OAM buffers and Display_UploadBg uploads its main
  * and sub BG layer lists. */
 void Display_Upload(void) {
-    func_ov007_020b7384(gMenuWork->display);
-    func_ov007_020b7364(gMenuWork->display);
+    Display_UploadOam(gMenuWork->display);
+    Display_UploadBg(gMenuWork->display);
 }

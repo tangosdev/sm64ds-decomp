@@ -25,8 +25,8 @@
  * - gCurrentSublevel is the level id (a signed byte). The tests 6, 0x16,
  *   0x18 and 0x19 have no level names here, and neither do the distances,
  *   speeds and kill heights chosen from them.
- * - func_020383f0 and func_02038414 are the two probes picked by that
- *   level id. func_02012694 plays a bank-3 sound at a position.
+ * - dBgCh_Actr_UpdateContinuousNoLava_Veneer and UpdateDiscreteNoLava_2_Veneer
+ *   are the two probes picked by that level id. func_02012694 plays a bank-3 sound at a position.
  * - InitResources shifts param1 through GetParam1(); see the accessor.
  */
 
@@ -99,7 +99,7 @@ typedef void (daIbl_c::*IblKindHandler)();
 /* This TU's statics, in the order the retail initializer (0x021474e8)
  * builds them: the ball's model handle (d_a_btfly.cpp also reads it,
  * through an extern), then one handler per kind. */
-ModelFile data_ov100_02148668(0x9c00);
+ModelFile gIronBallModelFile(0x9c00);
 
 IblKindHandler gIblKindHandlers[5] = {
     &daIbl_c::SpawnerBehavior, &daIbl_c::FreeRollBehavior, &daIbl_c::PathBehavior,
@@ -128,7 +128,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
    not vanished (mIsVanish), mdCcAc_c.hitFlags decides what happens:
      - the mega-character bit: the ball is lifted by OnAimedAtWithEgg's answer
        (130 units), handed to KillByInvincibleChar (which starts the
-       mDeathState 8 knock-away that func_ov002_020ad660 then steps), and its
+       mDeathState 8 knock-away that UpdateKillByInvincibleChar then steps), and its
        ground flag is cleared;
      - an attack bit (punch, kick, breakdance, slide kick, per dCc_c.h's
        best-effort and unproven bit table): when the daPly_c's
@@ -182,9 +182,9 @@ void daIbl_c::CheckContact() {
 }
 
 /* The wall and floor probe. mHitWall is cleared, the collision object is
-   updated (sublevel 0x19 runs func_020383f0, every other sublevel
-   func_02038414; both unidentified), and mHitWall is set when the ball touches
-   a wall and the angle between the ball's heading mPrevAngle.y and the wall
+   updated (sublevel 0x19 runs dBgCh_Actr_UpdateContinuousNoLava_Veneer,
+   every other sublevel UpdateDiscreteNoLava_2_Veneer), and mHitWall is set
+   when the ball touches a wall and the angle between the ball's heading mPrevAngle.y and the wall
    normal's angle exceeds a quarter turn (0x4000), i.e. it is heading into
    the wall. On the ground it copies the floor normal to mFloorNormal and,
    unless it hit a wall, puts X and Z back to last frame's position and, when
@@ -194,9 +194,9 @@ void daIbl_c::CheckContact() {
 void daIbl_c::UpdateWallAndFloor() {
     mHitWall = 0;
     if (gCurrentSublevel == 0x19)
-        func_020383f0(&mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&mWithMeshClsn);
     else
-        mWithMeshClsn.func_02038414();
+        mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     if (mWithMeshClsn.IsOnWall() != 0) {
         mWithMeshClsn.GetWallResult()->surface.CopyNormalTo(mWallNormal);
         short a = cstd::atan2(mWallNormal.x, mWallNormal.z);
@@ -348,9 +348,9 @@ int daIbl_c::AdvancePath() {
 }
 
 /* Kinds 2 and 4, the path followers. First the knock-away death that
- * KillByInvincibleChar starts: func_ov002_020ad660 (a sibling of
- * dEnemyBase_c's UpdateKillByInvincibleChar at 0x020ad838, same mDeathState 8
- * check) steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
+ * KillByInvincibleChar starts: the dExtSimpleModel_c overload of
+ * UpdateKillByInvincibleChar (the dExtAnmModel_c one is at 0x020ad838, same
+ * mDeathState 8 check) steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
  * the flags 3 passed here it also spawns the coin and calls
  * KillAndTrackInDeathTable itself before returning 2) and, on 2, the ball
  * puffs (a Particle) and plays the break sound. Then the contact check, and with mDeathState 8 the handler
@@ -372,7 +372,7 @@ void daIbl_c::PathBehavior() {
     int vy;
 
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByInvincibleChar(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;
@@ -447,7 +447,7 @@ void daIbl_c::RollOffBehavior() {
     int r;
 
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByInvincibleChar(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;
@@ -521,7 +521,7 @@ void daIbl_c::RollOffBehavior() {
 void daIbl_c::FreeRollBehavior() {
     int r;
     MakeVanishLuigiWork(mdCcAc_c);
-    r = this->func_ov002_020ad660(&mWithMeshClsn, &mModel, 3);
+    r = this->UpdateKillByInvincibleChar(&mWithMeshClsn, &mModel, 3);
     if (r != 0) {
         if (r != 2)
             return;
@@ -660,7 +660,7 @@ int daIbl_c::CleanupResources()
         (dispenser->mLiveBalls)--;
     }
 
-    data_ov100_02148668.Release();
+    gIronBallModelFile.Release();
     return 1;
 }
 
@@ -703,7 +703,7 @@ int daIbl_c::InitResources()
     int kind;
     int d;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov100_02148668), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIronBallModelFile), 1, -1);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     mVertAccel = -0x4000;

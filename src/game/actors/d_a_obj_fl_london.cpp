@@ -13,7 +13,7 @@
  * LAVA_BRIDGE / FL_LONDON registry). Retail does not store that spelling.
  *
  * What stays, and why:
- * - data_ov022_02114580 / data_ov022_02114578 SharedFilePtr handles
+ * - gFlLondonModelFile / gFlLondonCollisionFile SharedFilePtr handles
  *   and data_ov064_0211bb2c CLPS; symbols.txt has no recovered names.
  * - Behavior writes mPrevAngle.z through a short* (member assignment
  *   size-DIFFs).
@@ -35,8 +35,8 @@ struct CLPS_Block;
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x5fd, collision file 0x5fe). mwcc emits
  * __sinit_d_a_obj_fl_london.cpp from those definitions. */
-extern ModelFile data_ov022_02114580;
-extern ClsnFile data_ov022_02114578;
+extern ModelFile gFlLondonModelFile;
+extern ClsnFile gFlLondonCollisionFile;
 extern CLPS_Block data_ov064_0211bb2c;
 
 daObjFl_London_c *daObjFl_London_c_classInit() {
@@ -57,11 +57,11 @@ extern "C" SpawnInfo<daObjFl_London_c> g_profile_FL_LONDON = {
 };
 
 s32 daObjFl_London_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov022_02114580);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gFlLondonModelFile);
     mModel.SetFile(f, 1, -1);
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    KCL_File *k = dBgW_Kc::LoadFile(data_ov022_02114578);
+    KCL_File *k = dBgW_Kc::LoadFile(gFlLondonCollisionFile);
     mMeshCollider.SetFile(k, mClsnMat, 0x1000, mAngle.y, data_ov064_0211bb2c);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mFlag = 0;
@@ -112,8 +112,8 @@ s32 daObjFl_London_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov022_02114580.Release();
-    data_ov022_02114578.Release();
+    gFlLondonModelFile.Release();
+    gFlLondonCollisionFile.Release();
     return 1;
 }
 
@@ -139,5 +139,5 @@ void daObjFl_London_c::UpdateModelMatrix() {
 /* Static-init globals (was the handwritten __sinit_ov022_02112dec shard).
  * Definition order is the retail initializer's construction order: the
  * model handle (file 0x5fd), then the collision handle (file 0x5fe). */
-ModelFile data_ov022_02114580(0x5fd);
-ClsnFile data_ov022_02114578(0x5fe);
+ModelFile gFlLondonModelFile(0x5fd);
+ClsnFile gFlLondonCollisionFile(0x5fe);

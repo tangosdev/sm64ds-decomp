@@ -178,14 +178,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov064_0211c944",
+      "symbol": "sWaterRingPassedState",
       "address": "0x0211c944",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "passed-state table: one daWater_Ring_c::State plain-copied from the ROM member-function-pointer constants; the installer takes it by pointer"
     },
     {
-      "symbol": "data_ov064_0211c954",
+      "symbol": "sWaterRingActiveState",
       "address": "0x0211c954",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -669,7 +669,7 @@
       "source": "0x0211b594",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c954",
+      "symbol": "sWaterRingActiveState",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c954"
@@ -679,7 +679,7 @@
       "source": "0x0211b598",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c944",
+      "symbol": "sWaterRingPassedState",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c944"

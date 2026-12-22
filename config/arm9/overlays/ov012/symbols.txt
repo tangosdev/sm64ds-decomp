@@ -112,8 +112,8 @@ data_ov012_02112438 kind:data(any) addr:0x02112438 ambiguous
 data_ov012_0211244c kind:data(any) addr:0x0211244c ambiguous
 data_ov012_02112464 kind:data(any) addr:0x02112464 ambiguous
 data_ov012_02112494 kind:data(any) addr:0x02112494 ambiguous
-data_ov012_021124a0 kind:bss addr:0x021124a0
-data_ov012_021124a8 kind:bss addr:0x021124a8
+gC0SwitchCollisionFile kind:bss addr:0x021124a0
+gC0SwitchModelFile kind:bss addr:0x021124a8
 @390 kind:bss addr:0x021124b0
 @389 kind:bss addr:0x021124bc
 data_ov012_021124c8 kind:bss addr:0x021124c8

@@ -14,14 +14,27 @@
  * NNS_SND_resource_mgr.s, NNS_SND_capture.s, NNS_SND_seqdata.s and
  * NNS_SND_fader.s, matched body for body. NNSi_SndInitResourceMgr comes
  * last of its file here where pret's comes first, and the capture file
- * has a thread procedure and starter (func_02050038, func_020506fc) that
- * pret's revision does not. The public Sound:: calls in
+ * has a thread procedure and starter (CaptureThread, NNS_SndCaptureCreateThread) that
+ * pret's revision does not; the Sonic Rush Adventure decomp's capture.c
+ * has both, statement for statement. The same decomp's fnd/archive.c
+ * names the NARC functions at the start of the range
+ * (0x0204eda4..0x0204efe0), and its stream.c names the stream functions
+ * (0x0204fce8..0x02050038). The loader's public entry points
+ * (0x020516d4..0x02051a28) and the player's StartSeq, StartSeqArc and
+ * NNS_SndArcPlayerStartSeqArcEx carry the SDK's names from both decomps'
+ * sndarc_loader and sndarc_player. In this 2004 revision each loader
+ * does its own loading instead of calling an NNSi_ layer. The public Sound:: calls in
  * the earlier sound TU land in this range. No RTTI names a class for
  * these workers.
  *
  * leftovers:
  * - The workers outside those files stay func_0204* and func_0205*.
  *   There is no class to hang them on.
+ * - The stream's two sleep handlers (func_0204fed0, func_0204ff48) are
+ *   stream.c's EndSleep and BeginSleep. sndarc_stream's func_02052208
+ *   and func_0205212c are its ForceStopStrm and ShutdownPlayer. Each of
+ *   those static names is already taken in this TU by another file's
+ *   function, so these four keep their addresses.
  * - func_02050d54 sits where snd_arc.c's NNS_SndArcSetup does, but this
  *   2004 build reads the header in NNS_SndArcInit and tests the heap in
  *   the caller, so the name of this older function is not evidenced.
@@ -84,8 +97,8 @@ typedef int s32;
 typedef void (*FP)(void *, int, int *, int, int, int);
 typedef signed char s8;
 /* The Nitro binary file header every NARC, SDAT, SSEQ and SSAR file opens
-   with (func_0204ef9c checks a NARC's), and the header each of its blocks
-   starts with (func_0204ee40 walks a NARC's by kind and size). */
+   with (IsValidArchiveBinary checks a NARC's), and the header each of its blocks
+   starts with (NNS_FndMountArchive walks a NARC's by kind and size). */
 struct NitroFileHeader {
     u32 magic;      /* 0x00 */
     u16 byteOrder;  /* 0x04 */
@@ -217,7 +230,7 @@ enum Fmt {
 };
 /* The capture stream at data_020a5634, started by NNSi_SndCaptureStart and
    stopped by NNSi_SndCaptureStop. Its alarm, AlarmCallback, hands each finished
-   block to f30 (directly, or through the sound thread func_02050038). */
+   block to f30 (directly, or through the sound thread CaptureThread). */
 struct T {
     /* 0x00 */ int f0; /* nonzero while running */
     /* 0x04 */ int f4; /* the start mode; 1 sets the output selector */
@@ -237,8 +250,8 @@ struct T {
     /* 0x48 */ int f48;          /* stop once fade finishes */
     /* 0x4c */ int f4c;          /* last volume sent with SND_SetChannelVolume */
 };
-/* One message the alarm posts to data_020a5600 (the 8-slot ring
-   data_020a5718): the stream, the block size, its offset, and the block
+/* One message the alarm posts to sMesgQ (the 8-slot ring
+   sEffectInfoBuffer): the stream, the block size, its offset, and the block
    address in each buffer. */
 struct Q {
     struct T *f0;
@@ -247,22 +260,20 @@ struct Q {
 struct C {
     /* 0x00 */ char pad0[8];
     /* 0x08 */ int unk8;    /* passed through to callback */
-    /* 0x0c */ int fc;      /* bit 0: on data_020a552c, bit 1: timer started */
+    /* 0x0c */ int fc;      /* bit 0: on sStrmList, bit 1: timer started */
     /* 0x10 */ int bufSize; /* split into blockCount blocks */
     /* 0x14 */ int blockCount;
-    /* 0x18 */ FP callback; /* called by func_0204fce8 once per block */
+    /* 0x18 */ FP callback; /* called by StrmCallback once per block */
     /* 0x1c */ int unk1c;   /* passed through to callback */
     /* 0x20 */ int f20;     /* current block, wraps at blockCount */
-    /* 0x24 */ int volume;  /* func_0204fe5c: plus each channel's data_020a5578 entry */
+    /* 0x24 */ int volume;  /* NNS_SndStrmSetVolume: plus each channel's sStrmChannel entry */
     /* 0x28 */ int f28;     /* alarm number from NNS_SndAllocAlarm */
     /* 0x2c */ int f2c;     /* the channels' mask: SND_StartTimer / SND_StopTimer,
-                               unlocked by func_02050008 */
+                               unlocked by NNS_SndStrmFreeChannel */
     /* 0x30 */ int chanCount;
     /* chanCount channel numbers; room for all 16, as the stream that embeds
        this goes on at 0x44 */
     /* 0x34 */ unsigned char chans[16];
-    void func_0204fce8(void *);
-    void func_0204ffcc();
 };
 struct E
 {
@@ -277,7 +288,7 @@ struct E
 /* The sound archive embeds the shared NitroSDK FSArchive before its NARC view. */
 struct S82 {
     /* 0x00 */ FSArchive arc;
-    /* 0x50 */ char *narc;         /* the file func_0204ef9c checked for 'NARC' */
+    /* 0x50 */ char *narc;         /* the file IsValidArchiveBinary checked for 'NARC' */
     /* 0x54 */ NarcFatBlock *f54;  /* its FATB block */
     /* 0x58 */ unsigned char *f58; /* its FIMG data */
 };
@@ -290,24 +301,24 @@ struct HeapAllocator_205212c {
 struct Obj_205212c : C {
     /* 0x044 */ FSFile file;
     /* 0x088 */ char pad1[0xc8 - 0x88];
-    /* volume ramp func_020522c4 steps; its value >> 8 indexes data_02086384 */
+    /* volume ramp NNSi_SndArcStrmMain steps; its value >> 8 indexes data_02086384 */
     /* 0x0c8 */ NNSSndFader fade;
     /* 0x0d8 */ char pad1b[0xf0 - 0xd8];
     /* 0x0f0 */ u32 uf0;
-    /* func_020522c4 reads the next two only while uf0 bit 0 is set: a nonzero
+    /* NNSi_SndArcStrmMain reads the next two only while uf0 bit 0 is set: a nonzero
        stopPending stops the stream at once (func_02052208), and a nonzero
-       startReady lets a pending start (bit 2) go through func_0204ffcc, after
-       which func_020522c4 swaps bit 2 for bit 1. Nothing in this file writes either (medium
+       startReady lets a pending start (bit 2) go through NNS_SndStrmStart, after
+       which NNSi_SndArcStrmMain swaps bit 2 for bit 1. Nothing in this file writes either (medium
        confidence). */
     /* 0x0f4 */ int stopPending;
     /* 0x0f8 */ int startReady;
     /* 0x0fc */ char pad2[0x100 - 0xfc];
-    /* 0x100 */ int useCount; /* func_020520dc releases on the last drop */
+    /* 0x100 */ int useCount; /* FreeChannel releases on the last drop */
     /* 0x104 */ char pad3[0x114 - 0x104];
     /* 0x114 */ int *u114;
     /* 0x118 */ char pad4[0x11c - 0x118];
-    /* 0x11c */ int volumeIndex; /* indexes data_02086384; func_020522c4 adds the fade term */
-    /* 0x120 */ int lastVolume;  /* last value func_020522c4 sent with func_0204fe5c */
+    /* 0x11c */ int volumeIndex; /* indexes data_02086384; NNSi_SndArcStrmMain adds the fade term */
+    /* 0x120 */ int lastVolume;  /* last value NNSi_SndArcStrmMain sent with NNS_SndStrmSetVolume */
     /* 0x124 */ char pad5[0x12c - 0x124];
 };
 /* A player heap: NNS_SndPlayerCreateHeap carves one per playable sequence and parks it
@@ -338,16 +349,16 @@ NNSFndList sPrioList;
 struct SoundPlayerRecord sPlayer[32];
 NNSSndSeqPlayer sSeqPlayer[16];
 #pragma cplusplus on
-extern NNSFndList data_020a552c;
+extern NNSFndList sStrmList;
 extern int data_020a5538[];
-extern struct E data_020a5578[];
-extern int data_020a55f8;
-extern int data_020a55fc;
-extern OSMessageQueue data_020a5600;
-extern void *data_020a5614[]; /* the message array of data_020a5600 */
+extern struct E sStrmChannel[];
+extern int sCurEffectInfo;
+extern int sIsThreadCreated;
+extern OSMessageQueue sMesgQ;
+extern void *sMesgBuf[]; /* the message array of sMesgQ */
 extern struct T data_020a5634;
-extern OSThread data_020a5684;
-extern struct Q data_020a5718[];
+extern OSThread sThread;
+extern struct Q sEffectInfoBuffer[];
 extern data_020a5bb8_t *sCurrent;
 extern NNSFndList sFreeCommandList;
 extern NNSFndList data_020a5bc8;
@@ -394,12 +405,12 @@ extern void SND_DestroyBank(struct SNDBankData *bank);
 extern void SND_AssignWaveArc(struct SNDBankData *bank, int index, struct SNDWaveArc *waveArc);
 
 /* In-span forward declarations. */
-extern int func_0204eda4(FSFile *file, struct S82 *archive, u32 idx);
-extern int func_0204ee10(struct S82 *self);
-extern unsigned char *func_0204ede8(struct S82 *o, unsigned int i);
-extern int func_0204ee40(struct S82 *self, char *name, char *p);
-extern int func_0204ef9c(void* p);
-extern void func_0204efe0(void);
+extern int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, u32 idx);
+extern int NNS_FndUnmountArchive(struct S82 *self);
+extern unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *o, unsigned int i);
+extern int NNS_FndMountArchive(struct S82 *self, char *name, char *p);
+extern int IsValidArchiveBinary(void *p);
+extern void EndSleep(void);
 extern void BeginSleep(void);
 extern void NNS_SndMain(void);
 extern void NNS_SndInit(void);
@@ -435,21 +446,23 @@ extern void NNS_SndPlayerStopSeq(NNSSndHandle *handle, int fade);
 extern int NNS_SndPlayerCreateHeap(int playerNo, struct SndHeap *heap, u32 size);
 extern void NNSi_SndPlayerMain(void);
 extern void NNSi_SndPlayerInit(void);
-extern void func_0204fda4(struct C *c);
-extern void func_0204fde8(struct C *obj);
-extern void func_0204fe5c(struct C *c, int volume);
+extern void StrmCallback(struct C *, void *);
+extern void ShutdownStrm(struct C *c);
+extern void ForceStopStrm(struct C *obj);
+extern void NNS_SndStrmSetVolume(struct C *c, int volume);
 extern void func_0204fed0(struct C *c);
 extern void func_0204ff48(struct C *p);
-extern void func_0204ff9c(struct C *o);
-extern void func_02050008(struct C *o);
-extern void func_02050038(void *arg);
+extern void NNS_SndStrmStop(struct C *o);
+extern void NNS_SndStrmStart(struct C *);
+extern void NNS_SndStrmFreeChannel(struct C *o);
+extern void CaptureThread(void *arg);
 extern void AlarmCallback(void *arg);
 extern void NNSi_SndCaptureEndSleep(void);
 extern void NNSi_SndCaptureBeginSleep(void);
 extern void NNSi_SndCaptureStop(void);
 extern int NNSi_SndCaptureStart(int a, int b, int c, int d, int p5, int p6, int p7, int p8, int p9,
                                 int p10, int p11, int p12, int p13, int p14, int p15);
-extern void func_020506fc(int arg);
+extern void NNS_SndCaptureCreateThread(int arg);
 extern void NNS_SndCaptureStopEffect(void);
 extern int NNS_SndCaptureStartEffect(void *a0, unsigned int a1, int a2, int a3, int a4, void *a5,
                                      void *a6);
@@ -494,30 +507,31 @@ extern void *LoadSeqArc(u32 fileId, struct SndHeap *heap);
 extern void *LoadSeq(u32 fileId, struct SndHeap *heap);
 extern void *NNSi_SndArcLoadFile(u32 fileId, SndHeapDisposeCallback callback, u32 data1, u32 data2,
                                  struct SndHeap *heap);
-extern int func_020516d4(unsigned int id, int flags, struct SndHeap *heap);
-extern int func_0205179c(unsigned int id, int flags, struct SndHeap *heap);
-extern int func_020518a0(u32 id, struct SndHeap *heap);
-extern int func_020518dc(u32 id, struct SndHeap *heap);
-extern int func_02051918(unsigned int id, struct SndHeap *heap);
+extern int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap *heap);
+extern int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap *heap);
+extern int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap *heap);
+extern int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap *heap);
+extern int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap);
 extern struct SndHeap *func_02051a28(int playerNo, NNSSndSeqPlayer *player);
 extern void func_02051a48(void *mem, u32 size, u32 data1, u32 data2);
 extern void func_02051a68(void *mem, u32 size, u32 data1, u32 data2);
 extern void func_02051a88(void *mem, u32 size, u32 data1, u32 data2);
-extern int func_02051a98(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
-                         struct Elem *seq, struct ElemTable *arc, int seqArcNo, int index);
-extern int func_02051bd0(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
-                         Sound::InfoSequenceEntry *info, int seqNo);
-extern int func_02051e60(NNSSndHandle *handle, int b, int c, int d, int arg5, int arg6);
+extern int StartSeqArc(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
+                       struct Elem *seq, struct ElemTable *arc, int seqArcNo, int index);
+extern int StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
+                    Sound::InfoSequenceEntry *info, int seqNo);
+extern int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int b, int c, int d, int arg5,
+                                         int arg6);
 extern int NNS_SndArcPlayerStartSeqArc(void *a0, u32 a1, int a2);
 extern int NNS_SndArcPlayerStartSeq(void *thiz, unsigned int id);
 extern int NNS_SndArcPlayerSetup(struct SndHeap *heap);
 extern void FreeCommandBuffer(void *node);
-extern void func_020520dc(Obj_205212c *self);
+extern void FreeChannel(Obj_205212c *self);
 extern void func_0205212c(Obj_205212c *self);
 extern void func_02052208(Obj_205212c *stream);
 extern void func_02052234(void);
 extern void func_0205227c(void);
-extern void func_020522c4(void);
+extern void NNSi_SndArcStrmMain(void);
 extern struct Elem *NNSi_SndSeqArcGetSeqInfo(struct ElemTable *obj, int idx);
 extern int NNSi_SndFaderIsFinished(NNSSndFader *fader);
 extern void NNSi_SndFaderUpdate(NNSSndFader *fader);
@@ -572,7 +586,7 @@ extern "C" struct Elem *NNSi_SndSeqArcGetSeqInfo(struct ElemTable *obj, int idx)
     return e;
 }
 
-extern "C" void func_020522c4(void) {
+extern "C" void NNSi_SndArcStrmMain(void) {
     int i;
     int t1;
     Obj_205212c *stream = data_020a5bd4;
@@ -584,7 +598,7 @@ extern "C" void func_020522c4(void) {
             } else {
                 if ((flags << 29) >> 31) {
                     if (stream->startReady != 0) {
-                        stream->func_0204ffcc();
+                        NNS_SndStrmStart(stream);
                         {
                             stream->uf0 |= 2;
                             stream->uf0 &= ~4;
@@ -598,7 +612,7 @@ extern "C" void func_020522c4(void) {
                     t2 = data_02086384[NNSi_SndFaderGet(&stream->fade) >> 8];
                     t1 = t2 + t1;
                     if (t1 != stream->lastVolume) {
-                        func_0204fe5c(stream, t1);
+                        NNS_SndStrmSetVolume(stream, t1);
                         stream->lastVolume = t1;
                     }
                     if (((int)stream->uf0 << 28) >> 31) {
@@ -634,7 +648,7 @@ extern "C" void func_02052234(void) {
 extern "C" void func_02052208(Obj_205212c *stream) {
     int v = stream->uf0;
     if ((v << 30) >> 31)
-        func_0204ff9c(stream);
+        NNS_SndStrmStop(stream);
     func_0205212c(stream);
 }
 
@@ -643,7 +657,7 @@ extern "C" void func_0205212c(Obj_205212c *self) {
         *self->u114 = 0;
         self->u114 = 0;
     }
-    func_020520dc(self);
+    FreeChannel(self);
     if (FS_IsFile(&self->file)) {
         FS_CloseFile(&self->file);
     }
@@ -666,7 +680,7 @@ extern "C" void func_0205212c(Obj_205212c *self) {
     *p &= ~2u;
 }
 
-extern "C" void func_020520dc(Obj_205212c *self) {
+extern "C" void FreeChannel(Obj_205212c *self) {
     if (self->useCount == 0)
         return;
 
@@ -675,7 +689,7 @@ extern "C" void func_020520dc(Obj_205212c *self) {
     if (self->useCount != 0)
         return;
 
-    func_02050008(self);
+    NNS_SndStrmFreeChannel(self);
 }
 
 extern "C" void FreeCommandBuffer(void *node) {
@@ -713,8 +727,8 @@ extern "C" int NNS_SndArcPlayerStartSeq(void *handle, unsigned int seqNo) {
     Sound::InfoSequenceEntry *info = Sound::InfoSequenceEntry::GetWithID(seqNo);
     if (!info)
         return 0;
-    return func_02051bd0((NNSSndHandle *)handle, info->playerNumber, info->bankId,
-                         info->playerPriority, info, seqNo);
+    return StartSeq((NNSSndHandle *)handle, info->playerNumber, info->bankId, info->playerPriority,
+                    info, seqNo);
 }
 
 extern "C" int NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, int index) {
@@ -730,12 +744,12 @@ extern "C" int NNS_SndArcPlayerStartSeqArc(void *handle, u32 seqArcNo, int index
     seq = NNSi_SndSeqArcGetSeqInfo(arc, index);
     if (seq == 0)
         return 0;
-    return func_02051a98((NNSSndHandle *)handle, seq->playerNumber, seq->bankId,
-                         seq->playerPriority, seq, arc, seqArcNo, index);
+    return StartSeqArc((NNSSndHandle *)handle, seq->playerNumber, seq->bankId, seq->playerPriority,
+                       seq, arc, seqArcNo, index);
 }
 
-extern "C" int func_02051e60(NNSSndHandle *handle, int playerNo, int bankNo, int playerPrio,
-                             int seqArcNo, int index) {
+extern "C" int NNS_SndArcPlayerStartSeqArcEx(NNSSndHandle *handle, int playerNo, int bankNo,
+                                             int playerPrio, int seqArcNo, int index) {
     struct SndArchiveInfo *info;
     struct Elem *seq;
     struct ElemTable *arc;
@@ -754,11 +768,11 @@ extern "C" int func_02051e60(NNSSndHandle *handle, int playerNo, int bankNo, int
         bankNo = seq->bankId;
     if (playerNo < 0)
         playerNo = seq->playerNumber;
-    return func_02051a98(handle, playerNo, bankNo, playerPrio, seq, arc, seqArcNo, index);
+    return StartSeqArc(handle, playerNo, bankNo, playerPrio, seq, arc, seqArcNo, index);
 }
 
-extern "C" int func_02051bd0(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
-                             int playerPrio, Sound::InfoSequenceEntry *info, int seqNo) {
+extern "C" int StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
+                        Sound::InfoSequenceEntry *info, int seqNo) {
     Sound::InfoInstrumentBankEntry *bank;
     struct SndArchiveInfo *waveArcInfo;
     NNSSndSeqPlayer *player;
@@ -840,9 +854,8 @@ extern "C" int func_02051bd0(NNSSndHandle *handle, int playerNo, unsigned int ba
     return 1;
 }
 
-extern "C" int func_02051a98(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
-                             int playerPrio, struct Elem *seq, struct ElemTable *arc, int seqArcNo,
-                             int index) {
+extern "C" int StartSeqArc(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
+                           struct Elem *seq, struct ElemTable *arc, int seqArcNo, int index) {
     Sound::InfoInstrumentBankEntry *bank;
     NNSSndSeqPlayer *player;
     void *bankData;
@@ -907,7 +920,7 @@ extern "C" struct SndHeap *func_02051a28(int playerNo, NNSSndSeqPlayer *player) 
     return heap;
 }
 
-extern "C" int func_02051918(unsigned int id, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap) {
     struct List *l;
     unsigned int i;
     struct Entry *e;
@@ -922,19 +935,19 @@ extern "C" int func_02051918(unsigned int id, struct SndHeap *heap) {
         do {
             switch (e->kind) {
             case 0:
-                if (func_0205179c(e->w, e->b1, heap) == 0)
+                if (NNS_SndArcLoadSeqEx(e->w, e->b1, heap) == 0)
                     return 0;
                 break;
             case 3:
-                if (func_020518dc(e->w, heap) == 0)
+                if (NNS_SndArcLoadSeqArc(e->w, heap) == 0)
                     return 0;
                 break;
             case 1:
-                if (func_020516d4(e->w, e->b1, heap) == 0)
+                if (NNS_SndArcLoadBankEx(e->w, e->b1, heap) == 0)
                     return 0;
                 break;
             case 2:
-                if (func_020518a0(e->w, heap) == 0)
+                if (NNS_SndArcLoadWaveArc(e->w, heap) == 0)
                     return 0;
                 break;
             }
@@ -946,21 +959,21 @@ extern "C" int func_02051918(unsigned int id, struct SndHeap *heap) {
     return 1;
 }
 
-extern "C" int func_020518dc(u32 id, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap *heap) {
     struct SndArchiveInfo *info = NNS_SndArcGetSeqArcInfo(id);
     if (info == 0)
         return 0;
     return LoadSeqArc(info->fileId, heap) != 0;
 }
 
-extern "C" int func_020518a0(u32 id, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap *heap) {
     struct SndArchiveInfo *info = NNS_SndArcGetWaveArcInfo(id);
     if (info == 0)
         return 0;
     return LoadWaveArc(info->fileId, heap) != 0;
 }
 
-extern "C" int func_0205179c(unsigned int id, int flags, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap *heap) {
     Sound::InfoSequenceEntry *seq;
     Sound::InfoInstrumentBankEntry *bank;
     void *bankData = 0;
@@ -1003,7 +1016,7 @@ extern "C" int func_0205179c(unsigned int id, int flags, struct SndHeap *heap) {
     return 1;
 }
 
-extern "C" int func_020516d4(unsigned int id, int flags, struct SndHeap *heap) {
+extern "C" int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap *heap) {
     Sound::InfoInstrumentBankEntry *entry;
     void *bankData;
     int i;
@@ -1499,7 +1512,7 @@ extern "C" void SymbolDisposeCallback(void *mem, u32 size, u32 arc, u32 data2) {
 }
 
 extern "C" void NNSi_SndCaptureInit(void) {
-    data_020a55fc = 0;
+    sIsThreadCreated = 0;
     data_020a5634.f0 = (0);
 }
 
@@ -1528,12 +1541,10 @@ extern "C" void NNSi_SndCaptureMain(void) {
 
 extern "C" int NNS_SndCaptureStartEffect(void *a0, unsigned int a1, int a2, int a3, int a4,
                                          void *a5, void *a6) {
-    volatile int z;
     NNS_SndCaptureStopEffect();
     if (data_020a5634.f0 != 0)
         return 0;
-    z = 0;
-    MI_CpuFill32(a0, z, a1);
+    MI_CpuClear32(a0, a1);
     DC_FlushRange(a0, a1);
     return NNSi_SndCaptureStart(1, (int)a0, (int)a0 + (a1 >> 1), a1 >> 1, a2, 0, 0, 1, a3, 0x7f, 0,
                                 0x7f, a4, (int)a5, (int)a6);
@@ -1547,14 +1558,14 @@ extern "C" void NNS_SndCaptureStopEffect(void) {
     NNSi_SndCaptureStop();
 }
 
-extern "C" void func_020506fc(int arg) {
-    if (data_020a55fc != 0)
+extern "C" void NNS_SndCaptureCreateThread(int arg) {
+    if (sIsThreadCreated != 0)
         return;
-    data_020a55f8 = 0;
-    OS_InitMessageQueue(&data_020a5600, data_020a5614, 8);
-    OS_CreateThread(&data_020a5684, func_02050038, 0, &sCurrent, 0x400, arg);
-    data_020a55fc = 1;
-    OS_WakeupThreadDirect(&data_020a5684);
+    sCurEffectInfo = 0;
+    OS_InitMessageQueue(&sMesgQ, sMesgBuf, 8);
+    OS_CreateThread(&sThread, CaptureThread, 0, &sCurrent, 0x400, arg);
+    sIsThreadCreated = 1;
+    OS_WakeupThreadDirect(&sThread);
 }
 
 extern "C" int NNSi_SndCaptureStart(int a, int b, int c, int d, int p5, int p6, int p7, int p8,
@@ -1661,7 +1672,7 @@ extern "C" void NNSi_SndCaptureStop(void) {
         u32 x = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(x);
-        while (OS_ReceiveMessage(&data_020a5600, 0, 0) != 0) {
+        while (OS_ReceiveMessage(&sMesgQ, 0, 0) != 0) {
         }
     }
     if (d->f24 != 0)
@@ -1695,14 +1706,10 @@ extern "C" void NNSi_SndCaptureBeginSleep(void) {
 
 extern "C" void NNSi_SndCaptureEndSleep(void) {
     T *g = &data_020a5634;
-    volatile int a;
-    volatile int b;
     if (g->f0 == 0) return;
     g->f18 = 0;
-    a = 0;
-    MI_CpuFill32((void *)g->fc, a, g->f14);
-    b = 0;
-    MI_CpuFill32((void *)g->f10, b, g->f14);
+    MI_CpuClear32((void *)g->fc, g->f14);
+    MI_CpuClear32((void *)g->f10, g->f14);
     DC_FlushRange((void *)g->fc, g->f14);
     DC_FlushRange((void *)g->f10, g->f14);
     {
@@ -1719,16 +1726,17 @@ extern "C" void AlarmCallback(void *arg) {
     int e6 = strm->fc + prod;
     int e5 = strm->f10 + prod;
 
-    if (data_020a55fc != 0) {
-        struct Q *slot = &data_020a5718[data_020a55f8];
+    if (sIsThreadCreated != 0) {
+        struct Q *slot = &sEffectInfoBuffer[sCurEffectInfo];
         slot->f0 = strm;
         slot->f4 = quot;
         slot->f8 = prod;
         slot->fc = e6;
         slot->f10 = e5;
-        OS_SendMessage(&data_020a5600, slot, 0);
-        data_020a55f8 = data_020a55f8 + 1;
-        if (data_020a55f8 >= 8) data_020a55f8 = 0;
+        OS_SendMessage(&sMesgQ, slot, 0);
+        sCurEffectInfo = sCurEffectInfo + 1;
+        if (sCurEffectInfo >= 8)
+            sCurEffectInfo = 0;
     } else {
         DC_InvalidateRange((void *)e6, quot);
         DC_InvalidateRange((void *)e5, quot);
@@ -1739,11 +1747,11 @@ extern "C" void AlarmCallback(void *arg) {
         strm->f18 = 0;
 }
 
-extern "C" void func_02050038(void *arg) {
+extern "C" void CaptureThread(void *arg) {
     struct Q *r;
     void *out;
     for (;;) {
-        OS_ReceiveMessage(&data_020a5600, &out, 1);
+        OS_ReceiveMessage(&sMesgQ, &out, 1);
         r = (struct Q *)out;
         DC_InvalidateRange((void *)r->fc, r->f4);
         DC_InvalidateRange((void *)r->f10, r->f4);
@@ -1751,7 +1759,7 @@ extern "C" void func_02050038(void *arg) {
     }
 }
 
-extern "C" void func_02050008(struct C *o) {
+extern "C" void NNS_SndStrmFreeChannel(struct C *o) {
     if (o->f2c == 0) {
         return;
     }
@@ -1760,14 +1768,14 @@ extern "C" void func_02050008(struct C *o) {
     o->chanCount = 0;
 }
 
-void C::func_0204ffcc() {
-    SND_StartTimer(f2c, 0, 1 << f28, 0);
-    fc |= 2;
+extern "C" void NNS_SndStrmStart(struct C *stream) {
+    SND_StartTimer(stream->f2c, 0, 1 << stream->f28, 0);
+    stream->fc |= 2;
 }
 
-extern "C" void func_0204ff9c(struct C *o) {
+extern "C" void NNS_SndStrmStop(struct C *o) {
     if ((o->fc << 31) >> 31) {
-        func_0204fde8(o);
+        ForceStopStrm(o);
     }
 }
 
@@ -1784,27 +1792,27 @@ extern "C" void func_0204fed0(struct C *c) {
     if (((c->fc << 30) >> 31) == 0) return;
     while (c->f20 != 0) {
         OSIntrMode saved = OS_DisableInterrupts();
-        c->func_0204fce8((void *)1);
+        StrmCallback(c, (void *)1);
         OS_RestoreInterrupts(saved);
     }
     SND_StartTimer(c->f2c, 0, 1 << c->f28, 0);
 }
 
-extern "C" void func_0204fe5c(struct C *c, int volume) {
+extern "C" void NNS_SndStrmSetVolume(struct C *c, int volume) {
     unsigned char idx;
     int i = 0;
     c->volume = volume;
     if (c->chanCount > 0) {
         do {
             idx = c->chans[i];
-            int r = SND_CalcChannelVolume(c->volume + data_020a5578[idx].field4);
+            int r = SND_CalcChannelVolume(c->volume + sStrmChannel[idx].field4);
             SND_SetChannelVolume(1 << idx, r & 0xff, r >> 8);
             i++;
         } while (i < c->chanCount);
     }
 }
 
-extern "C" void func_0204fde8(struct C *obj) {
+extern "C" void ForceStopStrm(struct C *obj) {
     if ((obj->fc << 0x1e) >> 0x1f) {
         u32 p;
         int *flags = &obj->fc;
@@ -1814,30 +1822,30 @@ extern "C" void func_0204fde8(struct C *obj) {
         SND_FlushCommand(1);
         SND_WaitForCommandProc(p);
     }
-    func_0204fda4(obj);
+    ShutdownStrm(obj);
 }
 
-extern "C" void func_0204fda4(struct C *c) {
+extern "C" void ShutdownStrm(struct C *c) {
     NNS_SndFreeAlarm(c->f28);
-    NNS_FndRemoveListObject(&data_020a552c, c);
+    NNS_FndRemoveListObject(&sStrmList, c);
     c->fc &= ~1;
     c->fc &= ~2;
 }
 
-void C::func_0204fce8(void *arg) {
+extern "C" void StrmCallback(struct C *stream, void *status) {
     /* Kept (#821 r84): bufferAddr added inline (either order) -> bytes differ. */
     int i;
-    int q = (u32)this->bufSize / (u32)this->blockCount;
-    int scaled = q * this->f20;
-    for (i = 0; i < this->chanCount; i++) {
-        int bufferAddr = data_020a5578[this->chans[i]].field0;
+    int q = (u32)stream->bufSize / (u32)stream->blockCount;
+    int scaled = q * stream->f20;
+    for (i = 0; i < stream->chanCount; i++) {
+        int bufferAddr = sStrmChannel[stream->chans[i]].field0;
         data_020a5538[i] = bufferAddr + scaled;
     }
 
-    this->callback(arg, this->chanCount, data_020a5538, q, this->unk8, this->unk1c);
-    this->f20++;
-    if (this->f20 >= this->blockCount) {
-        this->f20 = 0;
+    stream->callback(status, stream->chanCount, data_020a5538, q, stream->unk8, stream->unk1c);
+    stream->f20++;
+    if (stream->f20 >= stream->blockCount) {
+        stream->f20 = 0;
     }
 }
 
@@ -2334,7 +2342,7 @@ extern "C" void NNS_SndMain(void) {
         ;
     NNSi_SndPlayerMain();
     NNSi_SndCaptureMain();
-    func_020522c4();
+    NNSi_SndArcStrmMain();
     SND_FlushCommand(0);
 }
 
@@ -2348,12 +2356,12 @@ extern "C" void BeginSleep(void) {
     SND_WaitForCommandProc(p);
 }
 
-extern "C" void func_0204efe0(void) {
+extern "C" void EndSleep(void) {
     NNSi_SndCaptureEndSleep();
     func_02052234();
 }
 
-extern "C" int func_0204ef9c(void *p) {
+extern "C" int IsValidArchiveBinary(void *p) {
     if (((struct NitroFileHeader *)p)->magic != 0x4352414e)
         return 0;
     if (((struct NitroFileHeader *)p)->byteOrder != 0xfffe)
@@ -2361,7 +2369,7 @@ extern "C" int func_0204ef9c(void *p) {
     return ((struct NitroFileHeader *)p)->version == 0x100;
 }
 
-extern "C" int func_0204ee40(struct S82 *self, char *name, char *p) {
+extern "C" int NNS_FndMountArchive(struct S82 *self, char *name, char *p) {
     char *fatb;
     char *fntb;
     char *fimg;
@@ -2374,7 +2382,7 @@ extern "C" int func_0204ee40(struct S82 *self, char *name, char *p) {
     fntb = 0;
     fimg = 0;
 
-    if (func_0204ef9c(p) == 0)
+    if (IsValidArchiveBinary(p) == 0)
         return 0;
 
     cur = p + ((struct NitroFileHeader *)p)->headerSize;
@@ -2420,14 +2428,14 @@ extern "C" int func_0204ee40(struct S82 *self, char *name, char *p) {
     return 0;
 }
 
-extern "C" int func_0204ee10(struct S82 *self) {
+extern "C" int NNS_FndUnmountArchive(struct S82 *self) {
     if (!FS_UnloadArchive(&self->arc))
         return 0;
     FS_ReleaseArchiveName(&self->arc);
     return 1;
 }
 
-extern "C" unsigned char *func_0204ede8(struct S82 *o, unsigned int i) {
+extern "C" unsigned char *NNS_FndGetArchiveFileByIndex(struct S82 *o, unsigned int i) {
     unsigned char *r = 0;
     if (i < o->f54->fileCount) {
         r = o->f58 + o->f54->files[i].start;
@@ -2435,7 +2443,7 @@ extern "C" unsigned char *func_0204ede8(struct S82 *o, unsigned int i) {
     return r;
 }
 
-extern "C" int func_0204eda4(FSFile *file, struct S82 *archive, u32 idx) {
+extern "C" int NNS_FndOpenArchiveFileByIndex(FSFile *file, struct S82 *archive, u32 idx) {
     int r = 0;
     if (idx < archive->f54->fileCount) {
         FSFileID id;

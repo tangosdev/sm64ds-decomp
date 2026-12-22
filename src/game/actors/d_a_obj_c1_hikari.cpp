@@ -22,8 +22,7 @@
  *   defined at the end of this file (constructed as file ID 1453)
  * - gSaveBlock.file.flags1 & 0x80000000; this Init is the consumer, no recovered
  *   name for that save-flag bit
- * - Sound::PlaySmallSecretSound stays TU-local; Sound.h has no declaration.
- *   Vec3_Add, AngleDiff and NumStars have no shared header either, so they keep a local extern "C" block.
+ * - Vec3_Add, AngleDiff and NumStars have no shared header either, so they keep a local extern "C" block.
  * - S14 no g_profile_C1_HIKARI (sinit / data outside this .text)
  */
 
@@ -49,10 +48,6 @@ extern "C" {
 extern int AngleDiff(int a, int b);
 }
 extern unsigned char NumStars(void);
-
-namespace Sound {
-int PlaySmallSecretSound(dActor_c *actor, u16 *counter);
-}
 
 /* Reconstructed source-style name: SM64DS proves daObjC1Hikari_c through RTTI,
  * allocation size, vtable identity, and the C1_HIKARI registry profile;
@@ -92,7 +87,7 @@ int daObjC1Hikari_c::Behavior() {
 
     if (mTalkPlayer != 0) {
         daPly_c *p;
-        if (!Sound::PlaySmallSecretSound(this, mSoundTimers))
+        if (!PlaySmallSecretSound(mSoundTimers))
             return 1;
         p = mTalkPlayer;
 

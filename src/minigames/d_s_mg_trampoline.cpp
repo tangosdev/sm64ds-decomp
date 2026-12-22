@@ -3,6 +3,7 @@
 #include "nitro/hw/registers.h"
 #include "math/Approach.h"
 #include "math/CalcLib.h"
+#include "Short2.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/fx/fx_cp.h"
 /* dScMgTrampoline_c -- Trampoline Time. Draw a line on the touch screen
@@ -266,7 +267,6 @@ dScMgTrampoline_c *dScMgTrampoline_c_classInit(void) {
 
 void dScMgTrampoline_c::InitDisplay() {
     void *bgChar, *bgScr, *bgPltt, *objChar, *objPltt;
-    volatile u16 fill;
 
     bgChar = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NCG_BIN);
     bgScr = LoadFile(ASSET_D_2D_MG_BG_TRAMPOLINE_NSC_BIN);
@@ -279,11 +279,7 @@ void dScMgTrampoline_c::InitDisplay() {
                          GX_BG_CHARBASE_0x10000);
     G2_BG2Mosaic(0);
 
-    {
-        char *dst = (char *)G2_GetBG2CharPtr();
-        fill = 0;
-        MIi_CpuClear16(fill, dst, 0x4000);
-    }
+    MI_CpuClear16(G2_GetBG2CharPtr(), 0x4000);
     DecompressLZ16(bgChar, ((char *)G2_GetBG2CharPtr() + 0x4000));
     DecompressLZ16(bgScr, (void *)G2_GetBG2ScrPtr());
     GX_LoadBGPltt(bgPltt, 0x1a0, 0x60);
@@ -353,7 +349,6 @@ void TrmpLine_ClearAll(u32);
 extern Vec2s data_020a0dbc;
 
 void dScMgTrampoline_c::StartRound(int /* arg */) {
-    volatile unsigned short fill;
     int heightMix;
 
     G2_SetBlendAlpha(1, 0x3e, 0x10, 0x10);
@@ -391,11 +386,7 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
 
     SetDoorSide(0);
 
-    {
-        char *dst = (char *)G2_GetBG3CharPtr();
-        fill = 0;
-        MIi_CpuClear16(fill, dst, 0x6000);
-    }
+    MI_CpuClear16(G2_GetBG3CharPtr(), 0x6000);
 
     BeginIntro();
 }
@@ -437,8 +428,7 @@ void dScMgTrampoline_c::StateIntro() {
 
         {
             int dst = (int)G2_GetBG3CharPtr();
-            volatile u16 fill = 0;
-            MIi_CpuClear16(fill, (char *)dst, 0x6000);
+            MI_CpuClear16((void *)dst, 0x6000);
         }
 
         TrmpLine::CreateStartLineT1();
@@ -449,17 +439,14 @@ void dScMgTrampoline_c::StateIntro() {
 
     {
         int t = FX_Div(counter << 12, 0x5a000);
-        /* Kept volatile: the ROM spills the previous point to the stack
-           across the random draw; plain locals DIFF (measured 2026-11-08).
-           Re-measured 2026-11-16 (#821 r22): a whole-struct copy
-           `Vec2s prev = mTouch` keeps the stack slot but loads it with
-           ldrh, not ldrsh (10/104); member-wise Vec2s, s16[2] (assigned
-           or brace-initialised) and (&prev)->x are all kept in registers.
-           Kept (#821 r79): `const Vec2s prev = mTouch`, `Vec2s prev(mTouch)`
-           and the copy's fields cast back to s16 are 10 words off (ldrh);
-           the copy taken before the FX_Div is 0x1a4. */
-        volatile s16 prevX = mTouch.x;
-        volatile s16 prevY = mTouch.y;
+        /* The previous point is a Short2, whose empty destructor makes it
+           a non-POD aggregate: it keeps the stack home the ROM gives it
+           across the random draw (strh, then ldrsh). Plain s16 locals, an
+           s16[2] and a POD Vec2s stay in registers or copy with ldrh
+           (#821 r22/r79). */
+        Short2 prev;
+        prev.x = mTouch.x;
+        prev.y = mTouch.y;
         int penX = sTrmpStartTouchX * t + sTrmpIntroFromX * (0x1000 - t);
 
         mTouch.x = (s16)(penX >> 12);
@@ -467,7 +454,7 @@ void dScMgTrampoline_c::StateIntro() {
 
         mTouch.y += ((RAND_FX() - 0x800) << 2) >> 12;
 
-        Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
+        Mg_DrawLine(prev.x, prev.y, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
             func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, func_020126e8(penX), 0, 0);
@@ -617,10 +604,8 @@ void dScMgTrampoline_c::StateWaitExit() {
     }
     {
         int dst;
-        volatile unsigned short fill;
         dst = (int)G2_GetBG3CharPtr();
-        fill = 0;
-        MIi_CpuClear16(fill, (char *)dst, 0x6000);
+        MI_CpuClear16((char *)dst, 0x6000);
     }
     mRoundOver = 1;
     mState = &dScMgTrampoline_c::StateDone;
@@ -778,7 +763,6 @@ int dScMgTrampoline_c::OnGraphCallback3() {
 
 /* dScMgTrampoline_c::OnGraphCallback0, from its vtable slot. */
 int dScMgTrampoline_c::OnGraphCallback0() {
-    volatile u16 fill;
     Vec2s from;
     Vec2s to;
     s16 startX;
@@ -813,8 +797,7 @@ int dScMgTrampoline_c::OnGraphCallback0() {
             }
         }
         dst = (int)G2_GetBG3CharPtr();
-        fill = 0;
-        MIi_CpuClear16(fill, (char *)dst, 0x6000);
+        MI_CpuClear16((char *)dst, 0x6000);
         mTouching = 0;
         mTouchReleased = 0;
     }
@@ -822,8 +805,6 @@ int dScMgTrampoline_c::OnGraphCallback0() {
 }
 
 void dScMgTrampoline_c::InitBrush(int layer) {
-    volatile unsigned short t0;
-    volatile unsigned short t1;
     int tile = 0x7000;
     char *scrPtr;
     char *charPtr;
@@ -854,14 +835,12 @@ void dScMgTrampoline_c::InitBrush(int layer) {
     }
 
     for (i = 0; i < 768; i++) {
-        t0 = tile;
-        MIi_CpuClear16(t0, scrPtr, 2);
+        MI_CpuFill16(scrPtr, tile, 2);
         tile = (unsigned short)(tile + 1);
         scrPtr += 2;
     }
 
-    t1 = 0;
-    MIi_CpuClear16(t1, charPtr, 0x6000);
+    MI_CpuClear16(charPtr, 0x6000);
     GX_LoadBGPltt(sTrmpBrushPltt, 0xe0, 0x20);
 }
 

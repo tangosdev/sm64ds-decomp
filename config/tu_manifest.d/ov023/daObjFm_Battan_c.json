@@ -153,7 +153,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov023_02112080",
+      "symbol": "gFmBattanCollisionFile",
       "address": "0x02112080",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1559"
@@ -281,7 +281,7 @@
       "source": "0x02111b04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov023_02112080",
+      "symbol": "gFmBattanCollisionFile",
       "addend": 0,
       "target_module": "ov023",
       "target_address": "0x02112080"

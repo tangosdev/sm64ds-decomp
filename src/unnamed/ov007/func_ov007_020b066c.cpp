@@ -6,12 +6,12 @@
 #include "Ov007Figure.h"
 
 extern "C" {
-extern void func_ov007_020b283c(void);
+extern void FigureScene_Destroy(void);
 extern void PickerScene_Destroy(void);
-extern void func_ov007_020bf304(void);
-extern void func_ov007_020b6544(void);
-extern void func_ov007_020bcba8(int i);
-extern void func_ov007_020bca40(int i);
+extern void MeshScene_Destroy(void);
+extern void Work_Reset(void);
+extern void Display_LoadScreenSet(int i);
+extern void Display_ShowLayerSet(int i);
 extern void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern void func_ov007_020bd1c0(int i);
 extern void func_ov007_020b131c(void);
@@ -20,13 +20,13 @@ extern void func_ov007_020b131c(void);
 void func_ov007_020b066c(void) {
     switch (gMenuWork->states[0]->previousState) {
     case 6:
-        func_ov007_020b283c();
+        FigureScene_Destroy();
         break;
     case 4:
         PickerScene_Destroy();
         break;
     case 5:
-        func_ov007_020bf304();
+        MeshScene_Destroy();
         gMenuWork->callback(0x11);
         break;
     default:
@@ -36,9 +36,9 @@ void func_ov007_020b066c(void) {
         break;
     }
 
-    func_ov007_020b6544();
-    func_ov007_020bcba8(1);
-    func_ov007_020bca40(0);
+    Work_Reset();
+    Display_LoadScreenSet(1);
+    Display_ShowLayerSet(0);
 
     {
         Ov007Work *bb = gMenuWork;

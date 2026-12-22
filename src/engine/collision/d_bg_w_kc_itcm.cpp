@@ -63,8 +63,8 @@ extern "C" {
    local extern: no header in include/ declares them. */
 }
 s16 func_020396dc(dBgW_Kc *self, KCL_Tri *tri); /* prism -> triangle index */
-void func_020381cc(void *block, int idx, void **out);
-void func_02037eb0(SurfaceInfo *info, CLPS clps, Vector3 *normal);
+void GetCLPSEntry(void *block, int idx, void **out);
+void SetSurfaceInfo(SurfaceInfo *info, CLPS clps, Vector3 *normal);
 
 /* The shared scratch dBgPc at 0x020a0cec, defined (and constructed) by
    d_bg_w_kc.cpp. GetSurfaceInfo fills its surface record, which
@@ -208,8 +208,8 @@ void dBgW_Kc::GetSurfaceInfo(s16 triID, SurfaceInfo &res)
     KCL_Tri *tri = &kclFile->tris[triID];
 
     GetNormal(triID, normal);
-    func_020381cc(&clps, tri->attribute, (void **)&entry);
-    func_02037eb0(&res, *entry, &normal);
+    GetCLPSEntry(&clps, tri->attribute, (void **)&entry);
+    SetSurfaceInfo(&res, *entry, &normal);
 }
 
 void dBgW_Kc::GetNormal(s16 triID, Vector3 &res)

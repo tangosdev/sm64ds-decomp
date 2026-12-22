@@ -130,7 +130,7 @@ struct daPly_c : dActor_c {
            element's deleting destructor; daPly_c::Render indexes it with
            GetBodyModelID(mBodyModelId, 1) and TurnOffToonShading with
            GetBodyModelID(j, 0). The element type is dExtAnm2Model_c, not dExtAnmModel_c:
-           func_ov002_020e5948 allocates every slot with operator new(0x78), which
+           InitModels allocates every slot with operator new(0x78), which
            is sizeof(dExtAnm2Model_c), and builds it with _ZN15dExtAnm2Model_cC1Ev, and the
            only methods called on the elements by their own class are dExtAnm2Model_c's
            (Func_020162C4, Copy). The matched bodies' other accesses all land in
@@ -138,7 +138,7 @@ struct daPly_c : dActor_c {
            (dExtSimpleModel_c::mat4x3), +0x50 (the dExtFrameCtrl_c base) and +0x58 (its
            currFrame), and vtable slots 5 (Render) and 6 (Virtual18).
            FIVE slots: GetBodyModelID returns 4 while mIsMetal is set, and
-           func_ov002_020e5948 builds [4] from wario_metal_model.bmd (arc0 0x54c).
+           InitModels builds [4] from wario_metal_model.bmd (arc0 0x54c).
            CleanupResources deletes [4] on its own after the `i < 4` loop. */
         dExtAnm2Model_c *mBodyModels[5]; /* 0x0dc */
         /* ~daPly_c calls _ZN14dExtAnmModel_cD1Ev on this LAST of the two, and dExtAnmModel_c
@@ -147,7 +147,7 @@ struct daPly_c : dActor_c {
            dExtFrameCtrl_c base (+0x50) and unk_148 at 0x148 was that base's currFrame
            (+0x58). Both are reachable through the member now. */
         dExtAnmModel_c mAnmModel1; /* 0x0f0 */
-        /* EIGHT more models, dExtSimpleModel_c not dExtAnmModel_c: func_ov002_020e5948 news
+        /* EIGHT more models, dExtSimpleModel_c not dExtAnmModel_c: InitModels news
            [0..2] and [4..7] as 0x50 bytes + _ZN17dExtSimpleModel_cC1Ev and only [3] as 0x64 +
            _ZN14dExtAnmModel_cC1Ev (it alone gets SetAnim, and the Yoshi sites that drive
            its frame downcast it). Every other access is dExtSimpleModel_c-level: data,
@@ -159,14 +159,14 @@ struct daPly_c : dActor_c {
            tests `i != 9 && i != 8`, so the ROM itself reads one word past this run in
            those two cases. Kept as written; the read lands in mAnmModel2 below and
            its result is discarded. [0..3] are the per-character head_cap models
-           (Yoshi: yoshi_head) from data_ov002_0210a69c, [4..7] the head_nocap ones
-           (Yoshi: yoshi_head_fill) from data_ov002_0210a6ac; Render pins each to body
+           (Yoshi: yoshi_head) from gPlayerHeadCapModelFiles, [4..7] the head_nocap ones
+           (Yoshi: yoshi_head_fill) from gPlayerHeadNocapModelFiles; Render pins each to body
            bone 15 (face_1). */
         dExtSimpleModel_c *mHeadModels[8]; /* 0x154 */
         /* The other dExtAnmModel_c, destroyed FIRST of the two. 0x174..0x1d8, closing
            exactly at mSleepBubbleModel; mAnimation2 at 0x1c4 was its dExtFrameCtrl_c base. */
         dExtAnmModel_c mAnmModel2; /* 0x174 */
-        /* func_ov002_020e5948 news a 0x50-byte dExtSimpleModel_c here (_ZN17dExtSimpleModel_cC1Ev) and SetFiles it
+        /* InitModels news a 0x50-byte dExtSimpleModel_c here (_ZN17dExtSimpleModel_cC1Ev) and SetFiles it
            from data_ov002_0210da38 (file 0x8004, the bubble d_a_pkn also sleeps
            with); func_ov002_020e444c places it in front of the face, Render draws
            it at mSleepBubbleScale while HasSleepBubble (Yoshi, sleep stage 2)
@@ -179,12 +179,12 @@ struct daPly_c : dActor_c {
         dExtAnmTexPat_c mTexSeqBody[4];   /* 0x1dc */
         dExtAnmMaterial_c mMatChanger[2]; /* 0x22c */
         dExtAnmTexPat_c mTexSeqPlayer[2]; /* 0x254 */
-        /* One saved word per material, per model: func_ov002_020e6bb0 allocates
+        /* One saved word per material, per model: SaveTexImageParams allocates
            numMaterials words and copies each runtime material's +0x1c
-           (TEXIMAGE_PARAM) into them. func_ov002_020e6b74 writes them back
-           (TurnOffToonShading, cap-change phases 3/4) after func_ov002_020e6b3c
+           (TEXIMAGE_PARAM) into them. RestoreTexImageParams writes them back
+           (TurnOffToonShading, cap-change phases 3/4) after ClearTexImageParams
            zeroed them for the untextured flash. Each entry holds the int array
-           func_ov002_020e6bb0 returns for that material. */
+           SaveTexImageParams returns for that material. */
         int *mBodyTexParams[4]; /* 0x27c */
         int *mHeadTexParams[8]; /* 0x28c */
     } mModels;                 /* 0x0dc */
@@ -246,7 +246,7 @@ struct daPly_c : dActor_c {
      * (0x020c16ec) at 0x020c1768 / 0x020c1770 / 0x020c1778, sourced
      * from SurfaceInfo::CopyNormalTo (func_02037dcc). 0x554 and 0x55c were
      * marked padding until those stores were disassembled.
-     * mFloorNormal.y is the slope-test input: func_ov002_020f035c compares it
+     * mFloorNormal.y is the slope-test input: FloorIsSlope compares it
      * against a per-floor-class cosine threshold. */
     Vector3 mFloorNormal; /* 0x554 */
     /* Wall normal, fx12, and the exact counterpart of the floor normal above.
@@ -289,7 +289,7 @@ struct daPly_c : dActor_c {
     /* Body matrix times bone 15 (face_1), stored by func_ov002_020e4768;
        d_a_bmb.cpp's UpdateAttachedPose copies it out for the eating player. */
     union Matrix4x3 mHeadMatrix; /* 0x5ec */
-    /* Yoshi's per-player material word for VS mode. func_ov002_020e5948 sets it
+    /* Yoshi's per-player material word for VS mode. InitModels sets it
        to word +0x20 of material 0 of Yoshi's body model (GetBodyModelID(3))
        plus mPlayerNo * 2; the draw path copies it into word +0x20 of every
        body and head material when gGameMode == 1 and param1 == 3. */
@@ -324,8 +324,8 @@ struct daPly_c : dActor_c {
        More than 0x64000 below it, UpdateToxicDamage hurts the player and
        St_Wait_Init plays anim 5. */
     s32 mToxicSurfaceY; /* 0x650 */
-    /* Yoshi's tongue against walls. TongueWallProbe, run by the tongue
-       grab func_ov002_020d6998 (mHatCharacter 3), casts a dBgCh_Lin between
+    /* Yoshi's tongue against walls. TongueWallProbe, run by
+       UpdateTongue (mHatCharacter 3), casts a dBgCh_Lin between
        two bones of mHeadModels[3] and stores VEC_Distance's distance from
        the first to the hit point here; Behavior scales that model's bone by
        |dist| >> 3 while it is nonzero, and ChangeState zeroes it. */
@@ -338,9 +338,9 @@ struct daPly_c : dActor_c {
      * exact even where the meaning is not yet known.
      *
      * mFloorClass is the slipperiness class, 0..5. It drives five separate
-     * tables: the slope threshold (func_ov002_020f035c), slope accel
-     * (ApplySlopeAccel), slide accel (func_ov002_020f02c8), slide loss
-     * factor (func_ov002_020f030c) and slope decel (GetSlopeDecel).
+     * tables: the slope threshold (FloorIsSlope), slope accel
+     * (ApplySlopeAccel), slide accel (GetSlideAccel), slide loss
+     * factor (GetSlideLossFactor) and slope decel (GetSlopeDecel).
      * It is the DS equivalent of N64's SURFACE_CLASS_*, but authored per
      * triangle in the collision data rather than derived from a surface ID.
      * NOTE the latch at 0x020c1738: if mFloorClass is already 1 the function
@@ -437,7 +437,7 @@ struct daPly_c : dActor_c {
        St_YoshiPower_Init refills mFireBreaths to 2. */
     u16 mFireTimer; /* 0x6be */
     /* u16, not s16: every READ of this slot in the ROM is an ldrh --
-       func_ov002_020e4bb8 tests `< 0x3f` and `& 1`, Behavior passes it to
+       UpdateModels tests `< 0x3f` and `& 1`, Behavior passes it to
        DecIfAbove0_Short(u16*), St_Balloon_Main tests `== 0`. Only the stores
        use short, and a store cannot distinguish the two. Declared signed,
        St_Balloon_Main misses by one word. Same defect as mJumpComboTimer.
@@ -523,7 +523,7 @@ struct daPly_c : dActor_c {
        and started by StartScaleAnim(kind), which sets the step to 1 and
        zeroes mScaleAnimTimer. Kinds 0 and 1 step mScale.y through the tables
        data_ov002_020ff2c0 / data_ov002_020ff230 with X and Z set to
-       (0x1000 - Y) / 2 + 0x1000: 0 after a stomp (func_ov002_020d869c),
+       (0x1000 - Y) / 2 + 0x1000: 0 after a stomp (CheckHitByPlayer),
        1 after St_Squish and a long fall (CheckFallDamage). Kind 2 grows
        the scale to 0x3000, kind 3 shrinks it to 0x1000 (leaving Mega,
        EndMega). Step 0 is idle; starting Mega
@@ -545,7 +545,7 @@ struct daPly_c : dActor_c {
        mFireTimer and mFireBreaths and ends the music. */
     u8 mIsFire;              /* 0x6f8 */
     u8  mIsMetal;            /* 0x6f9 */
-    /* The power-up state as drawn. func_ov002_020e4bb8 copies mIsMetal,
+    /* The power-up state as drawn. UpdateModels copies mIsMetal,
        mIsBalloon, mHasWings and HasNoCap() here after the update (mIsVanish
        goes to mPlayerTexFrame), dropping the power-ups on the off frames of
        the blink when mPowerupTimer or mBalloonTimer is below 0x3f; Render,
@@ -559,7 +559,7 @@ struct daPly_c : dActor_c {
     u8  mHasWings;            /* 0x6ff */
     u8 mDrawnHasWings;        /* 0x700 */
     u8 mDrawnHasNoCap;        /* 0x701 */
-    /* func_ov002_020e4bb8's blink phase: 0, then mPowerupTimer & 1 once the
+    /* UpdateModels's blink phase: 0, then mPowerupTimer & 1 once the
        timer is below 0x3f; a 0 there drops the wings, vanish and metal from
        that frame's drawn copies. */
     u8 mPowerupBlinkOn;     /* 0x702 */
@@ -606,7 +606,7 @@ struct daPly_c : dActor_c {
     /* func_ov002_020e444c skips DropShadowRadHeight while it is set. The
        Headstand, Climb and Grabbed inits set it, 020e444c itself sets it
        when the player is fully transparent, and ChangeState and the balloon
-       blink in func_ov002_020e4bb8 clear it. */
+       blink in UpdateModels clear it. */
     u8 mHideShadow;                      /* 0x717 */
     u8  mLoadedResourceFlags;            /* 0x718 */
     s8  mKeyModelId;            /* 0x719 */
@@ -649,8 +649,8 @@ struct daPly_c : dActor_c {
     u8 mPlayMusicAfterTalk; /* 0x725 */
     /* Set on both players when their attacks meet: ClashAttacks
        (two facing players, actor 0xbf) knocks both back and spawns clash
-       particles 0x12a/0x12b, and func_ov002_020d8360/func_ov002_020d8854
-       latch it on both sides. While it is set, func_ov002_020d8360 ignores
+       particles 0x12a/0x12b, and HitByPlayerAttack/func_ov002_020d8854
+       latch it on both sides. While it is set, HitByPlayerAttack ignores
        that player's hit and UpdatePunchKickAttack skips the attack update.
        St_PunchKick_Init, St_SweepKick_Init and ChangeState clear it. */
     u8 mAttackClashed; /* 0x726 */
@@ -658,7 +658,7 @@ struct daPly_c : dActor_c {
        SetAnimScript stores its parameter byte here (1-based, 0 for
        none) and zeroes mAnimScriptStep, after ChangeAnimScript has
        closed the old one; UpdateAnimScript plays entry mAnimScriptStep of
-       data_ov002_0210a7a0[mAnimScriptId - 1] (anim id, parameter) and steps
+       gPlayerAnimScripts[mAnimScriptId - 1] (anim id, parameter) and steps
        to the next when the animation finishes, until an id of 0. */
     u8 mAnimScriptId;   /* 0x727 */
     u8 mAnimScriptStep; /* 0x728 */
@@ -684,7 +684,7 @@ struct daPly_c : dActor_c {
        mCapFlags to the next phase when it reaches 0. */
     u16 mCapTimer; /* 0x73e */
     /* fx12 weight, 0..0x1000: raised by 0x199 a frame in cap phase 2,
-       lowered in phase 6, and passed every frame to func_ov002_020e6a78,
+       lowered in phase 6, and passed every frame to BlendToonTable,
        which runs Color_Interp over 0x20 palette entries with it. */
     u16 mCapPaletteBlend; /* 0x740 */
     /* How func_ov002_020e640c applies mHeadRot to body bone 15 (face_1):
@@ -717,7 +717,9 @@ struct daPly_c : dActor_c {
        mHeadRotMode. Every access is a halfword. */
     s16 mHeadRot[3]; /* 0x762 */
     /* methods */
-    /* Two of the State objects, as the static members they are. `ST_WAIT`
+    /* The State objects, as the static members they are: the 78 records of
+       the 0x18-stride .bss run from 0x0210ffec, ST_WAIT and ST_OWL first,
+       then the rest in address order. `ST_WAIT`
        mangles to _ZN7daPly_c7ST_WAITE and `ST_OWL` to _ZN7daPly_c6ST_OWLE --
        which is what those two symbols always were, and the reason they read
        as ALL_CAPS constants rather than St_Foo_Bar handlers.
@@ -735,6 +737,82 @@ struct daPly_c : dActor_c {
        extern "C" block there ([dcl.link]/4). */
     static State ST_WAIT;
     static State ST_OWL;
+    static State ST_LEDGE_HANG;
+    static State ST_LEDGE_GRAB;
+    static State ST_CEILING_GRATE;
+    static State ST_YOSHI_POWER;
+    static State ST_SWALLOW;
+    static State ST_IN_YOSHI_MOUTH;
+    static State ST_SMALL_LAUNCH_UP;
+    static State ST_HURT;
+    static State ST_HURT_WATER;
+    static State ST_ELECTROCUTE;
+    static State ST_BURN_FIRE;
+    static State ST_BURN_LAVA;
+    static State ST_DEAD_HIT;
+    static State ST_DEAD_PIT;
+    static State ST_WALK;
+    static State ST_GRABBED;
+    static State ST_TURN_AROUND;
+    static State ST_JUMP;
+    static State ST_FALL;
+    static State ST_THROWN;
+    static State ST_SIDE_FLIP;
+    static State ST_SLIDE_KICK_RECOVER;
+    static State ST_FLY;
+    static State ST_NO_CONTROL;
+    static State ST_DEBUG_FLY;
+    static State ST_WIND_CARRY;
+    static State ST_BALLOON;
+    static State ST_TELEPORT;
+    static State ST_TORNADO_SPIN;
+    static State ST_CANNON;
+    static State ST_SQUISH;
+    static State ST_SHELL;
+    static State ST_STOMACH_SLIDE;
+    static State ST_BUTT_SLIDE;
+    static State ST_DIZZY_STARS;
+    static State ST_HOLD_LIGHT;
+    static State ST_BONK;
+    static State ST_HOLD_HEAVY;
+    static State ST_WALL_SLIDE;
+    static State ST_BOWSER_EARTHQUAKE;
+    static State ST_WALL_JUMP;
+    static State ST_SLOPE_JUMP;
+    static State ST_STUCK_IN_GROUND;
+    static State ST_LAND;
+    static State ST_ON_WALL;
+    static State ST_SPIN;
+    static State ST_TALK;
+    static State ST_CRAZED_CRATE;
+    static State ST_WAIT_QUICKSAND;
+    static State ST_LEVEL_ENTER;
+    static State ST_JUMP_QUICKSAND;
+    static State ST_CROUCH;
+    static State ST_RESPAWN;
+    static State ST_CRAWL;
+    static State ST_BACK_FLIP;
+    static State ST_OPENING_WAKE_UP;
+    static State ST_LONG_JUMP;
+    static State ST_PUNCH_KICK;
+    static State ST_ENDING_FLY;
+    static State ST_GROUND_POUND;
+    static State ST_DIVE;
+    static State ST_THROW;
+    static State ST_GRAB_BOWSER_TAIL;
+    static State ST_SWING_PLAYER;
+    static State ST_SWEEP_KICK;
+    static State ST_SLIDE_KICK;
+    static State ST_CAMERA_ZOOM;
+    static State ST_NULL;
+    static State ST_SWIM;
+    static State ST_WATER_JUMP;
+    static State ST_METAL_WATER_GROUND;
+    static State ST_METAL_WATER_WATER;
+    static State ST_CLIMB;
+    static State ST_HEADSTAND;
+    static State ST_POLE_JUMP;
+    static State ST_HEADSTAND_JUMP;
 
     /* --- vtable. _ZTV7daPly_c (0x0210a83c, ov002) is dActor_c's 31 slots with
            eight overridden and NO new virtuals; see notes/actor-vtables.md.
@@ -1070,7 +1148,7 @@ struct daPly_c : dActor_c {
     int TryEnterBurnLavaState();
     int GetEggWobble(u8 *, u8 *);
     int IsInsideEgg();
-    int func_ov002_020d6998();
+    int UpdateTongue();
     dActor_c *FindEatTarget();
     void ClearMouthObject();
     void ResetYoshiMouthAnim();
@@ -1078,7 +1156,7 @@ struct daPly_c : dActor_c {
     int DropStar();
     void UpdateDizzyStars();
     int ThrowHeldObj();
-    void func_ov002_020db8d8();
+    void SetTongueAttackClsn();
 
     /* Non-virtual helpers that were free functions taking the player as `self`.
        Coined names; parameters stay unnamed because a named parameter in a
@@ -1097,7 +1175,7 @@ struct daPly_c : dActor_c {
     void UpdateScaleAnim();              /* func_ov002_020db704 */
     int TryEnterCannonState();           /* func_ov002_020df34c */
     int TryEnterBigFallLanding();        /* func_ov002_020e2ea0 */
-    void PlayCharacterSound();           /* func_ov002_020e6330 */
+    void LoadCharacterGroup();           /* func_ov002_020e6330 */
 
     void EndAllPowerups();
     void ReleaseHeldAndMouthObjs(const int);
@@ -1128,7 +1206,7 @@ struct daPly_c : dActor_c {
     int IsFacingDownhill();
     int ApplySlopeAccel();
     int SnapToSlideGround();
-    int func_ov002_020c06fc(const int);
+    int UpdateSliding(const int);
     int FloorIsSlippery();
     int CheckWaterEntry(const int);
     int CheckGroundEvents();
@@ -1257,20 +1335,20 @@ struct daPly_c : dActor_c {
     int IsFallingOutOfLevel();
     void UpdateCameraMode();
     void TryEnterCameraZoomState();
-    int func_ov002_020cac60();
+    int CheckLookUpWarp();
     void LookAtCamera();
-    int func_ov002_020cb354();
-    int func_ov002_020cb400();
-    void func_ov002_020cb474();
+    int PlayClimbUpSound();
+    int PlaySlideDownSound();
+    void AddTreeLeafParticles();
     int func_ov002_020cbea8();
     int func_ov002_020cc01c();
     void func_ov002_020cc05c(const u16);
-    void func_ov002_020cc660(const int);
+    void TiltBodyGroundShell(const int);
     void SplitSpeedByPitch(const int, int *, int *);
     void func_ov002_020cd364();
     void func_ov002_020cd448();
     void UpdateSwimPitch();
-    void func_ov002_020cd71c();
+    void UpdateSwimmingYaw();
     int TryEnterWaterJumpState();
     int UpdateSwimWaterSurface();
     void ClampSwimHeight();
@@ -1281,7 +1359,7 @@ struct daPly_c : dActor_c {
     void UpdateWaterCamera();
     int UpdateSwimHealth();
     fx32 ScaleSwimSpeed(const fx32);
-    int func_ov002_020cef84();
+    int CheckCeilingHit();
     int GetCeilingGrateY();
     void UpdateCeilingGrateMove();
     void StopMoving();
@@ -1297,11 +1375,11 @@ struct daPly_c : dActor_c {
     int HasLowCeiling();
     int CheckCrouchJump();
     int TryCrouchAttack();
-    void func_ov002_020d1f78(const u32);
+    void AnimAndAudioForHoldWalk(const u32);
     int HasSleepBubble();
     void FallAsleep();
     int CheckWaitCancels(const int);
-    int func_ov002_020d2da0();
+    int CheckWakeUp();
     void UpdateSleepBubble();
     int func_ov002_020d2fdc();
     void TurnAround();
@@ -1319,14 +1397,14 @@ struct daPly_c : dActor_c {
     int func_ov002_020d6790();
     int TrySwallowPlayer(daPly_c *);
     int TakeIntoMouth(dActor_c *);
-    void func_ov002_020d71ec(const int);
+    void RetractTongue(const int);
     void EndFire();
     void InitFire();
     void TryBecomeFireYoshi();
     int IsVulnerable();
-    int func_ov002_020d8360(daPly_c *, const u32);
+    int HitByPlayerAttack(daPly_c *, const u32);
     int func_ov002_020d853c(dActor_c *);
-    int func_ov002_020d869c();
+    int CheckHitByPlayer();
     void func_ov002_020d8854();
     int ClashAttacks(daPly_c *, daPly_c *);
     void UpdatePunchKickAttack(const int);
@@ -1348,9 +1426,9 @@ struct daPly_c : dActor_c {
     void SetKickAttackClsn();
     void SetSecondPunchAttackClsn();
     void SetFirstPunchAttackClsn();
-    void func_ov002_020dc020();
+    void SetGrabAttackClsn();
     void SetAttackClsn(const Vector3 *, const fx32, const fx32, const u32, const u32);
-    void func_ov002_020dc560();
+    void UpdateAirWithTurn();
     void TiltBodyButtSlide();
     int DeflectSlideOffWall();
     void StartPunchKickStep();
@@ -1360,13 +1438,13 @@ struct daPly_c : dActor_c {
     int BeginAttack();
     void UpdateBalloonWobble(s16 *, s16 *);
     void EndBalloon();
-    int func_ov002_020dec70();
+    int CheckVerticalWind();
     void EndWings();
     int IsFlying();
     void func_ov002_020e04a4();
     int GetLandingAnim();
     int TryEnterCrazedCrateState(dActor_c *);
-    void func_ov002_020e0f38(const int);
+    void StartCrazedCrateBounce(const int);
     void UpdateYoshiFlutter();
     void PlayJumpSound(const int);
     int CheckAirCancels();
@@ -1383,9 +1461,9 @@ struct daPly_c : dActor_c {
     void func_ov002_020e444c();
     void func_ov002_020e4768();
     int func_ov002_020e4990();
-    void func_ov002_020e4bb8();
-    void func_ov002_020e5948();
-    void func_ov002_020e6350();
+    void UpdateModels();
+    void InitModels();
+    void LoadCharacterBgmGroup();
     void InitBodyClsn();
     void func_ov002_020e640c();
     void ResetHeadAndSpineRot();
@@ -1407,13 +1485,13 @@ struct daPly_c : dActor_c {
     int TurnIntoYoshiEgg();
     int BeSpitOut();
     int IsHiddenInYoshiMouth();
-    int func_ov002_020d85fc(daPly_c *, int);
+    int TryBeGrabbed(daPly_c *, int);
     void func_ov002_020d8838();
     int BounceOffPlayer();
     void BeThrown(int, int, short);
     int GrabbedBy(dActor_c *);
     int KnockBack(int, int, int);
-    void func_ov002_020dc09c();
+    void SetFireBreathAttackClsn();
     int IsTornadoSpinning();
     int func_ov002_020df7f4();
     void UpdateFlyMotion();

@@ -77,10 +77,12 @@ struct System {
        spawn (SPLEmitter_Init) clears it. */
     Vector3 velocity; /* 0x2c */
     /* SPLEmitter_Update advances it; the update walk retires the system once it
-       passes the definition's callbackValue. */
+       passes the definition's emitterLifeTime. */
     u16 age; /* 0x38 */
-    /* simpleCallback_c copies this value in both directions. */
-    s16 callbackValue;             /* 0x3a */
+    /* The fraction of a particle SPLEmitter_EmitParticles carries from one
+       emission to the next (pret's SPLEmitter::emissionCountFractional).
+       simpleCallback_c copies it in both directions. */
+    s16 emissionCountFractional;   /* 0x3a */
     Vector3_16f direction;         /* 0x3c */
     u8 pad_042[0x02];
     /* SPLEmitter_Init copies it from the definition and SPLEmitter_EmitParticles scales

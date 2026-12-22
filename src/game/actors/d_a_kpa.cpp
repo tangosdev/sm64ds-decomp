@@ -30,7 +30,7 @@
  *    the `obj` copy of `this` in Bowser_IsAnimAtLastFrame.
  *  - Address-named callees with a known body but no header: func_020092c4 eases
  *    a camera vector toward a target (d_camera.cpp); func_0200fa04 spawns the
- *    boss landing dust (d_actor.cpp); func_02038408 is the
+ *    boss landing dust (d_actor.cpp); dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer is the
  *    UpdateContinuousExceptSlot0 veneer; func_02011d50 / func_02011cfc are the
  *    Sound.cpp init/cleanup veneers; HitByBowserLanding is a daPly_c state
  *    transition. The unnamed arguments of daPly_c::Hurt and
@@ -253,7 +253,7 @@ extern "C" {
 extern dCamera_c *gCamera;
 /* Eases a camera vector toward a target; 1 when it arrives (d_camera.cpp). */
 extern int func_020092c4(void *, void *, void *);
-extern AnimFile data_ov060_0211acd0;
+extern AnimFile sKoopaDeadStAnimationFile;
 extern const unsigned char data_ov060_02119264[];
 extern PmfEnt sBowserHoldStateTable[];
 /* Sound::Play(3, id, pos) (sound/Sound.cpp). The legacy shards passed a third
@@ -261,14 +261,14 @@ extern PmfEnt sBowserHoldStateTable[];
  * signature. */
 /* Veneer to dBgCh_Actr::UpdateContinuousExceptSlot0. */
 extern PmfEnt sBowserStateTable[];
-extern AnimFile data_ov060_0211ac88;
-extern AnimFile data_ov060_0211ac60;
-extern AnimFile data_ov060_0211abe0;
-extern AnimFile data_ov060_0211acd8;
-extern AnimFile data_ov060_0211acf0;
-extern AnimFile data_ov060_0211ac20;
-extern AnimFile data_ov060_0211ac68;
-extern AnimFile data_ov060_0211ac70;
+extern AnimFile sKoopaDamageAnimationFile;
+extern AnimFile sKoopaDeadAnimationFile;
+extern AnimFile sKoopaFire2AnimationFile;
+extern AnimFile sKoopaFire3AnimationFile;
+extern AnimFile sKoopaFire3StAnimationFile;
+extern AnimFile sKoopaFireStAnimationFile;
+extern AnimFile sKoopaFireAnimationFile;
+extern AnimFile sKoopaFireEdAnimationFile;
 extern s16 data_ov060_0211a4e0[];
 /* Sound.cpp 0xc-byte cleanup veneer. */
 extern void func_02011cfc(void);
@@ -280,29 +280,29 @@ extern void func_02011cfc(void);
  *                               / six texture sequences), indexed by i:
  *                               LoadFile, then ->Release()
  *   gKoopaKeyModelFile          Bowser's key model handle in ov089
- *   data_ov060_0211b208         a model handle (ModelFile)
+ *   gKpaShwaveModelFile         the shock-wave model handle daFRing_c defines
  *   sKoopaModelFile             Bowser's model handle (ModelFile) */
 extern SharedFilePtr *const sKoopaAnimationFiles[];
 extern SharedFilePtr *const sKoopaTextureSequenceFiles[];
 extern ModelFile gKoopaKeyModelFile;
 /* daFRing_c defines this handle. decl_common.h no longer declares it. */
-extern ModelFile data_ov060_0211b208;
+extern ModelFile gKpaShwaveModelFile;
 extern ModelFile sKoopaModelFile;
-extern TexSeqFile data_ov060_0211ac28;
+extern TexSeqFile sKoopaWaitTextureSequenceFile;
 /* The other texture-pattern handles InitAnimation picks from. */
-extern TexSeqFile data_ov060_0211ac40;
-extern TexSeqFile data_ov060_0211acb8;
-extern TexSeqFile data_ov060_0211ac10;
-extern TexSeqFile data_ov060_0211abf0;
-extern TexSeqFile data_ov060_0211ac30;
+extern TexSeqFile sKoopaDamage2StTextureSequenceFile;
+extern TexSeqFile sKoopaDamage2EdTextureSequenceFile;
+extern TexSeqFile sKoopaDeadTextureSequenceFile;
+extern TexSeqFile sKoopaThrowTextureSequenceFile;
+extern TexSeqFile sKoopaHoldTextureSequenceFile;
 /* Animation handles 0x11, 0x12, 0x18, 0x19, 0xf and 0xd, the ones the footfall
  * windows in UpdateFootfalls compare against. */
-extern AnimFile data_ov060_0211acb0;
-extern AnimFile data_ov060_0211ac00;
-extern AnimFile data_ov060_0211ace0;
-extern AnimFile data_ov060_0211aca0;
-extern AnimFile data_ov060_0211abf8;
-extern AnimFile data_ov060_0211ac90;
+extern AnimFile sKoopaWalkAnimationFile;
+extern AnimFile sKoopaWalkEdAnimationFile;
+extern AnimFile sKoopaDushStAnimationFile;
+extern AnimFile sKoopaDushAnimationFile;
+extern AnimFile sKoopaVexingAnimationFile;
+extern AnimFile sKoopaStandUpAnimationFile;
 /* The arena-tilt table walked by ActTiltLavaPlatform. Rows of three halfwords
  * (sign, scale, end frame). One object; the +2 and +4 column labels are
  * symbols inside it. The linker aligns a section to 4, so those labels are
@@ -314,7 +314,7 @@ extern const short data_ov060_02119298[];
 extern const unsigned char data_ov060_02119268[];
 }
 extern void func_02012694(unsigned int id, const Vector3 *v);
-void func_02038408(dBgCh_Actr *self);
+void dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(dBgCh_Actr *self);
 extern unsigned char NumStars(void);
 
 /* The two destructor bodies are defined first so their D1/D0 groups lead the
@@ -403,7 +403,7 @@ int daKpa_c::InitResources()
     for (i = 0; i < 6; i++)
         dExtAnmTexPat_c::LoadFile(*sKoopaTextureSequenceFiles[i]);
 
-    dExtSimpleModel_c::LoadFile(data_ov060_0211b208);
+    dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile);
     dExtSimpleModel_c::LoadFile(gKoopaKeyModelFile);
 
     if (this->mShadowModel.InitCylinder() == 0)
@@ -412,9 +412,10 @@ int daKpa_c::InitResources()
     InitAnimation(BOWSER_ANIM_IDLE, 0);
 
     dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
-                             *(BTP_File *)data_ov060_0211ac28.filePtr);
+                             *(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr);
 
-    this->mTextureSequence.SetFile(*(BTP_File *)data_ov060_0211ac28.filePtr, 0, 0x1000, 0);
+    this->mTextureSequence.SetFile(*(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr, 0, 0x1000,
+                                   0);
 
     this->mTextureSequence.SetFlags(0x40000000);
 
@@ -552,7 +553,7 @@ int daKpa_c::Render()
     mTextureSequence.Advance();
     mTextureSequence.Update(mAnmModel.data);
     /* dExtAnmModel_c's slot-5 Render(const VecFx32 *) takes the scale vector;
-     * daKpa2Bg_c::Render makes the same call on its mModel2. */
+     * daKpa2Bg_c::Render makes the same call on its mStageModel. */
     mAnmModel.Render(&mScale);
     return 1;
 }
@@ -584,7 +585,7 @@ int daKpa_c::CleanupResources()
         sKoopaAnimationFiles[i]->Release();
     for (i = 0; i < 6; i++)
         sKoopaTextureSequenceFiles[i]->Release();
-    data_ov060_0211b208.Release();
+    gKpaShwaveModelFile.Release();
     gKoopaKeyModelFile.Release();
     func_02011cfc();
     return 1;
@@ -1214,29 +1215,29 @@ void daKpa_c::ActDefault() {
 
 /*
 State BOWSER_STATE_ANIM_CHAIN (0xf): mHorzSpeed 0. While animation 8 is playing
-(data_ov060_0211ac20 is entry 8 of the animation table), sound 0xb5 plays when
+(sKoopaFireStAnimationFile is entry 8 of the animation table), sound 0xb5 plays when
 frame 8 is crossed. At the last frame of an animation: after animation 8
-(data_ov060_0211ac20) start animation 6, after animation 6 (data_ov060_0211ac68)
-start animation 7, after animation 7 (data_ov060_0211ac70) go back to
+(sKoopaFireStAnimationFile) start animation 6, after animation 6 (sKoopaFireAnimationFile)
+start animation 7, after animation 7 (sKoopaFireEdAnimationFile) go back to
 BOWSER_STATE_IDLE, and after any other animation (the one playing when the state
 is entered) start animation 8; the three are started with 0x40000000 (play once). */
 void daKpa_c::ActBreathFire() {
     this->mHorzSpeed = 0;
-    if ((int)this->mAnmModel.file == (int)data_ov060_0211ac20.filePtr) {
+    if ((int)this->mAnmModel.file == (int)sKoopaFireStAnimationFile.filePtr) {
         if (this->mAnmModel.WillHitFrame(8)) {
             func_02012694(BOWSER_SND_B5, &mCamSpacePos);
         }
     }
     if (Bowser_IsAnimAtLastFrame() == 0) return;
-    if ((int)this->mAnmModel.file == (int)data_ov060_0211ac20.filePtr) {
+    if ((int)this->mAnmModel.file == (int)sKoopaFireStAnimationFile.filePtr) {
         InitAnimation(6, 0x40000000);
         return;
     }
-    if ((int)this->mAnmModel.file == (int)data_ov060_0211ac68.filePtr) {
+    if ((int)this->mAnmModel.file == (int)sKoopaFireAnimationFile.filePtr) {
         InitAnimation(7, 0x40000000);
         return;
     }
-    if ((int)this->mAnmModel.file == (int)data_ov060_0211ac70.filePtr) {
+    if ((int)this->mAnmModel.file == (int)sKoopaFireEdAnimationFile.filePtr) {
         this->mState = BOWSER_STATE_IDLE;
         return;
     }
@@ -1384,7 +1385,7 @@ void daKpa_c::ActTeleport() {
 
 /*
 State BOWSER_STATE_FIRE_BREATH (8). While animation 0x15 plays, or animation 0x16
-after frame 0x2a (data_ov060_0211acd8 and data_ov060_0211acf0 are entries 0x15
+after frame 0x2a (sKoopaFire3AnimationFile and sKoopaFire3StAnimationFile are entries 0x15
 and 0x16 of the animation table): keep the looping sound 0x180 going, spawn a
 KOOPAFIRE every 5th frame of mFireTimer at his position plus 200 units out along
 mPrevAngle.y and 0xb4000 (180 units) up, with the angles mPrevAngle.x/.y/.z as
@@ -1394,8 +1395,8 @@ BOWSER_COND_BREATHING is set every call. At the last frame of an animation, by
 mStep: 0 starts animation 0x16 (once) with sound 0xb5, 1 starts 0x15 (looping),
 2 starts 0x17 (once), 3 goes to BOWSER_STATE_IDLE and clears the flag. */
 void daKpa_c::ActSpitFireIntoSky() {
-    if (mAnmModel.file == data_ov060_0211acd8.filePtr ||
-        (mAnmModel.file == data_ov060_0211acf0.filePtr &&
+    if (mAnmModel.file == sKoopaFire3AnimationFile.filePtr ||
+        (mAnmModel.file == sKoopaFire3StAnimationFile.filePtr &&
          (u16)((u32)mAnmModel.currFrame >> 12) > 0x2a)) {
         int frame = (u16)((u32)mAnmModel.currFrame >> 12);
         if (mSoundID != 0x180)
@@ -1667,7 +1668,7 @@ void daKpa_c::ActHitEdge() {
 /*
 State BOWSER_STATE_FIREBALLS (9). On the first frame choose mFireballShots: 3 if
 the target daPly_c has 4 or fewer health (daPly_c::GetHealth), else a random 1 to 3
-(also when there is no daPly_c). When animation 0x14 (data_ov060_0211abe0 is entry
+(also when there is no daPly_c). When animation 0x14 (sKoopaFire2AnimationFile is entry
 0x14 of the animation table) will cross frame 5, spawn a fireball (SpawnFireball,
 horizontal speed 0x1e000 = 30.0, second fx32 argument 0xa000) at his position
 plus 0xe8 (232) units out along mAngle.y and 0x58000 (88 units) up, with sound
@@ -1686,7 +1687,7 @@ void daKpa_c::ActSpitFireOntoFloor() {
             this->mFireballShots = 3;
         }
     }
-    if ((int)this->mAnmModel.file == (int)data_ov060_0211abe0.filePtr) {
+    if ((int)this->mAnmModel.file == (int)sKoopaFire2AnimationFile.filePtr) {
         if (this->mAnmModel.WillHitFrame(5)) {
             Vector3 pos = mPos;
             Vector3_16 dir = mAngle;
@@ -1699,7 +1700,7 @@ void daKpa_c::ActSpitFireOntoFloor() {
         }
     }
     if (Bowser_IsAnimAtLastFrame() != 0) {
-        if ((int)this->mAnmModel.file == (int)data_ov060_0211abe0.filePtr) {
+        if ((int)this->mAnmModel.file == (int)sKoopaFire2AnimationFile.filePtr) {
             this->mStep++;
             if (this->mStep >= this->mFireballShots) {
                 this->mState = BOWSER_STATE_IDLE;
@@ -2132,14 +2133,14 @@ void daKpa_c::FlyBackDead() {
 /*
 Defeat step 1: airborne after the launch. Sets unk_422, runs the landing-dust
 helper on mStepCounter; on a fresh ground hit it starts animation 5 once when the
-current animation is animation 0 (data_ov060_0211ac88 is entry 0 of the
+current animation is animation 0 (sKoopaDamageAnimationFile is entry 0 of the
 animation table) and halves mHorzSpeed; once on the ground without a fresh hit
 it zeroes the speed and advances. LoopLayDownAnimation runs every call. */
 void daKpa_c::DeadBounce() {
     this->unk_422 = 1;
     BounceEffects(&this->mStepCounter);
     if (this->mWithMeshClsn.JustHitGround()) {
-        if ((int)this->mAnmModel.file == (int)data_ov060_0211ac88.filePtr) {
+        if ((int)this->mAnmModel.file == (int)sKoopaDamageAnimationFile.filePtr) {
             InitAnimation(5, 0x40000000);
         }
         this->mHorzSpeed >>= 1;
@@ -2155,7 +2156,7 @@ void daKpa_c::DeadBounce() {
 
 /*
 Defeat step 2: wait for the daPly_c. LoopLayDownAnimation runs first. Returns 1
-when the current animation is animation 3 (data_ov060_0211ac60 is entry 3 of the
+when the current animation is animation 3 (sKoopaDeadAnimationFile is entry 3 of the
 animation table), a target daPly_c exists, he is within 0x258000 (600 units)
 horizontally and the daPly_c's facing differs from the angle to the daPly_c by
 more than 0x6000 (135 degrees), that is, he is looking toward Bowser; otherwise
@@ -2163,7 +2164,7 @@ more than 0x6000 (135 degrees), that is, he is looking toward Bowser; otherwise
 int daKpa_c::DeadWaitForMario() {
     int r = 0;
     LoopLayDownAnimation();
-    if ((int)this->mAnmModel.file == (int)data_ov060_0211ac60.filePtr) {
+    if ((int)this->mAnmModel.file == (int)sKoopaDeadAnimationFile.filePtr) {
         if (this->mTargetPlayer != 0) {
             int *targetPos = &this->mTargetPlayer->mPos.x;
             struct Vector3 v;
@@ -2503,8 +2504,9 @@ handler for mState from the table at sBowserStateTable (each row is a slot and
 a packed target; target bit 0 selects a call through the vtable slot, the rest
 is the this-adjustment), count mTimer, and on a state change reset mStep and
 mTimer. Then: dActor_c::UpdatePos with the body collider; update the floor
-collider (variant 1 uses func_02038408, others the continuous update); on the
-ground, copy the floor normal into mGroundNormal and remember mLastGroundPos;
+collider (variant 1 uses dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer, others
+the continuous update); on the ground, copy the floor normal into mGroundNormal
+and remember mLastGroundPos;
 with mBounceOnLand set, a fresh ground hit makes mSpeed.y -60 percent of itself,
 at most 0x14000 (20.0); otherwise, when the floor normal's Y is non-zero,
 mSpeed.y is recomputed from the floor normal and mSpeed.x/mSpeed.z, minus 0x8000.
@@ -2541,7 +2543,7 @@ void daKpa_c::FreeUpdate() {
     this->UpdatePos(&this->mdCcAcPos_c);
 
     if (this->mVariantID == 1)
-        func_02038408(&this->mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(&this->mWithMeshClsn);
     else
         dBgCh_Actr_UpdateContinuous_Veneer(&this->mWithMeshClsn);
 
@@ -2762,12 +2764,12 @@ void daKpa_c::SetTangible(int enable) {
 }
 
 /*
-When the current animation has finished and is animation 5 (data_ov060_0211acd0
+When the current animation has finished and is animation 5 (sKoopaDeadStAnimationFile
 is entry 5 of the animation table), start animation 3 (looping). */
 void daKpa_c::LoopLayDownAnimation() {
     int finished = this->mAnmModel.Finished();
     if (!finished) return;
-    if ((int)this->mAnmModel.file != (int)data_ov060_0211acd0.filePtr)
+    if ((int)this->mAnmModel.file != (int)sKoopaDeadStAnimationFile.filePtr)
         return;
     InitAnimation(3, 0);
 }
@@ -2876,7 +2878,7 @@ sKoopaAnimationFiles; each handle's filePtr is the file) and pick the texture
 pattern that goes with it. The third parameter reaches dExtAnmModel_c::SetAnim
 unchanged as its flags word. Callers pass 0 or 0x40000000; the top two bits of an Animation's flag word choose between wrapping and clamping at the end (see
 dExtFrameCtrl_c::WillHitFrame), so 0x40000000 reads as play-once and 0 as looping.
-Texture pattern by idx: 1 uses data_ov060_0211ac40, 2 acb8 and 0xa ac30 (all
+Texture pattern by idx: 1 uses sKoopaDamage2StTextureSequenceFile, 2 acb8 and 0xa ac30 (all
 with texture-sequence flags 0x40000000); 3 and 5 use ac10, 0xe uses abf0, and
 every other idx (0 included) uses ac28 (these three with flags 0). */
 void daKpa_c::InitAnimation(int idx, int animFlags) {
@@ -2884,40 +2886,46 @@ void daKpa_c::InitAnimation(int idx, int animFlags) {
     switch (idx) {
     case 1:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
-                                 *(BTP_File *)data_ov060_0211ac40.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)data_ov060_0211ac40.filePtr, 0, 0x1000, 0);
+                                 *(BTP_File *)sKoopaDamage2StTextureSequenceFile.filePtr);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDamage2StTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case 2:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
-                                 *(BTP_File *)data_ov060_0211acb8.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)data_ov060_0211acb8.filePtr, 0, 0x1000, 0);
+                                 *(BTP_File *)sKoopaDamage2EdTextureSequenceFile.filePtr);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDamage2EdTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case 3:
     case 5:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
-                                 *(BTP_File *)data_ov060_0211ac10.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)data_ov060_0211ac10.filePtr, 0, 0x1000, 0);
+                                 *(BTP_File *)sKoopaDeadTextureSequenceFile.filePtr);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaDeadTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     case 14:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
-                                 *(BTP_File *)data_ov060_0211abf0.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)data_ov060_0211abf0.filePtr, 0, 0x1000, 0);
+                                 *(BTP_File *)sKoopaThrowTextureSequenceFile.filePtr);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaThrowTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     case 10:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
-                                 *(BTP_File *)data_ov060_0211ac30.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)data_ov060_0211ac30.filePtr, 0, 0x1000, 0);
+                                 *(BTP_File *)sKoopaHoldTextureSequenceFile.filePtr);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaHoldTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0x40000000);
         return;
     case 0:
     default:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
-                                 *(BTP_File *)data_ov060_0211ac28.filePtr);
-        this->mTextureSequence.SetFile(*(BTP_File *)data_ov060_0211ac28.filePtr, 0, 0x1000, 0);
+                                 *(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr);
+        this->mTextureSequence.SetFile(*(BTP_File *)sKoopaWaitTextureSequenceFile.filePtr, 0,
+                                       0x1000, 0);
         this->mTextureSequence.SetFlags(0);
         return;
     }
@@ -2925,16 +2933,16 @@ void daKpa_c::InitAnimation(int idx, int animFlags) {
 
 /*
 Row number for the mouth fire in daKpaFire_c, or -1. While animation 8 plays
-(data_ov060_0211ac20 is entry 8 of the animation table) the row is the whole
+(sKoopaFireStAnimationFile is entry 8 of the animation table) the row is the whole
 frame number minus 0x31 from frame 0x31 on; while animation 6 plays
-(data_ov060_0211ac68) it is the frame number plus 0xb; otherwise -1. */
+(sKoopaFireAnimationFile) it is the frame number plus 0xb; otherwise -1. */
 int daKpa_c::GetMouthFireRow() {
     int anim = (int)this->mAnmModel.file;
-    if (anim == (int)data_ov060_0211ac20.filePtr) {
+    if (anim == (int)sKoopaFireStAnimationFile.filePtr) {
         unsigned int frame = ((unsigned int)this->mAnmModel.currFrame << 4) >> 0x10;
         if (frame >= 0x31) return frame - 0x31;
     }
-    if (anim == (int)data_ov060_0211ac68.filePtr) {
+    if (anim == (int)sKoopaFireAnimationFile.filePtr) {
         return (((unsigned int)this->mAnmModel.currFrame << 4) >> 0x10) + 0xb;
     }
     return -1;
@@ -2946,7 +2954,7 @@ frame number n is tested against windows that pick a foot point: 1 means
 mFootPosA, 2 means mFootPosB. Animation 0x11: n 0x14..0x17 is B, n == 0x29 or
 n < 2 is A. 0x12: 0xf..0x12 is B. 0x18: n >= 0x1c is A. 0x19: 6..9 is B, n >= 0xf
 is A. 0xf: 0x10..0x13 is A, 0x1e..0x21 is B, 0x2d..0x30 is A. 0xd: 0xa..0xd is A,
-0x18..0x1b is B. (The six handles data_ov060_0211acb0, ac00, ace0, aca0, abf8 and
+0x18..0x1b is B. (The six handles sKoopaWalkAnimationFile, ac00, ace0, aca0, abf8 and
 ac90 are entries 0x11, 0x12, 0x18, 0x19, 0xf and 0xd of the animation table.)
 mFootfallLatch remembers that the previous frame was in a window, so the effect
 fires only on entering one: huge landing dust at the chosen foot point, sound
@@ -2962,30 +2970,30 @@ void daKpa_c::UpdateFootfalls() {
     int foot = 0;
     this->mFootfallLatch = 0;
 
-    if (anim == (int)data_ov060_0211acb0.filePtr) {
+    if (anim == (int)sKoopaWalkAnimationFile.filePtr) {
         if (n >= 0x14 && n <= 0x17)
             foot = 2;
         else if (n == 0x29 || n < 2)
             foot = 1;
-    } else if (anim == (int)data_ov060_0211ac00.filePtr) {
+    } else if (anim == (int)sKoopaWalkEdAnimationFile.filePtr) {
         if (n >= 0xf && n <= 0x12)
             foot = 2;
-    } else if (anim == (int)data_ov060_0211ace0.filePtr) {
+    } else if (anim == (int)sKoopaDushStAnimationFile.filePtr) {
         if (n >= 0x1c)
             foot = 1;
-    } else if (anim == (int)data_ov060_0211aca0.filePtr) {
+    } else if (anim == (int)sKoopaDushAnimationFile.filePtr) {
         if (n >= 6 && n <= 9)
             foot = 2;
         else if (n >= 0xf)
             foot = 1;
-    } else if (anim == (int)data_ov060_0211abf8.filePtr) {
+    } else if (anim == (int)sKoopaVexingAnimationFile.filePtr) {
         if (n >= 0x10 && n <= 0x13)
             foot = 1;
         else if (n >= 0x1e && n <= 0x21)
             foot = 2;
         else if (n >= 0x2d && n <= 0x30)
             foot = 1;
-    } else if (anim == (int)data_ov060_0211ac90.filePtr) {
+    } else if (anim == (int)sKoopaStandUpAnimationFile.filePtr) {
         if (n >= 0xa && n <= 0xd)
             foot = 1;
         else if (n >= 0x18 && n <= 0x1b)
@@ -3019,40 +3027,40 @@ void daKpa_c::UpdateFootfalls() {
  * file handle (the @NNN nodes and .data descriptors are compiler
  * temporaries), then the three pointer-to-member state tables. */
 ModelFile sKoopaModelFile(ASSET_KOOPA_MODEL_BMD);
-AnimFile data_ov060_0211ac88(ASSET_KOOPA_DAMAGE_BCA);
-AnimFile data_ov060_0211ac50(ASSET_KOOPA_DAMAGE2_ST_BCA);
-AnimFile data_ov060_0211ac58(ASSET_KOOPA_DAMAGE2_ED_BCA);
-AnimFile data_ov060_0211ac60(ASSET_KOOPA_DEAD_BCA);
-AnimFile data_ov060_0211ac18(ASSET_KOOPA_DEAD_ED_BCA);
-AnimFile data_ov060_0211acd0(ASSET_KOOPA_DEAD_ST_BCA);
-AnimFile data_ov060_0211ac68(ASSET_KOOPA_FIRE_BCA);
-AnimFile data_ov060_0211ac70(ASSET_KOOPA_FIRE_ED_BCA);
-AnimFile data_ov060_0211ac20(ASSET_KOOPA_FIRE_ST_BCA);
-AnimFile data_ov060_0211ac80(ASSET_KOOPA_HOLD_BCA);
-AnimFile data_ov060_0211abe8(ASSET_KOOPA_HOLD_ST_BCA);
-AnimFile data_ov060_0211ac48(ASSET_KOOPA_JUMP1_BCA);
-AnimFile data_ov060_0211ac38(ASSET_KOOPA_JUMP2_BCA);
-AnimFile data_ov060_0211ac90(ASSET_KOOPA_STAND_UP_BCA);
-AnimFile data_ov060_0211ac98(ASSET_KOOPA_THROW_BCA);
-AnimFile data_ov060_0211abf8(ASSET_KOOPA_VEXING_BCA);
-AnimFile data_ov060_0211aca8(ASSET_KOOPA_WAIT1_BCA);
-AnimFile data_ov060_0211acb0(ASSET_KOOPA_WALK_BCA);
-AnimFile data_ov060_0211ac00(ASSET_KOOPA_WALK_ED_BCA);
-AnimFile data_ov060_0211ac08(ASSET_KOOPA_WALK_ST_BCA);
-AnimFile data_ov060_0211abe0(ASSET_KOOPA_FIRE2_BCA);
-AnimFile data_ov060_0211acd8(ASSET_KOOPA_FIRE3_BCA);
-AnimFile data_ov060_0211acf0(ASSET_KOOPA_FIRE3_ST_BCA);
-AnimFile data_ov060_0211ace8(ASSET_KOOPA_FIRE3_ED_BCA);
-AnimFile data_ov060_0211ace0(ASSET_KOOPA_DUSH_ST_BCA);
-AnimFile data_ov060_0211aca0(ASSET_KOOPA_DUSH_BCA);
-AnimFile data_ov060_0211acc8(ASSET_KOOPA_DUSH_ED_BCA);
-AnimFile data_ov060_0211acc0(ASSET_KOOPA_STRETCH_BCA);
-TexSeqFile data_ov060_0211ac40(ASSET_KOOPA_DAMAGE2_ST_BTP);
-TexSeqFile data_ov060_0211acb8(ASSET_KOOPA_DAMAGE2_ED_BTP);
-TexSeqFile data_ov060_0211ac10(ASSET_KOOPA_DEAD_BTP);
-TexSeqFile data_ov060_0211abf0(ASSET_KOOPA_THROW_BTP);
-TexSeqFile data_ov060_0211ac28(ASSET_KOOPA_WAIT_BTP);
-TexSeqFile data_ov060_0211ac30(ASSET_KOOPA_HOLD_BTP);
+AnimFile sKoopaDamageAnimationFile(ASSET_KOOPA_DAMAGE_BCA);
+AnimFile sKoopaDamage2StAnimationFile(ASSET_KOOPA_DAMAGE2_ST_BCA);
+AnimFile sKoopaDamage2EdAnimationFile(ASSET_KOOPA_DAMAGE2_ED_BCA);
+AnimFile sKoopaDeadAnimationFile(ASSET_KOOPA_DEAD_BCA);
+AnimFile sKoopaDeadEdAnimationFile(ASSET_KOOPA_DEAD_ED_BCA);
+AnimFile sKoopaDeadStAnimationFile(ASSET_KOOPA_DEAD_ST_BCA);
+AnimFile sKoopaFireAnimationFile(ASSET_KOOPA_FIRE_BCA);
+AnimFile sKoopaFireEdAnimationFile(ASSET_KOOPA_FIRE_ED_BCA);
+AnimFile sKoopaFireStAnimationFile(ASSET_KOOPA_FIRE_ST_BCA);
+AnimFile sKoopaHoldAnimationFile(ASSET_KOOPA_HOLD_BCA);
+AnimFile sKoopaHoldStAnimationFile(ASSET_KOOPA_HOLD_ST_BCA);
+AnimFile sKoopaJump1AnimationFile(ASSET_KOOPA_JUMP1_BCA);
+AnimFile sKoopaJump2AnimationFile(ASSET_KOOPA_JUMP2_BCA);
+AnimFile sKoopaStandUpAnimationFile(ASSET_KOOPA_STAND_UP_BCA);
+AnimFile sKoopaThrowAnimationFile(ASSET_KOOPA_THROW_BCA);
+AnimFile sKoopaVexingAnimationFile(ASSET_KOOPA_VEXING_BCA);
+AnimFile sKoopaWait1AnimationFile(ASSET_KOOPA_WAIT1_BCA);
+AnimFile sKoopaWalkAnimationFile(ASSET_KOOPA_WALK_BCA);
+AnimFile sKoopaWalkEdAnimationFile(ASSET_KOOPA_WALK_ED_BCA);
+AnimFile sKoopaWalkStAnimationFile(ASSET_KOOPA_WALK_ST_BCA);
+AnimFile sKoopaFire2AnimationFile(ASSET_KOOPA_FIRE2_BCA);
+AnimFile sKoopaFire3AnimationFile(ASSET_KOOPA_FIRE3_BCA);
+AnimFile sKoopaFire3StAnimationFile(ASSET_KOOPA_FIRE3_ST_BCA);
+AnimFile sKoopaFire3EdAnimationFile(ASSET_KOOPA_FIRE3_ED_BCA);
+AnimFile sKoopaDushStAnimationFile(ASSET_KOOPA_DUSH_ST_BCA);
+AnimFile sKoopaDushAnimationFile(ASSET_KOOPA_DUSH_BCA);
+AnimFile sKoopaDushEdAnimationFile(ASSET_KOOPA_DUSH_ED_BCA);
+AnimFile sKoopaStretchAnimationFile(ASSET_KOOPA_STRETCH_BCA);
+TexSeqFile sKoopaDamage2StTextureSequenceFile(ASSET_KOOPA_DAMAGE2_ST_BTP);
+TexSeqFile sKoopaDamage2EdTextureSequenceFile(ASSET_KOOPA_DAMAGE2_ED_BTP);
+TexSeqFile sKoopaDeadTextureSequenceFile(ASSET_KOOPA_DEAD_BTP);
+TexSeqFile sKoopaThrowTextureSequenceFile(ASSET_KOOPA_THROW_BTP);
+TexSeqFile sKoopaWaitTextureSequenceFile(ASSET_KOOPA_WAIT_BTP);
+TexSeqFile sKoopaHoldTextureSequenceFile(ASSET_KOOPA_HOLD_BTP);
 
 /* Overlay .rodata. const so the section is not executable; a named route
  * refuses an executable section. */
@@ -3063,8 +3071,9 @@ extern const unsigned char data_ov060_02119264[] = {1, 1, 3, 0};
 extern const unsigned char data_ov060_02119268[] = {1, 0, 0, 1, 0, 0, 0, 1, 1, 1,
                                                     1, 1, 0, 0, 1, 1, 1, 0, 1, 1};
 extern SharedFilePtr *const sKoopaTextureSequenceFiles[] = {
-    &data_ov060_0211ac40, &data_ov060_0211acb8, &data_ov060_0211ac10,
-    &data_ov060_0211abf0, &data_ov060_0211ac28, &data_ov060_0211ac30};
+    &sKoopaDamage2StTextureSequenceFile, &sKoopaDamage2EdTextureSequenceFile,
+    &sKoopaDeadTextureSequenceFile,      &sKoopaThrowTextureSequenceFile,
+    &sKoopaWaitTextureSequenceFile,      &sKoopaHoldTextureSequenceFile};
 /* Arena-tilt rows: sign, scale and end frame; the final row's zero end frame
  * terminates the walk. */
 extern const short sBowsertiltPlatformData[][3] = {
@@ -3072,13 +3081,16 @@ extern const short sBowsertiltPlatformData[][3] = {
     {-1, -40, 174}, {1, -80, 179}, {-1, 80, 184},  {1, 160, 186}, {-1, -160, 186}, {1, 0, 0},
 };
 extern SharedFilePtr *const sKoopaAnimationFiles[] = {
-    &data_ov060_0211ac88, &data_ov060_0211ac50, &data_ov060_0211ac58, &data_ov060_0211ac60,
-    &data_ov060_0211ac18, &data_ov060_0211acd0, &data_ov060_0211ac68, &data_ov060_0211ac70,
-    &data_ov060_0211ac20, &data_ov060_0211ac80, &data_ov060_0211abe8, &data_ov060_0211ac48,
-    &data_ov060_0211ac38, &data_ov060_0211ac90, &data_ov060_0211ac98, &data_ov060_0211abf8,
-    &data_ov060_0211aca8, &data_ov060_0211acb0, &data_ov060_0211ac00, &data_ov060_0211ac08,
-    &data_ov060_0211abe0, &data_ov060_0211acd8, &data_ov060_0211acf0, &data_ov060_0211ace8,
-    &data_ov060_0211ace0, &data_ov060_0211aca0, &data_ov060_0211acc8, &data_ov060_0211acc0};
+    &sKoopaDamageAnimationFile, &sKoopaDamage2StAnimationFile, &sKoopaDamage2EdAnimationFile,
+    &sKoopaDeadAnimationFile,   &sKoopaDeadEdAnimationFile,    &sKoopaDeadStAnimationFile,
+    &sKoopaFireAnimationFile,   &sKoopaFireEdAnimationFile,    &sKoopaFireStAnimationFile,
+    &sKoopaHoldAnimationFile,   &sKoopaHoldStAnimationFile,    &sKoopaJump1AnimationFile,
+    &sKoopaJump2AnimationFile,  &sKoopaStandUpAnimationFile,   &sKoopaThrowAnimationFile,
+    &sKoopaVexingAnimationFile, &sKoopaWait1AnimationFile,     &sKoopaWalkAnimationFile,
+    &sKoopaWalkEdAnimationFile, &sKoopaWalkStAnimationFile,    &sKoopaFire2AnimationFile,
+    &sKoopaFire3AnimationFile,  &sKoopaFire3StAnimationFile,   &sKoopaFire3EdAnimationFile,
+    &sKoopaDushStAnimationFile, &sKoopaDushAnimationFile,      &sKoopaDushEdAnimationFile,
+    &sKoopaStretchAnimationFile};
 s16 data_ov060_0211a4e0[] = {0x00cc, 0x00ce, 0x00d0, 0};
 }
 

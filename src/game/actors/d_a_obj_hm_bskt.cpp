@@ -37,8 +37,8 @@ struct KCL_File;
 /* This TU hands the stage map's two-entry collision-property block to
    SetFile. */
 
-extern ClsnFile data_ov030_02115c80;  /* the KCL */
-extern ModelFile data_ov030_02115c88; /* the BMD */
+extern ClsnFile gHmBasketCollisionFile; /* the KCL */
+extern ModelFile gHmBasketModelFile;    /* the BMD */
 extern CLPS_Block data_ov030_02114ee4;
 
 daObjHmBskt_c *daObjHmBskt_c_classInit() {
@@ -46,7 +46,7 @@ daObjHmBskt_c *daObjHmBskt_c_classInit() {
 }
 
 s32 daObjHmBskt_c::InitResources() {
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov030_02115c88);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gHmBasketModelFile);
     mModel.SetFile(modelFile, 1, -1);
 
     mVertAccel = 0;
@@ -60,7 +60,7 @@ s32 daObjHmBskt_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *clsnFile = dBgW_Kc::LoadFile(data_ov030_02115c80);
+    KCL_File *clsnFile = dBgW_Kc::LoadFile(gHmBasketCollisionFile);
     mMeshCollider.SetFile(clsnFile, mClsnMat, 0x199, mAngle.y, data_ov030_02114ee4);
 
     Vector3 starPos;
@@ -104,8 +104,8 @@ s32 daObjHmBskt_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov030_02115c88.Release();
-    data_ov030_02115c80.Release();
+    gHmBasketModelFile.Release();
+    gHmBasketCollisionFile.Release();
     return 1;
 }
 
@@ -136,5 +136,5 @@ void daObjHmBskt_c::CheckLanding(dBgCh_Actr *clsn) {
 /* The ROM's initializer constructs the model handle with file ID 1560 and
  * the collision handle with file ID 1561, registering a destructor node for
  * each. mwcc emits __sinit_d_a_obj_hm_bskt.cpp from these definitions. */
-ModelFile data_ov030_02115c88(ASSET_HM_BASKET_BMD);
-ClsnFile data_ov030_02115c80(ASSET_HM_BASKET_KCL);
+ModelFile gHmBasketModelFile(ASSET_HM_BASKET_BMD);
+ClsnFile gHmBasketCollisionFile(ASSET_HM_BASKET_KCL);

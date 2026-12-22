@@ -146,13 +146,13 @@ s32 daPropeller_Heyho_c::OnAimedAtWithEgg() {
 /* -------------------------------------------------------------------------- */
 #include "SharedFilePtr.h"
 
-extern ModelFile data_ov070_02123530;
-extern AnimFile data_ov070_02123520;
-extern AnimFile data_ov070_02123518;
-extern AnimFile data_ov070_02123510;
-extern AnimFile data_ov070_02123528;
-extern AnimFile data_ov070_02123508;
-extern AnimFile data_ov070_02123500;
+extern ModelFile gPropellerHeyhoModelFile;
+extern AnimFile gPropellerHeyhoWaitAnimationFile;
+extern AnimFile gPropellerHeyhoAttack01AnimationFile;
+extern AnimFile gPropellerHeyhoAttack02AnimationFile;
+extern AnimFile gPropellerHeyhoAttack03AnimationFile;
+extern AnimFile gPropellerHeyhoAttack04AnimationFile;
+extern AnimFile gPropellerHeyhoFireAttackAnimationFile;
 /* The six state records (each {init PMF, main PMF}, built by __sinit_ov070_02122afc
  * from PMF literals in .data). The role names below are read off the handler
  * bodies:
@@ -190,14 +190,14 @@ int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
  * position = the spawn position, then enters the wander state. */
 int daPropeller_Heyho_c::InitResources()
 {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov070_02123530), 1, -1);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gPropellerHeyhoModelFile), 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(data_ov070_02123520);
-    dExtFrameCtrl_c::LoadFile(data_ov070_02123518);
-    dExtFrameCtrl_c::LoadFile(data_ov070_02123510);
-    dExtFrameCtrl_c::LoadFile(data_ov070_02123528);
-    dExtFrameCtrl_c::LoadFile(data_ov070_02123508);
-    dExtFrameCtrl_c::LoadFile(data_ov070_02123500);
+    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoWaitAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack01AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack02AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack03AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack04AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPropellerHeyhoFireAttackAnimationFile);
     mCanSpitFire = param1 & 0xff;
     if (mCanSpitFire == 0xff) mCanSpitFire = 0;
     mTerminalVelocity = -0x1e000; /* -30.0 units/frame */
@@ -322,13 +322,13 @@ void daPropeller_Heyho_c::OnPendingDestroy()
 
 int daPropeller_Heyho_c::CleanupResources()
 {
-    data_ov070_02123530.Release();
-    data_ov070_02123520.Release();
-    data_ov070_02123518.Release();
-    data_ov070_02123510.Release();
-    data_ov070_02123528.Release();
-    data_ov070_02123508.Release();
-    data_ov070_02123500.Release();
+    gPropellerHeyhoModelFile.Release();
+    gPropellerHeyhoWaitAnimationFile.Release();
+    gPropellerHeyhoAttack01AnimationFile.Release();
+    gPropellerHeyhoAttack02AnimationFile.Release();
+    gPropellerHeyhoAttack03AnimationFile.Release();
+    gPropellerHeyhoAttack04AnimationFile.Release();
+    gPropellerHeyhoFireAttackAnimationFile.Release();
     return 1;
 }
 
@@ -373,7 +373,7 @@ int daPropeller_Heyho_c::St_Wander_Init() {
         (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0xf) << 0xc);
     this->mStateTimer =
         (short)((((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 0x1f) + 0x32);
-    this->mAnmModel.SetAnim((BCA_File *)data_ov070_02123520.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -454,7 +454,7 @@ int daPropeller_Heyho_c::St_Wander_Main() {
 
 /* Chase init: plays the file-02123520 animation (the wander one) at speed 1.0. */
 int daPropeller_Heyho_c::St_Chase_Init() {
-    this->mAnmModel.SetAnim((BCA_File *)data_ov070_02123520.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -570,7 +570,8 @@ int daPropeller_Heyho_c::St_Dive_Init() {
     this->mStateTimer = 63;
     this->mStateStep = 0;
     this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
-    this->mAnmModel.SetAnim((BCA_File *)data_ov070_02123518.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, 0x40000000,
+                            0x1000, 0);
     return 1;
 }
 
@@ -618,7 +619,8 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 
     if (mAnmModel.dExtFrameCtrl_c::Finished()) {
         if (mStateStep == 0) {
-            mAnmModel.SetAnim((BCA_File *)data_ov070_02123510.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack02AnimationFile.filePtr, 0, 0x1000,
+                              0);
             mStateStep = 1;
         }
         if (mHitDuringAttack == 1) {
@@ -717,7 +719,8 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 int daPropeller_Heyho_c::St_Settle_Init() {
     this->mStateStep = 0;
     if (this->mHitDuringAttack == 0) {
-        this->mAnmModel.SetAnim((BCA_File *)data_ov070_02123508.filePtr, 0x40000000, 0x1000, 0);
+        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr,
+                                0x40000000, 0x1000, 0);
     }
     return 1;
 }
@@ -749,7 +752,7 @@ struct BCA_File;
 /* Fire init: plays the file-02123500 animation (flags 0x40000000) at speed 1.0. */
 int daPropeller_Heyho_c::St_Fire_Init() {
     unsigned int flags = 0;
-    BCA_File *file = (BCA_File *)data_ov070_02123500.filePtr;
+    BCA_File *file = (BCA_File *)gPropellerHeyhoFireAttackAnimationFile.filePtr;
     this->mAnmModel.SetAnim(file, 0x40000000, 0x1000, flags);
     return 1;
 }
@@ -828,7 +831,7 @@ short daPropeller_Heyho_c::St_Knocked_Init() {
  * mega-character hit leaves it unchanged) it refreshes the effects 0x13a and
  * 0x13b at the position + 80.0 units up each frame (their handles are fed back). Tilts mAngle.x toward
  * -0x4000 (a quarter turn) with ApproachAngle and then ApproachLinear. When the
- * timer reaches 0 it runs the defeat helper func_ov070_0211f0a4. */
+ * timer reaches 0 it runs the defeat helper KillWithCoins. */
 int daPropeller_Heyho_c::St_Knocked_Main() {
     if (this->mStateStep != 0) {
         Vector3 v;
@@ -847,7 +850,7 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
     ApproachAngle(&this->mAngle.x, -0x4000, 0xa, 0x200, 0x100);
     ApproachLinear(this->mAngle.x, -0x4000, 0x200);
     if (this->mStateTimer == 0)
-        this->func_ov070_0211f0a4();
+        this->KillWithCoins();
     return 1;
 }
 
@@ -942,7 +945,8 @@ void daPropeller_Heyho_c::HandleContact() {
     if (this->mCurrentState != &data_ov070_021235cc)
         return;
 
-    this->mAnmModel.SetAnim((BCA_File *)data_ov070_02123528.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, 0x40000000,
+                            0x1000, 0);
     this->mStateStep = 1;
     this->mHitDuringAttack = 1;
 }
@@ -954,7 +958,7 @@ void daPropeller_Heyho_c::HandleContact() {
 /* Defeat helper: a small puff of dust, then mExtraCoinCount + 1 coins spread
  * 10.0 units from the actor, then the actor is killed and recorded in the
  * death table. */
-void daPropeller_Heyho_c::func_ov070_0211f0a4() {
+void daPropeller_Heyho_c::KillWithCoins() {
     this->SmallPoofDust();
     Vector3 pos;
     pos.x = this->mPos.x;
@@ -970,13 +974,13 @@ void daPropeller_Heyho_c::func_ov070_0211f0a4() {
  * model handle (file 0x411), the six animation handles (files 0x417/0x412/
  * 0x413/0x414/0x415/0x416), then the six state records copied from the ROM
  * PMF constants. */
-ModelFile data_ov070_02123530(ASSET_PROPELLER_HEYHO_BMD);
-AnimFile data_ov070_02123520(ASSET_PROPELLER_HEYHO_WAIT_BCA);
-AnimFile data_ov070_02123518(ASSET_PROPELLER_HEYHO_ATTACK01_BCA);
-AnimFile data_ov070_02123510(ASSET_PROPELLER_HEYHO_ATTACK02_BCA);
-AnimFile data_ov070_02123528(ASSET_PROPELLER_HEYHO_ATTACK03_BCA);
-AnimFile data_ov070_02123508(ASSET_PROPELLER_HEYHO_ATTACK04_BCA);
-AnimFile data_ov070_02123500(ASSET_PROPELLER_HEYHO_FIRE_ATTACK_BCA);
+ModelFile gPropellerHeyhoModelFile(ASSET_PROPELLER_HEYHO_BMD);
+AnimFile gPropellerHeyhoWaitAnimationFile(ASSET_PROPELLER_HEYHO_WAIT_BCA);
+AnimFile gPropellerHeyhoAttack01AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK01_BCA);
+AnimFile gPropellerHeyhoAttack02AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK02_BCA);
+AnimFile gPropellerHeyhoAttack03AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK03_BCA);
+AnimFile gPropellerHeyhoAttack04AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK04_BCA);
+AnimFile gPropellerHeyhoFireAttackAnimationFile(ASSET_PROPELLER_HEYHO_FIRE_ATTACK_BCA);
 daPropeller_Heyho_c::State data_ov070_0212359c = {data_ov070_021230e8, data_ov070_021230c8};
 daPropeller_Heyho_c::State data_ov070_021235ac = {data_ov070_021230d8, data_ov070_021230f0};
 daPropeller_Heyho_c::State data_ov070_021235cc = {data_ov070_021230c0, data_ov070_02123118};

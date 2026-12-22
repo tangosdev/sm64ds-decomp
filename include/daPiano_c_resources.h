@@ -16,7 +16,7 @@
  *
  * The three BSS objects are eight bytes apart and are initialized by the
  * SharedFilePtr constructor veneers (ModelFile::ModelFile, ClsnFile::ClsnFile,
- * AnimFile::AnimFile, all tailing into func_02017e0c), then
+ * AnimFile::AnimFile, all tailing into SharedFilePtr::Init), then
  * consumed by the model, mesh-collision and animation loaders respectively.
  * Their layout is SharedFilePtr's own (include/SharedFilePtr.h).
  */

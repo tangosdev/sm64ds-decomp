@@ -448,7 +448,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x41a model handle"
     },
     {
-      "symbol": "data_ov096_02137b48",
+      "symbol": "sSanboStateTable",
       "address": "0x02137b48",
       "size": "0x60",
       "binding": "STB_GLOBAL",
@@ -1045,7 +1045,7 @@
       "source": "0x2137874",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov096_02137b48",
+      "symbol": "sSanboStateTable",
       "addend": 0,
       "target_module": "ov096",
       "target_address": "0x02137b48"

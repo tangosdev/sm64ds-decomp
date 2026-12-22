@@ -96,21 +96,21 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov064_0211c9bc",
+      "symbol": "gObjShellCloseAnimationFile",
       "address": "0x0211c9bc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "idle animation handle constructed with file ID 1165"
     },
     {
-      "symbol": "data_ov064_0211c9c4",
+      "symbol": "gObjShellModelFile",
       "address": "0x0211c9c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model handle constructed with file ID 1164"
     },
     {
-      "symbol": "data_ov064_0211c9cc",
+      "symbol": "gObjShellOpenAnimationFile",
       "address": "0x0211c9cc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -530,7 +530,7 @@
       "source": "0x0211b700",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c9c4",
+      "symbol": "gObjShellModelFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c9c4"
@@ -560,7 +560,7 @@
       "source": "0x0211b710",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c9cc",
+      "symbol": "gObjShellOpenAnimationFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c9cc"
@@ -590,7 +590,7 @@
       "source": "0x0211b720",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c9bc",
+      "symbol": "gObjShellCloseAnimationFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c9bc"

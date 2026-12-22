@@ -28,8 +28,8 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-extern ModelFile data_ov002_0210e104;
-extern AnimFile data_ov002_0210e0fc;
+extern ModelFile gObjHeartModelFile;
+extern AnimFile gObjHeartWaitAnimationFile;
 
 /* local extern: no shared header declares it. */
 extern "C" int Math_Function_0203b14c(int *ptr, int target, int rate, int limit, int step);
@@ -44,8 +44,8 @@ void daObjHeart_c::UpdateModelMatrix() {
 }
 
 s32 daObjHeart_c::CleanupResources() {
-    data_ov002_0210e104.Release();
-    data_ov002_0210e0fc.Release();
+    gObjHeartModelFile.Release();
+    gObjHeartWaitAnimationFile.Release();
     return 1;
 }
 
@@ -98,8 +98,8 @@ s32 daObjHeart_c::Behavior() {
 }
 
 s32 daObjHeart_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0210e104), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov002_0210e0fc), 0, 0x1000, 0);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjHeartModelFile), 1, -1);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), 0, 0x1000, 0);
     mdCcAc_c.Init(this, 0x3c000, 0x78000, 0x100002, 0x8000);
     mAnimSpeed = 0x1000;
     UpdateModelMatrix();
@@ -124,5 +124,5 @@ extern "C" SpawnInfo<daObjHeart_c> g_profile_HEART = {
 
 /* Retail initializer order: model 0x470, then animation 0x471. mwcc emits
  * __sinit_d_a_obj_heart.cpp from these two definitions. */
-ModelFile data_ov002_0210e104(ASSET_OBJ_HEART_BMD);
-AnimFile data_ov002_0210e0fc(ASSET_OBJ_HEART_WAIT_BCA);
+ModelFile gObjHeartModelFile(ASSET_OBJ_HEART_BMD);
+AnimFile gObjHeartWaitAnimationFile(ASSET_OBJ_HEART_WAIT_BCA);

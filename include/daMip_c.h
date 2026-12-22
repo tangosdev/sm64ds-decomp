@@ -54,10 +54,10 @@ struct daMip_c : dEnemyBase_c {
        is a pointer with no recovered type; func_ov085_0212bc78(this, record)
        assigns it. */
     s32                          mState;                /* 0x364 */
-    dExtShadowModel_c                  mShadowModel1;         /* 0x368 */
+    dExtShadowModel_c mShadowModel;                     /* 0x368 */
     /* 0212bcc8 / 0212bdbc copy gScratchMtx here then DropShadowRadHeight. */
     Matrix4x3 mShadowMtx;                                     /* 0x390 */
-    dExtShadowModel_c                  mShadowModel2;         /* 0x3c0 */
+    dExtShadowModel_c mMirrorShadowModel;                     /* 0x3c0 -- UpdateMirrorShadow's */
     /* Mirror-shadow matrix, x reflected across 0x1086000. */
     Matrix4x3 mMirrorMtx; /* 0x3e8 */
     u8 pad_418[4];

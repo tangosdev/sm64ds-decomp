@@ -7622,7 +7622,7 @@ Wave 9 left it at 164 with the residue read as "the compiler sinks one read past
 store". It is not a spelling problem at all, and the method that proved that is reusable.
 
 **1. The emit spelling is settled, because a matched sibling already contains it.** The vertex
-block is `src/unnamed/ov007/func_ov007_020ca86c.cpp`'s inline with shift 8, spelled exactly the way that
+block is `src/_Z17DrawGridTrianglesP7VecFx32P10Vector3_16iii.cpp`'s inline with shift 8, spelled exactly the way that
 matched file spells it:
 
 ```c

@@ -14,8 +14,8 @@
  * to it. D0 emits beside it from the one definition.
  *
  * Prepare's ROM body is a 0xc long-call veneer (ldr ip, [pc]; bx ip;
- * .word func_02046b64) -- no argument shuffling, so the real body's
- * signature IS the call surface. The matched func_02046b64.c takes TWO
+ * .word PrepareTexSRTAnim) -- no argument shuffling, so the real body's
+ * signature IS the call surface. The matched PrepareTexSRTAnim.c takes TWO
  * arguments and no this: the BMD's texture-name table and the BTA
  * object whose name entries it resolves against it. Every matched
  * caller (daTor_c, daWater_Tatumaki_c, the ov006 users, daObjMcWater_c) passes

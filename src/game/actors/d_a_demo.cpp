@@ -19,13 +19,13 @@
  *   16 6b28  17 6ae4  18 6ab8  19 6a9c  20 6448  21 63f8  22 26d4  23 26c4
  *
  * param1 picks the variant (InitResources, Behavior, Render, Cleanup):
- *   0x12        anmModel_c, model data_ov085_0213074c
+ *   0x12        anmModel_c, model gCJugemModelFile
  *   0x13        anmModel_c; file set chosen by CURRENT_GAMEMODE == 2
- *   0x14..0x16  simpleModel_c, data_ov002_02110b70
- *   0x17, 0x18  simpleModel_c, data_ov002_02110b50 / gPowerStarModelFile
- *   0x19        simpleModel_c, data_ov002_02110b78; Render draws it three
+ *   0x14..0x16  simpleModel_c, gObjDokanModelFile
+ *   0x17, 0x18  simpleModel_c, gPeachLetterUSModelFile / gPowerStarModelFile
+ *   0x19        simpleModel_c, gObjKumoModelFile; Render draws it three
  *               times at the positions in data_ov002_0210bb7c
- *   0x1a..0x2d  anmModel_c from data_ov009_02113c20; moved with
+ *   0x1a..0x2d  anmModel_c from gBirdModelFile; moved with
  *               UpdatePosWithOnlySpeed and rotated ZXY instead of XYZ
  *   0x2e        the 0x518-byte block at mStaffRoll (handler 20 allocates it;
  *               Behavior 63d4, Cleanup 63a0)
@@ -302,13 +302,13 @@ extern Matrix4x3 gInvViewMtx;
 extern unsigned char gGameMode;
 extern ModelFile gPowerStarModelFile;
 /* Lakitu's model handle, owned and constructed by d_a_c_jugem.cpp. */
-extern ModelFile data_ov085_0213074c;
+extern ModelFile gCJugemModelFile;
 /* The demo's own model handles, defined at the bottom of this file. */
-extern ModelFile data_ov002_02110b50;
-extern ModelFile data_ov002_02110b70;
-extern ModelFile data_ov002_02110b78;
-extern ModelFile data_ov002_02110b98;
-extern ModelFile data_ov002_02110c18;
+extern ModelFile gPeachLetterUSModelFile;
+extern ModelFile gObjDokanModelFile;
+extern ModelFile gObjKumoModelFile;
+extern ModelFile gPeachHighModelFile;
+extern ModelFile gPeachLowModelFile;
 extern SharedFilePtr *data_ov002_0210b600[1];
 extern SharedFilePtr *data_ov002_0210b604[1];
 extern SharedFilePtr *data_ov002_0210b608[1];
@@ -318,8 +318,8 @@ extern SharedFilePtr *data_ov002_0210bcf0[];
 extern SharedFilePtr *data_ov002_0210bd24[];
 extern int data_ov002_0210b614;
 /* Lakitu's texture-sequence and animation handles, also d_a_c_jugem.cpp's. */
-extern TexSeqFile data_ov085_0213073c;
-extern AnimFile data_ov085_02130744;
+extern TexSeqFile gCJugemWaitCTextureSequenceFile;
+extern AnimFile gCJugemWaitAnimationFile;
 /* The file handles and their registration nodes are defined at the
    bottom of this file; only the 12-byte gap between the two out-of-order
    nodes stays here so the function-local Vector3 statics keep their retail
@@ -589,8 +589,8 @@ void StaffRoll::DrawSparkles() {
 }
 
 void StaffRoll::SpawnSparkle(int p1, int p2, int p3, s16 p4) {
-    kira.unk308 = p3;
-    kira.unk30c = p4;
+    kira.emissionCount = p3;
+    kira.initVelPositionAmplifier = p4;
     kiraParticle = Particle::System::New(kiraParticle, kPtclEndingStarSparkle, p1 << 12, p2 << 12,
                                          0, 0, &kira);
 }
@@ -3291,7 +3291,7 @@ int daDemo_c::InitResources()
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->LoadFiles(&data_ov085_0213074c, 1, data_ov002_0210b60c, 1, 1, data_ov002_0210b608,
+                ->LoadFiles(&gCJugemModelFile, 1, data_ov002_0210b60c, 1, 1, data_ov002_0210b608,
                             -1) == 0)
             return 0;
     } else if (param1 == 0x13) {
@@ -3301,24 +3301,24 @@ int daDemo_c::InitResources()
         t = (gGameMode == 2);
         if (t == 0) {
             if (((anmModel_c *)this->mAnmModel)
-                    ->LoadFiles(&data_ov002_02110b98, 1, data_ov002_0210b610, 1, 1,
+                    ->LoadFiles(&gPeachHighModelFile, 1, data_ov002_0210b610, 1, 1,
                                 data_ov002_0210b600, 0x16) == 0)
                 return 0;
         } else {
             if (((anmModel_c *)this->mAnmModel)
-                    ->LoadFiles(&data_ov002_02110c18, 0xD, data_ov002_0210bcf0, 1, 0xD,
+                    ->LoadFiles(&gPeachLowModelFile, 0xD, data_ov002_0210bcf0, 1, 0xD,
                                 data_ov002_0210bd24, 0x16) == 0)
                 return 0;
         }
     } else if (param1 >= 0x14 && param1 <= 0x16) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b70, -1) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gObjDokanModelFile, -1) == 0)
             return 0;
     } else if (param1 == 0x17) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b50, 0x19) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gPeachLetterUSModelFile, 0x19) == 0)
             return 0;
     } else if (param1 == 0x18) {
         this->mModel = new simpleModel_c;
@@ -3328,14 +3328,14 @@ int daDemo_c::InitResources()
     } else if (param1 == 0x19) {
         this->mModel = new simpleModel_c;
         if (this->mModel == 0) return 0;
-        if (((simpleModel_c *)this->mModel)->LoadModel(&data_ov002_02110b78, 0x13) == 0)
+        if (((simpleModel_c *)this->mModel)->LoadModel(&gObjKumoModelFile, 0x13) == 0)
             return 0;
     } else if (param1 >= 0x1A && param1 <= 0x2D) {
         this->mAnmModel = new anmModel_c;
         if (this->mAnmModel == 0)
             return 0;
         if (((anmModel_c *)this->mAnmModel)
-                ->LoadFiles(&data_ov009_02113c20, 1, data_ov002_0210b604, 0, 0, 0, -1) == 0)
+                ->LoadFiles(&gBirdModelFile, 1, data_ov002_0210b604, 0, 0, 0, -1) == 0)
             return 0;
     }
     mScale.x = 0x1000;
@@ -3375,48 +3375,48 @@ OamAttr data_ov002_0210b868[1] = {{0x00f8, 0x41f8, 0x705e, 0xffff}};
 struct OamAttr *data_ov002_0210b6a8[2] = {data_ov002_0210b768, data_ov002_0210b868};
 extern "C" {
 
-ModelFile data_ov002_02110b50(0x49b);
-ModelFile data_ov002_02110b98(0x3ef);
-ModelFile data_ov002_02110c18(0x3f3);
+ModelFile gPeachLetterUSModelFile(0x49b);
+ModelFile gPeachHighModelFile(0x3ef);
+ModelFile gPeachLowModelFile(0x3f3);
 AnimFile data_ov002_02110bf8(0x3f4);
-AnimFile data_ov002_02110c10(0x3d6);
-AnimFile data_ov002_02110bd0(0x3da);
-AnimFile data_ov002_02110b28(0x3ea);
-AnimFile data_ov002_02110bf0(0x3e0);
-AnimFile data_ov002_02110b68(0x3e2);
-AnimFile data_ov002_02110ba0(0x3e4);
-AnimFile data_ov002_02110bb0(0x3dc);
-AnimFile data_ov002_02110b48(0x3de);
-AnimFile data_ov002_02110b30(0x3e6);
-AnimFile data_ov002_02110be8(0x3d8);
-AnimFile data_ov002_02110c08(0x3e8);
-AnimFile data_ov002_02110c00(0x3ec);
-AnimFile data_ov002_02110bd8(0x3ed);
-TexSeqFile data_ov002_02110b60(0x3d7);
-TexSeqFile data_ov002_02110be0(0x3d9);
-TexSeqFile data_ov002_02110b90(0x3db);
-TexSeqFile data_ov002_02110bc0(0x3dd);
-TexSeqFile data_ov002_02110b80(0x3df);
-TexSeqFile data_ov002_02110b88(0x3e1);
-TexSeqFile data_ov002_02110b38(0x3e3);
-TexSeqFile data_ov002_02110ba8(0x3e5);
-TexSeqFile data_ov002_02110b20(0x3e7);
-TexSeqFile data_ov002_02110b40(0x3e9);
-TexSeqFile data_ov002_02110b58(0x3eb);
-TexSeqFile data_ov002_02110bb8(0x3ee);
-TexSeqFile data_ov002_02110b10(0x3f5);
-TexSeqFile data_ov002_02110bc8(0x3f8);
-TexSeqFile data_ov002_02110b18(0x3fa);
-ModelFile data_ov002_02110b70(0x461);
-ModelFile data_ov002_02110b78(0x475);
+AnimFile gPeachEdEnterWaitAnimationFile(0x3d6);
+AnimFile gPeachEdLandingAnimationFile(0x3da);
+AnimFile gPeachEdWaitAnimationFile(0x3ea);
+AnimFile gPeachEdLookAboutAnimationFile(0x3e0);
+AnimFile gPeachEdNoticeMarioAnimationFile(0x3e2);
+AnimFile gPeachEdNoticeYoshiAnimationFile(0x3e4);
+AnimFile gPeachEdLookupAnimationFile(0x3dc);
+AnimFile gPeachEdLookupToWaitAnimationFile(0x3de);
+AnimFile gPeachEdStepUpAnimationFile(0x3e6);
+AnimFile gPeachEdKissAnimationFile(0x3d8);
+AnimFile gPeachEdTurnAnimationFile(0x3e8);
+AnimFile gPeachEdWalkAnimationFile(0x3ec);
+AnimFile gPeachEdWaveAnimationFile(0x3ed);
+TexSeqFile gPeachEdEnterWaitTextureSequenceFile(0x3d7);
+TexSeqFile gPeachEdKissTextureSequenceFile(0x3d9);
+TexSeqFile gPeachEdLandingTextureSequenceFile(0x3db);
+TexSeqFile gPeachEdLookupTextureSequenceFile(0x3dd);
+TexSeqFile gPeachEdLookupToWaitTextureSequenceFile(0x3df);
+TexSeqFile gPeachEdLookAboutTextureSequenceFile(0x3e1);
+TexSeqFile gPeachEdNoticeMarioTextureSequenceFile(0x3e3);
+TexSeqFile gPeachEdNoticeYoshiTextureSequenceFile(0x3e5);
+TexSeqFile gPeachEdStepUpTextureSequenceFile(0x3e7);
+TexSeqFile gPeachEdTurnTextureSequenceFile(0x3e9);
+TexSeqFile gPeachEdWaitTextureSequenceFile(0x3eb);
+TexSeqFile gPeachEdWaveTextureSequenceFile(0x3ee);
+TexSeqFile gPeachOpWinkTextureSequenceFile(0x3f5);
+TexSeqFile gPeachWaitTextureSequenceFile(0x3f8);
+TexSeqFile gPeachWalkTextureSequenceFile(0x3fa);
+ModelFile gObjDokanModelFile(0x461);
+ModelFile gObjKumoModelFile(0x475);
 
 /* One-entry file lists InitResources hands to anmModel_c::LoadFiles:
    the BCA list and the BTP list for param1 0x12 (0x0210b60c, 0x0210b608) and
    0x13 (0x0210b610, 0x0210b600), and the BCA list for 0x1a..0x2d. */
-SharedFilePtr *data_ov002_0210b600[1] = {&data_ov002_02110b10};
-SharedFilePtr *data_ov002_0210b604[1] = {&data_ov009_02113c28};
-SharedFilePtr *data_ov002_0210b608[1] = {&data_ov085_0213073c};
-SharedFilePtr *data_ov002_0210b60c[1] = {&data_ov085_02130744};
+SharedFilePtr *data_ov002_0210b600[1] = {&gPeachOpWinkTextureSequenceFile};
+SharedFilePtr *data_ov002_0210b604[1] = {&gBirdFlyAnimationFile};
+SharedFilePtr *data_ov002_0210b608[1] = {&gCJugemWaitCTextureSequenceFile};
+SharedFilePtr *data_ov002_0210b60c[1] = {&gCJugemWaitAnimationFile};
 SharedFilePtr *data_ov002_0210b610[1] = {&data_ov002_02110bf8};
 /* The last cue time func_ov002_020f6c60 played sound 0x6a for. */
 int data_ov002_0210b614 = -1;

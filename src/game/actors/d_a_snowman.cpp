@@ -90,11 +90,11 @@ extern union Matrix4x3 gScratchMtx;
 
 typedef char daSnowman_State_size_must_be_0x10[sizeof(daSnowman_c::State) == 0x10 ? 1 : -1];
 
-extern ModelFile data_ov081_02128d90;        /* snowball model, file 0x424 */
-extern ModelFile data_ov081_02128db0;        /* body model, file 0x420 */
+extern ModelFile gSnowBallModelFile;         /* snowball model, file 0x424 */
+extern ModelFile gSnowmanModelModelFile;     /* body model, file 0x420 */
 extern AnimFile gSnowmanWaitAnimationFile;   /* wait, file 0x423 */
-extern AnimFile data_ov081_02128db8;         /* throw, file 0x422 */
-extern AnimFile data_ov081_02128da8;         /* sink, file 0x421 */
+extern AnimFile gSnowmanThrowAnimationFile;  /* throw, file 0x422 */
+extern AnimFile gSnowmanSleepAnimationFile;  /* sink, file 0x421 */
 extern AnimFile gSnowmanJumpStAnimationFile; /* hop start, file 0x41f */
 extern AnimFile gSnowmanJumpEdAnimationFile; /* hop land, file 0x41e */
 
@@ -441,7 +441,7 @@ int daSnowman_c::StateBurrowEnter() {
     this->mSpeed.y = 0xa000;
     this->mVertAccel = -0x4000;
     this->mInitAngleY = 0;
-    this->mAnmModel.SetAnim((BCA_File *)data_ov081_02128da8.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanSleepAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -494,7 +494,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
 
 /* State "throw", enter. */
 int daSnowman_c::StateThrowSnowballEnter() {
-    this->mAnmModel.SetAnim((BCA_File *)data_ov081_02128db8.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gSnowmanThrowAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     return 1;
 }
 
@@ -785,11 +785,11 @@ void daSnowman_c::UpdateModelMatrices() {
 
 int daSnowman_c::CleanupResources()
 {
-    data_ov081_02128d90.Release();
-    data_ov081_02128db0.Release();
+    gSnowBallModelFile.Release();
+    gSnowmanModelModelFile.Release();
     gSnowmanWaitAnimationFile.Release();
-    data_ov081_02128db8.Release();
-    data_ov081_02128da8.Release();
+    gSnowmanThrowAnimationFile.Release();
+    gSnowmanSleepAnimationFile.Release();
     gSnowmanJumpStAnimationFile.Release();
     gSnowmanJumpEdAnimationFile.Release();
     return 1;
@@ -894,12 +894,12 @@ int daSnowman_c::InitResources()
 {
     Vector3 v;
 
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov081_02128db0), 1, -1);
-    dExtSimpleModel_c::LoadFile(data_ov081_02128d90);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gSnowmanModelModelFile), 1, -1);
+    dExtSimpleModel_c::LoadFile(gSnowBallModelFile);
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(gSnowmanWaitAnimationFile);
-    dExtFrameCtrl_c::LoadFile(data_ov081_02128db8);
-    dExtFrameCtrl_c::LoadFile(data_ov081_02128da8);
+    dExtFrameCtrl_c::LoadFile(gSnowmanThrowAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gSnowmanSleepAnimationFile);
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpStAnimationFile);
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpEdAnimationFile);
 
@@ -988,11 +988,11 @@ daSnowman_c *daSnowman_c_classInit() {
 
 /* Formerly the handwritten __sinit_ov081_02128154. Definition order is
  * the retail initializer's construction order. */
-ModelFile data_ov081_02128d90(ASSET_SNOW_BALL_BMD);
-ModelFile data_ov081_02128db0(ASSET_SNOWMAN_MODEL_BMD);
+ModelFile gSnowBallModelFile(ASSET_SNOW_BALL_BMD);
+ModelFile gSnowmanModelModelFile(ASSET_SNOWMAN_MODEL_BMD);
 AnimFile gSnowmanWaitAnimationFile(ASSET_SNOWMAN_WAIT_BCA);
-AnimFile data_ov081_02128db8(ASSET_SNOWMAN_THROW_BCA);
-AnimFile data_ov081_02128da8(ASSET_SNOWMAN_SLEEP_BCA);
+AnimFile gSnowmanThrowAnimationFile(ASSET_SNOWMAN_THROW_BCA);
+AnimFile gSnowmanSleepAnimationFile(ASSET_SNOWMAN_SLEEP_BCA);
 AnimFile gSnowmanJumpStAnimationFile(ASSET_SNOWMAN_JUMP_ST_BCA);
 AnimFile gSnowmanJumpEdAnimationFile(ASSET_SNOWMAN_JUMP_ED_BCA);
 

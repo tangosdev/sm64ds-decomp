@@ -118,7 +118,7 @@ five decl positions to rerank the webs, and 2004/b56 on every shape.
 ## Group B: mid-divergence, the best target for a model tier
 
 Nine functions, none floored, each with a draft in the near-miss DB. Verify the draft
-compiles before trusting its number: one entry (`func_0203e0ac`) stored a scratch-file
+compiles before trusting its number: one entry (`CopyInputToAllPlayers`) stored a scratch-file
 path instead of C and could not reproduce anything until it was repaired. These are
 ordinary lever work: the C is roughly right and the divergence is small enough to reason
 about. Best tokens-per-match on the board.
@@ -128,14 +128,14 @@ about. Best tokens-per-match on the board.
 | ~~`func_0206de14`~~ | 256 | — | **MATCHED** #785, 2004/b56. Draft was the wrong shape, not stale |
 | ~~`func_02072fcc`~~ | 528 | — | **MATCHED** #781, 1.2/sp2p3, permuter from the banked near-miss |
 | `func_020316d8` | 460 | 28 | |
-| `func_0203e0ac` | 352 | 30 | |
+| `CopyInputToAllPlayers` | 352 | 30 | |
 | `func_0201b100` | 648 | 16 | permuter pass did not move it |
 | `func_020412f0` | 1,132 | 27 | |
 | `func_02044534` | 856 | 47 | |
 | `ScrollTextVS` | 688 | 83 | |
 | `func_0204a730` | 1,788 | 44 | |
 
-Start with the smallest. `func_020316d8` and `func_0203e0ac` are under 500 bytes with
+Start with the smallest. `func_020316d8` and `CopyInputToAllPlayers` are under 500 bytes with
 verified-reproducing drafts, which makes them the cheapest two functions in the entire
 remaining tree.
 
@@ -205,7 +205,7 @@ ints. Re-derive the parameter list from those offsets before touching the body.
   differ positionally. The same source scores 20 by the first and 25 by the second. Every
   number in this file is the DB metric. Do not compare a wallcrack figure against a table
   row here and conclude you improved or regressed something.
-- **`func_0203e0ac` had no draft at all.** Its `c_source` was a filesystem path into a
+- **`CopyInputToAllPlayers` had no draft at all.** Its `c_source` was a filesystem path into a
   session scratch directory rather than C, so the entry could not reproduce anything. The
   div-30 source has been restored inline. Worth spot-checking other entries for the same
   failure before trusting a "has a reproducing draft" claim.

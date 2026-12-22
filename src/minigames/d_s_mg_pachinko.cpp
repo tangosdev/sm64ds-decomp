@@ -38,13 +38,10 @@
 //   0x228. They are spelled as `ball`'s own initialiser, re-evaluated
 //   (#821 r73, identical object); `ball->` for any one of the three is
 //   0x23c-0x244.
-// - The BG2 character fills (ClearAimLine, _CheckTargetsLeft,
-//   _DrawAimLine, InitResources) go through a volatile zero; in
-//   ClearAimLine a by-reference fill wrapper is 7 words off
-//   (measured 2026-11-06). Re-measured (#821, round 42): plain locals are
-//   short in all four (0x98 of 0xac, 0xc8 of 0xd0, 0x404 of 0x40c, 0x41c
-//   of 0x42c), and passing the 0 straight to MI_CpuFill16 gives the same
-//   short sizes in the first three.
+// - InitResources clears the BG2 characters with MI_CpuFill16(b, 0, ...),
+//   not MI_CpuClear16: its three fills' value temporaries take stack slots
+//   in source order only when all three are Fill. An inline Clear's Fill is
+//   expanded a level later, so its temporary would come last.
 // - PlotSubBg2Pixels, Ball_DrawAll, Ball_AimAtTarget and BobOmb_StateAim
 //   each keep one optimizer pragma. No file-wide form exists (#821, round
 //   42): opt_loop_invariants off over the whole file moves 4 other
@@ -53,6 +50,7 @@
 
 #pragma defer_codegen off
 
+#include "OamAttr.h"
 #include "types.h"
 #include "PlayerInput.h"
 #include "nitro/hw/registers.h"
@@ -111,6 +109,22 @@ struct OamAttr;
 #include "nitro/gx/g2.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
+
+extern OamAttr *sPachinkoFxSpritesB[];
+extern OamAttr *sPachinkoTargetSprites[];
+
+extern OamAttr data_ov006_02137618[1];
+OamAttr *sPachinkoBobOmbSprites = data_ov006_02137618;
+OamAttr data_ov006_02137618[1] = {
+    {0x00f8, 0x41f8, 0x1114, 0xffff},
+};
+
+extern OamAttr data_ov006_0213ac28[1];
+OamAttr *sPachinkoDecoSprite = data_ov006_0213ac28;
+OamAttr data_ov006_0213ac28[1] = {
+    {0x8000, 0xc1e8, 0x211c, 0xffff},
+};
+
 extern void Mg_RenderSpriteBothPalMtx(OamAttr *sprite, int x, int y, int a3, Matrix2x2 *m);
 extern int Mg_RenderSpriteBothScaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
 extern void Mg_SetSharedState(int a);
@@ -128,7 +142,6 @@ extern void GX_LoadBG3Scr(void *dst, u32 offset, u32 len);
 extern unsigned char gMainScreenLayers;
 extern u8 gSubScreenLayers;
 
-extern OamAttr *sPachinkoDecoSprite;
 /* Pipe and target tables, address order. Equal sizes stay in this order. */
 extern const unsigned char sPachinkoPipeRiseStartFrames[4] = {4, 5, 6, 0};
 extern const unsigned char sPachinkoPipeSinkStartFrames[4] = {6, 5, 4, 0};
@@ -143,14 +156,11 @@ extern const int sPachinkoPipeRiseStops[4] = {0x10, 0x94, 0x20, 0xa4};
 extern const s32 sPachinkoPipeSinkStops[4] = {0x6c, 0xf0, 0x5c, 0xe0};
 extern const int sPachinkoTargetX[4] = {0x38, 0x68, 0x98, 0xc8};
 extern OamAttr *sPachinkoFxSpritesA[];
-extern OamAttr *sPachinkoFxSpritesB[];
 extern OamAttr *sPachinkoPipeSprites[];
-extern OamAttr *sPachinkoTargetSprites[];
 extern OamAttr *sPachinkoFlyerSprites[];
 extern const int sPachinkoWaveColumnX[5] = {0x18, 0x50, 0x80, 0xb0, 0xe0};
 extern const int sPachinkoPopSfx[6] = {383, 384, 385, 386, 387, 387};
 extern OamAttr *sPachinkoBallSprites[];
-extern OamAttr *sPachinkoBobOmbSprites;
 extern u16 sPachinkoPopScores[];
 extern u8 sPachinkoWaveSlots[];
 
@@ -609,7 +619,6 @@ void dScMgPachinko_c::Fx_Spawn(int x, int y, int kind, int points, int target) {
 }
 
 void dScMgPachinko_c::CheckTargetsLeft() {
-    volatile unsigned short zero;
     int count = 0;
     int i;
     for (i = 0; i < 4; i++) {
@@ -624,8 +633,7 @@ void dScMgPachinko_c::CheckTargetsLeft() {
     mEndTimer = 64;
     {
         unsigned chars = (unsigned)G2S_GetBG2CharPtr();
-        zero = 0;
-        MI_CpuFill16((void *)chars, zero, 0x6000);
+        MI_CpuClear16((void *)chars, 0x6000);
     }
     mUnused5c30 = 0;
     BobOmb_ClearAll();
@@ -681,7 +689,6 @@ void dScMgPachinko_c::Popup_SpawnScore(int idx, unsigned short points) {
 }
 
 void dScMgPachinko_c::ClearAimLine() {
-    volatile unsigned short zero;
     int shotNo = mAimShot;
     int dx, dy;
 
@@ -698,11 +705,7 @@ void dScMgPachinko_c::ClearAimLine() {
         return;
 
     mAimShot = 0;
-    {
-        char *dst = (char *)G2S_GetBG2CharPtr();
-        zero = 0;
-        MI_CpuFill16(dst, zero, 0x6000);
-    }
+    MI_CpuClear16(G2S_GetBG2CharPtr(), 0x6000);
 }
 
 #pragma push
@@ -760,15 +763,13 @@ void dScMgPachinko_c::DrawAimLine() {
     int adx;
     int dy;
     int ady;
-    volatile u16 fill;
 
     if (mAimShot == 0)
         return;
     idx = mAimShot - 1;
     if (mShot[idx].x != mShot[idx].prevX || mShot[idx].y != mShot[idx].prevY) {
         char *buf = (char *)G2S_GetBG2CharPtr();
-        fill = 0;
-        MI_CpuFill16(buf, fill, 0x6000);
+        MI_CpuClear16(buf, 0x6000);
         for (i = 0; i < 2; i++) {
             if (i == 0) {
                 cx = 0x6c;
@@ -2104,9 +2105,6 @@ s32 dScMgPachinko_c::InitResources()
 {
     char *b;
     char *dst;
-    volatile u16 fillScr;
-    volatile u16 fillZero;
-    volatile u16 fillIdx;
     void *objChar;
     void *objPltt;
     void *f;
@@ -2143,8 +2141,7 @@ s32 dScMgPachinko_c::InitResources()
     Deallocate(f);
 
     b = (char *)G2_GetBG2ScrPtr();
-    fillScr = 0x3073;
-    MI_CpuFill16(b, fillScr, 0x1000);
+    MI_CpuFill16(b, 0x3073, 0x1000);
 
     f = LoadFile(6);
     GX_LoadBG2Scr(f, 0, 0x800);
@@ -2165,15 +2162,13 @@ s32 dScMgPachinko_c::InitResources()
     InitBrush(0, 2, 0);
 
     b = (char *)G2S_GetBG2CharPtr();
-    fillZero = 0;
-    MI_CpuFill16(b, fillZero, 0x6000);
+    MI_CpuFill16(b, 0, 0x6000);
 
     n = 0;
     for (y = 0; y < 24; y++) {
         for (x = 0; x < 32; x++) {
             dst = (char *)((u16 *)G2S_GetBG2ScrPtr() + x + y * 0x20);
-            fillIdx = n;
-            MI_CpuFill16(dst, fillIdx, 2);
+            MI_CpuFill16(dst, n, 2);
             n++;
         }
     }

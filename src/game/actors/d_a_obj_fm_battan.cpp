@@ -49,7 +49,7 @@ extern CLPS_Block data_ov064_0211ba4c;
 /* The retail static initializer constructs these two 8-byte resource handles
  * in source order and lets the C++ runtime register their destructors. */
 ModelFile data_ov023_02112088(ASSET_FM_BATTAN_BMD);
-ClsnFile data_ov023_02112080(ASSET_FM_BATTAN_KCL);
+ClsnFile gFmBattanCollisionFile(ASSET_FM_BATTAN_KCL);
 
 /* Every instruction the cartridge has here falls out of the one `new`.
  * sizeof(daObjFm_Battan_c) is 0x37c, passed to the inherited
@@ -69,7 +69,7 @@ int daObjFm_Battan_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
 
-    KCL_File *file = dBgW_Kc::LoadFile(data_ov023_02112080);
+    KCL_File *file = dBgW_Kc::LoadFile(gFmBattanCollisionFile);
     mMeshCollider.SetFile(file, mClsnMat, 0x1000, mAngle.y, data_ov064_0211ba4c);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.Enable(this);
@@ -161,7 +161,7 @@ int daObjFm_Battan_c::Render() {
 int daObjFm_Battan_c::CleanupResources() {
     mMeshCollider.Disable();
     data_ov023_02112088.Release();
-    data_ov023_02112080.Release();
+    gFmBattanCollisionFile.Release();
     return 1;
 }
 

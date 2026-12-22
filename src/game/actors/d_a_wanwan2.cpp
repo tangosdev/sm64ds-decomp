@@ -18,10 +18,11 @@
  * point (0x1000 = 1 unit, or 1.0 for a scale; a speed of 0x1000 is 1 unit per
  * frame); angles are 16 bit (0x10000 = a full turn, 0x4000 = a quarter turn);
  * model and shadow matrices take a position >> 3.
- * The only state table, data_ov100_021486f4, is seeded by the module's
- * static initializer from the constants at data_ov100_02148000
- * (func_ov100_02143ae0, the enter) and data_ov100_02147ff8
- * (func_ov100_02143aa4, the execute).
+ * The only state, data_ov100_021486f4, is {&func_ov100_02143ae0 (the
+ * enter), &func_ov100_02143aa4 (the execute)}. As a namespace-scope
+ * aggregate of member pointers it is .bss, filled by this file's static
+ * initializer from the compiler's two .data constants, data_ov100_02148000
+ * and data_ov100_02147ff8.
  *
  * Those two constants sit straight after daIbl_c's 31-slot vtable
  * (0x02147f7c..0x02147ff8), which is why a vtable scan read three extra
@@ -41,18 +42,9 @@
  * `#pragma defer_codegen off` keeps this file in ROM order.
  *
  * leftovers:
- * - The eight helpers keep their C-ABI cartridge names (their original
- *   method names are not recovered). Five take the chomp as a
- *   daWanwan2_c * and SetState takes the ChompPmfSelf stand-in;
- *   func_ov100_02143370 and func_ov100_02143b68 stay `char *` because
- *   include/decl_common.h declares them that way and check_decl_agreement
- *   compares the two. func_ov100_02143aa4 and func_ov100_02143ae0 are the
- *   state pair's members, called through ChompPmfSelf rather than as methods.
- *   They stay free functions taking the chomp: the two PMF constants
- *   (data_ov100_02147ff8, data_ov100_02148000) are defined here as static
- *   {address, 0} pairs, and only a free function's address can initialize
- *   one. A real `&daWanwan2_c::...` constant, here or in the state record,
- *   makes mwcc copy it at run time (a 0x12c static initializer, not 0xf4).
+ * - The eight helpers keep their placeholder names (their original method
+ *   names are not recovered). func_ov100_02143aa4 and func_ov100_02143ae0
+ *   are the state pair's members.
  * - func_ov100_02143b68 reaches the link positions and the link models'
  *   translations through two raw char pointers that start at the chomp,
  *   and InitResources' link seeding loop does the same. Written as
@@ -122,20 +114,12 @@ enum {
 /* The daPly_c::Hurt call and chain-link arithmetic below use NitroSDK
    VecFx32; the collision offset uses the real Vector3 interface. */
 
-/* The state machine's pointer-to-member pair. The `self` type is a stand-in,
-   NOT the real dActor_c: a pointer-to-member on a non-polymorphic,
-   single-base class is laid out differently from one on the real class, so
-   the shape here is codegen, not decoration, and binding it to the real
-   dActor_c makes mwccarm abort with an internal compiler error. */
-struct ChompPmfSelf;
-typedef int (ChompPmfSelf::*ChompPmf)();
+/* The state machine's pointer-to-member pair: SetState calls enter once,
+   Behavior calls execute every frame. */
+typedef int (daWanwan2_c::*ChompPmf)();
 struct ChompState {
     ChompPmf enter;     /* SetState calls it on entry */
     ChompPmf execute;   /* Behavior calls it every frame */
-};
-struct ChompPmfSelf {
-    char pad[0x668];
-    ChompState *state;  /* 0x668, daWanwan2_c::mStatePair */
 };
 
 extern ModelFile data_ov100_021486bc;
@@ -152,10 +136,6 @@ void UnloadSilverStarAndNumber();
 
 extern ModelFile data_ov002_0211092c;
 extern ChompState data_ov100_021486f4;
-int func_ov100_02143aa4(daWanwan2_c *);
-int func_ov100_02143ae0(daWanwan2_c *);
-int data_ov100_02147ff8[2] = {(int)&func_ov100_02143aa4, 0};
-int data_ov100_02148000[2] = {(int)&func_ov100_02143ae0, 0};
 s32 data_ov100_02148008[3] = {0, -0xa0000, 0};
 extern unsigned char gGameMode;
 
@@ -278,7 +258,7 @@ static inline int IsVsMode(void) {
    when gGameMode is 1 a STAR (0xb2, param mSpawnParam | 0x30) plus a
    STARBASE (0xb4) whose ID is not kept. Its uniqueID goes into
    mChainEndActorID, and afterwards the actor is pinned to the link every
-   frame until it is gone or its +0x440 word (daStar_c's unk_440) reads 5;
+   frame until it is gone or its +0x440 word (daStar_c's mState) reads 5;
    either latches mChainEndDone, clears mChainEndActorID and stops the
    updates. */
 void daWanwan2_c::func_ov100_021435e8() {
@@ -294,7 +274,7 @@ void daWanwan2_c::func_ov100_021435e8() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->unk_440 == 5) {
+                if (((daStar_c *)a)->mState == 5) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;
@@ -318,7 +298,7 @@ void daWanwan2_c::func_ov100_021435e8() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->unk_440 == 5) {
+                if (((daStar_c *)a)->mState == 5) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;
@@ -440,22 +420,20 @@ void daWanwan2_c::func_ov100_021437d4() {
    recovered as "RollingIronBall_Kill" / "daIbl_c::Kill, from vtable slot
    identity": the pointer-to-member constant that holds it follows daIbl_c's
    vtable directly, and that is the whole of the old claim. Was a C source. */
-// leftover: member form DIFFs
-int func_ov100_02143aa4(daWanwan2_c *c) {
-    c->mAnmModel.speed = 0x1000; /* 1.0 */
-    c->mAnmModel.Advance();
-    c->func_ov100_021437d4();
-    c->func_ov100_0214344c();
-    c->func_ov100_021435e8();
+int daWanwan2_c::func_ov100_02143aa4() {
+    mAnmModel.speed = 0x1000; /* 1.0 */
+    mAnmModel.Advance();
+    func_ov100_021437d4();
+    func_ov100_0214344c();
+    func_ov100_021435e8();
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 /* The walking state's enter member (data_ov100_02148000): start the walk
    animation from data_ov100_021486ac. Was a C source. */
-// leftover: member form DIFFs
-int func_ov100_02143ae0(daWanwan2_c *c) {
-    c->mAnmModel.SetAnim((BCA_File *)data_ov100_021486ac.filePtr, 0, 0x1000, 0);
+int daWanwan2_c::func_ov100_02143ae0() {
+    mAnmModel.SetAnim((BCA_File *)data_ov100_021486ac.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -463,11 +441,10 @@ int func_ov100_02143ae0(daWanwan2_c *c) {
 /* Enter a state: store the pair in mStatePair (+0x668) and call its enter
    member, if it has one. */
 int daWanwan2_c::SetState(ChompState *p) {
-    ChompPmfSelf *c = (ChompPmfSelf *)this;
-    c->state = p;
-    ChompState *q = c->state;
+    mStatePair = p;
+    ChompState *q = mStatePair;
     if (q->enter == 0) return 1;
-    return (c->*(q->enter))();
+    return (this->*(q->enter))();
 }
 
 /* -------------------------------------------------------------------------- */
@@ -571,9 +548,9 @@ int daWanwan2_c::Behavior()
     mTerminalVelocity = -0x3c000;
 
     {
-        ChompState *q = (ChompState *)mStatePair;
+        ChompState *q = mStatePair;
         if (q->execute != 0) {
-            (((ChompPmfSelf *)this)->*(q->execute))();
+            (this->*(q->execute))();
         }
     }
 
@@ -781,8 +758,6 @@ ModelFile data_ov100_021486a4(0x9c01);
 AnimFile data_ov100_021486ac(0x9c04);
 AnimFile data_ov100_021486b4(0x9c03);
 ChompState data_ov100_021486f4 = {
-    /* Kept (#821 r76): a real &daWanwan2_c:: constant makes the sinit 0x12c, not 0xf4 (r68); no
-       r72-r75 lever applies. */
-    *(ChompPmf *)&data_ov100_02148000,
-    *(ChompPmf *)&data_ov100_02147ff8,
+    &daWanwan2_c::func_ov100_02143ae0,
+    &daWanwan2_c::func_ov100_02143aa4,
 };

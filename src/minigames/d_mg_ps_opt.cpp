@@ -10,8 +10,8 @@
 // leftovers: Update calls the func_02012790 thunk, not Sound::Play2D
 // (the member call grows it 0x284 to 0x298 and retargets the callees).
 // PsOpt_PlaceIcon calls GetGameLanguage() twice per caption (one call shrinks
-// it 0x120 to 0x108). TouchIcon_c::Render keeps the volatile s16 xy pair
-// and the mHalfW reload (plain spellings shrink it 0x1a8 to 0x198/0x1a4).
+// it 0x120 to 0x108). TouchIcon_c::Render keeps the mHalfW reload (a plain
+// spelling shrinks it 0x1a8 to 0x1a4).
 // The ctor keeps the store of 8 before the store of 0 (dropping it shrinks
 // it 0x16c to 0x164).
 
@@ -20,6 +20,7 @@
 #include "Sound.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "math/CalcLib.h"
+#include "Short2.h"
 
 /* The blitter's 2x2 matrix. This panel always passes none. */
 struct Matrix2x2;
@@ -316,9 +317,11 @@ void PsOpt_PlaceIcon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, shor
    set or clear the palette bits over the icon's rectangle. The captions
    (styles 4 and 5) draw nothing of their own. */
 void dMgPsOpt_c::TouchIcon_c::Render() {
-    /* Kept (#821 r79): a local anonymous { s16 x, y; } and a brace-initialised s16 xy[2] are
-       0x198 against 0x1a8. */
-    volatile s16 xy[2];
+    /* The icon's position is a Short2, as in dScEntry_c::icon_c::Render:
+       the non-POD pair keeps the stack home the ROM reads it back from.
+       A plain or brace-initialised s16 xy[2] is 0x198 against 0x1a8
+       (#821 r79). */
+    Short2 xy;
     void *sprites;
     u16 *scr;
     u16 tile;
@@ -331,19 +334,19 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
     int h;
     int x;
 
-    xy[0] = mX;
-    xy[1] = mY;
+    xy.x = mX;
+    xy.y = mY;
 
     switch (mStyle) {
     case kStyleSoundPrev:
         if (mOn != 0)
-            xy[0] = (xy[0] - 2);
+            xy.x -= 2;
         sprites = sPsOptSoundPrevSprite;
         break;
 
     case kStyleSoundNext:
         if (mOn != 0)
-            xy[0] = (xy[0] + 2);
+            xy.x += 2;
         sprites = sPsOptSoundNextSprite;
         break;
 
@@ -384,5 +387,5 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
         return;
     }
 
-    Mg_DrawSpriteListEntry(sprites, xy[0], xy[1], 0);
+    Mg_DrawSpriteListEntry(sprites, xy.x, xy.y, 0);
 }

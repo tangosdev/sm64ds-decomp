@@ -53,7 +53,7 @@ struct daKuriKing_c : dEnemyBase_c {
        and hands it to DropShadowRadHeight; BehaviorVanish uses [0] alone. */
     Matrix4x3 mShadowMatrices[3]; /* 0x2ec */
     /* Body transform. UpdateBodyMatrix builds it from mPos >> 3, mAngle.y and
-       mScale; func_ov074_02121270 composes a bone's transform with it to get
+       mScale; GetBoneWorldPos composes a bone's transform with it to get
        that bone's world position. */
     Matrix4x3 mBodyMatrix;                        /* 0x37c */
     Vector3 mCylClsnPos[3];                       /* 0x3ac */
@@ -136,12 +136,12 @@ struct daKuriKing_c : dEnemyBase_c {
     void UpdateScaleChange();
     void EnterScaleChange();
     void UpdateMegaKnockback();
-    void func_ov074_0211fc34();
+    void EnterMegaKnockback();
     void UpdateKnockback();
     void EnterKnockback();
     void UpdateSummonGoombas();
     void EnterSummonGoombas();
-    void func_ov074_0211ffcc();
+    void UpdateSearchWait();
     void UpdateWalk();
     void EnterWalk();
     void UpdateIntroTalkEnd();
@@ -169,7 +169,7 @@ struct daKuriKing_c : dEnemyBase_c {
     int RenderVanish();
     int BehaviorVanish();
     int InitVanishResources();
-    Vector3 func_ov074_0212087c(int n_);
+    Vector3 GetMinionSlotPos(int n_);
 };
 
 typedef char daKuriKing_c_size_must_be_0x610[sizeof(daKuriKing_c) == 0x610 ? 1 : -1];

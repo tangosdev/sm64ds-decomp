@@ -43,8 +43,8 @@ enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 
 
 /* The block's model file and collision file (ov025 .bss), and the CLPS
    block handed to dBgW_KcMbg::SetFile. */
-extern ModelFile data_ov025_02113ab8;
-extern ClsnFile data_ov025_02113ab0;
+extern ModelFile gDpBrockModelFile;
+extern ClsnFile gDpBrockCollisionFile;
 
 extern CLPS_Block data_ov025_02112ce8;
 
@@ -85,10 +85,10 @@ extern "C" SpawnInfo<daObjDpBrock_c> g_profile_DP_BROCK = {
 };
 
 int daObjDpBrock_c::InitResources() {
-    mStepModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov025_02113ab8), 1, -1);
+    mStepModel.SetFile(dExtSimpleModel_c::LoadFile(gDpBrockModelFile), 1, -1);
     UpdateStepModelPosAndRotY();
     UpdateStepClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov025_02113ab0), mClsnMat2, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gDpBrockCollisionFile), mClsnMat2, 0x1000, mAngle.y,
                           data_ov025_02112ce8);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 
@@ -146,8 +146,8 @@ int daObjDpBrock_c::Render() {
 
 int daObjDpBrock_c::CleanupResources() {
     mMeshCollider.Disable();
-    data_ov025_02113ab8.Release();
-    data_ov025_02113ab0.Release();
+    gDpBrockModelFile.Release();
+    gDpBrockCollisionFile.Release();
     return 1;
 }
 
@@ -180,5 +180,5 @@ void daObjDpBrock_c::UpdateStepClsnPosAndRot() {
 /* Source order is construction order: model file 1503, collision file 1504.
  * __sinit_d_a_obj_dp_brock.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov025_02113ab8(ASSET_DP_BROCK_BMD);
-ClsnFile data_ov025_02113ab0(ASSET_DP_BROCK_KCL);
+ModelFile gDpBrockModelFile(ASSET_DP_BROCK_BMD);
+ClsnFile gDpBrockCollisionFile(ASSET_DP_BROCK_KCL);

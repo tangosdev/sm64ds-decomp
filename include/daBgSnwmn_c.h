@@ -31,15 +31,15 @@
  * reverse order.
  *
  * dActor_c ends at 0x0d4 (its last word is mEatingPlayer), so the first
- * member, mModel1, starts there. InitResources' area argument is the inherited
+ * member, mHeadModel, starts there. InitResources' area argument is the inherited
  * mAreaId at 0x0cc, not a field of this class.
  *
  * VTABLE ORDER follows dActor_c's; daBgSnwmn_c adds no new virtual. The
  * destructor pair is at slots 16/17.
  */
 struct daBgSnwmn_c : dActor_c {
-    dExtSimpleModel_c mModel1; /* 0x0d4 */
-    dExtSimpleModel_c mModel2; /* 0x124 */
+    dExtSimpleModel_c mHeadModel; /* 0x0d4 -- big_snowman_head.bmd */
+    dExtSimpleModel_c mBodyModel; /* 0x124 -- big_snowman_body.bmd */
     dExtAnmTexPat_c mTexSeq;   /* 0x174 */
     dExtShadowModel_c mShadow; /* 0x188 */
     dCcAcPos_c mCylClsn;       /* 0x1b0 */

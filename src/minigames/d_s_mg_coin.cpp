@@ -551,7 +551,7 @@ void dScMgCoin_c::DrawResultNumbers() {
             return;
     }
     for (i = 0; i < kPopupCount; i++) {
-        if (mPopups[i].flag != 0) {
+        if (mPopups[i].visible != 0) {
             Mg_DrawBigNumber(mPopups[i].x >> 12, mPopups[i].y >> 12, mPopups[i].value, 0, -1, 0, 0);
         }
     }
@@ -563,7 +563,7 @@ void dScMgCoin_c::Popup_UpdateAll() {
         if (mPopups[i].live != 0 && mPopups[i].timer != 0) {
             mPopups[i].timer--;
             if ((s16)mPopups[i].timer <= 0)
-                mPopups[i].flag = 1;
+                mPopups[i].visible = 1;
         }
     }
 }
@@ -1170,7 +1170,7 @@ void dScMgCoin_c::ResetRound() {
 
     for (l = 0; l < POPUP_NUM; l++) {
         mPopups[l].live = 0;
-        mPopups[l].flag = 0;
+        mPopups[l].visible = 0;
     }
 
     mPhase = 0;

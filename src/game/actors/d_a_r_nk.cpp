@@ -144,7 +144,7 @@ enum {
 
 /* Table of six pointers-to-member, one per State, built by
    __sinit_d_a_r_nk.cpp. */
-extern StateFunc data_ov062_0211e0a4[6];
+extern StateFunc sRNkStateTable[6];
 
 /* Positional sound at the actor's camera-space position (Sound::Play(3, id, pos)). */
 /* This scalar entry follows its C definition, including u16 startFrame.
@@ -250,7 +250,7 @@ int daRNk_c::CleanupResources()
    body cylinder and draw the drop shadow. */
 int daRNk_c::Behavior()
 {
-    StateFunc *states = data_ov062_0211e0a4;
+    StateFunc *states = sRNkStateTable;
     (this->*states[mState])();
     mAnmModel.Advance();
     mAngle.y = mPrevAngle.y;
@@ -903,7 +903,7 @@ void daRNk_c::PlayFootsteps() {
 /* Construction order is source order: the state table first (its six PMF
    records land in .data and the stores copy them into .bss), then the model
    handle, then the seven animation handles in the initializer's call order. */
-StateFunc data_ov062_0211e0a4[6] = {
+StateFunc sRNkStateTable[6] = {
     &daRNk_c::StateWaitBeforeRace, &daRNk_c::StateShowInitText, &daRNk_c::StateRace,
     &daRNk_c::StateDecelerate,     &daRNk_c::StateStop,         &daRNk_c::StateAfterRace,
 };

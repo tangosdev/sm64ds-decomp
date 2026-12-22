@@ -10,8 +10,8 @@
     "contiguous linker run 0x0202fc98..0x0202fd2c: the three delinks entries tile it exactly once -- D1 0x0202fc98, D0 0x0202fcc8, Render 0x0202fd0c -- with no interior hole.",
     "class-label homogeneity: every named symbol in the run is a member of dView_c (the shared 0x80-byte view base dCamera_c derives from, include/dView_c.h).",
     "ROM evidence says one object and names it: the vtable at 0x02092720 (_ZTV7dView_c) carries the canonical {0, _ZTI} preamble whose typeinfo pointer names 0x02086ecc (_ZTI7dView_c, an __si_class_type_info on _ZTI7dBase_c); _ZTS7dView_c at 0x02086e48 reads \"7dView_c\". The tree previously coined `View`; the class is renamed to the cartridge's RTTI spelling so the emitted typeinfo externalizes at the real records.",
-    "neighbour below: func_0202fc40 at 0x0202fc40..0x0202fc98 (unattributed C function). Neighbour above: func_0202fd2c at 0x0202fd2c (unattributed C function). The run is bracketed rather than cut out of a uniform stretch.",
-    "absorb/dView_c grows .text to 0x0202fc98..0x0202fd4c: func_0202fd2c (0x20, C++OK:hoist) prepended in source so reverse emission lands it at the right edge; fwd stop is Quaternion_FromVector3.c at 0x0202fd4c"
+    "neighbour below: func_0202fc40 at 0x0202fc40..0x0202fc98 (unattributed C function). Neighbour above: ClearKuppaScript at 0x0202fd2c (unattributed C function). The run is bracketed rather than cut out of a uniform stretch.",
+    "absorb/dView_c grows .text to 0x0202fc98..0x0202fd4c: ClearKuppaScript (0x20, C++OK:hoist) prepended in source so reverse emission lands it at the right edge; fwd stop is Quaternion_FromVector3.c at 0x0202fd4c"
   ],
   "sections": [
     {
@@ -48,10 +48,10 @@
       "ordinal": 2
     },
     {
-      "symbol": "_Z13func_0202fd2cv",
+      "symbol": "_Z16ClearKuppaScriptv",
       "address": "0x0202fd2c",
       "size": "0x00000020",
-      "legacy_source": "src/unnamed/arm9/0202/func_0202fd2c.c",
+      "legacy_source": "src/unnamed/arm9/0202/ClearKuppaScript.c",
       "ordinal": 3
     }
   ],
@@ -62,14 +62,14 @@
       "address": "0x0209fc48",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "the running kuppa script's current cursor/state word; func_0202fd2c clears it, KuppaScript.cpp drives it as u8*"
+      "evidence": "the running kuppa script's current cursor/state word; ClearKuppaScript clears it, KuppaScript.cpp drives it as u8*"
     },
     {
       "symbol": "gSavedKuppaScript",
       "address": "0x0209fc4c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "the saved kuppa-script resume cursor (u8*); func_0202fd2c clears it, ContinueIfNecessary resumes from it"
+      "evidence": "the saved kuppa-script resume cursor (u8*); ClearKuppaScript clears it, ContinueIfNecessary resumes from it"
     }
   ],
   "compiler_only_output": [

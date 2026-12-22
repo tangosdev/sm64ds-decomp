@@ -19,8 +19,8 @@ enum d_a_mc_flag_AssetId { ASSET_MC_FLAG_BMD = 0x068d, ASSET_MC_FLAG_WAIT_BCA = 
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 
-extern ModelFile data_ov009_02113eb8;
-extern AnimFile data_ov009_02113eb0;
+extern ModelFile gMcFlagModelFile;
+extern AnimFile gMcFlagWaitAnimationFile;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -31,8 +31,8 @@ daMcFlag_c *daMcFlag_c_classInit() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daMcFlag_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov009_02113eb8), 1, -1);
-    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(data_ov009_02113eb0), 0, 0x1000, 0);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMcFlagModelFile), 1, -1);
+    mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gMcFlagWaitAnimationFile), 0, 0x1000, 0);
     return 1;
 }
 
@@ -57,13 +57,13 @@ s32 daMcFlag_c::Render() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daMcFlag_c::CleanupResources() {
-    data_ov009_02113eb8.Release();
-    data_ov009_02113eb0.Release();
+    gMcFlagModelFile.Release();
+    gMcFlagWaitAnimationFile.Release();
     return 1;
 }
 
-ModelFile data_ov009_02113eb8(ASSET_MC_FLAG_BMD);
-AnimFile data_ov009_02113eb0(ASSET_MC_FLAG_WAIT_BCA);
+ModelFile gMcFlagModelFile(ASSET_MC_FLAG_BMD);
+AnimFile gMcFlagWaitAnimationFile(ASSET_MC_FLAG_WAIT_BCA);
 
 extern "C" {
 u32 data_ov009_02113ed8[2];

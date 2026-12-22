@@ -5,6 +5,11 @@ under build/, which is gitignored:
 
     python tools/asset_catalog.py generate sm64.nds
     python tools/asset_catalog.py references
+    python tools/asset_catalog.py resolve 0x622 0x9c0c kb1_ball
+
+Game file ids below 0x8000 are runtime handles into the overlay 0 table
+(handles.tsv); ids from 0x8000 up name members of the thirteen ARCHIVE/*.narc
+files (archived.tsv), resolved through each NARC's own name table.
 
 The generated C headers are deliberately not wired into matched source yet.  They
 are stable naming aids and a review surface; adopting constants belongs in a
@@ -25,6 +30,10 @@ from dataclasses import dataclass
 REPO = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_MANIFEST = REPO / "build" / "assets" / "files.tsv"
 DEFAULT_HANDLES = REPO / "build" / "assets" / "handles.tsv"
+DEFAULT_ARCHIVED = REPO / "build" / "assets" / "archived.tsv"
+# extracted/ (gitignored) carries the same archives the ROM does; resolve falls
+# back to it when generate has not written archived.tsv yet.
+DEFAULT_ARCHIVE_DIR = REPO / "extracted" / "dsd" / "files" / "ARCHIVE"
 DEFAULT_NITROFS_DIR = REPO / "build" / "assets"
 DEFAULT_FILE_HEADER = REPO / "build" / "generated" / "NitroFileId.h"
 DEFAULT_HANDLE_HEADER = REPO / "build" / "generated" / "AssetHandle.h"
@@ -70,7 +79,8 @@ FIELD_OWNER_RE = re.compile(
 # before they became real classes (SharedFilePtr::func_02017acc and friends,
 # the extern "C" veneer SharedFilePtr_Construct_TexSeq), which older checkouts
 # and branches still carry.  The recovered prototypes of the old veneers
-# sometimes omit the file ID, but retail forwards it to func_02017e0c.
+# sometimes omit the file ID, but retail forwards it to
+# _ZN13SharedFilePtr4InitEj (func_02017e0c before its rename).
 HANDLE_CONSTRUCTOR_CALLS = (
     "_ZN8ClsnFileC1Ej",
     "_ZN9ModelFileC1Ej",
@@ -96,7 +106,8 @@ REFERENCE_CALLS = {
     "LoadCompressedFileAt": 0,
     "_ZN17dExtSimpleModel_c14LoadAndSetFileEtii": 1,
     **{name: 1 for name in HANDLE_CONSTRUCTOR_CALLS},
-    "func_02017e0c": 1,
+    "_ZN13SharedFilePtr4InitEj": 1,
+    "func_02017e0c": 1,  # its name before the rename
 }
 
 # The handle classes (include/SharedFilePtr.h).  A file-scope handle is defined
@@ -210,6 +221,153 @@ def handles_from_overlay(overlay, assets: list[Asset], *,
     return handles
 
 
+# The game's thirteen NARC archives, in gArchiveTable order
+# (include/private/arm9_archive_table.h): the short name the game mounts each
+# under, its file in the ROM's /ARCHIVE directory, and the first game file id
+# that lands in it.  An id from 0x8000 up never goes through the overlay 0
+# handle table; FileLoader.cpp's func_020185c0 finds the entry whose
+# [firstFileId, firstFileId + member count) range holds it and opens member
+# (id - firstFileId) of that archive.  The first ids step by 0x400; that is the
+# spacing of the ranges, not their size, but an archive with more members than
+# the spacing would put ids inside the next archive's range, so it is refused.
+ARCHIVE_ID_BASE = 0x8000
+ARCHIVE_ID_SPACING = 0x400
+ARCHIVES = (
+    ("ar0", "arc0.narc", 0x8000), ("en1", "en1.narc", 0x8400),
+    ("vs1", "vs1.narc", 0x8800), ("vs2", "vs2.narc", 0x8c00),
+    ("vs3", "vs3.narc", 0x9000), ("vs4", "vs4.narc", 0x9400),
+    ("c2d", "c2d.narc", 0x9800), ("ar1", "ar1.narc", 0x9c00),
+    ("cee", "cee.narc", 0xa000), ("cef", "cef.narc", 0xa400),
+    ("ceg", "ceg.narc", 0xa800), ("cei", "cei.narc", 0xac00),
+    ("ces", "ces.narc", 0xb000),
+)
+ARCHIVE_FIRST_ID = {name: first for name, _, first in ARCHIVES}
+
+
+@dataclass(frozen=True)
+class ArchivedAsset:
+    """One NARC member, under the game file id (0x8000 and up) that opens it."""
+    file_id: int
+    archive: str
+    path: str
+    size: int
+
+    @property
+    def suffix(self) -> str:
+        return pathlib.PurePosixPath(self.path).suffix.lower()
+
+    @property
+    def kind(self) -> str:
+        return KIND_BY_SUFFIX.get(self.suffix, "file")
+
+
+def narc_members(data: bytes) -> list[tuple[str | None, int]]:
+    """(path, size) for each member of a NARC, in its FAT (BTAF) order.
+
+    The path comes from the archive's own name table (BTNF), walked from the
+    root directory 0xF000 the same way NitroFS walks a cartridge FNT: each
+    directory's main-table entry gives its sub-table and the id of its first
+    file, and the sub-table lists names in id order (a length byte, bit 7 set
+    for a subdirectory followed by its id).  A member the name table does not
+    reach keeps None.
+    """
+    import struct
+    if data[:4] != b"NARC":
+        raise ValueError("not a NARC archive")
+    offset = struct.unpack_from("<H", data, 0x0c)[0]
+    blocks = {}
+    while offset + 8 <= len(data):
+        tag = bytes(data[offset:offset + 4])
+        size = struct.unpack_from("<I", data, offset + 4)[0]
+        if size < 8:
+            raise ValueError(f"NARC block {tag!r} has size {size:#x}")
+        blocks[tag] = (offset, size)
+        offset += size
+    for tag in (b"BTAF", b"BTNF"):
+        if tag not in blocks:
+            raise ValueError(f"NARC has no {tag.decode()} block")
+    fat = blocks[b"BTAF"][0] + 8
+    count = struct.unpack_from("<H", data, fat)[0]
+    sizes = []
+    for index in range(count):
+        start, end = struct.unpack_from("<II", data, fat + 4 + index * 8)
+        sizes.append(end - start)
+
+    fnt = blocks[b"BTNF"][0] + 8
+    names: dict[int, str] = {}
+
+    def walk(directory: int, prefix: str, depth: int) -> None:
+        if depth > 64:
+            raise ValueError("NARC name table nests too deeply")
+        entry = fnt + (directory & 0x0fff) * 8
+        sub, file_id = struct.unpack_from("<IH", data, entry)
+        cursor = fnt + sub
+        while True:
+            length = data[cursor]
+            cursor += 1
+            if length in (0x00, 0x80):
+                return
+            name = bytes(data[cursor:cursor + (length & 0x7f)]).decode("ascii")
+            cursor += length & 0x7f
+            if length & 0x80:
+                child = struct.unpack_from("<H", data, cursor)[0]
+                cursor += 2
+                walk(child, prefix + name + "/", depth + 1)
+            else:
+                names[file_id] = prefix + name
+                file_id += 1
+
+    walk(0xf000, "", 0)
+    return [(names.get(index), size) for index, size in enumerate(sizes)]
+
+
+def archived_assets(read_archive) -> list[ArchivedAsset]:
+    """Every member of every archive in ARCHIVES, under its game file id.
+
+    read_archive(file_name) returns the .narc's bytes, or None when it is
+    absent (an archive that is missing contributes nothing).
+    """
+    assets = []
+    for name, file_name, first in ARCHIVES:
+        data = read_archive(file_name)
+        if data is None:
+            continue
+        members = narc_members(data)
+        if len(members) > ARCHIVE_ID_SPACING:
+            raise ValueError(
+                f"{file_name} has {len(members):,} members; its id range "
+                f"{first:#06x}.. would run into the next archive's")
+        for index, (path, size) in enumerate(members):
+            assets.append(ArchivedAsset(first + index, name,
+                                        path or f"<member {index}>", size))
+    return assets
+
+
+def archived_assets_from_dir(directory: pathlib.Path) -> list[ArchivedAsset]:
+    """archived_assets over an extracted /ARCHIVE directory (extracted/dsd)."""
+    def read(file_name):
+        path = directory / file_name
+        return path.read_bytes() if path.is_file() else None
+    return archived_assets(read)
+
+
+def write_archived(path: pathlib.Path, assets: list[ArchivedAsset]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+        writer.writerow(("file_id", "hex_id", "archive", "path", "kind", "size"))
+        for asset in assets:
+            writer.writerow((asset.file_id, f"0x{asset.file_id:04x}", asset.archive,
+                             asset.path, asset.kind, asset.size))
+
+
+def read_archived(path: pathlib.Path) -> list[ArchivedAsset]:
+    with path.open(encoding="utf-8", newline="") as f:
+        rows = csv.DictReader(f, delimiter="\t")
+        return [ArchivedAsset(int(row["file_id"]), row["archive"], row["path"],
+                              int(row["size"])) for row in rows]
+
+
 def catalogs_from_rom(path: pathlib.Path) -> tuple[list[Asset], list[AssetHandle]]:
     try:
         import ndspy.rom
@@ -227,6 +385,21 @@ def catalogs_from_rom(path: pathlib.Path) -> tuple[list[Asset], list[AssetHandle
     except KeyError as exc:
         raise ValueError("ROM has no ARM9 overlay 0") from exc
     return assets, handles_from_overlay(overlay, assets)
+
+
+def archived_assets_from_rom(path: pathlib.Path) -> list[ArchivedAsset]:
+    """archived_assets over the ROM's own /ARCHIVE files."""
+    try:
+        import ndspy.rom
+    except ImportError:
+        sys.exit("ndspy not installed. Run: pip install ndspy")
+
+    rom = ndspy.rom.NintendoDSRom.fromFile(str(path))
+
+    def read(file_name):
+        file_id = rom.filenames.idOf("ARCHIVE/" + file_name)
+        return None if file_id is None else rom.files[file_id]
+    return archived_assets(read)
 
 
 # The DS cartridge header's four NitroFS words, at their fixed header offsets.
@@ -775,8 +948,13 @@ def cmd_generate(args) -> None:
         assets, handles = catalogs_from_rom(rom)
     except ValueError as exc:
         sys.exit(f"error: {exc}")
+    try:
+        archived = archived_assets_from_rom(rom)
+    except ValueError as exc:
+        sys.exit(f"error: {exc}")
     write_manifest(args.manifest, assets)
     write_handles(args.handles, handles)
+    write_archived(args.archived, archived)
     try:
         nitrofs = write_nitrofs_tables(args.nitrofs, rom)
     except ValueError as exc:
@@ -787,13 +965,15 @@ def cmd_generate(args) -> None:
     write_header(args.handle_header, handles, value_attr="handle",
                  prefix="ASSET_HANDLE", enum_name="AssetHandle",
                  description="Game-code handles translated through overlay 0 at runtime.")
-    print(f"Cataloged {len(assets):,} named NitroFS files and {len(handles):,} runtime handles")
+    print(f"Cataloged {len(assets):,} named NitroFS files, {len(handles):,} runtime handles "
+          f"and {len(archived):,} archived files")
     kinds = collections.Counter(asset.kind for asset in assets)
     print("  kinds    : " + ", ".join(
         f"{kind}={count:,}" for kind, count in sorted(kinds.items())
     ))
     print(f"  manifest: {args.manifest}")
     print(f"  handles : {args.handles}")
+    print(f"  archived: {args.archived}")
     print(f"  headers : {args.file_header}, {args.handle_header}")
     print(f"  nitrofs : {args.nitrofs} "
           f"(fnt {nitrofs['fnt_size']:,} bytes at {nitrofs['fnt_offset']:#x}, "
@@ -801,22 +981,30 @@ def cmd_generate(args) -> None:
 
 
 def resolve_queries(queries: list[str], handles: list[AssetHandle],
-                    references: list[dict[str, str]]) -> list[tuple[str, list]]:
+                    references: list[dict[str, str]],
+                    archived: list[ArchivedAsset] = ()) -> list[tuple[str, list]]:
     """Answer handle numbers, path fragments, and owner symbols from the catalog.
 
-    An integer literal is always a runtime handle, never a NitroFS file ID; the
-    two number spaces disagree and guessing between them invents asset names.
+    An integer literal is always a game file id as the code passes it, never a
+    NitroFS file ID; the two number spaces disagree and guessing between them
+    invents asset names.  Below 0x8000 it is a runtime handle; from 0x8000 up it
+    is an archived file, answered only from `archived`.
     """
     by_handle = {entry.handle: entry for entry in handles}
+    by_archived_id = {entry.file_id: entry for entry in archived}
     results = []
     for query in queries:
         value = _integer_literal(query)
         if value is not None:
-            entry = by_handle.get(value)
+            if value >= ARCHIVE_ID_BASE:
+                entry = by_archived_id.get(value)
+            else:
+                entry = by_handle.get(value)
             results.append((query, [entry] if entry else []))
             continue
         needle = query.lower()
         matches = [entry for entry in handles if needle in entry.path.lower()]
+        matches += [entry for entry in archived if needle in entry.path.lower()]
         if not matches:
             owners = {row["raw_id"] for row in references
                       if needle in row["owner"].lower() and row["owner"]}
@@ -831,6 +1019,12 @@ def cmd_resolve(args) -> None:
     if not args.handles.is_file():
         sys.exit(f"Handle catalog not found: {args.handles}\nRun the generate command first.")
     handles = read_handles(args.handles)
+    if args.archived.is_file():
+        archived = read_archived(args.archived)
+    elif args.archive_dir.is_dir():
+        archived = archived_assets_from_dir(args.archive_dir)
+    else:
+        archived = []
     references = []
     if args.references.is_file():
         with args.references.open(encoding="utf-8", newline="") as f:
@@ -842,17 +1036,24 @@ def cmd_resolve(args) -> None:
             by_handle_refs[_integer_literal(row["raw_id"])].append(row)
 
     unresolved = 0
-    for query, matches in resolve_queries(args.query, handles, references):
+    for query, matches in resolve_queries(args.query, handles, references, archived):
         if not matches:
             value = _integer_literal(query)
-            if value is not None and value >= 0x8000:
-                print(f"{query}: not a runtime handle; values >= 0x8000 bypass the "
-                      f"overlay 0 table and stay encoded-or-unresolved")
+            if value is not None and value >= ARCHIVE_ID_BASE and not archived:
+                print(f"{query}: an archived file id, but no archive catalog: run "
+                      f"generate, or extract the ROM to {DEFAULT_ARCHIVE_DIR}")
             else:
                 print(f"{query}: no match")
             unresolved += 1
             continue
         for entry in matches[:args.limit]:
+            if isinstance(entry, ArchivedAsset):
+                index = entry.file_id - ARCHIVE_FIRST_ID[entry.archive]
+                print(f"0x{entry.file_id:04x}  {entry.archive}:{entry.path}")
+                print(f"    kind={entry.kind} size={entry.size:,} "
+                      f"archived: member {index} of {entry.archive}, "
+                      f"not an overlay 0 handle")
+                continue
             print(f"{entry.handle} (0x{entry.handle:04x})  {entry.path}")
             print(f"    kind={entry.kind} size={entry.size:,} "
                   f"nitro_file_id={entry.file_id} (0x{entry.file_id:04x})")
@@ -900,6 +1101,7 @@ def main(argv=None) -> None:
     generate.add_argument("rom", help="user-supplied .nds ROM")
     generate.add_argument("--manifest", type=pathlib.Path, default=DEFAULT_MANIFEST)
     generate.add_argument("--handles", type=pathlib.Path, default=DEFAULT_HANDLES)
+    generate.add_argument("--archived", type=pathlib.Path, default=DEFAULT_ARCHIVED)
     generate.add_argument("--file-header", type=pathlib.Path, default=DEFAULT_FILE_HEADER)
     generate.add_argument("--handle-header", type=pathlib.Path, default=DEFAULT_HANDLE_HEADER)
     generate.add_argument("--nitrofs", type=pathlib.Path, default=DEFAULT_NITROFS_DIR,
@@ -917,11 +1119,15 @@ def main(argv=None) -> None:
 
     resolve = commands.add_parser(
         "resolve",
-        help="look up runtime handles by number, path fragment, or owner symbol")
+        help="look up runtime handles and archived files by number, path fragment, "
+             "or owner symbol")
     resolve.add_argument("query", nargs="+",
-                         help="a handle literal (1570, 0x622), a path fragment "
-                              "(kb1_ball), or an owner symbol (data_ov044_02111680)")
+                         help="a game file id (1570, 0x622; 0x9c0c is archived), a path "
+                              "fragment (kb1_ball), or an owner symbol (data_ov044_02111680)")
     resolve.add_argument("--handles", type=pathlib.Path, default=DEFAULT_HANDLES)
+    resolve.add_argument("--archived", type=pathlib.Path, default=DEFAULT_ARCHIVED)
+    resolve.add_argument("--archive-dir", type=pathlib.Path, default=DEFAULT_ARCHIVE_DIR,
+                         help="extracted ARCHIVE directory, used when --archived is absent")
     resolve.add_argument("--references", type=pathlib.Path, default=DEFAULT_REFERENCES)
     resolve.add_argument("--limit", type=int, default=10,
                          help="maximum matches printed per query (default 10)")

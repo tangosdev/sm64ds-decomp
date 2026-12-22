@@ -9,29 +9,30 @@
  * What the code does. These are the five functions dScDSMT_c calls into the
  * menu through. func_ov007_020b7138 brings the menu up: it installs the
  * caller's memory and file hooks, builds every module and seeds the work
- * block from the caller's boot flags. func_ov007_020b7090 runs one frame of
+ * block from the caller's boot flags. Menu_Update runs one frame of
  * input and menu logic and returns the choice once one is made;
- * func_ov007_020b7040 runs the frame's drawing; func_ov007_020b6eb4 runs the
+ * func_ov007_020b7040 runs the frame's drawing; Menu_UpdateDisplay runs the
  * frame's display work (the screen fade, a queued display capture or
  * background mode) under a saved divider and square-root context; func_ov007_020b6f4c fades
  * out, tears every module down and returns the flags to hand back.
  * sFrameReady is cleared as the bring-up, the frame's logic and the
  * teardown start, and set once the bring-up or the frame's drawing is done;
- * func_ov007_020b6eb4 does nothing until it is set.
+ * Menu_UpdateDisplay does nothing until it is set.
  *
  * Edges: the bss word 0x02103430 is referenced by these five functions and
  * nothing else in the overlay, and the range is the one build/tu_map.json
  * cuts between its unattributed ov007 units 0x020ad660..0x020b6eb4 and
  * 0x020b72a0..0x020cc028. The previous function, func_ov007_020b6d40, is one
  * of the init dispatcher's builders; the next, Display_Upload, is the
- * display hook func_ov007_020b6eb4 calls.
+ * display hook Menu_UpdateDisplay calls.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
  * the reverse of source order, so the highest-address function is written
  * first here and the functions come out in ROM order.
  *
- * The five entry points keep their address names under C linkage: their
- * callers in dScDSMT_c and include/decl_common.h are held by other branches.
+ * Menu_Update and Menu_UpdateDisplay are coined from their bodies; the
+ * other three entry points keep their address names while
+ * include/decl_common.h, which declares them, is held by another branch.
  * The callee names (Work_Create, MenuGfx_*, MenuSound_*, ScreenFade_*,
  * Display_*, Pad_Update) are coined from their bodies; ov007 records no
  * names.
@@ -52,23 +53,23 @@
 int sFrameReady;
 
 void func_02045d9c(void);
-extern void func_ov007_020aed98(void);
-extern void func_ov007_020b2e64(TPData *sample);
-extern void func_ov007_020b3050(void);
-extern void func_ov007_020b30b0(void);
-extern void func_ov007_020b40c0(void);
-extern void func_ov007_020b4100(int a, int b);
-extern "C" void func_ov007_020b6544(void);
-extern "C" void func_ov007_020b65e0(void);
+extern void Work_Update(void);
+extern void Cursor_Update(TPData *sample);
+extern void Cursor_Destroy(void);
+extern void Cursor_Create(void);
+extern void MenuFile_ReleaseAll(void);
+extern void MenuFile_Init(int a, int b);
+extern "C" void Work_Reset(void);
+extern "C" void Work_Destroy(void);
 extern "C" void Work_Create(void);
-extern void func_ov007_020b6c54(void);
+extern void MenuGfx_Init3D(void);
 extern "C" void Display_Upload(void);
-extern void func_ov007_020b7764(void);
-extern void func_ov007_020b782c(void);
-extern void func_ov007_020b8690(void);
-extern void func_ov007_020b8714(int a0, int a1, int a2);
+extern void MenuEffect_Destroy(void);
+extern void MenuEffect_Create(void);
+extern void MessageWindow_Destroy(void);
+extern void MessageWindow_Create(int a0, int a1, int a2);
 extern void Display_DrawOam(Ov007Display *d);
-extern void func_ov007_020bcf90(void);
+extern void Work_Draw3D(void);
 extern void MenuGfx_StartCapture(void);
 extern void MenuGfx_InitSubEngine(void);
 extern void MenuGfx_InitMainEngine(void);
@@ -77,12 +78,12 @@ extern void MenuGfx_ResetVram(void);
 extern int *MenuSound_UpdateLoops(void);
 extern void MenuSound_Destroy(void);
 extern void MenuSound_Create(void);
-extern void func_ov007_020be47c(void);
-extern void func_ov007_020be50c(void);
+extern void ParticleSprites_Destroy(void);
+extern void ParticleSprites_Create(void);
 extern void ScreenFade_Update(void);
 extern void ScreenFade_Destroy(void);
 extern void ScreenFade_Create(void);
-extern "C" void func_ov007_020c1db0(Ov007Touch *touch, TPData *sample);
+extern "C" void Touch_Update(Ov007Touch *touch, TPData *sample);
 extern "C" void Pad_Update(struct Ov007Pad *pad, void *src);
 extern void func_ov007_020c3bc8(void);
 
@@ -90,12 +91,12 @@ int Ov007MenuHooks::func_ov007_020b7138(Ov007BootArgs *bootArgs) {
     int flags;
 
     sFrameReady = 0;
-    func_ov007_020b6c54();
+    MenuGfx_Init3D();
     MenuMem_SetAllocHook(this->alloc);
     MenuMem_SetFreeHook(this->free);
     MenuMem_SetMaxAllocSizeHook(this->query);
     func_ov007_020c3bc8();
-    func_ov007_020b4100(this->fileLoad, this->fileRelease);
+    MenuFile_Init(this->fileLoad, this->fileRelease);
     MenuGfx_ResetVram();
     MenuGfx_InitMainEngine();
     MenuGfx_InitSubEngine();
@@ -109,14 +110,14 @@ int Ov007MenuHooks::func_ov007_020b7138(Ov007BootArgs *bootArgs) {
     Work_Create();
     gMenuWork->settings->bootArgs = bootArgs;
     gMenuWork->callback = this->callback;
-    func_ov007_020b30b0();
+    Cursor_Create();
     MenuSound_Create();
-    func_ov007_020b8714((int)gMenuWork->cameras[1], (int)gMenuWork->textures[10],
-                        gMenuWork->settings->language);
-    func_ov007_020b782c();
+    MessageWindow_Create((int)gMenuWork->cameras[1], (int)gMenuWork->textures[10],
+                         gMenuWork->settings->language);
+    MenuEffect_Create();
     ScreenFade_Create();
-    func_ov007_020be50c();
-    func_ov007_020b6544();
+    ParticleSprites_Create();
+    Work_Reset();
     flags = bootArgs->bootFlags;
     gMenuWork->nextFigureIndex = flags & 1;
     gMenuWork->strokeStage[0] = (flags & 6) >> 1;
@@ -125,7 +126,7 @@ int Ov007MenuHooks::func_ov007_020b7138(Ov007BootArgs *bootArgs) {
     return 1;
 }
 
-int func_ov007_020b7090(u16 x, u16 y, u16 touch, u16 validity, int keys) {
+int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     TPData sample;
     int choice = 0;
 
@@ -135,17 +136,17 @@ int func_ov007_020b7090(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     sample.y = y;
     sample.touch = touch;
     sample.validity = validity;
-    func_ov007_020b2e64(&sample);
-    func_ov007_020c1db0(gMenuWork->touch, &sample);
+    Cursor_Update(&sample);
+    Touch_Update(gMenuWork->touch, &sample);
     MenuSound_UpdateLoops();
-    func_ov007_020aed98();
+    Work_Update();
     if (gMenuWork->choiceReady != 0 || gMenuWork->pendingChoice == 1)
         choice = gMenuWork->pendingChoice;
     return choice;
 }
 
 extern "C" int func_ov007_020b7040(void) {
-    func_ov007_020bcf90();
+    Work_Draw3D();
     Display_DrawOam(gMenuWork->display);
     gMenuWork->frameCount++;
     sFrameReady = 1;
@@ -168,18 +169,18 @@ int func_ov007_020b6f4c(void) {
         G2_SetBlendBrightness(0x20, -16);
         G2S_SetBlendBrightness(0x20, -16);
     }
-    func_ov007_020b65e0();
-    func_ov007_020b3050();
-    func_ov007_020b7764();
+    Work_Destroy();
+    Cursor_Destroy();
+    MenuEffect_Destroy();
     MenuSound_Destroy();
-    func_ov007_020b8690();
+    MessageWindow_Destroy();
     ScreenFade_Destroy();
-    func_ov007_020be47c();
-    func_ov007_020b40c0();
+    ParticleSprites_Destroy();
+    MenuFile_ReleaseAll();
     return flags;
 }
 
-int func_ov007_020b6eb4(void) {
+int Menu_UpdateDisplay(void) {
     CPContext cpContext;
     if (sFrameReady != 0) {
         CP_SaveContext(&cpContext);

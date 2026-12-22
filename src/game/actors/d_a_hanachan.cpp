@@ -76,7 +76,7 @@ enum daHanachan_c_AssetId {
 #include "SpawnInfo.h"
 #include "CLPS.h"
 
-extern daHanachan_c::State data_ov034_02114538[];
+extern daHanachan_c::State sHanachanStateTable[];
 
 extern "C" {
 extern AnimFile *const data_ov034_02113888[];
@@ -603,12 +603,12 @@ void daHanachan_c::StateDemoWaitInit() {
 /* Enters a state and runs its Init. */
 void daHanachan_c::SetState(int state) {
     mState = state;
-    (this->*data_ov034_02114538[mState].mInit)();
+    (this->*sHanachanStateTable[mState].mInit)();
 }
 
 /* Runs the current state's Main. */
 void daHanachan_c::ExecState() {
-    (this->*data_ov034_02114538[mState].mMain)();
+    (this->*sHanachanStateTable[mState].mMain)();
 }
 
 /* True when the actor is falling onto the cylinder from above. */
@@ -1166,7 +1166,7 @@ unsigned char data_ov034_0211433c[4] = {0x5e, 0x40, 0x22, 0x5e};
 /* Per-segment walk speed targets (20.12: 16.0, 20.0, 24.0, 4.0). */
 int data_ov034_02114488[4] = {0x10000, 0x14000, 0x18000, 0x4000};
 
-daHanachan_c::State data_ov034_02114538[11] = {
+daHanachan_c::State sHanachanStateTable[11] = {
     {&daHanachan_c::StateDemoWaitInit, &daHanachan_c::StateDemoWaitMain, "DEMOWAIT"},
     {&daHanachan_c::StateDemoCallInit, &daHanachan_c::StateDemoCallMain, "DEMOCALL"},
     {&daHanachan_c::StateMoveStopInit, &daHanachan_c::StateMoveStopMain, "MOVE_STOP"},

@@ -44,15 +44,15 @@ void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->velocity.y = o->velocity.z;
     o->velocity.x = o->velocity.y;
     o->age = 0;
-    o->callbackValue = 0;
+    o->emissionCountFractional = 0;
     {
         PtclData *s = o->mDefinition->data;
         *(struct H2 *)&o->direction = *(struct H2 *)s->axis;
         o->direction.z = s->axis[2];
         o->emitRadius = o->mDefinition->data->emitRadius;
-        o->callbackParam = o->mDefinition->data->callbackParam;
-        o->callbackVelocity = o->mDefinition->data->callbackVelocity;
-        o->callbackScale = o->mDefinition->data->callbackScale;
+        o->initVelPositionAmplifier = o->mDefinition->data->initVelPosAmplifier;
+        o->initVelAxisAmplifier = o->mDefinition->data->initVelAxisAmplifier;
+        o->baseScale = o->mDefinition->data->baseScale;
         o->particleLifetime = o->mDefinition->data->particleLifetime;
         o->emitInterval = o->mDefinition->data->emitInterval;
         o->baseAlpha = o->mDefinition->data->baseAlpha;
@@ -64,8 +64,8 @@ void SPLEmitter_Init(ParticleSystem *o, void *p18, struct Vector3 *src3) {
     o->particles2.count = 0;
     o->particles.count = o->particles2.count;
     o->callback = 0;
-    o->m6c = 0;
-    o->m70 = 0;
+    o->userDataPtr = 0;
+    o->userData = 0;
 }
 
 /* SPLEmitter_Update @ 0x0204a730 (arm9, size 0x6fc)   [mwccarm 2004/b56]

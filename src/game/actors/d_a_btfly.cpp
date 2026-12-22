@@ -2,7 +2,7 @@
 /* daBtfly_c -- butterfly (actor 0x150) on ov100. Kind 0 is the spawner:
  * State4 releases three more of actor 0x150, and kind 1 turns into a 1-Up
  * (actor 0x114) in State6. Behavior dispatches State0..State7 through
- * data_ov100_02148628, a pointer-to-member table.
+ * sBtflyStateTable, a pointer-to-member table.
  *
  * `#pragma defer_codegen off` is load-bearing: it emits .text in source
  * order, so this file is ROM-ascending: D1, D0, State7..State0, CleanupResources,
@@ -71,10 +71,9 @@ extern "C" {
  * BCA, the still-model BMD, and the animated-model BMD. Cleanup Release. */
 extern ModelFile gOneUpMushroomModelFile;
 extern AnimFile gButterflyFlyAnimationFile;
-extern ModelFile data_ov100_02148668;
+extern ModelFile gIronBallModelFile;
 extern ModelFile gButterflyModelFile;
-extern ButterflyState data_ov100_02148628[];
-
+extern ButterflyState sBtflyStateTable[];
 }
 s16 Vec3_VertAngle(const Vector3 *v1, const Vector3 *v0);
 
@@ -367,7 +366,7 @@ int daBtfly_c::CleanupResources()
     gButterflyModelFile.Release();
     gButterflyFlyAnimationFile.Release();
     gOneUpMushroomModelFile.Release();
-    data_ov100_02148668.Release();
+    gIronBallModelFile.Release();
     return 1;
 }
 
@@ -382,13 +381,13 @@ int daBtfly_c::Render()
     if (mUseAnimModel != 0)
         mAnmModel.Render(0);
     else
-        mModel.Render(&this->dActor_c::mScale);
+        mIronBallModel.Render(&this->dActor_c::mScale);
     return 1;
 }
 
 int daBtfly_c::Behavior()
 {
-    (this->*data_ov100_02148628[mState])();
+    (this->*sBtflyStateTable[mState])();
 
     if (mKind != 0) {
         int spd = mScale;
@@ -419,11 +418,12 @@ int daBtfly_c::Behavior()
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
         if (mUseAnimModel != 0) {
             mAnmModel.mat4x3 = gScratchMtx;
-            DropShadowRadHeight(mShadowModel1, mAnmModel.mat4x3, 0x14000, 0x12c000, 0xf);
+            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, 0x14000, 0x12c000, 0xf);
             mAnmModel.Advance();
         } else {
-            mModel.mat4x3 = gScratchMtx;
-            DropShadowRadHeight(mShadowModel2, mModel.mat4x3, 0x64000, 0x12c000, 0xf);
+            mIronBallModel.mat4x3 = gScratchMtx;
+            DropShadowRadHeight(mIronBallShadowModel, mIronBallModel.mat4x3, 0x64000, 0x12c000,
+                                0xf);
         }
     }
     return 1;
@@ -433,17 +433,17 @@ int daBtfly_c::InitResources()
 {
     dExtSimpleModel_c::LoadFile(gOneUpMushroomModelFile);
     dExtFrameCtrl_c::LoadFile(gButterflyFlyAnimationFile);
-    dExtSimpleModel_c::LoadFile(data_ov100_02148668);
+    dExtSimpleModel_c::LoadFile(gIronBallModelFile);
     BMD_File *bmd = dExtSimpleModel_c::LoadFile(gButterflyModelFile);
 
     if (mAnmModel.SetFile(bmd, 1, 1) == 0)
         return 0;
     mAnmModel.SetAnim((BCA_File *)gButterflyFlyAnimationFile.filePtr, 0, 0x1000, 0);
-    if (mShadowModel1.InitCylinder() == 0)
+    if (mShadowModel.InitCylinder() == 0)
         return 0;
-    if (mModel.SetFile((BMD_File *)data_ov100_02148668.filePtr, 1, 1) == 0)
+    if (mIronBallModel.SetFile((BMD_File *)gIronBallModelFile.filePtr, 1, 1) == 0)
         return 0;
-    if (mShadowModel2.InitCylinder() == 0)
+    if (mIronBallShadowModel.InitCylinder() == 0)
         return 0;
 
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
@@ -499,13 +499,7 @@ extern "C" SpawnInfo<daBtfly_c> g_profile_BUTTERFLY = {
 ModelFile gButterflyModelFile(ASSET_BUTTERFLY_BMD);
 AnimFile gButterflyFlyAnimationFile(ASSET_BUTTERFLY_FLY_BCA);
 
-ButterflyState data_ov100_02148628[8] = {
-    &daBtfly_c::State0,
-    &daBtfly_c::State1,
-    &daBtfly_c::State2,
-    &daBtfly_c::State3,
-    &daBtfly_c::State4,
-    &daBtfly_c::State5,
-    &daBtfly_c::State6,
-    &daBtfly_c::State7,
+ButterflyState sBtflyStateTable[8] = {
+    &daBtfly_c::State0, &daBtfly_c::State1, &daBtfly_c::State2, &daBtfly_c::State3,
+    &daBtfly_c::State4, &daBtfly_c::State5, &daBtfly_c::State6, &daBtfly_c::State7,
 };

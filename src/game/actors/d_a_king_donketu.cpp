@@ -191,22 +191,22 @@ extern CylinderOffset data_ov073_02123040;
 
 /* The sixteen state records __sinit_d_a_king_donketu.cpp fills from the PMF
  * literals at 0x02122f40, dispatched through the struct C shadow. */
-extern daKing_Donketu_c::State data_ov073_02123320;
-extern daKing_Donketu_c::State data_ov073_02123330;
-extern daKing_Donketu_c::State data_ov073_02123340;
-extern daKing_Donketu_c::State data_ov073_02123350;
-extern daKing_Donketu_c::State data_ov073_02123360;
-extern daKing_Donketu_c::State data_ov073_02123370;
-extern daKing_Donketu_c::State data_ov073_02123380;
-extern daKing_Donketu_c::State data_ov073_02123390;
-extern daKing_Donketu_c::State data_ov073_021233a0;
-extern daKing_Donketu_c::State data_ov073_021233b0;
-extern daKing_Donketu_c::State data_ov073_021233c0;
-extern daKing_Donketu_c::State data_ov073_021233d0;
-extern daKing_Donketu_c::State data_ov073_021233e0;
-extern daKing_Donketu_c::State data_ov073_021233f0;
-extern daKing_Donketu_c::State data_ov073_02123400;
-extern daKing_Donketu_c::State data_ov073_02123410;
+extern daKing_Donketu_c::State sKingDonketuWaypointHopState;
+extern daKing_Donketu_c::State sKingDonketuIntroTalkState;
+extern daKing_Donketu_c::State sKingDonketuLeapToSpawnState;
+extern daKing_Donketu_c::State sKingDonketuIntroTalkEndState;
+extern daKing_Donketu_c::State sKingDonketuChaseState;
+extern daKing_Donketu_c::State sKingDonketuDefeatState;
+extern daKing_Donketu_c::State sKingDonketuJumpEndState;
+extern daKing_Donketu_c::State sKingDonketuTurnToSpawnState;
+extern daKing_Donketu_c::State sKingDonketuHitReactionState;
+extern daKing_Donketu_c::State sKingDonketuDefeatCutscene1State;
+extern daKing_Donketu_c::State sKingDonketuKnockedOffEdgeState;
+extern daKing_Donketu_c::State sKingDonketuEdgeWobbleState;
+extern daKing_Donketu_c::State sKingDonketuDefeatCutscene2State;
+extern daKing_Donketu_c::State sKingDonketuDefeatFallState;
+extern daKing_Donketu_c::State sKingDonketuFirstWaypointHopState;
+extern daKing_Donketu_c::State sKingDonketuDefeatCutscene3State;
 
 extern "C" {
 
@@ -308,13 +308,13 @@ void daKing_Donketu_c::SpawnLandingEffects(int strength) {
     bonePos.z = gScratchMtx.t.z;
     Vec3_Lsl(&shifted, &bonePos, 3);
     bonePos = shifted;
-    if (mState == &data_ov073_02123360) {
+    if (mState == &sKingDonketuChaseState) {
         dustPos = bonePos;
         HugeLandingDustAt(dustPos, 1);
         return;
     }
     pos = mPos;
-    if (mState == &data_ov073_021233c0 || mState == &data_ov073_021233f0) {
+    if (mState == &sKingDonketuKnockedOffEdgeState || mState == &sKingDonketuDefeatFallState) {
         offset.x = 0;
         offset.y = 0;
         offset.z = 0;
@@ -502,8 +502,8 @@ s32 daKing_Donketu_c::HandleHit() {
         }
         {
             void *anim = mState;
-            if (anim != &data_ov073_021233d0 && anim != &data_ov073_021233a0) {
-                ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_021233a0);
+            if (anim != &sKingDonketuEdgeWobbleState && anim != &sKingDonketuHitReactionState) {
+                ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuHitReactionState);
             }
         }
         return 1;
@@ -516,13 +516,13 @@ s32 daKing_Donketu_c::HandleHit() {
     if (((daPly_c *)target)->Hurt(v2, 0, 0x14000, 1, 0, 1) != 0) {
         s32 *pv = &target->mPos.x;
         Particle::System::NewSimple(kPtclChiefChillyHitPlayer, pv[0], pv[1], pv[2]);
-        if (mState == &data_ov073_021233d0) {
+        if (mState == &sKingDonketuEdgeWobbleState) {
             func_02012694(SND_HIT_REGISTERED, &mCamSpacePos);
             return 1;
         }
         mPrevAngle.y += 0x8000;
         func_02012694(SND_REVERSE_AFTER_HURT, &mCamSpacePos);
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123360);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
         mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, 0x40000000,
                                0x1000, 0);
         mBlendAnmModel.speed = 0x1000;
@@ -618,7 +618,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene3() {
     gCamera->SetFlag_3();
     RenewLoopedParticles();
     if (pl->GetTalkState() == -1) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123370);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuDefeatState);
     }
     return 1;
 }
@@ -692,7 +692,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene2() {
             cam->SetFlag_3();
             if (mTalkPlayer->ShowMessage(*this, msg, &msgpos[1], 0, 2)) {
                 func_02012694(SND_TALK_DONE, &mCamSpacePos);
-                ChiefChilly_ChangeState((C *)(this), (PMF *)(&data_ov073_02123410));
+                ChiefChilly_ChangeState((C *)(this), (PMF *)(&sKingDonketuDefeatCutscene3State));
             }
         }
     }
@@ -756,7 +756,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene1() {
     cam->SetPos(pos);
 
     if (mStateTimer == 0) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_021233e0);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuDefeatCutscene2State);
     }
     return 1;
 }
@@ -774,7 +774,7 @@ short daKing_Donketu_c::EnterDefeatCutscene1() {
 int daKing_Donketu_c::UpdateJumpEnd() {
     if (mBlendAnmModel.Finished()) {
         mLandedWaypoint = 0xff;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123360);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
     }
     return 1;
 }
@@ -881,7 +881,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
                 return 1;
             }
         }
-        ChiefChilly_ChangeState((C *)this, (PMF *)&data_ov073_02123380);
+        ChiefChilly_ChangeState((C *)this, (PMF *)&sKingDonketuJumpEndState);
     }
     mAngle.y = mPrevAngle.y;
     return 1;
@@ -954,9 +954,9 @@ int daKing_Donketu_c::UpdateWaypointHop() {
         func_02012694(SND_HOP_LANDING, &mCamSpacePos);
         mJumpCount++;
         if (mJumpCount > 7) {
-            ChiefChilly_ChangeState((C *)this, (PMF *)&data_ov073_02123340);
+            ChiefChilly_ChangeState((C *)this, (PMF *)&sKingDonketuLeapToSpawnState);
         } else {
-            ChiefChilly_ChangeState((C *)this, (PMF *)&data_ov073_02123320);
+            ChiefChilly_ChangeState((C *)this, (PMF *)&sKingDonketuWaypointHopState);
         }
     }
     mAngle.y = mPrevAngle.y;
@@ -1028,7 +1028,7 @@ int daKing_Donketu_c::UpdateFirstWaypointHop() {
         SpawnLandingEffects(0x7d0000);
         func_02012694(SND_HOP_LANDING, &mCamSpacePos);
         mJumpCount = 1;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123320);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuWaypointHopState);
     }
     mAngle.y = mPrevAngle.y;
     return 1;
@@ -1055,7 +1055,7 @@ int daKing_Donketu_c::UpdateDefeatFall() {
         SpawnLandingEffects(0x7d0000);
         func_02012694(SND_BIG_LANDING, &mCamSpacePos);
         mHorzSpeed = 0;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_021233b0);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuDefeatCutscene1State);
     }
     return 1;
 }
@@ -1092,7 +1092,7 @@ int daKing_Donketu_c::UpdateEdgeWobble() {
 
     if (mStateTimer == 0) {
         mHitsRemaining = 1;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123340);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuLeapToSpawnState);
         mEdgeRecovered = 1;
         mPrevAngle.y = mAngle.y;
         return 1;
@@ -1118,7 +1118,7 @@ int daKing_Donketu_c::UpdateEdgeWobble() {
     mStateScratch += 0x500;
     ApproachLinear(mAngle.x, FX_MUL(mStateParam, FX_SinIdx((u16)(s16)mStateScratch >> 4)), 0x400);
     if (HandleHit()) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_021233f0);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuDefeatFallState);
     }
     return 1;
 }
@@ -1159,7 +1159,7 @@ int daKing_Donketu_c::UpdateKnockedOffEdge() {
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &mSpawnPos);
             mAngle.y = mPrevAngle.y;
             func_02012694(SND_BIG_LANDING, &mCamSpacePos);
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123400);
+            ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuFirstWaypointHopState);
         }
     }
     return 1;
@@ -1199,9 +1199,9 @@ int daKing_Donketu_c::UpdateHitReaction() {
     if (mNoGroundAhead == 1) {
         mHitsRemaining -= 1;
         if (mHitsRemaining != 0)
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_021233c0);
+            ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuKnockedOffEdgeState);
         else
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_021233d0);
+            ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuEdgeWobbleState);
         return 1;
     }
     ApproachLinear(mHorzSpeed, 0, 0x1000);
@@ -1212,7 +1212,7 @@ int daKing_Donketu_c::UpdateHitReaction() {
         if (b < 0xa) {
             mHorzSpeed = 0;
             mPrevAngle.y = mAngle.y;
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123360);
+            ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
         }
     }
     return 1;
@@ -1242,7 +1242,7 @@ int daKing_Donketu_c::EnterHitReaction() {
 int daKing_Donketu_c::UpdateTurnToSpawn() {
     ApproachLinear(mPrevAngle.y, mTargetAngle, 0x500);
     if (AngleDiff(mTargetAngle, mAngle.y) < 0x100) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123360);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
         mStateTimer = 30;
     }
     mAngle.x = mPrevAngle.x;
@@ -1289,7 +1289,7 @@ static inline int IsNoControl(daPly_c *player) {
 int daKing_Donketu_c::UpdateChase() {
 
     if (mNoGroundAhead == 1) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123390);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuTurnToSpawnState);
         return 1;
     }
 
@@ -1438,7 +1438,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
         cam->mFlags &= ~8;
         Sound::LoadAndSetMusic_Layer3(0x2d);
         func_02011d08();
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123360);
+        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
     }
     return 1;
 }
@@ -1511,7 +1511,7 @@ int daKing_Donketu_c::UpdateIntroTalk() {
 
         if (mTalkPlayer->ShowMessage(*this, msg, &vmsg, 0, 2)) {
             func_02012694(SND_TALK_DONE, &mCamSpacePos);
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&data_ov073_02123350);
+            ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuIntroTalkEndState);
         }
     }
     return 1;
@@ -1574,15 +1574,15 @@ void daKing_Donketu_c::UpdateModelAndShadow() {
     }
 
     m = mState;
-    if (m == &data_ov073_021233b0)
+    if (m == &sKingDonketuDefeatCutscene1State)
         return;
-    if (m == &data_ov073_021233e0)
+    if (m == &sKingDonketuDefeatCutscene2State)
         return;
-    if (m == &data_ov073_02123410)
+    if (m == &sKingDonketuDefeatCutscene3State)
         return;
-    if (m == &data_ov073_021233f0)
+    if (m == &sKingDonketuDefeatFallState)
         return;
-    if (m == &data_ov073_02123370)
+    if (m == &sKingDonketuDefeatState)
         return;
 
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0xa000) >> 3, mPos.z >> 3);
@@ -1705,8 +1705,8 @@ int daKing_Donketu_c::Behavior()
     if (state->update != 0)
         (this->*state->update)();
 
-    if (mState != &data_ov073_02123400 && mState != &data_ov073_02123320 &&
-        mState != &data_ov073_02123340) {
+    if (mState != &sKingDonketuFirstWaypointHopState && mState != &sKingDonketuWaypointHopState &&
+        mState != &sKingDonketuLeapToSpawnState) {
         UpdatePos(&mdCcAcPos_c);
     } else {
         /* Gravity, clamped at terminal velocity. mSpeed.z is reloaded and
@@ -1721,7 +1721,7 @@ int daKing_Donketu_c::Behavior()
         UpdatePosWithOnlySpeed(&mdCcAcPos_c);
     }
 
-    if ((mState == &data_ov073_02123330 || mState == &data_ov073_02123350) &&
+    if ((mState == &sKingDonketuIntroTalkState || mState == &sKingDonketuIntroTalkEndState) &&
         mBlendAnmModel.WillHitFrame(7) != 0) {
         gScratchMtx = mBlendAnmModel.mat4x3;
         MTX_Concat43(&mBlendAnmModel.data.transforms[2], &gScratchMtx, &gScratchMtx);
@@ -1735,10 +1735,10 @@ int daKing_Donketu_c::Behavior()
         HugeLandingDustAt(dustPos, 1);
     }
 
-    if (mState != &data_ov073_021233c0 && mState != &data_ov073_021233d0 &&
-        mState != &data_ov073_021233f0 && mState != &data_ov073_02123400 &&
-        mState != &data_ov073_02123320 && mState != &data_ov073_02123340 &&
-        mState != &data_ov073_02123380) {
+    if (mState != &sKingDonketuKnockedOffEdgeState && mState != &sKingDonketuEdgeWobbleState &&
+        mState != &sKingDonketuDefeatFallState && mState != &sKingDonketuFirstWaypointHopState &&
+        mState != &sKingDonketuWaypointHopState && mState != &sKingDonketuLeapToSpawnState &&
+        mState != &sKingDonketuJumpEndState) {
         dBgCh_Lin line;
         start.x = 0;
         start.y = 0;
@@ -1773,7 +1773,7 @@ int daKing_Donketu_c::Behavior()
             mGroundMissPos.x = mPos.x;
             mGroundMissPos.y = mPos.y;
             mGroundMissPos.z = mPos.z;
-            if (mState != &data_ov073_021233a0) {
+            if (mState != &sKingDonketuHitReactionState) {
                 mPos.x = mPrevPos.x;
                 mPos.y = mPrevPos.y;
                 mPos.z = mPrevPos.z;
@@ -1791,7 +1791,7 @@ int daKing_Donketu_c::Behavior()
     offset.z = data_ov073_02123040.z;
     mdCcAcPos_c.SetPosRelativeToActor(offset);
 
-    if (mState == &data_ov073_02123360 || mState == &data_ov073_02123390)
+    if (mState == &sKingDonketuChaseState || mState == &sKingDonketuTurnToSpawnState)
         HandleHit();
     mdCcAcPos_c.Clear();
     mdCcAcPos_c.Update();
@@ -1849,7 +1849,7 @@ int daKing_Donketu_c::InitResources()
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    ChiefChilly_ChangeState((C *)this, (PMF *)&data_ov073_02123330);
+    ChiefChilly_ChangeState((C *)this, (PMF *)&sKingDonketuIntroTalkState);
     return 1;
 }
 
@@ -1879,36 +1879,36 @@ AnimFile gKingIceDonketuWaitAnimationFile(ASSET_KING_ICE_DONKETU_WAIT_BCA);
  * the boss's origin. */
 CylinderOffset data_ov073_02123040 = {0, -0x60000, 0};
 
-daKing_Donketu_c::State data_ov073_02123330 = {&daKing_Donketu_c::EnterIntroTalk,
-                                               &daKing_Donketu_c::UpdateIntroTalk};
-daKing_Donketu_c::State data_ov073_02123350 = {&daKing_Donketu_c::EnterIntroTalkEnd,
-                                               &daKing_Donketu_c::UpdateIntroTalkEnd};
-daKing_Donketu_c::State data_ov073_02123360 = {&daKing_Donketu_c::EnterChase,
-                                               &daKing_Donketu_c::UpdateChase};
-daKing_Donketu_c::State data_ov073_02123390 = {&daKing_Donketu_c::EnterTurnToSpawn,
-                                               &daKing_Donketu_c::UpdateTurnToSpawn};
-daKing_Donketu_c::State data_ov073_021233a0 = {&daKing_Donketu_c::EnterHitReaction,
-                                               &daKing_Donketu_c::UpdateHitReaction};
-daKing_Donketu_c::State data_ov073_021233c0 = {&daKing_Donketu_c::EnterKnockedOffEdge,
-                                               &daKing_Donketu_c::UpdateKnockedOffEdge};
-daKing_Donketu_c::State data_ov073_021233d0 = {&daKing_Donketu_c::EnterEdgeWobble,
-                                               &daKing_Donketu_c::UpdateEdgeWobble};
-daKing_Donketu_c::State data_ov073_021233f0 = {&daKing_Donketu_c::EnterDefeatFall,
-                                               &daKing_Donketu_c::UpdateDefeatFall};
-daKing_Donketu_c::State data_ov073_02123400 = {&daKing_Donketu_c::EnterFirstWaypointHop,
-                                               &daKing_Donketu_c::UpdateFirstWaypointHop};
-daKing_Donketu_c::State data_ov073_02123320 = {&daKing_Donketu_c::EnterWaypointHop,
-                                               &daKing_Donketu_c::UpdateWaypointHop};
-daKing_Donketu_c::State data_ov073_02123340 = {&daKing_Donketu_c::EnterLeapToSpawn,
-                                               &daKing_Donketu_c::UpdateLeapToSpawn};
-daKing_Donketu_c::State data_ov073_02123380 = {&daKing_Donketu_c::EnterJumpEnd,
-                                               &daKing_Donketu_c::UpdateJumpEnd};
-daKing_Donketu_c::State data_ov073_021233b0 = {(int(daKing_Donketu_c::*)()) &
-                                                   daKing_Donketu_c::EnterDefeatCutscene1,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene1};
-daKing_Donketu_c::State data_ov073_021233e0 = {&daKing_Donketu_c::EnterDefeatCutscene2,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene2};
-daKing_Donketu_c::State data_ov073_02123410 = {&daKing_Donketu_c::EnterDefeatCutscene3,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene3};
-daKing_Donketu_c::State data_ov073_02123370 = {&daKing_Donketu_c::EnterDefeat,
-                                               &daKing_Donketu_c::UpdateDefeat};
+daKing_Donketu_c::State sKingDonketuIntroTalkState = {&daKing_Donketu_c::EnterIntroTalk,
+                                                      &daKing_Donketu_c::UpdateIntroTalk};
+daKing_Donketu_c::State sKingDonketuIntroTalkEndState = {&daKing_Donketu_c::EnterIntroTalkEnd,
+                                                         &daKing_Donketu_c::UpdateIntroTalkEnd};
+daKing_Donketu_c::State sKingDonketuChaseState = {&daKing_Donketu_c::EnterChase,
+                                                  &daKing_Donketu_c::UpdateChase};
+daKing_Donketu_c::State sKingDonketuTurnToSpawnState = {&daKing_Donketu_c::EnterTurnToSpawn,
+                                                        &daKing_Donketu_c::UpdateTurnToSpawn};
+daKing_Donketu_c::State sKingDonketuHitReactionState = {&daKing_Donketu_c::EnterHitReaction,
+                                                        &daKing_Donketu_c::UpdateHitReaction};
+daKing_Donketu_c::State sKingDonketuKnockedOffEdgeState = {&daKing_Donketu_c::EnterKnockedOffEdge,
+                                                           &daKing_Donketu_c::UpdateKnockedOffEdge};
+daKing_Donketu_c::State sKingDonketuEdgeWobbleState = {&daKing_Donketu_c::EnterEdgeWobble,
+                                                       &daKing_Donketu_c::UpdateEdgeWobble};
+daKing_Donketu_c::State sKingDonketuDefeatFallState = {&daKing_Donketu_c::EnterDefeatFall,
+                                                       &daKing_Donketu_c::UpdateDefeatFall};
+daKing_Donketu_c::State sKingDonketuFirstWaypointHopState = {
+    &daKing_Donketu_c::EnterFirstWaypointHop, &daKing_Donketu_c::UpdateFirstWaypointHop};
+daKing_Donketu_c::State sKingDonketuWaypointHopState = {&daKing_Donketu_c::EnterWaypointHop,
+                                                        &daKing_Donketu_c::UpdateWaypointHop};
+daKing_Donketu_c::State sKingDonketuLeapToSpawnState = {&daKing_Donketu_c::EnterLeapToSpawn,
+                                                        &daKing_Donketu_c::UpdateLeapToSpawn};
+daKing_Donketu_c::State sKingDonketuJumpEndState = {&daKing_Donketu_c::EnterJumpEnd,
+                                                    &daKing_Donketu_c::UpdateJumpEnd};
+daKing_Donketu_c::State sKingDonketuDefeatCutscene1State = {
+    (int(daKing_Donketu_c::*)()) & daKing_Donketu_c::EnterDefeatCutscene1,
+    &daKing_Donketu_c::UpdateDefeatCutscene1};
+daKing_Donketu_c::State sKingDonketuDefeatCutscene2State = {
+    &daKing_Donketu_c::EnterDefeatCutscene2, &daKing_Donketu_c::UpdateDefeatCutscene2};
+daKing_Donketu_c::State sKingDonketuDefeatCutscene3State = {
+    &daKing_Donketu_c::EnterDefeatCutscene3, &daKing_Donketu_c::UpdateDefeatCutscene3};
+daKing_Donketu_c::State sKingDonketuDefeatState = {&daKing_Donketu_c::EnterDefeat,
+                                                   &daKing_Donketu_c::UpdateDefeat};

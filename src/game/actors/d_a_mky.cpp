@@ -18,7 +18,7 @@
  *   names. Helpers those ticks call take the same Ukiki, so they are
  *   methods too.
  * - func_0201267c and PlayBank3 are the bank-3 wrappers.
- *   func_02012790 is Sound::Play2D(2, id). func_020383f0 and
+ *   func_02012790 is Sound::Play2D(2, id). dBgCh_Actr_UpdateContinuousNoLava_Veneer and
  *   dBgCh_Actr_UpdateContinuous_Veneer are the tail-call veneers the
  *   bl targets. dBgCh_Actr::GetSphereResult returns its argument plus 0x30;
  *   GetFloorResult is the previous symbol, and this TU still calls
@@ -66,7 +66,7 @@ extern AnimFile gMonkeyHoldAnimationFile;
 extern AnimFile gMonkeyJumpStAnimationFile;
 extern AnimFile gMonkeyJumpEdAnimationFile;
 extern AnimFile gMonkeyRunAnimationFile;
-extern AnimFile data_ov030_02115cf0; /* wait 1 */
+extern AnimFile gMonkeyWait1AnimationFile; /* wait 1 */
 extern AnimFile gMonkeyWait2AnimationFile;
 extern AnimFile gMonkeyWait3AnimationFile;
 extern AnimFile gMonkeyWait4AnimationFile;
@@ -183,7 +183,7 @@ void daMky_c::PlayRunFootstepSound() {
 void daMky_c::PlayIdleSounds() {
     int frame = (short)(((unsigned)(this->mAnmModel.currFrame << 4)) >> 16);
 
-    if (IsPlayingAnim(this, data_ov030_02115cf0)) {
+    if (IsPlayingAnim(this, gMonkeyWait1AnimationFile)) {
         if (frame == 7 || frame == 0x28)
             func_0201267c(0xeb, &this->mCamSpacePos);
     } else if (IsPlayingAnim(this, gMonkeyWait2AnimationFile)) {
@@ -199,7 +199,7 @@ void daMky_c::PlayIdleSounds() {
 int daMky_c::CycleIdleAnimation() {
     extern void** data_ov030_02115bc8[];
     PlayIdleSounds();
-    if (this->mAnmModel.WillHitFrame(0) != 0 || (!IsPlayingAnim(this, data_ov030_02115cf0) &&
+    if (this->mAnmModel.WillHitFrame(0) != 0 || (!IsPlayingAnim(this, gMonkeyWait1AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait2AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait3AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait4AnimationFile))) {
@@ -334,7 +334,7 @@ void daMky_c::UpdateFloorAndWalls(dBgCh_Actr *w) {
     if (IsFlagSet(this, 0x4000))
         return;
     if (IsUkikiThief(this) && this->mState != 9)
-        func_020383f0(&this->mWithMeshClsn);
+        dBgCh_Actr_UpdateContinuousNoLava_Veneer(&this->mWithMeshClsn);
     else
         dBgCh_Actr_UpdateContinuous_Veneer(&this->mWithMeshClsn);
     if (w->IsOnGround() != 0) {
@@ -1290,7 +1290,7 @@ void daMky_c::ChangeState(int idx) {
     this->mStateDesc = &data_ov030_02115e0c[idx];
     CallStateEnter();
 }
-extern ModelFile data_ov030_02115d00;
+extern ModelFile gMonkeyModelFile;
 
 /* File-scope extern "C" for the six virtuals below. A block-scope extern
  * inside a daMky_c method gets C++ linkage and the reference mangles a
@@ -1313,7 +1313,7 @@ s32 daMky_c::CleanupResources()
     data_ov002_0210da40.Release();
     data_ov002_0210d9a0.Release();
     data_ov002_0210d9c0.Release();
-    data_ov030_02115d00.Release();
+    gMonkeyModelFile.Release();
     for (i = 0; i < 10; i++)
         data_ov030_02114824[i]->Release();
     return 1;
@@ -1367,12 +1367,12 @@ s32 daMky_c::InitResources()
     dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov030_02115d00), 1, 1);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMonkeyModelFile), 1, 1);
     for (i = 0; i < 10; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov030_02114824[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov030_02115cf0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMonkeyWait1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mdCcAc_c.Init(this, 0x28000, 0x64000, 0x800004, 0x49000);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
@@ -1454,14 +1454,14 @@ enum {
     ASSET_MONKEY_WAIT4_BCA = 0x03b4
 };
 
-ModelFile data_ov030_02115d00(ASSET_MONKEY_BMD);
+ModelFile gMonkeyModelFile(ASSET_MONKEY_BMD);
 AnimFile gMonkeyHoldAnimationFile(ASSET_MONKEY_HOLD_BCA);
 AnimFile gMonkeyJumpStAnimationFile(ASSET_MONKEY_JUMP_ST_BCA);
 AnimFile gMonkeyJumpEdAnimationFile(ASSET_MONKEY_JUMP_ED_BCA);
 AnimFile gMonkeyRunStAnimationFile(ASSET_MONKEY_RUN_ST_BCA);
 AnimFile gMonkeyRunAnimationFile(ASSET_MONKEY_RUN_BCA);
 AnimFile gMonkeyRunEdAnimationFile(ASSET_MONKEY_RUN_ED_BCA);
-AnimFile data_ov030_02115cf0(ASSET_MONKEY_WAIT1_BCA);
+AnimFile gMonkeyWait1AnimationFile(ASSET_MONKEY_WAIT1_BCA);
 AnimFile gMonkeyWait2AnimationFile(ASSET_MONKEY_WAIT2_BCA);
 AnimFile gMonkeyWait3AnimationFile(ASSET_MONKEY_WAIT3_BCA);
 AnimFile gMonkeyWait4AnimationFile(ASSET_MONKEY_WAIT4_BCA);

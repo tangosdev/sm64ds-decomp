@@ -16,7 +16,7 @@
  *
  * leftovers:
  *  - UpdateCapPos reads mCapIcon.mFlags (+0x17f) through a
- *    local bitfield view, and func_02005ed8 shifts bit 2 out of it: a
+ *    local bitfield view, and UnlinkCapIcon shifts bit 2 out of it: a
  *    plain `& 4` test is a word shorter.
  *    AddCap's mFlags &= ~1 and its mCapId store go through plain `&member`
  *    pointers.
@@ -95,7 +95,7 @@ int dCapEnemy_c::AddCap(unsigned int param)
     mFlags &= ~1;
     mCapIcon.Link(this, mCapId, mHadBank1Cap, mCapBank != 0);
 
-    int result = func_02005e28();
+    int result = IsCapCharacterInPlay();
     if (result != 0) {
         unsigned char *p = (unsigned char *)(&mCapId);
         result = *p | 0x80;
@@ -144,7 +144,7 @@ struct dActor_c *dCapEnemy_c::ReleaseCap(const Vector3 &v) {
     struct dActor_c *ret = 0;
 
     if ((mCapId & 7) < 6) {
-        func_02005ed8();
+        UnlinkCapIcon();
         if (mCapId < 6u) {
             Vector3 out;
             Vec3_Add(&out, &mPos, &v);
@@ -184,7 +184,7 @@ int dCapEnemy_c::GetCapEatenOffIt(const Vector3 &v) {
 struct dActor_c * dCapEnemy_c::RespawnIfHasCap()
 {
     struct dActor_c *r;
-    func_02005ed8();
+    UnlinkCapIcon();
     if ((mCapId & 15) >= 6)
         return 0;
     r = dActor_c::Spawn(actorID, param1, mPos, &mAngle, mAreaId, -1);
@@ -233,23 +233,22 @@ int dCapEnemy_c::DestroyIfCapNotNeeded() {
         return 1;
     daPly_c *p = ClosestPlayer();
     if (p == 0) {
-        func_02005ed8();
+        UnlinkCapIcon();
         return 0;
     }
     if (mCapId != p->mCharacter)
         return 1;
-    func_02005ed8();
+    UnlinkCapIcon();
     return 0;
 }
 
-void dCapEnemy_c::func_02005ed8() {
+void dCapEnemy_c::UnlinkCapIcon() {
     if (((unsigned)mCapIcon.mFlags << 29) >> 31)
         return;
     mCapIcon.Unlink();
 }
 
-int dCapEnemy_c::func_02005e28()
-{
+int dCapEnemy_c::IsCapCharacterInPlay() {
     int i;
     int n;
     if (IsVsMode()) {
@@ -276,6 +275,6 @@ void dCapEnemy_c::Unk_02005d94()
     if (!IsOffScreen(this) && !IsVsMode())
         return;
     mCapId &= 7;
-    if (func_02005e28())
+    if (IsCapCharacterInPlay())
         mCapId |= 0x80;
 }

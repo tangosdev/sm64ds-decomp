@@ -2034,14 +2034,8 @@ void dScMgBase_c::SaveScreenForMenu() {
     GX_LoadBGPltt((const void *)sMgMenuBgPltt, 0x20, 0xa0);
     GXS_LoadBGPltt((const void *)sMgMenuSubBgPltt, 0, 0x80);
 
-    {
-        volatile unsigned short fill = 0;
-        MI_CpuFill16((char *)0x5000000, fill, 2);
-    }
-    {
-        volatile unsigned short fill = 0;
-        MI_CpuFill16((char *)0x5000400, fill, 2);
-    }
+    MI_CpuClear16((char *)0x5000000, 2);
+    MI_CpuClear16((char *)0x5000400, 2);
 
     Message::OpenMessage(mSceneKind);
 
@@ -2084,8 +2078,6 @@ void dScMgBase_c::OpenMenu()
    loads the 0x20-byte palette sMgBrushPalette into palette slot `base` on
    both screens. Any other mode returns at once. */
 void dScMgBase_c::InitBrush(char en, int mode, int base) {
-    volatile unsigned short v0, v1, v2, v3, v4, v5, v6, v7;
-    volatile unsigned short w0, w1, w2, w3, w4, w5, w6, w7;
     int val;
     int i;
     int off;
@@ -2103,34 +2095,34 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
         case 0:
             if (mBrushOnMain) {
                 t = (char *)G2_GetBG0ScrPtr() + off;
-                MI_CpuFill16(t, v0 = val, 2);
+                MI_CpuFill16(t, val, 2);
             }
             t = (char *)G2S_GetBG0ScrPtr() + off;
-            MI_CpuFill16(t, v1 = val, 2);
+            MI_CpuFill16(t, val, 2);
             break;
         case 1:
             if (mBrushOnMain) {
                 t = (char *)G2_GetBG1ScrPtr() + off;
-                MI_CpuFill16(t, v2 = val, 2);
+                MI_CpuFill16(t, val, 2);
             }
             t = (char *)G2S_GetBG1ScrPtr() + off;
-            MI_CpuFill16(t, v3 = val, 2);
+            MI_CpuFill16(t, val, 2);
             break;
         case 2:
             if (mBrushOnMain) {
                 t = (char *)G2_GetBG2ScrPtr() + off;
-                MI_CpuFill16(t, v4 = val, 2);
+                MI_CpuFill16(t, val, 2);
             }
             t = (char *)G2S_GetBG2ScrPtr() + off;
-            MI_CpuFill16(t, v5 = val, 2);
+            MI_CpuFill16(t, val, 2);
             break;
         case 3:
             if (mBrushOnMain) {
                 t = (char *)G2_GetBG3ScrPtr() + off;
-                MI_CpuFill16(t, v6 = val, 2);
+                MI_CpuFill16(t, val, 2);
             }
             t = (char *)G2S_GetBG3ScrPtr() + off;
-            MI_CpuFill16(t, v7 = val, 2);
+            MI_CpuFill16(t, val, 2);
             break;
         default:
             return;
@@ -2141,42 +2133,34 @@ void dScMgBase_c::InitBrush(char en, int mode, int base) {
     case 0:
         if (mBrushOnMain) {
             t = G2_GetBG0CharPtr();
-            w0 = 0;
-            MI_CpuFill16(t, w0, 0x6000);
+            MI_CpuClear16(t, 0x6000);
         }
         t = G2S_GetBG0CharPtr();
-        w1 = 0;
-        MI_CpuFill16(t, w1, 0x6000);
+        MI_CpuClear16(t, 0x6000);
         break;
     case 1:
         if (mBrushOnMain) {
             t = G2_GetBG1CharPtr();
-            w2 = 0;
-            MI_CpuFill16(t, w2, 0x6000);
+            MI_CpuClear16(t, 0x6000);
         }
         t = G2S_GetBG1CharPtr();
-        w3 = 0;
-        MI_CpuFill16(t, w3, 0x6000);
+        MI_CpuClear16(t, 0x6000);
         break;
     case 2:
         if (mBrushOnMain) {
             t = G2_GetBG2CharPtr();
-            w4 = 0;
-            MI_CpuFill16(t, w4, 0x6000);
+            MI_CpuClear16(t, 0x6000);
         }
         t = G2S_GetBG2CharPtr();
-        w5 = 0;
-        MI_CpuFill16(t, w5, 0x6000);
+        MI_CpuClear16(t, 0x6000);
         break;
     case 3:
         if (mBrushOnMain) {
             t = (void *)G2_GetBG3CharPtr();
-            w6 = 0;
-            MI_CpuFill16(t, w6, 0x6000);
+            MI_CpuClear16(t, 0x6000);
         }
         t = G2S_GetBG3CharPtr();
-        w7 = 0;
-        MI_CpuFill16(t, w7, 0x6000);
+        MI_CpuClear16(t, 0x6000);
         break;
     default:
         return;
@@ -2825,11 +2809,6 @@ void FreeGfxSlotsById(int arg)
 namespace s20b0b1c {
 extern "C" {
 
-struct Vec2 {
-    short x;
-    short y;
-};
-
 extern MgBanner gMgBanners[3];
 
 int Mg_CheckBannerButton(int arg) {
@@ -2848,22 +2827,16 @@ int Mg_CheckBannerButton(int arg) {
         int cy = gTouchInfo[idx].y;
         for (i = 0; i < 3; i++, o++) {
             if (arg == o->mFileIndex && o->mArrived != 0) {
-                /* Kept volatile: the ROM round-trips the banner position
-                   through a stack pair (strh, then ldrsh) before the
-                   subtractions. Measured 2026-11-16 (#821 r22): direct
-                   `o->mX - cx` ints, a plain Vec2 assigned by member, a
-                   short[2] and a brace-initialised Vec2 all drop the
-                   round trip (0x180 against 0x190). */
-                /* Kept (#821 r72): the only shared short pair, Vec2s, belongs
-                   to TrmpLine.h; retyping would not remove the volatile. */
-                /* Kept (#821 r79): an inline GetBannerPos(o, &pos) into a plain Vec2 is 0x180. */
-                volatile struct Vec2 pos;
+                /* The banner position goes through a Short2 local: a
+                   non-POD aggregate, so it keeps its stack home (strh,
+                   then ldrsh) the way the ROM does. A plain short pair or
+                   direct `o->mX - cx` ints stay in registers (0x180
+                   against 0x190, #821 r22/r79). */
+                Short2 pos;
                 int dx, dy;
-                short ty;
                 pos.x = o->mX;
-                ty = o->mY;
+                pos.y = o->mY;
                 dx = pos.x - cx;
-                pos.y = ty;
                 dy = pos.y - cy;
                 if (dx <= 0x40 && dx >= -0x40 && dy <= 0x13 && dy >= -0x13) {
                     if (sMgBannerButtonsArmed != 0) {

@@ -77,21 +77,21 @@
       "ordinal": 3
     },
     {
-      "symbol": "_Z13func_0200f7f0P8dActor_cPt",
+      "symbol": "_ZN8dActor_c13func_0200f7f0EPt",
       "address": "0x0200f7f0",
       "size": "0x00000084",
       "legacy_source": "src/func_0200f7f0.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN5Sound20PlaySmallSecretSoundEP8dActor_cPt",
+      "symbol": "_ZN8dActor_c20PlaySmallSecretSoundEPt",
       "address": "0x0200f874",
       "size": "0x00000084",
       "legacy_source": "src/_ZN5Sound20PlaySmallSecretSoundEP8dActor_cPt.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN5Sound15PlaySecretSoundEP8dActor_cPt",
+      "symbol": "_ZN8dActor_c15PlaySecretSoundEPt",
       "address": "0x0200f8f8",
       "size": "0x00000084",
       "legacy_source": "src/_ZN5Sound15PlaySecretSoundEP8dActor_cPt.cpp",

@@ -116,6 +116,11 @@ int  PlayLong(u32 handle, u32, u32, const Vector3 &pos, s16);
 bool PlaySub(u32, u32, u32, fx32, int);
 /* A named parameter here numbers @NNN in every includer. */
 int ChangeMusicVolume(u32, fx32);
+/* STALE, kept only for its @NNN cost: the starter is dActor_c::PlaySecretSound
+   now and nothing calls or defines this. Its two named parameters number two
+   @NNN in every includer, so deleting it renumbers the pins of ~150 TU
+   manifests (-2 each), some of which open PRs are editing. It goes, with that
+   re-key, in a follow-up once those land. */
 int  PlaySecretSound(dActor_c *actor, u16 *counter);
 
 void PauseMusic();

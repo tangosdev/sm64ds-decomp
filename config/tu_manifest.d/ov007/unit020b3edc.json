@@ -8,8 +8,8 @@
   "boundary_evidence": [
     "contiguous run 0x020b3edc..0x020b413c, 4 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020ad660..0x020b6eb4, which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
     "data window: the bss block 0x02103368..0x02103428 (the load and release callbacks and the 0x2e file slots) is referenced by these four functions and nothing else in the overlay; the file-id table data_ov007_020d7584 is read only by func_ov007_020b3f20.",
-    "module shape: one file cache: install (func_ov007_020b4100), get-or-load (020b3f20), release one (020b3edc), release all (020b40c0).",
-    "start edge (high): func_ov007_020b3e84 ends unit020b2cdc (bss 0x02103360). End edge (high): func_ov007_020b413c references none of this module's data; the next bss word, 0x02103428, belongs to func_ov007_020b43dc's module."
+    "module shape: one file cache: install (MenuFile_Init), get-or-load (020b3f20), release one (020b3edc), release all (MenuFile_ReleaseAll).",
+    "start edge (high): func_ov007_020b3e84 ends unit020b2cdc (bss 0x02103360). End edge (high): ItemView_DrawNumber references none of this module's data; the next bss word, 0x02103428, belongs to TwoWayChoice_Open's module."
   ],
   "sections": [
     {
@@ -45,14 +45,14 @@
       "ordinal": 1
     },
     {
-      "symbol": "_Z19func_ov007_020b40c0v",
+      "symbol": "_Z19MenuFile_ReleaseAllv",
       "address": "0x020b40c0",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b40c0.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_Z19func_ov007_020b4100ii",
+      "symbol": "_Z13MenuFile_Initii",
       "address": "0x020b4100",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b4100.cpp",
@@ -74,26 +74,26 @@
       "address": "0x02103368",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "Ov007FileLoad installed by func_ov007_020b4100; single owner unit020b3edc"
+      "evidence": "Ov007FileLoad installed by MenuFile_Init; single owner unit020b3edc"
     },
     {
       "symbol": "data_ov007_0210336c",
       "address": "0x0210336c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "Ov007FileRelease installed by func_ov007_020b4100; single owner unit020b3edc"
+      "evidence": "Ov007FileRelease installed by MenuFile_Init; single owner unit020b3edc"
     },
     {
       "symbol": "data_ov007_02103370",
       "address": "0x02103370",
       "size": "0xb8",
       "binding": "STB_GLOBAL",
-      "evidence": "46 file slots filled by func_ov007_020b4100; single owner unit020b3edc"
+      "evidence": "46 file slots filled by MenuFile_Init; single owner unit020b3edc"
     }
   ],
   "notes": [
     "File-id table data_ov007_020d7584 is this unit's .rodata.menu. The bss block 0x02103368..0x02103428 is the load callback, the release callback, and 46 file slots.",
-    "Folded from 4 sources. Three declared the callbacks and slots as int / int []; the unit types them as the load and release callbacks (Ov007FileLoad, Ov007FileRelease) and a void * slot array. func_ov007_020b4100 keeps its (int, int) parameters for its caller and casts on the store."
+    "Folded from 4 sources. Three declared the callbacks and slots as int / int []; the unit types them as the load and release callbacks (Ov007FileLoad, Ov007FileRelease) and a void * slot array. MenuFile_Init keeps its (int, int) parameters for its caller and casts on the store."
   ],
   "verification": {
     "round": "tools/match.py per function against the one unit source -- text-only, whole TU compiled",

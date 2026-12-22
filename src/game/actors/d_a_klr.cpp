@@ -20,7 +20,7 @@
  *
  * What stays, and why:
  * - func_02012694 and Vec3_Add have no shared header, so
- *   they keep a local extern "C" block. data_ov079_02128300 / 021282f0 are
+ *   they keep a local extern "C" block. gKillerBodyModelFile / 021282f0 are
  *   the model handles, in overlay data this TU does not own.
  */
 
@@ -37,8 +37,8 @@
 
 struct BMD_File;
 
-extern ModelFile data_ov079_02128300;
-extern ModelFile data_ov079_021282f0;
+extern ModelFile gKillerBodyModelFile;
+extern ModelFile gKillerFaceModelFile;
 
 /* local extern: arm9 C helpers with no shared header yet. */
 void func_02012694(u32 id, const Vector3 *pos);
@@ -46,7 +46,7 @@ void func_02012694(u32 id, const Vector3 *pos);
 /* Indexed by mState: [0] StateFly, [1] StateShotDown.
    Defined at the end of this file so it does not insert a function into .text. */
 typedef void (daKlr_c::*KlrStateFunc)();
-extern KlrStateFunc data_ov079_021282e0[2];
+extern KlrStateFunc sKlrStateTable[2];
 
 enum {
     kPlayerActorID = 0xbf,
@@ -59,11 +59,11 @@ daKlr_c *daKlr_c_classInit() {
 }
 
 s32 daKlr_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov079_02128300);
-    dExtSimpleModel_c::LoadFile(data_ov079_021282f0);
-    if (mModel.SetFile((BMD_File *)data_ov079_02128300.filePtr, 1, -1) == 0)
+    dExtSimpleModel_c::LoadFile(gKillerBodyModelFile);
+    dExtSimpleModel_c::LoadFile(gKillerFaceModelFile);
+    if (mModel.SetFile((BMD_File *)gKillerBodyModelFile.filePtr, 1, -1) == 0)
         return 0;
-    if (mModel2.SetFile((BMD_File *)data_ov079_021282f0.filePtr, 1, -1) == 0)
+    if (mFaceModel.SetFile((BMD_File *)gKillerFaceModelFile.filePtr, 1, -1) == 0)
         return 0;
     if (mShadow.InitCylinder() == 0)
         return 0;
@@ -90,7 +90,7 @@ s32 daKlr_c::Behavior() {
     UpdatePos(0);
 
     which = mState;
-    (this->*data_ov079_021282e0[which])();
+    (this->*sKlrStateTable[which])();
 
     id = mCylClsn.otherOwner;
     if (id != 0) {
@@ -146,13 +146,13 @@ s32 daKlr_c::Behavior() {
 
 s32 daKlr_c::Render() {
     mModel.Render(0);
-    mModel2.Render(0);
+    mFaceModel.Render(0);
     return 1;
 }
 
 s32 daKlr_c::CleanupResources() {
-    data_ov079_02128300.Release();
-    data_ov079_021282f0.Release();
+    gKillerBodyModelFile.Release();
+    gKillerFaceModelFile.Release();
     return 1;
 }
 
@@ -234,7 +234,7 @@ void daKlr_c::UpdateModelAndShadow() {
     mModel.mat4x3.t.z = mPos.z >> 3;
     /* One 0x30-byte block copy. Matrix4x3's own assignment goes member by
        member through Vector3 and comes out 0x18 bytes longer. */
-    mModel2.mat4x3 = mModel.mat4x3;
+    mFaceModel.mat4x3 = mModel.mat4x3;
     DropShadowRadHeight(mShadow, mModel.mat4x3, 0x50000, 0x50000, 15);
 }
 
@@ -247,7 +247,7 @@ int daKlr_c::OnAimedAtWithEgg() {
 
 /* Behavior indexes this by mState. The compiler copies the two
    pointer-to-member descriptors into it at overlay load. */
-KlrStateFunc data_ov079_021282e0[2] = {
+KlrStateFunc sKlrStateTable[2] = {
     &daKlr_c::StateFly,
     &daKlr_c::StateShotDown,
 };

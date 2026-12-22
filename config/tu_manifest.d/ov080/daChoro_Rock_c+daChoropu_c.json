@@ -273,42 +273,42 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov080_021283c0",
+      "symbol": "gChoropuModelFile",
       "address": "0x021283c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x2d1; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov080_021283c8",
+      "symbol": "gRockModelFile",
       "address": "0x021283c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x2d6; dExtSimpleModel_c::LoadFile consumes it in both classes' InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov080_021283d0",
+      "symbol": "gChoropuSearchAnimationFile",
       "address": "0x021283d0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x2d3; reached through the rodata handle table at 0x0212766c and read as word 1 at SetAnim sites"
     },
     {
-      "symbol": "data_ov080_021283d8",
+      "symbol": "gChoropuStartAnimationFile",
       "address": "0x021283d8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x2d4; reached through the rodata handle table at 0x0212766c and read as word 1 at SetAnim sites"
     },
     {
-      "symbol": "data_ov080_021283e0",
+      "symbol": "gChoropuThrowAnimationFile",
       "address": "0x021283e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x2d5; reached through the rodata handle table at 0x0212766c and read as word 1 at SetAnim sites"
     },
     {
-      "symbol": "data_ov080_021283e8",
+      "symbol": "gChoropuEndAnimationFile",
       "address": "0x021283e8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -357,7 +357,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x2d2 animation handle"
     },
     {
-      "symbol": "data_ov080_02128438",
+      "symbol": "sChoropuStateTable",
       "address": "0x02128438",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -381,7 +381,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold UpdateThrowRock and the one that held KnockUnderground; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold UpdateThrowRock and the one that held KnockUnderground; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold KnockUnderground and the one that held PassTurn; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov080_021283c8' differs between the legacy file that used to hold _ZN11daChoropu_c16CleanupResourcesEv and the one that held _ZN14daChoro_Rock_c16CleanupResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gRockModelFile' differs between the legacy file that used to hold _ZN11daChoropu_c16CleanupResourcesEv and the one that held _ZN14daChoro_Rock_c16CleanupResourcesEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold KnockUnderground and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7daPly_c4HurtERK7Vector3j5Fix12IiEjjj' differs between the legacy file that used to hold HandleCollision and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold UpdateThrowRock and the one that held _ZN14daChoro_Rock_c8BehaviorEv; kept the first, the other is commented out for review -- RESOLVED: one file-scope declaration of this symbol survives in the promoted TU and every member uses it; the commented-out alternative is gone. Verified: 24/24 MATCH.",
@@ -1073,7 +1073,7 @@
       "source": "0x021279f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283c0",
+      "symbol": "gChoropuModelFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283c0"
@@ -1103,7 +1103,7 @@
       "source": "0x02127a08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283c8",
+      "symbol": "gRockModelFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283c8"
@@ -1123,7 +1123,7 @@
       "source": "0x02127a14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283e8",
+      "symbol": "gChoropuEndAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283e8"
@@ -1153,7 +1153,7 @@
       "source": "0x02127a24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283d0",
+      "symbol": "gChoropuSearchAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283d0"
@@ -1173,7 +1173,7 @@
       "source": "0x02127a30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283d8",
+      "symbol": "gChoropuStartAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283d8"
@@ -1193,7 +1193,7 @@
       "source": "0x02127a38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283e0",
+      "symbol": "gChoropuThrowAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283e0"
@@ -1213,7 +1213,7 @@
       "source": "0x02127a44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_02128438",
+      "symbol": "sChoropuStateTable",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x02128438"
@@ -1353,7 +1353,7 @@
       "source": "0x0212766c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283e8",
+      "symbol": "gChoropuEndAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283e8"
@@ -1363,7 +1363,7 @@
       "source": "0x02127670",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283d0",
+      "symbol": "gChoropuSearchAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283d0"
@@ -1373,7 +1373,7 @@
       "source": "0x02127674",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283d8",
+      "symbol": "gChoropuStartAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283d8"
@@ -1383,7 +1383,7 @@
       "source": "0x02127678",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov080_021283e0",
+      "symbol": "gChoropuThrowAnimationFile",
       "addend": 0,
       "target_module": "ov080",
       "target_address": "0x021283e0"

@@ -18,7 +18,7 @@
  *   against the ROM's 0x114, so the call stays.
  * - St_Wait_Main reads the closest player's position through the pointer
  *   &closest->mPos; copying mPos.x..mPos.z by name is one instruction short.
- * - data_ov071_02122ecc, data_ov071_021230d0 and data_ov071_021230d8 are
+ * - data_ov071_02122ecc, gCasketModelFile and gCasketCollisionFile are
  *   defined at the end of this file so their dynamic init stays out of
  *   .text.
  * - Vec3_Add, VEC_Add, Vec3_HorzDist and DecIfAbove0_Short stay local
@@ -55,8 +55,8 @@ extern char data_ov071_02122e6c[];
 /* The state table, indexed by mState. Defined at the end of this file. */
 extern CasketState data_ov071_02122ecc[];
 /* The casket's model and collision files. Defined at the end of this file. */
-extern ModelFile data_ov071_021230d0;
-extern ClsnFile data_ov071_021230d8;
+extern ModelFile gCasketModelFile;
+extern ClsnFile gCasketCollisionFile;
 /* The CLPS block handed to dBgW_KcMbg::SetFile. */
 extern CLPS_Block data_ov063_0211ebd8;
 
@@ -69,7 +69,7 @@ daObjCasket_c *daObjCasket_c_classInit() {
 }
 
 int daObjCasket_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov071_021230d0), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gCasketModelFile), 1, -1);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
 
@@ -94,7 +94,7 @@ int daObjCasket_c::InitResources() {
 
     UpdateModelTransform();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov071_021230d8), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCasketCollisionFile), mClsnMat, 0x199, mAngle.y,
                           data_ov063_0211ebd8);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     return 1;
@@ -126,8 +126,8 @@ int daObjCasket_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov071_021230d0.Release();
-    data_ov071_021230d8.Release();
+    gCasketModelFile.Release();
+    gCasketCollisionFile.Release();
     return 1;
 }
 
@@ -251,8 +251,8 @@ void daObjCasket_c::UpdateModelTransform() {
 /* Definition order is the retail initializer's construction order: the
  * model handle, then the collision handle, then the state table whose
  * pointer-to-member slots copy the ROM descriptors. */
-ModelFile data_ov071_021230d0(ASSET_CASKET_BMD);
-ClsnFile data_ov071_021230d8(ASSET_CASKET_KCL);
+ModelFile gCasketModelFile(ASSET_CASKET_BMD);
+ClsnFile gCasketCollisionFile(ASSET_CASKET_KCL);
 
 /* The state names the table points at. */
 char data_ov071_02122e64[8] = "WAIT";

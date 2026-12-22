@@ -55,14 +55,14 @@
       "ordinal": 1
     },
     {
-      "symbol": "_Z19func_ov002_020f93a8P12daSoundObj_cPt",
+      "symbol": "_ZN12daSoundObj_c19func_ov002_020f93a8EPt",
       "address": "0x020f93a8",
       "size": "0x000000c0",
       "legacy_source": "src/func_ov002_020f93a8.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_ZN12daSoundObj_c19func_ov002_020f9468EPt",
       "address": "0x020f9468",
       "size": "0x00000094",
       "legacy_source": "src/func_ov002_020f9468.c",
@@ -96,49 +96,49 @@
       "address": "0x0210c010",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "starter 1 descriptor; retail first word relocates to Sound::PlaySmallSecretSound"
+      "evidence": "member-pointer constant for dActor_c::PlaySmallSecretSound, starter table entry 1; __sinit copies it into data_ov002_0211110c. The adjustment word is zero"
     },
     {
       "symbol": "data_ov002_0210c018",
       "address": "0x0210c018",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "starter 5 descriptor; retail first word relocates to func_ov002_020f9468"
+      "evidence": "member-pointer constant for daSoundObj_c::func_ov002_020f9468, starter table entry 5; __sinit copies it into data_ov002_0211110c. The adjustment word is zero"
     },
     {
       "symbol": "data_ov002_0210c020",
       "address": "0x0210c020",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "starter 2 descriptor; retail first word relocates to func_0200f7f0"
+      "evidence": "member-pointer constant for dActor_c::func_0200f7f0, starter table entry 2; __sinit copies it into data_ov002_0211110c. The adjustment word is zero"
     },
     {
       "symbol": "data_ov002_0210c028",
       "address": "0x0210c028",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "starter 6 descriptor; retail first word relocates to func_ov002_020f9468"
+      "evidence": "member-pointer constant for daSoundObj_c::func_ov002_020f9468, starter table entry 6; __sinit copies it into data_ov002_0211110c. The adjustment word is zero"
     },
     {
       "symbol": "data_ov002_0210c030",
       "address": "0x0210c030",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "starter 4 descriptor; retail first word relocates to func_ov002_020f93a8"
+      "evidence": "member-pointer constant for daSoundObj_c::func_ov002_020f93a8, starter table entry 4; __sinit copies it into data_ov002_0211110c. The adjustment word is zero"
     },
     {
       "symbol": "data_ov002_0210c038",
       "address": "0x0210c038",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "starter 3 descriptor; retail first word relocates to func_ov002_020f9468"
+      "evidence": "member-pointer constant for daSoundObj_c::func_ov002_020f9468, starter table entry 3; __sinit copies it into data_ov002_0211110c. The adjustment word is zero"
     },
     {
       "symbol": "data_ov002_0210c040",
       "address": "0x0210c040",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "starter 0 descriptor; retail first word relocates to Sound::PlaySecretSound"
+      "evidence": "member-pointer constant for dActor_c::PlaySecretSound, starter table entry 0; __sinit copies it into data_ov002_0211110c. The adjustment word is zero"
     }
   ],
   "bss": [
@@ -147,7 +147,7 @@
       "address": "0x0211110c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
-      "evidence": "seven-entry starter table Behavior indexes by param1; the initializer copies the seven descriptors into it"
+      "evidence": "seven-entry starter table Behavior indexes by param1: the source's namespace-scope member-pointer array, which mwcc places in .bss and fills from the seven .data constants in its __sinit"
     }
   ],
   "init": [
@@ -180,6 +180,48 @@
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
+    },
+    {
+      "symbol": "data_ov002_0210c010",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the dActor_c::PlaySmallSecretSound member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov002_0210c018",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the daSoundObj_c::func_ov002_020f9468 member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov002_0210c020",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the dActor_c::func_0200f7f0 member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov002_0210c028",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the daSoundObj_c::func_ov002_020f9468 member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov002_0210c030",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the daSoundObj_c::func_ov002_020f93a8 member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov002_0210c038",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the daSoundObj_c::func_ov002_020f9468 member-pointer constant local; the configured symbol is the global relocation destination"
+    },
+    {
+      "symbol": "data_ov002_0210c040",
+      "from": "STB_LOCAL",
+      "to": "STB_GLOBAL",
+      "evidence": "mwcc emits the dActor_c::PlaySecretSound member-pointer constant local; the configured symbol is the global relocation destination"
     }
   ],
   "relocations": [
@@ -188,7 +230,7 @@
       "source": "0x0210c010",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN5Sound20PlaySmallSecretSoundEP8dActor_cPt",
+      "symbol": "_ZN8dActor_c20PlaySmallSecretSoundEPt",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0200f874"
@@ -198,7 +240,7 @@
       "source": "0x0210c018",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_ZN12daSoundObj_c19func_ov002_020f9468EPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f9468"
@@ -208,7 +250,7 @@
       "source": "0x0210c020",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z13func_0200f7f0P8dActor_cPt",
+      "symbol": "_ZN8dActor_c13func_0200f7f0EPt",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0200f7f0"
@@ -218,7 +260,7 @@
       "source": "0x0210c028",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_ZN12daSoundObj_c19func_ov002_020f9468EPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f9468"
@@ -228,7 +270,7 @@
       "source": "0x0210c030",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f93a8P12daSoundObj_cPt",
+      "symbol": "_ZN12daSoundObj_c19func_ov002_020f93a8EPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f93a8"
@@ -238,7 +280,7 @@
       "source": "0x0210c038",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_Z19func_ov002_020f9468P12daSoundObj_cPt",
+      "symbol": "_ZN12daSoundObj_c19func_ov002_020f9468EPt",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020f9468"
@@ -248,7 +290,7 @@
       "source": "0x0210c040",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN5Sound15PlaySecretSoundEP8dActor_cPt",
+      "symbol": "_ZN8dActor_c15PlaySecretSoundEPt",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0200f8f8"
@@ -352,7 +394,8 @@
     "Nineteenth TU reconstruction pilot: ov002/daSoundObj_c. Single-class TU, key-function TU for _ZTV12daSoundObj_c. include/daSoundObj_c.h was already correct real inheritance going in (struct daSoundObj_c : dActor_c), with a header comment noting only the destructor slots (16/17) differ from the base's own vtable -- Behavior/InitResources are plain (non-virtual) member functions here, not overrides, matching the ROM's own vtable layout exactly as documented. Two generator conflicts on _ZN5Sound7PlaySubEjjj5Fix12IiEb's extern declaration (bool vs int, Fix12i vs Fix12 -- both plain int under the hood) were confirmed byte-neutral and cleaned up, along with a stray unterminated declaration fragment the generator left outside its CONFLICT comment (a genuine syntax error, not a reconciliation judgement call). D0/D1 followed the classic mwcc ICE shape (tenth-plus confirmed occurrence): a hand-written mangled _ZN12daSoundObj_cD0Ev next to a real out-of-line D1 ICEs mwccarm 2004/b56 (ELFgen.c:483); deleted the hand-written body and let the compiler synthesize D0 from D1. daSoundObj_c_Spawn needed the standard +2 vtable addend fix. InitResources initially DIFFERed (999 words, wrong reloc destination) even though it verified fine standalone -- root cause was #pragma opt_loop_invariants off from the legacy file, which the generator correctly declined to carry automatically. This pragma is FILE-GLOBAL last-wins like opt_propagation/optimize_for_size, NOT positional like long_calls: an off/on bracket around just this member had NO effect (the trailing `on` at the end of the file made the whole TU's effective state `on` again). Fixed by adding a single unbracketed `#pragma opt_loop_invariants off` before this member and leaving it off for the rest of the file -- safe here because no other member in this TU contains a loop. 7/7 MATCH, objisolate clean, reloc-destinations clean -> TEXT-VERIFIED. linkcheck --partial: 7/7 contribution-equivalent, module still 106/106 exact, 0 new dsd check symbols errors vs baseline -> PARTIAL-LINK-VERIFIED, correctly predicted clean in advance by the D0/Spawn grep (both reference _ZTV12daSoundObj_c directly, no coined-alias mismatch).",
     "tubuild reconcile note: the conflict markers the warnings above were frozen against are no longer present in src_tu/actors/daSoundObj_c.cpp. They were reconciled in place and the notes were not updated at the time, so the entry claimed open conflicts that no longer existed. Marked (RESOLVED) rather than deleted, so the record that two legacy files disagreed about these names survives. Checked by tools/check_tubuild_conflicts.py.",
     "PROMOTED to src/game/actors/d_a_sound_obj.cpp, snake_case from tools/tu_names.py (candidate_stem('daSoundObj_c') = d_a_sound_obj). The coined class name SoundObject was renamed to the cartridge's own daSoundObj_c in the preceding commit, which is the enabling step rather than a tidy-up: ov002 0x0210c048 is a __si_class_type_info whose _ZTS at 0x0210c054 reads exactly `12daSoundObj_c` and whose one base at subobject offset 0 is arm9 0x0208e390, _ZTI8dActor_c. Under the coined name none of the nine vague-linkage records this TU emits had a ROM home to be compared against; all nine do now, and coo lookup found every one in config/**/symbols.txt. THE DESTRUCTOR MOVED INLINE into include/daSoundObj_c.h and that is the promotion's load-bearing edit -- out of line, mwccarm 2004/b56 emitted D0 before D1 (the reverse of the cartridge, D1 0x020f934c, D0 0x020f9370) and added a homeless D2 that objisolate refused as unlicensed .text, which took the whole TU down rather than one function. Inline, the pair comes out in ROM order with no D2, and tubuild verify's functions_occur_in_expected_order went from PARTIAL (pair (0,1)) to PASS on all 7. That lever is only safe on a leaf, and the leaf is measured, not assumed: the word 0x0210c048 occurs exactly once anywhere under extracted/ -- ov002 offset 0x5ea78, i.e. 0x0210c0d8, the typeinfo slot of its own vtable header at _ZTV-4 (the two scan hits are the same image under extracted/dsd/arm9_overlays/ov002.bin and extracted/overlays/overlay_0002.bin). Per-symbol romdata verdicts, via rombuild.compile_one's data sink: _ZTV12daSoundObj_c VERIFIED across the 124 bytes dsd's extent covers = 31 slots; _ZTI12daSoundObj_c, _ZTI8dActor_c, _ZTI7dBase_c, _ZTI7fBase_c VERIFIED; the four _ZTS records PARTIAL (the known dsd extent shortfall, not a byte disagreement); nothing DIFFERS. The vtable claim is scoped to the SLOTS deliberately -- the symbols.txt _ZTV address is the address point, 8 bytes past the table's real start, and the {offset-to-top, _ZTI pointer} header pair is emitted here and word-compared by nothing. The one pragma keeps its pilot-era resolution: opt_loop_invariants is the file-global last-wins kind, so it stays unbracketed at InitResources (no long_calls appears in this TU). rombuild.py -j16: 106/106 exact, 100.000000%, mismatching 0. CONVERTED ratchet +0/-0 at 2591.",
-    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records)."
+    "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
+    "Starter table as source (2026-12-19): data_ov002_0211110c is a real `int (daSoundObj_c::*[7])(u16 *)` array initialized with &dActor_c::PlaySecretSound, &dActor_c::PlaySmallSecretSound, &dActor_c::func_0200f7f0 and &daSoundObj_c::func_ov002_020f9468/020f93a8, replacing seven hand-written {(int)&fn, 0} records and a cast table read through a forward-declared shadow owner. mwcc emits one 8-byte .data constant per initializer (@212..@224, two apart, in table order) and the __sinit that copies them, raw-identical to retail at 0xc4; the seven defined_symbol_renames place each constant at its retail address, paired by handler and by its .init relocation slot. The three arm9 starters became dActor_c members and the two ov002 ones daSoundObj_c members, which is what lets them be named by member-pointer constants at all."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -794,6 +837,43 @@
           "target_address": "0x02086e78"
         }
       ]
+    }
+  ],
+  "defined_symbol_renames": [
+    {
+      "from": "@214",
+      "to": "data_ov002_0210c010",
+      "evidence": "compiler temp for the dActor_c::PlaySmallSecretSound member pointer (starter table entry 1); retail names that .data constant data_ov002_0210c010. Paired by the handler its .rela.data word targets and by its slot in __sinit's copy sequence (entry 1 is the 2th .init relocation, which retail points at 0x0210c010)."
+    },
+    {
+      "from": "@222",
+      "to": "data_ov002_0210c018",
+      "evidence": "compiler temp for the daSoundObj_c::func_ov002_020f9468 member pointer (starter table entry 5); retail names that .data constant data_ov002_0210c018. Paired by the handler its .rela.data word targets and by its slot in __sinit's copy sequence (entry 5 is the 6th .init relocation, which retail points at 0x0210c018)."
+    },
+    {
+      "from": "@216",
+      "to": "data_ov002_0210c020",
+      "evidence": "compiler temp for the dActor_c::func_0200f7f0 member pointer (starter table entry 2); retail names that .data constant data_ov002_0210c020. Paired by the handler its .rela.data word targets and by its slot in __sinit's copy sequence (entry 2 is the 3th .init relocation, which retail points at 0x0210c020)."
+    },
+    {
+      "from": "@224",
+      "to": "data_ov002_0210c028",
+      "evidence": "compiler temp for the daSoundObj_c::func_ov002_020f9468 member pointer (starter table entry 6); retail names that .data constant data_ov002_0210c028. Paired by the handler its .rela.data word targets and by its slot in __sinit's copy sequence (entry 6 is the 7th .init relocation, which retail points at 0x0210c028)."
+    },
+    {
+      "from": "@220",
+      "to": "data_ov002_0210c030",
+      "evidence": "compiler temp for the daSoundObj_c::func_ov002_020f93a8 member pointer (starter table entry 4); retail names that .data constant data_ov002_0210c030. Paired by the handler its .rela.data word targets and by its slot in __sinit's copy sequence (entry 4 is the 5th .init relocation, which retail points at 0x0210c030)."
+    },
+    {
+      "from": "@218",
+      "to": "data_ov002_0210c038",
+      "evidence": "compiler temp for the daSoundObj_c::func_ov002_020f9468 member pointer (starter table entry 3); retail names that .data constant data_ov002_0210c038. Paired by the handler its .rela.data word targets and by its slot in __sinit's copy sequence (entry 3 is the 4th .init relocation, which retail points at 0x0210c038)."
+    },
+    {
+      "from": "@212",
+      "to": "data_ov002_0210c040",
+      "evidence": "compiler temp for the dActor_c::PlaySecretSound member pointer (starter table entry 0); retail names that .data constant data_ov002_0210c040. Paired by the handler its .rela.data word targets and by its slot in __sinit's copy sequence (entry 0 is the 1th .init relocation, which retail points at 0x0210c040)."
     }
   ]
 }

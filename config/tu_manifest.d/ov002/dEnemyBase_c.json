@@ -102,7 +102,7 @@
       "ordinal": 8
     },
     {
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae4ccER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c15UpdateFireDeathER10dBgCh_Actr",
       "address": "0x020ae4cc",
       "size": "0x000000fc",
       "legacy_source": "src/func_ov002_020ae4cc.cpp",
@@ -158,7 +158,7 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c14StartFireDeathEP8dActor_cP10dBgCh_Actr",
       "address": "0x020ae87c",
       "size": "0x00000014",
       "legacy_source": "src/func_ov002_020ae87c.c",
@@ -1230,7 +1230,7 @@
       "source": "0x02108160",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae87cEP8dActor_cP10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c14StartFireDeathEP8dActor_cP10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae87c"
@@ -1300,7 +1300,7 @@
       "source": "0x02108198",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12dEnemyBase_c19func_ov002_020ae4ccER10dBgCh_Actr",
+      "symbol": "_ZN12dEnemyBase_c15UpdateFireDeathER10dBgCh_Actr",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ae4cc"

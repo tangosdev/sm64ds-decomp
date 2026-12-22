@@ -128,7 +128,7 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov098_0213c8e8",
+      "symbol": "gHoudaiModelFile",
       "address": "0x0213c8e8",
       "size": "0x00000008",
       "binding": "STB_GLOBAL",
@@ -440,7 +440,7 @@
       "source": "0x0213c290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov098_0213c8e8",
+      "symbol": "gHoudaiModelFile",
       "addend": 0,
       "target_module": "ov098",
       "target_address": "0x0213c8e8"

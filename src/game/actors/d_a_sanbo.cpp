@@ -12,13 +12,13 @@
  *
  * All helpers are daSanbo_c members; the func_ov096_<addr> names are
  * ours, not recovered. The state pairs they serve live in
- * data_ov096_02137b48, filled by this translation unit's native
+ * sSanboStateTable, filled by this translation unit's native
  * static initializer. CalcShyAwayAngle's ROM signature carried a
  * dead first argument (r0) that was never read -- as a member its
  * real argument lands in r1 either way.
  *
  * deslop leftovers:
- *   - func_02038414 is the veneer onto
+ *   - UpdateDiscreteNoLava_2_Veneer is the veneer onto
  *   dBgCh_Actr::UpdateDiscreteNoLava_2 (UpdateKnockback,
  *   UpdateMegaKill, UpdateFloorAndWalls).
  *   - UpdateFloorAndWalls copies the floor and wall collision normals;
@@ -65,7 +65,7 @@ extern "C" {
 
 extern ModelFile gSanboHeadModelFile;
 extern ModelFile gSanboBodyModelFile;
-extern daSanbo_c::StateFunc data_ov096_02137b48[];
+extern daSanbo_c::StateFunc sSanboStateTable[];
 
 /* Both profiles construct this class. The synthesized ctor stores
  * `_ZTV9daSanbo_c + 2`; do not restate a file-local `extern _ZTV`. */
@@ -198,7 +198,7 @@ int daSanbo_c::CleanupResources() {
 }
 
 void daSanbo_c::ChangeState(int a) {
-    mStateFunctions = data_ov096_02137b48 + (a << 1);
+    mStateFunctions = sSanboStateTable + (a << 1);
     CallStateEnter();
 }
 
@@ -359,7 +359,7 @@ int daSanbo_c::UpdateKnockback() {
         if (p1)
             p1->callbackScale = 0x7fff;
     }
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     if (mWithMeshClsn.JustHitGround() != 0)
         PoofAndDestroy();
     return 1;
@@ -441,7 +441,7 @@ int daSanbo_c::UpdateMegaKill() {
     if (IsActorID(this, SANBO_HEAD))
         mAngle.x = (mAngle.x - 0x1000);
     UpdatePos(&mdCcAc_c);
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     if (mWithMeshClsn.JustHitGround() || !DecIfAbove0_Byte(&mTimer))
         PoofAndDestroy();
     return 1;
@@ -490,7 +490,7 @@ void daSanbo_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 n0;
     Vector3 n1;
 
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava_2_Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(n0);
         if (n0.y != 0) {
@@ -752,7 +752,7 @@ ModelFile gSanboBodyModelFile(ASSET_SANBO_BODY_BMD); /* segment model */
  * copies them into this runtime table as six entry/update pairs. The state
  * numbers and address-named helpers are retained reconstruction identities. */
 
-daSanbo_c::StateFunc data_ov096_02137b48[12] = {
+daSanbo_c::StateFunc sSanboStateTable[12] = {
     &daSanbo_c::EnterStacked,        &daSanbo_c::UpdateStackedBody,          /* state 0 */
     &daSanbo_c::EnterLeader,         &daSanbo_c::UpdateLeader,               /* state 1 */
     &daSanbo_c::EnterKnockback,      &daSanbo_c::UpdateKnockback,            /* state 2 */

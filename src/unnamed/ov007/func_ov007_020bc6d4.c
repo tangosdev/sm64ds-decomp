@@ -3,13 +3,13 @@
 #include "Ov007Model.h"
 #include "Ov007MenuMem.h"
 extern int func_02046564(void *p);
-extern int func_020462bc(void *p);
-extern void *func_ov007_020c92ac(void);
-extern void func_ov007_020bc47c(Ov007Model *self);
+extern int GetBlendBufferSize(void *p);
+extern void *AnimPlayer_Create(void);
+extern void Model_Init(Ov007Model *self);
 
 /* Allocates a model record for the BMD file: its ModelComponents, one
  * texture word per material, the pose buffers the flags ask for, and no
- * animations bound yet; then func_ov007_020bc47c sets it up. */
+ * animations bound yet; then Model_Init sets it up. */
 Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
     Ov007Model *m;
     struct ModelComponents *mc;
@@ -36,13 +36,13 @@ Ov007Model *func_ov007_020bc6d4(struct BMD_File *file, int flags) {
     else
         m->nextTransforms = 0;
     if (m->flags & 4) {
-        m->blendBuffer = func_ov007_020c3df4(0, func_020462bc(file));
-        m->blendAnim = func_ov007_020c92ac();
+        m->blendBuffer = func_ov007_020c3df4(0, GetBlendBufferSize(file));
+        m->blendAnim = AnimPlayer_Create();
     } else {
         m->blendBuffer = 0;
         m->blendAnim = 0;
     }
     mc->modelFile = file;
-    func_ov007_020bc47c(m);
+    Model_Init(m);
     return m;
 }

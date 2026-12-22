@@ -531,7 +531,7 @@
       "address_point_bias": 8
     },
     {
-      "symbol": "data_ov034_02114538",
+      "symbol": "sHanachanStateTable",
       "address": "0x2114538",
       "size": "0xdc",
       "binding": "STB_GLOBAL",
@@ -4159,7 +4159,7 @@
       "source": "0x211401c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov034_02114538",
+      "symbol": "sHanachanStateTable",
       "addend": 0,
       "target_module": "ov034",
       "target_address": "0x2114538"

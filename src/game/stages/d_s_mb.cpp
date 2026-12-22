@@ -281,9 +281,6 @@ void LoadMultiBootResources(int unused) {
 }
 
 s32 dScMB_c::InitResources() {
-    volatile u16 fillMain;
-    volatile u16 fillSub;
-
     GX_DispOff();
     GXS_DispOff();
     func_02030aa4(2);
@@ -298,10 +295,8 @@ s32 dScMB_c::InitResources() {
                       GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
     G2S_BG1Mosaic(0);
 
-    fillMain = 0xffff;
-    MI_CpuFill16((char *)0x5000000, fillMain, 2);
-    fillSub = 0xffff;
-    MI_CpuFill16((char *)0x5000400, fillSub, 2);
+    MI_CpuFill16((char *)0x5000000, 0xffff, 2);
+    MI_CpuFill16((char *)0x5000400, 0xffff, 2);
 
     /* From OBJ tile 0x94 onwards; a 4bpp tile is 0x20 bytes. */
     DecompressLZ16(&data_0209446c, (u8 *)G2_GetOBJCharPtr() + 0x94 * 0x20);

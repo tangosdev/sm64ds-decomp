@@ -124,33 +124,26 @@ static inline int IsTouchStarted() {
  * map at (row, col): the level number in two digits (a blank for a leading
  * zero), a blank, the level's name from sTitleLevelEntries, then blanks out
  * to column 0x1d. Coined name. Called only from TitleScrollLevelList. Each
- * tile goes through MIi_CpuClear16 from a volatile temporary, five of them;
- * that is the spelling the bytes need. */
+ * tile is written with a two-byte MI_CpuFill16. */
 void TitlePrintLevelRow(int level, int row, int col) {
-    volatile u16 t0, t1, t2, t3, t4;
     int tens = level / 10;
     int ones = level % 10;
     short *scr = (short *)G2_GetBG0ScrPtr();
     short *d = scr + (col + (row << 5));
-    t0 = tens == 0 ? 0xff : tens + 0x30;
-    MI_CpuFill16(d, t0, 2);
-    t1 = ones + 0x30;
-    MI_CpuFill16(d + 1, t1, 2);
-    t2 = 0xff;
+    MI_CpuFill16(d, tens == 0 ? 0xff : tens + 0x30, 2);
+    MI_CpuFill16(d + 1, ones + 0x30, 2);
     short *d2 = d + 2;
     d += 3;
-    MI_CpuFill16(d2, t2, 2);
+    MI_CpuFill16(d2, 0xff, 2);
     int cnt = 0x1d - col;
     const signed char *s = reinterpret_cast<const signed char *>(sTitleLevelEntries[level].name);
     while (*s != 0) {
-        t3 = *s++;
-        MI_CpuFill16(d, t3, 2);
+        MI_CpuFill16(d, *s++, 2);
         d++;
         cnt--;
     }
     for (int i = 0; i < cnt; i++) {
-        t4 = 0xff;
-        MI_CpuFill16(d, t4, 2);
+        MI_CpuFill16(d, 0xff, 2);
         d++;
     }
 }

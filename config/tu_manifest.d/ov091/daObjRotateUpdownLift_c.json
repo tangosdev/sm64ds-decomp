@@ -93,14 +93,14 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN23daObjRotateUpdownLift_c19func_ov091_02131160Ev",
+      "symbol": "_ZN23daObjRotateUpdownLift_c19UpdateShadowAndClipEv",
       "address": "0x02131160",
       "size": "0x000001e0",
       "legacy_source": "src/func_ov091_02131160.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN23daObjRotateUpdownLift_c19func_ov091_02131340Ev",
+      "symbol": "_ZN23daObjRotateUpdownLift_c17UpdateModelMatrixEv",
       "address": "0x02131340",
       "size": "0x00000048",
       "legacy_source": "src/func_ov091_02131340.c",

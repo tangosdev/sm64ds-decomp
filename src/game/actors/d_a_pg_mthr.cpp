@@ -10,7 +10,7 @@
  * daPgMthr_c, the Cool Cool Mountain mother penguin (PENGUIN_MOTHER).
  * She talks from the actor in the player's hand and, after giving
  * the star, walks toward whoever still holds her own baby.
- * State pairs are data_ov018_02113c4c: stand, talk, follow.
+ * State pairs are sPgMthrStateTable: stand, talk, follow.
  */
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_pg_mthr_AssetId {
@@ -83,7 +83,7 @@ extern AnimFile gPenguinWalkAnimationFile;
 extern TexSeqFile gPenguinAngryTextureSequenceFile;
 extern TexSeqFile gPenguinWait1TextureSequenceFile;
 extern AnimFile gPenguinWait1AnimationFile;
-extern PgMthrState data_ov018_02113c4c[3];
+extern PgMthrState sPgMthrStateTable[3];
 extern ModelFile data_ov018_02113c00;
 extern SharedFilePtr *data_ov018_02112c04[2];
 extern SharedFilePtr *data_ov018_02112c0c[2];
@@ -168,7 +168,7 @@ int daPgMthr_c::CleanupResources()
 }
 
 void daPgMthr_c::ChangeState(int i) {
-    mState = &data_ov018_02113c4c[i];
+    mState = &sPgMthrStateTable[i];
     CallStateEnter();
 }
 
@@ -189,7 +189,7 @@ int daPgMthr_c::StateStandEnter() {
     mTextureSequence.SetFile(*(BTP_File *)gPenguinWait1TextureSequenceFile.filePtr, 0, 0x1000, 0);
     mHorzSpeed = 0;
     mPlayer = 0;
-    unk_37c = 0;
+    mStateId = 0;
     return 1;
 }
 
@@ -225,7 +225,7 @@ int daPgMthr_c::StateTalkEnter() {
     mAnmModel.speed = 0x1000;
     mTalkStep = 0;
     mTalkTimer = 60;
-    unk_37c = 1;
+    mStateId = 1;
     return 1;
 }
 
@@ -292,7 +292,7 @@ int daPgMthr_c::StateFollowEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mTextureSequence.SetFile(*(BTP_File *)gPenguinAngryTextureSequenceFile.filePtr, 0, 0x1000, 0);
-    unk_37c = 2;
+    mStateId = 2;
     return 1;
 }
 
@@ -467,7 +467,7 @@ AnimFile gPenguinWalkAnimationFile(ASSET_PENGUIN_WALK_BCA);           /* walk an
 TexSeqFile gPenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP); /* walk texseq */
 TexSeqFile gPenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP); /* stand/talk texseq */
 
-PgMthrState data_ov018_02113c4c[3] = {
+PgMthrState sPgMthrStateTable[3] = {
     {&daPgMthr_c::StateStandEnter, &daPgMthr_c::StateStandUpdate},   /* stand */
     {&daPgMthr_c::StateTalkEnter, &daPgMthr_c::StateTalkUpdate},     /* talk */
     {&daPgMthr_c::StateFollowEnter, &daPgMthr_c::StateFollowUpdate}, /* follow */

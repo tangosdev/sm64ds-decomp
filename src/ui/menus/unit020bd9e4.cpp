@@ -13,22 +13,23 @@
  * from the init dispatcher, func_ov007_020b7138) takes the handles from the
  * "sound" heap and the flags from the "sound request" heap;
  * MenuSound_Destroy (called from func_ov007_020b6f4c, which tears every
- * menu module down) stops and releases them. func_ov007_020be098 plays one
+ * menu module down) stops and releases them. MenuSound_Play plays one
  * sound on its own handle and func_ov007_020bdeb0 is the out-of-module
  * entry to it: a tail-call veneer the rest of the menu calls. A looping
- * sound is kept alive by func_ov007_020bde2c, which starts it if it is not
+ * sound is kept alive by MenuSound_RequestLoop, which starts it if it is not
  * playing and sets its request flag; MenuSound_UpdateLoops (called from
- * func_ov007_020b7090) stops every loop that was not requested since its
- * last run and clears the flags. func_ov007_020bdbcc, 020bda8c and
- * 020bda38 keep loops 0x35, 0x36 and 0x37 alive and set their parameters
- * from their callers' values. func_ov007_020bde70 stops one sound and
- * func_ov007_020bd9e4 stops all of them, with the caller's fade argument.
+ * Menu_Update) stops every loop that was not requested since its
+ * last run and clears the flags. MenuSound_UpdateStrokeLoop,
+ * MenuSound_UpdateVibratoLoop and MenuSound_UpdatePitchLoop keep loops
+ * 0x35, 0x36 and 0x37 alive and set their parameters from their callers'
+ * values. MenuSound_Stop stops one sound and
+ * MenuSound_StopAll stops all of them, with the caller's fade argument.
  *
  * Edges: every function here touches this module's bss block
  * 0x02104ba4..0x02104bc0 or calls one that does, and nothing outside the
  * range touches it. The previous function, MenuGfx_ResetVram, is one of
  * the init dispatcher's own helpers and touches none of it; the next one,
- * func_ov007_020be0dc, belongs to the module whose bss block starts at
+ * ParticleSprites_Update, belongs to the module whose bss block starts at
  * 0x02104bc0.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -59,7 +60,7 @@ int data_ov007_02104bb4;
 int *data_ov007_02104bb8;
 NNSSndHandle *data_ov007_02104bbc;
 
-int func_ov007_020be098(int idx) {
+int MenuSound_Play(int idx) {
     NNS_SndHandleInit(&data_ov007_02104bbc[idx]);
     return NNS_SndArcPlayerStartSeqArc(&data_ov007_02104bbc[idx], 2, data_ov007_02103134[idx]);
 }
@@ -106,7 +107,7 @@ int *MenuSound_UpdateLoops(void) {
             if (data_ov007_02104bbc[sound].player != 0) {
                 NNS_SndPlayerStopSeq(&data_ov007_02104bbc[sound], 1);
                 /* Never true (i is a loop index, 0..3): the reset of
-                 * func_ov007_020bdbcc's smoothed input looks meant for
+                 * MenuSound_UpdateStrokeLoop's smoothed input looks meant for
                  * sound 0x35. The ROM keeps the test; without it 020bdebc
                  * does not match. */
                 if (i == 0x35) {
@@ -122,20 +123,20 @@ int *MenuSound_UpdateLoops(void) {
     return arr;
 }
 
-/* Tail-call veneer: ldr ip, [pc]; bx ip; .word func_ov007_020be098. */
+/* Tail-call veneer: ldr ip, [pc]; bx ip; .word MenuSound_Play. */
 extern "C" int func_ov007_020bdeb0(int idx) {
-    return func_ov007_020be098(idx);
+    return MenuSound_Play(idx);
 }
 
-void func_ov007_020bde70(int idx, int arg) {
+void MenuSound_Stop(int idx, int arg) {
     if (data_ov007_02104bbc[idx].player == 0)
         return;
     NNS_SndPlayerStopSeq(&data_ov007_02104bbc[idx], arg);
 }
 
-void func_ov007_020bde2c(int idx) {
+void MenuSound_RequestLoop(int idx) {
     if (data_ov007_02104bbc[idx].player == 0) {
-        func_ov007_020be098(idx);
+        MenuSound_Play(idx);
     }
     data_ov007_02104bb8[idx - 0x35] = 1;
 }
@@ -145,7 +146,7 @@ static inline int BlendFx(int from, int to, int t) {
     return (int)(((s64)(0x1000 - t) * from + (s64)t * to) >> 12);
 }
 
-void func_ov007_020bdbcc(int dx, int dy) {
+void MenuSound_UpdateStrokeLoop(int dx, int dy) {
     int x = BlendFx(data_ov007_02104bb4, dx << 12, 0x3e8);
     int y = BlendFx(data_ov007_02104bb0, dy << 12, 0x3e8);
     int lengthSq;
@@ -204,7 +205,7 @@ void func_ov007_020bdbcc(int dx, int dy) {
     }
 
     handle = &data_ov007_02104bbc[0x35];
-    func_ov007_020bde2c(0x35);
+    MenuSound_RequestLoop(0x35);
     NNS_SndPlayerSetVolume(handle, volume);
     NNS_SndPlayerSetTrackPitch(handle, 0xf, -(((0x1000 - t) * 0x300) >> 12));
 
@@ -217,7 +218,7 @@ static inline int scale_div(int v, int range, int scale) {
     return (q * scale) >> 12;
 }
 
-void func_ov007_020bda8c(int frames, int fadingOut) {
+void MenuSound_UpdateVibratoLoop(int frames, int fadingOut) {
     NNSSndHandle *handle = &data_ov007_02104bbc[0x36];
     int depth, speed;
 
@@ -232,20 +233,20 @@ void func_ov007_020bda8c(int frames, int fadingOut) {
             NNS_SndPlayerMoveVolume(handle, 0, 30);
         }
     }
-    func_ov007_020bde2c(0x36);
+    MenuSound_RequestLoop(0x36);
     NNS_SndPlayerSetTrackModDepth(handle, 0xf, depth);
     NNS_SndPlayerSetTrackModSpeed(handle, 0xf, speed);
 }
 
-void func_ov007_020bda38(int v) {
+void MenuSound_UpdatePitchLoop(int v) {
     NNSSndHandle *handle = &data_ov007_02104bbc[0x37];
-    func_ov007_020bde2c(0x37);
+    MenuSound_RequestLoop(0x37);
     int shift = (v << 8) >> 12;
     NNS_SndPlayerSetTempoRatio(handle, shift + 0x100);
     NNS_SndPlayerSetTrackPitch(handle, 0xf, shift);
 }
 
-extern "C" void func_ov007_020bd9e4(int arg) {
+extern "C" void MenuSound_StopAll(int arg) {
     int i;
     for (i = 0; i < 57; i++) {
         if (data_ov007_02104bbc[i].player != 0) {

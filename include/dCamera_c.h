@@ -201,8 +201,9 @@ struct dCamera_c : dView_c {
     u16 mStateTimer; /* 0x196 */
     /* The path segment MovePointAlongSpline is in; ResetPathProgress clears it. */
     s16 mPathIndex; /* 0x198 */
-    /* The yaw func_020070e8 orbits pos toward: CutsceneDanceCloseupFlyAbove always passes
-       it, and ApproachOrbit passes it when the script's yaw is -1. Seeded from
+    /* The yaw ApproachOrbitAroundPlayer orbits pos toward:
+       CutsceneDanceCloseupFlyAbove always passes it, and ApproachOrbit
+       passes it when the script's yaw is -1. Seeded from
        mFixedViewPos or per level (CutsceneDanceFlyAwayStart) and from mAngleY
        (StartDanceCutscene). */
     s16 mOrbitTargetYaw; /* 0x19a */
@@ -362,6 +363,7 @@ struct dCamera_c : dView_c {
     int GoBehindPlayerState_Main();
     int GoBehindPlayerState_Init();
     int LookTargetState_Main();
+    int LookTargetState_Init();
 };
 
 typedef char Camera_size_must_be_0x1a8[sizeof(struct dCamera_c) == 0x1a8 ? 1 : -1];

@@ -71,15 +71,15 @@ extern AnimFile data_ov075_0211d39c;
 extern AnimFile data_ov075_0211d3a4;
 extern AnimFile data_ov075_0211d3ac;
 extern AnimFile data_ov075_0211d3b4;
-extern ModelFile data_ov075_0211d3bc;
+extern ModelFile gArrowModelFile;
 extern ModelFile data_ov075_0211d3c4;
 extern AnimFile data_ov075_0211d3cc;
 extern AnimFile data_ov075_0211d3d4;
 extern TexSeqFile data_ov075_0211d3dc;
-extern AnimFile data_ov075_0211d3e4;
+extern AnimFile gArrowAnimationFile;
 extern AnimFile data_ov075_0211d3ec;
 extern AnimFile data_ov075_0211d3f4;
-extern ModelFile data_ov075_0211d3fc;
+extern ModelFile gE3StartMapR00ModelFile;
 extern ModelFile data_ov075_0211d404;
 extern TexSeqFile data_ov075_0211d40c;
 extern AnimFile data_ov075_0211d414;
@@ -738,10 +738,10 @@ int dEntObj_c::CleanupResources() {
         data_ov075_0211d3dc.Release();
     }
     data_ov075_0211d40c.Release();
-    data_ov075_0211d3fc.Release();
+    gE3StartMapR00ModelFile.Release();
     if (param1 != 1) {
-        data_ov075_0211d3bc.Release();
-        data_ov075_0211d3e4.Release();
+        gArrowModelFile.Release();
+        gArrowAnimationFile.Release();
     }
     mMesh.Destroy();
     return 1;
@@ -816,10 +816,10 @@ int dEntObj_c::InitResources() {
     UnknownVsPlayer *player;
 
     InitialiseVramGlobals();
-    dExtSimpleModel_c::LoadFile(data_ov075_0211d3fc);
+    dExtSimpleModel_c::LoadFile(gE3StartMapR00ModelFile);
     if (param1 != 1) {
-        dExtSimpleModel_c::LoadFile(data_ov075_0211d3bc);
-        dExtFrameCtrl_c::LoadFile(data_ov075_0211d3e4);
+        dExtSimpleModel_c::LoadFile(gArrowModelFile);
+        dExtFrameCtrl_c::LoadFile(gArrowAnimationFile);
     }
     dExtSimpleModel_c::LoadFile(data_ov075_0211d404);
     dExtSimpleModel_c::LoadFile(data_ov075_0211d3c4);
@@ -849,7 +849,7 @@ int dEntObj_c::InitResources() {
     G3X_SetFog(false, 0, 2, 0x1000);
     dExtShadowModel_c::CleanAll();
 
-    mModel.SetFile((BMD_File *)data_ov075_0211d3fc.filePtr, 1, -1);
+    mModel.SetFile((BMD_File *)gE3StartMapR00ModelFile.filePtr, 1, -1);
 
     func_0203c178(&gScratchMtx, 0x7d000, 0x7d000, 0x7d000);
     /* 0x888 is +0x1c inside the dExtSimpleModel_c at 0x86c -- its mat4x3. The cartridge's own
@@ -857,8 +857,8 @@ int dEntObj_c::InitResources() {
     mModel.mat4x3 = gScratchMtx;
 
     if (param1 != 1) {
-        mAnmModel.SetFile((BMD_File *)data_ov075_0211d3bc.filePtr, 1, -1);
-        mAnmModel.SetAnim((BCA_File *)data_ov075_0211d3e4.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetFile((BMD_File *)gArrowModelFile.filePtr, 1, -1);
+        mAnmModel.SetAnim((BCA_File *)gArrowAnimationFile.filePtr, 0, 0x1000, 0);
     }
 
     mMesh.Init(&data_ov075_0211c654, 0);
@@ -922,9 +922,9 @@ UnknownVsPlayer::UnknownVsPlayer() {}
 /* The twenty-two file-scope resource handles, in retail initializer order:
    four model files, sixteen animation files, then two texture-sequence
    files. */
-ModelFile data_ov075_0211d3fc(0x9c05);
-ModelFile data_ov075_0211d3bc(0x8417);
-AnimFile data_ov075_0211d3e4(0x8416);
+ModelFile gE3StartMapR00ModelFile(0x9c05);
+ModelFile gArrowModelFile(0x8417);
+AnimFile gArrowAnimationFile(0x8416);
 ModelFile data_ov075_0211d404(0x80c4);
 ModelFile data_ov075_0211d3c4(0x80c2);
 AnimFile data_ov075_0211d414(0x8043);

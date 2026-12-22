@@ -21,9 +21,6 @@
  *   RecycleRegion are static there and have external linkage here, as
  *   pret's own copy and the NNS_FND_list TU's helpers do: the baseline link
  *   does not apply symbol_binding_rewrites to a .text-only TU.
- * - FillAllocMemory's zero goes through a volatile: the ROM passes
- *   MI_CpuFill32's value through a stack slot (OS_CreateThread's fill does
- *   the same).
  * - NNS_FndSetGroupIDForExpHeap takes a u32 groupID, not the SDK's u16: its
  *   one caller passes a u32 through un-narrowed (see include/nnsys/fnd.h).
  */
@@ -80,8 +77,7 @@ static inline u16 GetOptForHeap(const NNSiFndHeapHead *pHeapHd) {
 
 static inline void FillAllocMemory(NNSiFndHeapHead *pHeapHd, void *address, u32 size) {
     if (GetOptForHeap(pHeapHd) & 1) {
-        volatile int fill = 0;
-        MI_CpuFill32(address, fill, size);
+        MI_CpuClear32(address, size);
     }
 }
 

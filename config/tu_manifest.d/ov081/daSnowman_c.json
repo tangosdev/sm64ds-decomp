@@ -457,7 +457,7 @@
       "evidence": "hop-start animation handle, file ID 0x41f"
     },
     {
-      "symbol": "data_ov081_02128d90",
+      "symbol": "gSnowBallModelFile",
       "address": "0x02128d90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -478,21 +478,21 @@
       "evidence": "hop-land animation handle, file ID 0x41e"
     },
     {
-      "symbol": "data_ov081_02128da8",
+      "symbol": "gSnowmanSleepAnimationFile",
       "address": "0x02128da8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "sink animation handle, file ID 0x421"
     },
     {
-      "symbol": "data_ov081_02128db0",
+      "symbol": "gSnowmanModelModelFile",
       "address": "0x02128db0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "body model handle, file ID 0x420, constructed by _ZN9ModelFileC1Ej"
     },
     {
-      "symbol": "data_ov081_02128db8",
+      "symbol": "gSnowmanThrowAnimationFile",
       "address": "0x02128db8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1501,7 +1501,7 @@
       "source": "0x021283e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128d90",
+      "symbol": "gSnowBallModelFile",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128d90"
@@ -1531,7 +1531,7 @@
       "source": "0x021283f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128db0",
+      "symbol": "gSnowmanModelModelFile",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128db0"
@@ -1581,7 +1581,7 @@
       "source": "0x0212840c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128db8",
+      "symbol": "gSnowmanThrowAnimationFile",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128db8"
@@ -1601,7 +1601,7 @@
       "source": "0x02128418",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov081_02128da8",
+      "symbol": "gSnowmanSleepAnimationFile",
       "addend": 0,
       "target_module": "ov081",
       "target_address": "0x02128da8"

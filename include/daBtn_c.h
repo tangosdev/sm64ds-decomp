@@ -59,7 +59,7 @@ struct daBtn_c : dEnemyBase_c {
        (state 8) is addressed to it. */
     daPly_c *mPounder; /* 0x3ac */
     /* Behavior's state index: it selects the per-state handler out of the
-       pointer-to-member table data_ov079_02128280, and the king path skips its
+       pointer-to-member table sBtnStateTable, and the king path skips its
        camera-target update while it reads 9. */
     s32                          mState;                /* 0x3b0 */
     /* The state a hit interrupted (OnHitByEgg saves it), put back by
@@ -161,7 +161,7 @@ struct daBtn_c : dEnemyBase_c {
     int InitResources();
     int Render();
 
-    /* data_ov079_02128280's element type: one state handler per mState. */
+    /* sBtnStateTable's element type: one state handler per mState. */
     typedef void (daBtn_c::*StateFunc)();
 
     /* The mState handlers, in table order. */

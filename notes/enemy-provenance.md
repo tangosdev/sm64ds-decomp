@@ -16,7 +16,7 @@ Convention: instance members `mFoo`.
 
 | offset | new name | evidence |
 | --- | --- | --- |
-| 0x34c | `mState` | `Behavior` in `src/game/actors/d_a_moray.cpp` loads it as a pointer to a descriptor and calls the pointer-to-member-function at `+8` through `this`; the same file compares it against &[data_ov016_02114dbc](../config/arm9/overlays/ov016/symbols.txt), and [func_ov016_02111bf0](../src/game/actors/d_a_moray.cpp)(this, &[data_ov016_02114d8c](../config/arm9/overlays/ov016/symbols.txt)) in `InitResources` is the setter. |
+| 0x34c | `mState` | `Behavior` in `src/game/actors/d_a_moray.cpp` loads it as a pointer to a descriptor and calls the pointer-to-member-function at `+8` through `this`; the same file compares it against &[sMorayPathSwimState](../config/arm9/overlays/ov016/symbols.txt), and [func_ov016_02111bf0](../src/game/actors/d_a_moray.cpp)(this, &[sMorayDenWaitState](../config/arm9/overlays/ov016/symbols.txt)) in `InitResources` is the setter. |
 | 0x3f0/0x3f4/0x3f8 | `mHomePosX/Y/Z` | `InitResources` writes them from `mPosX/mPosY/mPosZ` at spawn, then the `mVariant == 2` branch subtracts `0x80000` from `mHomePosY` and writes it back into `mPosY`. Written from the position and read back into the position: a home/spawn point. |
 | 0x40c | `mPathNodeCount` | `InitResources`: `mPathNodeCount = PathPtr::NumNodes(&path1)`. |
 | 0x410 | `mPathNodeIndex` | `InitResources` sets it to 1, then to 8, and clamps it to 4 when `mPathNodeIndex >= mPathNodeCount`. Only meaning consistent with being bounded by the node count. |

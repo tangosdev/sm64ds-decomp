@@ -14,7 +14,7 @@
  * - UpdateState0 keeps mPhase++. mPhase = (u8)(mPhase + 1) is 0x144
  *   against 0x158, and mSpinAngleY += 0xc00 is four words off.
  * - State numbers, mFlags bit 0x80000 and hit mask 0x66fe0 stay numeric.
- * - The loaded BCA is data_ov081_02128edc.filePtr. GmchDrawReg is the
+ * - The loaded BCA is gGamaguchiWalkAnimationFile.filePtr. GmchDrawReg is the
  *   one-slot init sentinel the folded sinit needs.
  */
 
@@ -98,7 +98,8 @@ struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = 0x2000; v.z = 0; }
  * not redeclare the member constructors.
  *
  * Of the original 54 declarations, exactly NINE had more than one type spelling
- * across the 36 shards: Vec3_Dist, dActor_c::DistToCPlayer, func_02038414,
+ * across the 36 shards: Vec3_Dist, dActor_c::DistToCPlayer,
+ * dBgCh_Actr::UpdateDiscreteNoLava_2_Veneer,
  * dExtAnmModel_c::SetAnim, Vec3_HorzAngle, DecIfAbove0_Byte, Sound::PlayBank0,
  * ApproachLinear and RandomIntInternal.  Collapsing each onto ONE spelling was
  * measured, not assumed, and eight of the nine cost nothing:
@@ -108,7 +109,8 @@ struct GmchDrawReg { GmchDrawReg(Vector3 &v) { v.x = 0; v.y = 0x2000; v.z = 0; }
  *   the same declaration written twice.
  *
  *   FIVE disagreed only about something no call site can see: a return value
- *   that every caller discards or compares against zero (func_02038414,
+ *   that every caller discards or compares against zero
+ *   (dBgCh_Actr::UpdateDiscreteNoLava_2_Veneer,
  *   dExtAnmModel_c::SetAnim, DecIfAbove0_Byte) or which pointer type spells the same
  *   address (Vec3_HorzAngle, dExtAnmModel_c::SetAnim, and ApproachLinear, which
  *   takes the short & its mangled name encodes).
@@ -276,7 +278,7 @@ void daGmch_c::CheckPlayerContact()
 void daGmch_c::ApplySlopeToVertSpeed(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava_2_Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(floorNormal);
         if (floorNormal.y != 0) {
@@ -349,7 +351,7 @@ int daGmch_c::UpdateState8()
     mAngle.x = mAngle.x - 0x1000;
     mAnmModel.Advance();
     UpdatePos(&mdCcAc_c);
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     if (mWithMeshClsn.JustHitGround() != 0 || DecIfAbove0_Byte(&mTimer) == 0) {
         SpawnCoinsAndDie();
     }
@@ -358,14 +360,14 @@ int daGmch_c::UpdateState8()
 
 int daGmch_c::EnterState8()
 {
-    extern AnimFile data_ov081_02128edc;
+    extern AnimFile gGamaguchiWalkAnimationFile;
 
     Sound::PlayBank0(9, mCamSpacePos);
     mFlags &= ~1;
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)data_ov081_02128edc.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x4000;
     int yOffset1 = OnAimedAtWithEgg();
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + yOffset1, mPos.z);
@@ -378,7 +380,7 @@ int daGmch_c::EnterState8()
 /* The angle reset is on the IsOnGround path, not the JustHitGround one. */
 int daGmch_c::UpdateState7()
 {
-    mWithMeshClsn.func_02038414();
+    mWithMeshClsn.UpdateDiscreteNoLava_2_Veneer();
     mAngle.x = mAngle.x + 0x1000;
     if (mWithMeshClsn.JustHitGround() != 0) {
         mSpeed.y = mSpeed.y * -0x3c / 100;
@@ -516,10 +518,10 @@ int daGmch_c::UpdateState5()
 
 int daGmch_c::EnterState5()
 {
-    extern AnimFile data_ov081_02128edc;
+    extern AnimFile gGamaguchiWalkAnimationFile;
 
     mHorzSpeed = 0xa000;
-    mAnmModel.SetAnim((BCA_File *)data_ov081_02128edc.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mStateIndex = 5;
     return 1;
@@ -633,10 +635,10 @@ int daGmch_c::UpdateState1()
 
 void daGmch_c::EnterState1()
 {
-    extern AnimFile data_ov081_02128edc;
+    extern AnimFile gGamaguchiWalkAnimationFile;
     extern int data_0209e650[];
 
-    mAnmModel.SetAnim((BCA_File *)data_ov081_02128edc.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gGamaguchiWalkAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mHorzSpeed = 0xa000;
     mTargetAngleY = (short)RandomIntInternal(data_0209e650);
@@ -713,9 +715,9 @@ void daGmch_c::CallStateEnter()
    mirror at 0x02128f40 and tail-calls the enter half. */
 void daGmch_c::SetState(int n)
 {
-    extern StatePair data_ov081_02128f40[9];
+    extern StatePair sGmchStateTable[9];
 
-    mStatePmfPair = (void *)((int)&data_ov081_02128f40 + (n << 4));
+    mStatePmfPair = (void *)((int)&sGmchStateTable + (n << 4));
     CallStateEnter();
 }
 
@@ -723,9 +725,9 @@ void daGmch_c::SetState(int n)
    touches `this`. */
 int daGmch_c::CleanupResources()
 {
-    extern ModelFile data_ov081_02128ed4;
+    extern ModelFile gGamaguchiModelFile;
 
-    data_ov081_02128ed4.Release();
+    gGamaguchiModelFile.Release();
     for (int i = 0; i < 4; i++) {
         data_ov081_021280d8[i]->Release();
     }
@@ -773,11 +775,11 @@ int daGmch_c::Behavior()
 /* Vtable slot 0. */
 int daGmch_c::InitResources()
 {
-    extern ModelFile data_ov081_02128ed4;
+    extern ModelFile gGamaguchiModelFile;
     extern ModelFile gCoinYellowPoly32ModelFile;
 
     Vector3 pos;
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov081_02128ed4);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gGamaguchiModelFile);
     mAnmModel.SetFile(modelFile, 1, 1);
     if (mModel.SetFile((BMD_File *)gCoinYellowPoly32ModelFile.filePtr, 1, 1) == 0)
         return 0;
@@ -845,20 +847,20 @@ daGmch_c *daGmch_c_classInit(void) {
  * then the four animations), then the nine {enter, update} state pairs,
  * then the draw offset, whose destructor registers last. The
  * registration nodes and the PMF literals are compiler temporaries. */
-ModelFile data_ov081_02128ed4(ASSET_GAMAGUCHI_BMD);
-AnimFile data_ov081_02128edc(ASSET_GAMAGUCHI_WALK_BCA);
+ModelFile gGamaguchiModelFile(ASSET_GAMAGUCHI_BMD);
+AnimFile gGamaguchiWalkAnimationFile(ASSET_GAMAGUCHI_WALK_BCA);
 AnimFile gGamaguchiWalkEndAnimationFile(ASSET_GAMAGUCHI_WALK_END_BCA);
 AnimFile gGamaguchiJumpAnimationFile(ASSET_GAMAGUCHI_JUMP_BCA);
 AnimFile gGamaguchiJumpEndAnimationFile(ASSET_GAMAGUCHI_JUMP_END_BCA);
 
 SharedFilePtr *const data_ov081_021280d8[4] = {
-    &data_ov081_02128edc,
+    &gGamaguchiWalkAnimationFile,
     &gGamaguchiWalkEndAnimationFile,
     &gGamaguchiJumpAnimationFile,
     &gGamaguchiJumpEndAnimationFile,
 };
 
-StatePair data_ov081_02128f40[9] = {
+StatePair sGmchStateTable[9] = {
     { &daGmch_c::EnterState0, &daGmch_c::UpdateState0 },
     { (StatePmf)&daGmch_c::EnterState1, &daGmch_c::UpdateState1 },
     { &daGmch_c::EnterState2, &daGmch_c::UpdateState2 },

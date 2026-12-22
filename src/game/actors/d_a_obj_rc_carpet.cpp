@@ -10,7 +10,7 @@
  * - classInit is `return new daObjRcCarpet_c()`; dPathLiftActor_c's
  *   implicit constructor inlines into it, as in d_a_obj_path_lift.cpp.
  * - Matrix4x3_FromRotationXYZExt has no shared header.
- * - data_ov002_0210d9f0 and data_ov036_02112b28 CLPS stay outside this TU.
+ * - gObjKokutenModelFile and data_ov036_02112b28 CLPS stay outside this TU.
  *   The three ov036 handles are file-scope objects at the bottom of this
  *   file.
  */
@@ -39,7 +39,7 @@ struct FlyingCarpetResources {
 typedef char
     FlyingCarpetResources_size_must_be_0x0c[sizeof(FlyingCarpetResources) == 0x0c ? 1 : -1];
 
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gObjKokutenModelFile;
 extern ModelFile gRcCarpetModelFile;
 extern AnimFile gRcCarpetWaitAnimationFile;
 extern ClsnFile gRcCarpetCollisionFile;
@@ -71,7 +71,7 @@ extern "C" SpawnInfo<daObjRcCarpet_c> g_profile_RC_CARPET = {
 };
 
 int daObjRcCarpet_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9f0);
+    dExtSimpleModel_c::LoadFile(gObjKokutenModelFile);
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(*data_ov036_02113f58.model);
     mAnmModel.SetFile(modelFile, 1, -1);
     dExtFrameCtrl_c::LoadFile(gRcCarpetWaitAnimationFile);
@@ -112,7 +112,7 @@ int daObjRcCarpet_c::Render() {
 int daObjRcCarpet_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov002_0210d9f0.Release();
+    gObjKokutenModelFile.Release();
     data_ov036_02113f58.model->Release();
     data_ov036_02113f58.collision->Release();
     gRcCarpetWaitAnimationFile.Release();

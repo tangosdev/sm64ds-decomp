@@ -49,7 +49,7 @@ countdown block. Where a row cites "Behavior" that is the file meant.
 | 0x6d4 | `mPrevDesiredAngleY` | Behavior copies `mDesiredAngleY` here immediately before overwriting `mDesiredAngleY` from the controller table; `St_GrabBowserTail_Main` reads the difference `(mDesiredAngleY - mPrevDesiredAngleY)` as this frame's stick swing. |
 | 0x6d6 | `mPreClsnAngleY` | Behavior stores `mAngleY` in the same pre-collision block as 0x548; `St_SwingPlayer_Init` computes `mAngleYSpeed = mAngleY - mPreClsnAngleY`. Not `mPrevAngleY` -- see the shadowing section. |
 | 0x6db | `mBodyModelId` | `Render` passes it as the `a` argument of `daPly_c::GetBodyModelID`, indexes the body-model pointer array at 0xdc with the result, indexes `mTexSeqBody[]` with it directly (`this + 0x1dc + it * 0x14`), and special-cases `it == 3`. |
-| 0x6dc | `mPrevCharacter` | `SetNewHatCharacter` saves the incoming `param1` (the displayed character) here, sets `param1 = mHatCharacter` for the duration of [func_ov002_020e6350](../src/game/player/d_a_ply_methods.cpp), then restores `param1` from it. `InitMetalWario` runs `TurnOffToonShading` over both `mHatCharacter` and this slot; `CleanupResources` uses it as a model index. |
+| 0x6dc | `mPrevCharacter` | `SetNewHatCharacter` saves the incoming `param1` (the displayed character) here, sets `param1 = mHatCharacter` for the duration of [LoadCharacterBgmGroup](../src/game/player/d_a_ply_methods.cpp), then restores `param1` from it. `InitMetalWario` runs `TurnOffToonShading` over both `mHatCharacter` and this slot; `CleanupResources` uses it as a model index. |
 | 0x6e6 | `mStatePhase` | 36 sites, the most-referenced `unk_` in the header. Zeroed by ~12 `St_*_Init` bodies; `switch`ed over 0/1/2 by `St_Hurt_Main`, `St_ButtSlide_Main`, `St_StomachSlide_Main`; tested `!= 2` by `St_Squish_Main` and `== 0` by `St_PunchKick_Main` and `St_Wait_Main`. A sub-step *within* the current state, reset on entry -- distinct from `mStateStep` (0x6e3) and `mStateWork` (0x6e5), which `St_EndingFly_Init` copies between (`mStateWork = mStatePhase`). `St_InYoshiMouth_Main` reuses it as a plain counter (`+= d`, exits at `>= 0x1e`). |
 | 0x6e8 | `mTeleportId` | `St_Teleport_Main`: `GetTeleportDestObj((u8)(mTeleportId - 1))`. Sole use, and it names itself. |
 | 0x6fb | `mIsVanish` | `InitVanishLuigi` sets it to 1 and nothing else writes it; `St_Wait_Init` and `St_Wait_Main` test it in the same expression as `mIsMetal` (`if (mIsMetal != 0 \|\| mIsVanish != 0)`), i.e. "wearing a cap power". `daBakubaku_c::Behavior` skips its collider update when the closest player has it set -- the vanish cap phasing through. |
@@ -114,7 +114,7 @@ the deleting destructor -- on each element.
 The two `s32` runs are parallel to the model runs, one word per model, and that
 pairing is witnessed rather than inferred: `TurnOffToonShading` passes
 `unk_27c[j]` with `mBodyModels[...]`, `unk_28c[j]` with `unk_154[j]` and
-`unk_28c[j + 4]` with `unk_154[j + 4]`, all three to [func_ov002_020e6b74](../src/game/player/d_a_ply_methods.cpp), which
+`unk_28c[j + 4]` with `unk_154[j + 4]`, all three to [RestoreTexImageParams](../src/game/player/d_a_ply_methods.cpp), which
 walks the model's material records writing one word of the array into each
 record's `+0x1c`. So each element is an allocated per-material word buffer owned
 by the model at the same index -- `CleanupResources` frees them with
@@ -296,7 +296,7 @@ Still `unk_` in daKpa_c, with the reason:
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x170 | `mStateIndex` | `InitResources` zeroes it; `Behavior` uses it as [data_ov060_0211b1d8](../config/arm9/overlays/ov060/symbols.txt)`[mStateIndex * 2]` -- a stride-8 `{ptr, adj}` pointer-to-member table, dispatched with the same ARM/Itanium pmf sequence `daPly_c::ChangeState` uses. An index into a state table, not a flag. `Render` also early-outs while it is non-zero. |
+| 0x170 | `mStateIndex` | `InitResources` zeroes it; `Behavior` uses it as [sKiraiStateTable](../config/arm9/overlays/ov060/symbols.txt)`[mStateIndex * 2]` -- a stride-8 `{ptr, adj}` pointer-to-member table, dispatched with the same ARM/Itanium pmf sequence `daPly_c::ChangeState` uses. An index into a state table, not a flag. `Render` also early-outs while it is non-zero. |
 | 0x174 | `mHomePosX` | `InitResources` copies `mPosX/Y/Z` into 0x174/0x178/0x17c, then raises the Y copy by `unk_184 >> 3`. Saved-at-spawn position with a vertical offset. |
 | 0x178 | `mHomePosY` | as above; it is the one the `>> 3` term is added to. |
 | 0x17c | `mHomePosZ` | as above. |

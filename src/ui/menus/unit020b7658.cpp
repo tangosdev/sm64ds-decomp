@@ -6,20 +6,21 @@
  * no ROM RTTI or vtable, so no class name is claimed and the file keeps the
  * unit<addr> name.
  *
- * What the code does. func_ov007_020b782c (called from the menu's init
+ * What the code does. MenuEffect_Create (called from the menu's init
  * dispatcher, func_ov007_020b7138) takes a 0x3c00-byte block from the
  * "Effect" heap, makes a particle manager whose allocator is the bump
- * allocator func_ov007_020b78d0 over that block, clears the two system
+ * allocator MenuEffect_Alloc over that block, clears the two system
  * slots data_ov007_02103450[0..1] and hands the manager menu file 0x17
- * (func_ov007_020b3f20). func_ov007_020b7764 (called from
+ * (func_ov007_020b3f20). MenuEffect_Destroy (called from
  * func_ov007_020b6f4c, which tears every menu module down) releases file
  * 0x17 and frees the block.
  * func_ov007_020b77ac seeds the four counters data_ov007_02103434..
- * 02103440 and installs func_ov007_020b7948 / 020b7914 as manager
- * callbacks; each callback returns one counter and moves it by its
+ * 02103440 and installs func_ov007_020b7948 / MenuEffect_AllocPalVram as
+ * manager callbacks; each callback returns one counter and moves it by its
  * argument. func_ov007_020b7708 spawns a system into an empty slot,
- * 020b76c4 / 020b76a0 remove one or both, 020b7690 returns a slot and
- * 020b7658 runs the manager.
+ * MenuEffect_RemoveSystem / MenuEffect_RemoveAllSystems remove one or both,
+ * func_ov007_020b7690 returns a slot and MenuEffect_UpdateAndDraw runs the
+ * manager.
  *
  * Edges: every function here touches this module's bss block
  * 0x02103434..0x02103458 or calls one that does, and nothing outside the
@@ -38,8 +39,8 @@
 #include "Ov007MenuMem.h"
 
 extern "C" void SPLManager_Update(Particle::Manager *);
-void func_02049ee8(Particle::Manager *, Matrix4x3 *);
-void func_02049d78(Particle::Manager *, Particle::System *);
+extern "C" void SPLManager_Draw(Particle::Manager *, Matrix4x3 *);
+extern "C" void SPLManager_DeleteEmitter(Particle::Manager *, Particle::System *);
 extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *, u32 (*allocTexVram)(u32, u32));
 extern "C" int SPLManager_UploadPalettesEx(Particle::Manager *, u32 (*allocPalVram)(u32, u32));
 extern "C" char *SPLManager_New(char *(*alloc)(int), int, int, int, unsigned short);
@@ -47,8 +48,8 @@ extern "C" void SPLManager_LoadResources(Particle::Manager *, char *);
 int func_02045d00(void);
 extern "C" int func_02045ce0(void);
 
-extern int func_ov007_020c1804(void);
-extern int func_ov007_020c17f4(void);
+extern int Texture_GetNextTexSlot(void);
+extern int Texture_GetNextPlttSlot(void);
 extern "C" void func_ov007_020b3edc(int);
 extern "C" void *func_ov007_020b3f20(int);
 
@@ -74,7 +75,7 @@ u32 func_ov007_020b7948(u32 size, u32 isTexel4x4) {
     return r;
 }
 
-u32 func_ov007_020b7914(u32 size, u32 fromLowAddress) {
+u32 MenuEffect_AllocPalVram(u32 size, u32 fromLowAddress) {
     int r;
     if (fromLowAddress) {
         r = data_ov007_02103438;
@@ -86,19 +87,18 @@ u32 func_ov007_020b7914(u32 size, u32 fromLowAddress) {
     return r;
 }
 
-char *func_ov007_020b78d0(int x) {
+char *MenuEffect_Alloc(int x) {
     char *rv = data_ov007_02103448 + data_ov007_02103444;
     data_ov007_02103444 += (x << 1) - (x & ~3);
     return rv;
 }
 
-void func_ov007_020b782c(void) {
+void MenuEffect_Create(void) {
     int i;
     Particle::System *empty;
     data_ov007_02103448 = (char *)func_ov007_020c3df4(data_ov007_02102dd0, 0x3c00);
     data_ov007_02103444 = 0;
-    data_ov007_0210344c =
-        (Particle::Manager *)SPLManager_New(func_ov007_020b78d0, 2, 200, 0x23, 0x25);
+    data_ov007_0210344c = (Particle::Manager *)SPLManager_New(MenuEffect_Alloc, 2, 200, 0x23, 0x25);
     i = 0;
     empty = 0;
     do {
@@ -109,15 +109,15 @@ void func_ov007_020b782c(void) {
 }
 
 extern "C" void func_ov007_020b77ac(void) {
-    data_ov007_02103440 = func_ov007_020c1804();
+    data_ov007_02103440 = Texture_GetNextTexSlot();
     data_ov007_0210343c = func_02045d00();
-    data_ov007_02103438 = func_ov007_020c17f4();
+    data_ov007_02103438 = Texture_GetNextPlttSlot();
     data_ov007_02103434 = func_02045ce0();
     SPLManager_UploadTexturesEx(data_ov007_0210344c, func_ov007_020b7948);
-    SPLManager_UploadPalettesEx(data_ov007_0210344c, func_ov007_020b7914);
+    SPLManager_UploadPalettesEx(data_ov007_0210344c, MenuEffect_AllocPalVram);
 }
 
-void func_ov007_020b7764(void) {
+void MenuEffect_Destroy(void) {
     func_ov007_020b3edc(0x17);
     if (data_ov007_02103448 == 0)
         return;
@@ -134,18 +134,18 @@ void func_ov007_020b7708(int idx, void *pos) {
     }
 }
 
-void func_ov007_020b76c4(int c) {
+void MenuEffect_RemoveSystem(int c) {
     Particle::System *system = data_ov007_02103450[c];
     if (!system)
         return;
-    func_02049d78(data_ov007_0210344c, system);
+    SPLManager_DeleteEmitter(data_ov007_0210344c, system);
     data_ov007_02103450[c] = 0;
 }
 
-extern "C" void func_ov007_020b76a0() {
+extern "C" void MenuEffect_RemoveAllSystems() {
     int i;
     for (i = 0; i < 2; i++) {
-        func_ov007_020b76c4(i);
+        MenuEffect_RemoveSystem(i);
     }
 }
 
@@ -153,11 +153,11 @@ void *func_ov007_020b7690(int i) {
     return data_ov007_02103450[i];
 }
 
-void func_ov007_020b7658(Matrix4x3 *viewMatrix, int update) {
+void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update) {
     if (update) {
         SPLManager_Update(data_ov007_0210344c);
     }
-    func_02049ee8(data_ov007_0210344c, viewMatrix);
+    SPLManager_Draw(data_ov007_0210344c, viewMatrix);
 }
 
 char data_ov007_02102dd0[] = {'E', 'f', 'f', 'e', 'c', 't', 0, 0};

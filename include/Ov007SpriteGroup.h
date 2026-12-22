@@ -6,9 +6,9 @@
 
 /* Reconstructed layouts and names, not recovered class identity. */
 
-/* The 0xc-byte sprite item func_ov007_020c40d4 builds around a fresh node
- * and func_ov007_020c40b4 frees. func_ov007_020c4090 resets the three
- * halfwords; no reader of them found. margin as in func_ov007_020c3fe4,
+/* The 0xc-byte sprite item SpriteItem_Create builds around a fresh node
+ * and SpriteItem_Destroy frees. SpriteItem_Reset resets the three
+ * halfwords; no reader of them found. margin as in SpriteItem_UpdateVisibility,
  * which shows the node only while it lies within margin pixels of the
  * screen. */
 typedef struct Ov007SpriteItem {
@@ -19,12 +19,12 @@ typedef struct Ov007SpriteItem {
     u8 margin;          /* 0x0a: in pixels */
 } Ov007SpriteItem;
 
-/* The 0x18-byte sprite group func_ov007_020c3f00 builds and
- * func_ov007_020c3e7c frees: a root node with one child per item. The two
+/* The 0x18-byte sprite group SpriteGroup_Create builds and
+ * SpriteGroup_Destroy frees: a root node with one child per item. The two
  * words after the records have no reader found. */
 typedef struct Ov007SpriteGroup {
-    int *layout;             /* 0x00: [0] is the item count, [2] each item's animation count */
-    Ov007OamNode *root;      /* 0x04: the items' parent (func_ov007_020c10b0) */
+    const int *layout;       /* 0x00: [0] is the item count, [2] each item's animation count */
+    Ov007OamNode *root;      /* 0x04: the items' parent (OamNode_AddChild) */
     Ov007SpriteItem **items; /* 0x08: layout[0] records */
     Ov007SpriteItem *extra;  /* 0x0c: one more record, also under root */
     int word10;              /* 0x10: -1 on build */

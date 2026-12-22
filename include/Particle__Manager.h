@@ -17,9 +17,9 @@ struct System;
 struct SystemDefinition {
     struct Data {
         u32 flags;          /* 0x00 - bit 14 requests self-destruction */
-        u32 callbackParam;  /* 0x04 - written by edStarKiraCallback_c */
+        u32 emissionCount;  /* 0x04 - particles per emission, 20.12 */
         u8 pad_008[0x20];
-        u16 callbackValue;  /* 0x28 - loaned to a live System */
+        u16 emitterLifeTime; /* 0x28 - frames; 0 never expires */
     };
 
     Data *data;          /* 0x00 - 0x38-byte record */
@@ -42,7 +42,7 @@ struct Manager {
         s32 count;    /* 0x04 */
     };
 
-    /* SPLManager_New fills this with `b` nodes of 0x44 bytes, and func_02049d60
+    /* SPLManager_New fills this with `b` nodes of 0x44 bytes, and SPLManager_Emit
        hands it to a system. The node is not Particle::Element (0x30). */
     struct FreeList {
         void *head; /* 0x00 */
@@ -96,9 +96,9 @@ struct Manager {
     /* Base POLYGON_ATTR bits the draw routines OR into each polygon;
        dPa_c::Initialise sets 0x8000. */
     u32 mPolygonAttr; /* 0x30 */
-    /* func_02049ee8 stores each system here before drawing it. */
+    /* SPLManager_Draw stores each system here before drawing it. */
     System *mCurrentSystem; /* 0x34 */
-    /* func_02049ee8's matrix argument, read by the draw routines. */
+    /* SPLManager_Draw's matrix argument, read by the draw routines. */
     Matrix4x3 *mDrawMatrix; /* 0x38 */
 
     System *AddSystem(int definitionID, Vector3 &position);

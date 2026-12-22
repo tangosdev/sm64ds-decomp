@@ -23,7 +23,7 @@ struct daHolhei_c : dEnemyBase_c {
     dExtAnmModel_c mModel;     /* 0x300 */
     /* Current state record. Behavior calls its update PMF, when non-null,
        unless UpdateKillByInvincibleChar has already ended the frame.
-       InitResources enters data_ov062_0211dee0 through
+       InitResources enters sHolheiWalkState through
        ChangeState. */
     HolheiState *mState;       /* 0x364 */
     dExtShadowModel_c mShadowModel;  /* 0x368 */
@@ -81,16 +81,16 @@ struct daHolhei_c : dEnemyBase_c {
     /* The ten state records in d_a_holhei.cpp hold these as {enter, update}:
        _Init is slot 0, _Main is slot 1. Declared below in the handlers' own
        ascending-address order, which is the record each pair belongs to:
-         St_Throw_*      data_ov062_0211deb0
-         St_LiftLoop_*   data_ov062_0211de80
-         St_Lift_*       data_ov062_0211def0
-         St_Thrown_*     data_ov062_0211dec0
-         St_Grabbed_*    data_ov062_0211dea0
-         St_Charge_*     data_ov062_0211de90
-         St_SlopeTurn_*  data_ov062_0211de70
-         St_WallTurn_*   data_ov062_0211df00
-         St_Walk_*       data_ov062_0211dee0  -- InitResources enters this one
-         St_TurnHome_*   data_ov062_0211ded0
+         St_Throw_*      sHolheiThrowState
+         St_LiftLoop_*   sHolheiLiftLoopState
+         St_Lift_*       sHolheiLiftState
+         St_Thrown_*     sHolheiThrownState
+         St_Grabbed_*    sHolheiGrabbedState
+         St_Charge_*     sHolheiChargeState
+         St_SlopeTurn_*  sHolheiSlopeTurnState
+         St_WallTurn_*   sHolheiWallTurnState
+         St_Walk_*       sHolheiWalkState  -- InitResources enters this one
+         St_TurnHome_*   sHolheiTurnHomeState
        Every one returns 1. The state names are coined. */
     int St_Throw_Main();
     int St_Throw_Init();

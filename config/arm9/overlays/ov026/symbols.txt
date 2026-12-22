@@ -211,7 +211,7 @@ _ZTV17daWater_Suikomi_c kind:data(any) addr:0x02113e24
 data_ov026_02113e50 kind:data(any) addr:0x02113e50 ambiguous
 data_ov026_02113e6c kind:data(any) addr:0x02113e6c ambiguous
 data_ov026_02113e88 kind:data(any) addr:0x02113e88 ambiguous
-data_ov026_02113ea0 kind:bss addr:0x02113ea0
+gWlPoleLiftModelFile kind:bss addr:0x02113ea0
 @127 kind:bss addr:0x02113ea8
 BowserShutter_ClsnFile kind:bss addr:0x02113eb4
 BowserShutter_ModelFile kind:bss addr:0x02113ebc

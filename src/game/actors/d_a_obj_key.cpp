@@ -13,7 +13,7 @@
  * - StateDrop: mWithMeshClsn.UpdateContinuous() is the same size (0x2b4) but
  *   the reloc target is _ZN10dBgCh_Actr16UpdateContinuousEv. The ROM calls the
  *   veneer at arm9:0x020383fc.
- * - func_ov089_02131df4: one control arm (mState != 7) size 0x110 -> 0xe8
+ * - Collect: one control arm (mState != 7) size 0x110 -> 0xe8
  *   (-0x28). The ROM has both copies.
  * - LoadKeyModels / UnloadKeyModels are C by necessity: daDoor_c, daPly_c and the
  *   bosses call them by name.
@@ -26,12 +26,12 @@
  *   cast stays.
  *
  * leftovers:
- * - func_ov089_0213115c, func_ov089_02131dcc and func_ov089_02131df4 are
- *   members under those addresses; the cartridge records no names for them.
+ * - func_ov089_0213115c is a member under its address; the cartridge
+ *   records no name for it.
  * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
  *   kind, and daDoor_c, daPly_c and the bosses call them by name.
  * - StartEndingFly stays a call into ov002.
- * - The UpdateContinuous veneer, both control arms in func_ov089_02131df4,
+ * - The UpdateContinuous veneer, both control arms in Collect,
  *   the u16* state timer, the s32* position walks, v.y = v.y + Y_LOOK, and
  *   IsOnGround() == 0 stay as written. Each spelling was already measured;
  *   the other form moves bytes.
@@ -164,7 +164,7 @@ extern dCamera_c *gCamera;
 extern u32 gNextActorUpdateMask;
 extern ModelFile *const data_ov089_021328b4[];
 /* The star's idle animation. d_a_star.cpp defines it. */
-extern AnimFile data_ov002_02110964;
+extern AnimFile gObjStarWaitAnimationFile;
 extern AnimFile gKoopaKeyGetAnimationFile;
 extern AnimFile gKoopaKeyGetDemoAnimationFile;
 extern AnimFile gKoopaKeyOpenAnimationFile;
@@ -370,7 +370,7 @@ void daObjKey_c::StateFlyToCenter()
                 break;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 break;
-            func_ov089_02131dcc((daPly_c &)*found);
+            CollectLastStar((daPly_c &)*found);
             return;
         }
     }
@@ -521,7 +521,7 @@ void daObjKey_c::StateStarJump()
                 return;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 return;
-            func_ov089_02131df4((daPly_c &)*found);
+            Collect((daPly_c &)*found);
             mStep++;
             return;
         }
@@ -612,7 +612,7 @@ void daObjKey_c::StateDrop()
                 return;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 return;
-            func_ov089_02131df4((daPly_c &)*found);
+            Collect((daPly_c &)*found);
             mStep++;
             return;
         }
@@ -620,13 +620,13 @@ void daObjKey_c::StateDrop()
 }
 
 /* Last-star path. Hands the collector to ov002 and removes the star. */
-void daObjKey_c::func_ov089_02131dcc(daPly_c &player) {
+void daObjKey_c::CollectLastStar(daPly_c &player) {
     (&player)->StartEndingFly();
     Event::SetBit(EVENT_KEY);
     MarkForDestruction();
 }
 
-void daObjKey_c::func_ov089_02131df4(daPly_c &p) {
+void daObjKey_c::Collect(daPly_c &p) {
     daPly_c *player = &p;
 
     /* Word 1, bit (2 << kind): already collected. 1 asks dScStage_c/dMeter/daPly_c
@@ -664,8 +664,8 @@ void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
     /* The flag keeps the ROM's moveq and movne pair. */
     unsigned isKey = (actorID == ACTOR_OBJ_KEY);
     if (isKey)
-        return func_ov089_02131df4(player);
-    return func_ov089_02131dcc(player);
+        return Collect(player);
+    return CollectLastStar(player);
 }
 
 s32 daObjKey_c::OnYoshiTryEat() {
@@ -689,14 +689,14 @@ void daObjKey_c::UpdateModelTransform()
     mShadowMatrix.t.y = mPos.y >> 3;
     mShadowMatrix.t.z = mPos.z >> 3;
     /* Shadow only while the idle anim (file 0x801b) is showing. */
-    if (mAnmModel.file == data_ov002_02110964.filePtr)
+    if (mAnmModel.file == gObjStarWaitAnimationFile.filePtr)
         DropShadowRadHeight(mShadowModel, mShadowMatrix, SHADOW_R, SHADOW_DEPTH, SHADOW_OPACITY);
 }
 
 int daObjKey_c::CleanupResources()
 {
     UnloadKeyModels(mState);
-    (&data_ov002_02110964)->Release();
+    (&gObjStarWaitAnimationFile)->Release();
     if (mState != KEY_KIND_STAR) {
         (&gKoopaKeyGetAnimationFile)->Release();
         (&gKoopaKeyGetDemoAnimationFile)->Release();
@@ -814,12 +814,12 @@ int daObjKey_c::InitResources()
     int kind = param1 & 7;
     mState = kind;
     LoadKeyModels(mState);
-    dExtFrameCtrl_c::LoadFile(*&data_ov002_02110964);
+    dExtFrameCtrl_c::LoadFile(*&gObjStarWaitAnimationFile);
 
     if (mState == KEY_KIND_STAR) {
         if (mAnmModel.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0)
             return 0;
-        mAnmModel.SetAnim((BCA_File *)data_ov002_02110964.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
+        mAnmModel.SetAnim((BCA_File *)gObjStarWaitAnimationFile.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
         mScale.x = SCALE_STAR;
         mScale.y = SCALE_STAR;
         mScale.z = SCALE_STAR;
@@ -845,7 +845,7 @@ int daObjKey_c::InitResources()
                     return 0;
             }
         }
-        mAnmModel.SetAnim((BCA_File *)data_ov002_02110964.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
+        mAnmModel.SetAnim((BCA_File *)gObjStarWaitAnimationFile.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
         mScale.x = SCALE_KEY;
         mScale.y = SCALE_KEY;
         mScale.z = SCALE_KEY;
@@ -911,7 +911,7 @@ ObjKeyStateTable data_ov089_02132cec;
 extern "C" ModelFile data_ov002_0210da40;
 extern "C" ModelFile data_ov002_0210d9a0;
 extern "C" ModelFile data_ov002_0210d9c0;
-extern "C" ModelFile data_ov085_021305d8;
+extern "C" ModelFile gMipKeyModelFile;
 extern AnimFile *const data_ov089_02132880[5] = {
     0,
     &gKoopaKeyGetAnimationFile,
@@ -920,8 +920,8 @@ extern AnimFile *const data_ov089_02132880[5] = {
     &gKoopaKeyWGetAnimationFile,
 };
 ModelFile *gKeyModelFiles[8] = {
-    &gKoopaKeyModelFile, &gKoopaKeyModelFile,  &gMarioKeyModelFile,  &gLuigiKeyModelFile,
-    &gWarioKeyModelFile, &data_ov085_021305d8, &data_ov085_021305d8, &gPowerStarModelFile,
+    &gKoopaKeyModelFile, &gKoopaKeyModelFile, &gMarioKeyModelFile, &gLuigiKeyModelFile,
+    &gWarioKeyModelFile, &gMipKeyModelFile,   &gMipKeyModelFile,   &gPowerStarModelFile,
 };
 extern ModelFile *const data_ov089_021328b4[8] = {
     0, 0, &data_ov002_0210da40, &data_ov002_0210d9a0, &data_ov002_0210d9c0, 0, 0, 0,

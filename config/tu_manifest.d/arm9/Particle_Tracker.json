@@ -33,10 +33,10 @@
       "ordinal": 1
     },
     {
-      "symbol": "func_0204dcc0",
+      "symbol": "DefaultTrackProjection",
       "address": "0x0204dcc0",
       "size": "0x3c",
-      "legacy_source": "src/unnamed/arm9/0204/func_0204dcc0.c",
+      "legacy_source": "src/unnamed/arm9/0204/DefaultTrackProjection.c",
       "ordinal": 2
     }
   ],

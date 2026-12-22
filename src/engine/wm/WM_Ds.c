@@ -49,7 +49,6 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
     u16 j;
     u16 mbit;
     u16 bits;
-    volatile unsigned zero;
 
     sys = WM_GetSystemWork();
     r = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
@@ -74,8 +73,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
         childMask = sys->status->mp_readyBitmap;
     }
 
-    zero = 0;
-    MI_CpuFillFast(dsInfo, zero, sizeof(WMDataSharingInfo));
+    MI_CpuClearFast(dsInfo, sizeof(WMDataSharingInfo));
 
     dsInfo->writeIndex = 0;
     dsInfo->sendIndex = 0;
@@ -388,7 +386,6 @@ void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, int aid, const void *da
     u16 mask = (u16)(1 << aid);
     u16 aidBitmap = dsInfo->aidBitmap;
     u16 idx;
-    volatile u16 zero;
     u16 *slot;
     OSIntrMode s;
 
@@ -408,8 +405,7 @@ void WmDataSharingReceiveData(WMDataSharingInfo *dsInfo, int aid, const void *da
     if (data != 0) {
         MI_CpuCopy16(data, slot, dsInfo->dataLength);
     } else {
-        zero = 0;
-        MI_CpuFill16(slot, zero, dsInfo->dataLength);
+        MI_CpuClear16(slot, dsInfo->dataLength);
     }
     s = OS_DisableInterrupts();
     dsInfo->ds[idx].aidHeader &= ~mask;
@@ -431,7 +427,6 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, int excludeParent) {
     u16 mask;
     u16 prevSlot;
     u16 newSlot;
-    volatile u16 zero;
     WMErrCode ret;
 
     ctx = WM_GetSystemWork();
@@ -445,8 +440,7 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, int excludeParent) {
         mask = ctx->status->mp_readyBitmap;
         newSlot = (dsInfo->doubleMode == 1) ? (u16)((next + 1) % WM_DS_DATASET_NUM) : next;
 
-        zero = 0;
-        MI_CpuFill16(&dsInfo->ds[newSlot], zero, sizeof(WMDataSet));
+        MI_CpuClear16(&dsInfo->ds[newSlot], sizeof(WMDataSet));
 
         dsInfo->ds[newSlot].aidHeader = (u16)(dsInfo->aidBitmap & (mask | 1));
         dsInfo->writeIndex = next;

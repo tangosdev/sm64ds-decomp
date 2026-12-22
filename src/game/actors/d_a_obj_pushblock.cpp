@@ -42,8 +42,8 @@ enum daObjPushblock_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-extern ModelFile data_ov002_0210df9c;
-extern ClsnFile data_ov002_0210df94;
+extern ModelFile gObjPushblockModelFile;
+extern ClsnFile gObjPushblockCollisionFile;
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
@@ -86,11 +86,11 @@ int daObjPushblock_c::InitResources() {
     BMD_File *bmd;
     KCL_File *kcl;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov002_0210df9c);
+    bmd = dExtSimpleModel_c::LoadFile(gObjPushblockModelFile);
     mModel.SetFile(bmd, 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    kcl = dBgW_Kc::LoadFile(data_ov002_0210df94);
+    kcl = dBgW_Kc::LoadFile(gObjPushblockCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov002_0210d7b4);
 
     mVertAccel = -0x2000;
@@ -214,8 +214,8 @@ int daObjPushblock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov002_0210df9c.Release();
-    data_ov002_0210df94.Release();
+    gObjPushblockModelFile.Release();
+    gObjPushblockCollisionFile.Release();
     return 1;
 }
 
@@ -296,5 +296,5 @@ void daObjPushblock_c::Kill() {
 
 /* Order is the retail initializer: model 0x486, mesh-collision 0x487. mwcc
  * emits __sinit_d_a_obj_pushblock.cpp from these two definitions. */
-ModelFile data_ov002_0210df9c(ASSET_OBJ_PUSHBLOCK_BMD);
-ClsnFile data_ov002_0210df94(ASSET_OBJ_PUSHBLOCK_KCL);
+ModelFile gObjPushblockModelFile(ASSET_OBJ_PUSHBLOCK_BMD);
+ClsnFile gObjPushblockCollisionFile(ASSET_OBJ_PUSHBLOCK_KCL);

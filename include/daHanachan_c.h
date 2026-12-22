@@ -87,7 +87,7 @@ struct daHanachan_c : dEnemyBase_c {
     int Render();
 
     /* The state machine. Each state is an Init and Main pair reached through the
-       table at data_ov034_02114538, whose entries also carry the ROM's state name
+       table at sHanachanStateTable, whose entries also carry the ROM's state name
        strings; the state ids are the table order. The method names are coined from
        those strings, and the four helpers below them are coined from their bodies. */
     void StateDamageStartMain();   /* 10 DAMAGE_START */

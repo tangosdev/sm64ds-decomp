@@ -9,7 +9,7 @@
   "boundary_evidence": [
     "contiguous linker run: 0x2135ff4..0x213682c, 16 function(s): the 11-member body run, then the rider-collision pair and the three classInit factories, ending exactly where daObjFlamethrower_c's TU begins. The per-class factories sit immediately after each class's methods across this overlay (seesaw callbacks+factories precede this run, flamethrower follows), which is the layout of one original file per actor, so the whole span is claimed as one TU.",
     "class label(s): daUdlift_c -- the cartridge's own RTTI spelling. Read out of extracted/overlays/overlay_0095.bin (ov095 loads at 0x02135700): _ZTS at 0x021375bc is the string \"10daUdlift_c\" plus its NUL; _ZTI at 0x021375b0 reads [__si_class_type_info+8 (0x0209a764), that string, _ZTI10dBgActor_c (ov002 0x021089ec)]; and the typeinfo word of the two-word header before the _ZTV address point 0x02137628 reads 0x021375b0. The class carried the coined name UpDownLiftBbh until the commit before this one.",
-    "MEASURED: the five State* members are this class's states. __sinit_ov095_0213722c copies five pointer-to-member constants into the state table data_ov095_02137910 (.bss) that Behavior indexes by mState, and ov095 relocs.txt resolves them as state 0 -> 0x02136368 (StateWait), 1 -> 0x02136298 (StateMoveUp), 2 -> 0x02136178 (StateMoveDown), 3 -> 0x02136090 (StateStop), 4 -> 0x02136104 (StateStopAtBottom). Written in state order in the source, they come out in exactly the reverse ROM order. The State* names are reconstructed; the relocations resolve by address, so renaming the rows changes no linked byte.",
+    "MEASURED: the five State* members are this class's states. __sinit_ov095_0213722c copies five pointer-to-member constants into the state table sUdliftStateTable (.bss) that Behavior indexes by mState, and ov095 relocs.txt resolves them as state 0 -> 0x02136368 (StateWait), 1 -> 0x02136298 (StateMoveUp), 2 -> 0x02136178 (StateMoveDown), 3 -> 0x02136090 (StateStop), 4 -> 0x02136104 (StateStopAtBottom). Written in state order in the source, they come out in exactly the reverse ROM order. The State* names are reconstructed; the relocations resolve by address, so renaming the rows changes no linked byte.",
     "MEASURED: the empty inline destructor in the class header emits D1 ahead of D0, the cartridge's order (0x02135ff4 then 0x02136038), and no D2. Same lever as the promoted neighbour config/tu_manifest.d/ov095/daObjFlamethrower_c.json (include/daObjFlamethrower_c.h) and the ov022 dBgActor_c leaves daObjFl_Ring_c and daObjFl_UkiKi_c.",
     "SCOPE (resolved 2026-10-05): func_ov095_02136764 and func_ov095_02136788 -- the rider-collision callback InitResources installs at dBgW+0x1c via func_020393c4 -- and the three factories daUdlift_c_classInit_RC_RIFT02 / _UDLIFT / _UDLIFT_TERESA sit immediately right of the member run and are now folded in. tu_map.py had ended this candidate at 0x02136764 only because the callback pair is not a _ZN member; the folded source keeps both names verbatim since the ROM records no better ones, and the veneer must stay a free function because its raw address is stored as the collider callback.",
     "module sinit corroboration: 2 sinit(s) / 2 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU)"
@@ -299,7 +299,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x6bf model handle"
     },
     {
-      "symbol": "data_ov095_02137910",
+      "symbol": "sUdliftStateTable",
       "address": "0x02137910",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -1167,7 +1167,7 @@
       "source": "0x0213739c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov095_02137910",
+      "symbol": "sUdliftStateTable",
       "addend": 0,
       "target_module": "ov095",
       "target_address": "0x02137910"

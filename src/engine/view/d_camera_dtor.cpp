@@ -3,7 +3,7 @@
  * arm9 .text 0x0200705c..0x020072c4.
  *
  *   ~dCamera_c     D1 then D0 (0x0200705c, 0x02007098)
- *   func_020070e8  orbit pos around the target player: ease the distance and
+ *   ApproachOrbitAroundPlayer  orbit pos around the target player: ease the distance and
  *                  the two angles from the player to pos, then rebuild pos
  *   StarDanceBoundYaw  set mOrbitTargetYaw to ang once the yaw from mTargetPos
  *                  to pos is more than threshold past it
@@ -45,8 +45,8 @@ extern void ApproachVec3fAsymptotic(Vector3 *self, const Vector3 *src, int sx, i
 
 dCamera_c::~dCamera_c() {}
 
-void func_020070e8(dCamera_c *cam, int distTarget, int distStep, short vertTarget, short vertDiv,
-                   short horzTarget, short horzDiv) {
+void ApproachOrbitAroundPlayer(dCamera_c *cam, int distTarget, int distStep, short vertTarget,
+                               short vertDiv, short horzTarget, short horzDiv) {
     int dist;
     short vertAng;
     short horzAng;

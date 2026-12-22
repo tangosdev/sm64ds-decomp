@@ -16,10 +16,10 @@ extern "C" int func_ov007_020aebac(void);
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern "C" void func_ov007_020b1fa4(int preset);
 extern "C" void func_ov007_020b0da0(Ov007Figure *figure);
-extern "C" void func_ov007_020c0638(void *layer, int x, int y, unsigned short tile);
+extern "C" void BgLayer_ScrollTo(void *layer, int x, int y, unsigned short tile);
 extern void MenuText_ClearMainPlane(void);
 extern "C" int func_ov007_020bdeb0(int idx);
-extern void func_ov007_020bde70(int idx, int arg);
+extern void MenuSound_Stop(int idx, int arg);
 extern "C" void func_ov007_020b131c(void);
 
 /* states[1]'s state 11 (func_ov007_020b0548), the figure's opening
@@ -49,8 +49,8 @@ extern "C" void func_ov007_020b0a20(void) {
         func_ov007_020b1fa4(4);
         gMenuWork->figure->update = func_ov007_020b0da0;
         gMenuWork->figure->func_ov007_020be980(1, 0);
-        gMenuWork->figure->func_ov007_020be964();
-        func_ov007_020c0638(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
+        gMenuWork->figure->HoldAnim();
+        BgLayer_ScrollTo(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
         MenuText_ClearMainPlane();
         model->scale.z = (func_ov007_020aebac() == 0) ? 0xDAC : 0x1770;
         model->scale.y = model->scale.z;
@@ -92,11 +92,11 @@ extern "C" void func_ov007_020b0a20(void) {
         done = 1;
         startFade = 1;
         if (noSaveFiles != 0) {
-            func_ov007_020bde70(0x32, 0x1E);
+            MenuSound_Stop(0x32, 0x1E);
         } else {
-            func_ov007_020bde70(0x33, 0x1E);
+            MenuSound_Stop(0x33, 0x1E);
         }
-        gMenuWork->figure->func_ov007_020be964();
+        gMenuWork->figure->HoldAnim();
         model->boneAnim->framePos = (model->boneAnim->frameCount - 1) << 12;
     }
     if (startFade != 0) {

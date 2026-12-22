@@ -51,7 +51,7 @@
   "bss": [],
   "rodata": [
     {
-      "symbol": "data_02075264",
+      "symbol": "gLevelPartTable",
       "address": "0x02075264",
       "size": "0x34",
       "binding": "STB_GLOBAL",

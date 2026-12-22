@@ -141,11 +141,7 @@ void CARDi_InitCommon(void) {
     p->lock_ref = 0;
     p->lock_target = CARD_TARGET_NONE;
     p->cmd = &cardi_arg;
-    {
-        /* MI_CpuFillFast's value: the ROM passes it through a stack slot. */
-        volatile u32 fill = 0;
-        MI_CpuFillFast(&cardi_arg, fill, sizeof(cardi_arg));
-    }
+    MI_CpuClearFast(&cardi_arg, sizeof(cardi_arg));
     DC_FlushRange(&cardi_arg, sizeof(cardi_arg));
     p->lock_queue = 0;
     p->busy_q = 0;

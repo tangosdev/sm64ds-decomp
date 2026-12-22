@@ -39,10 +39,10 @@ struct daC_Jugem_c : dEnemyBase_c {
     dExtAnmModel_c mAnmModel2;                          /* 0x174 */
     dExtAnmTexPat_c mTextureSequence;                   /* 0x1d8 */
     StateFn                     *mState;                /* 0x1ec */
-    dExtShadowModel_c            mShadowModel1;         /* 0x1f0 */
-    dExtShadowModel_c            mShadowModel2;         /* 0x218 */
-    Matrix4x3 mShadowMat1;                              /* 0x240 */
-    Matrix4x3 mShadowMat2;                              /* 0x270 */
+    dExtShadowModel_c mShadowModel;                     /* 0x1f0 */
+    dExtShadowModel_c mMirrorShadowModel;               /* 0x218 -- at the player's reflection */
+    Matrix4x3 mShadowMat;                               /* 0x240 */
+    Matrix4x3 mMirrorShadowMat;                         /* 0x270 */
     daPly_c *mTalkPlayer;                               /* 0x2a0 */
     Vector3 mTarget;                                    /* 0x2a4 */
     Vector3 mCamLook;                                   /* 0x2b0 */

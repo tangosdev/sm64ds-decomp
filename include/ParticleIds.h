@@ -64,8 +64,8 @@ enum ParticleId {
     kPtclBobOmbFuse = 0x019,            /* daBmb_c::UpdateAttachedPose */
     kPtclKingBobOmbDefeat = 0x01a,      /* daBombking_c::func_ov078_021238ac */
     kPtclBossLandingDust = 0x01b,       /* func_0200fa04 */
-    kPtclWaterBombBurstA = 0x01c,       /* daWbm_c::func_ov098_0213b6e0 */
-    kPtclWaterBombBurstB = 0x01d,       /* daWbm_c::func_ov098_0213b6e0 */
+    kPtclWaterBombBurstA = 0x01c,       /* daWbm_c::CheckContact */
+    kPtclWaterBombBurstB = 0x01d,       /* daWbm_c::CheckContact */
     kPtclChompGateBreak = 0x01e,        /* daObjWanwanShutter_c::Break */
     kPtclPyramidTopSunkA = 0x01f,       /* daObjDlPyramid_c::FinishDescent */
     kPtclPyramidTopSunkB = 0x020,       /* daObjDlPyramid_c::FinishDescent */
@@ -198,8 +198,8 @@ enum ParticleId {
     kPtclKeyTrailB = 0x0b5,             /* daObjKey_c::StateFlyToCenter */
     kPtclKeyTrailC = 0x0b6,             /* daObjKey_c::StateFlyToCenter */
     kPtclLavaBubbles = 0x0b7,           /* daObjLava_c::Behavior */
-    kPtclClimbTree = 0x0b9,             /* func_ov002_020cb474 */
-    kPtclClimbTreeSnow = 0x0ba,         /* func_ov002_020cb474 */
+    kPtclClimbTree = 0x0b9,             /* AddTreeLeafParticles */
+    kPtclClimbTreeSnow = 0x0ba,         /* AddTreeLeafParticles */
     kPtclUpdownLiftBreak = 0x0bb,       /* daObjRotateUpdownLift_c::Kill */
     kPtclUnderwaterAmbient = 0x0bc,     /* dCamera_c::Behavior */
     kPtclPlayerBurnA = 0x0bd,           /* daPly_c::St_BurnLava_Main */
@@ -227,7 +227,7 @@ enum ParticleId {
     kPtclDizzyStars = 0x0d6,            /* daPly_c::UpdateDizzyStars */
     kPtclRunningDust = 0x0da,           /* Particle::RunningSlidingDustAt */
     kPtclBigSplash = 0x0dd,             /* Particle::System::NewBigSplash */
-    kPtclShallowWaterLand = 0x0de,      /* func_ov002_020d1f78 */
+    kPtclShallowWaterLand = 0x0de,      /* AnimAndAudioForHoldWalk */
     kPtclSplash = 0x0df,                /* Particle::System::NewSplash */
     kPtclShellRideTrail = 0x0e0,        /* daShl_c::UpdateRideTrail */
     kPtclShellRideLava = 0x0e1,         /* daShl_c::UpdateRideTrail */
@@ -313,8 +313,8 @@ enum ParticleId {
     kPtclDeathB = 0x13b,                /* daEykn_c::CheckAttacks */
     kPtclYoshiFireA = 0x13c,            /* daPly_c::St_YoshiPower_Main */
     kPtclYoshiFireB = 0x13d,            /* daPly_c::St_YoshiPower_Main */
-    kPtclTongueHitA = 0x13e,            /* daPly_c::func_ov002_020d6998 */
-    kPtclTongueHitB = 0x13f             /* daPly_c::func_ov002_020d6998 */
+    kPtclTongueHitA = 0x13e,            /* daPly_c::UpdateTongue */
+    kPtclTongueHitB = 0x13f             /* daPly_c::UpdateTongue */
 };
 
 #endif

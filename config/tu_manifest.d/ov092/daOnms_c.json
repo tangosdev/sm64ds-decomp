@@ -144,7 +144,7 @@
       "ordinal": 6
     },
     {
-      "symbol": "_ZN8daOnms_c19func_ov092_02131578Ev",
+      "symbol": "_ZN8daOnms_c9StateWaitEv",
       "address": "0x02131578",
       "size": "0x00000034",
       "legacy_source": "src/func_ov092_02131578.c",
@@ -1264,7 +1264,7 @@
       "source": "0x02132280",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daOnms_c19func_ov092_02131578Ev",
+      "symbol": "_ZN8daOnms_c9StateWaitEv",
       "addend": 0,
       "target_module": "ov092",
       "target_address": "0x02131578"

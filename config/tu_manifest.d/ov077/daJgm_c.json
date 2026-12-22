@@ -376,49 +376,49 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov077_02127b20",
+      "symbol": "gJugemWaitTextureSequenceFile",
       "address": "0x02127b20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence file handle constructed with file ID 0x350; InitResources loads it with dExtAnmTexPat_c::LoadFile"
     },
     {
-      "symbol": "data_ov077_02127b28",
+      "symbol": "gJugemWaitAnimationFile",
       "address": "0x02127b28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x34f; the hover-state enter function sets it on the model animation"
     },
     {
-      "symbol": "data_ov077_02127b30",
+      "symbol": "gJugemThrowTextureSequenceFile",
       "address": "0x02127b30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence file handle constructed with file ID 0x34e; InitResources loads it with dExtAnmTexPat_c::LoadFile"
     },
     {
-      "symbol": "data_ov077_02127b38",
+      "symbol": "gTogezoModelFile",
       "address": "0x02127b38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x42a; InitResources loads it with dExtSimpleModel_c::LoadFile and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127b40",
+      "symbol": "gJugemThrowAnimationFile",
       "address": "0x02127b40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x34d; InitResources loads its BCA table"
     },
     {
-      "symbol": "data_ov077_02127b48",
+      "symbol": "gPaipoModelFile",
       "address": "0x02127b48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x429; InitResources loads it with dExtSimpleModel_c::LoadFile and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127b50",
+      "symbol": "gJugemModelFile",
       "address": "0x02127b50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -488,7 +488,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x34f animation handle"
     },
     {
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStateTable",
       "address": "0x02127bc4",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -773,7 +773,7 @@
       "source": "0x0212740c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b50",
+      "symbol": "gJugemModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b50"
@@ -803,7 +803,7 @@
       "source": "0x02127418",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b48",
+      "symbol": "gPaipoModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b48"
@@ -823,7 +823,7 @@
       "source": "0x02127424",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b38",
+      "symbol": "gTogezoModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b38"
@@ -843,7 +843,7 @@
       "source": "0x02127430",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b28",
+      "symbol": "gJugemWaitAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b28"
@@ -873,7 +873,7 @@
       "source": "0x02127440",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b40",
+      "symbol": "gJugemThrowAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b40"
@@ -893,7 +893,7 @@
       "source": "0x0212744c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b20",
+      "symbol": "gJugemWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b20"
@@ -923,7 +923,7 @@
       "source": "0x02127458",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b30",
+      "symbol": "gJugemThrowTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b30"
@@ -943,7 +943,7 @@
       "source": "0x02127464",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStateTable",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127bc4"
@@ -1093,7 +1093,7 @@
       "source": "0x02127230",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b20",
+      "symbol": "gJugemWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b20"
@@ -1103,7 +1103,7 @@
       "source": "0x02127234",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b30",
+      "symbol": "gJugemThrowTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b30"
@@ -1113,7 +1113,7 @@
       "source": "0x02127238",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b28",
+      "symbol": "gJugemWaitAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b28"
@@ -1123,7 +1123,7 @@
       "source": "0x0212723c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b40",
+      "symbol": "gJugemThrowAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b40"

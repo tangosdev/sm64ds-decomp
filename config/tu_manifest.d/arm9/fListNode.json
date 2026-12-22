@@ -7,9 +7,9 @@
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports the arm9 `main` module as under-segmented, so there is no tubuild create id here; every line below is hand-derived and checkable against config/arm9/symbols.txt, config/arm9/relocs.txt and the sources.",
-    "CONTIGUOUS RUN 0x020440e8..0x020443c8, 8 functions, tiling the span with no hole and no overlap (config/arm9/symbols.txt lines 1842-1849): _ZN11fLiNdBaPr_cD1Ev 0x1c, _ZN9fLiNdBa_cD1Ev 0x1c, func_02044120 0x9c, func_020441bc 0x10, func_020441cc 0x80, func_0204424c 0x38, func_02044284 0xb0, func_02044334 0x94.",
+    "CONTIGUOUS RUN 0x020440e8..0x020443c8, 8 functions, tiling the span with no hole and no overlap (config/arm9/symbols.txt lines 1842-1849): _ZN11fLiNdBaPr_cD1Ev 0x1c, _ZN9fLiNdBa_cD1Ev 0x1c, func_02044120 0x9c, func_020441bc 0x10, treeListProc 0x80, func_0204424c 0x38, func_02044284 0xb0, func_02044334 0x94.",
     "BOTTOM EDGE: config/tu_manifest.d/arm9/ActorBase.json (promoted, src/runtime/actor/ActorBase.cpp) claims 0x020433b8..0x020440e8 and names 0x020440e8 as its upper stop. TOP EDGE: 0x020443c8 is _ZN15ModelComponents6RenderEP9Matrix4x3PK7VecFx32, the first function of the promoted arm9/ModelComponents TU, whose own boundary_evidence names func_02044334 as the object below it that stays out.",
-    "SHARED GLOBALS TIE THE RUN TOGETHER. Both destructors clear data_020a4b68 when it is `this` (relocs from 0x02044100 and 0x0204411c). func_02044120 stores the phase numbers 4,2,3,5,1,0 to data_02099f24 (reloc from 0x020441a4) around five list walks, through func_02043fdc (four arm_call relocs) and func_020441cc (0x02044188). func_020441bc returns data_02082178[i] (reloc from 0x020441c8); its only caller is the crash screen (0x020142fc, src/ShowCrashScreen.c), which calls it with data_02099f24 when that phase number is 1..5. So func_020441bc is the lookup for the phase numbers func_02044120 writes.",
+    "SHARED GLOBALS TIE THE RUN TOGETHER. Both destructors clear data_020a4b68 when it is `this` (relocs from 0x02044100 and 0x0204411c). func_02044120 stores the phase numbers 4,2,3,5,1,0 to data_02099f24 (reloc from 0x020441a4) around five list walks, through lineListProc (four arm_call relocs) and treeListProc (0x02044188). func_020441bc returns data_02082178[i] (reloc from 0x020441c8); its only caller is the crash screen (0x020142fc, src/ShowCrashScreen.c), which calls it with data_02099f24 when that phase number is 1..5. So func_020441bc is the lookup for the phase numbers func_02044120 writes.",
     "THE TOP THREE ARE ONE OBJECT. func_0204424c, func_02044284 and func_02044334 all work on the same vtable-carrying record (state s16 at +4, index s16 at +6, entry table at +8, virtual slots 2 and 3). func_0204424c calls func_02044284 (reloc 0x02044264). fBase_c's BeforeCleanupResources (0x02043bc0) calls func_0204424c and AfterCleanupResources (0x02043b74) calls func_02044334 on fBase_c's +0x48 member. Nothing in the ROM separates them from the frame-loop functions below; the only stop in either direction is the ModelComponents run.",
     "MEDIUM, NOT HIGH: no RTTI, vtable or static initializer lands in this range. The cut against ActorBase rests on that TU's own recorded stop, not on a structural marker, and the run could in principle be two adjacent original files (list-node/frame-loop and the lifecycle-sequence trio). Nothing in the bytes distinguishes those cases, and the run compiles as one input byte for byte.",
     "static initializer: __sinit_02075154 (.init 0x02075154..0x02075230, .ctor word 0x02086bb8) is the last arm9 initializer. It fills only this TU's five process-list heads (data_020a4b6c, data_020a4b88, data_020a4b78, data_020a4b98, data_020a4ba8). func_02044120 walks exactly those heads, and no file after this one references them. The .bss span 0x020a4b6c..0x020a4bb8 ends at data_020a4bb8. The .ctor section ends at 0x02086bbc, so this word is the last ctor entry."
@@ -76,10 +76,10 @@
       "ordinal": 3
     },
     {
-      "symbol": "_ZN11ProcessTree5Thing13func_020441ccEv",
+      "symbol": "_ZN11ProcessTree5Thing12treeListProcEv",
       "address": "0x020441cc",
       "size": "0x00000080",
-      "legacy_source": "src/unnamed/arm9/0204/func_020441cc.cpp",
+      "legacy_source": "src/unnamed/arm9/0204/treeListProc.cpp",
       "ordinal": 4
     },
     {
@@ -140,7 +140,7 @@
       "address": "0x020a4b6c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "3-word process-tree sentinel (head, callback). Retail copies data_02099f60 into the callback and zeroes the head. func_02044120 passes it to func_020441cc; ActorBase.cpp links scene nodes through it."
+      "evidence": "3-word process-tree sentinel (head, callback). Retail copies data_02099f60 into the callback and zeroes the head. func_02044120 passes it to treeListProc; ActorBase.cpp links scene nodes through it."
     },
     {
       "symbol": "_ZN10fManager_c15m_executeManageE",
@@ -186,7 +186,7 @@
   "notes": [
     "Hand-assembled, not generated by `tubuild.py create`: tu_map cannot segment arm9/main, so there was no candidate id. Shape copied from arm9/ActorBase, arm9/Model4 and arm9/Message2.",
     "Supersedes the single-function entry arm9/_ZN11fLiNdBaPr_cD1Ev (0x020440e8..0x02044104), which claimed fLiNdBaPr_c::D1 was its own file. Its cited note (notes/mangled-fold-decisions.md) is not in the tree, and its argument -- the next function does the same thing to the same global -- is evidence for one file, not two. That entry is removed so the range has one owner.",
-    "pragma defer_codegen off for the whole file: definitions are written in ROM-ascending order. func_02044284 needs opt_common_subs off (as its legacy source did file-wide) while func_020441cc and func_02044334 need it on. Under default deferred codegen a push/pop around func_02044284 did not take effect (it differed) and a file-wide off broke the other two; with codegen not deferred, the push/pop scopes it to that one function and all 8 match.",
+    "pragma defer_codegen off for the whole file: definitions are written in ROM-ascending order. func_02044284 needs opt_common_subs off (as its legacy source did file-wide) while treeListProc and func_02044334 need it on. Under default deferred codegen a push/pop around func_02044284 did not take effect (it differed) and a file-wide off broke the other two; with codegen not deferred, the push/pop scopes it to that one function and all 8 match.",
     "data_020a4b68 is declared once as void *, the spelling ActorBase.cpp, ShowCrashScreen.c and the fLiNdBaPr_c shard used. The fLiNdBa_c shard's fLiNdBa_c * spelling is retired; the comparison against `this` converts implicitly and the bytes are unchanged.",
     "Static initializer folded: the five process-list heads are defined in this TU. data_020a4b6c is the 3-word process-tree sentinel (head, callback); data_020a4b88, data_020a4b78, data_020a4b98 and data_020a4ba8 are the 4-word list sentinels (head, tail, callback). Inline constructors copy the extern pointer-to-member constants data_02099f60, data_02099f70, data_02099f48, data_02099f68 and data_02099f50 and zero the links, so mwcc emits __sinit_fListNode.cpp. The handwritten src/unnamed/arm9/0207/__sinit_02075154.c is retired. The emitted .init, .ctor and .bss are byte- and relocation-identical to retail; nothing is registered because the sentinels have no destructor. The PMF constants stay extern: they are interleaved with the phase-name strings data_02082178 points at, and this TU does not emit them. ActorBase.cpp still declares the heads int []; that spelling is banked. decl_common.h still declares data_020a4b6c as int, which is the plurality.",
     "The three helpers func_0204424c, func_02044284 and func_02044334 now share one local layout, Obj (the two legacy files each had their own Obj with the same field offsets). func_0204424c keeps its char * parameter because ActorBase.cpp declares it that way.",

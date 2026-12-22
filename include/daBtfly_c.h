@@ -11,7 +11,7 @@
  * to the still model.
  *
  * mState IS A DISPATCH INDEX, NOT A MOOD. daBtfly_c::Behavior reads it, looks
- * data_ov100_02148628[mState] up as a pointer-to-member-function and calls
+ * sBtflyStateTable[mState] up as a pointer-to-member-function and calls
  * it, so State0 through State7 -- all of them inside this
  * class's own address range, between _ZN9daBtfly_cD0Ev and
  * _ZN9daBtfly_c16CleanupResourcesEv -- is one of its states. Those eight are
@@ -47,15 +47,15 @@ struct daBtfly_c : dActor_c {
        D1 and not D2, so it is this type and not an inlined base. The marker's pad stopped
        short of the object, so the member also takes over unk_154 (+0x1c = mat4x3), which
        the header declared separately inside it. */
-    dExtSimpleModel_c mModel; /* 0x138 */
+    dExtSimpleModel_c mIronBallModel; /* 0x138 -- iron_ball.bmd (ar1 0x9c00) */
     /* dExtShadowModel_c member, named by the class's own destructor calling
        dExtShadowModel_c's D1 at +0x188 -- a relocation the ROM build
        checks. Was a u8 marker. [_ZN9daBtfly_cD0Ev, now in src/game/actors/d_a_btfly.cpp] */
-    dExtShadowModel_c mShadowModel1;            /* 0x188 */
+    dExtShadowModel_c mShadowModel; /* 0x188 */
     /* dExtShadowModel_c member, named by the class's own destructor calling
        dExtShadowModel_c's D1 at +0x1b0 -- a relocation the ROM build
        checks. Was a u8 marker. [_ZN9daBtfly_cD0Ev, now in src/game/actors/d_a_btfly.cpp] */
-    dExtShadowModel_c mShadowModel2;            /* 0x1b0 */
+    dExtShadowModel_c mIronBallShadowModel; /* 0x1b0 */
     /* dBgCh_Actr member, named by the class's own destructor calling
        dBgCh_Actr's D1 at +0x1d8 -- a relocation the ROM build
        checks. Was a u8 marker. [_ZN9daBtfly_cD0Ev, now in src/game/actors/d_a_btfly.cpp] */
@@ -76,7 +76,7 @@ struct daBtfly_c : dActor_c {
                                  State7 adds a sine-table wobble
                                  driven by mFlutterPhase. */
     s32 mState;             /* 0x3e4 -- index into the pointer-to-member table
-                                 data_ov100_02148628 that Behavior dispatches
+                                 sBtflyStateTable that Behavior dispatches
                                  through; see the header comment. 4 is the
                                  inert state -- Behavior skips the matrix work
                                  and Render draws nothing. */
@@ -97,9 +97,10 @@ struct daBtfly_c : dActor_c {
                                  param1 bits 0xc0. Only kind 1 becomes actor
                                  0x114 in State6; Behavior skips
                                  all movement while this is 0. */
-    u8 mUseAnimModel;       /* 0x3f1 -- 1: draw mAnmModel with mShadowModel1
-                                 and advance the animation. 0: draw mModel with
-                                 mShadowModel2 and do not. Set by
+    u8 mUseAnimModel;       /* 0x3f1 -- 1: draw mAnmModel with mShadowModel
+                                 and advance the animation. 0: draw
+                                 mIronBallModel with mIronBallShadowModel
+                                 and do not. Set by
                                  InitResources, cleared by
                                  State6. */
 #ifdef __cplusplus

@@ -694,7 +694,7 @@
    "address": "0x0208e428",
    "size": "0x1",
    "binding": "STB_GLOBAL",
-   "evidence": "s8, initialized -1. Sound::LoadGroupAndSetBank stores its second argument here; Player_PlaySoundEffect passes it as func_02051e60's bank for a type-3 sequence. Those two are its only readers, so static in the source; no reader outside this TU in config/**/relocs.txt."
+   "evidence": "s8, initialized -1. Sound::LoadGroupAndSetBank stores its second argument here; Player_PlaySoundEffect passes it as NNS_SndArcPlayerStartSeqArcEx's bank for a type-3 sequence. Those two are its only readers, so static in the source; no reader outside this TU in config/**/relocs.txt."
   },
   {
    "symbol": "sMusicVolumeTarget",

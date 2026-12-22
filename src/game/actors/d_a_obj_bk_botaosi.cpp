@@ -25,7 +25,7 @@
  *   veneers are the pooled `ldr ip,[pc]; bx ip` absolute tail call (0xc
  *   each); a near `b` to HandleHit in this same TU is 4. The
  *   pragma is positional in 2004/b56.
- * - data_ov015_02114974 / data_ov015_0211497c are this class's
+ * - gBkBotaosiCollisionFile / gBkBotaosiModelFile are this class's
  *   KCL and BMD handles, defined at the file end so mwcc emits the .init.
  *   symbols.txt used to coin PoleBillboard_ClsnFile / PoleBillboard_ModelFile
  *   on the same two addresses -- a stale spelling of a discarded class name --
@@ -55,8 +55,8 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
-extern ClsnFile data_ov015_02114974;  /* collision KCL */
-extern ModelFile data_ov015_0211497c; /* plank BMD */
+extern ClsnFile gBkBotaosiCollisionFile; /* collision KCL */
+extern ModelFile gBkBotaosiModelFile;    /* plank BMD */
 extern struct CLPS_Block data_ov015_02113574;
 
 extern s8 gCurrentSublevel;
@@ -188,8 +188,8 @@ int daObjBk_Botaosi_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov015_0211497c.Release();
-    data_ov015_02114974.Release();
+    gBkBotaosiModelFile.Release();
+    gBkBotaosiCollisionFile.Release();
     return 1;
 }
 
@@ -278,11 +278,11 @@ int daObjBk_Botaosi_c::InitResources() {
     Vector3 a, b, c, d;
     int one;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov015_0211497c), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gBkBotaosiModelFile), 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov015_02114974), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkBotaosiCollisionFile), mClsnMat, 0x1000, mAngle.y,
                           data_ov015_02113574);
 
     mAngle.y += 0x8000;
@@ -344,5 +344,5 @@ daObjBk_Botaosi_c *daObjBk_Botaosi_c_classInit() {
 /* The ROM's initializer constructs the model handle with file ID 1417 and
  * the collision handle with file ID 1418, registering a destructor node for
  * each. mwcc emits __sinit_d_a_obj_bk_botaosi.cpp from these definitions. */
-ModelFile data_ov015_0211497c(ASSET_BK_BOTAOSI_BMD);
-ClsnFile data_ov015_02114974(ASSET_BK_BOTAOSI_KCL);
+ModelFile gBkBotaosiModelFile(ASSET_BK_BOTAOSI_BMD);
+ClsnFile gBkBotaosiCollisionFile(ASSET_BK_BOTAOSI_KCL);

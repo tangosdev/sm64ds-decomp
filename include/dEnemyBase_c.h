@@ -51,7 +51,7 @@ struct dEnemyBase_c : dActor_c {
        dormant, and GetCapState restores them when the cap is released. */
     u32 mDormantFlags; /* 0x0f4 */
     /* Particle-system uniqueIDs for the death state that falls until it lands
-       (dEnemyBase_c::func_ov002_020ae4cc): each frame the stored ID is passed
+       (dEnemyBase_c::UpdateFireDeath): each frame the stored ID is passed
        back into System::New (effect 0x13a) and System::NewCleanParticle
        (effect 0x13b) and the returned ID is stored again. daEykn_c and
        daPropeller_Heyho_c spawn the same 0x13a/0x13b pair when defeated. */
@@ -184,7 +184,7 @@ struct dEnemyBase_c : dActor_c {
            background-actor form of the same operation and ends in the same
            parameter. */
     void KillByInvincibleChar(const Vector3_16 &spin_, daPly_c &player_, fx32 unused_);
-    int func_ov002_020ad660(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags);
+    int UpdateKillByInvincibleChar(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags);
     /* Death. KillByAttack starts the death mDeathState selects, through
        the eight start handlers in sEnemyDeathStartFuncs; UpdateDeath runs one of
        the per-frame handlers in sEnemyDeathFuncs each frame. */
@@ -192,14 +192,14 @@ struct dEnemyBase_c : dActor_c {
     void StartStompDeath(dActor_c *, dBgCh_Actr *);
     void StartPunchDeath(dActor_c *, dBgCh_Actr *);
     void StartKickDeath(dActor_c *, dBgCh_Actr *);
-    void func_ov002_020ae87c(dActor_c *, dBgCh_Actr *);
+    void StartFireDeath(dActor_c *, dBgCh_Actr *);
     void StartDiveDeath(dActor_c *, dBgCh_Actr *);
     void StartExplosionDeath(dActor_c *, dBgCh_Actr *);
     void func_ov002_020ae73c(dActor_c *, dBgCh_Actr *);
     void func_ov002_020aea2c(dActor_c *, dBgCh_Actr *);
     int UpdateStompDeath(dBgCh_Actr &);
     int UpdateKnockbackDeath(dBgCh_Actr &);
-    int func_ov002_020ae4cc(dBgCh_Actr &);
+    int UpdateFireDeath(dBgCh_Actr &);
     int func_ov002_020ae454(dBgCh_Actr &);
     int func_ov002_020aea24(dBgCh_Actr &);
     /* Knock-back speeds from the attacker (a player's param1 indexes the

@@ -333,11 +333,7 @@ void MBi_CommParentCallback(u16 type, void *arg) {
     }
 
     if (type == MB_CALLBACK_END_COMPLETE) {
-        /* MI_CpuClearFast(pPwork, sizeof(MB_CommPWork)): the cartridge
-         * stores the fill value to the stack and reloads it, which only a
-         * volatile reproduces (no inline spelling of the SDK's does). */
-        volatile u32 fill = 0;
-        MI_CpuFillFast(pPwork, fill, sizeof(MB_CommPWork));
+        MI_CpuClearFast(pPwork, sizeof(MB_CommPWork));
         pPwork = NULL;
     }
 }
@@ -620,12 +616,7 @@ static int MBi_CommParentSendData(void) {
     u16 child;
     int errcode;
 
-    {
-        /* MI_CpuClear16(&bmp, sizeof(struct bitmap)), through a volatile
-         * fill value as in MBi_CommParentCallback. */
-        volatile u16 fill = 0;
-        MI_CpuFill16(&bmp, fill, sizeof(struct bitmap));
-    }
+    MI_CpuClear16(&bmp, sizeof(struct bitmap));
 
     for (child = 1; child <= WM_NUM_MAX_CHILD; child++) {
         switch (pPwork->p_comm_state[child - 1]) {

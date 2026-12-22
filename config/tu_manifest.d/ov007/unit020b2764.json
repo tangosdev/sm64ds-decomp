@@ -7,9 +7,9 @@
   "boundary_confidence": "medium",
   "boundary_evidence": [
     "contiguous run 0x020b2764..0x020b2cdc, 4 functions, all byte-matched from the one unit source. A sub-range of build/tu_map.json's unattributed ov007 unit 0x020ad660..0x020b6eb4, which the map cannot cut: no ROM RTTI, vtable or static initializer falls in it.",
-    ".rodata interleave: data_ov007_020ccc48 (func_ov007_020b283c, func_ov007_020b2bd4) lies before data_ov007_020ccc50 and data_ov007_020ccc5c (func_ov007_020b2764, nothing else), and those before data_ov007_020ccc68 and data_ov007_020ccc80 (func_ov007_020b283c, func_ov007_020b2bd4); one unit's .rodata is contiguous, so the three functions share a unit.",
-    "func_ov007_020b2998 references no ov007 data, but it is the one caller of func_ov007_020b2bd4, calls func_ov007_020b283c first and builds exactly what func_ov007_020b283c frees. func_ov007_020b2bd4 alone uses the bss words 0x02103348..0x02103360.",
-    "start edge (medium): func_ov007_020b2728 draws a quad (func_ov007_020c421c) and references no ov007 data, so nothing ties it to the run; it is left out. End edge: the next function, func_ov007_020b2cdc, starts unit020b2cdc (bss 0x02103360)."
+    ".rodata interleave: data_ov007_020ccc48 (FigureScene_Destroy, FigureScene_LoadModel) lies before data_ov007_020ccc50 and data_ov007_020ccc5c (func_ov007_020b2764, nothing else), and those before data_ov007_020ccc68 and data_ov007_020ccc80 (FigureScene_Destroy, FigureScene_LoadModel); one unit's .rodata is contiguous, so the three functions share a unit.",
+    "FigureScene_Create references no ov007 data, but it is the one caller of FigureScene_LoadModel, calls FigureScene_Destroy first and builds exactly what FigureScene_Destroy frees. FigureScene_LoadModel alone uses the bss words 0x02103348..0x02103360.",
+    "start edge (medium): FigureScene_DrawScreenSprites draws a quad (Sprite_Draw) and references no ov007 data, so nothing ties it to the run; it is left out. End edge: the next function, Cursor_GetState, starts unit020b2cdc (bss 0x02103360)."
   ],
   "sections": [
     {
@@ -69,6 +69,12 @@
       "input_section": ".data",
       "start": "0x20d7ee8",
       "end": "0x20d7f0c"
+    },
+    {
+      "name": ".data.gap0",
+      "input_section": ".data",
+      "start": "0x020d7e00",
+      "end": "0x020d7e28"
     },
     {
       "name": ".rodata.gap8",
@@ -175,21 +181,21 @@
       "ordinal": 0
     },
     {
-      "symbol": "func_ov007_020b283c",
+      "symbol": "FigureScene_Destroy",
       "address": "0x020b283c",
       "size": "0x0000015c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b283c.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_ov007_020b2998",
+      "symbol": "FigureScene_Create",
       "address": "0x020b2998",
       "size": "0x0000023c",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b2998.c",
       "ordinal": 2
     },
     {
-      "symbol": "_Z19func_ov007_020b2bd4ii",
+      "symbol": "_Z21FigureScene_LoadModelii",
       "address": "0x020b2bd4",
       "size": "0x00000108",
       "legacy_source": "src/unnamed/ov007/func_ov007_020b2bd4.c",
@@ -202,6 +208,41 @@
       "address": "0x20d7ee8",
       "size": "0x24",
       "binding": "STB_GLOBAL"
+    },
+    {
+      "symbol": "data_ov007_020d7e00",
+      "address": "0x020d7e00",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name nose."
+    },
+    {
+      "symbol": "data_ov007_020d7e08",
+      "address": "0x020d7e08",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name eye_L."
+    },
+    {
+      "symbol": "data_ov007_020d7e10",
+      "address": "0x020d7e10",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name eye_R."
+    },
+    {
+      "symbol": "data_ov007_020d7e18",
+      "address": "0x020d7e18",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name m_eye_l."
+    },
+    {
+      "symbol": "data_ov007_020d7e20",
+      "address": "0x020d7e20",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "Material name m_eye_r."
     }
   ],
   "rodata": [
@@ -462,11 +503,11 @@
       "disposition": "deadstrip-duplicate",
       "canonical_module": "arm9",
       "canonical_address": "0x020072c0",
-      "reason": "include/types.h gives Vector3 an empty inline destructor, so a TU that builds a Vector3 local re-emits it with vague linkage; func_ov007_020b2998 builds one (the zero position it hands func_ov007_020b7708). The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by the enrolled src/engine/view/d_camera_dtor.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
+      "reason": "include/types.h gives Vector3 an empty inline destructor, so a TU that builds a Vector3 local re-emits it with vague linkage; FigureScene_Create builds one (the zero position it hands func_ov007_020b7708). The cartridge keeps exactly one copy at arm9:0x020072c0, kind:function(arm,size=0x4), owned by the enrolled src/engine/view/d_camera_dtor.cpp. This object's copy is the identical 4-byte `bx lr` body with no relocations; rombuild compares the body against those cartridge bytes before discarding the duplicate."
     }
   ],
   "notes": [
-    "Text-only fold of four one-function shards; the callees' declarations keep their definitions' spellings, so typed values are cast where they are handed over. func_ov007_020b283c's set is a long long only for the register allocation (see its comment)."
+    "Text-only fold of four one-function shards; the callees' declarations keep their definitions' spellings, so typed values are cast where they are handed over. FigureScene_Destroy's set is a long long only for the register allocation (see its comment)."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -568,6 +609,13 @@
           "section": ".data.corner",
           "start": "0x020d7ee8",
           "end": "0x020d7f0c",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.gap0",
+          "start": "0x020d7e00",
+          "end": "0x020d7e28",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -685,7 +733,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 41
+          "LICENSED": 46
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -696,146 +744,163 @@
           {
             "section": ".rodata",
             "original": [
-              13,
-              17,
-              18,
-              44
+              15,
+              21,
+              22,
+              49
             ],
             "desired": [
-              13,
-              17,
-              18,
-              44
+              15,
+              21,
+              22,
+              49
             ]
           },
           {
             "section": ".rodata.data_ov007_020cd9b4",
             "original": [
-              30
+              35
             ],
             "desired": [
-              30
+              35
             ]
           },
           {
             "section": ".rodata.data_ov007_020cd9e4",
             "original": [
-              19
+              24
             ],
             "desired": [
-              19
+              24
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda14",
             "original": [
-              24
+              29
             ],
             "desired": [
-              24
+              29
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda2c",
             "original": [
-              26
+              31
             ],
             "desired": [
-              26
+              31
             ]
           },
           {
             "section": ".rodata.data_ov007_020cda5c",
             "original": [
-              28
+              33
             ],
             "desired": [
-              28
+              33
             ]
           },
           {
             "section": ".rodata.data_ov007_020cdabc",
             "original": [
-              22
+              27
             ],
             "desired": [
-              22
+              27
             ]
           },
           {
             "section": ".rodata.data_ov007_020cdb04",
             "original": [
-              32
+              37
             ],
             "desired": [
-              32
+              37
             ]
           },
           {
             "section": ".data.corner",
             "original": [
-              34
+              39
             ],
             "desired": [
-              34
+              39
+            ]
+          },
+          {
+            "section": ".data.gap0",
+            "original": [
+              13,
+              16,
+              17,
+              18,
+              19
+            ],
+            "desired": [
+              17,
+              18,
+              19,
+              16,
+              13
             ]
           },
           {
             "section": ".rodata.gap8",
             "original": [
+              6,
               7,
-              8,
-              12
+              10
             ],
             "desired": [
-              7,
-              8,
-              12
+              6,
+              10,
+              7
             ]
           },
           {
             "section": ".rodata.gap9",
             "original": [
-              6
+              5
             ],
             "desired": [
-              6
+              5
             ]
           },
           {
             "section": ".rodata.gap10",
             "original": [
-              10
+              11
             ],
             "desired": [
-              10
+              11
             ]
           },
           {
             "section": ".rodata.gap11",
             "original": [
-              11
+              9
             ],
             "desired": [
-              11
+              9
             ]
           },
           {
             "section": ".rodata.gap12",
             "original": [
-              5
+              12
             ],
             "desired": [
-              5
+              12
             ]
           },
           {
             "section": ".rodata.gap13",
             "original": [
-              9
+              8
             ],
             "desired": [
-              9
+              8
             ]
           },
           {
@@ -850,100 +915,164 @@
           {
             "section": ".rodata.gap20",
             "original": [
-              21
+              26
             ],
             "desired": [
-              21
+              26
             ]
           },
           {
             "section": ".rodata.gap21",
             "original": [
-              36
+              41
             ],
             "desired": [
-              36
+              41
             ]
           },
           {
             "section": ".rodata.gap22",
             "original": [
-              38
+              43
             ],
             "desired": [
-              38
+              43
             ]
           },
           {
             "section": ".rodata.gap23",
             "original": [
-              40
+              45
             ],
             "desired": [
-              40
+              45
             ]
           },
           {
             "section": ".rodata.gap24",
             "original": [
-              42
+              47
             ],
             "desired": [
-              42
+              47
             ]
           },
           {
             "section": ".rodata.gap0",
             "original": [
-              45,
-              47,
-              49
+              50,
+              52,
+              54
             ],
             "desired": [
-              45,
-              47,
-              49
+              50,
+              52,
+              54
             ]
           },
           {
             "section": ".rodata.gap25",
             "original": [
-              51
+              56
             ],
             "desired": [
-              51
+              56
             ]
           },
           {
             "section": ".rodata.menu",
             "original": [
-              52,
-              53,
-              54,
-              55,
-              56
+              57,
+              58,
+              59,
+              60,
+              61
             ],
             "desired": [
-              52,
-              53,
-              54,
-              55,
-              56
+              57,
+              58,
+              59,
+              60,
+              61
             ]
           },
           {
             "section": ".bss",
             "original": [
-              15,
-              16
+              20,
+              23
             ],
             "desired": [
-              15,
-              16
+              23,
+              20
             ]
           }
         ],
-        "objisolate": null,
+        "objisolate": {
+          "reordered": [
+            {
+              "section": ".data.gap0",
+              "original": [
+                13,
+                16,
+                17,
+                18,
+                19
+              ],
+              "desired": [
+                17,
+                18,
+                19,
+                16,
+                13
+              ],
+              "slots": [
+                13,
+                16,
+                17,
+                18,
+                19
+              ]
+            },
+            {
+              "section": ".rodata.gap8",
+              "original": [
+                6,
+                7,
+                10
+              ],
+              "desired": [
+                6,
+                10,
+                7
+              ],
+              "slots": [
+                6,
+                7,
+                10
+              ]
+            },
+            {
+              "section": ".bss",
+              "original": [
+                20,
+                23
+              ],
+              "desired": [
+                23,
+                20
+              ],
+              "slots": [
+                20,
+                23
+              ]
+            }
+          ],
+          "symbolIndices": 10,
+          "sectionLinks": 0,
+          "sectionInfos": 0,
+          "error": null
+        },
         "errors": null
       },
       "linkedStorageAliases": null,

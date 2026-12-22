@@ -21,9 +21,9 @@ typedef struct Ov007BinBlockHeader {
     unsigned int size; /* 0x04: header included; the next block starts here */
 } Ov007BinBlockHeader;
 
-/* The 0x84-byte block index func_ov007_020c9a2c fills on its caller's
- * stack. func_ov007_020c95fc, func_ov007_020c9688, func_ov007_020c9988 and
- * func_ov007_020c99d8 read blockData[0]; func_ov007_020c9688 also reads
+/* The 0x84-byte block index BinFile_Init fills on its caller's
+ * stack. BgLayer_CreateFromFile, SpriteBank_CreateFromFile, Palette_CreateFromFile and
+ * CharRecord_CreateFromFile read blockData[0]; SpriteBank_CreateFromFile also reads
  * [3]. */
 typedef struct Ov007BinFile {
     Ov007BinFileHeader *header;      /* 0x00 */
@@ -33,11 +33,11 @@ typedef struct Ov007BinFile {
 
 typedef char Ov007BinFile_size_must_be_0x84[sizeof(Ov007BinFile) == 0x84 ? 1 : -1];
 
-/* Indexes the blocks of the file at address `file`, passed as an int: either
- * an entry of one of ov007's int tables (func_ov007_020b6d40 reads
- * data_ov007_020d7e28 and its neighbours) or a cached file pointer cast to
- * int (func_ov007_020bcdb8, from func_ov007_020b3f20). */
-void func_ov007_020c9a2c(Ov007BinFile *f, int file);
+/* Indexes the blocks of the file image at `file`: either an entry of one of
+ * ov007's file tables (func_ov007_020b6d40 reads data_ov007_020d7e28 and its
+ * neighbours) or a cached file (Display_LoadObjSheet, from
+ * func_ov007_020b3f20). */
+void BinFile_Init(Ov007BinFile *f, void *file);
 
 #ifdef __cplusplus
 }

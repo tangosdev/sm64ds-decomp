@@ -193,9 +193,9 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@608",
+      "from": "@652",
       "to": "data_0209a080",
-      "evidence": "compiler string literal: mwcc numbers MB_ReadSegment's \"rom\" @608 (re-measured from MB_FileInfo.o, re-keyed by address, once nitro/mi/memory.h, nitro/mb/mb.h and nitro/fs/archive.h together replaced the file's local declarations; #5352 alone measured @590 and the mb.h change alone @610), and the literal keeps its configured address name"
+      "evidence": "compiler string literal: mwcc numbers MB_ReadSegment's \"rom\" @608 (re-measured from MB_FileInfo.o, re-keyed by address, once nitro/mi/memory.h, nitro/mb/mb.h and nitro/fs/archive.h together replaced the file's local declarations; #5352 alone measured @590 and the mb.h change alone @610), and the literal keeps its configured address name Re-keyed from @608 to @652 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
   "notes": [

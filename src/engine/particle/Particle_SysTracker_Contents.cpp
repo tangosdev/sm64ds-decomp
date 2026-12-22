@@ -30,8 +30,8 @@ bool dPa_c::level_c::emitter_c::entry(u32 id, u32 nameId, Vector3 &position,
         if (mEmitter->polygonIDs.min <= 5 && mEmitter->polygonIDs.max >= 5)
             mEmitter->polygonIDs.current = 5;
     }
-    mSavedCallbackValue = data.callbackValue;
-    data.callbackValue = 0;
+    mSavedEmitterLifeTime = data.emitterLifeTime;
+    data.emitterLifeTime = 0;
     if (direction != 0) {
         Particle::System *createdSystem = mEmitter;
         createdSystem->direction.x = direction->x;
@@ -52,7 +52,7 @@ bool dPa_c::level_c::emitter_c::entry(u32 id, u32 nameId, Vector3 &position,
 void dPa_c::level_c::emitter_c::cleanup() {
     Particle::SystemDefinition::Data &data =
         *gParticleControl->mManager->mDefinitions[mNameId].data;
-    data.callbackValue = mSavedCallbackValue;
+    data.emitterLifeTime = mSavedEmitterLifeTime;
     mEmitter->terminate = 1;
     mId = 0;
 }

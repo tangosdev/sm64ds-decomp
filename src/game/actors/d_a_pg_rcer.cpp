@@ -75,7 +75,7 @@ extern SharedFilePtr *const data_ov019_02112788[7] = {
 };
 
 /* The six states, {init, behavior}; SetState installs one. */
-daPgRcerState data_ov019_0211356c[6] = {
+daPgRcerState sPgRcerStateTable[6] = {
     {&daPgRcer_c::InitStateWaitForMario, &daPgRcer_c::StateWaitForMario},
     {&daPgRcer_c::InitStateShowInitText, &daPgRcer_c::StateShowInitText},
     {&daPgRcer_c::InitStatePrepareForRace, &daPgRcer_c::StatePrepareForRace},
@@ -176,7 +176,7 @@ int daPgRcer_c::CleanupResources()
 }
 
 void daPgRcer_c::SetState(int state) {
-    mStateDesc = &data_ov019_0211356c[state];
+    mStateDesc = &sPgRcerStateTable[state];
     CallStateInit();
 }
 
@@ -567,7 +567,7 @@ void daPgRcer_c::UpdateModelMatrix() {
 void daPgRcer_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    clsn->func_02038414();
+    clsn->UpdateDiscreteNoLava_2_Veneer();
     if (clsn->IsOnGround()) {
         clsn->GetFloorResult()->surface.CopyNormalTo(floorNormal);
         if (floorNormal.y != 0) {

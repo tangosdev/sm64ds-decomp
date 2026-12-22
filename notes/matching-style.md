@@ -384,7 +384,7 @@ Related, from the same batch: reading ONE well-chosen sibling beat a **10,000-it
 run** on `func_ov006_02107ea8` (the permuter floored at 10 words and never got below; the sibling
 idiom took it to 0 in one edit). Do the reading before you reach for search.
 
-`func_ov002_020d869c` is the same lesson from the other direction: it was matched by resurrecting a
+`CheckHitByPlayer` is the same lesson from the other direction: it was matched by resurrecting a
 banked 11-divergence near-miss whose central insight (the `~PVec(){}` trick below) had been right all
 along and was written off because of an unrelated callee-arity error. **Read `nearmiss/db.jsonl` for
 your target before starting.**
@@ -420,7 +420,7 @@ your target before starting.**
   struct PVec { s32 x, y, z; ~PVec() {} };
   ```
   Probed and rejected as the cause first: 4-byte structs, non-POD classes, `Vector3`-by-value,
-  varargs, 7-arg models. It is not a struct-ABI effect. (`func_ov002_020d869c` in `src/game/player/d_a_ply_methods.cpp`)
+  varargs, 7-arg models. It is not a struct-ABI effect. (`CheckHitByPlayer` in `src/game/player/d_a_ply_methods.cpp`)
 - Where the ROM keeps several apparently-dead stores to locals, wrap **all the locals in one
   enclosing struct whose address is taken**. That blocks SROA/register promotion for the whole
   aggregate so the dead stores survive, while store-to-load forwarding still supplies the registers.

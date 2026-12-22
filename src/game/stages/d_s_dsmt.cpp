@@ -83,8 +83,8 @@ FileSaveData *DSMT_GetFileBuffer(int slot);
 void DSMT_SetFileBuffers(FileSaveData *files);
 int DSMT_SetPendingMusic(int musicId, unsigned int delayFrames);
 void DSMT_UpdateBootArgs(u32 saveSlot);
-int func_ov007_020b7090(u16 a0, u16 a1, u16 a2, u16 a3, int arg4);
-int func_ov007_020b6eb4(void);
+int Menu_Update(u16 a0, u16 a1, u16 a2, u16 a3, int arg4);
+int Menu_UpdateDisplay(void);
 int IsStarCollected(int course, int star);
 void StartMinigameMenu(u8 returnToRecRoom);
 
@@ -236,7 +236,7 @@ s32 dScDSMT_c::InitResources() {
     GX::DisableAllBanks();
     data_ov007_02103260 = -1;
     data_ov007_02103290.func_ov007_020b7138(&data_0209b340);
-    func_ov007_020b7090(0, 0, 0, 0, 0);
+    Menu_Update(0, 0, 0, 0, 0);
     Sound::LoadInitialGroup(2);
     return 1;
 }
@@ -264,8 +264,8 @@ s32 dScDSMT_c::Behavior() {
 
     {
         TPData *tp = func_0203dabc(GetLocalPlayerId());
-        result = func_ov007_020b7090(tp->x, tp->y, tp->touch, tp->validity,
-                                     func_0203dae4(GetLocalPlayerId()));
+        result =
+            Menu_Update(tp->x, tp->y, tp->touch, tp->validity, func_0203dae4(GetLocalPlayerId()));
     }
 
     if ((unsigned int)(result - 3) <= 2) {
@@ -363,7 +363,7 @@ int dScDSMT_c::graphCallback_c::GraphCallback0() {
 
 /* graphCallback_c slot 2: hand the callback object to the ov007 routine. */
 int dScDSMT_c::graphCallback_c::GraphCallback2() {
-    func_ov007_020b6eb4();
+    Menu_UpdateDisplay();
     return 0;
 }
 
@@ -396,7 +396,7 @@ extern unsigned short data_ov007_02104c28;
 }
 
 /* Animation-index bytes, ROM order, one array from 0x020ccb54 up to
- * data_ov007_020ccb7c. func_ov007_020ade58 reaches a row only through that
+ * data_ov007_020ccb7c. ItemNode_Create reaches a row only through that
  * table's animIndices word. */
 extern "C" const u8 data_ov007_020ccb54[40] = {
     0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -413,8 +413,8 @@ extern "C" const Ov007NodeSprites data_ov007_020ccb7c[9] = {
     {0, 1, {0}, &data_ov007_020ccb54[12]},
 };
 
-/* The nine item placement rows func_ov007_020ade58 hands
- * func_ov007_020aea6c: kind, home position and slide distance. */
+/* The nine item placement rows ItemNode_Create hands
+ * Item_Create: kind, home position and slide distance. */
 extern "C" const Ov007ItemLayout data_ov007_020ccbc4[9] = {
     {1, 12, 176, 0, 64}, {1, 128, 164, 0, 64}, {1, 232, 11, 0, -32},
     {5, 33, 93, 0, 0},   {5, 162, 61, 0, 0},   {5, 230, 78, 0, 0},

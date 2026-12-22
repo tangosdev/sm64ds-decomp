@@ -80,7 +80,7 @@ _ZN7daWbm_cD0Ev kind:function(arm,size=0x5c) addr:0x0213b4c4
 _ZN7daWbm_c4LandEv kind:function(arm,size=0x64) addr:0x0213b520
 _ZN7daWbm_c20UpdateModelAndShadowEv kind:function(arm,size=0xb8) addr:0x0213b584
 _ZN7daWbm_c5BurstEv kind:function(arm,size=0xa4) addr:0x0213b63c
-_ZN7daWbm_c19func_ov098_0213b6e0Ev kind:function(arm,size=0x108) addr:0x0213b6e0
+_ZN7daWbm_c12CheckContactEv kind:function(arm,size=0x108) addr:0x0213b6e0
 _ZN7daWbm_c11StateBounceEv kind:function(arm,size=0x1f0) addr:0x0213b7e8
 _ZN7daWbm_c9StateDropEv kind:function(arm,size=0x144) addr:0x0213b9d8
 _ZN7daWbm_c9StateFallEv kind:function(arm,size=0x80) addr:0x0213bb1c
@@ -162,10 +162,10 @@ gBrokenBlockSCollisionFile kind:bss addr:0x0213c858
 @1560 kind:bss addr:0x0213c860
 @1561 kind:bss addr:0x0213c86c
 data_ov098_0213c878 kind:bss addr:0x0213c878
-data_ov098_0213c8e8 kind:bss addr:0x0213c8e8
+gHoudaiModelFile kind:bss addr:0x0213c8e8
 @445 kind:bss addr:0x0213c8f0
 data_ov098_0213c8fc kind:bss addr:0x0213c8fc
-data_ov098_0213c91c kind:bss addr:0x0213c91c
+gWaterBombModelFile kind:bss addr:0x0213c91c
 @513 kind:bss addr:0x0213c924
 data_ov098_0213c930 kind:bss addr:0x0213c930
 data_ov098_0213c948 kind:bss addr:0x0213c948

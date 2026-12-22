@@ -71,8 +71,8 @@ struct daObjKey_c : dEnemyBase_c {
     /* The address is the method name. The actor was the first parameter. */
     void AimArcTo(Vector3 *target, int height);            /* 0x02130fb4 */
     void func_ov089_0213115c(int anim);                    /* 0x0213115c */
-    void func_ov089_02131dcc(daPly_c &player);             /* 0x02131dcc */
-    void func_ov089_02131df4(daPly_c &player);             /* 0x02131df4 */
+    void CollectLastStar(daPly_c &player);                 /* 0x02131dcc */
+    void Collect(daPly_c &player);                         /* 0x02131df4 */
 };
 
 typedef char daObjKey_c_size_must_be_0x470[sizeof(daObjKey_c) == 0x470 ? 1 : -1];

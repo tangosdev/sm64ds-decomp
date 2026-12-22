@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports arm9 main as under-segmented, so this boundary is hand-derived.",
-    "Contiguous run 0x0200705c..0x020072c4, six functions, gapless in config/arm9/delinks.txt: _ZN9dCamera_cD1Ev, _ZN9dCamera_cD0Ev, func_020070e8, StarDanceBoundYaw, CutsceneGrandStarFlyAppCvars, _ZN7Vector3D1Ev. Neighbour below is main (src/main.c, 0x02007000..0x0200705c).",
+    "Contiguous run 0x0200705c..0x020072c4, six functions, gapless in config/arm9/delinks.txt: _ZN9dCamera_cD1Ev, _ZN9dCamera_cD0Ev, ApproachOrbitAroundPlayer, StarDanceBoundYaw, CutsceneGrandStarFlyAppCvars, _ZN7Vector3D1Ev. Neighbour below is main (src/main.c, 0x02007000..0x0200705c).",
     "TOP EDGE: _ZN7Vector3D1Ev at 0x020072c0 is the inline Vector3 destructor that CutsceneGrandStarFlyAppCvars's Vector3 locals make the compiler emit at the end of its object. An emitted inline body sits after the last function of the TU that emits it, so the object ends at 0x020072c4 and CutsceneGrandStarFlyMarioOffscreen starts the next one.",
     "The three helpers are dCamera_c code: each takes the camera and touches only dCamera_c fields (pos, lookAt, mTargetPos, savedLookAt, savedPos, mTargetPlayer, mScriptParam, mOrbitTargetYaw). The other camera states (CutsceneGrandStarFrontOfMario, CutsceneDanceCloseupFlyAbove, ...) call them.",
     "The run is not src/engine/view/d_camera.cpp. That TU is 0x0200bec4..0x0200e494, and the functions 0x020072c4..0x0200bec4 lie between. Mode8DirectionsCamera needs opt_common_subs off while dCamera_c::Behavior needs it on; under deferred codegen that pragma is TU-global.",
@@ -36,7 +36,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_Z13func_020070e8P9dCamera_ciissss",
+      "symbol": "_Z25ApproachOrbitAroundPlayerP9dCamera_ciissss",
       "address": "0x020070e8",
       "size": "0x000000c0",
       "legacy_source": "src/unnamed/arm9/0200/func_020070e8.c",
@@ -137,7 +137,7 @@
     }
   ],
   "notes": [
-    "Two destructor shards first, then (2026-10-28) the three camera helpers func_020070e8, StarDanceBoundYaw and CutsceneGrandStarFlyAppCvars and the Vector3 destructor CutsceneGrandStarFlyAppCvars emits. #pragma defer_codegen off puts the functions in source order: D1, D0, D2, then the helpers. D2 is deadstripped. RTTI stays on because the cartridge spells this class dCamera_c, so the emitted _ZTV/_ZTI/_ZTS records have retail homes and are deadstrip-data rather than homeless. The retail vtable at 0x02086f84 remains the linked copy.",
+    "Two destructor shards first, then (2026-10-28) the three camera helpers ApproachOrbitAroundPlayer, StarDanceBoundYaw and CutsceneGrandStarFlyAppCvars and the Vector3 destructor CutsceneGrandStarFlyAppCvars emits. #pragma defer_codegen off puts the functions in source order: D1, D0, D2, then the helpers. D2 is deadstripped. RTTI stays on because the cartridge spells this class dCamera_c, so the emitted _ZTV/_ZTI/_ZTS records have retail homes and are deadstrip-data rather than homeless. The retail vtable at 0x02086f84 remains the linked copy.",
     "The helpers keep their ROM names under C linkage because the other camera shards call them by those names. They read the real dCamera_c fields; mTargetPlayer is an s32 in the header and is cast to dActor_c * for the player's position and facing.",
     "AngleDiff is declared short locally: StarDanceBoundYaw compares its result without sign-extending it, and the definition returns int. Banked in config/decl-agreement-baseline.json.",
     "Not folded into d_camera.cpp: the runs are not adjacent. The opt_common_subs split that keeps 0x0200af0c..0x0200bec4 out of d_camera.cpp is unchanged."

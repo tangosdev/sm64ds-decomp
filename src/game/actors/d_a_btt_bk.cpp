@@ -11,7 +11,7 @@
  */
 // Notes:
 // - States: 0 fall (bounce on landing), 1 carried, 2 in Yoshi's mouth (mFlags
-//   0x20000 / 0x40000). Each row of data_ov080_0212847c is an Init/Main pair.
+//   0x20000 / 0x40000). Each row of sBttBkStateTable is an Init/Main pair.
 // - StateYoshiMouthMain clears mEatingPlayer once Yoshi lets go.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -34,7 +34,7 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 typedef daBttBk_c::StateRow daBttBk_StateRow;
 
 extern ModelFile gBattaBlockModelFile;
-extern daBttBk_StateRow data_ov080_0212847c[3];
+extern daBttBk_StateRow sBttBkStateTable[3];
 
 #pragma defer_codegen off
 
@@ -276,7 +276,7 @@ void daBttBk_c::EnterState() {
 
 /* Changes state: points mStateRow at row i of the state table, then enters it. */
 void daBttBk_c::SetState(int i) {
-    mStateRow = &data_ov080_0212847c[i];
+    mStateRow = &sBttBkStateTable[i];
     EnterState();
 }
 
@@ -362,7 +362,7 @@ daBttBk_c *daBttBk_c_classInit() {
 /* __sinit_d_a_btt_bk.cpp constructs the model handle, then copies the six
  * anonymous pointer-to-member descriptors into this table. */
 ModelFile gBattaBlockModelFile(ASSET_BATTA_BLOCK_BMD);
-daBttBk_StateRow data_ov080_0212847c[3] = {
+daBttBk_StateRow sBttBkStateTable[3] = {
     {&daBttBk_c::StateFallInit, &daBttBk_c::StateFallMain},
     {&daBttBk_c::StateCarriedInit, &daBttBk_c::StateCarriedMain},
     {&daBttBk_c::StateYoshiMouthInit, &daBttBk_c::StateYoshiMouthMain},

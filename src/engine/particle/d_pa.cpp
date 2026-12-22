@@ -46,7 +46,7 @@ void func_0204dab4(void *system, void *records, int count, u32 mask, void *callb
  * name is not. Keep that single unresolved ABI boundary explicit. */
 void func_0204dc84(char *record);
 }
-void func_02049d60(Particle::Manager *manager, Particle::System *system);
+extern "C" void SPLManager_Emit(Particle::Manager *manager, Particle::System *system);
 
 void dPa_c::level_c::callback_c::SpawnParticles(Particle::System&)
 {
@@ -69,14 +69,14 @@ void dPa_c::level_c::simpleCallback_c::SpawnParticles(
     Particle::System& system)
 {
     system.stopGenerate = 1;
-    system.callbackValue = value;
-    func_02049d60(gParticleControl->mManager, &system);
+    system.emissionCountFractional = value;
+    SPLManager_Emit(gParticleControl->mManager, &system);
 }
 
 int dPa_c::level_c::simpleCallback_c::OnUpdate(
     Particle::System& system, bool)
 {
-    value = system.callbackValue;
+    value = system.emissionCountFractional;
     return 1;
 }
 
@@ -205,12 +205,12 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
         ++record;
     } while (i < 64);
 
-    unk308 = 0x1000;
-    unk30c = 0x200;
+    emissionCount = 0x1000;
+    initVelPositionAmplifier = 0x200;
 }
 
 /* The projection func_0204dab4 runs for each tracked particle in place of
- * its default func_0204dcc0: the record's 2D point and its 20.12 scale. */
+ * its default DefaultTrackProjection: the record's 2D point and its 20.12 scale. */
 extern "C" void func_02022260(int *position, short *screenX, short *screenY, int *scale) {
     *screenX = position[0] >> 9;
     *screenY = position[1] >> 9;
@@ -220,8 +220,8 @@ extern "C" void func_02022260(int *position, short *screenX, short *screenY, int
 void dPa_c::level_c::edStarKiraCallback_c::SpawnParticles(
     Particle::System& system)
 {
-    system.mDefinition->data->callbackParam = unk308;
-    system.callbackParam = unk30c;
+    system.mDefinition->data->emissionCount = emissionCount;
+    system.callbackParam = initVelPositionAmplifier;
     simpleCallback_c::SpawnParticles(system);
 }
 

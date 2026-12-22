@@ -7,21 +7,21 @@
  * unit<addr> name.
  *
  * What the code does. The module owns one 0x30-byte record,
- * sMeshScene (Ov007MeshScene): a grid mesh (func_ov007_020cbbb0),
+ * sMeshScene (Ov007MeshScene): a grid mesh (Mesh_Create),
  * two materials it is drawn with, a wave that ripples it, and eight swings,
  * one per menu item, that tie item sprites to the mesh.
- * func_ov007_020bf428 builds it and func_ov007_020bf304 tears it down;
- * func_ov007_020beeb0 runs each frame: it pokes the mesh under the stylus
- * or the cursor's item (func_ov007_020bed60, through func_ov007_020bf630's
+ * MeshScene_Create builds it and MeshScene_Destroy tears it down;
+ * MeshScene_Update runs each frame: it pokes the mesh under the stylus
+ * or the cursor's item (MeshScene_Poke, through Ov007Mesh::PickPoint's
  * pick), ripples it, lets each item's swing move its sprite, and blends the
  * second material and the first light by the menu state.
- * func_ov007_020bf57c binds a swing to its item's sprite and
- * func_ov007_020bee14 draws the mesh with both materials.
+ * MeshScene_BindSwing binds a swing to its item's sprite and
+ * MeshScene_Draw draws the mesh with both materials.
  *
  * Edges: the bss word 0x02104bd4 is referenced by these functions and
- * nothing else in the overlay; func_ov007_020bf630 references no data and
- * is called only by func_ov007_020bed60. The previous function,
- * func_ov007_020beb80, references no ov007 data and is called only from
+ * nothing else in the overlay; Ov007Mesh::PickPoint references no data and
+ * is called only by MeshScene_Poke. The previous function,
+ * Ov007Figure::AimParticles, references no ov007 data and is called only from
  * func_ov007_020be9ac; the next one, func_ov007_020bf690, starts the
  * screen-fade module (unit020bf690, bss 0x02104bd8).
  *
@@ -45,59 +45,58 @@
 #include "math/ProgressRatio.h"
 #include "Ov007MenuMem.h"
 
-/* sMeshScene: the 0x30-byte record func_ov007_020bf428 allocates
+/* sMeshScene: the 0x30-byte record MeshScene_Create allocates
  * and fills; medium-confidence name. The slot names follow their builders. */
 typedef struct Ov007MeshScene {
-    Ov007Mesh *mesh;                 /* 0x00: func_ov007_020cbbb0 */
-    Ov007MeshMaterial *materials[2]; /* 0x04: func_ov007_020bee14 draws the mesh with each */
-    Ov007MeshWave *wave;             /* 0x0c: func_ov007_020ca2a8 */
-    Ov007Swing *swings[8];           /* 0x10: func_ov007_020ca010, one per item */
+    Ov007Mesh *mesh;                 /* 0x00: Mesh_Create */
+    Ov007MeshMaterial *materials[2]; /* 0x04: MeshScene_Draw draws the mesh with each */
+    Ov007MeshWave *wave;             /* 0x0c: MeshWave_Create */
+    Ov007Swing *swings[8];           /* 0x10: Ov007SwingParams::CreateSwing, one per item */
 } Ov007MeshScene;
 
 typedef char Ov007MeshScene_size_must_be_0x30[sizeof(Ov007MeshScene) == 0x30 ? 1 : -1];
 
 Ov007MeshScene *sMeshScene;
-extern VecFx32 data_ov007_020d7d60;
-extern Ov007MeshParams data_ov007_020d7cb0;
-extern u8 data_ov007_020d7c98[];
-extern Ov007MeshWaveParams data_ov007_020d7c9c;
-extern Ov007SwingParams data_ov007_020d7cc8;
-extern Ov007MeshMaterial data_ov007_020d7cf8[2];
+extern const VecFx32 data_ov007_020d7d60;
+extern const Ov007MeshParams data_ov007_020d7cb0;
+extern const u8 data_ov007_020d7c98[4];
+extern const Ov007MeshWaveParams data_ov007_020d7c9c;
+extern const Ov007SwingParams data_ov007_020d7cc8;
+extern const Ov007MeshMaterial data_ov007_020d7cf8[2];
 
-extern "C" Ov007MenuState *func_ov007_020b2cdc(void);
+extern "C" Ov007MenuState *Cursor_GetState(void);
 extern Ov007Sprite *NumberSprite_Create(int index);
-extern "C" void func_ov007_020bce70(short n, int frames);
-extern "C" void func_ov007_020bfe4c(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
-extern int func_ov007_020c1da0(int i);
-extern "C" int func_ov007_020c30ac(VecFx32 *arr, int count, VecFx32 *target, int maxDist, int *out);
-extern "C" unsigned short func_ov007_020c3be0(int t, int a, int b);
-extern void func_ov007_020ca1d4(Ov007MeshWave *wave, Ov007Mesh *mesh);
-extern void func_ov007_020ca26c(Ov007MeshWave *wave);
-extern Ov007MeshWave *func_ov007_020ca2a8(Ov007MeshWaveParams *params);
-extern "C" void func_ov007_020ca578(Ov007Mesh *mesh, int i, int j, int t);
-extern "C" void func_ov007_020ca5f0(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
-                                    int scaleZ, int smooth);
-extern "C" void func_ov007_020cb3dc(Ov007Mesh *mesh);
-extern "C" void func_ov007_020cba78(Ov007Mesh *mesh, int shift);
-extern void func_ov007_020cbb04(Ov007Mesh *mesh);
-extern "C" Ov007Mesh *func_ov007_020cbbb0(int columns, int rows, int width,
-                                          Ov007MeshParams *params);
-extern "C" Ov007MeshMaterial *func_ov007_020cbf8c(Ov007MeshMaterial *src);
+extern "C" void Work_FadePalette(short n, int frames);
+extern "C" void Camera_Unproject(Ov007Camera *camera, int x, int y, int z, VecFx32 *out);
+extern int InputLock_IsSet(int i);
+extern "C" int FindNearestVec(VecFx32 *arr, int count, VecFx32 *target, int maxDist, int *out);
+extern "C" unsigned short BlendColor(int t, int a, int b);
+extern void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh);
+extern void MeshWave_Destroy(Ov007MeshWave *wave);
+extern Ov007MeshWave *MeshWave_Create(const Ov007MeshWaveParams *params);
+extern "C" void Mesh_Push(Ov007Mesh *mesh, int i, int j, int t);
+extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos, int scaleZ,
+                          int smooth);
+extern "C" void Mesh_UpdateNormals(Ov007Mesh *mesh);
+extern "C" void Mesh_StepSprings(Ov007Mesh *mesh, int shift);
+extern void Mesh_Destroy(Ov007Mesh *mesh);
+extern "C" Ov007Mesh *Mesh_Create(int columns, int rows, int width, const Ov007MeshParams *params);
+extern "C" Ov007MeshMaterial *MeshMaterial_Create(const Ov007MeshMaterial *src);
 
 /* Defined below, after their callers (ROM order). */
-void func_ov007_020bed60(int x, int y, int strength);
-extern "C" void func_ov007_020beeb0(void);
+void MeshScene_Poke(int x, int y, int strength);
+extern "C" void MeshScene_Update(void);
 
 /* Picks the grid point of the mesh under screen point (x, y): the point is
  * unprojected through the camera at the camera's depth, then
- * func_ov007_020c30ac finds the mesh vertex nearest it. Returns its index,
+ * FindNearestVec finds the mesh vertex nearest it. Returns its index,
  * or -1. */
-int Ov007Mesh::func_ov007_020bf630(Ov007Camera *camera, int x, int y, int maxDist) {
+int Ov007Mesh::PickPoint(Ov007Camera *camera, int x, int y, int maxDist) {
     VecFx32 local;
-    func_ov007_020bfe4c(camera, x << 0xc, y << 0xc, -camera->distance, &local);
+    Camera_Unproject(camera, x << 0xc, y << 0xc, -camera->distance, &local);
     {
         Ov007Grid *grid = this->grid;
-        return func_ov007_020c30ac(this->verts, grid->columns * grid->rows, &local, maxDist, 0);
+        return FindNearestVec(this->verts, grid->columns * grid->rows, &local, maxDist, 0);
     }
 }
 
@@ -105,49 +104,49 @@ int Ov007Mesh::func_ov007_020bf630(Ov007Camera *camera, int x, int y, int maxDis
  * set the camera's distance in front of it (camera is cameras[0] for both
  * callers), is sized and moved into the world, and the swing takes its
  * position and world size and is bound to the mesh. */
-void func_ov007_020bf57c(Ov007Camera *camera, int idx) {
+void MeshScene_BindSwing(Ov007Camera *camera, int idx) {
     Ov007Sprite *e = gMenuWork->itemViews[idx + 0xe]->sprite;
     Ov007Swing *swing = sMeshScene->swings[idx];
 
     Ov007Sprite buf = *e;
     buf.depth = -camera->distance;
-    func_ov007_020c43bc(&buf, camera);
-    func_ov007_020c4388(&buf, camera);
-    swing->func_ov007_020c9f10(&buf.pos, buf.worldWidth, buf.worldHeight);
-    swing->func_ov007_020c9d90(sMeshScene->mesh);
+    Sprite_UpdateWorldSize(&buf, camera);
+    Sprite_UpdateWorldPos(&buf, camera);
+    swing->Place(&buf.pos, buf.worldWidth, buf.worldHeight);
+    swing->BindToMesh(sMeshScene->mesh);
 }
 
 /* Builds the mesh scene once: the 0xf x 0xe grid mesh, its two materials
  * (each given one of the menu's textures), the wave and the eight swings
  * (each bound to its item), then the manager's three number sprites, and
  * runs the frame 0x14 times to settle the mesh. */
-extern "C" void func_ov007_020bf428(void) {
+extern "C" void MeshScene_Create(void) {
     int i;
-    Ov007MeshMaterial *w;
-    u8 *bp;
+    const Ov007MeshMaterial *w;
+    const u8 *bp;
     Ov007MeshMaterial *ret;
 
     if (sMeshScene != 0)
         return;
 
     sMeshScene = (Ov007MeshScene *)func_ov007_020c3df4(0, sizeof(Ov007MeshScene));
-    sMeshScene->mesh = func_ov007_020cbbb0(15, 14, 0x6000, &data_ov007_020d7cb0);
+    sMeshScene->mesh = Mesh_Create(15, 14, 0x6000, &data_ov007_020d7cb0);
 
     w = data_ov007_020d7cf8;
     bp = data_ov007_020d7c98;
     for (i = 0; i < 2; i++) {
-        ret = func_ov007_020cbf8c(w);
+        ret = MeshMaterial_Create(w);
         w++;
         sMeshScene->materials[i] = ret;
         sMeshScene->materials[i]->texture = (struct Ov007Texture *)gMenuWork->textures[*bp];
         bp++;
     }
 
-    sMeshScene->wave = func_ov007_020ca2a8(&data_ov007_020d7c9c);
+    sMeshScene->wave = MeshWave_Create(&data_ov007_020d7c9c);
 
     for (i = 0; i < 8; i++) {
-        sMeshScene->swings[i] = data_ov007_020d7cc8.func_ov007_020ca010();
-        func_ov007_020bf57c(gMenuWork->cameras[0], i);
+        sMeshScene->swings[i] = data_ov007_020d7cc8.CreateSwing();
+        MeshScene_BindSwing(gMenuWork->cameras[0], i);
     }
 
     for (i = 0; i <= 2; i++) {
@@ -155,13 +154,13 @@ extern "C" void func_ov007_020bf428(void) {
     }
 
     for (i = 0; i < 20; i++) {
-        func_ov007_020beeb0();
+        MeshScene_Update();
     }
 }
 
 /* Tears down the mesh scene: frees the mesh, the wave, both materials and
  * the eight swings, then the manager's number sprites and the scene itself. */
-extern "C" void func_ov007_020bf304(void) {
+extern "C" void MeshScene_Destroy(void) {
     int i;
     Ov007MeshScene *g;
 
@@ -173,7 +172,7 @@ extern "C" void func_ov007_020bf304(void) {
     {
         Ov007Mesh *mesh = g->mesh;
         if (mesh != 0) {
-            func_ov007_020cbb04(mesh);
+            Mesh_Destroy(mesh);
             sMeshScene->mesh = 0;
         }
     }
@@ -181,7 +180,7 @@ extern "C" void func_ov007_020bf304(void) {
     {
         Ov007MeshWave *wave = sMeshScene->wave;
         if (wave != 0) {
-            func_ov007_020ca26c(wave);
+            MeshWave_Destroy(wave);
             sMeshScene->wave = 0;
         }
     }
@@ -194,12 +193,12 @@ extern "C" void func_ov007_020bf304(void) {
     }
 
     for (i = 0; i < 8; i++) {
-        sMeshScene->swings[i]->func_ov007_020c9fa0();
+        sMeshScene->swings[i]->Destroy();
     }
 
     for (i = 0; i <= 2; i++) {
         if (gMenuWork->numberSprites[i] != 0) {
-            func_ov007_020c44c4(gMenuWork->numberSprites[i]);
+            Sprite_Destroy(gMenuWork->numberSprites[i]);
             gMenuWork->numberSprites[i] = 0;
         }
     }
@@ -213,7 +212,7 @@ extern "C" void func_ov007_020bf304(void) {
  * and steps the mesh; lets each visible item's swing move its sprite; then
  * blends the second material towards the colours of the current main state
  * and the first light towards grey in the file-select states 0xa / 0xb. */
-void func_ov007_020beeb0(void) {
+void MeshScene_Update(void) {
     s16 palette;
     int diffuseTarget;
     int ambientTarget;
@@ -223,7 +222,7 @@ void func_ov007_020beeb0(void) {
 
     if (gMenuWork->touch->cur.touch != 0) {
         int strength;
-        if (func_ov007_020c1da0(0) == 0)
+        if (InputLock_IsSet(0) == 0)
             strength = 0x1000;
         else
             strength = 0xbb8;
@@ -236,11 +235,11 @@ void func_ov007_020beeb0(void) {
                 t = 0x1000;
             strength = (((s64)t * t) >> 12);
         }
-        func_ov007_020bed60(gMenuWork->touch->cur.x, gMenuWork->touch->cur.y, strength);
+        MeshScene_Poke(gMenuWork->touch->cur.x, gMenuWork->touch->cur.y, strength);
     } else {
-        /* the menu cursor's state (func_ov007_020b2cdc returns
+        /* the menu cursor's state (Cursor_GetState returns
          * Ov007Cursor::state) */
-        Ov007MenuState *cursor = func_ov007_020b2cdc();
+        Ov007MenuState *cursor = Cursor_GetState();
         int state;
         if (cursor->stateTicks == 0) {
             state = cursor->currentState;
@@ -249,24 +248,23 @@ void func_ov007_020beeb0(void) {
                 if (state >= 0 && state < 0x18) {
                     Ov007ItemView *view = gMenuWork->itemViews[state];
                     Ov007Item *item = view->item;
-                    func_ov007_020bed60(item->posX >> 0xc, item->posY >> 0xc, 0x7d0);
+                    MeshScene_Poke(item->posX >> 0xc, item->posY >> 0xc, 0x7d0);
                 }
             }
         }
     }
 
-    func_ov007_020ca1d4(sMeshScene->wave, mesh);
-    func_ov007_020cba78(mesh, 2);
+    MeshWave_Update(sMeshScene->wave, mesh);
+    Mesh_StepSprings(mesh, 2);
 
     for (int i = 0; i < 8; i++) {
         Ov007Swing *swing = sMeshScene->swings[i];
         Ov007ItemView *view = gMenuWork->itemViews[i + 0xe];
         if (view->item->state->stateWork == 2)
-            func_ov007_020bf57c(gMenuWork->cameras[0], i);
+            MeshScene_BindSwing(gMenuWork->cameras[0], i);
         if (view->item->visible != 0) {
-            swing->func_ov007_020c9c24(2);
-            swing->func_ov007_020c9a84(&view->sprite->posOffset, &view->sprite->rotX,
-                                       &view->sprite->rotY);
+            swing->Step(2);
+            swing->GetPose(&view->sprite->posOffset, &view->sprite->rotX, &view->sprite->rotY);
             view->sprite->posOffset.x = FX_MUL(view->sprite->posOffset.x, 100);
             view->sprite->posOffset.y = FX_MUL(view->sprite->posOffset.y, 100);
         }
@@ -311,7 +309,7 @@ void func_ov007_020beeb0(void) {
         break;
     }
 
-    func_ov007_020bce70(palette, fadeFrames);
+    Work_FadePalette(palette, fadeFrames);
 
     {
         Ov007MeshMaterial *mat = sMeshScene->materials[1];
@@ -319,8 +317,8 @@ void func_ov007_020beeb0(void) {
         u16 *diffuse = &mat->diffuse;
         u16 *ambient = &mat->ambient;
         int ratio = ProgressRatio(ticks, fadeFrames);
-        *diffuse = func_ov007_020c3be0(ratio, *diffuse, diffuseTarget);
-        *ambient = func_ov007_020c3be0(ratio, *ambient, ambientTarget);
+        *diffuse = BlendColor(ratio, *diffuse, diffuseTarget);
+        *ambient = BlendColor(ratio, *ambient, ambientTarget);
     }
 
     {
@@ -335,35 +333,57 @@ void func_ov007_020beeb0(void) {
         } else if (state == 0xa) {
             ratio = ProgressRatio(fileState->stateTicks, 30);
         }
-        gMenuWork->lights[0]->color =
-            func_ov007_020c3be0(ratio, gMenuWork->lights[0]->color, color);
+        gMenuWork->lights[0]->color = BlendColor(ratio, gMenuWork->lights[0]->color, color);
     }
 }
 
 /* Draws the mesh twice, once with each material, 0x200 and 0x400 in front
  * of the template point data_ov007_020d7d60. */
-void func_ov007_020bee14(void) {
+void MeshScene_Draw(void) {
     VecFx32 v = data_ov007_020d7d60;
     v.z += 0x200;
-    func_ov007_020ca5f0(sMeshScene->mesh, sMeshScene->materials[0], &v, 0x3e8, 1);
-    func_ov007_020cb3dc(sMeshScene->mesh);
+    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[0], &v, 0x3e8, 1);
+    Mesh_UpdateNormals(sMeshScene->mesh);
     v.z += 0x200;
-    func_ov007_020ca5f0(sMeshScene->mesh, sMeshScene->materials[1], &v, 0x3e8, 1);
+    Mesh_Draw(sMeshScene->mesh, sMeshScene->materials[1], &v, 0x3e8, 1);
 }
 
-/* Pokes the mesh at screen point (x, y): func_ov007_020bf630 picks the
- * grid point under it through the camera, func_ov007_020ca578 pushes that
+/* Pokes the mesh at screen point (x, y): Ov007Mesh::PickPoint picks the
+ * grid point under it through the camera, Mesh_Push pushes that
  * point with that strength, and the waves hold off for 0x78 ticks. */
-void func_ov007_020bed60(int x, int y, int strength) {
+void MeshScene_Poke(int x, int y, int strength) {
     Ov007Mesh *mesh = sMeshScene->mesh;
     Ov007Camera *camera = gMenuWork->cameras[0];
-    int res = mesh->func_ov007_020bf630(camera, x, y, -1);
+    int res = mesh->PickPoint(camera, x, y, -1);
     if (res == -1)
         return;
     {
         int m = FX_ModS32(res, mesh->grid->columns);
         int d = FX_DivS32(res, mesh->grid->columns);
-        func_ov007_020ca578(mesh, m, d, strength);
+        Mesh_Push(mesh, m, d, strength);
     }
     sMeshScene->wave->delay = 120;
 }
+
+/* Mesh templates, address order. */
+extern const u8 data_ov007_020d7c98[4] = {0, 0, 0, 0};
+
+extern const Ov007MeshWaveParams data_ov007_020d7c9c = {
+    0x1f4, 0x4fffb, -0xa8, 0x258, 0x320, 0x64,
+};
+
+extern const Ov007MeshParams data_ov007_020d7cb0 = {
+    0x1000, 0x9c4, 0x3c, 0, 0x14000, 0,
+};
+
+extern const Ov007SwingParams data_ov007_020d7cc8 = {
+    3,     0x1000, 0x7d0, 0x7d0, 0x50000, 0x1000, 0x3e8, 0x1f4, {1, 0, 0, 0, 1, 0, 0, 0},
+    0x888, 0xaaa,  0x100, 0x100,
+};
+
+extern const Ov007MeshMaterial data_ov007_020d7cf8[2] = {
+    {0, 0, 0, 0xa0000, 0xa0000, 0x1000, 0x1000, 0, 0, 0x1f, 0x7fff, 0, 2, 0x20},
+    {0, 0, 0, 0x12c000, 0x12c000, 0x1000, 0x1000, 0, 0, 0xf, 0x7fff, 0, 0, 0x1f},
+};
+
+extern const VecFx32 data_ov007_020d7d60 = {0, 0, -0x200};

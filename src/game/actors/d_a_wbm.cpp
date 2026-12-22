@@ -88,7 +88,7 @@ extern const u16 data_ov098_0213bf90[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc00
  * its destructor, then copies the pointers from .data. The cannon preloads
  * the same bomb model for the bombs it fires.
  * ------------------------------------------------------------------------ */
-ModelFile data_ov098_0213c91c(ASSET_WATER_BOMB_BMD);
+ModelFile gWaterBombModelFile(ASSET_WATER_BOMB_BMD);
 
 /* The member pointers the initializer copies into the table
    (0x0213c71c..0x0213c734 in .data, an unclaimed run). Each record is one
@@ -125,7 +125,7 @@ int daWbm_c::InitResources()
     else
     {
         dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
-        bmd = dExtSimpleModel_c::LoadFile(data_ov098_0213c91c);
+        bmd = dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
         if (mModel.SetFile(bmd, 1, 0x16) == 0)
             return 0;
     }
@@ -176,7 +176,7 @@ int daWbm_c::InitResources()
 
 int daWbm_c::Behavior()
 {
-    if (func_ov098_0213b6e0()) {
+    if (CheckContact()) {
         UpdateModelAndShadow();
         mdCcAc_c.Clear();
         return 1;
@@ -217,7 +217,7 @@ int daWbm_c::CleanupResources()
         data_ov002_0210da38.Release();
     } else {
         data_ov002_0210da38.Release();
-        data_ov098_0213c91c.Release();
+        gWaterBombModelFile.Release();
     }
     return 1;
 }
@@ -356,8 +356,7 @@ void daWbm_c::StateBounce()
 /* The hit check. Touching a player hurts them, and a bomb
  * bursts with a splash; touching a BOMBHEI (actor 206) bursts a bomb too. Returns 1
  * when the bomb burst. */
-int daWbm_c::func_ov098_0213b6e0()
-{
+int daWbm_c::CheckContact() {
     Vector3 pos;
     u32 otherID = mdCcAc_c.otherOwner;
     if (otherID != 0) {

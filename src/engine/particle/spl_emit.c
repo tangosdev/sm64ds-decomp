@@ -83,8 +83,8 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
 
     emitter = sys->mDefinition;
     def = emitter->data;
-    acc = def->rate + sys->callbackValue;
-    sys->callbackValue = acc & 0xfff;
+    acc = def->emissionCount + sys->emissionCountFractional;
+    sys->emissionCountFractional = acc & 0xfff;
     count = acc >> 12;
     {
         u32 t = def->emissionType;
@@ -147,11 +147,12 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag1 = (sys->callbackParam * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            mag1 =
+                (sys->initVelPositionAmplifier * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
             s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag2 = (sys->callbackVelocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            mag2 = (sys->initVelAxisAmplifier * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
         if (p->offset.x == 0 && p->offset.y == 0 && p->offset.z == 0)
             SPLRandom_VecFx32(&nrm);
@@ -167,7 +168,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             s = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
             gSPLRandomState = s;
             b = def->scaleRandom;
-            p->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            p->scale = (sys->baseScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
         p->animScale = 0x1000;
         if (def->hasColorAnim && emitter->colorAnim->flags.randomStartColor) {

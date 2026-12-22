@@ -9,7 +9,7 @@
  *
  *   * dExtAnmModel_c::SetAnim and dExtBlendAnmModel_c::SetAnim read numFrames
  *     at +0x02 and hand it to dExtFrameCtrl_c::SetAnimation.
- *   * func_ov007_020bc3dc reads the byte at +0x04 to pick the loop mode
+ *   * Model_StartBoneAnim reads the byte at +0x04 to pick the loop mode
  *     (zero plays once, nonzero wraps).
  *   * dExtFrameCtrl_c::UpdateFileOffsets rebases the words at +0x08, +0x0c,
  *     +0x10 and +0x14 by the file address, which is the evidence that all

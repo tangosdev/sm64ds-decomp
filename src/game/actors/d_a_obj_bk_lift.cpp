@@ -18,7 +18,7 @@
  * - OnStoodOn takes the rider it ignores: the veneer forwards two
  *   registers after dropping the collider, and a callee taking only
  *   `this` drops mov r1, r2.
- * - data_ov015_02114a5c / data_ov015_02114a64 are this class's KCL and
+ * - gBkLift01CollisionFile / gBkLift01ModelFile are this class's KCL and
  *   BMD handles, defined at the file end so mwcc emits the .init.
  *   symbols.txt used to coin MovingBarSmall_ClsnFile /
  *   MovingBarSmall_ModelFile on those addresses -- a stale spelling of
@@ -55,8 +55,8 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
-extern ClsnFile data_ov015_02114a5c;  /* collision KCL */
-extern ModelFile data_ov015_02114a64; /* step BMD */
+extern ClsnFile gBkLift01CollisionFile; /* collision KCL */
+extern ModelFile gBkLift01ModelFile;    /* step BMD */
 extern struct CLPS_Block data_ov015_02113594;
 
 extern s8 gCurrentSublevel;
@@ -93,12 +93,12 @@ void daObjBk_Lift_c::OnStoodOn(dActor_c *rider) {
 }
 
 int daObjBk_Lift_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov015_02114a64), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gBkLift01ModelFile), 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov015_02114a5c), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkLift01CollisionFile), mClsnMat, 0x199, mAngle.y,
                           data_ov015_02113594);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
@@ -209,8 +209,8 @@ int daObjBk_Lift_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov015_02114a64.Release();
-    data_ov015_02114a5c.Release();
+    gBkLift01ModelFile.Release();
+    gBkLift01CollisionFile.Release();
     return 1;
 }
 
@@ -254,5 +254,5 @@ void daObjBk_Lift_c::Kill() {
 /* The ROM's initializer constructs the model handle with file ID 1433 and
  * the collision handle with file ID 1434, registering a destructor node for
  * each. mwcc emits __sinit_d_a_obj_bk_lift.cpp from these definitions. */
-ModelFile data_ov015_02114a64(ASSET_BK_LIFT01_BMD);
-ClsnFile data_ov015_02114a5c(ASSET_BK_LIFT01_KCL);
+ModelFile gBkLift01ModelFile(ASSET_BK_LIFT01_BMD);
+ClsnFile gBkLift01CollisionFile(ASSET_BK_LIFT01_KCL);

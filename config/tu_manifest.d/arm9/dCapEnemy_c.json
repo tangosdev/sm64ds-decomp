@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "NOT FROM tu_map. tools/tu_map.py reports arm9 main as one unit, so this boundary is the address run in config/arm9/symbols.txt.",
     "Contiguous run 0x02005d94..0x02006588 for the class's arm9 methods. Fourteen tile this TU's licensed range: 0x94+0xb0+0x34+0x94+0xb4+0xa0+0xbc+0xd0+0x38+0xf8+0x130+0x3c+0x38+0x34 = 0x7f4. D1 (0x0200651c..0x02006554) and C2 (0x02006554..0x02006588) are the tail, the real destructor and constructor.",
-    "func_02005e28 and func_02005ed8 are dCapEnemy_c methods, not foreign classes. 0x02005e28 reads mCapId and the player table; 0x02005ed8 tests mCapIcon.mFlags bit 2 and calls dCapIcon_c::Unlink. dCapIcon_c::Unlink itself is ov001 0x020ab110.",
+    "IsCapCharacterInPlay and UnlinkCapIcon are dCapEnemy_c methods, not foreign classes. 0x02005e28 reads mCapId and the player table; 0x02005ed8 tests mCapIcon.mFlags bit 2 and calls dCapIcon_c::Unlink. dCapIcon_c::Unlink itself is ov001 0x020ab110.",
     "D1 and C2 are the real members. The destructor is inline, so D0 is vague linkage and D2 is not emitted. D0 duplicates ov002 0x020aedf4 and is deadstrip-duplicate; C1 has no home and is deadstripped. PinD1 places D1 before C2.",
     "Below: dScBoot_c::InitResources ends at 0x02005d94. Above: main starts at 0x02007000. Nothing of another class sits inside the run."
   ],
@@ -28,17 +28,17 @@
       "ordinal": 0
     },
     {
-      "symbol": "_ZN11dCapEnemy_c13func_02005e28Ev",
+      "symbol": "_ZN11dCapEnemy_c20IsCapCharacterInPlayEv",
       "address": "0x02005e28",
       "size": "0x000000b0",
-      "legacy_source": "src/func_02005e28.c",
+      "legacy_source": "src/IsCapCharacterInPlay.c",
       "ordinal": 1
     },
     {
-      "symbol": "_ZN11dCapEnemy_c13func_02005ed8Ev",
+      "symbol": "_ZN11dCapEnemy_c13UnlinkCapIconEv",
       "address": "0x02005ed8",
       "size": "0x00000034",
-      "legacy_source": "src/func_02005ed8.c",
+      "legacy_source": "src/UnlinkCapIcon.c",
       "ordinal": 2
     },
     {

@@ -184,7 +184,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211fc34Ev",
+      "symbol": "_ZN12daKuriKing_c18EnterMegaKnockbackEv",
       "address": "0x0211fc34",
       "size": "0x00000004",
       "legacy_source": "src/func_ov074_0211fc34.c",
@@ -219,7 +219,7 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211ffccEv",
+      "symbol": "_ZN12daKuriKing_c16UpdateSearchWaitEv",
       "address": "0x0211ffcc",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov074_0211ffcc.c",
@@ -324,7 +324,7 @@
       "ordinal": 31
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0212087cEi",
+      "symbol": "_ZN12daKuriKing_c16GetMinionSlotPosEi",
       "address": "0x0212087c",
       "size": "0x000002a8",
       "legacy_source": "src/func_ov074_0212087c.c",
@@ -359,7 +359,7 @@
       "ordinal": 36
     },
     {
-      "symbol": "_Z19func_ov074_02121270P7Vector3P12daKuriKing_ci",
+      "symbol": "_Z15GetBoneWorldPosP7Vector3P12daKuriKing_ci",
       "address": "0x02121270",
       "size": "0x00000090",
       "legacy_source": "src/func_ov074_02121270.c",
@@ -796,7 +796,7 @@
       "evidence": "animation file handle constructed with file ID 920 (0x398)"
     },
     {
-      "symbol": "data_ov074_02123030",
+      "symbol": "gKurikingWaitAnimationFile",
       "address": "0x02123030",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1760,7 +1760,7 @@
       "source": "0x02122cec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_02123030",
+      "symbol": "gKurikingWaitAnimationFile",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x02123030"
@@ -2100,7 +2100,7 @@
       "source": "0x02122da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211ffccEv",
+      "symbol": "_ZN12daKuriKing_c16UpdateSearchWaitEv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x0211ffcc"
@@ -2190,7 +2190,7 @@
       "source": "0x02122dec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211fc34Ev",
+      "symbol": "_ZN12daKuriKing_c18EnterMegaKnockbackEv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x0211fc34"
@@ -2240,7 +2240,7 @@
       "source": "0x0212292c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130ce8",
+      "symbol": "gKuriboWalkAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130ce8"
@@ -2250,7 +2250,7 @@
       "source": "0x02122930",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130ce0",
+      "symbol": "gKuriboRollingAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130ce0"
@@ -2260,7 +2260,7 @@
       "source": "0x02122934",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cd0",
+      "symbol": "gKuriboStretchAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cd0"
@@ -2300,7 +2300,7 @@
       "source": "0x02122944",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cf0",
+      "symbol": "gKuriboRunAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cf0"
@@ -2380,7 +2380,7 @@
       "source": "0x02122964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_02123030",
+      "symbol": "gKurikingWaitAnimationFile",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x02123030"
@@ -2880,7 +2880,7 @@
       "source": "0x02122fc4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_02123030",
+      "symbol": "gKurikingWaitAnimationFile",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x02123030"
@@ -2980,7 +2980,7 @@
       "source": "0x02122f88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov074_02123030",
+      "symbol": "gKurikingWaitAnimationFile",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x02123030"
@@ -3193,10 +3193,10 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov074_02121a4c and the one that held _ZN12daKuriKing_c13InitResourcesEv; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtAnmTexSRT_c7SetFileER8BTA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov074_02121a4c and the one that held _ZN12daKuriKing_c13InitResourcesEv; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210da30' differs between the legacy file that used to hold _ZN12daKuriKing_c16CleanupResourcesEv and the one that held _ZN12daKuriKing_c13InitResourcesEv; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_02130cf8' differs between the legacy file that used to hold _ZN12daKuriKing_c16CleanupResourcesEv and the one that held _ZN12daKuriKing_c13InitResourcesEv; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gKuriboModelModelFile' differs between the legacy file that used to hold _ZN12daKuriKing_c16CleanupResourcesEv and the one that held _ZN12daKuriKing_c13InitResourcesEv; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gKurikingAngerTextureSequenceFile' differs between the legacy file that used to hold _ZN12daKuriKing_c16CleanupResourcesEv and the one that held _ZN12daKuriKing_c13InitResourcesEv; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gKurikingModelModelFile' differs between the legacy file that used to hold _ZN12daKuriKing_c16CleanupResourcesEv and the one that held _ZN12daKuriKing_c13InitResourcesEv; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_02130cf8' differs between the legacy file that used to hold _ZN12daKuriKing_c16CleanupResourcesEv and the one that held func_ov074_0212229c; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gKuriboModelModelFile' differs between the legacy file that used to hold _ZN12daKuriKing_c16CleanupResourcesEv and the one that held func_ov074_0212229c; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN17dExtAnmMaterial_c6UpdateER15ModelComponents' differs between the legacy file that used to hold _ZN12daKuriKing_c6RenderEv and the one that held func_ov074_021222e0; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold func_ov074_02121270 and the one that held func_ov074_021222e0; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 's16') differs between the legacy file that used to hold func_ov074_0211f5b8 and the one that held func_ov074_021207b8; kept the first, the other is commented out for review The merged TU carries ONE declaration per symbol: every intra-TU member is declared once from its own definition in the forward-declaration block, and every external symbol keeps the spelling include/decl_common.h or the real header gives it, with a cast at the call site where a shard disagreed. Both alternates are gone from the source and the TU is 36/36 MATCH.",

@@ -90,16 +90,17 @@ Vector3 data_ov062_0211df10[2] = {
 /* State records: {enter, update}. Each record's pair is named for the state
    it runs; the records themselves keep their address names, because nothing
    in the ROM says what this file called them. */
-HolheiState data_ov062_0211ded0 = {&daHolhei_c::St_TurnHome_Init, &daHolhei_c::St_TurnHome_Main};
-HolheiState data_ov062_0211dee0 = {&daHolhei_c::St_Walk_Init, &daHolhei_c::St_Walk_Main};
-HolheiState data_ov062_0211df00 = {&daHolhei_c::St_WallTurn_Init, &daHolhei_c::St_WallTurn_Main};
-HolheiState data_ov062_0211de70 = {&daHolhei_c::St_SlopeTurn_Init, &daHolhei_c::St_SlopeTurn_Main};
-HolheiState data_ov062_0211de90 = {&daHolhei_c::St_Charge_Init, &daHolhei_c::St_Charge_Main};
-HolheiState data_ov062_0211dea0 = {&daHolhei_c::St_Grabbed_Init, &daHolhei_c::St_Grabbed_Main};
-HolheiState data_ov062_0211dec0 = {&daHolhei_c::St_Thrown_Init, &daHolhei_c::St_Thrown_Main};
-HolheiState data_ov062_0211def0 = {&daHolhei_c::St_Lift_Init, &daHolhei_c::St_Lift_Main};
-HolheiState data_ov062_0211de80 = {&daHolhei_c::St_LiftLoop_Init, &daHolhei_c::St_LiftLoop_Main};
-HolheiState data_ov062_0211deb0 = {&daHolhei_c::St_Throw_Init, &daHolhei_c::St_Throw_Main};
+HolheiState sHolheiTurnHomeState = {&daHolhei_c::St_TurnHome_Init, &daHolhei_c::St_TurnHome_Main};
+HolheiState sHolheiWalkState = {&daHolhei_c::St_Walk_Init, &daHolhei_c::St_Walk_Main};
+HolheiState sHolheiWallTurnState = {&daHolhei_c::St_WallTurn_Init, &daHolhei_c::St_WallTurn_Main};
+HolheiState sHolheiSlopeTurnState = {&daHolhei_c::St_SlopeTurn_Init,
+                                     &daHolhei_c::St_SlopeTurn_Main};
+HolheiState sHolheiChargeState = {&daHolhei_c::St_Charge_Init, &daHolhei_c::St_Charge_Main};
+HolheiState sHolheiGrabbedState = {&daHolhei_c::St_Grabbed_Init, &daHolhei_c::St_Grabbed_Main};
+HolheiState sHolheiThrownState = {&daHolhei_c::St_Thrown_Init, &daHolhei_c::St_Thrown_Main};
+HolheiState sHolheiLiftState = {&daHolhei_c::St_Lift_Init, &daHolhei_c::St_Lift_Main};
+HolheiState sHolheiLiftLoopState = {&daHolhei_c::St_LiftLoop_Init, &daHolhei_c::St_LiftLoop_Main};
+HolheiState sHolheiThrowState = {&daHolhei_c::St_Throw_Init, &daHolhei_c::St_Throw_Main};
 
 /* Actor ID 0xbf is PLAYER. The mFlags bits this file tests (0x100, 0x400,
    0x2000, 0x4000) are undocumented, so they go through IsFlagSet. Both are
@@ -155,7 +156,7 @@ int daHolhei_c::InitResources()
     mPrevPosX = mPos.x;
     mPrevPosY = mPos.y;
     mPrevPosZ = mPos.z;
-    ChangeState(&data_ov062_0211dee0);
+    ChangeState(&sHolheiWalkState);
     return 1;
 }
 
@@ -179,8 +180,8 @@ int daHolhei_c::Behavior()
     mAngle.z = mPrevAngle.z;
     UpdatePos(&mdCc_c);
 
-    if (mState != &data_ov062_0211dea0) {
-        if (mState != &data_ov062_0211dec0 && mState != &data_ov062_0211de70) {
+    if (mState != &sHolheiGrabbedState) {
+        if (mState != &sHolheiThrownState && mState != &sHolheiSlopeTurnState) {
             int atEdge = 0;
             signed char t = gCurrentSublevel;
             if (t == 0x16) {
@@ -208,8 +209,8 @@ int daHolhei_c::Behavior()
         UpdateWMClsn(mMeshClsn, 3);
     }
 
-    if (mState == &data_ov062_0211ded0 || mState == &data_ov062_0211dee0 ||
-        mState == &data_ov062_0211de90 || mState == &data_ov062_0211df00) {
+    if (mState == &sHolheiTurnHomeState || mState == &sHolheiWalkState ||
+        mState == &sHolheiChargeState || mState == &sHolheiWallTurnState) {
         HandleCylinderHit();
     }
 
@@ -327,7 +328,7 @@ int daHolhei_c::St_TurnHome_Main() {
     if (mTurnWait == 0) {
         ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
         if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)
-            ChangeState(&data_ov062_0211dee0);
+            ChangeState(&sHolheiWalkState);
     }
     return 1;
 }
@@ -357,9 +358,9 @@ int daHolhei_c::St_Walk_Main() {
     r = ClassifyObstruction();
     if (r != 0 || mEdgeStop == 1) {
         if (r != 2)
-            ChangeState(&data_ov062_0211df00);
+            ChangeState(&sHolheiWallTurnState);
         else
-            ChangeState(&data_ov062_0211de70);
+            ChangeState(&sHolheiSlopeTurnState);
         return 1;
     }
 
@@ -376,13 +377,13 @@ int daHolhei_c::St_Walk_Main() {
 
         if (Vec3_Dist(&mHomePos, &plPos) < 0x3e8000) {
             mHorzSpeed = 0;
-            ChangeState(&data_ov062_0211de90);
+            ChangeState(&sHolheiChargeState);
         }
         return 1;
     }
 
     if (mStateTimer == 0)
-        ChangeState(&data_ov062_0211dee0);
+        ChangeState(&sHolheiWalkState);
 
     return 1;
 }
@@ -410,7 +411,7 @@ int daHolhei_c::St_WallTurn_Main() {
             mTargetAngY = (s16)(mPrevAngle.y - 0x2000);
         } else {
             mPrevAngle.y = mTargetAngY;
-            ChangeState(&data_ov062_0211dee0);
+            ChangeState(&sHolheiWalkState);
             mChaseCooldown = 30;
             mTargetAngY = mPrevAngle.y;
             return 1;
@@ -441,7 +442,7 @@ int daHolhei_c::St_SlopeTurn_Main() {
         mStateTimer = 20;
     if (mStateTimer == 0) {
         mChaseCooldown = 30;
-        ChangeState(&data_ov062_0211dee0);
+        ChangeState(&sHolheiWalkState);
     }
     return 1;
 }
@@ -464,9 +465,9 @@ int daHolhei_c::St_Charge_Main() {
     r = ClassifyObstruction();
     if (r != 0 || mEdgeStop == 1) {
         if (r != 2)
-            ChangeState(&data_ov062_0211df00);
+            ChangeState(&sHolheiWallTurnState);
         else
-            ChangeState(&data_ov062_0211de70);
+            ChangeState(&sHolheiSlopeTurnState);
         return 1;
     }
 
@@ -500,7 +501,7 @@ int daHolhei_c::St_Charge_Main() {
                     mChargeStep = 2;
             } else {
                 if (Vec3_Dist(&mPos, &mChasePos) > 0xc8000)
-                    ChangeState(&data_ov062_0211ded0);
+                    ChangeState(&sHolheiTurnHomeState);
             }
         }
     }
@@ -523,7 +524,7 @@ int daHolhei_c::St_Grabbed_Main() {
         dActor_c *held = mHeld;
         mPrevAngle.y = held->mAngle.y;
         mdCc_c.flags |= 2;
-        ChangeState(&data_ov062_0211dec0);
+        ChangeState(&sHolheiThrownState);
         if (mHeld->param1 == 2) {
             mSpeed.y = 0x50000;
             mHorzSpeed = 0x14000;
@@ -579,7 +580,7 @@ int daHolhei_c::St_Lift_Init() {
 int daHolhei_c::St_Lift_Main() {
     if (mModel.Finished()) {
         mChargeStep = 0;
-        ChangeState(&data_ov062_0211de80);
+        ChangeState(&sHolheiLiftLoopState);
     }
     return 1;
 }
@@ -597,7 +598,7 @@ int daHolhei_c::St_LiftLoop_Init() {
 int daHolhei_c::St_LiftLoop_Main() {
     mPrevAngle.y += 0x500;
     if (mStateTimer == 0)
-        ChangeState(&data_ov062_0211deb0);
+        ChangeState(&sHolheiThrowState);
     return 1;
 }
 
@@ -617,7 +618,7 @@ int daHolhei_c::St_Throw_Main() {
     }
     if (mModel.Finished()) {
         mdCc_c.flags &= ~2;
-        ChangeState(&data_ov062_0211ded0);
+        ChangeState(&sHolheiTurnHomeState);
     }
     return 1;
 }
@@ -665,14 +666,14 @@ void daHolhei_c::HandleCylinderHit() {
         mHeld = player;
         mdCc_c.flags |= 2;
         mHorzSpeed = 0;
-        ChangeState(&data_ov062_0211dea0);
+        ChangeState(&sHolheiGrabbedState);
         return;
     }
     if ((player)->GrabbedBy(this) == 0)
         return;
     mHeld = player;
     mHorzSpeed = 0;
-    ChangeState(&data_ov062_0211def0);
+    ChangeState(&sHolheiLiftState);
 }
 
 /* 1 on a wall, 2 on a slope steeper than 0x1000, else 0. */

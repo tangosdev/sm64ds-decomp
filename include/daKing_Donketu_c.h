@@ -33,7 +33,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
     dExtBlendAnmModel_c mBlendAnmModel; /* 0x30c */
     /* One state is two member-function pointers: the enter member runs once
        when the state is installed, the update member every frame. The sixteen
-       records at data_ov073_02123320 .. data_ov073_02123410 are filled in by
+       records at sKingDonketuWaypointHopState .. sKingDonketuDefeatCutscene3State are filled in by
        __sinit_ov073_02122874. */
     struct State {
         int (daKing_Donketu_c::*enter)();
@@ -41,7 +41,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
     };
 
     /* The current state: the address of one of the sixteen state records
-       data_ov073_02123320 .. data_ov073_02123410, each a pair of
+       sKingDonketuWaypointHopState .. sKingDonketuDefeatCutscene3State, each a pair of
        pointers-to-member (enter, then update). ChiefChilly_ChangeState
        stores it and runs the enter member; Behavior runs the update member
        every frame and compares this against the records by ADDRESS to decide
@@ -71,21 +71,21 @@ struct daKing_Donketu_c : dEnemyBase_c {
     Vector3 mWaypointsA[8];                                /* 0x3e8 */
     Vector3 mWaypointsB[8];                                /* 0x448 */
     /* A copy of mGroundMissPos, taken by the enter handler of the state at
-       data_ov073_021233d0; that state's update handler walks the boss
+       sKingDonketuEdgeWobbleState; that state's update handler walks the boss
        horizontally toward a point 120.0 from it along mAngle.y + 0x8000.
        mGroundMissPos is where the forward ground ray found no floor, so
        this is the arena edge the boss teeters at in that state. */
     Vector3 mEdgePos; /* 0x4a8 */
     /* Scratch word the states use for themselves (most enter handlers that
        rely on it zero it; ..3360 zeroes it from its update instead): a 0/1 latch in several, a frame count that
-       runs up to 0x82 in the state at data_ov073_02123340, and in the state
-       at data_ov073_021233d0 a phase angle that advances 0x500 a frame and
+       runs up to 0x82 in the state at sKingDonketuLeapToSpawnState, and in the state
+       at sKingDonketuEdgeWobbleState a phase angle that advances 0x500 a frame and
        indexes the FX_SinCosTable_ sine table. */
     s32 mStateScratch;                                     /* 0x4b4 */
     /* Hops counted by the waypoint-hop states: the update handler of the
-       state at data_ov073_02123320 adds one per landing and switches to
-       data_ov073_02123340 once it passes 7; the update handler of the state
-       at data_ov073_02123400 sets it to 1 on its landing, and that state's
+       state at sKingDonketuWaypointHopState adds one per landing and switches to
+       sKingDonketuLeapToSpawnState once it passes 7; the update handler of the state
+       at sKingDonketuFirstWaypointHopState sets it to 1 on its landing, and that state's
        enter handler zeroes it. */
     s32 mJumpCount;                                        /* 0x4b8 */
     /* Index of the model bone SpawnLandingEffects combines with the model
@@ -113,7 +113,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
        return-to-arena states turn mPrevAngle.y toward: the angle to the
        player, or to mSpawnPos. */
     s16 mTargetAngle;                                      /* 0x4c6 */
-    /* Which leg of the state at data_ov073_02123360 (the chase state) is
+    /* Which leg of the state at sKingDonketuChaseState (the chase state) is
        running; see UpdateChase. Several enter handlers zero it. */
     u8  mPhase;                                            /* 0x4c8 */
     /* The forward ground ray found nothing while the boss was moving fast.
@@ -121,7 +121,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
        tests it for 1. */
     u8  mNoGroundAhead;                                    /* 0x4c9 */
     /* Set to 1 by UpdateEdgeWobble together with mHitsRemaining = 1 and
-       cleared by the enter handler of the state at data_ov073_02123380.
+       cleared by the enter handler of the state at sKingDonketuJumpEndState.
        UpdateLeapToSpawn reads it twice: it plays a sound on the hop's
        launch frame while it is set, and the 0x82-frame wait after the
        landing runs only while it is clear. UpdateEdgeWobble is the
@@ -130,7 +130,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
     u8 mEdgeRecovered; /* 0x4ca */
     /* A counter that starts at 3 (InitResources). UpdateHitReaction, the
        hit-reaction state, decrements it when mNoGroundAhead is 1 and takes the
-       state at data_ov073_021233d0 when it reaches 0; UpdateEdgeWobble
+       state at sKingDonketuEdgeWobbleState when it reaches 0; UpdateEdgeWobble
        forces it to 1. A value of 2 selects waypoint set B and a larger
        horizontal speed, and Behavior's ground ray reaches twice as far while it
        is above 1. "Hits left" is the reading, not something the code states:
@@ -144,7 +144,7 @@ struct daKing_Donketu_c : dEnemyBase_c {
     u8  pad_4ce[0x2];
     /* Two jobs: the step the chase state's braking legs hand ApproachLinear
        to slow mHorzSpeed to zero (0x1000 or 0x2000), and the amplitude the
-       state at data_ov073_021233d0 multiplies its sine by to rock
+       state at sKingDonketuEdgeWobbleState multiplies its sine by to rock
        mAngle.x (its enter handler stores -0x1000). Named for the state that
        sets it, like mStateScratch, since the two jobs share no one role. */
     s32 mStateParam; /* 0x4d0 */
@@ -156,9 +156,9 @@ struct daKing_Donketu_c : dEnemyBase_c {
        particles, which places them at the feet. */
     Vector3 mFootPos[2]; /* 0x4d4 */
     /* Where the boss WAS when the ground ray missed: Behavior stores the live
-       position here and then, except in the state at data_ov073_021233a0,
+       position here and then, except in the state at sKingDonketuHitReactionState,
        rewinds mPos to mPrevPos. The enter handler of the
-       state at data_ov073_021233d0 copies it into mEdgePos. */
+       state at sKingDonketuEdgeWobbleState copies it into mEdgePos. */
     Vector3 mGroundMissPos; /* 0x4ec */
     /* Particle unique ids: RenewLoopedParticles renews both every call (they
        come back through Particle::System::New) with effects 0x77 and 0x78. */

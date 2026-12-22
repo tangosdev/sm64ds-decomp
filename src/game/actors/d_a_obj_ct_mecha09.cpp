@@ -38,8 +38,8 @@ enum daObjCtMecha09_c_AssetId {
 #include "math/CalcLib.h"
 
 /* Resource handles constructed by this TU's static initializer. */
-extern ClsnFile data_ov065_0211d9cc;
-extern ModelFile data_ov065_0211d9d4;
+extern ClsnFile gCtMechaObj09CollisionFile;
+extern ModelFile gCtMechaObj09ModelFile;
 extern u8 data_0209f2c0;
 s32 sTTCElevatorSpeeds[4] = {
     0x6000,
@@ -71,8 +71,8 @@ void daObjCtMecha09_c::UpdateShadow() {
 int daObjCtMecha09_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov065_0211d9d4.Release();
-    data_ov065_0211d9cc.Release();
+    gCtMechaObj09ModelFile.Release();
+    gCtMechaObj09CollisionFile.Release();
     return 1;
 }
 
@@ -133,12 +133,12 @@ int daObjCtMecha09_c::InitResources() {
     KCL_File *kcl;
     Vector3 pos;
 
-    bmd = dExtSimpleModel_c::LoadFile(data_ov065_0211d9d4);
+    bmd = dExtSimpleModel_c::LoadFile(gCtMechaObj09ModelFile);
     mModel.SetFile(bmd, 1, -1);
     mShadowModel.InitCuboid();
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    kcl = dBgW_Kc::LoadFile(data_ov065_0211d9cc);
+    kcl = dBgW_Kc::LoadFile(gCtMechaObj09CollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov035_02112118);
 
     mStartPosY = mPos.y;
@@ -173,8 +173,8 @@ daObjCtMecha09_c *daObjCtMecha09_c_classInit() {
     return new daObjCtMecha09_c();
 }
 
-ModelFile data_ov065_0211d9d4(ASSET_CT_MECHA_OBJ09_BMD);
-ClsnFile data_ov065_0211d9cc(ASSET_CT_MECHA_OBJ09_KCL);
+ModelFile gCtMechaObj09ModelFile(ASSET_CT_MECHA_OBJ09_BMD);
+ClsnFile gCtMechaObj09CollisionFile(ASSET_CT_MECHA_OBJ09_KCL);
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
 u8 data_ov065_0211d9f4[0xc];

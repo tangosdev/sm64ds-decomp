@@ -18,7 +18,7 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
  * first and emits no D2 body.
  *
  * What stays:
- * - data_ov017_02111c80 / 02111c88 KCL / BMD handles; this TU constructs them,
+ * - gKsMizuCollisionFile / 02111c88 KCL / BMD handles; this TU constructs them,
  *   overlay .bss owns them. The BTA file and CLPS block it consumes live in
  *   the stage-map TU d_s_map_ov017.c.
  * - no daPly_c.h.
@@ -33,8 +33,8 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
 struct BMD_File;
 struct KCL_File;
 
-extern ClsnFile data_ov017_02111c80;
-extern ModelFile data_ov017_02111c88;
+extern ClsnFile gKsMizuCollisionFile;
+extern ModelFile gKsMizuModelFile;
 
 /* The stage-map TU owns the water's texture animation and collision-property
  * block; this TU consumes them. */
@@ -60,12 +60,12 @@ daObjKsWater_c *daObjKsWater_c_classInit() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 int daObjKsWater_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov017_02111c88), 1, -1);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov017_02111c88.filePtr, data_ov017_02111a60);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKsMizuModelFile), 1, -1);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKsMizuModelFile.filePtr, data_ov017_02111a60);
     mTextureTransformer.SetFile(data_ov017_02111a60, 0, 0x1000, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov017_02111c80), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gKsMizuCollisionFile), mClsnMat, 0x1000, mAngle.y,
                           data_ov017_02111a94);
     mMeshCollider.Enable(this);
     mOriginalPosY = mPos.y;
@@ -121,8 +121,8 @@ int daObjKsWater_c::CleanupResources() {
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
-    data_ov017_02111c88.Release();
-    data_ov017_02111c80.Release();
+    gKsMizuModelFile.Release();
+    gKsMizuCollisionFile.Release();
     return 1;
 }
 
@@ -137,5 +137,5 @@ int daObjKsWater_c::CleanupResources() {
 
 /* File-scope objects, in __sinit_d_a_obj_ks_water.cpp construction order:
  * the ModelFile, then the ClsnFile. */
-ModelFile data_ov017_02111c88(ASSET_KS_MIZU_BMD);
-ClsnFile data_ov017_02111c80(ASSET_KS_MIZU_KCL);
+ModelFile gKsMizuModelFile(ASSET_KS_MIZU_BMD);
+ClsnFile gKsMizuCollisionFile(ASSET_KS_MIZU_KCL);

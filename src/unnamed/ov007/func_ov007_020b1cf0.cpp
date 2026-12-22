@@ -8,9 +8,9 @@
 #include "Ov007Pad.h"
 #include "nitro/fx/fx_cp.h"
 
-extern "C" void func_ov007_020b2614(int a, int b, int c);
-extern int func_ov007_020c1da0(int i);
-extern "C" void func_ov007_020aec94(int r4);
+extern "C" void FigureScene_StartAnim(int a, int b, int c);
+extern int InputLock_IsSet(int i);
+extern "C" void Work_MakeChoice(int r4);
 
 extern "C" void func_ov007_020b1cf0(void) {
     Ov007Model *model = gMenuWork->model;
@@ -23,7 +23,7 @@ extern "C" void func_ov007_020b1cf0(void) {
         int anim;
         gMenuWork->states[2]->requestedState = 3;
         anim = (gMenuWork->figureIndex == 1) ? 0x3d : 0x14;
-        func_ov007_020b2614(0, anim, 8);
+        FigureScene_StartAnim(0, anim, 8);
     }
 
     if (r5 >= 40) {
@@ -53,12 +53,12 @@ extern "C" void func_ov007_020b1cf0(void) {
         }
     }
 
-    if (gMenuWork->itemViews[7]->item->fade == 0x1000 && func_ov007_020c1da0(0) == 0) {
+    if (gMenuWork->itemViews[7]->item->fade == 0x1000 && InputLock_IsSet(0) == 0) {
         Ov007Touch *r1 = gMenuWork->touch;
         if (r1->cur.touch != 0 && r1->prev.touch == 0 && r1->releasedFrames >= 1) {
             flag = 1;
             gMenuWork->transitionMode = 1;
-            func_ov007_020b2614(1, 0, 8);
+            FigureScene_StartAnim(1, 0, 8);
         } else {
             Ov007Pad *r1b = gMenuWork->pad;
             if (r1b->keys & 2) {
@@ -81,6 +81,6 @@ extern "C" void func_ov007_020b1cf0(void) {
             return;
         if (anim->frame != anim->frameCount - 0x22)
             return;
-        func_ov007_020aec94(8);
+        Work_MakeChoice(8);
     }
 }

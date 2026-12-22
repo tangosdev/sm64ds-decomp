@@ -6,7 +6,7 @@
 
 #include "nitro/os/cache.h"
 
-extern void func_ov007_020c32e8(Ov007Palette *pal, int target, unsigned int row, int skip);
+extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);
 
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern "C" void func_ov007_020adb84(void);
@@ -21,18 +21,18 @@ void func_ov007_020ada70(void) {
     int n = 0xc;
     switch (st) {
         case 4:
-            func_ov007_020c32e8(r5->palettes[2], 3, 0, 0);
+            Palette_Load(r5->palettes[2], 3, 0, 0);
             break;
         case 5:
-            func_ov007_020c32e8(r5->palettes[3], 3, 0, 0);
+            Palette_Load(r5->palettes[3], 3, 0, 0);
             n = 0xd;
             break;
         case 6:
-            func_ov007_020c32e8(r5->palettes[4], 3, 0, 0);
+            Palette_Load(r5->palettes[4], 3, 0, 0);
             n = 0xe;
             break;
         case 7:
-            func_ov007_020c32e8(r5->palettes[5], 3, 0, 0);
+            Palette_Load(r5->palettes[5], 3, 0, 0);
             n = 0xf;
             break;
     }

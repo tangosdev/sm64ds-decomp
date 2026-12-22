@@ -16,8 +16,8 @@
  * The state record is 16 bytes, filled by __sinit_ov090_02133f4c from the
  * four 8-byte pointer-to-member words at 0x021342b8. Enter is at +0 and is
  * called by SetState; main is at +8 and is called by Behavior.
- * data_ov090_02134594 is swim (InitStateSwim, StateSwim).
- * data_ov090_02134584 is pause (InitStatePause, StatePause).
+ * sPukupukuSwimState is swim (InitStateSwim, StateSwim).
+ * sPukupukuPauseState is pause (InitStatePause, StatePause).
  * PukuStatePMF is declared while PukuStateC is still incomplete: that is the
  * 8-byte member pointer the ROM table stores (function, this-delta 0).
  *
@@ -63,10 +63,10 @@ struct PukuBodyOffset {
     fx32 x, y, z;
 };
 
-extern ModelFile data_ov090_02134564;
-extern AnimFile data_ov090_0213455c;
-extern PukuStateRow data_ov090_02134594;
-extern PukuStateRow data_ov090_02134584;
+extern ModelFile gPukupukuModelFile;
+extern AnimFile gPukupukuSwimAnimationFile;
+extern PukuStateRow sPukupukuSwimState;
+extern PukuStateRow sPukupukuPauseState;
 
 extern PukuBodyOffset data_ov090_021342d8;
 
@@ -78,10 +78,10 @@ int daPukupuku_c::InitResources() {
     struct BMD_File *bmd;
     struct Vector3 v;
 
-    bmd = (struct BMD_File *)dExtSimpleModel_c::LoadFile(data_ov090_02134564);
+    bmd = (struct BMD_File *)dExtSimpleModel_c::LoadFile(gPukupukuModelFile);
     mAnmModel.SetFile(bmd, 1, -1);
 
-    dExtFrameCtrl_c::LoadFile(data_ov090_0213455c);
+    dExtFrameCtrl_c::LoadFile(gPukupukuSwimAnimationFile);
 
     v.x = data_ov090_021342d8.x;
     v.y = data_ov090_021342d8.y;
@@ -94,9 +94,9 @@ int daPukupuku_c::InitResources() {
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
 
-    mAnmModel.SetAnim((BCA_File *)data_ov090_0213455c.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gPukupukuSwimAnimationFile.filePtr, 0, 0x1000, 0);
 
-    SetState((PukuStatePMF *)&data_ov090_02134594);
+    SetState((PukuStatePMF *)&sPukupukuSwimState);
     return 1;
 }
 
@@ -148,8 +148,8 @@ int daPukupuku_c::Render() {
 void daPukupuku_c::OnPendingDestroy() {}
 
 int daPukupuku_c::CleanupResources() {
-    data_ov090_02134564.Release();
-    data_ov090_0213455c.Release();
+    gPukupukuModelFile.Release();
+    gPukupukuSwimAnimationFile.Release();
     return 1;
 }
 
@@ -192,7 +192,7 @@ int daPukupuku_c::StateSwim() {
     }
     ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, 0x100, 0x200);
     if (mStateTimer == 0)
-        SetState((PukuStatePMF *)&data_ov090_02134584);
+        SetState((PukuStatePMF *)&sPukupukuPauseState);
     return 1;
 }
 
@@ -207,7 +207,7 @@ int daPukupuku_c::InitStatePause() {
 /* Pause main: swim again when the timer runs out. */
 int daPukupuku_c::StatePause() {
     if (mStateTimer == 0) {
-        SetState((PukuStatePMF *)&data_ov090_02134594);
+        SetState((PukuStatePMF *)&sPukupukuSwimState);
     }
     return 1;
 }
@@ -254,9 +254,9 @@ void daPukupuku_c::CheckPlayerHit() {
  * handle (file 0x418), then the animation handle (file 0x419), then the swim
  * row (InitStateSwim, StateSwim) and the pause row (InitStatePause,
  * StatePause). */
-ModelFile data_ov090_02134564(0x418);
-AnimFile data_ov090_0213455c(0x419);
-PukuStateRow data_ov090_02134594 = {&daPukupuku_c::InitStateSwim, &daPukupuku_c::StateSwim};
-PukuStateRow data_ov090_02134584 = {&daPukupuku_c::InitStatePause, &daPukupuku_c::StatePause};
+ModelFile gPukupukuModelFile(0x418);
+AnimFile gPukupukuSwimAnimationFile(0x419);
+PukuStateRow sPukupukuSwimState = {&daPukupuku_c::InitStateSwim, &daPukupuku_c::StateSwim};
+PukuStateRow sPukupukuPauseState = {&daPukupuku_c::InitStatePause, &daPukupuku_c::StatePause};
 
 PukuBodyOffset data_ov090_021342d8 = {0, -0x1e000, 0};

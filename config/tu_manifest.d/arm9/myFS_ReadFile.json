@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "Six checked wrappers, .text 0x02018d48..0x02018ea0, gapless in config/arm9/delinks.txt between func_02018c00.c (0x02018c00..0x02018d48) and d_graph_c_callback.cpp (0x02018ea0..0x02018ec0), and the decoder's kind:function records.",
-    "The TU owns .data 0x0208ecc4..0x0208ecf4: the 20-byte myFS_OpenFileDirect name and the 28-byte myFS_ConvertPathToFileID name, both handed to func_02018e68 on failure. The other myFS name strings stay extern."
+    "The TU owns .data 0x0208ecc4..0x0208ecf4: the 20-byte myFS_OpenFileDirect name and the 28-byte myFS_ConvertPathToFileID name, both handed to HaltOnFileError on failure. The other myFS name strings stay extern."
   ],
   "sections": [
     {
@@ -58,7 +58,7 @@
       "ordinal": 4
     },
     {
-      "symbol": "func_02018e68",
+      "symbol": "HaltOnFileError",
       "address": "0x02018e68",
       "size": "0x38",
       "legacy_source": "src/myFS_ReadFile.c",
@@ -70,7 +70,7 @@
       "symbol": "data_0208ecc4",
       "address": "0x0208ecc4",
       "size": "0x14",
-      "evidence": "Name string myFS_OpenFileDirect passes to func_02018e68 on failure.",
+      "evidence": "Name string myFS_OpenFileDirect passes to HaltOnFileError on failure.",
       "binding": "STB_GLOBAL"
     },
     {
@@ -78,7 +78,7 @@
       "address": "0x0208ecd8",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
-      "evidence": "The \"myFS_ConvertPathToFileID\" name string the wrapper passes to func_02018e68 when FS_ConvertPathToFileID fails; zero padded to 28 bytes."
+      "evidence": "The \"myFS_ConvertPathToFileID\" name string the wrapper passes to HaltOnFileError when FS_ConvertPathToFileID fails; zero padded to 28 bytes."
     }
   ],
   "bss": [],

@@ -19,6 +19,18 @@
   ],
   "sections": [
     {
+      "name": ".data.gap31",
+      "input_section": ".data",
+      "start": "0x02137614",
+      "end": "0x02137620"
+    },
+    {
+      "name": ".data.gap43",
+      "input_section": ".data",
+      "start": "0x0213ac24",
+      "end": "0x0213ac30"
+    },
+    {
       "name": ".text",
       "start": "0x020fa75c",
       "end": "0x020ff420"
@@ -587,6 +599,34 @@
   ],
   "data": [
     {
+      "symbol": "sPachinkoBobOmbSprites",
+      "address": "0x02137614",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
+      "symbol": "data_ov006_02137618",
+      "address": "0x02137618",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
+      "symbol": "sPachinkoDecoSprite",
+      "address": "0x0213ac24",
+      "size": "0x4",
+      "binding": "STB_GLOBAL",
+      "evidence": "pointers to the OamAttr lists"
+    },
+    {
+      "symbol": "data_ov006_0213ac28",
+      "address": "0x0213ac28",
+      "size": "0x8",
+      "binding": "STB_GLOBAL",
+      "evidence": "OamAttr list"
+    },
+    {
       "symbol": "pmf_dScMgPachinko_c_Flyer_StateWaiting",
       "address": "0x0213d878",
       "size": "0x8",
@@ -990,6 +1030,20 @@
       },
       "tuRanges": [
         {
+          "section": ".data.gap31",
+          "start": "0x02137614",
+          "end": "0x02137620",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
+          "section": ".data.gap43",
+          "start": "0x0213ac24",
+          "end": "0x0213ac30",
+          "differingBytes": 0,
+          "firstDiff": null
+        },
+        {
           "section": ".text",
           "start": "0x020fa75c",
           "end": "0x020ff420",
@@ -1033,7 +1087,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 123
+          "LICENSED": 127
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -1042,132 +1096,154 @@
       "nontextSectionOrder": {
         "groups": [
           {
-            "section": ".init",
+            "section": ".data.gap31",
             "original": [
-              238
+              9,
+              17
             ],
             "desired": [
-              238
+              9,
+              17
+            ]
+          },
+          {
+            "section": ".data.gap43",
+            "original": [
+              6,
+              13
+            ],
+            "desired": [
+              6,
+              13
+            ]
+          },
+          {
+            "section": ".init",
+            "original": [
+              244
+            ],
+            "desired": [
+              244
             ]
           },
           {
             "section": ".ctor",
             "original": [
-              236
+              242
             ],
             "desired": [
-              236
+              242
             ]
           },
           {
             "section": ".data.gap59",
             "original": [
-              162,
-              164,
-              166,
               168,
               170,
               172,
-              175,
-              177,
-              179,
+              174,
+              176,
+              178,
               181,
               183,
               185,
               187,
-              190,
-              192,
-              194,
+              189,
+              191,
+              193,
               196,
-              199,
-              201,
-              203,
+              198,
+              200,
+              202,
               205,
               207,
-              210,
-              212,
-              214,
-              216
+              209,
+              211,
+              213,
+              216,
+              218,
+              220,
+              222
             ],
             "desired": [
-              199,
-              185,
-              207,
               205,
-              179,
-              214,
-              164,
-              183,
+              191,
+              213,
+              211,
+              185,
+              220,
               170,
-              175,
-              177,
-              196,
-              187,
-              203,
-              201,
-              166,
-              168,
-              216,
-              172,
-              162,
-              212,
+              189,
+              176,
               181,
-              210,
-              190,
-              194,
-              192
+              183,
+              202,
+              193,
+              209,
+              207,
+              172,
+              174,
+              222,
+              178,
+              168,
+              218,
+              187,
+              216,
+              196,
+              200,
+              198
             ]
           },
           {
             "section": ".bss",
             "original": [
-              174,
-              189,
-              198,
-              209,
-              218
+              180,
+              195,
+              204,
+              215,
+              224
             ],
             "desired": [
-              218,
-              198,
-              174,
-              209,
-              189
+              224,
+              204,
+              180,
+              215,
+              195
             ]
           },
           {
             "section": ".rodata.gap3",
             "original": [
               5,
-              6,
-              7,
               8,
-              9,
-              10,
               11,
               12,
-              13,
               14,
               15,
               16,
-              17,
-              18
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24
             ],
             "desired": [
-              6,
+              8,
               5,
               11,
-              7,
-              8,
-              12,
-              9,
-              10,
-              13,
-              15,
               16,
               14,
-              17,
-              18
+              15,
+              18,
+              12,
+              19,
+              21,
+              22,
+              20,
+              23,
+              24
             ]
           }
         ],
@@ -1176,163 +1252,163 @@
             {
               "section": ".data.gap59",
               "original": [
-                162,
-                164,
-                166,
                 168,
                 170,
                 172,
-                175,
-                177,
-                179,
+                174,
+                176,
+                178,
                 181,
                 183,
                 185,
                 187,
-                190,
-                192,
-                194,
+                189,
+                191,
+                193,
                 196,
-                199,
-                201,
-                203,
+                198,
+                200,
+                202,
                 205,
                 207,
-                210,
-                212,
-                214,
-                216
+                209,
+                211,
+                213,
+                216,
+                218,
+                220,
+                222
               ],
               "desired": [
-                199,
-                185,
-                207,
                 205,
-                179,
-                214,
-                164,
-                183,
+                191,
+                213,
+                211,
+                185,
+                220,
                 170,
-                175,
-                177,
-                196,
-                187,
-                203,
-                201,
-                166,
-                168,
-                216,
-                172,
-                162,
-                212,
+                189,
+                176,
                 181,
-                210,
-                190,
-                194,
-                192
+                183,
+                202,
+                193,
+                209,
+                207,
+                172,
+                174,
+                222,
+                178,
+                168,
+                218,
+                187,
+                216,
+                196,
+                200,
+                198
               ],
               "slots": [
-                162,
-                164,
-                166,
                 168,
                 170,
                 172,
-                175,
-                177,
-                179,
+                174,
+                176,
+                178,
                 181,
                 183,
                 185,
                 187,
-                190,
-                192,
-                194,
+                189,
+                191,
+                193,
                 196,
-                199,
-                201,
-                203,
+                198,
+                200,
+                202,
                 205,
                 207,
-                210,
-                212,
-                214,
-                216
+                209,
+                211,
+                213,
+                216,
+                218,
+                220,
+                222
               ]
             },
             {
               "section": ".bss",
               "original": [
-                174,
-                189,
-                198,
-                209,
-                218
+                180,
+                195,
+                204,
+                215,
+                224
               ],
               "desired": [
-                218,
-                198,
-                174,
-                209,
-                189
+                224,
+                204,
+                180,
+                215,
+                195
               ],
               "slots": [
-                174,
-                189,
-                198,
-                209,
-                218
+                180,
+                195,
+                204,
+                215,
+                224
               ]
             },
             {
               "section": ".rodata.gap3",
               "original": [
                 5,
-                6,
-                7,
                 8,
-                9,
-                10,
                 11,
                 12,
-                13,
                 14,
                 15,
                 16,
-                17,
-                18
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
               ],
               "desired": [
-                6,
+                8,
                 5,
                 11,
-                7,
-                8,
-                12,
-                9,
-                10,
-                13,
-                15,
                 16,
                 14,
-                17,
-                18
+                15,
+                18,
+                12,
+                19,
+                21,
+                22,
+                20,
+                23,
+                24
               ],
               "slots": [
                 5,
-                6,
-                7,
                 8,
-                9,
-                10,
                 11,
                 12,
-                13,
                 14,
                 15,
                 16,
-                17,
-                18
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
               ]
             }
           ],
@@ -1624,6 +1700,26 @@
     }
   ],
   "relocations": [
+    {
+      "section": ".data.gap31",
+      "source": "0x02137614",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_02137618",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x02137618"
+    },
+    {
+      "section": ".data.gap43",
+      "source": "0x0213ac24",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "data_ov006_0213ac28",
+      "addend": 0,
+      "target_module": "ov006",
+      "target_address": "0x0213ac28"
+    },
     {
       "section": ".ctor",
       "source": "0x021335c0",
@@ -2197,129 +2293,129 @@
   ],
   "defined_symbol_renames": [
     {
-      "from": "@3238",
+      "from": "@3295",
       "to": "pmf_dScMgPachinko_c_Flyer_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x26c loads 0x0213d878 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateWaiting at 0x020fb4e0). Re-keyed from @3267 to @3269 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3269 to @3275 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3275 to @3238 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x26c loads 0x0213d878 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateWaiting at 0x020fb4e0). Re-keyed from @3267 to @3269 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3269 to @3275 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3275 to @3238 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3238 to @3295 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3226",
+      "from": "@3283",
       "to": "pmf_dScMgPachinko_c_Ball_StateSpinAway",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateSpinAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x250 loads 0x0213d880 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateSpinAway at 0x020fcec4). Re-keyed from @3255 to @3257 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3257 to @3263 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3263 to @3226 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateSpinAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x250 loads 0x0213d880 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateSpinAway at 0x020fcec4). Re-keyed from @3255 to @3257 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3257 to @3263 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3263 to @3226 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3226 to @3283 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3246",
+      "from": "@3303",
       "to": "pmf_dScMgPachinko_c_Flyer_StateLeave",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateLeave, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x27c loads 0x0213d888 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateLeave at 0x020fb0fc). Re-keyed from @3275 to @3277 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3277 to @3283 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3283 to @3246 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateLeave, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x27c loads 0x0213d888 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateLeave at 0x020fb0fc). Re-keyed from @3275 to @3277 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3277 to @3283 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3283 to @3246 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3246 to @3303 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3244",
+      "from": "@3301",
       "to": "pmf_dScMgPachinko_c_Flyer_StatePause",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x278 loads 0x0213d890 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StatePause at 0x020fb1c4). Re-keyed from @3273 to @3275 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3275 to @3281 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3281 to @3244 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StatePause, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x278 loads 0x0213d890 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StatePause at 0x020fb1c4). Re-keyed from @3273 to @3275 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3275 to @3281 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3281 to @3244 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3244 to @3301 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3220",
+      "from": "@3277",
       "to": "pmf_dScMgPachinko_c_Ball_StateDrift",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDrift, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x244 loads 0x0213d898 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDrift at 0x020fd2d8). Re-keyed from @3249 to @3251 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3251 to @3257 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3257 to @3220 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDrift, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x244 loads 0x0213d898 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDrift at 0x020fd2d8). Re-keyed from @3249 to @3251 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3251 to @3257 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3257 to @3220 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3220 to @3277 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3252",
+      "from": "@3309",
       "to": "pmf_dScMgPachinko_c_Bg_StateScroll",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateScroll, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x290 loads 0x0213d8a0 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateScroll at 0x020faac8). Re-keyed from @3281 to @3283 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3283 to @3289 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3289 to @3252 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateScroll, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x290 loads 0x0213d8a0 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateScroll at 0x020faac8). Re-keyed from @3281 to @3283 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3283 to @3289 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3289 to @3252 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3252 to @3309 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3206",
+      "from": "@3263",
       "to": "pmf_dScMgPachinko_c_BobOmb_StateWaitGrab",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateWaitGrab, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x220 loads 0x0213d8a8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateWaitGrab at 0x020fe2e4). Re-keyed from @3235 to @3237 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3237 to @3243 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3243 to @3206 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateWaitGrab, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x220 loads 0x0213d8a8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateWaitGrab at 0x020fe2e4). Re-keyed from @3235 to @3237 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3237 to @3243 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3243 to @3206 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3206 to @3263 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3224",
+      "from": "@3281",
       "to": "pmf_dScMgPachinko_c_Ball_StateGlide",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateGlide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x24c loads 0x0213d8b0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateGlide at 0x020fd088). Re-keyed from @3253 to @3255 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3255 to @3261 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3261 to @3224 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateGlide, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x24c loads 0x0213d8b0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateGlide at 0x020fd088). Re-keyed from @3253 to @3255 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3255 to @3261 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3261 to @3224 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3224 to @3281 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3212",
+      "from": "@3269",
       "to": "pmf_dScMgPachinko_c_BobOmb_StateFallAway",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFallAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x230 loads 0x0213d8b8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFallAway at 0x020fe90c). Re-keyed from @3241 to @3243 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3243 to @3249 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3249 to @3212 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFallAway, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x230 loads 0x0213d8b8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFallAway at 0x020fe90c). Re-keyed from @3241 to @3243 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3243 to @3249 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3249 to @3212 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3212 to @3269 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3216",
+      "from": "@3273",
       "to": "pmf_dScMgPachinko_c_Ball_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x238 loads 0x0213d8c0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateWaiting at 0x020fd9cc). Re-keyed from @3245 to @3247 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3247 to @3253 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3253 to @3216 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x238 loads 0x0213d8c0 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateWaiting at 0x020fd9cc). Re-keyed from @3245 to @3247 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3247 to @3253 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3253 to @3216 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3216 to @3273 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3218",
+      "from": "@3275",
       "to": "pmf_dScMgPachinko_c_Ball_StateFall",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateFall, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x23c loads 0x0213d8c8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateFall at 0x020fd894). Re-keyed from @3247 to @3249 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3249 to @3255 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3255 to @3218 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateFall, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x23c loads 0x0213d8c8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateFall at 0x020fd894). Re-keyed from @3247 to @3249 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3249 to @3255 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3255 to @3218 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3218 to @3275 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3236",
+      "from": "@3293",
       "to": "pmf_dScMgPachinko_c_Pipe_StateIdle",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x264 loads 0x0213d8d0 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateIdle at 0x020fc1f8). Re-keyed from @3265 to @3267 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3267 to @3273 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3273 to @3236 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateIdle, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x264 loads 0x0213d8d0 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateIdle at 0x020fc1f8). Re-keyed from @3265 to @3267 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3267 to @3273 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3273 to @3236 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3236 to @3293 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3228",
+      "from": "@3285",
       "to": "pmf_dScMgPachinko_c_Ball_StatePop",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StatePop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x254 loads 0x0213d8d8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StatePop at 0x020fce04). Re-keyed from @3257 to @3259 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3259 to @3265 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3265 to @3228 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StatePop, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x254 loads 0x0213d8d8 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StatePop at 0x020fce04). Re-keyed from @3257 to @3259 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3259 to @3265 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3265 to @3228 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3228 to @3285 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3242",
+      "from": "@3299",
       "to": "pmf_dScMgPachinko_c_Flyer_StateCross",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateCross, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x280 loads 0x0213d8e0 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateCross at 0x020fb230). Re-keyed from @3271 to @3273 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3273 to @3279 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3279 to @3242 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateCross, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x280 loads 0x0213d8e0 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateCross at 0x020fb230). Re-keyed from @3271 to @3273 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3273 to @3279 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3279 to @3242 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3242 to @3299 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3240",
+      "from": "@3297",
       "to": "pmf_dScMgPachinko_c_Flyer_StateDescend",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateDescend, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x270 loads 0x0213d8e8 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateDescend at 0x020fb45c). Re-keyed from @3269 to @3271 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3271 to @3277 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3277 to @3240 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Flyer_StateDescend, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x270 loads 0x0213d8e8 in the ROM) and by its own relocation target (dScMgPachinko_c::Flyer_StateDescend at 0x020fb45c). Re-keyed from @3269 to @3271 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3271 to @3277 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3277 to @3240 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3240 to @3297 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3208",
+      "from": "@3265",
       "to": "pmf_dScMgPachinko_c_BobOmb_StateAim",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateAim, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x224 loads 0x0213d8f0 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateAim at 0x020fe394). Re-keyed from @3237 to @3239 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3239 to @3245 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3245 to @3208 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateAim, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x224 loads 0x0213d8f0 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateAim at 0x020fe394). Re-keyed from @3237 to @3239 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3239 to @3245 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3245 to @3208 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3208 to @3265 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3210",
+      "from": "@3267",
       "to": "pmf_dScMgPachinko_c_BobOmb_StateFlying",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFlying, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x22c loads 0x0213d8f8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFlying at 0x020fe750). Re-keyed from @3239 to @3241 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3241 to @3247 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3247 to @3210 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateFlying, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x22c loads 0x0213d8f8 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateFlying at 0x020fe750). Re-keyed from @3239 to @3241 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3241 to @3247 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3247 to @3210 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3210 to @3267 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3254",
+      "from": "@3311",
       "to": "pmf_dScMgPachinko_c_Bg_StateSinkOut",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateSinkOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x284 loads 0x0213d900 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateSinkOut at 0x020fa9c8). Re-keyed from @3283 to @3285 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3285 to @3291 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3291 to @3254 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateSinkOut, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x284 loads 0x0213d900 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateSinkOut at 0x020fa9c8). Re-keyed from @3283 to @3285 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3285 to @3291 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3291 to @3254 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3254 to @3311 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3214",
+      "from": "@3271",
       "to": "pmf_dScMgPachinko_c_BobOmb_StateRemove",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x234 loads 0x0213d908 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateRemove at 0x020fea54). Re-keyed from @3243 to @3245 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3245 to @3251 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3251 to @3214 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::BobOmb_StateRemove, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x234 loads 0x0213d908 in the ROM) and by its own relocation target (dScMgPachinko_c::BobOmb_StateRemove at 0x020fea54). Re-keyed from @3243 to @3245 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3245 to @3251 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3251 to @3214 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3214 to @3271 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3250",
+      "from": "@3307",
       "to": "pmf_dScMgPachinko_c_Bg_StateRiseIn",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateRiseIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x28c loads 0x0213d918 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateRiseIn at 0x020fab70). Re-keyed from @3279 to @3281 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3281 to @3287 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3287 to @3250 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateRiseIn, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x28c loads 0x0213d918 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateRiseIn at 0x020fab70). Re-keyed from @3279 to @3281 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3281 to @3287 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3287 to @3250 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3250 to @3307 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3222",
+      "from": "@3279",
       "to": "pmf_dScMgPachinko_c_Ball_StateDive",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDive, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x248 loads 0x0213d920 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDive at 0x020fd17c). Re-keyed from @3251 to @3253 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3253 to @3259 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3259 to @3222 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Ball_StateDive, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x248 loads 0x0213d920 in the ROM) and by its own relocation target (dScMgPachinko_c::Ball_StateDive at 0x020fd17c). Re-keyed from @3251 to @3253 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3253 to @3259 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3259 to @3222 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3222 to @3279 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3248",
+      "from": "@3305",
       "to": "pmf_dScMgPachinko_c_Bg_StateWaiting",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x288 loads 0x0213d928 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateWaiting at 0x020fac48). Re-keyed from @3277 to @3279 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3279 to @3285 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3285 to @3248 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Bg_StateWaiting, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x288 loads 0x0213d928 in the ROM) and by its own relocation target (dScMgPachinko_c::Bg_StateWaiting at 0x020fac48). Re-keyed from @3277 to @3279 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3279 to @3285 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3285 to @3248 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3248 to @3305 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3230",
+      "from": "@3287",
       "to": "pmf_dScMgPachinko_c_Pipe_StatePick",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StatePick, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x25c loads 0x0213d930 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StatePick at 0x020fc718). Re-keyed from @3259 to @3261 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3261 to @3267 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3267 to @3230 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StatePick, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x25c loads 0x0213d930 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StatePick at 0x020fc718). Re-keyed from @3259 to @3261 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3261 to @3267 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3267 to @3230 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3230 to @3287 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3234",
+      "from": "@3291",
       "to": "pmf_dScMgPachinko_c_Pipe_StateSink",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateSink, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x260 loads 0x0213d938 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateSink at 0x020fc2ec). Re-keyed from @3263 to @3265 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3265 to @3271 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3271 to @3234 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateSink, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x260 loads 0x0213d938 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateSink at 0x020fc2ec). Re-keyed from @3263 to @3265 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3265 to @3271 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3271 to @3234 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3234 to @3291 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
-      "from": "@3232",
+      "from": "@3289",
       "to": "pmf_dScMgPachinko_c_Pipe_StateRise",
-      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x258 loads 0x0213d940 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateRise at 0x020fc500). Re-keyed from @3261 to @3263 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3263 to @3269 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3269 to @3232 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "evidence": "Compiler PMF literal: __sinit_d_s_mg_pachinko.cpp assigns &dScMgPachinko_c::Pipe_StateRise, and mwcc emits that pointer-to-member constant as an 8-byte {fn, 0} .data temporary. Paired by the consumer relocation (__sinit_d_s_mg_pachinko.cpp+0x258 loads 0x0213d940 in the ROM) and by its own relocation target (dScMgPachinko_c::Pipe_StateRise at 0x020fc500). Re-keyed from @3261 to @3263 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @3263 to @3269 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3269 to @3232 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @3232 to @3289 when nitro/mi/memory.h's MI_CpuFill/MI_CpuClear wrappers became static inline functions (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

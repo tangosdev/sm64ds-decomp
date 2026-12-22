@@ -135,7 +135,7 @@ data_ov019_0211353c kind:bss addr:0x0211353c
 data_ov019_02113548 kind:bss addr:0x02113548
 data_ov019_02113554 kind:bss addr:0x02113554
 data_ov019_02113560 kind:bss addr:0x02113560
-data_ov019_0211356c kind:bss(size=0x60) addr:0x0211356c
+sPgRcerStateTable kind:bss(size=0x60) addr:0x0211356c
 @203 kind:bss addr:0x021135cc
 data_ov019_021135d8 kind:bss addr:0x021135d8
 data_ov019_021135e4 kind:bss addr:0x021135e4 ambiguous

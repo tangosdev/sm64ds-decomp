@@ -310,7 +310,7 @@
       "address": "0x0209d3c0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "one word read by myFS_ReadFile's caller (func_02018e68)."
+      "evidence": "one word read by myFS_ReadFile's caller (HaltOnFileError)."
     },
     {
       "symbol": "gLoadedOverlays",

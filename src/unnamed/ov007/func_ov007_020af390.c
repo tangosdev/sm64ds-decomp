@@ -7,10 +7,10 @@ extern void func_ov007_020afc44(void);
 extern void func_ov007_020af84c(void);
 extern void func_ov007_020af59c(void);
 extern void func_ov007_020af4dc(void);
-extern void func_ov007_020beeb0(void);
+extern void MeshScene_Update(void);
 
 /* Runs the handler for states[1]'s current state; state 12 just marks the
- * choice ready. Then func_ov007_020beeb0. */
+ * choice ready. Then MeshScene_Update. */
 void func_ov007_020af390(void)
 {
     Ov007Work *w = gMenuWork;
@@ -45,5 +45,5 @@ void func_ov007_020af390(void)
         w->choiceReady = 1;
         break;
     }
-    func_ov007_020beeb0();
+    MeshScene_Update();
 }

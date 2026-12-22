@@ -2,9 +2,9 @@
 /* daKpFr_c -- the chasing flame (KERONPA_FIRE), ov070.
  *
  * It runs at 10.0 (0xa000) toward the closest visible player, turning 0x180
- * a frame, and goes out in a poof (func_ov070_02121c8c) after 105 frames or
+ * a frame, and goes out in a poof (Kill) after 105 frames or
  * against a wall. It will not run off a ledge: a step that finds no ground
- * within 50.0 below is undone (func_ov070_02121be4). A Mario it touches is
+ * within 50.0 below is undone (RevertOffLedge). A Mario it touches is
  * burnt (daPly_c::Burn) unless he is vanished.
  *
  * _ZTS8daKpFr_c 0x0212340c. _ZTI8daKpFr_c 0x02123418.
@@ -16,9 +16,9 @@
  *   order; the inline destructor group comes out retail D1 then D0, no D2.
  *   fx32[3] locals instead of Vector3, which declares its own
  *   destructor.
- *   FX_MUL's 64-bit product (one smull) in func_ov070_02121d50 is the
+ *   FX_MUL's 64-bit product (one smull) in UpdateCollision is the
  *   matching form.
- *   func_ov070_02121d50 calls dBgCh_Actr_UpdateContinuous_Veneer, as the
+ *   UpdateCollision calls dBgCh_Actr_UpdateContinuous_Veneer, as the
  *   ROM does, not UpdateContinuous.
  */
 
@@ -119,19 +119,17 @@ void daKpFr_c::CallStateBehavior() {
     (this->**method)();
 }
 
-int daKpFr_c::func_ov070_02121fb0()
-{
+int daKpFr_c::EnterChase() {
     mHorzSpeed = 40960;
     mStateTimer = 105;
     mStateResult = 0;
     return 1;
 }
 
-
-int daKpFr_c::func_ov070_02121f18() {
+int daKpFr_c::ExecuteChase() {
     daPly_c *player;
     if (DecIfAbove0_Byte(&mStateTimer) == 0)
-        func_ov070_02121c8c();
+        Kill();
     player = ClosestNonVanishPlayer();
     if (player) {
         short angleToPlayer = Vec3_HorzAngle(&mPos, &player->mPos);
@@ -139,16 +137,15 @@ int daKpFr_c::func_ov070_02121f18() {
         mPrevAngle.y = mAngle.y;
     }
   UpdatePos(&mdCcAc_c);
-  func_ov070_02121be4();
-  func_ov070_02121d50(&mWithMeshClsn);
-  func_ov070_02121cbc();
+  RevertOffLedge();
+  UpdateCollision(&mWithMeshClsn);
+  CheckPlayerHit();
   mdCcAc_c.Clear();
   mdCcAc_c.Update();
   return 1;
 }
 
-int daKpFr_c::func_ov070_02121ef8()
-{
+int daKpFr_c::EnterEaten() {
     mdCcAc_c.Clear();
     mStateResult = 1;
     return 1;
@@ -162,9 +159,9 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & 0x40000) != 0;
 }
 
-int daKpFr_c::func_ov070_02121eb0() {
+int daKpFr_c::ExecuteEaten() {
     if (!IsBeingEaten(this) && !IsInYoshiMouth(this))
-        func_ov070_02121c8c();
+        Kill();
     return 1;
 }
 
@@ -186,7 +183,7 @@ void daKpFr_c::UpdateShadow() {
  * proven typed ABI seam. ROM calls the UpdateContinuous veneer, not the
  * method. FX_MUL's 64-bit product is the smull the ROM uses. */
 
-void daKpFr_c::func_ov070_02121d50(dBgCh_Actr *clsn) {
+void daKpFr_c::UpdateCollision(dBgCh_Actr *clsn) {
     Vector3 normal;
     dBgCh_Actr_UpdateContinuous_Veneer(clsn);
     if (clsn->IsOnGround()) {
@@ -198,41 +195,43 @@ void daKpFr_c::func_ov070_02121d50(dBgCh_Actr *clsn) {
         }
     }
     if (clsn->IsOnWall())
-        func_ov070_02121c8c();
+        Kill();
 }
 
 void func_02012694(unsigned int id, const Vector3 *pos);
 
-void daKpFr_c::func_ov070_02121cbc(){
-  dActor_c* found;
-  daPly_c *player;
-  int b;
-  unsigned int id = mdCcAc_c.otherOwner;
-  if (id == 0) return;
-  found = dActor_c::FindWithID(id);
-  if (found == 0) return;
-  b = (found->actorID == 0xbf);
-  if (b == 0) return;
-  player = (daPly_c *)found;
-  b = ((mFlags & 0x20000) != 0);
-  if (b != 0) {
-      SetState(1);
-      return;
-  }
-  if (player->mIsVanish != 0) return;
-  player->Burn();
-  func_ov070_02121c8c();
+void daKpFr_c::CheckPlayerHit() {
+    dActor_c *found;
+    daPly_c *player;
+    int b;
+    unsigned int id = mdCcAc_c.otherOwner;
+    if (id == 0)
+        return;
+    found = dActor_c::FindWithID(id);
+    if (found == 0)
+        return;
+    b = (found->actorID == 0xbf);
+    if (b == 0)
+        return;
+    player = (daPly_c *)found;
+    b = ((mFlags & 0x20000) != 0);
+    if (b != 0) {
+        SetState(1);
+        return;
+    }
+    if (player->mIsVanish != 0)
+        return;
+    player->Burn();
+    Kill();
 }
 
-void daKpFr_c::func_ov070_02121c8c()
-{
+void daKpFr_c::Kill() {
     func_02012694(0x166, &mCamSpacePos);
     SmallPoofDust();
     MarkForDestruction();
 }
 
-void daKpFr_c::func_ov070_02121be4()
-{
+void daKpFr_c::RevertOffLedge() {
     Vector3 pos;
 
     if (!mWithMeshClsn.IsOnGround()) return;
@@ -254,7 +253,6 @@ void daKpFr_c::func_ov070_02121be4()
     }
 }
 
-
 int daKpFr_c::OnYoshiTryEat()
 {
     return 5;
@@ -272,6 +270,6 @@ int daKpFr_c::OnYoshiTryEat()
  * The two-entry state table plain-copied from the ROM PMF constants, in
  * retail copy order: state 0's init/behavior halves, then state 1's. */
 daKpFrState data_ov070_021236ec[2] = {
-    {&daKpFr_c::func_ov070_02121fb0, &daKpFr_c::func_ov070_02121f18},
-    {&daKpFr_c::func_ov070_02121ef8, &daKpFr_c::func_ov070_02121eb0},
+    {&daKpFr_c::EnterChase, &daKpFr_c::ExecuteChase},
+    {&daKpFr_c::EnterEaten, &daKpFr_c::ExecuteEaten},
 };

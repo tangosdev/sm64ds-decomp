@@ -97,7 +97,7 @@ struct daKrb_c : dCapEnemy_c {
     u32 mLastHitFlags;      /* 0x46c */
     u8  pad_470[0x4];
     /* Slot among the king's minions; daKuriKing_c stores its running spawn
-       count here and the Goomba hands it to func_ov074_0212087c. */
+       count here and the Goomba hands it to GetMinionSlotPos. */
     u8  mMinionIndex;       /* 0x474 */
     /* Reloaded with 30 while the king's mState is 4 and mWalkSpeed is 0.
        While UpdateMinionWalk's DecIfAbove0_Byte finds it nonzero the
@@ -154,7 +154,7 @@ struct daKrb_c : dCapEnemy_c {
        (KURIBO_S 201 -> 0, KURIBO 200 -> 1, KURIBO_L 202 -> 2). Type 3 is the
        KURIBO spawned by the Goomba King (daKuriKing_c): it is created with
        spawn parameter 0xeeee or 0xeeef, keeps the king's uniqueID in
-       mTargetUniqueID and walks toward a spot func_ov074_0212087c derives from
+       mTargetUniqueID and walks toward a spot GetMinionSlotPos derives from
        the king and mMinionIndex. The per-type tables at
        data_ov084_02130204..02130268 are indexed by this value. */
     enum GoombaType {

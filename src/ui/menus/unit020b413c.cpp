@@ -6,7 +6,7 @@
  * class name is claimed and the file keeps the unit<addr> name.
  *
  * What the code does. Each menu item is an Ov007ItemView: the 0x2c-byte item
- * record func_ov007_020aea6c allocates and the sprite that places it.
+ * record Item_Create allocates and the sprite that places it.
  * ItemView_Create builds a view for an item id from the item tables
  * (layout row, hit box, texture cell) and ItemView_Destroy frees one.
  * ItemView_Update runs a view's frame: it ticks the item's state and
@@ -16,29 +16,29 @@
  * ItemView_TryChoose selects an item once it is selectable, and
  * ItemView_HandleTouch does the same for a stylus press or hold.
  * ItemView_ResetSprite resets a view's sprite to its home point and
- * func_ov007_020b4464 re-places a sprite that moved.
+ * ItemView_Draw re-places a sprite that moved.
  * NumberSprite_Create builds the three number sprites (Ov007Work's
- * numberSprites) and func_ov007_020b413c draws a number with them on top
- * of a view's sprite. func_ov007_020b43dc and func_ov007_020b4438 set and
+ * numberSprites) and ItemView_DrawNumber draws a number with them on top
+ * of a view's sprite. TwoWayChoice_Open and TwoWayChoice_GetAnswer set and
  * read the item-0x16/0x17 choice word, data_ov007_02103428.
  *
  * Edges. The .rodata tables the functions read interleave:
  * NumberSprite_Create reads data_ov007_020d75e0, 020d75e4, 020d75f0,
  * 020d75f1, 020d761c and 020d761e, ItemView_Create reads 020d75e8,
- * 020d75f8, 020d7600 and 020d7608, and func_ov007_020b413c reads 020d7610.
+ * 020d75f8, 020d7600 and 020d7608, and ItemView_DrawNumber reads 020d7610.
  * A TU's .rodata is contiguous, so those three functions are one TU. The
- * bss word data_ov007_02103428 is referenced by func_ov007_020b43dc,
- * func_ov007_020b4438 and ItemView_UpdateChosen and nothing else, so they are
+ * bss word data_ov007_02103428 is referenced by TwoWayChoice_Open,
+ * TwoWayChoice_GetAnswer and ItemView_UpdateChosen and nothing else, so they are
  * one TU too. The two runs overlap and .text is contiguous per TU, so
  * 0x020b413c..0x020b58e4 is one unit. The previous function,
- * func_ov007_020b4100, ends unit020b3edc (bss 0x02103368..0x02103428). The
+ * MenuFile_Init, ends unit020b3edc (bss 0x02103368..0x02103428). The
  * unit may run on past ItemView_UpdateChosen (ItemView_Update calls
- * func_ov007_020b58e4 and func_ov007_020b5bf0), but calls are not evidence,
+ * ItemView_GetNextState and ItemView_UpdateLook), but calls are not evidence,
  * so those stay one-function sources until a private data reference ties
  * them in.
  *
  * Code generation. The whole unit is compiled with opt_loop_invariants
- * off: func_ov007_020b413c's digit loop keeps &digit->screenX inside the
+ * off: ItemView_DrawNumber's digit loop keeps &digit->screenX inside the
  * loop only under it (four bytes short without), and the other twelve
  * functions compile the same either way. Each place where a shape is
  * load-bearing says so.
@@ -108,28 +108,28 @@ extern const u8 data_ov007_020d75e4[];
 /* each digit's width in pixels */
 extern const unsigned char data_ov007_020d7610[];
 
-extern "C" void func_ov007_020ae834(Ov007Item *item);
-extern "C" Ov007Item *func_ov007_020aea6c(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
-extern "C" void func_ov007_020aea4c(Ov007Item *item);
-extern "C" void func_ov007_020aec94(int choice);
-extern "C" int func_ov007_020b58e4(Ov007ItemView *view);
-extern void func_ov007_020b5bf0(Ov007ItemView *view);
-extern void func_ov007_020b6134(int a);
-extern "C" int func_ov007_020b6208(int id);
-extern "C" void func_ov007_020b63e4(Ov007ItemView *view);
+extern "C" void Item_Update(Ov007Item *item);
+extern "C" Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
+extern "C" void Item_Destroy(Ov007Item *item);
+extern "C" void Work_MakeChoice(int choice);
+extern "C" int ItemView_GetNextState(Ov007ItemView *view);
+extern void ItemView_UpdateLook(Ov007ItemView *view);
+extern void Work_TapSlot(int a);
+extern "C" int MenuSound_PlayItemChoice(int id);
+extern "C" void ItemView_Choose(Ov007ItemView *view);
 extern "C" void func_ov007_020b647c(int r0, int r1, short r2);
-extern "C" void func_ov007_020b64a8(int dir);
-extern "C" int func_ov007_020b79e4(void);
+extern "C" void Settings_StepSoundMode(int dir);
+extern "C" int MessageWindow_IsActive(void);
 extern "C" void MessageWindow_Close(void);
-extern "C" void func_ov007_020b7d94(int kind);
+extern "C" void MessageWindow_Open(int kind);
 extern "C" Ov007MenuState *PickerScene_GetDisplayState(void);
 extern int PickerScene_IsAwaitingTap(void);
-extern "C" void func_ov007_020c1d78(int i);
-extern "C" void func_ov007_020c1d8c(int i);
-extern int func_ov007_020c1da0(int i);
-extern int func_ov007_020c3598(int value, int count, char *digits, int base);
-extern "C" void func_ov007_020c9080(void *tween);
-extern "C" struct Ov007Tween *func_ov007_020c908c(s32 *out);
+extern "C" void InputLock_Clear(int i);
+extern "C" void InputLock_Set(int i);
+extern int InputLock_IsSet(int i);
+extern int SplitDigits(int value, int count, char *digits, int base);
+extern "C" void Tween_Destroy(void *tween);
+extern "C" struct Ov007Tween *Tween_Create(s32 *out);
 
 void ItemView_TryChoose(Ov007ItemView *view);
 
@@ -163,7 +163,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
     scale = 0x1000;
 
     if (t == 0) {
-        func_ov007_020c1d8c(0);
+        InputLock_Set(0);
         if (kind == 0) {
             func_ov007_020b647c(view->item->id, 0, 6);
             func_ov007_020b647c(view->item->id, 1, 6);
@@ -179,15 +179,15 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
         {
             int flag;
             flag = 1;
-            func_ov007_020b6208(id);
+            MenuSound_PlayItemChoice(id);
             switch (item->id) {
             case 9:
                 break;
             case 11:
-                func_ov007_020b64a8(1);
+                Settings_StepSoundMode(1);
                 break;
             case 10:
-                func_ov007_020b64a8(-1);
+                Settings_StepSoundMode(-1);
                 break;
             case 12: /* the owner's command 4 turns the backlight on */
                 if (bootArgs->backlightOn == 0) {
@@ -204,7 +204,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
                 break;
             }
             if (flag != 0) {
-                gMenuWork->settings->bootArgs->func_ov007_020b7eec();
+                gMenuWork->settings->bootArgs->DrawHeader();
             }
         }
     }
@@ -278,13 +278,13 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
         s = item->id;
         switch (s) {
         case 0:
-            func_ov007_020aec94(9);
+            Work_MakeChoice(9);
             break;
         case 1:
-            func_ov007_020aec94(6);
+            Work_MakeChoice(6);
             break;
         case 2:
-            func_ov007_020aec94(7);
+            Work_MakeChoice(7);
             break;
         case 7:
             pv->requestedState = 8;
@@ -307,7 +307,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
         case 14:
         case 15:
         case 16:
-            func_ov007_020b6134(s - 0xe);
+            Work_TapSlot(s - 0xe);
             break;
         case 21:
             pv->requestedState = 1;
@@ -385,7 +385,7 @@ void ItemView_UpdateIdle(Ov007ItemView *view) {
         return;
     if (pad->prevKeys & 2)
         return;
-    if (func_ov007_020c1da0(0))
+    if (InputLock_IsSet(0))
         return;
     ItemView_TryChoose(view);
 }
@@ -398,9 +398,9 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
 
     view = (Ov007ItemView *)func_ov007_020c3df4(0, 0x1c);
     hitBoxIndex = data_ov007_020d77d8[id].hitBoxIndex;
-    view->item = func_ov007_020aea6c(id, (Ov007ItemLayout *)&data_ov007_020d76e8[id],
-                                     (Ov007HitBox *)&data_ov007_020d78f8[hitBoxIndex]);
-    view->sprite = func_ov007_020c44e4(data_ov007_020d77d8[view->item->id].spriteMode);
+    view->item = Item_Create(id, (Ov007ItemLayout *)&data_ov007_020d76e8[id],
+                             (Ov007HitBox *)&data_ov007_020d78f8[hitBoxIndex]);
+    view->sprite = Sprite_Create(data_ov007_020d77d8[view->item->id].spriteMode);
     sprite = view->sprite;
     if (id == 0x15) {
         sprite->polygonId = 0x1c;
@@ -414,7 +414,7 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
     sprite->height = data_ov007_020d76a0[data_ov007_020d77d8[view->item->id].hitBoxIndex][1];
     sprite->depth = data_ov007_020d7648[data_ov007_020d77d8[view->item->id].depthIndex];
     view->pad_08 = 0;
-    view->slideTween = func_ov007_020c908c(&view->slideT);
+    view->slideTween = Tween_Create(&view->slideT);
     view->slideT = 0;
     view->slideToX = view->item->layout->homeX;
     view->slideFromX = view->slideToX;
@@ -498,25 +498,25 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
 /* Frees a view built by ItemView_Create: its slide tween, its item,
  * its sprite, then the view itself. */
 extern "C" void ItemView_Destroy(Ov007ItemView *view) {
-    func_ov007_020c9080(view->slideTween);
-    func_ov007_020aea4c(view->item);
-    func_ov007_020c44c4(view->sprite);
+    Tween_Destroy(view->slideTween);
+    Item_Destroy(view->item);
+    Sprite_Destroy(view->sprite);
     func_ov007_020c3d1c(view);
 }
 
 /* Resets the view's sprite to unit scale, full alpha and white, sizes it
- * for `camera` (func_ov007_020c43bc), puts it at the item's home point
- * and places it in the world (func_ov007_020c4388). */
+ * for `camera` (Sprite_UpdateWorldSize), puts it at the item's home point
+ * and places it in the world (Sprite_UpdateWorldPos). */
 extern "C" void ItemView_ResetSprite(Ov007ItemView *view, Ov007Camera *camera) {
     Ov007Sprite *o = view->sprite;
     o->scaleY = 0x1000;
     o->scaleX = o->scaleY;
-    func_ov007_020c43bc(o, camera);
+    Sprite_UpdateWorldSize(o, camera);
     o->alpha = 0x1f000;
     o->color = 0x7fff;
     o->screenX = view->item->layout->homeX << 0xc;
     o->screenY = view->item->layout->homeY << 0xc;
-    func_ov007_020c4388(o, camera);
+    Sprite_UpdateWorldPos(o, camera);
 }
 
 /* The ROM contains this block twice, verbatim, once per path of
@@ -538,9 +538,9 @@ static inline int elem_selectable(Ov007ItemView *elem) {
     }
     if (gate2) {
         int ok = 1;
-        if (func_ov007_020b79e4()) {
+        if (MessageWindow_IsActive()) {
             int sub = 0;
-            if (func_ov007_020b79e4()) {
+            if (MessageWindow_IsActive()) {
                 u16 id2 = elem->item->id;
                 /* NOT a plain `if (id2 == 0x16 || id2 == 0x17) sub = 1;`. That
                  * compiles four bytes short. */
@@ -576,11 +576,11 @@ static inline int IsFreshTap(Ov007Touch *tp) {
 
 /* Title/menu per-element stylus hit test.
  *
- * func_ov007_020aed98 calls this once per element per frame, for all 24
+ * Work_Update calls this once per element per frame, for all 24
  * elements: ItemView_HandleTouch(work->itemViews[i], work->touch). self is
  * the element (an Ov007ItemView), touch is the Ov007Touch record that
- * func_ov007_020c1db0 maintains. A hit acts by calling
- * func_ov007_020b63e4, which parks the chosen item's id in chosenItemId.
+ * Touch_Update maintains. A hit acts by calling
+ * ItemView_Choose, which parks the chosen item's id in chosenItemId.
  *
  * Two paths; the hold path runs only on frames the press gate stays shut:
  *
@@ -619,7 +619,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
     Ov007Touch *tp = (Ov007Touch *)touch;
     int held = 0;
 
-    if (elem_selectable(elem) && func_ov007_020c1da0(0) == 0 && IsFreshTap(tp)) {
+    if (elem_selectable(elem) && InputLock_IsSet(0) == 0 && IsFreshTap(tp)) {
         int touching = tp->cur.touch;
         int pos_y = elem->sprite->screenY >> 12;
         int pos_x = elem->sprite->screenX >> 12;
@@ -629,7 +629,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
         int min_x = elem->item->hitBox->minX + pos_x;
         if (touching != 0 && tp->cur.x >= min_x && tp->cur.x <= max_x && tp->cur.y >= min_y &&
             tp->cur.y <= max_y) {
-            func_ov007_020b63e4((Ov007ItemView *)self);
+            ItemView_Choose((Ov007ItemView *)self);
         } else {
             u16 t = elem->item->id;
             if ((t == 0xc && gMenuWork->settings->bootArgs->backlightOn == 0) ||
@@ -639,7 +639,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
                     if (x >= 8 && x <= 0x66) {
                         s32 y = tp->cur.y;
                         if (y >= 0x50 && y <= 0x60)
-                            func_ov007_020b63e4((Ov007ItemView *)self);
+                            ItemView_Choose((Ov007ItemView *)self);
                     }
                 }
             } else if (t == 9) {
@@ -648,7 +648,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
                     if (x >= 8 && x <= 0x48) {
                         s32 y = tp->cur.y;
                         if (y >= 0x20 && y <= 0x30)
-                            func_ov007_020b63e4((Ov007ItemView *)self);
+                            ItemView_Choose((Ov007ItemView *)self);
                     }
                 }
             }
@@ -658,7 +658,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
          * keep the item in a register for elem_selectable and drops 12 bytes. */
         u16 t0 = ((Ov007ItemView *)self)->item->id;
         if (t0 == 3 || t0 == 6) {
-            if (elem_selectable(elem) && func_ov007_020c1da0(0) == 0 && tp->cur.touch != 0 &&
+            if (elem_selectable(elem) && InputLock_IsSet(0) == 0 && tp->cur.touch != 0 &&
                 PickerScene_GetDisplayState()->currentState == 5 &&
                 PickerScene_IsAwaitingTap() == 0) {
                 int pos_y = elem->sprite->screenY >> 12;
@@ -676,7 +676,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
                      * just above it: reusing the bound local compiles eight bytes
                      * short. */
                     if (elem->item->state->stateWork > 0x3a)
-                        func_ov007_020b63e4((Ov007ItemView *)self);
+                        ItemView_Choose((Ov007ItemView *)self);
                 }
             }
         }
@@ -691,10 +691,10 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
         if (st->requestedState == -1)
             return;
     }
-    func_ov007_020c1d78(0);
+    InputLock_Clear(0);
 }
 
-/* Selects the view's item (func_ov007_020b63e4) if it is selectable: the
+/* Selects the view's item (ItemView_Choose) if it is selectable: the
  * same test as elem_selectable, written out. */
 void ItemView_TryChoose(Ov007ItemView *view) {
     Ov007Item *p = view->item;
@@ -712,9 +712,9 @@ void ItemView_TryChoose(Ov007ItemView *view) {
     }
     if (t0) {
         int ok = 1;
-        if (func_ov007_020b79e4()) {
+        if (MessageWindow_IsActive()) {
             int special = 0;
-            if (func_ov007_020b79e4()) {
+            if (MessageWindow_IsActive()) {
                 unsigned short id2 = view->item->id;
                 int x = ok;
                 if (id2 != 0x16 && id2 != 0x17)
@@ -730,12 +730,12 @@ void ItemView_TryChoose(Ov007ItemView *view) {
     }
     if (!call_it)
         return;
-    func_ov007_020b63e4(view);
+    ItemView_Choose(view);
 }
 
 /* Runs one item view's frame unless its layout kind is 0xa or its state
- * work is 0xff: requests func_ov007_020b58e4's state, ticks the item, runs
- * the state-0 or state-2 handler, then func_ov007_020b5bf0 while the item
+ * work is 0xff: requests ItemView_GetNextState's state, ticks the item, runs
+ * the state-0 or state-2 handler, then ItemView_UpdateLook while the item
  * is visible. */
 void ItemView_Update(Ov007ItemView *view) {
     Ov007Item *o = view->item;
@@ -745,10 +745,10 @@ void ItemView_Update(Ov007ItemView *view) {
     Ov007MenuState *menu = o->state;
     if (menu->stateWork == 0xff)
         return;
-    short r = (short)func_ov007_020b58e4(view);
+    short r = (short)ItemView_GetNextState(view);
     menu = o->state;
     menu->requestedState = r;
-    func_ov007_020ae834(o);
+    Item_Update(o);
     menu = o->state;
     switch (menu->currentState) {
     case 0:
@@ -767,14 +767,14 @@ void ItemView_Update(Ov007ItemView *view) {
     }
     if (o->visible == 0)
         return;
-    func_ov007_020b5bf0(view);
+    ItemView_UpdateLook(view);
 }
 
 /* Keeps the view's sprite on its item: when the item's position moved
  * since the last frame the sprite is re-placed for `camera`
- * (func_ov007_020c4388); while the item is visible the sprite is drawn
- * (func_ov007_020c421c). */
-void func_ov007_020b4464(Ov007ItemView *view, Ov007Camera *camera) {
+ * (Sprite_UpdateWorldPos); while the item is visible the sprite is drawn
+ * (Sprite_Draw). */
+void ItemView_Draw(Ov007ItemView *view, Ov007Camera *camera) {
     int changed;
     if (view->item->visible == 0) {
         return;
@@ -786,27 +786,27 @@ void func_ov007_020b4464(Ov007ItemView *view, Ov007Camera *camera) {
     view->sprite->screenX = view->item->posX;
     view->sprite->screenY = view->item->posY;
     if (changed) {
-        func_ov007_020c4388(view->sprite, camera);
+        Sprite_UpdateWorldPos(view->sprite, camera);
     }
-    func_ov007_020c421c(view->sprite);
+    Sprite_Draw(view->sprite);
 }
 
-/* The choice word data_ov007_02103428, or 0 while func_ov007_020b79e4
+/* The choice word data_ov007_02103428, or 0 while MessageWindow_IsActive
  * returns nonzero. */
-extern "C" int func_ov007_020b4438(void) {
-    if (func_ov007_020b79e4())
+extern "C" int TwoWayChoice_GetAnswer(void) {
+    if (MessageWindow_IsActive())
         return 0;
     return data_ov007_02103428;
 }
 
 /* Opens the 0x16 / 0x17 choice: sets the choice word to 1, requests state 3
  * on both items' views, then opens the message window for `kind` (9 or 0xc
- * at the callers) with func_ov007_020b7d94. */
-extern "C" void func_ov007_020b43dc(int kind) {
+ * at the callers) with MessageWindow_Open. */
+extern "C" void TwoWayChoice_Open(int kind) {
     data_ov007_02103428 = 1;
     gMenuWork->itemViews[0x16]->item->state->requestedState = 3;
     gMenuWork->itemViews[0x17]->item->state->requestedState = 3;
-    func_ov007_020b7d94(kind);
+    MessageWindow_Open(kind);
 }
 
 /* Builds number sprite `index` (Ov007Work's numberSprites): a frame of
@@ -815,7 +815,7 @@ extern "C" void func_ov007_020b43dc(int kind) {
 Ov007Sprite *NumberSprite_Create(int index) {
     Ov007Sprite *parent = gMenuWork->itemViews[14]->sprite;
     Ov007Sprite *obj;
-    gMenuWork->numberSprites[index] = func_ov007_020c44e4(1);
+    gMenuWork->numberSprites[index] = Sprite_Create(1);
     obj = gMenuWork->numberSprites[index];
     obj->screenX = data_ov007_020d761c[index][0] << 12;
     obj->screenY = data_ov007_020d761c[index][1] << 12;
@@ -828,16 +828,16 @@ Ov007Sprite *NumberSprite_Create(int index) {
     obj->texColor0 = 1;
     obj->texS = data_ov007_020d75e0[index];
     obj->texT = data_ov007_020d75e4[index];
-    func_ov007_020c41dc(parent, obj, gMenuWork->cameras[1]);
+    Sprite_UpdateChildWorldSize(parent, obj, gMenuWork->cameras[1]);
     return obj;
 }
 
-/* Draws `number` (three digits, func_ov007_020c3598) on top of the view's
+/* Draws `number` (three digits, SplitDigits) on top of the view's
  * sprite: numberSprites[2] is stepped across the digits, each placed by its
  * width from data_ov007_020d7610 and given the digit's texel cell, and
  * numberSprites[0] is drawn at the start of the run; a negative number draws
  * numberSprites[1] instead. Bracketed by a matrix push and pop. */
-void func_ov007_020b413c(Ov007ItemView *view, int number) {
+void ItemView_DrawNumber(Ov007ItemView *view, int number) {
     Ov007Sprite *lead;
     Ov007Sprite *digit;
     s16 baseS;
@@ -847,7 +847,7 @@ void func_ov007_020b413c(Ov007ItemView *view, int number) {
     char digits[4];
 
     G3_PushMtx();
-    func_ov007_020c42f8(view->sprite);
+    Sprite_ApplyTransform(view->sprite);
     if (number >= 0) {
         char *d;
         int j;
@@ -858,7 +858,7 @@ void func_ov007_020b413c(Ov007ItemView *view, int number) {
         x = lead->screenX;
         baseS = digit->texS;
         width = 0;
-        func_ov007_020c3598(number, 3, digits, 0xa);
+        SplitDigits(number, 3, digits, 0xa);
         for (i = 0; i < 3; i++) {
             if (digits[i] >= 0)
                 width += data_ov007_020d7610[digits[i]];
@@ -873,7 +873,7 @@ void func_ov007_020b413c(Ov007ItemView *view, int number) {
             if (*d >= 0) {
                 digit->screenX += ((unsigned)widths[*d] >> 1) << 12;
                 digit->texS = (s16)(*d * digit->width + baseS);
-                func_ov007_020c4128(view->sprite, digit, gMenuWork->cameras[1]);
+                Sprite_DrawChild(view->sprite, digit, gMenuWork->cameras[1]);
                 digit->screenX += (widths[*d] - ((unsigned)widths[*d] >> 1)) << 12;
             }
             d--;
@@ -881,10 +881,10 @@ void func_ov007_020b413c(Ov007ItemView *view, int number) {
         digit->texS = baseS;
         leadX = lead->screenX;
         lead->screenX = x;
-        func_ov007_020c4128(view->sprite, lead, gMenuWork->cameras[1]);
+        Sprite_DrawChild(view->sprite, lead, gMenuWork->cameras[1]);
         lead->screenX = leadX;
     } else {
-        func_ov007_020c4128(view->sprite, gMenuWork->numberSprites[1], gMenuWork->cameras[1]);
+        Sprite_DrawChild(view->sprite, gMenuWork->numberSprites[1], gMenuWork->cameras[1]);
     }
     G3_PopMtx(1);
 }

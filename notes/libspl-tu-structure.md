@@ -26,11 +26,11 @@ mwccarm emits deferred C bodies in reverse definition order. The SM64DS ROM orde
 | `Particle_Behavior.cpp` | `SPLBehavior_ApplyConvergence`, `SPLBehavior_ApplyCollisionPlane`, `SPLBehavior_ApplySpin`, `SPLBehavior_ApplyMagnet`, `SPLBehavior_ApplyRandom`, `SPLBehavior_ApplyGravity` |
 | `spl_list.c` | `SPLList_Erase`, `SPLList_PopFront`, `SPLList_PushFront` |
 | `spl_random.c` | `SPLRandom_VecFx32_XY`, `SPLRandom_VecFx32` |
-| `Particle_Tracker.c` | `func_0204dab4`, `func_0204dc84`, `func_0204dcc0` |
+| `Particle_Tracker.c` | `func_0204dab4`, `func_0204dc84`, `DefaultTrackProjection` |
 
 `SPLUtil_SetTexture` and its stub are deliberately in `spl_emitter.c`, not `spl_draw.c`: current pokeplatinum places them in `spl_emitter.c`, and SM64DS adjacency agrees (they precede the first `SPLDraw_*` body). The directional-polygon draw routines, list back operations, and other newer APIs are absent from this image.
 
-The tracker triple is not in pokeplatinum libspl. It is separated as game code because `func_0204dc84` and `func_0204dab4` share the 0xc-byte tracking-record layout and `func_0204dcc0` is the default projection callback. That is positive internal-cohesion evidence, but the original file name is unknown; `Particle_Tracker.c` is a coined home.
+The tracker triple is not in pokeplatinum libspl. It is separated as game code because `func_0204dc84` and `func_0204dab4` share the 0xc-byte tracking-record layout and `DefaultTrackProjection` is the default projection callback. That is positive internal-cohesion evidence, but the original file name is unknown; `Particle_Tracker.c` is a coined home.
 
 ## `spl_manager.c` residual question
 

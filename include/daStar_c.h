@@ -41,7 +41,7 @@ struct daPly_c;
 struct dCamera_c;
 
 struct daStar_c : dEnemyBase_c {
-    /* ---- state, indexing data_ov002_021109d8 (the 14-entry pointer-to-member
+    /* ---- state, indexing sStarStateTable (the 14-entry pointer-to-member
        table built by __sinit_ov002_02106e40; Behavior calls entry mState) ----
        Each handler is named for its State; its ROM address is in d_a_star.cpp. */
     enum State {
@@ -87,7 +87,7 @@ struct daStar_c : dEnemyBase_c {
         FLAG_NO_SPIN = 0x0001,
         /* Render, the drop shadow and the touch volume all need it; InitResources disables the touch volume while clear */
         FLAG_VISIBLE = 0x0002,
-        /* Render draws mAnmModel2 (the translucent star) instead of mAnmModel1;
+        /* Render draws mTransparentAnmModel (the translucent star) instead of mAnmModel;
            AddStarMarker turns marker type 2 into 3 */
         FLAG_COLLECTED_MODEL = 0x0004,
         FLAG_NO_PICKUP = 0x0008,  /* STATE_BOUNCE skips the pickup test (CheckPickup) while set */
@@ -132,8 +132,10 @@ struct daStar_c : dEnemyBase_c {
 
     dCcAcPos_c    mdCc_c;         /* 0x110 -- the touch volume: radius 100.0, height 150.0 */
     dBgCh_Actr                 mWithMeshClsn;         /* 0x150 */
-    dExtAnmModel_c mAnmModel1;                        /* 0x30c -- the normal star */
-    dExtAnmModel_c mAnmModel2; /* 0x370 -- the translucent "already collected" star */
+    dExtAnmModel_c mAnmModel;                         /* 0x30c -- the normal star: obj_star.bmd */
+    /* the translucent "already collected" star: obj_star_kara.bmd (a silver star loads
+       obj_star_silver.bmd into both) */
+    dExtAnmModel_c mTransparentAnmModel;                      /* 0x370 */
     dExtShadowModel_c                  mShadowModel;          /* 0x3d4 */
 
     Matrix4x3 mShadowMtx; /* 0x3fc */
@@ -189,7 +191,7 @@ struct daStar_c : dEnemyBase_c {
         StarFlagBits mBits;       /* the same word as bit-fields, for the tests the ROM compiles as shifts */
     };
     u8   pad_4a4[0x4];
-    Vector3 mCenter;              /* 0x4a8 -- cache for func_ov002_020e8244; zeroed each Behavior */
+    Vector3 mCenter;              /* 0x4a8 -- cache for GetCenter; zeroed each Behavior */
     u32  mParticle[4];            /* 0x4b4 -- Particle::System handles: [0] shared by effects 0x113, 0x115 and 0x2f, [1] 0x116, [2] 0x114, [3] 0x10e (silver star) */
 
     /* --- vtable --- */
@@ -225,7 +227,7 @@ struct daStar_c : dEnemyBase_c {
     void SpawnSoundObj6();
     void StopCollectSoundObj();
     void func_ov002_020e7eb4();
-    Vector3 func_ov002_020e8244();
+    Vector3 GetCenter();
     void UpdateSilverTrailEffect();
     void UpdateSparkleEffect();
     void SpawnPoseEffects();

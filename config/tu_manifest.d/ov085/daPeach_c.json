@@ -225,70 +225,70 @@
       "address": "0x0212ff34",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff3c",
       "address": "0x0212ff3c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff44",
       "address": "0x0212ff44",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff4c",
       "address": "0x0212ff4c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff54",
       "address": "0x0212ff54",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff5c",
       "address": "0x0212ff5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff64",
       "address": "0x0212ff64",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff6c",
       "address": "0x0212ff6c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff74",
       "address": "0x0212ff74",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov085_0212ff7c",
       "address": "0x0212ff7c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov085_0213055c; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPeachStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "_ZTS9daPeach_c",
@@ -440,7 +440,7 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov085_0213055c",
+      "symbol": "sPeachStateTable",
       "address": "0x0213055c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -1510,7 +1510,7 @@
       "source": "0x0212f5c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213055c",
+      "symbol": "sPeachStateTable",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213055c"

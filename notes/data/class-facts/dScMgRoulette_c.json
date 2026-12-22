@@ -303,7 +303,7 @@
         "target": "0x020ad660",
         "module": "ov004",
         "name": "_ZN11dScMgBase_c12IsAltVariantEv",
-        "note": "cross-overlay phantom hazard: 0x020ad660 is func_ov002_020ad660, _ZN10dScTitle_cD1Ev in ov003, func_ov007_020ad660 and data_ov000_020ad660 as well. dScMgBase_c is this class's grandparent and lives in ov004, so ov004's row is the one that applies."
+        "note": "cross-overlay phantom hazard: 0x020ad660 is UpdateKillByInvincibleChar, _ZN10dScTitle_cD1Ev in ov003, func_ov007_020ad660 and data_ov000_020ad660 as well. dScMgBase_c is this class's grandparent and lives in ov004, so ov004's row is the one that applies."
       }
     ]
   },

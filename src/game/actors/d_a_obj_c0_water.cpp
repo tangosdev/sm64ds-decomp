@@ -16,10 +16,11 @@
  * Notes:
  * - dBgW_KcMbg::SetFile is a header member call; its scale is fx32, a
  *   plain s32 (notes/mwccarm-codegen.md 6az).
- * - Sound::PlayLong / Sound::PlaySecretSound come from Sound.h, which now
- *   declares both. The ROM mangle is RK7Vector3 (const Vector3 &); a pointer
- *   argument is byte-identical, so this caller alone does not prove the
- *   reference spelling -- the header's definition-side reading does.
+ * - Sound::PlayLong comes from Sound.h and PlaySecretSound, a dActor_c
+ *   member, from dActor_c.h. PlayLong's ROM mangle is RK7Vector3 (const
+ *   Vector3 &); a pointer argument is byte-identical, so this caller alone
+ *   does not prove the reference spelling -- the header's definition-side
+ *   reading does.
  * - data_ov012_02111c24 / 02111c90 BTA / CLPS handles; this TU consumes
  *   them, overlay .data owns them. The 021124c8 / 021124d0 KCL / BMD
  *   handles are defined at the end of this file.
@@ -85,7 +86,7 @@ int daObjC0Water_c::InitResources() {
 
 int daObjC0Water_c::Behavior() {
     if (mWasJustDrained != 0)
-        Sound::PlaySecretSound(this, &mSoundTimer);
+        PlaySecretSound(&mSoundTimer);
     if (mPos.y <= mLoweredY) {
         mPos.y = mLoweredY;
     } else if (gSaveBlock.file.flags2 & 0x80000) {

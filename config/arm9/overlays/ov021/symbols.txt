@@ -230,7 +230,7 @@ gNewsLiftPlatformOffsets kind:bss addr:0x02114a20
 data_ov021_02114a2c kind:bss addr:0x02114a2c
 data_ov021_02114a38 kind:bss addr:0x02114a38
 data_ov021_02114a44 kind:bss addr:0x02114a44
-data_ov021_02114a50 kind:bss addr:0x02114a50
+gCvGoroRockModelFile kind:bss addr:0x02114a50
 @887 kind:bss addr:0x02114a58
 gCvShutterCollisionFile kind:bss addr:0x02114a64
 gCvShutterModelFile kind:bss addr:0x02114a6c

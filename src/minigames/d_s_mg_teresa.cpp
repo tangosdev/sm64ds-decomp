@@ -2213,10 +2213,6 @@ void dScMgTeresa_c::OnNewRecord()
    signature must repeat the base declaration exactly, or mwcc appends a slot
    instead of overriding. */
 void dScMgTeresa_c::StartRound(int reset) {
-    /* volatile: the cartridge stores the fill value to the stack and reloads
-       it (strh/ldrh [sp]) before MIi_CpuClear16. Plain locals, by-value and
-       by-reference wrappers all fold the constant; no other spelling found. */
-    volatile unsigned short val;
     if (reset == 0) {
         /* `const` on the read is load-bearing: without it mwcc CSEs the +0xbc
            field address into its own register (add r2,r4,#0xbc / ldr [r2] /
@@ -2237,8 +2233,7 @@ void dScMgTeresa_c::StartRound(int reset) {
     Marker_Show();
     SpawnBoos();
     char *dst = (char *)G2S_GetBG0CharPtr();
-    val = 0x1111;
-    MI_CpuFill16(dst, val, 0x6000);
+    MI_CpuFill16(dst, 0x1111, 0x6000);
     mSceneState = 0;
     FreeGfxSlotsById(0x1d);
     mBannerTimer = 32;
@@ -2278,21 +2273,15 @@ s32 dScMgTeresa_c::InitResources()
     void *f1;
     void *f2;
     void *t;
-    /* volatile: each fill value round-trips through the stack before
-       MIi_CpuClear16, as in StartRound. */
-    volatile u16 fa;
-    volatile u16 fb;
-    volatile u16 fc;
+    /* The sub BG0 screen clear is MI_CpuFill16(p, 0, ...), as in
+       dScMgPachinko_c::InitResources: with MI_CpuClear16 its value
+       temporary's stack slot comes after the next fill's. */
     G2_SetBG2Priority(0);
     G2_BG2Mosaic(0);
     G2_SetBG2Offset(0, 0);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x10000);
-    {
-        void *p = G2_GetBG2ScrPtr();
-        fa = 0x5300;
-        MI_CpuFill16(p, fa, 0x800);
-    }
+    MI_CpuFill16(G2_GetBG2ScrPtr(), 0x5300, 0x800);
     gMainScreenLayers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(0);
     G2_BG3Mosaic(0);
@@ -2320,17 +2309,9 @@ s32 dScMgTeresa_c::InitResources()
     G2S_BG0Mosaic(0);
     G2S_SetBG0Offset(0, 0);
     G2S_SetBG0Priority(0);
-    {
-        void *p = G2S_GetBG0ScrPtr();
-        fb = 0;
-        MI_CpuFill16(p, fb, 0x800);
-    }
+    MI_CpuFill16(G2S_GetBG0ScrPtr(), 0, 0x800);
     InitBrush(0, 0, 0);
-    {
-        void *p = G2S_GetBG0CharPtr();
-        fc = 0x1111;
-        MI_CpuFill16(p, fc, 0x6000);
-    }
+    MI_CpuFill16(G2S_GetBG0CharPtr(), 0x1111, 0x6000);
     gSubScreenLayers |= 4;
     G2S_SetBG2Priority(1);
     G2S_BG2Mosaic(0);

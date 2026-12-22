@@ -12,7 +12,7 @@
  * off emits D1, D0, then a homeless D2, and .text follows source order.
  */
 // What stays, and why:
-// - Vec3_Asr, func_02012694 and func_ov002_020ad660 have no shared header,
+// - Vec3_Asr, func_02012694 and UpdateKillByInvincibleChar have no shared header,
 //   so they keep a local extern "C" block.
 // - Behavior tests the two Yoshi-mouth flags and the hitter's actor ID
 //   through int flag locals. Tested inline, the branches change shape.
@@ -199,7 +199,7 @@ int daFPknBall_c::Behavior() {
             return 1;
     }
 
-    clsnResult = this->func_ov002_020ad660(&mWithMeshClsn, 0, 2);
+    clsnResult = this->UpdateKillByInvincibleChar(&mWithMeshClsn, 0, 2);
     if (clsnResult != 0) {
         if (clsnResult == 2) {
             dustPos1 = mPos;

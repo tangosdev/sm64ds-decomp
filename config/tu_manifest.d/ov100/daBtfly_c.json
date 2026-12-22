@@ -266,7 +266,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x43b animation handle"
     },
     {
-      "symbol": "data_ov100_02148628",
+      "symbol": "sBtflyStateTable",
       "address": "0x02148628",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -296,7 +296,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'RandomIntInternal' differs between the legacy file that used to hold _ZN9daBtfly_c6State5Ev and the one that held _ZN9daBtfly_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the TU keeps one file-scope spelling, int RandomIntInternal(int *seed), shared by State0, State4, State5 and InitResources. Verified: rombuild 106/106 exact, linkcheck 15/15.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210d9d8' differs between the legacy file that used to hold _ZN9daBtfly_c16CleanupResourcesEv and the one that held _ZN9daBtfly_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the TU keeps one file-scope spelling, extern SharedFilePtr, used by InitResources and CleanupResources. Verified: rombuild 106/106 exact, linkcheck 15/15.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gButterflyFlyAnimationFile' differs between the legacy file that used to hold _ZN9daBtfly_c16CleanupResourcesEv and the one that held _ZN9daBtfly_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the TU keeps one file-scope spelling, extern SharedFilePtr, used by InitResources and CleanupResources. Verified: rombuild 106/106 exact, linkcheck 15/15.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov100_02148668' differs between the legacy file that used to hold _ZN9daBtfly_c16CleanupResourcesEv and the one that held _ZN9daBtfly_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the TU keeps one file-scope spelling, extern SharedFilePtr, used by InitResources and CleanupResources. Verified: rombuild 106/106 exact, linkcheck 15/15.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gIronBallModelFile' differs between the legacy file that used to hold _ZN9daBtfly_c16CleanupResourcesEv and the one that held _ZN9daBtfly_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the TU keeps one file-scope spelling, extern SharedFilePtr, used by InitResources and CleanupResources. Verified: rombuild 106/106 exact, linkcheck 15/15.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gButterflyModelFile' differs between the legacy file that used to hold _ZN9daBtfly_c16CleanupResourcesEv and the one that held _ZN9daBtfly_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: the TU keeps one file-scope spelling, extern SharedFilePtr, used by InitResources and CleanupResources. Verified: rombuild 106/106 exact, linkcheck 15/15.",
     "RTTI/vtable licensing: this TU is the key-function TU for the class. Its object emits _ZTV9daBtfly_c (0x84) plus the ancestor RTTI chain (_ZTI/_ZTS for daBtfly_c, dActor_c, dBase_c, fBase_c) into .data. The manifest sections list is .text ONLY, so a later promotion will fail isolate with 'unlicensed content in text-only multi-symbol object' until a .data range is licensed here. Text-verification is unaffected.",
     "ROM homes, from config/arm9/overlays/ov100/symbols.txt: _ZTV9daBtfly_c at 0x02147e9c, aliased at the same address by _ZTV9daBtfly_c; the class's ROM RTTI name is daBtfly_c (_ZTS at 0x02147e60, _ZTI at 0x02147e6c). All sit in the ov100 .data range 0x02147e20..0x02148600, outside this TU's .text span. g_profile_BUTTERFLY at 0x02147e78 is interleaved between the RTTI records and the vtable, so a .data license here is not one contiguous interval.",
@@ -905,7 +905,7 @@
       "source": "0x021474d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148628",
+      "symbol": "sBtflyStateTable",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148628"

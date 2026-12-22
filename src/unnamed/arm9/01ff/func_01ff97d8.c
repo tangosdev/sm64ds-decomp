@@ -9,7 +9,7 @@
 // word of a pair). The first entry is a three-way compare that returns 0, 1 or 2; the
 // others are the ==, !=, <, <= ... predicates the compiler calls for float and double
 // comparisons. config/arm9/itcm/symbols.txt names four of the interior entries
-// (func_01ff98f4, func_01ff99a4, _deq at 0x01ff9d40, func_01ff9e2c); the lcf defines them
+// (func_01ff98f4, func_01ff99a4, _deq at 0x01ff9d40, _dls); the lcf defines them
 // inside this block's object. Splitting the block into one source per entry is matching
 // work that has not been done.
 //

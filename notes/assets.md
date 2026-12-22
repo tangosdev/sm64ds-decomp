@@ -52,17 +52,17 @@ literal in matched source does not mean grepping a TSV. It accepts a handle lite
 (`1570`, `0x622`), a path fragment (`kb1_ball`), or an owner symbol
 (`data_ov044_02111680`), and prints the asset path, kind, size, the separate NitroFS
 file ID, the `ASSET_HANDLE_*` constant, and every loader call site found by the
-`references` command. An integer is always read as a runtime handle; values at or
-above `0x8000` report that they bypass the overlay 0 table rather than resolving to
-a wrong name. It exits non-zero when a query does not resolve.
+`references` command. An integer below `0x8000` is read as a runtime handle; a
+value at or above `0x8000` is an archive id and resolves to the NARC member's own
+path. It exits non-zero when a query does not resolve.
 
 These are evidence for review, not automatic renames. A candidate is marked
 `high` only when one anonymous owner maps to one asset and the proposed name does
 not collide with another owner. Reused owners, duplicate names, and initializer
-files consumed by multiple actors are downgraded or blocked explicitly. Large
-values such as `0x9807` bypass the runtime table and remain
-`encoded-or-unresolved` until their archive/flag semantics are proved; masking them
-into a plausible path would create false names.
+files consumed by multiple actors are downgraded or blocked explicitly. Values
+at or above `0x8000`, such as `0x9807`, are archive ids (the archive's first id plus
+the member index). `resolve` decodes them; the `references` report still marks them
+`encoded-or-unresolved`.
 
 The candidate data is especially useful for three cleanup passes that should
 remain independently reviewable:

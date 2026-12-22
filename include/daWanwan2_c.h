@@ -50,7 +50,7 @@ struct daWanwan2_c : dEnemyBase_c {
     /* The current state: a pair of pointers-to-member (enter, execute) that
        SetState stores and calls and Behavior calls every frame --
        see ChompState in src/game/actors/d_a_wanwan2.cpp. */
-    void               *mStatePair;         /* 0x668 */
+    ChompState *mStatePair; /* 0x668 */
     u8  pad_66c[0x34];
     /* Counts how many times func_ov100_021437d4 has stepped the chain; the
        links bob on a sine of it. Neither InitResources nor the factory
@@ -120,6 +120,8 @@ struct daWanwan2_c : dEnemyBase_c {
     void func_ov100_021435e8();
     void func_ov100_021437d4();
     int SetState(ChompState *p);
+    int func_ov100_02143aa4();
+    int func_ov100_02143ae0();
 };
 
 typedef char daWanwan2_c_size_must_be_0x7a4[sizeof(daWanwan2_c) == 0x7a4 ? 1 : -1];

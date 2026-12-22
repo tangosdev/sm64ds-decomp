@@ -95,14 +95,14 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov033_021124c0",
+      "symbol": "gTtObjFutaCollisionFile",
       "address": "0x021124c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision file handle constructed with file ID 1734"
     },
     {
-      "symbol": "data_ov033_021124c8",
+      "symbol": "gTtObjFutaModelFile",
       "address": "0x021124c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -531,7 +531,7 @@
       "source": "0x02111a34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov033_021124c8",
+      "symbol": "gTtObjFutaModelFile",
       "addend": 0,
       "target_module": "ov033",
       "target_address": "0x021124c8"
@@ -561,7 +561,7 @@
       "source": "0x02111a44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov033_021124c0",
+      "symbol": "gTtObjFutaCollisionFile",
       "addend": 0,
       "target_module": "ov033",
       "target_address": "0x021124c0"

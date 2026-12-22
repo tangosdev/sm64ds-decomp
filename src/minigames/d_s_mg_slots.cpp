@@ -66,6 +66,12 @@ enum dScMgSlots_AssetId {
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 
+extern OamAttr data_ov006_0213ac34[1];
+OamAttr *sSlotLamp1Sprite = data_ov006_0213ac34;
+OamAttr data_ov006_0213ac34[1] = {
+    {0x00e0, 0xc1e0, 0x5018, 0xffff},
+};
+
 #pragma defer_codegen off
 /* Codegen is deferred by default in mwccarm 2004/b56, which is why its
  * optimisation pragmas are otherwise file-global last-wins. With it off, the
@@ -1339,7 +1345,6 @@ s32 dScMgSlot1_c::Behavior() {
  * with a stepped pointer: indexing it as tbl[j * 21 + i] measured 0x4cc vs
  * 0x4bc. Folding the two fill loops onto one counter measured 13 words off. */
 s32 dScMgSlot1_c::InitResources() {
-    volatile unsigned short fill;
     int i, j;
 
     G2_SetBG2Priority(2);
@@ -1393,11 +1398,7 @@ s32 dScMgSlot1_c::InitResources() {
     LoadCompressedFileAt(ASSET_D_2D_BADWIZER_NSC_BIN, (char *)G2S_GetBG1ScrPtr() + 0x800);
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_SLOT_DOWN_NSC_BIN, G2S_GetBG2ScrPtr());
 
-    {
-        char *d3 = (char *)G2S_GetBG3ScrPtr();
-        fill = 0x43e4;
-        MI_CpuFill16(d3, fill, 0x800);
-    }
+    MI_CpuFill16(G2S_GetBG3ScrPtr(), 0x43e4, 0x800);
 
     LoadCompressedFileAt(sSlotNcgByLanguage[GetGameLanguage()], G2_GetOBJCharPtr());
     LoadCompressedFileAt(sSlotNcgByLanguage[GetGameLanguage()], G2S_GetOBJCharPtr());

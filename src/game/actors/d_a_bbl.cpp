@@ -23,8 +23,8 @@
 
 /* The two .bss state tables. __sinit copies the .data member-pointer
  * constants into them. */
-extern daBbl_c::State data_ov064_0211c7b8;
-extern daBbl_c::State data_ov064_0211c7c8;
+extern daBbl_c::State sBblFountainState;
+extern daBbl_c::State sBblJumpState;
 
 /* The BUBBLE profile's factory. `new` alone reproduces the body: the 0x31c
  * fBase_c::operator new call, the base C2, the vptr store and the two member
@@ -70,9 +70,9 @@ int daBbl_c::InitResources() {
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     if (mJumps != 0) {
-        SetState(&data_ov064_0211c7c8);
+        SetState(&sBblJumpState);
     } else {
-        SetState(&data_ov064_0211c7b8);
+        SetState(&sBblFountainState);
     }
     return 1;
 }
@@ -225,11 +225,11 @@ int daBbl_c::ExecuteJump() {
 
 /* Declaration order is the retail __sinit order: the fountain table, then
  * the jumping table. */
-daBbl_c::State data_ov064_0211c7b8 = {
+daBbl_c::State sBblFountainState = {
     &daBbl_c::EnterFountain,
     &daBbl_c::ExecuteFountain,
 };
-daBbl_c::State data_ov064_0211c7c8 = {
+daBbl_c::State sBblJumpState = {
     &daBbl_c::EnterJump,
     &daBbl_c::ExecuteJump,
 };

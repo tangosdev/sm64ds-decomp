@@ -143,8 +143,9 @@ struct daDemo_c : dActor_c {
             s32 targetY;     /* 0x20 */
             s32 orbitTravel; /* 0x24 - sum of angSpeed; 0x10000 is one turn */
             /* Handed by UpdateStars to SpawnSparkle, which stores them in
-               the kira callback's unk308/unk30c before spawning the
-               sparkle; they ease up from 0x199 to 0x1000 and 0x800. */
+               the kira callback's emissionCount/initVelPositionAmplifier
+               before spawning the sparkle; they ease up from 0x199 to 0x1000
+               and 0x800. */
             s32 kiraDefParam; /* 0x28 */
             s16 kiraSysParam; /* 0x2c */
             u16 heading;      /* 0x2e - angle stepped toward the target */

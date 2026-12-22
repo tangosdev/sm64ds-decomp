@@ -206,7 +206,7 @@ void FlowerFace::Draw() {
     light.y = 0;
     light.z = -0xff8;
     func_0203cd80(&light, 0);
-    func_0203ccd4(&light, 0x600);
+    Vec3_RotateY(&light, 0x600);
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
 
@@ -585,9 +585,9 @@ void Presenter::Draw() {
     fillLight.z = -0xff8;
     mFace.func_02016a04(0x3d6d);
     func_0203cd80(&keyLight, -0x2000);
-    func_0203ccd4(&keyLight, 0x2000);
+    Vec3_RotateY(&keyLight, 0x2000);
     func_0203cd80(&fillLight, 0x4200);
-    func_0203ccd4(&fillLight, 0x7000);
+    Vec3_RotateY(&fillLight, 0x7000);
 
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
@@ -989,10 +989,10 @@ void Dealer::Draw() {
     spinLight.y = 0;
     spinLight.z = -0xff8;
     func_0203cd80(&keyLight, -0x1000);
-    func_0203ccd4(&keyLight, 0x1000);
+    Vec3_RotateY(&keyLight, 0x1000);
 
     angle = mLightAngle;
-    func_0203ccd4(&spinLight, angle);
+    Vec3_RotateY(&spinLight, angle);
 
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
     G3_LightVector(GX_LIGHTID_1, spinLight.x, spinLight.y, spinLight.z);
@@ -1014,9 +1014,9 @@ void Dealer::Draw() {
         }
     }
 
-    mTable.func_020169d8(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
-    mTable.func_020169d8(4, 0x6318);
-    mTable.func_020169d8(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
+    mTable.SetMaterialEmission(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
+    mTable.SetMaterialEmission(4, 0x6318);
+    mTable.SetMaterialEmission(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
 
     mModel.Render(0);
     mWalker.Draw();

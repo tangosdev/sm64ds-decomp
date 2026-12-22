@@ -42,11 +42,9 @@
  *   grows 4 bytes. The load state keeps an unused Vector3 that holds the
  *   ROM's 0x1c frame. The smoke rotation is read as three u16 words: copied
  *   as a Vector3_16 the compiler loads it with ldrsh, the ROM with ldrh.
- * Leftover: the water bomb's model file handles (data_ov098_0213c91c,
+ * Leftover: the water bomb's model file handles (gWaterBombModelFile,
  *   d_a_wbm.cpp's; data_ov002_0210da38, ov002's) and the particle rotation
- *   (data_ov098_0213c63c) are unnamed rows this TU does not own;
- *   func_ov002_020df300 / daPly_c::TryEnterCannonState is an unnamed
- *   daPly_c helper.
+ *   (data_ov098_0213c63c) are unnamed rows this TU does not own.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -69,8 +67,8 @@ enum d_a_cnn_AssetId { ASSET_HOUDAI_BMD = 0x045e };
 typedef void (daCnn_c::*State)();
 
 /* The two models the water bomb loads (d_a_wbm.cpp defines
-   data_ov098_0213c91c), which InitResources preloads for the bombs it fires. */
-extern ModelFile data_ov098_0213c91c;
+   gWaterBombModelFile), which InitResources preloads for the bombs it fires. */
+extern ModelFile gWaterBombModelFile;
 extern ModelFile data_ov002_0210da38;
 /* The smoke particles' base rotation, x/y/z. */
 extern u16 data_ov098_0213c63c[3];
@@ -82,7 +80,7 @@ extern "C" {
 int AngleDiff(int a, int b);
 short GetAngleToCamera(int playerNo);
 
-int func_ov002_020df300(daPly_c *player);
+int StartCannonAim(daPly_c *player);
 }
 
 /* ------------------------------------------------------------------------
@@ -91,7 +89,7 @@ int func_ov002_020df300(daPly_c *player);
  * its destructor, then copies the pointers from .data. InitResources feeds
  * the model to dExtSimpleModel_c::LoadFile.
  * ------------------------------------------------------------------------ */
-ModelFile data_ov098_0213c8e8(ASSET_HOUDAI_BMD);
+ModelFile gHoudaiModelFile(ASSET_HOUDAI_BMD);
 
 /* The member pointers the initializer copies into the table
    (0x0213c644..0x0213c664 in .data, an unclaimed run). Each record is one
@@ -121,7 +119,7 @@ daCnn_c *daCnn_c_classInit() {
 
 /* -------------------------------------------------------------------------- */
 int daCnn_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov098_0213c8e8);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gHoudaiModelFile);
     mModel.SetFile(file, 1, -1);
     mBarrelRestY = mModel.data.bones[1].transY;
     mVariant = param1 & 3;
@@ -150,7 +148,7 @@ int daCnn_c::InitResources() {
         mdCcAc_c.Init(this, 0x50000, 0x12c000, 0x800004, 0);
     }
 
-    dExtSimpleModel_c::LoadFile(data_ov098_0213c91c);
+    dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
     dExtSimpleModel_c::LoadFile(data_ov002_0210da38);
     return 1;
 }
@@ -178,8 +176,8 @@ int daCnn_c::Render() {
 
 /* -------------------------------------------------------------------------- */
 int daCnn_c::CleanupResources() {
-    data_ov098_0213c8e8.Release();
-    data_ov098_0213c91c.Release();
+    gHoudaiModelFile.Release();
+    gWaterBombModelFile.Release();
     data_ov002_0210da38.Release();
     return 1;
 }
@@ -374,7 +372,7 @@ void daCnn_c::StateWaitForRider() {
    (and turned with it until step 3) while the cannon
      0  rises out of the ground to its spawn height and shakes the camera,
      1  turns to mTargetAngleY,
-     2  tilts its barrel up and hands the rider over to func_ov002_020df300,
+     2  tilts its barrel up and hands the rider over to StartCannonAim,
      3  follows the camera until the rider has been shot out,
      4  sinks back into the ground and returns to waiting. */
 void daCnn_c::StateLoad() {
@@ -440,7 +438,7 @@ void daCnn_c::StateLoad() {
             break;
         if (!ApproachLinear(mAngle.x, 0x2000, 0x200))
             break;
-        if (!func_ov002_020df300(mPlayer))
+        if (!StartCannonAim(mPlayer))
             break;
         Sound::PlayBank3(0x14e, mCamSpacePos);
         mTimer = 0;

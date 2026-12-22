@@ -407,7 +407,7 @@
       "evidence": "animation resource handle constructed with file ID 0x38c"
     },
     {
-      "symbol": "data_ov084_02130cd0",
+      "symbol": "gKuriboStretchAnimationFile",
       "address": "0x02130cd0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -421,28 +421,28 @@
       "evidence": "animation resource handle constructed with file ID 0x387"
     },
     {
-      "symbol": "data_ov084_02130ce0",
+      "symbol": "gKuriboRollingAnimationFile",
       "address": "0x02130ce0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x388"
     },
     {
-      "symbol": "data_ov084_02130ce8",
+      "symbol": "gKuriboWalkAnimationFile",
       "address": "0x02130ce8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x38d"
     },
     {
-      "symbol": "data_ov084_02130cf0",
+      "symbol": "gKuriboRunAnimationFile",
       "address": "0x02130cf0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x389"
     },
     {
-      "symbol": "data_ov084_02130cf8",
+      "symbol": "gKuriboModelModelFile",
       "address": "0x02130cf8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -460,14 +460,14 @@
       "address": "0x02130d08",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov084_02130cf0"
+      "evidence": "compiler-generated destructor-registration node for gKuriboRunAnimationFile"
     },
     {
       "symbol": "@1944",
       "address": "0x02130d14",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov084_02130cf8"
+      "evidence": "compiler-generated destructor-registration node for gKuriboModelModelFile"
     },
     {
       "symbol": "@1945",
@@ -481,21 +481,21 @@
       "address": "0x02130d2c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov084_02130ce8"
+      "evidence": "compiler-generated destructor-registration node for gKuriboWalkAnimationFile"
     },
     {
       "symbol": "@1947",
       "address": "0x02130d38",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov084_02130ce0"
+      "evidence": "compiler-generated destructor-registration node for gKuriboRollingAnimationFile"
     },
     {
       "symbol": "@1948",
       "address": "0x02130d44",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov084_02130cd0"
+      "evidence": "compiler-generated destructor-registration node for gKuriboStretchAnimationFile"
     },
     {
       "symbol": "@1949",
@@ -593,13 +593,13 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c9TrackStarEjj' differs between the legacy file that used to hold TrackSilverStar and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was the same ROM symbol spelled differently by another legacy file's deslop -- parameter names, or pointer, integer and return-type spelling -- not a different symbol. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN17dExtAnmMaterial_c7SetFileER8BMA_Filei5Fix12IiEj' differs between the legacy file that used to hold UpdateYoshiEatAndHit and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was the same ROM symbol spelled differently by another legacy file's deslop -- parameter names, or pointer, integer and return-type spelling -- not a different symbol. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold UpdateYoshiEatAndHit and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was the same ROM symbol spelled differently by another legacy file's deslop -- parameter names, or pointer, integer and return-type spelling -- not a different symbol. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_02130cf8' differs between the legacy file that used to hold UpdateYoshiEatAndHit and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED in favour of the SECOND, `extern SharedFilePtr data_ov084_02130cf8;`, and the marker is gone from the source. The symbol has no definition anywhere in the tree, so tools/check_decl_agreement.py settles it by voting among the declarations. Before this fold the typed spelling held the vote 2-2 on the tie-break, carried by src/_ZN7daKrb_c13InitResourcesEv.cpp and src/func_ov074_02122634.cpp. Folding three of this symbol's declarers into one file dropped the typed side to a single vote and handed the reference to `char`, which then reported src/func_ov074_02122634.cpp -- a file nothing in this change touches -- as a new contradiction. Declaring the class here restores the vote and costs nothing: the TU already includes SharedFilePtr.h, already passed the handle to dExtSimpleModel_c::LoadFile and SharedFilePtr::Release through a cast, and the four remaining `[1]` reads are now the SHARED_FILE macro over the same address. Re-verified 35/35 MATCH, objisolate clean, after the change.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_02130ce8' differs between the legacy file that used to hold func_ov084_0212a6f8 and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was the same ROM symbol spelled differently by another legacy file's deslop -- parameter names, or pointer, integer and return-type spelling -- not a different symbol. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gKuriboModelModelFile' differs between the legacy file that used to hold UpdateYoshiEatAndHit and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED in favour of the SECOND, `extern SharedFilePtr gKuriboModelModelFile;`, and the marker is gone from the source. The symbol has no definition anywhere in the tree, so tools/check_decl_agreement.py settles it by voting among the declarations. Before this fold the typed spelling held the vote 2-2 on the tie-break, carried by src/_ZN7daKrb_c13InitResourcesEv.cpp and src/func_ov074_02122634.cpp. Folding three of this symbol's declarers into one file dropped the typed side to a single vote and handed the reference to `char`, which then reported src/func_ov074_02122634.cpp -- a file nothing in this change touches -- as a new contradiction. Declaring the class here restores the vote and costs nothing: the TU already includes SharedFilePtr.h, already passed the handle to dExtSimpleModel_c::LoadFile and SharedFilePtr::Release through a cast, and the four remaining `[1]` reads are now the SHARED_FILE macro over the same address. Re-verified 35/35 MATCH, objisolate clean, after the change.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gKuriboWalkAnimationFile' differs between the legacy file that used to hold func_ov084_0212a6f8 and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was the same ROM symbol spelled differently by another legacy file's deslop -- parameter names, or pointer, integer and return-type spelling -- not a different symbol. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_0213089c' differs between the legacy file that used to hold func_ov084_0212a774 and the one that held _ZN7daKrb_c13InitResourcesEv; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was the same ROM symbol spelled differently by another legacy file's deslop -- parameter names, or pointer, integer and return-type spelling -- not a different symbol. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'Vector3') differs between the legacy file that used to hold UpdateYoshiEatAndHit and the one that held ReactToCollision; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was a local shadow declaration from another legacy file's deslop that the real header type supersedes, not a different type. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'Vector3') differs between the legacy file that used to hold UpdateYoshiEatAndHit and the one that held func_ov084_0212a774; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was a local shadow declaration from another legacy file's deslop that the real header type supersedes, not a different type. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
     "tubuild create warning (RESOLVED): CONFLICT: local declaration ('typedef', 'Vector3') differs between the legacy file that used to hold UpdateYoshiEatAndHit and the one that held UpdateMinionWalk; kept the first, the other is commented out for review. RESOLVED: the marker is gone from src/game/actors/d_a_krb.cpp and the kept declaration stands. The alternate was a local shadow declaration from another legacy file's deslop that the real header type supersedes, not a different type. It was never applied, so dropping the commented-out text leaves what the TU compiles against unchanged. The file's own header comment records the per-symbol reasoning for the spellings that were a judgement call.",
-    "tools/tubuild.py create emitted 68 warnings for this TU (2 RAW members it could not split, 63 extern-declaration conflicts and 3 conflicting local `Vector3` typedefs). ALL 68 are resolved in the shipped source; the file compiles clean and verifies 35/35. The 66 per-conflict warnings above are the generator's own, restored verbatim -- this note originally replaced them, which left every conflict marker in the source unrecorded and is what tools/check_tubuild_conflicts.py reports. What the resolutions were: the shadow `dActor_c`, `Vector3`, `dCapEnemy_c` and `SharedFilePtr` types were deleted in favour of the real headers; the four two-word shared-file handles (data_ov084_02130ce0/ce8/cf0/cf8) were unified on ONE spelling, `extern void *X[]`, after the legacy files disagreed five ways about the same symbols; AddCap and DestroyIfCapNotNeeded became real dCapEnemy_c methods because decl_dCapEnemy_c.h declares both with EMPTY parameter lists and cannot be mixed with include/dCapEnemy_c.h; and the local `extern s32 AngleDiff(s16,s16)` gave way to decl_common.h's `extern int AngleDiff(int,int)`.",
+    "tools/tubuild.py create emitted 68 warnings for this TU (2 RAW members it could not split, 63 extern-declaration conflicts and 3 conflicting local `Vector3` typedefs). ALL 68 are resolved in the shipped source; the file compiles clean and verifies 35/35. The 66 per-conflict warnings above are the generator's own, restored verbatim -- this note originally replaced them, which left every conflict marker in the source unrecorded and is what tools/check_tubuild_conflicts.py reports. What the resolutions were: the shadow `dActor_c`, `Vector3`, `dCapEnemy_c` and `SharedFilePtr` types were deleted in favour of the real headers; the four two-word shared-file handles (gKuriboRollingAnimationFile/ce8/cf0/cf8) were unified on ONE spelling, `extern void *X[]`, after the legacy files disagreed five ways about the same symbols; AddCap and DestroyIfCapNotNeeded became real dCapEnemy_c methods because decl_dCapEnemy_c.h declares both with EMPTY parameter lists and cannot be mixed with include/dCapEnemy_c.h; and the local `extern s32 AngleDiff(s16,s16)` gave way to decl_common.h's `extern int AngleDiff(int,int)`.",
     "func_ov002_020aea30 is declared VARIADIC here, and that is a deliberate resolution of a real contradiction, not a shortcut. src/func_ov002_020aea30.cpp records FOUR parameters and func_ov084_0212a774 passes a literal 7 in r3 -- but the ROM's call inside ReactToCollision, at 0x0212a4f4, sets only r0/r1/r2 (mov r0,r7 / mov r1,r6 / add r2,r7,#0x1b4 / bl 0x20aea30) and never materialises r3. Disassembled from extracted/dsd/arm9_overlays/ov084.bin. The two legacy files therefore declared different arities, which one TU cannot hold; `...` lets each call site materialise exactly the registers the ROM materialises. Both call sites MATCH.",
     "`#pragma optimize_for_size on` was carried out of a legacy member by the generator and had to be REMOVED. Under deferred codegen a non-long_calls pragma is FILE-GLOBAL last-wins, so one member's pragma silently recompiled every other member: with it present this TU verified 15/32, without it 31/32. `#pragma opt_common_subs off`, recorded against _ZN7daKrb_c6RenderEv, was never carried and is not needed -- Render MATCHes without it.",
     "The last byte difference was UpdateChaseRadius, built 0xa4 against the ROM's 0x94. Cause: the legacy shard is a .c file compiled -lang c99, where `x == 1` has type int; inside this TU it compiles as C++, where it is a `bool`, and the C++ front end materialises the boolean (moveq r1,#1 / movne r1,#0) instead of predicating the store off the compare the way the ROM does (moveq r0,#0 / strheq r0,[r1,#0x58]). Holding the raw word and comparing in the `if` condition restores the ROM's if-conversion and the +4 words disappear. Any .c-derived member that assigns a comparison to an int is exposed to this when it is folded into a C++ TU.",
@@ -1909,7 +1909,7 @@
       "source": "0x021304d4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cf8",
+      "symbol": "gKuriboModelModelFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cf8"
@@ -1959,7 +1959,7 @@
       "source": "0x021304f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130ce8",
+      "symbol": "gKuriboWalkAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130ce8"
@@ -1989,7 +1989,7 @@
       "source": "0x02130500",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130ce0",
+      "symbol": "gKuriboRollingAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130ce0"
@@ -2009,7 +2009,7 @@
       "source": "0x02130508",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cd0",
+      "symbol": "gKuriboStretchAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cd0"
@@ -2089,7 +2089,7 @@
       "source": "0x02130534",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cf0",
+      "symbol": "gKuriboRunAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cf0"
@@ -2169,7 +2169,7 @@
       "source": "0x02130278",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130ce8",
+      "symbol": "gKuriboWalkAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130ce8"
@@ -2179,7 +2179,7 @@
       "source": "0x0213027c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130ce0",
+      "symbol": "gKuriboRollingAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130ce0"
@@ -2189,7 +2189,7 @@
       "source": "0x02130280",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cd0",
+      "symbol": "gKuriboStretchAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cd0"
@@ -2229,7 +2229,7 @@
       "source": "0x02130290",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130cf0",
+      "symbol": "gKuriboRunAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130cf0"

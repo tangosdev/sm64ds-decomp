@@ -73,7 +73,7 @@ extern void func_02012694(unsigned int id, const Vector3 *pos);
 
 /* The GORO_ROCK model handle, constructed with file ID 1492 by the
  * compiler's __sinit_d_a_grock.cpp at overlay load. */
-extern ModelFile data_ov021_02114a50;
+extern ModelFile gCvGoroRockModelFile;
 
 /* D1 stores this vtable, destroys the members in reverse declaration order,
  * then dEnemyBase_c::~dEnemyBase_c. D0 adds dEnemyBase_c's operator delete. */
@@ -229,7 +229,7 @@ void daGrock_c::ApplyGravityAndMove() {
 }
 
 int daGrock_c::CleanupResources() {
-    data_ov021_02114a50.Release();
+    gCvGoroRockModelFile.Release();
     return 1;
 }
 
@@ -327,10 +327,10 @@ int daGrock_c::InitResources() {
     mTrackStarID = -1;
     mSpawnCount = 0;
 
-    dExtSimpleModel_c::LoadFile(data_ov021_02114a50);
+    dExtSimpleModel_c::LoadFile(gCvGoroRockModelFile);
 
     if (mType >= kGrockRolling) {
-        if (mModel.SetFile((BMD_File *)data_ov021_02114a50.filePtr, 1, 1) == 0)
+        if (mModel.SetFile((BMD_File *)gCvGoroRockModelFile.filePtr, 1, 1) == 0)
             return 0;
         if (mShadowModel.InitCylinder() == 0)
             return 0;
@@ -385,7 +385,7 @@ daGrock_c *daGrock_c_classInit() {
 /* File-scope model handle. __sinit_d_a_grock.cpp emits the construction
  * and registers the destructor; the registration node is a compiler
  * temporary. */
-ModelFile data_ov021_02114a50(ASSET_CV_GORO_ROCK_BMD);
+ModelFile gCvGoroRockModelFile(ASSET_CV_GORO_ROCK_BMD);
 
 extern "C" SpawnInfo<daGrock_c> g_profile_GORO_ROCK = {
     daGrock_c_classInit, 221, 70, 0x00000002, 0x00000000, 0x0012c000, 0x017d0000, 0x017d0000};

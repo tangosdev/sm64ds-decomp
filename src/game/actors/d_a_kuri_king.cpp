@@ -15,8 +15,8 @@
  * then KURIKING).
  *
  * Most members are named from their bodies and callers (tier B, see
- * symbols/actor_renames.tsv); the empty state 8 enter member 0211fc34 and the state 4
- * tick 0211ffcc keep func_ov074_* names, as do the free functions.
+ * symbols/actor_renames.tsv); the three empty free enter stubs keep
+ * func_ov074_* names.
  * All but six take the object as arg0 and touch only daKuriKing_c state, so
  * they are declared as ordinary out-of-line members here; member form is
  * byte-identical under 2004/b56.
@@ -47,9 +47,9 @@
  * manifest's defined_symbol_renames.
  *
  * deslop leftovers:
- * - func_ov074_0212087c and func_ov074_02121270 take the object as arg1 (out
- *   param in arg0), and func_ov074_0212007c/021201ec/021203e0 are (void)
- *   stubs whose data records don't carry `this`. Those five stay free.
+ * - GetBoneWorldPos takes the object as arg1 (out param in arg0), and
+ *   func_ov074_0212007c/021201ec/021203e0 are (void) stubs whose data
+ *   records don't carry `this`. Those four stay free.
  * - State dispatch stays a pointer-to-member on a non-virtual stand-in:
  *   daKuriKing_c has virtuals, so its own member pointers are wider than the
  *   8-byte records the sinit copies in.
@@ -173,12 +173,12 @@ extern "C" int func_02037e20(int *p);
 extern "C" unsigned int func_0201277c(unsigned int a);
 u8 data_ov074_02122d80[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
-extern ModelFile data_ov084_02130cf8;
+extern ModelFile gKuriboModelModelFile;
 extern BMA_File data_ov084_0213089c;
 extern AnimFile data_ov084_02130cc8;
 extern ModelFile gKurikingModelModelFile;
 extern TexSeqFile gKurikingAngerTextureSequenceFile;
-extern AnimFile data_ov074_02123030;
+extern AnimFile gKurikingWaitAnimationFile;
 extern AnimFile gKurikingAngerAnimationFile;
 extern AnimFile gKurikingDamageBAnimationFile;
 extern AnimFile gKurikingDamageFAnimationFile;
@@ -194,7 +194,7 @@ extern SharedFilePtr *const sKurikingMinionAnimationFiles[7];
 extern SharedFilePtr *const sKurikingAnimationFiles[12];
 
 /* Intra-TU forward decls: calls run both ways across the file. */
-void func_ov074_02121270(Vector3 *, daKuriKing_c *, int);
+void GetBoneWorldPos(Vector3 *, daKuriKing_c *, int);
 void func_ov074_021203e0(void);
 void func_ov074_021201ec(void);
 void func_ov074_0212007c(void);
@@ -236,14 +236,14 @@ struct KuriKingStateTable {
         entries[3].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterWalk);
         entries[3].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateWalk);
         entries[4].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122d9c.pmf);
-        entries[4].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211ffcc);
+        entries[4].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateSearchWait);
         entries[5].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterKnockback);
         entries[5].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateKnockback);
         entries[6].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterScaleChange);
         entries[6].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateScaleChange);
         entries[7].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterDefeat);
         entries[7].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateDefeat);
-        entries[8].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211fc34);
+        entries[8].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterMegaKnockback);
         entries[8].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateMegaKnockback);
     }
 };
@@ -574,9 +574,7 @@ void daKuriKing_c::UpdateMegaKnockback() {
         WalkAlongRing();
 }
 
-void daKuriKing_c::func_ov074_0211fc34()
-{
-}
+void daKuriKing_c::EnterMegaKnockback() {}
 
 void daKuriKing_c::UpdateKnockback() {
     if (ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1) == 0) {
@@ -634,7 +632,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
         return;
     if (DecIfAbove0_Short(&this->mTimer) != 0) return;
 
-    Vector3 pos = this->func_ov074_0212087c(this->mSpawnedCount);
+    Vector3 pos = this->GetMinionSlotPos(this->mSpawnedCount);
     Vector3 pp;
     pp.x = pos.x;
     pp.y = pos.y;
@@ -677,7 +675,7 @@ void daKuriKing_c::EnterSummonGoombas() {
     this->mTimer = 0;
 }
 
-void daKuriKing_c::func_ov074_0211ffcc() {
+void daKuriKing_c::UpdateSearchWait() {
     if (IsAnimPlaying(5) == 0) {
         if (StopWalking() == 0)
             return;
@@ -916,7 +914,7 @@ void daKuriKing_c::TurnIfPlayerBehind() {
     this->mDirection *= -1;
 }
 
-Vector3 daKuriKing_c::func_ov074_0212087c(int n_) {
+Vector3 daKuriKing_c::GetMinionSlotPos(int n_) {
     Vector3 result;
     Vector3 *out = &result;
     int n;
@@ -1209,7 +1207,7 @@ void daKuriKing_c::HandleCylinderHits() {
 /* World position of model bone `bone`: that bone's transform composed with
  * mBodyMatrix, translation row out, shifted back up from model
  * space (<< 3). */
-void func_ov074_02121270(Vector3 *out, daKuriKing_c *self, int bone) {
+void GetBoneWorldPos(Vector3 *out, daKuriKing_c *self, int bone) {
     Vector3 *v = out;
     Matrix4x3 *boneMat;
     v->x = 0;
@@ -1261,7 +1259,7 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
     hgt[0] = FX_MUL(this->mScale.y, 0x104000);
     for (i = 0; i < 3; i++) {
         int ax, ay, az;
-        func_ov074_02121270(&v[2], this, bone.v[i]);
+        GetBoneWorldPos(&v[2], this, bone.v[i]);
         this->mCylClsnPos[i].x = v[2].x;
         this->mCylClsnPos[i].y = v[2].y;
         this->mCylClsnPos[i].z = v[2].z;
@@ -1399,12 +1397,12 @@ KuriKingAnimEntry data_ov074_02122f34[14] = {
     {&gKurikingDownAnimationFile, &data_ov010_021124c4, 0},
     {&gKurikingSerchWaitAnimationFile, &data_ov009_02112434, 0},
     {&gKurikingTurnAnimationFile, &data_ov010_021124ac, 0x40000000},
-    {&data_ov074_02123030, &data_ov010_021124ac, 0},
+    {&gKurikingWaitAnimationFile, &data_ov010_021124ac, 0},
     {&gKurikingWalkAnimationFile, &data_ov010_021124ac, 0},
     {&gKurikingWalkEndAnimationFile, &data_ov010_021124ac, 0x40000000},
     {&gKurikingWalkStartAnimationFile, &data_ov010_021124ac, 0x40000000},
     {&gKurikingSpawnAnimationFile, &data_ov009_02112404, 0x40000000},
-    {&data_ov074_02123030, &data_ov010_021124ac, 0x40000000},
+    {&gKurikingWaitAnimationFile, &data_ov010_021124ac, 0x40000000},
     {0, 0, 0},
 };
 
@@ -1433,7 +1431,7 @@ int daKuriKing_c::CleanupResources()
     }
     gScaleUpKinokoModelFile.Release();
     UnloadKeyModels(2);
-    data_ov084_02130cf8.Release();
+    gKuriboModelModelFile.Release();
     for (i = 0; i < 7; i++)
         sKurikingMinionAnimationFiles[i]->Release();
     gKurikingModelModelFile.Release();
@@ -1564,7 +1562,7 @@ int daKuriKing_c::InitResources()
 
     dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
     LoadKeyModels(2);
-    dExtSimpleModel_c::LoadFile(data_ov084_02130cf8);
+    dExtSimpleModel_c::LoadFile(gKuriboModelModelFile);
 
     i = 0;
     do {
@@ -1606,7 +1604,7 @@ int daKuriKing_c::InitResources()
         k++;
     } while (k < 4);
 
-    mAnmModel.SetAnim((BCA_File *)data_ov074_02123030.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gKurikingWaitAnimationFile.filePtr, 0, 0x1000, 0);
     dExtAnmTexPat_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr,
                              *(BTP_File *)gKurikingAngerTextureSequenceFile.filePtr);
     dExtAnmMaterial_c::Prepare(*(BMD_File *)gKurikingModelModelFile.filePtr, data_ov010_021123f4);
@@ -1668,7 +1666,7 @@ int daKuriKing_c::InitResources()
 
 /* The vanish variant's file teardown, from CleanupResources. */
 int daKuriKing_c::CleanupVanishResources() {
-    data_ov084_02130cf8.Release();
+    gKuriboModelModelFile.Release();
     int i = 0;
     do {
         sKurikingMinionAnimationFiles[i]->Release();
@@ -1776,17 +1774,17 @@ int daKuriKing_c::BehaviorVanish() {
 int daKuriKing_c::InitVanishResources() {
     int i;
 
-    dExtSimpleModel_c::LoadFile(data_ov084_02130cf8);
+    dExtSimpleModel_c::LoadFile(gKuriboModelModelFile);
     for (i = 0; i < 7; i++)
         dExtFrameCtrl_c::LoadFile(*sKurikingMinionAnimationFiles[i]);
 
-    if (this->mAnmModel.SetFile((BMD_File *)data_ov084_02130cf8.filePtr, 1, 1) == 0)
+    if (this->mAnmModel.SetFile((BMD_File *)gKuriboModelModelFile.filePtr, 1, 1) == 0)
         return 0;
 
     if (this->mShadowModels[0].InitCylinder() == 0)
         return 0;
 
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)data_ov084_02130cf8.filePtr, data_ov084_0213089c);
+    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKuriboModelModelFile.filePtr, data_ov084_0213089c);
 
     this->mMaterialChanger.SetFile(data_ov084_0213089c, 0x40000000, 0x1000, 0);
 
@@ -1818,7 +1816,7 @@ AnimFile gKurikingDownStartAnimationFile(ASSET_KURIKING_DOWN_START_BCA);
 AnimFile gKurikingDownAnimationFile(ASSET_KURIKING_DOWN_BCA);
 AnimFile gKurikingSerchWaitAnimationFile(ASSET_KURIKING_SERCH_WAIT_BCA);
 AnimFile gKurikingTurnAnimationFile(ASSET_KURIKING_TURN_BCA);
-AnimFile data_ov074_02123030(ASSET_KURIKING_WAIT_BCA);
+AnimFile gKurikingWaitAnimationFile(ASSET_KURIKING_WAIT_BCA);
 AnimFile gKurikingWalkAnimationFile(ASSET_KURIKING_WALK_BCA);
 AnimFile gKurikingWalkEndAnimationFile(ASSET_KURIKING_WALK_END_BCA);
 AnimFile gKurikingWalkStartAnimationFile(ASSET_KURIKING_WALK_START_BCA);
@@ -1859,23 +1857,24 @@ daKuriKing_c *daKuriKing_c_classInit_KURIKING_VANISH(void) {
 daKuriKing_c *daKuriKing_c_classInit_KURIKING(void) {
     return new daKuriKing_c;
 }
-extern AnimFile data_ov084_02130ce8;
-extern AnimFile data_ov084_02130ce0;
-extern AnimFile data_ov084_02130cd0;
+extern AnimFile gKuriboWalkAnimationFile;
+extern AnimFile gKuriboRollingAnimationFile;
+extern AnimFile gKuriboStretchAnimationFile;
 extern AnimFile data_ov084_02130cc0;
 extern AnimFile gKuriboRecoverAnimationFile;
-extern AnimFile data_ov084_02130cf0;
+extern AnimFile gKuriboRunAnimationFile;
 
 SharedFilePtr *const sKurikingMinionAnimationFiles[7] = {
-    &data_ov084_02130ce8,         &data_ov084_02130ce0, &data_ov084_02130cd0, &data_ov084_02130cc0,
-    &gKuriboRecoverAnimationFile, &data_ov084_02130cc8, &data_ov084_02130cf0,
+    &gKuriboWalkAnimationFile, &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
+    &data_ov084_02130cc0,      &gKuriboRecoverAnimationFile, &data_ov084_02130cc8,
+    &gKuriboRunAnimationFile,
 };
 
 SharedFilePtr *const sKurikingAnimationFiles[12] = {
     &gKurikingAngerAnimationFile,     &gKurikingDamageBAnimationFile,
     &gKurikingDamageFAnimationFile,   &gKurikingDownStartAnimationFile,
     &gKurikingDownAnimationFile,      &gKurikingSerchWaitAnimationFile,
-    &gKurikingTurnAnimationFile,      &data_ov074_02123030,
+    &gKurikingTurnAnimationFile,      &gKurikingWaitAnimationFile,
     &gKurikingWalkAnimationFile,      &gKurikingWalkEndAnimationFile,
     &gKurikingWalkStartAnimationFile, &gKurikingSpawnAnimationFile,
 };

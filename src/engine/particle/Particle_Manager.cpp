@@ -20,10 +20,10 @@
  *   SPLManager_UploadTexturesEx  upload textures
  *   SPLManager_UploadPalettesEx  upload palettes
  *   SPLManager_Update            retire expired systems (dPa_c::Update)
- *   func_02049ee8                draw active systems (RenderAll)
+ *   SPLManager_Draw              draw active systems (RenderAll)
  *   AddSystem                    spawn one system
- *   func_02049d78                return one system's particles and the system itself
- *   func_02049d60                hand a system the free-particle list
+ *   SPLManager_DeleteEmitter     return one system's particles and the system itself
+ *   SPLManager_Emit              hand a system the free-particle list
  */
 #include "types.h"
 #include "nitro/gx/gx_load.h"
@@ -266,8 +266,8 @@ extern "C" void SPLManager_Update(Particle::Manager *manager) {
         if (system->skipUpdate == 0) {
             SPLEmitter_Update(manager, system);
         }
-        if (((data->flags << 17) >> 31 != 0 && data->callbackValue != 0 &&
-             system->age > data->callbackValue) ||
+        if (((data->flags << 17) >> 31 != 0 && data->emitterLifeTime != 0 &&
+             system->age > data->emitterLifeTime) ||
             system->terminate != 0) {
             if (system->particles.count == 0 && system->particles2.count == 0) {
                 SPLList_PushFront(&manager->mFreeSystems,
@@ -278,7 +278,7 @@ extern "C" void SPLManager_Update(Particle::Manager *manager) {
     } while (next != 0);
 }
 
-void func_02049ee8(Particle::Manager *manager, Matrix4x3 *matrix) {
+extern "C" void SPLManager_Draw(Particle::Manager *manager, Matrix4x3 *matrix) {
     Particle::System *system;
     G3X_AlphaBlend(true);
     manager->mDrawMatrix = matrix;
@@ -334,7 +334,7 @@ System *Manager::AddSystem(int definitionID, Vector3 &position) {
 
 }
 
-void func_02049d78(Particle::Manager *manager, Particle::System *system) {
+extern "C" void SPLManager_DeleteEmitter(Particle::Manager *manager, Particle::System *system) {
     void *particle;
     particle = SPLList_PopFront(&system->particles);
     while (particle != 0) {
@@ -350,6 +350,6 @@ void func_02049d78(Particle::Manager *manager, Particle::System *system) {
     SPLList_PushFront(&manager->mFreeSystems, system);
 }
 
-void func_02049d60(Particle::Manager *manager, Particle::System *system) {
+extern "C" void SPLManager_Emit(Particle::Manager *manager, Particle::System *system) {
     SPLEmitter_Emit(system, &manager->mFreeParticles);
 }

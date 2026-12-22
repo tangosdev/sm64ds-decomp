@@ -697,14 +697,10 @@ void dScMgPachinko2_c::DrawTopRecord() {
 
 void dScMgPachinko2_c::StartRoundEnd(int a) {
     char *dst;
-    /* volatile: the ROM spills the fill value to the stack and reloads it;
-       a literal 0 or a plain local is 8 bytes shorter (known unsolved). */
-    volatile unsigned short v;
     mPhase = 3;
     mEndTimer = 64;
     dst = (char *)G2S_GetBG2CharPtr();
-    v = 0;
-    MI_CpuFill16(dst, v, 0x6000);
+    MI_CpuClear16(dst, 0x6000);
     mResult = a;
     Ball_ClearAll();
 }
@@ -1513,9 +1509,6 @@ void dScMgPachinko2_c::Paddle_ClearAll() {
 }
 
 void dScMgPachinko2_c::CheckCountdownEnd() {
-    /* volatile: the ROM spills the fill value to the stack and reloads it;
-       a literal 0 or a plain local is 8 bytes shorter (known unsolved). */
-    volatile unsigned short v;
     char *dst;
     if (mCountdown != 0)
         return;
@@ -1525,8 +1518,7 @@ void dScMgPachinko2_c::CheckCountdownEnd() {
     mPhase = 2;
     mEndTimer = 64;
     dst = (char *)G2S_GetBG2CharPtr();
-    v = 0;
-    MI_CpuFill16(dst, v, 0x6000);
+    MI_CpuClear16(dst, 0x6000);
     mResult = 0;
     Ball_ClearAll();
 }
@@ -1556,9 +1548,6 @@ void dScMgPachinko2_c::UpdateCountdown() {
 }
 
 void dScMgPachinko2_c::ClearAimLine() {
-    /* volatile: the ROM spills the fill value to the stack and reloads it;
-       a literal 0 or a plain local is 8 bytes shorter (known unsolved). */
-    volatile unsigned short fill;
     int n = mHeldBall;
     int dx, dy;
 
@@ -1580,11 +1569,7 @@ void dScMgPachinko2_c::ClearAimLine() {
         return;
 
     mHeldBall = 0;
-    {
-        char *dst = (char *)G2S_GetBG2CharPtr();
-        fill = 0;
-        MI_CpuFill16(dst, fill, 0x6000);
-    }
+    MI_CpuClear16(G2S_GetBG2CharPtr(), 0x6000);
 }
 
 #pragma push
@@ -1623,7 +1608,6 @@ void dScMgPachinko2_c::DrawAimLine() {
     int tx;
     int ty;
     int idx;
-    volatile unsigned short fill; /* fill value; see StartRoundEnd */
     int cx;
     int cy;
     int dx;
@@ -1636,8 +1620,7 @@ void dScMgPachinko2_c::DrawAimLine() {
     idx = mHeldBall - 1;
     if (mBalls[idx].x != mBalls[idx].prevX || mBalls[idx].y != mBalls[idx].prevY) {
         char *dst = (char *)G2S_GetBG2CharPtr();
-        fill = 0;
-        MI_CpuFill16(dst, fill, 0x6000);
+        MI_CpuClear16(dst, 0x6000);
 
         for (k = 0; k < 2; k++) {
             if (k == 0) {
@@ -2309,9 +2292,9 @@ s32 dScMgPachinko2_c::Behavior() {
 s32 dScMgPachinko2_c::InitResources() {
     char *b;
     char *dst;
-    /* volatile: the ROM stores each fill value to the stack and reloads it */
-    volatile u16 fill;
-    volatile u16 tile;
+    /* The BG2 character clear is MI_CpuFill16(b, 0, ...), as in
+       dScMgPachinko_c::InitResources: with MI_CpuClear16 its value
+       temporary's stack slot comes after the tile fill's. */
     void *objChar;
     void *objPltt;
     void *f;
@@ -2351,15 +2334,13 @@ s32 dScMgPachinko2_c::InitResources() {
                           GX_BG_CHARBASE_0x18000);
 
     b = (char *)G2S_GetBG2CharPtr();
-    fill = 0;
-    MI_CpuFill16(b, fill, 0x6000);
+    MI_CpuFill16(b, 0, 0x6000);
 
     n = 0;
     for (y = 0; y < 24; y++) {
         for (x = 0; x < 32; x++) {
             dst = (char *)((u16 *)G2S_GetBG2ScrPtr() + x + y * 0x20);
-            tile = n;
-            MI_CpuFill16(dst, tile, 2);
+            MI_CpuFill16(dst, n, 2);
             n++;
         }
     }
