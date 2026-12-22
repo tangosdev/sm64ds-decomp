@@ -399,7 +399,7 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
     view = (Ov007ItemView *)func_ov007_020c3df4(0, 0x1c);
     hitBoxIndex = data_ov007_020d77d8[id].hitBoxIndex;
     view->item = Item_Create(id, (Ov007ItemLayout *)&data_ov007_020d76e8[id],
-                                     (Ov007HitBox *)&data_ov007_020d78f8[hitBoxIndex]);
+                             (Ov007HitBox *)&data_ov007_020d78f8[hitBoxIndex]);
     view->sprite = func_ov007_020c44e4(data_ov007_020d77d8[view->item->id].spriteMode);
     sprite = view->sprite;
     if (id == 0x15) {
