@@ -39,8 +39,8 @@
  */
 
 struct BMD_Bone {
-    u32 id;                /* 0x00 - the bone's own index in BMD_File::bones */
-    void *name;            /* 0x04 - file-relative, fixed up on load */
+    u32 id;     /* 0x00 - the bone's own index in BMD_File::bones */
+    void *name; /* 0x04 - file-relative, fixed up on load */
     u8 pad_08[0x1c];
     /* 0x24 - rest-pose translation: func_020462d0 copies it into the runtime
        ModelBone (dExtModel_c.h), and RestoreBoneTranslations and
