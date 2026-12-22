@@ -264,8 +264,8 @@ s32 dScDSMT_c::Behavior() {
 
     {
         TPData *tp = func_0203dabc(GetLocalPlayerId());
-        result = Menu_Update(tp->x, tp->y, tp->touch, tp->validity,
-                                     func_0203dae4(GetLocalPlayerId()));
+        result =
+            Menu_Update(tp->x, tp->y, tp->touch, tp->validity, func_0203dae4(GetLocalPlayerId()));
     }
 
     if ((unsigned int)(result - 3) <= 2) {

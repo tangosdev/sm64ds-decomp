@@ -37,14 +37,7 @@ void *data_ov007_020d7e50[6] = {
     data_ov007_020d9ec0, data_ov007_020d87b8, data_ov007_020d8914,
 };
 void *data_ov007_020d7ec8[8] = {
-    0,
-    data_ov007_020e08f0,
-    data_ov007_020dd6c8,
-    data_ov007_020defdc,
-    data_ov007_020dbdbc,
-    0,
-    0,
-    0,
+    0, data_ov007_020e08f0, data_ov007_020dd6c8, data_ov007_020defdc, data_ov007_020dbdbc, 0, 0, 0,
 };
 const u8 data_ov007_020d7a24[8][2] = {
     {1, 1}, {3, 1}, {3, 0}, {2, 3}, {2, 2}, {0, 1}, {1, 1}, {1, 0},

@@ -8,8 +8,7 @@
 
 extern int func_ov007_020bdeb0(int a);
 
-int MenuSound_PlayItemChoice(int code)
-{
+int MenuSound_PlayItemChoice(int code) {
     int r1 = 0x14;
 
     switch (code) {
