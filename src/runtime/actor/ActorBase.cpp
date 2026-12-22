@@ -317,7 +317,8 @@ void fBase_c::AfterInitResources(u32 vfSuccess)
         mDeferExecute = 1;
         return;
     }
-    ((Absorb0204405c::L *)&fManager_c::m_executeManage)->insertLineNodePriority(&manager.behaviorNode);
+    ((Absorb0204405c::L *)&fManager_c::m_executeManage)
+        ->insertLineNodePriority(&manager.behaviorNode);
     ((Absorb0204405c::L *)&fManager_c::m_drawManage)->insertLineNodePriority(&manager.renderNode);
     aliveState = 1;
 }

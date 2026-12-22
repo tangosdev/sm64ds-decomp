@@ -64,7 +64,7 @@
    Vector3, which converts to VecFx32. */
 
 void func_02012694(u32 id, const Vector3 *pos);
-u32   LoadPaletteToVram(const void *src, u32 size);
+u32 LoadPaletteToVram(const void *src, u32 size);
 unsigned int func_02045a50(const void *src, unsigned int size);
 
 extern Matrix4x3 gViewMtx;
