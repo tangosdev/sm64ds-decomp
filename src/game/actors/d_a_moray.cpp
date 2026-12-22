@@ -57,10 +57,10 @@ enum {
     ACTOR_STAR = 178,
 };
 
-extern ModelFile gMorayModelFile; /* model, file 0x3b5 */
-extern AnimFile gMoraySearchAnimationFile;  /* lunge anim, file 0x3b6 */
-extern AnimFile gMoraySwimAnimationFile;  /* path-swim anim, file 0x3b7 */
-extern AnimFile gMoraySwimStartAnimationFile;  /* den / swim-out anim, file 0x3b8 */
+extern ModelFile gMorayModelFile;             /* model, file 0x3b5 */
+extern AnimFile gMoraySearchAnimationFile;    /* lunge anim, file 0x3b6 */
+extern AnimFile gMoraySwimAnimationFile;      /* path-swim anim, file 0x3b7 */
+extern AnimFile gMoraySwimStartAnimationFile; /* den / swim-out anim, file 0x3b8 */
 
 /* State tables filled by __sinit_d_a_moray.cpp from the PMFs at 0x02114878.
  * 02114d7c retreat (daMoray_c::StateRetreatInit, then daMoray_c::StateRetreatMain),
@@ -341,8 +341,8 @@ int daMoray_c::StateLungeMain() {
 
 /* Lunge init: bite animation with flag bit 30, and the lunge sound. */
 int daMoray_c::StateLungeInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, 0x40000000, 0x1000,
-                                 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, 0x40000000,
+                                 0x1000, 0);
     func_02012694(0xfa, &this->mCamSpacePos);
     return 1;
 }
@@ -374,7 +374,8 @@ int daMoray_c::StateSwimOutMain() {
 int daMoray_c::StateSwimOutInit() {
     this->unk_400 = 0;
     func_02012694(0xfa, &this->mCamSpacePos);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000,
+                                 0);
     return 1;
 }
 
@@ -475,7 +476,8 @@ int daMoray_c::StateDenWaitMain() {
 /* Den-wait init: the idle animation. */
 int daMoray_c::StateDenWaitInit() {
     this->unk_400 = 0;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000,
+                                 0);
     return 1;
 }
 

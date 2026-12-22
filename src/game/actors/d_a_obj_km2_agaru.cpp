@@ -17,8 +17,8 @@ enum d_a_obj_km2_agaru_AssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_K
 
 struct KCL_File;
 
-extern ClsnFile gKm2AgaruCollisionFile;  /* the KCL */
-extern ModelFile gKm2AgaruModelFile; /* the BMD */
+extern ClsnFile gKm2AgaruCollisionFile; /* the KCL */
+extern ModelFile gKm2AgaruModelFile;    /* the BMD */
 extern CLPS_Block data_ov045_021125d0;
 
 enum {

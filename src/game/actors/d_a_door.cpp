@@ -308,19 +308,23 @@ DoorVariantInfo data_ov100_02148204[19] = {
    cartridge has them. */
 /* -------------------------------------------------------------------------- */
 daDoor_StateRecord sDoorStayClosedState = {__ptmf_null,
-                                          (daDoor_StatePmf)&daDoor_c::St_StayClosed_Main};
-daDoor_StateRecord sDoorTalkingToPlayerState = {(daDoor_StatePmf)&daDoor_c::St_TalkingToPlayer_Init,
-                                          (daDoor_StatePmf)&daDoor_c::St_TalkingToPlayer_Main};
-daDoor_StateRecord sDoorUnlockingWithStarState = {(daDoor_StatePmf)&daDoor_c::St_UnlockingWithStar_Init,
-                                          (daDoor_StatePmf)&daDoor_c::St_UnlockingWithStar_Main};
-daDoor_StateRecord sDoorUnlockingWithKeyState = {(daDoor_StatePmf)&daDoor_c::St_UnlockingWithKey_Init,
-                                          (daDoor_StatePmf)&daDoor_c::St_UnlockingWithKey_Main};
+                                           (daDoor_StatePmf)&daDoor_c::St_StayClosed_Main};
+daDoor_StateRecord sDoorTalkingToPlayerState = {
+    (daDoor_StatePmf)&daDoor_c::St_TalkingToPlayer_Init,
+    (daDoor_StatePmf)&daDoor_c::St_TalkingToPlayer_Main};
+daDoor_StateRecord sDoorUnlockingWithStarState = {
+    (daDoor_StatePmf)&daDoor_c::St_UnlockingWithStar_Init,
+    (daDoor_StatePmf)&daDoor_c::St_UnlockingWithStar_Main};
+daDoor_StateRecord sDoorUnlockingWithKeyState = {
+    (daDoor_StatePmf)&daDoor_c::St_UnlockingWithKey_Init,
+    (daDoor_StatePmf)&daDoor_c::St_UnlockingWithKey_Main};
 daDoor_StateRecord sDoorOpenCloseState = {(daDoor_StatePmf)&daDoor_c::St_OpenClose_Init,
                                           (daDoor_StatePmf)&daDoor_c::St_OpenClose_Main};
 daDoor_StateRecord sDoorCharChangeState = {(daDoor_StatePmf)&daDoor_c::St_CharChange_Init,
-                                          (daDoor_StatePmf)&daDoor_c::St_CharChange_Main};
-daDoor_StateRecord sDoorOpenCloseNearEndState = {(daDoor_StatePmf)&daDoor_c::St_OpenClose_InitNearEnd,
-                                          (daDoor_StatePmf)&daDoor_c::St_OpenClose_Main};
+                                           (daDoor_StatePmf)&daDoor_c::St_CharChange_Main};
+daDoor_StateRecord sDoorOpenCloseNearEndState = {
+    (daDoor_StatePmf)&daDoor_c::St_OpenClose_InitNearEnd,
+    (daDoor_StatePmf)&daDoor_c::St_OpenClose_Main};
 daDoor_StateRecord sDoorWaitState = {__ptmf_null, (daDoor_StatePmf)&daDoor_c::St_Wait_Main};
 daDoor_StateRecord sDoorCharIntroState = {__ptmf_null,
                                           (daDoor_StatePmf)&daDoor_c::St_CharIntro_Main};

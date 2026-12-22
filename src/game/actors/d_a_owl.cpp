@@ -334,7 +334,8 @@ int daOwl_c::UpdateHover() {
     Vector3 unused(0, 0, 0);
 
     mStateScratch += 0x200;
-    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mStateScratch >> 4), 0x64000), 0x3000);
+    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mStateScratch >> 4), 0x64000),
+                   0x3000);
 
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     MTX_MultVec43(&step, &gScratchMtx, &mSpeed);

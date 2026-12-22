@@ -42,8 +42,8 @@ enum d_a_obj_wakame_AssetId { ASSET_OBJ_WAKAME_BMD = 0x0495, ASSET_OBJ_WAKAME_WA
 #include "SharedFilePtr.h"
 #include "math/MtxStack.h"
 
-extern ModelFile gObjWakameModelFile; /* BMD model */
-extern AnimFile gObjWakameWaitAnimationFile;  /* BCA animation */
+extern ModelFile gObjWakameModelFile;        /* BMD model */
+extern AnimFile gObjWakameWaitAnimationFile; /* BCA animation */
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */

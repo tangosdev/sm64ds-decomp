@@ -211,11 +211,11 @@ static inline int IsActorID(dActor_c *actor, int id) {
 /* -------------------------------------------------------------------------- */
 ModelFile data_ov102_0214e800(0x800e);                   /* ITEM/VS BMD */
 ModelFile gHatenaBoxModelFile(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
-ModelFile gHatenaKaraboxModelFile(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
-ModelFile gObjCapBoxMModelFile(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
-ModelFile gObjCapBoxLModelFile(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
-ModelFile gObjCapBoxWModelFile(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
-AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
+ModelFile gHatenaKaraboxModelFile(ASSET_HATENA_KARABOX_BMD);    /* HATENA anim BMD */
+ModelFile gObjCapBoxMModelFile(ASSET_OBJ_CAP_BOX_M_BMD);        /* CAP_BLOCK_M BMD */
+ModelFile gObjCapBoxLModelFile(ASSET_OBJ_CAP_BOX_L_BMD);        /* CAP_BLOCK_L BMD */
+ModelFile gObjCapBoxWModelFile(ASSET_OBJ_CAP_BOX_W_BMD);        /* CAP_BLOCK_W BMD */
+AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA); /* HATENA BCA */
 ClsnFile data_ov102_0214e7d0(0x800d);                    /* KCL */
 
 /* The initializer copies native member-pointer constants into the tables

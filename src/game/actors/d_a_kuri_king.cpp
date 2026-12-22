@@ -1867,8 +1867,9 @@ extern AnimFile gKuriboRecoverAnimationFile;
 extern AnimFile gKuriboRunAnimationFile;
 
 SharedFilePtr *const sKurikingMinionAnimationFiles[7] = {
-    &gKuriboWalkAnimationFile,         &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile, &data_ov084_02130cc0,
-    &gKuriboRecoverAnimationFile, &data_ov084_02130cc8, &gKuriboRunAnimationFile,
+    &gKuriboWalkAnimationFile, &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
+    &data_ov084_02130cc0,      &gKuriboRecoverAnimationFile, &data_ov084_02130cc8,
+    &gKuriboRunAnimationFile,
 };
 
 SharedFilePtr *const sKurikingAnimationFiles[12] = {

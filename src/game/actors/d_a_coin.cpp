@@ -918,8 +918,7 @@ s32 daCoin_c::InitResources()
         if (mPoly32Model.SetFile((BMD_File *)sCoinPoly32ModelFiles[type]->filePtr, 1, 1) == 0) {
             return 0;
         }
-        if (mPoly4Model.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) ==
-            0) {
+        if (mPoly4Model.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) == 0) {
             return 0;
         }
     } else {
@@ -929,8 +928,7 @@ s32 daCoin_c::InitResources()
             0) {
             return 0;
         }
-        if (mPoly4Model.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) ==
-            0) {
+        if (mPoly4Model.SetFile((BMD_File *)sCoinPoly4ModelFiles[mCoinType]->filePtr, 1, 1) == 0) {
             return 0;
         }
     }

@@ -51,7 +51,7 @@ enum daPkn_c_AssetId {
 ModelFile data_ov084_02130dfc(ASSET_PAKKUN_MODEL_BMD);     /* the plant's own model */
 AnimFile data_ov084_02130e14(ASSET_PAKKUN_ATTACK_BCA);     /* lunge animation */
 AnimFile data_ov084_02130e24(ASSET_PAKKUN_DEAD_BCA);       /* death animation */
-AnimFile gPakkunSleepAnimationFile(ASSET_PAKKUN_SLEEP_BCA);      /* recoil animation */
+AnimFile gPakkunSleepAnimationFile(ASSET_PAKKUN_SLEEP_BCA); /* recoil animation */
 AnimFile data_ov084_02130df4(ASSET_PAKKUN_SLEEP_LOOP_BCA); /* idle animation */
 AnimFile data_ov084_02130e04(ASSET_PAKKUN_FIRE_BCA);       /* spit animation */
 AnimFile data_ov084_02130e1c(ASSET_PAKKUN_FIRE_ED_BCA);    /* post-spit animation */

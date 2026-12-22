@@ -47,7 +47,7 @@ struct daPgMthr_c : dActor_c {
     /* FindNewToucher: last FindWithID hit, so a new PLAYER (0xbf) is noticed. */
     dActor_c *mLastPlayer;           /* 0x378 */
     /* The three state enters write their index 0/1/2; no reader in this TU. */
-    s32 mStateId;                    /* 0x37c */
+    s32 mStateId; /* 0x37c */
     /* TurnHeadToward approaches these, UpdateModelAndShadow applies them. */
     s16 mLookAngX;                   /* 0x380 */
     s16 mLookAngY;                   /* 0x382 */

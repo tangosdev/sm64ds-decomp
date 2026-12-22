@@ -90,11 +90,11 @@ extern union Matrix4x3 gScratchMtx;
 
 typedef char daSnowman_State_size_must_be_0x10[sizeof(daSnowman_c::State) == 0x10 ? 1 : -1];
 
-extern ModelFile gSnowBallModelFile;        /* snowball model, file 0x424 */
-extern ModelFile gSnowmanModelModelFile;        /* body model, file 0x420 */
+extern ModelFile gSnowBallModelFile;         /* snowball model, file 0x424 */
+extern ModelFile gSnowmanModelModelFile;     /* body model, file 0x420 */
 extern AnimFile gSnowmanWaitAnimationFile;   /* wait, file 0x423 */
-extern AnimFile gSnowmanThrowAnimationFile;         /* throw, file 0x422 */
-extern AnimFile gSnowmanSleepAnimationFile;         /* sink, file 0x421 */
+extern AnimFile gSnowmanThrowAnimationFile;  /* throw, file 0x422 */
+extern AnimFile gSnowmanSleepAnimationFile;  /* sink, file 0x421 */
 extern AnimFile gSnowmanJumpStAnimationFile; /* hop start, file 0x41f */
 extern AnimFile gSnowmanJumpEdAnimationFile; /* hop land, file 0x41e */
 

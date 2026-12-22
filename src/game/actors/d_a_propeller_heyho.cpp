@@ -570,7 +570,8 @@ int daPropeller_Heyho_c::St_Dive_Init() {
     this->mStateTimer = 63;
     this->mStateStep = 0;
     this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, 0x40000000,
+                            0x1000, 0);
     return 1;
 }
 
@@ -618,7 +619,8 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 
     if (mAnmModel.dExtFrameCtrl_c::Finished()) {
         if (mStateStep == 0) {
-            mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack02AnimationFile.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack02AnimationFile.filePtr, 0, 0x1000,
+                              0);
             mStateStep = 1;
         }
         if (mHitDuringAttack == 1) {
@@ -717,7 +719,8 @@ int daPropeller_Heyho_c::St_Dive_Main() {
 int daPropeller_Heyho_c::St_Settle_Init() {
     this->mStateStep = 0;
     if (this->mHitDuringAttack == 0) {
-        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+        this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack04AnimationFile.filePtr,
+                                0x40000000, 0x1000, 0);
     }
     return 1;
 }
@@ -942,7 +945,8 @@ void daPropeller_Heyho_c::HandleContact() {
     if (this->mCurrentState != &data_ov070_021235cc)
         return;
 
-    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, 0x40000000,
+                            0x1000, 0);
     this->mStateStep = 1;
     this->mHitDuringAttack = 1;
 }
