@@ -37,10 +37,10 @@ data_ov094_02136a1c kind:data(any) addr:0x02136a1c
 _ZTI7daOwl_c kind:data(any) addr:0x02136a28
 g_profile_OWL kind:data(any) addr:0x02136a34 ambiguous
 _ZTV7daOwl_c kind:data(any) addr:0x02136a58
-data_ov094_02136ae0 kind:bss addr:0x02136ae0
-data_ov094_02136ae8 kind:bss addr:0x02136ae8
-data_ov094_02136af0 kind:bss addr:0x02136af0
-data_ov094_02136af8 kind:bss addr:0x02136af8
+gOwlModelFile kind:bss addr:0x02136ae0
+gOwlFly2AnimationFile kind:bss addr:0x02136ae8
+gOwlFlyFreeAnimationFile kind:bss addr:0x02136af0
+gOwlFly1AnimationFile kind:bss addr:0x02136af8
 @917 kind:bss addr:0x02136b00
 @918 kind:bss addr:0x02136b0c
 @915 kind:bss addr:0x02136b18

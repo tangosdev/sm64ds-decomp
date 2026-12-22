@@ -100,10 +100,10 @@ g_profile_CLOCK_LONG kind:data(any) addr:0x021121c0 ambiguous
 g_profile_CLOCK_SHORT kind:data(any) addr:0x021121dc ambiguous
 _ZTV12daObjClock_c kind:data(any) addr:0x02112200
 data_ov013_0211227c kind:data(any) addr:0x0211227c ambiguous
-data_ov013_02112280 kind:bss addr:0x02112280
+gC2HurikoModelFile kind:bss addr:0x02112280
 @282 kind:bss addr:0x02112288
-data_ov013_02112294 kind:bss addr:0x02112294
-data_ov013_0211229c kind:bss addr:0x0211229c
+gC2HariShortModelFile kind:bss addr:0x02112294
+gC2HariLongModelFile kind:bss addr:0x0211229c
 @283 kind:bss addr:0x021122a4
 @284 kind:bss addr:0x021122b0
 data_ov013_021122bc kind:bss addr:0x021122bc

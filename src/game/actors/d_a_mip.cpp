@@ -89,13 +89,13 @@ struct MipStatePair {
     daMip_cStateFn a, b;
 };
 
-extern ModelFile data_ov085_021305d8;
-extern ModelFile data_ov085_021305e0;
-extern AnimFile data_ov085_021305b8;
+extern ModelFile gMipKeyModelFile;
+extern ModelFile gMipModelFile;
+extern AnimFile gMipHoldAnimationFile;
 extern AnimFile gMipRunAnimationFile;
-extern AnimFile data_ov085_021305b0;
-extern AnimFile data_ov085_021305c8;
-extern AnimFile data_ov085_021305c0;
+extern AnimFile gMipRunEdAnimationFile;
+extern AnimFile gMipRunStAnimationFile;
+extern AnimFile gMipWaitAnimationFile;
 extern Vector3 data_ov085_021306ec[4];
 extern MipStatePair data_ov085_021306cc;
 extern MipStatePair data_ov085_0213066c;
@@ -250,11 +250,11 @@ int daMip_c::StateSaveTalkMain()
 
 int daMip_c::StateSaveTalkInit()
 {
-    extern AnimFile data_ov085_021305c0;
+    extern AnimFile gMipWaitAnimationFile;
 
     mActionStep = 0;
     func_02013944();
-    mAnmModel.SetAnim((BCA_File *)data_ov085_021305c0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -374,7 +374,7 @@ int daMip_c::StateReleasedMain()
 
 int daMip_c::StateReleasedInit()
 {
-    extern AnimFile data_ov085_021305c0;
+    extern AnimFile gMipWaitAnimationFile;
 
     mVertAccel = -0x1000;
     mCatchState = 1;
@@ -382,7 +382,7 @@ int daMip_c::StateReleasedInit()
     mdCcAc_c.flags |= 0x4000000;
     mdCcAc_c.radius = 0x78000;
     mdCcAc_c.vulnFlags &= ~0x8000;
-    mAnmModel.SetAnim((BCA_File *)data_ov085_021305c0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -516,7 +516,7 @@ int daMip_c::StateCaughtMain()
         {
             dActor_c *spawned = dActor_c::Spawn(0xe5, mRabbitId, pos7, &mAngle, mAreaId, -1);
             if (spawned != 0)
-                ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
+                ((daObj_Mip_Key_c *)spawned)->mSpawnerID = uniqueID;
         }
         func_02012790(0xa);
         mTalkState = 0;
@@ -538,7 +538,7 @@ int daMip_c::StateCaughtMain()
             {
                 dActor_c *spawned = dActor_c::Spawn(0xe5, param, posR, 0, mAreaId, -1);
                 if (spawned != 0)
-                    ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
+                    ((daObj_Mip_Key_c *)spawned)->mSpawnerID = uniqueID;
             }
             func_02012790(0xa);
             mTalkState = 0;
@@ -569,12 +569,12 @@ int daMip_c::StateCaughtMain()
 
 int daMip_c::StateCaughtInit()
 {
-    extern AnimFile data_ov085_021305b8;
+    extern AnimFile gMipHoldAnimationFile;
 
     mActionStep = 0;
     mHorzSpeed = 0;
     mdCcAc_c.radius = 0x28000;
-    mAnmModel.SetAnim((BCA_File *)data_ov085_021305b8.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipHoldAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -590,9 +590,9 @@ int daMip_c::StateRestMain()
 
 int daMip_c::StateRestInit()
 {
-    extern AnimFile data_ov085_021305b0;
+    extern AnimFile gMipRunEdAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)data_ov085_021305b0.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     return 1;
 }
 
@@ -750,9 +750,9 @@ int daMip_c::StateStartleMain()
 
 int daMip_c::StateStartleInit()
 {
-    extern AnimFile data_ov085_021305c8;
+    extern AnimFile gMipRunStAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)data_ov085_021305c8.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     return 1;
 }
 
@@ -767,9 +767,9 @@ int daMip_c::StateIdleMain()
        is already this TU's deadstrip-duplicate (Behavior's locals). */
     extern MipStatePair data_ov085_0213066c;
     extern AnimFile gMipRunAnimationFile;
-    extern AnimFile data_ov085_021305b0;
-    extern AnimFile data_ov085_021305c0;
-    extern AnimFile data_ov085_021305c8;
+    extern AnimFile gMipRunEdAnimationFile;
+    extern AnimFile gMipWaitAnimationFile;
+    extern AnimFile gMipRunStAnimationFile;
 
     daPly_c *player = ClosestPlayer();
     if (player == 0) return 1;
@@ -818,13 +818,13 @@ int daMip_c::StateIdleMain()
             (mActionStep)++;
             break;
         case 2:
-            mAnmModel.SetAnim((BCA_File *)data_ov085_021305b0.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMipRunEdAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             mHorzSpeed = 0;
             (mActionStep)++;
             break;
         case 3:
             mStateTimer = (s16)((r & 0x1f) + 30);
-            mAnmModel.SetAnim((BCA_File *)data_ov085_021305c0.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
             mActionStep = 0;
             break;
         }
@@ -833,7 +833,7 @@ int daMip_c::StateIdleMain()
     if (mActionStep == 0 && mStateTimer == 0) {
         mTargetAngY = Vec3_HorzAngle(&mPos, &mIdlePos);
         mTargetAngY += 0x1800 - ((r & 3) << 12);
-        mAnmModel.SetAnim((BCA_File *)data_ov085_021305c8.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMipRunStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mActionStep = 1;
     }
 
@@ -843,9 +843,9 @@ int daMip_c::StateIdleMain()
 
 int daMip_c::StateIdleInit()
 {
-    extern AnimFile data_ov085_021305c0;
+    extern AnimFile gMipWaitAnimationFile;
 
-    mAnmModel.SetAnim((BCA_File *)data_ov085_021305c0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     mIdlePos = mPos;
     mActionStep = 0;
     mStateTimer = 0;
@@ -877,7 +877,7 @@ void daMip_c::UpdateMatrixAndShadow()
     MTX_Concat43(mAnmModel.data.transforms, &mAnmModel.mat4x3, &result);
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0xe000) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, 0x46000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, 0x46000, 0x258000, 0xf);
 }
 
 /* While carried, the matrix comes from UpdateCarry plus one of four hold
@@ -900,7 +900,7 @@ void daMip_c::UpdateCarriedMatrix()
     mAnmModel.mat4x3 = *res;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - 0xc000) >> 3, mPos.z >> 3);
     mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel1, mShadowMtx, 0x46000, 0x258000, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMtx, 0x46000, 0x258000, 0xf);
 }
 
 /* Second shadow, on the far side of the mirror plane at x = 0x1086000. */
@@ -928,28 +928,28 @@ void daMip_c::UpdateMirrorShadow()
         Matrix4x3_FromTranslation(&gScratchMtx, vd.x >> 3, (t - 0xc000) >> 3, vd.z >> 3);
     }
     mMirrorMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel2, mMirrorMtx, 0x46000, 0x258000, 0xf);
+    DropShadowRadHeight(mMirrorShadowModel, mMirrorMtx, 0x46000, 0x258000, 0xf);
 }
 
 /* Seven releases, straight-line. Not address order, so not a table walk.
-   data_ov085_021305d8 is the handle the key actor releases too. */
+   gMipKeyModelFile is the handle the key actor releases too. */
 int daMip_c::CleanupResources()
 {
-    extern ModelFile data_ov085_021305d8;
-    extern AnimFile data_ov085_021305b8;
+    extern ModelFile gMipKeyModelFile;
+    extern AnimFile gMipHoldAnimationFile;
     extern AnimFile gMipRunAnimationFile;
-    extern AnimFile data_ov085_021305b0;
-    extern AnimFile data_ov085_021305c8;
-    extern AnimFile data_ov085_021305c0;
-    extern ModelFile data_ov085_021305e0;
+    extern AnimFile gMipRunEdAnimationFile;
+    extern AnimFile gMipRunStAnimationFile;
+    extern AnimFile gMipWaitAnimationFile;
+    extern ModelFile gMipModelFile;
 
-    data_ov085_021305d8.Release();
-    data_ov085_021305b8.Release();
+    gMipKeyModelFile.Release();
+    gMipHoldAnimationFile.Release();
     gMipRunAnimationFile.Release();
-    data_ov085_021305b0.Release();
-    data_ov085_021305c8.Release();
-    data_ov085_021305c0.Release();
-    data_ov085_021305e0.Release();
+    gMipRunEdAnimationFile.Release();
+    gMipRunStAnimationFile.Release();
+    gMipWaitAnimationFile.Release();
+    gMipModelFile.Release();
     return 1;
 }
 
@@ -1036,7 +1036,7 @@ int daMip_c::Behavior()
     extern s8 gCurrentSublevel;
     extern s8 gCurrentAreaId;
     extern dActor_c *gCastleKeyRabbit;
-    extern AnimFile data_ov085_021305c0;
+    extern AnimFile gMipWaitAnimationFile;
     extern MipStatePair data_ov085_0213068c;
     extern MipStatePair data_ov085_021306ac;
     extern MipStatePair data_ov085_021306bc;
@@ -1134,7 +1134,7 @@ int daMip_c::Behavior()
         UpdateMatrixAndShadow();
         mCatchState = 2;
         SetState(&data_ov085_021306ac);
-        mAnmModel.SetAnim((BCA_File *)data_ov085_021305c0.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
         if (mTalkingPlayer == 0)
             mTalkingPlayer = ClosestPlayer();
         return 1;
@@ -1145,7 +1145,7 @@ int daMip_c::Behavior()
         if (p != &data_ov085_021306ac && p != &data_ov085_0213068c && p != &data_ov085_021306bc &&
             p != &data_ov085_021306dc) {
             SetState(&data_ov085_021306ac);
-            mAnmModel.SetAnim((BCA_File *)data_ov085_021305c0.filePtr, 0, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
         }
         mHorzSpeed = 0;
     }
@@ -1189,13 +1189,13 @@ int daMip_c::Behavior()
 
 int daMip_c::InitResources()
 {
-    extern AnimFile data_ov085_021305b8;
+    extern AnimFile gMipHoldAnimationFile;
     extern AnimFile gMipRunAnimationFile;
-    extern AnimFile data_ov085_021305b0;
-    extern AnimFile data_ov085_021305c8;
-    extern AnimFile data_ov085_021305c0;
-    extern ModelFile data_ov085_021305d8;
-    extern ModelFile data_ov085_021305e0;
+    extern AnimFile gMipRunEdAnimationFile;
+    extern AnimFile gMipRunStAnimationFile;
+    extern AnimFile gMipWaitAnimationFile;
+    extern ModelFile gMipKeyModelFile;
+    extern ModelFile gMipModelFile;
     extern MipStatePair data_ov085_021306cc;
     extern s32 data_ov085_021305ac;
     extern s8 gCurrentSublevel;
@@ -1204,15 +1204,15 @@ int daMip_c::InitResources()
     void* closest;
     int rabbitId;
 
-    dExtFrameCtrl_c::LoadFile(data_ov085_021305b8);
+    dExtFrameCtrl_c::LoadFile(gMipHoldAnimationFile);
     dExtFrameCtrl_c::LoadFile(gMipRunAnimationFile);
-    dExtFrameCtrl_c::LoadFile(data_ov085_021305b0);
-    dExtFrameCtrl_c::LoadFile(data_ov085_021305c8);
-    dExtFrameCtrl_c::LoadFile(data_ov085_021305c0);
-    dExtSimpleModel_c::LoadFile(data_ov085_021305d8);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov085_021305e0), 1, -1);
-    mShadowModel1.InitCylinder();
-    mShadowModel2.InitCylinder();
+    dExtFrameCtrl_c::LoadFile(gMipRunEdAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMipRunStAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMipWaitAnimationFile);
+    dExtSimpleModel_c::LoadFile(gMipKeyModelFile);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMipModelFile), 1, -1);
+    mShadowModel.InitCylinder();
+    mMirrorShadowModel.InitCylinder();
 
     mPathId = param1 & 0xff;
     if (mPathId == 0xff)
@@ -1345,13 +1345,13 @@ extern "C" SpawnInfo<daMip_c> g_profile_MIP = {
  * 0x3a5/0x3a6/0x3a7/0x3a8/0x3a9), the four carry-offset vectors (first plain,
  * the rest volatile), the eight state pairs copied from the ROM PMF
  * constants, then the glowing-rabbit count. */
-ModelFile data_ov085_021305d8(ASSET_MIP_KEY_BMD);
-ModelFile data_ov085_021305e0(ASSET_MIP_BMD);
-AnimFile data_ov085_021305b8(ASSET_MIP_HOLD_BCA);
+ModelFile gMipKeyModelFile(ASSET_MIP_KEY_BMD);
+ModelFile gMipModelFile(ASSET_MIP_BMD);
+AnimFile gMipHoldAnimationFile(ASSET_MIP_HOLD_BCA);
 AnimFile gMipRunAnimationFile(ASSET_MIP_RUN_BCA);
-AnimFile data_ov085_021305b0(ASSET_MIP_RUN_ED_BCA);
-AnimFile data_ov085_021305c8(ASSET_MIP_RUN_ST_BCA);
-AnimFile data_ov085_021305c0(ASSET_MIP_WAIT_BCA);
+AnimFile gMipRunEdAnimationFile(ASSET_MIP_RUN_ED_BCA);
+AnimFile gMipRunStAnimationFile(ASSET_MIP_RUN_ST_BCA);
+AnimFile gMipWaitAnimationFile(ASSET_MIP_WAIT_BCA);
 Vector3 data_ov085_021306ec[4] = {
     Vector3(0x1c000, -0x2a000, 0x18000),
     Vector3(0x1c000, -0x14000, 0x32000),

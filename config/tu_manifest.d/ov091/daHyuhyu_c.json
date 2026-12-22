@@ -178,21 +178,21 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov091_02135674",
+      "symbol": "gHyuhyuModelFile",
       "address": "0x02135674",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "BMD resource handle constructed with file ID 0x32f"
     },
     {
-      "symbol": "data_ov091_0213567c",
+      "symbol": "gHyuhyuAttackAnimationFile",
       "address": "0x0213567c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "BCA 'blow' animation resource handle constructed with file ID 0x330"
     },
     {
-      "symbol": "data_ov091_02135684",
+      "symbol": "gHyuhyuWaitAnimationFile",
       "address": "0x02135684",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -247,7 +247,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold _ZN10daHyuhyu_c19func_ov091_021339fcEv and the one that held _ZN10daHyuhyu_c19func_ov091_02133d30Ev; kept the first during generation. Resolution: The TU uses one void(u32, void *) declaration.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c5SpawnEjjRK7Vector3PK10Vector3_16as' differs between the legacy file that used to hold _ZN10daHyuhyu_c19func_ov091_021339fcEv and the one that held _ZN10daHyuhyu_c19func_ov091_02133d30Ev; kept the first during generation. Resolution: Calls now use dActor_c::Spawn from dActor_c.h.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold _ZN10daHyuhyu_c19func_ov091_02133f24Ev and the one that held _ZN10daHyuhyu_c19func_ov091_0213400cEv; kept the first during generation. Resolution: The TU uses one ABI declaration with dExtAnmModel_c *, BCA_File *, int flags, int speed and u16 startFrame.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov091_02135684' differs between the legacy file that used to hold _ZN10daHyuhyu_c19func_ov091_0213400cEv and the one that held _ZN10daHyuhyu_c16CleanupResourcesEv; kept the first during generation. Resolution: The TU consistently declares this animation handle as SharedFilePtr.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gHyuhyuWaitAnimationFile' differs between the legacy file that used to hold _ZN10daHyuhyu_c19func_ov091_0213400cEv and the one that held _ZN10daHyuhyu_c16CleanupResourcesEv; kept the first during generation. Resolution: The TU consistently declares this animation handle as SharedFilePtr.",
     "Hand-assembled: tubuild create generated the nineteen class-labelled functions; the zero-gap daHyuhyu_c_classInit factory was folded in by hand, following the ov091 sibling d_a_linelift2.cpp.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
     "Collision property member calls replace local helper declarations. Reconciled 3 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (43 sections, 183 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -694,7 +694,7 @@
       "source": "0x2134b1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135674",
+      "symbol": "gHyuhyuModelFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135674"
@@ -724,7 +724,7 @@
       "source": "0x2134b2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_0213567c",
+      "symbol": "gHyuhyuAttackAnimationFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x0213567c"
@@ -754,7 +754,7 @@
       "source": "0x2134b38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_02135684",
+      "symbol": "gHyuhyuWaitAnimationFile",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x02135684"

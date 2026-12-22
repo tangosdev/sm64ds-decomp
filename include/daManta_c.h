@@ -14,7 +14,7 @@
  * (see src/game/actors/d_a_manta.cpp); nothing past 0x400 is read.
  *
  * mState points at a two-pointer-to-member record. d_a_manta.cpp defines
- * data_ov090_0213454c; the compiler copies the init PMF
+ * sMantaSwimState; the compiler copies the init PMF
  * (EnterSwim) and the execute PMF (ExecuteSwim) into it.
  * Behavior calls execute. The record type is completed in the TU.
  */

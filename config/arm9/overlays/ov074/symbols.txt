@@ -103,7 +103,7 @@ gKurikingSpawnAnimationFile kind:bss addr:0x02123010
 gKurikingDamageFAnimationFile kind:bss addr:0x02123018
 gKurikingWalkAnimationFile kind:bss addr:0x02123020
 gKurikingTurnAnimationFile kind:bss addr:0x02123028
-data_ov074_02123030 kind:bss addr:0x02123030
+gKurikingWaitAnimationFile kind:bss addr:0x02123030
 gKurikingAngerAnimationFile kind:bss addr:0x02123038
 gKurikingAngerTextureSequenceFile kind:bss addr:0x02123040
 gKurikingDownAnimationFile kind:bss addr:0x02123048

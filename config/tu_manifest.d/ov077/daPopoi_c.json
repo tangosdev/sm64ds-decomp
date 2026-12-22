@@ -267,28 +267,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov077_02127c88",
+      "symbol": "gPopoiModelFile",
       "address": "0x02127c88",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x40d; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127c90",
+      "symbol": "gPopoiMove1AnimationFile",
       "address": "0x02127c90",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x40f; dExtFrameCtrl_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127c98",
+      "symbol": "gPopoiMove2AnimationFile",
       "address": "0x02127c98",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x410; dExtFrameCtrl_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127ca0",
+      "symbol": "gPopoiAttackAnimationFile",
       "address": "0x02127ca0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -323,28 +323,28 @@
       "evidence": "compiler-generated destructor-registration node for the 0x40e animation handle"
     },
     {
-      "symbol": "data_ov077_02127cd8",
+      "symbol": "sPopoiGrabState",
       "address": "0x02127cd8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Grab state record (enter 0x02126758, update 0x02126640); Behavior compares mState against it to skip the sensor scan"
     },
     {
-      "symbol": "data_ov077_02127ce8",
+      "symbol": "sPopoiWanderState",
       "address": "0x02127ce8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Wander state record (enter 0x02126cd4, update 0x02126ad0); installed by InitResources"
     },
     {
-      "symbol": "data_ov077_02127cf8",
+      "symbol": "sPopoiPauseState",
       "address": "0x02127cf8",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Pause state record (enter 0x02126a84, update 0x02126a50); the PopoiPMF array constructor copies the two descriptors in slot order"
     },
     {
-      "symbol": "data_ov077_02127d08",
+      "symbol": "sPopoiChaseState",
       "address": "0x02127d08",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -979,7 +979,7 @@
       "source": "0x0212775c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127c88",
+      "symbol": "gPopoiModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127c88"
@@ -1009,7 +1009,7 @@
       "source": "0x0212776c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127ca0",
+      "symbol": "gPopoiAttackAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127ca0"
@@ -1039,7 +1039,7 @@
       "source": "0x0212777c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127c90",
+      "symbol": "gPopoiMove1AnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127c90"
@@ -1059,7 +1059,7 @@
       "source": "0x02127788",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127c98",
+      "symbol": "gPopoiMove2AnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127c98"
@@ -1079,7 +1079,7 @@
       "source": "0x02127790",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127ce8",
+      "symbol": "sPopoiWanderState",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127ce8"
@@ -1109,7 +1109,7 @@
       "source": "0x0212779c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127cf8",
+      "symbol": "sPopoiPauseState",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127cf8"
@@ -1139,7 +1139,7 @@
       "source": "0x021277a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127d08",
+      "symbol": "sPopoiChaseState",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127d08"
@@ -1199,7 +1199,7 @@
       "source": "0x021277c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127cd8",
+      "symbol": "sPopoiGrabState",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127cd8"

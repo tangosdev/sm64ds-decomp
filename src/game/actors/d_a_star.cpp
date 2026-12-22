@@ -81,11 +81,11 @@ enum daStar_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "KuppaScript.h"
 
-/* A state handler: data_ov002_021109d8 holds one pointer-to-member per
+/* A state handler: sStarStateTable holds one pointer-to-member per
    daStar_c::State. */
 typedef void (daStar_c::*StateHandler)();
 
-extern AnimFile data_ov002_02110944;
+extern AnimFile gObjStarGetAnimationFile;
 
 /* Actor IDs this file spawns or searches for. */
 enum {
@@ -111,7 +111,7 @@ extern "C" void FUN_0202a130(void);
 
 extern void UnloadSilverStarAndNumber(void);
 extern "C" {
-extern AnimFile data_ov002_02110934;
+extern AnimFile gObjStarOpenAnimationFile;
 extern unsigned int gNextActorUpdateMask;
 extern ModelFile gSilverNumberModelFile;
 extern signed char gNumStageStars[];
@@ -179,17 +179,17 @@ extern signed char gNumStageStars[];
 extern "C" int NumVsStarsObtained(void);
 extern "C" {
 extern ModelFile data_ov002_0211092c;
-extern ModelFile data_ov002_0211093c;
-extern AnimFile data_ov002_02110924;
-extern AnimFile data_ov002_02110964;
+extern ModelFile gStarBaseModelFile;
+extern AnimFile gObjStarSwimGetAnimationFile;
+extern AnimFile gObjStarWaitAnimationFile;
 extern ModelFile data_ov002_0210d9a8;
 extern int data_ov002_0210aa0c[3];
-extern StateHandler data_ov002_021109d8[];
+extern StateHandler sStarStateTable[];
 extern u8 gCurrentStarId;
 extern s32 data_0209cef0;
 extern s32 gLevelMinY;
 extern ModelFile gPowerStarModelFile;
-extern ModelFile data_ov002_02110954;
+extern ModelFile gObjStarSilverModelFile;
 extern ModelFile gTransparentStarModelFile;
 }
 
@@ -324,20 +324,21 @@ s32 daStar_c::InitResources()
     mSoundObj6State = 0xff;
     mInitPos = mPos;
     mMusicTimer = 0;
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110944);
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110924);
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110964);
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110934);
+    dExtFrameCtrl_c::LoadFile(gObjStarGetAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gObjStarSwimGetAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gObjStarWaitAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gObjStarOpenAnimationFile);
 
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
-        if (mAnmModel1.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0 ||
-            mAnmModel2.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, 0x18) == 0)
+        if (mAnmModel.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0 ||
+            mTransparentAnmModel.SetFile((BMD_File *)gTransparentStarModelFile.filePtr, 1, 0x18) ==
+                0)
             ret = 0;
     } else {
         LoadSilverStarAndNumber();
-        if (mAnmModel1.SetFile((BMD_File *)data_ov002_02110954.filePtr, 1, 1) == 0 ||
-            mAnmModel2.SetFile((BMD_File *)data_ov002_02110954.filePtr, 1, 1) == 0)
+        if (mAnmModel.SetFile((BMD_File *)gObjStarSilverModelFile.filePtr, 1, 1) == 0 ||
+            mTransparentAnmModel.SetFile((BMD_File *)gObjStarSilverModelFile.filePtr, 1, 1) == 0)
             ret = 0;
     }
 
@@ -367,8 +368,9 @@ s32 daStar_c::InitResources()
         mMarkerType = 1;
     }
 
-    mAnmModel1.SetAnim((BCA_File *)data_ov002_02110964.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)data_ov002_02110964.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gObjStarWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mTransparentAnmModel.SetAnim((BCA_File *)gObjStarWaitAnimationFile.filePtr, 0x40000000, 0x1000,
+                                 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
@@ -541,7 +543,7 @@ int daStarBase_c::InitResources()
         if (sp != 0) {
             ((daStar_c *)sp)->mBits.switchStar = 1;
         }
-        mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18);
+        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18);
         return 0;
     }
 
@@ -575,7 +577,7 @@ int daStarBase_c::InitResources()
             return 0;
         }
     } else {
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18) == 0) {
             return 0;
         }
     }
@@ -612,7 +614,7 @@ int daStarBase_c::InitResources()
 /* Per-frame update. Looks once for an ice block, clears the cached centre, and
  * while a Yoshi has the star in its mouth only rebuilds the matrices.
  * Otherwise it steps the camera cutscene (StepCameraCutscene), runs the
- * handler for mState from data_ov002_021109d8, moves with UpdatePos, rebuilds
+ * handler for mState from sStarStateTable, moves with UpdatePos, rebuilds
  * the model matrix and refreshes the touch volume (not while an ice block
  * holds the star). */
 int daStar_c::Behavior()
@@ -646,7 +648,7 @@ int daStar_c::Behavior()
 
     mEatingPlayer = 0;
     StepCameraCutscene();
-    (this->*data_ov002_021109d8[mState])();
+    (this->*sStarStateTable[mState])();
     UpdatePos(0);
     UpdateModelMatrix();
     mdCc_c.Clear();
@@ -740,7 +742,7 @@ int daStarBase_c::Behavior()
     return 1;
 }
 
-/* Draws mAnmModel2 (collected, translucent) or mAnmModel1, unless the star
+/* Draws mTransparentAnmModel (collected, translucent) or mAnmModel, unless the star
  * is scaled to nothing, hidden by mFlags & 0x40000, or not visible. */
 int daStar_c::Render()
 {
@@ -749,9 +751,9 @@ int daStar_c::Render()
         return 1;
     else {
         if (!mBits.collectedModel)
-            mAnmModel1.Render(&mScale);
+            mAnmModel.Render(&mScale);
         else
-            mAnmModel2.Render(&mScale);
+            mTransparentAnmModel.Render(&mScale);
         return 1;
     }
 }
@@ -784,10 +786,10 @@ int daStar_c::CleanupResources()
         UntrackStar(mMarkerSlot);
         UnloadSilverStarAndNumber();
     }
-    data_ov002_02110944.Release();
-    data_ov002_02110924.Release();
-    data_ov002_02110964.Release();
-    data_ov002_02110934.Release();
+    gObjStarGetAnimationFile.Release();
+    gObjStarSwimGetAnimationFile.Release();
+    gObjStarWaitAnimationFile.Release();
+    gObjStarOpenAnimationFile.Release();
     return 1;
 }
 
@@ -799,7 +801,7 @@ int daStarBase_c::CleanupResources()
         data_ov002_0211092c.Release();
         data_ov002_0210d9a8.Release();
     } else {
-        data_ov002_0211093c.Release();
+        gStarBaseModelFile.Release();
     }
     return 1;
 }
@@ -1185,9 +1187,10 @@ void daStar_c::StateCollectBegin() {
         StopMotion();
 
         if (common->mIsUnderwater != 0) {
-            mAnmModel1.SetAnim((BCA_File *)data_ov002_02110924.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gObjStarSwimGetAnimationFile.filePtr, 0x40000000, 0x1000,
+                              0);
         } else {
-            mAnmModel1.SetAnim((BCA_File *)data_ov002_02110944.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gObjStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         }
 
         {
@@ -1238,7 +1241,7 @@ void daStar_c::StateCollectHold() {
     mState = STATE_COLLECT_TALK;
     mSeqTimer = 0;
     mTalkStep = 0;
-    mAnmModel1.Advance();
+    mAnmModel.Advance();
     SpawnCollectEffects();
     if (mKind == KIND_9) {
         Sound::ChangeMusicVolume(0, 0x7f000);
@@ -1282,7 +1285,7 @@ void daStar_c::StateCollectTalk() {
             Sound::ChangeMusicVolume(0x40, 0xcb33);
         }
     }
-    if (mAnmModel1.Finished() != 0) {
+    if (mAnmModel.Finished() != 0) {
         mSeqTimer++;
     } else {
         func_ov002_020e7eb4();
@@ -1347,7 +1350,7 @@ LA:
             mPlayer->mFlags &= ~CUTSCENE_FLAG;
             KuppaScript::End();
         }
-        mAnmModel1.Advance();
+        mAnmModel.Advance();
         SpawnCollectEffects();
         return;
         }
@@ -1358,7 +1361,7 @@ LA:
         if (mHomeState == STATE_WAIT_MARKER || mStarID == 8)
             FinishCollection();
     }
-    mAnmModel1.Advance();
+    mAnmModel.Advance();
     SpawnCollectEffects();
 }
 
@@ -1512,9 +1515,9 @@ void daStar_c::StateWaitMarker() {
 /* STATE_PLAY_AND_END: plays the animation with its effects, then destroys the
  * star. */
 void daStar_c::StatePlayAndEnd() {
-    mAnmModel1.Advance();
+    mAnmModel.Advance();
     SpawnPoseEffects();
-    if (!mAnmModel1.Finished())
+    if (!mAnmModel.Finished())
         return;
     MarkForDestruction();
 }
@@ -2153,7 +2156,7 @@ void daStar_c::UpdateWater() {
  * records it in the death table, and ends the cutscene (CUTSCENE_FLAG cleared
  * everywhere, event bits 0x1e and 0x1d cleared). */
 void daStar_c::FinishCollection() {
-    if (mAnmModel1.Finished() == 0)
+    if (mAnmModel.Finished() == 0)
         return;
     StopCollectSoundObj();
     mBits.visible = 0;
@@ -2185,25 +2188,25 @@ void daStar_c::UpdateModelMatrix() {
 
     if (mKind == KIND_8) {
         Vec3_Asr(&v, &mPos, 3);
-        Matrix4x3_FromTranslation(&mAnmModel1.mat4x3, v.x, v.y, v.z);
+        Matrix4x3_FromTranslation(&mAnmModel.mat4x3, v.x, v.y, v.z);
     } else if (mCarryMatrix != 0) {
-        mAnmModel1.mat4x3 = *mCarryMatrix;
+        mAnmModel.mat4x3 = *mCarryMatrix;
     } else if (!mBits.noSpin) {
         ang = &mAngle.y;
         t = *ang + 0xc00;
         *ang = t;
-        Matrix4x3_FromRotationY(&mAnmModel1.mat4x3, mAngle.y);
-        mAnmModel1.mat4x3.t.x = mPos.x >> 3;
-        mAnmModel1.mat4x3.t.y = mPos.y >> 3;
-        mAnmModel1.mat4x3.t.z = mPos.z >> 3;
+        Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
+        mAnmModel.mat4x3.t.x = mPos.x >> 3;
+        mAnmModel.mat4x3.t.y = mPos.y >> 3;
+        mAnmModel.mat4x3.t.z = mPos.z >> 3;
     } else {
-        Matrix4x3_FromRotationY(&mAnmModel1.mat4x3, mPrevAngle.y);
-        mAnmModel1.mat4x3.t.x = mPos.x >> 3;
-        mAnmModel1.mat4x3.t.y = (mPos.y + 0x32000) >> 3;
-        mAnmModel1.mat4x3.t.z = mPos.z >> 3;
+        Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mPrevAngle.y);
+        mAnmModel.mat4x3.t.x = mPos.x >> 3;
+        mAnmModel.mat4x3.t.y = (mPos.y + 0x32000) >> 3;
+        mAnmModel.mat4x3.t.z = mPos.z >> 3;
     }
 
-    mAnmModel2.mat4x3 = mAnmModel1.mat4x3;
+    mTransparentAnmModel.mat4x3 = mAnmModel.mat4x3;
     DrawShadow();
 }
 
@@ -2278,7 +2281,7 @@ Vector3 daStar_c::func_ov002_020e8244() {
     }
     Matrix4x3_FromTranslation(&gScratchMtx, b->mPos.x, b->mPos.y, b->mPos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, b->mPrevAngle.y);
-    local = *b->mAnmModel1.data.transforms;
+    local = *b->mAnmModel.data.transforms;
     MTX_Concat43(&local, &gScratchMtx, &gScratchMtx);
     b->mCenter.x = gScratchMtx.t.x;
     b->mCenter.y = gScratchMtx.t.y;
@@ -2288,7 +2291,7 @@ Vector3 daStar_c::func_ov002_020e8244() {
     VEC_Add(&b->mCenter, &b->mPos, &b->mCenter);
     {
         int *p = &b->mCenter.y;
-        *p = b->mAnmModel1.data.bones->scaleX * 0xd + *p;
+        *p = b->mAnmModel.data.bones->scaleX * 0xd + *p;
     }
     out->x = b->mCenter.x;
     out->y = b->mCenter.y;
@@ -2318,7 +2321,7 @@ void daStar_c::UpdateTrailEffect() {
  * scale. */
 void daStar_c::SpawnCollectEffects() {
     Vector3 vc;
-    if (mAnmModel1.Finished())
+    if (mAnmModel.Finished())
         return;
     Vector3 v = this->func_ov002_020e8244();
     vc.x = v.x;
@@ -2344,16 +2347,16 @@ void daStar_c::SpawnCollectEffects() {
 void daStar_c::SpawnPoseEffects() {
     ModelBone *root;
 
-    root = mAnmModel1.data.bones;
+    root = mAnmModel.data.bones;
 
-    if (!mAnmModel1.Finished() && (((u32)mAnmModel1.currFrame << 4) >> 0x10) >= 2 &&
+    if (!mAnmModel.Finished() && (((u32)mAnmModel.currFrame << 4) >> 0x10) >= 2 &&
         root->scaleX != 0) {
         struct Vector3 v1 = this->func_ov002_020e8244();
         mParticle[0] = Particle::System::New(mParticle[0], kPtclStarPose, v1.x, v1.y, v1.z, 0, 0);
         return;
     }
 
-    if (!mAnmModel1.WillHitFrame(0x75))
+    if (!mAnmModel.WillHitFrame(0x75))
         return;
     struct Vector3 v2 = this->func_ov002_020e8244();
     Particle::System::NewSimple(kPtclStarPoseEnd, v2.x, v2.y, v2.z);
@@ -2815,7 +2818,7 @@ void daStarBase_c::LinkSilverStarAndStarMarker(daStar_c *star) {
 void LoadSilverStarAndNumber(void)
 {
     dExtSimpleModel_c::LoadFile(gSilverNumberModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_02110954);
+    dExtSimpleModel_c::LoadFile(gObjStarSilverModelFile);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2826,7 +2829,7 @@ void LoadSilverStarAndNumber(void)
 void UnloadSilverStarAndNumber(void)
 {
     gSilverNumberModelFile.Release();
-    data_ov002_02110954.Release();
+    gObjStarSilverModelFile.Release();
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2911,8 +2914,9 @@ void daStar_c::SpawnCollectSoundObj(int arg) {
 void daStar_c::InitKind8() {
     struct Vector3 v;
     mKind = KIND_8;
-    mAnmModel1.SetAnim((struct BCA_File *)data_ov002_02110934.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((struct BCA_File *)data_ov002_02110934.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((struct BCA_File *)gObjStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mTransparentAnmModel.SetAnim((struct BCA_File *)gObjStarOpenAnimationFile.filePtr, 0x40000000,
+                                 0x1000, 0);
     v.x = data_ov002_0210aa0c[0];
     v.y = data_ov002_0210aa0c[1];
     v.z = data_ov002_0210aa0c[2];
@@ -2929,8 +2933,9 @@ void daStar_c::InitKind8() {
  * in STATE_COLLECT_HOLD. */
 void daStar_c::InitKind9() {
     mKind = KIND_9;
-    mAnmModel1.SetAnim((BCA_File *)data_ov002_02110944.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)data_ov002_02110944.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gObjStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mTransparentAnmModel.SetAnim((BCA_File *)gObjStarGetAnimationFile.filePtr, 0x40000000, 0x1000,
+                                 0);
     {
         Vector3 v;
         v.x = data_ov002_0210aa0c[0];
@@ -2976,17 +2981,17 @@ void force_daStarBase_c_dtor_order() {
    model files, then four animation files. */
 ModelFile gPowerStarModelFile(0x8015);
 ModelFile gTransparentStarModelFile(0x8017);
-ModelFile data_ov002_02110954(0x8019);
-ModelFile data_ov002_0211093c(ASSET_STAR_BASE_BMD);
+ModelFile gObjStarSilverModelFile(0x8019);
+ModelFile gStarBaseModelFile(ASSET_STAR_BASE_BMD);
 ModelFile data_ov002_0211092c(0x801c);
-AnimFile data_ov002_02110944(0x8016);
-AnimFile data_ov002_02110924(0x801a);
-AnimFile data_ov002_02110964(0x801b);
-AnimFile data_ov002_02110934(0x8018);
+AnimFile gObjStarGetAnimationFile(0x8016);
+AnimFile gObjStarSwimGetAnimationFile(0x801a);
+AnimFile gObjStarWaitAnimationFile(0x801b);
+AnimFile gObjStarOpenAnimationFile(0x8018);
 
 /* One pointer-to-member per State. mwcc cannot link-time-initialize them, so
    the initializer copies fourteen descriptor records in. */
-StateHandler data_ov002_021109d8[14] = {
+StateHandler sStarStateTable[14] = {
     &daStar_c::StateLaunch,       /* STATE_LAUNCH */
     &daStar_c::StateRise,         /* STATE_RISE */
     &daStar_c::StateFlyToMarker,  /* STATE_FLY_TO_MARKER */

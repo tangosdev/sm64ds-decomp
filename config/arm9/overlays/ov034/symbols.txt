@@ -110,7 +110,7 @@ _ZTS12daHanachan_c kind:data(any) addr:0x02114478
 data_ov034_02114488 kind:data(any) addr:0x02114488
 g_profile_HANACHAN kind:data(any) addr:0x02114498
 _ZTV12daHanachan_c kind:data(any) addr:0x021144bc
-data_ov034_02114538 kind:data(any) addr:0x02114538
+sHanachanStateTable kind:data(any) addr:0x02114538
 data_ov034_02114614 kind:data(any) addr:0x02114614 ambiguous
 gHanachanHeadDamageAnimationFile kind:bss addr:0x02114620
 gHanachanBody04WalkEndAnimationFile kind:bss addr:0x02114628

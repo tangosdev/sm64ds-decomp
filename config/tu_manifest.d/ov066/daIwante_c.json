@@ -506,154 +506,154 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov066_0211ae14",
+      "symbol": "gIwanteMoveRCollisionFile",
       "address": "0x0211ae14",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x33c and registered with _ZN8ClsnFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae1c",
+      "symbol": "gIwanteWaitLCollisionFile",
       "address": "0x0211ae1c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x343 and registered with _ZN8ClsnFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae24",
+      "symbol": "gIwanteCollisionFile",
       "address": "0x0211ae24",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x332 and registered with _ZN8ClsnFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae2c",
+      "symbol": "gIwanteOpenLTextureSequenceFile",
       "address": "0x0211ae2c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x33d and registered with _ZN10TexSeqFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae34",
+      "symbol": "gIwanteWaitRCollisionFile",
       "address": "0x0211ae34",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x345 and registered with _ZN8ClsnFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae3c",
+      "symbol": "gIwanteCloseLTextureSequenceFile",
       "address": "0x0211ae3c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x333 and registered with _ZN10TexSeqFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae44",
+      "symbol": "gIwanteWaitRAnimationFile",
       "address": "0x0211ae44",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x344 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae4c",
+      "symbol": "gIwanteRhandModelFile",
       "address": "0x0211ae4c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x33f and registered with _ZN9ModelFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae54",
+      "symbol": "gIwanteWaitEndLAnimationFile",
       "address": "0x0211ae54",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x340 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae5c",
+      "symbol": "gIwanteDamageLAnimationFile",
       "address": "0x0211ae5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x335 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae64",
+      "symbol": "gIwanteWaitLAnimationFile",
       "address": "0x0211ae64",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x342 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae6c",
+      "symbol": "gIwanteDummyModelFile",
       "address": "0x0211ae6c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x339 and registered with _ZN9ModelFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae74",
+      "symbol": "gIwanteWakeUpLAnimationFile",
       "address": "0x0211ae74",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x346 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae7c",
+      "symbol": "gIwanteWakeUpRAnimationFile",
       "address": "0x0211ae7c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x347 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae84",
+      "symbol": "gIwanteDamageRAnimationFile",
       "address": "0x0211ae84",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x336 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae8c",
+      "symbol": "gIwanteDeadRAnimationFile",
       "address": "0x0211ae8c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x338 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae94",
+      "symbol": "gIwanteWaitEndRAnimationFile",
       "address": "0x0211ae94",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x341 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211ae9c",
+      "symbol": "gIwanteOpenRTextureSequenceFile",
       "address": "0x0211ae9c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence resource handle constructed with file ID 0x33e and registered with _ZN10TexSeqFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211aea4",
+      "symbol": "gIwanteDeadLAnimationFile",
       "address": "0x0211aea4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x337 and registered with _ZN8AnimFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211aeac",
+      "symbol": "gIwanteMoveLCollisionFile",
       "address": "0x0211aeac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x33b and registered with _ZN8ClsnFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211aeb4",
+      "symbol": "gIwanteLhandModelFile",
       "address": "0x0211aeb4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x33a and registered with _ZN9ModelFileD1Ev"
     },
     {
-      "symbol": "data_ov066_0211aebc",
+      "symbol": "gIwanteCloseRTextureSequenceFile",
       "address": "0x0211aebc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -2265,7 +2265,7 @@
       "source": "0x0211a9d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211aeb4",
+      "symbol": "gIwanteLhandModelFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211aeb4"
@@ -2295,7 +2295,7 @@
       "source": "0x0211a9e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae4c",
+      "symbol": "gIwanteRhandModelFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae4c"
@@ -2315,7 +2315,7 @@
       "source": "0x0211a9f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae6c",
+      "symbol": "gIwanteDummyModelFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae6c"
@@ -2335,7 +2335,7 @@
       "source": "0x0211aa00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae5c",
+      "symbol": "gIwanteDamageLAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae5c"
@@ -2365,7 +2365,7 @@
       "source": "0x0211aa10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae84",
+      "symbol": "gIwanteDamageRAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae84"
@@ -2385,7 +2385,7 @@
       "source": "0x0211aa1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211aea4",
+      "symbol": "gIwanteDeadLAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211aea4"
@@ -2405,7 +2405,7 @@
       "source": "0x0211aa28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae8c",
+      "symbol": "gIwanteDeadRAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae8c"
@@ -2425,7 +2425,7 @@
       "source": "0x0211aa30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae54",
+      "symbol": "gIwanteWaitEndLAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae54"
@@ -2445,7 +2445,7 @@
       "source": "0x0211aa38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae94",
+      "symbol": "gIwanteWaitEndRAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae94"
@@ -2465,7 +2465,7 @@
       "source": "0x0211aa44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae64",
+      "symbol": "gIwanteWaitLAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae64"
@@ -2485,7 +2485,7 @@
       "source": "0x0211aa50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae44",
+      "symbol": "gIwanteWaitRAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae44"
@@ -2505,7 +2505,7 @@
       "source": "0x0211aa58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae74",
+      "symbol": "gIwanteWakeUpLAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae74"
@@ -2525,7 +2525,7 @@
       "source": "0x0211aa64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae7c",
+      "symbol": "gIwanteWakeUpRAnimationFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae7c"
@@ -2545,7 +2545,7 @@
       "source": "0x0211aa70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae3c",
+      "symbol": "gIwanteCloseLTextureSequenceFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae3c"
@@ -2575,7 +2575,7 @@
       "source": "0x0211aa80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211aebc",
+      "symbol": "gIwanteCloseRTextureSequenceFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211aebc"
@@ -2595,7 +2595,7 @@
       "source": "0x0211aa88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae2c",
+      "symbol": "gIwanteOpenLTextureSequenceFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae2c"
@@ -2615,7 +2615,7 @@
       "source": "0x0211aa94",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae9c",
+      "symbol": "gIwanteOpenRTextureSequenceFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae9c"
@@ -2635,7 +2635,7 @@
       "source": "0x0211aaa0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae24",
+      "symbol": "gIwanteCollisionFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae24"
@@ -2665,7 +2665,7 @@
       "source": "0x0211aab0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211aeac",
+      "symbol": "gIwanteMoveLCollisionFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211aeac"
@@ -2685,7 +2685,7 @@
       "source": "0x0211aabc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae14",
+      "symbol": "gIwanteMoveRCollisionFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae14"
@@ -2705,7 +2705,7 @@
       "source": "0x0211aac4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae1c",
+      "symbol": "gIwanteWaitLCollisionFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae1c"
@@ -2725,7 +2725,7 @@
       "source": "0x0211aad0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211ae34",
+      "symbol": "gIwanteWaitRCollisionFile",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211ae34"

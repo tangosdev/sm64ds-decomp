@@ -121,8 +121,8 @@ struct daDoor_c : dActor_c {
     dExtSimpleModel_c *mKeyModel; /* 0x138 -- owned, see SIZE above */
     ModelFile *mKeyFile;          /* 0x13c */
     /* The current state: a 16-byte {enter, execute} pair of
-       pointers-to-member, one of the nine tables data_ov100_021488a4 ..
-       data_ov100_02148924. SetState stores it and calls the enter
+       pointers-to-member, one of the nine tables sDoorCharIntroState ..
+       sDoorWaitState. SetState stores it and calls the enter
        half; Behavior calls the execute half, a `void (daDoor_c::*)(int)` at
        +0x8, on this daDoor_c. [src/game/actors/d_a_door.cpp] */
     void *mState;                 /* 0x140 -- the state pair, see SIZE above */

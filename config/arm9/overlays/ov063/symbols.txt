@@ -255,5 +255,5 @@ sPianoAttackAnimationFile kind:bss addr:0x0211ef90
 @792 kind:bss addr:0x0211ef98
 @793 kind:bss addr:0x0211efa4
 @794 kind:bss addr:0x0211efb0
-data_ov063_0211efbc kind:bss addr:0x0211efbc
+sPianoStateTable kind:bss addr:0x0211efbc
 data_ov063_0211efdc kind:bss addr:0x0211efdc

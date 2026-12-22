@@ -35,13 +35,13 @@ enum d_a_obj_km3_kaitendai_AssetId {
 
 #include "ResourceDescriptor.h"
 
-extern ModelFile data_ov047_02112610;
-extern ClsnFile data_ov047_02112608;
+extern ModelFile gKm3KaitendaiModelFile;
+extern ClsnFile gKm3KaitendaiCollisionFile;
 
 extern CLPS_Block gKm3KaitendaiClps;
 
 /* Defined here because this TU owns the descriptor in overlay .data. */
-ResourceDescriptor data_ov047_02112334 = {&data_ov047_02112610, &data_ov047_02112608,
+ResourceDescriptor data_ov047_02112334 = {&gKm3KaitendaiModelFile, &gKm3KaitendaiCollisionFile,
                                           &gKm3KaitendaiClps};
 
 #include "daObjKm3_Kaitendai_c.h"
@@ -77,5 +77,5 @@ s32 daObjKm3_Kaitendai_c::CleanupResources() {
 
 /* Source order is construction order: model file 1661, then the collision
  * file 1662. The compiler registers each destructor beside the object. */
-ModelFile data_ov047_02112610(ASSET_KM3_KAITENDAI_BMD);
-ClsnFile data_ov047_02112608(ASSET_KM3_KAITENDAI_KCL);
+ModelFile gKm3KaitendaiModelFile(ASSET_KM3_KAITENDAI_BMD);
+ClsnFile gKm3KaitendaiCollisionFile(ASSET_KM3_KAITENDAI_KCL);

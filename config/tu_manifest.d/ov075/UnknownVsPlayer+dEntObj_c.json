@@ -570,7 +570,7 @@
       "evidence": "animation resource handle constructed with file ID 0x841b"
     },
     {
-      "symbol": "data_ov075_0211d3bc",
+      "symbol": "gArrowModelFile",
       "address": "0x0211d3bc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -605,7 +605,7 @@
       "evidence": "texture-sequence resource handle constructed with file ID 0x804e"
     },
     {
-      "symbol": "data_ov075_0211d3e4",
+      "symbol": "gArrowAnimationFile",
       "address": "0x0211d3e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -626,7 +626,7 @@
       "evidence": "animation resource handle constructed with file ID 0x841c"
     },
     {
-      "symbol": "data_ov075_0211d3fc",
+      "symbol": "gE3StartMapR00ModelFile",
       "address": "0x0211d3fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -749,7 +749,7 @@
       "address": "0x0211d4ac",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3fc"
+      "evidence": "compiler-generated destructor-registration node for gE3StartMapR00ModelFile"
     },
     {
       "symbol": "@1016",
@@ -770,14 +770,14 @@
       "address": "0x0211d4d0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3bc"
+      "evidence": "compiler-generated destructor-registration node for gArrowModelFile"
     },
     {
       "symbol": "@1056",
       "address": "0x0211d4dc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov075_0211d3e4"
+      "evidence": "compiler-generated destructor-registration node for gArrowAnimationFile"
     },
     {
       "symbol": "@1075",
@@ -2425,7 +2425,7 @@
       "source": "0x0211b9a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3fc",
+      "symbol": "gE3StartMapR00ModelFile",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3fc"
@@ -2455,7 +2455,7 @@
       "source": "0x0211b9b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3bc",
+      "symbol": "gArrowModelFile",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3bc"
@@ -2475,7 +2475,7 @@
       "source": "0x0211b9c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov075_0211d3e4",
+      "symbol": "gArrowAnimationFile",
       "addend": 0,
       "target_module": "ov075",
       "target_address": "0x0211d3e4"

@@ -328,7 +328,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov065_0211d720",
+      "symbol": "gDossyModelFile",
       "address": "0x0211d720",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -363,7 +363,7 @@
       "evidence": "collision resource handle constructed with file ID 0x2ec"
     },
     {
-      "symbol": "data_ov065_0211d748",
+      "symbol": "gDossyHeadUpAnimationFile",
       "address": "0x0211d748",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -391,14 +391,14 @@
       "evidence": "collision resource handle constructed with file ID 0x2f1"
     },
     {
-      "symbol": "data_ov065_0211d768",
+      "symbol": "gDossyHeadDownAnimationFile",
       "address": "0x0211d768",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x2ee"
     },
     {
-      "symbol": "data_ov065_0211d770",
+      "symbol": "gDossySwimAnimationFile",
       "address": "0x0211d770",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -451,28 +451,28 @@
       "address": "0x0211d7c0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov065_0211d720; emitted as @999 by mwcc and renamed through defined_symbol_renames because ov002 already defines a global @999"
+      "evidence": "compiler-generated destructor-registration node for gDossyModelFile; emitted as @999 by mwcc and renamed through defined_symbol_renames because ov002 already defines a global @999"
     },
     {
       "symbol": "@1000",
       "address": "0x0211d7cc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov065_0211d768"
+      "evidence": "compiler-generated destructor-registration node for gDossyHeadDownAnimationFile"
     },
     {
       "symbol": "@1001",
       "address": "0x0211d7d8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov065_0211d748"
+      "evidence": "compiler-generated destructor-registration node for gDossyHeadUpAnimationFile"
     },
     {
       "symbol": "@1002",
       "address": "0x0211d7e4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov065_0211d770"
+      "evidence": "compiler-generated destructor-registration node for gDossySwimAnimationFile"
     },
     {
       "symbol": "@1003",
@@ -826,7 +826,7 @@
       "source": "0x0211c5c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d720",
+      "symbol": "gDossyModelFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d720"
@@ -856,7 +856,7 @@
       "source": "0x0211c5d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d768",
+      "symbol": "gDossyHeadDownAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d768"
@@ -886,7 +886,7 @@
       "source": "0x0211c5e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d748",
+      "symbol": "gDossyHeadUpAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d748"
@@ -906,7 +906,7 @@
       "source": "0x0211c5f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d770",
+      "symbol": "gDossySwimAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d770"
@@ -1156,7 +1156,7 @@
       "source": "0x0211c080",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d768",
+      "symbol": "gDossyHeadDownAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d768"
@@ -1166,7 +1166,7 @@
       "source": "0x0211c084",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d748",
+      "symbol": "gDossyHeadUpAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d748"
@@ -1176,7 +1176,7 @@
       "source": "0x0211c088",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d770",
+      "symbol": "gDossySwimAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d770"

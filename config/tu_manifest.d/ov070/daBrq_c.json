@@ -318,28 +318,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov070_021235ec",
+      "symbol": "gBirikyuElecTextureSequenceFile",
       "address": "0x021235ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Original initializer destination and exact resource, Vector3 or three-row PMF table extent."
     },
     {
-      "symbol": "data_ov070_021235f4",
+      "symbol": "gBirikyuElecAnimationFile",
       "address": "0x021235f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Original initializer destination and exact resource, Vector3 or three-row PMF table extent."
     },
     {
-      "symbol": "data_ov070_021235fc",
+      "symbol": "gBirikyuModelFile",
       "address": "0x021235fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "Original initializer destination and exact resource, Vector3 or three-row PMF table extent."
     },
     {
-      "symbol": "data_ov070_02123604",
+      "symbol": "gBirikyuElecModelFile",
       "address": "0x02123604",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -402,7 +402,7 @@
       "evidence": "Original initializer destination and exact resource, Vector3 or three-row PMF table extent."
     },
     {
-      "symbol": "data_ov070_02123668",
+      "symbol": "sBrqStateTable",
       "address": "0x02123668",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -885,7 +885,7 @@
       "source": "0x02122ec4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235fc",
+      "symbol": "gBirikyuModelFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235fc"
@@ -915,7 +915,7 @@
       "source": "0x02122ed4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123604",
+      "symbol": "gBirikyuElecModelFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123604"
@@ -935,7 +935,7 @@
       "source": "0x02122ee0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235f4",
+      "symbol": "gBirikyuElecAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235f4"
@@ -985,7 +985,7 @@
       "source": "0x02122efc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235ec",
+      "symbol": "gBirikyuElecTextureSequenceFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235ec"
@@ -1015,7 +1015,7 @@
       "source": "0x02122f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123668",
+      "symbol": "sBrqStateTable",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123668"
@@ -1125,7 +1125,7 @@
       "source": "0x021222e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_021235f4",
+      "symbol": "gBirikyuElecAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x021235f4"

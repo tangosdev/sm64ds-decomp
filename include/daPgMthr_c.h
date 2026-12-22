@@ -38,7 +38,7 @@ struct daPgMthr_c : dActor_c {
     dCcAc_c mdCcAc_c;                /* 0x174 */
     dBgCh_Actr mWithMeshClsn;        /* 0x1a8 */
     Vector3 mHomePos;                /* 0x364 */
-    /* ChangeState writes data_ov018_02113c4c + (i<<4) here; CallStateEnter
+    /* ChangeState writes sPgMthrStateTable + (i<<4) here; CallStateEnter
        and CallStateUpdate call through it as a PMF pair. */
     State *mState; /* 0x370 */
     /* ClosestPlayer / FindWithID result. StartTalk, ShowMessage,
@@ -47,7 +47,7 @@ struct daPgMthr_c : dActor_c {
     /* FindNewToucher: last FindWithID hit, so a new PLAYER (0xbf) is noticed. */
     dActor_c *mLastPlayer;           /* 0x378 */
     /* The three state enters write their index 0/1/2; no reader in this TU. */
-    s32 unk_37c; /* 0x37c */
+    s32 mStateId; /* 0x37c */
     /* TurnHeadToward approaches these, UpdateModelAndShadow applies them. */
     s16 mLookAngX;                   /* 0x380 */
     s16 mLookAngY;                   /* 0x382 */

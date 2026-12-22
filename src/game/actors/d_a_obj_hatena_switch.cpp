@@ -61,10 +61,10 @@ static inline int IsOffScreen(dActor_c *actor) {
 
 /* Retail static init constructs these 8-byte handles and registers their
  * destructors. */
-extern ModelFile data_ov002_0210dd60;
-extern AnimFile data_ov002_0210dd68;
-extern ClsnFile data_ov002_0210dd58;
-extern ClsnFile data_ov002_0210dd50;
+extern ModelFile gHatenaSwitchModelFile;
+extern AnimFile gHatenaSwitchAnimationFile;
+extern ClsnFile gHatenaSwitchStartCollisionFile;
+extern ClsnFile gHatenaSwitchEndCollisionFile;
 extern CLPS_Block data_ov002_0210d8b4;
 extern CLPS_Block data_ov002_0210d774;
 extern u8 data_0209d684;
@@ -104,19 +104,19 @@ void daObjHatenaSwitch_c::HandleClsn(dActor_c &other) {
 }
 
 s32 daObjHatenaSwitch_c::InitResources() {
-    BMD_File *model = dExtSimpleModel_c::LoadFile(data_ov002_0210dd60);
+    BMD_File *model = dExtSimpleModel_c::LoadFile(gHatenaSwitchModelFile);
     mAnmModel.SetFile(model, 1, -1);
 
-    BCA_File *anim = dExtFrameCtrl_c::LoadFile(data_ov002_0210dd68);
+    BCA_File *anim = dExtFrameCtrl_c::LoadFile(gHatenaSwitchAnimationFile);
     mAnmModel.SetAnim(anim, 0, 0x1000, 0);
     mAnmModel.SetFlags(0x40000000);
     mAnmModel.speed = 0x1000;
     UpdateModelTransform();
 
-    KCL_File *staticClsn = dBgW_Kc::LoadFile(data_ov002_0210dd58);
+    KCL_File *staticClsn = dBgW_Kc::LoadFile(gHatenaSwitchStartCollisionFile);
     mStaticMeshCollider.SetFile(staticClsn, mClsnMat, 0x199, mAngle.y, data_ov002_0210d8b4);
 
-    KCL_File *movingClsn = dBgW_Kc::LoadFile(data_ov002_0210dd50);
+    KCL_File *movingClsn = dBgW_Kc::LoadFile(gHatenaSwitchEndCollisionFile);
     mMovingMeshCollider.SetFile(movingClsn, mClsnMat, 0x199, mAngle.y, data_ov002_0210d774);
 
     mStaticMeshCollider.SetStoodOnCallback(&daObjHatenaSwitch_c::AfterClsnCallback);
@@ -237,10 +237,10 @@ s32 daObjHatenaSwitch_c::CleanupResources() {
         mStaticMeshCollider.Disable();
     if (mMovingMeshCollider.IsEnabled())
         mMovingMeshCollider.Disable();
-    data_ov002_0210dd60.Release();
-    data_ov002_0210dd68.Release();
-    data_ov002_0210dd58.Release();
-    data_ov002_0210dd50.Release();
+    gHatenaSwitchModelFile.Release();
+    gHatenaSwitchAnimationFile.Release();
+    gHatenaSwitchStartCollisionFile.Release();
+    gHatenaSwitchEndCollisionFile.Release();
     return 1;
 }
 
@@ -279,7 +279,7 @@ void daObjHatenaSwitch_c::OnGroundPounded(dActor_c &other) {
 /* ROM ordinals 0/1 -- D1 at 0x020b4ed8 and D0 at 0x020b4f44 are emitted
  * naturally by the inline destructor and InitResources vtable instantiation. */
 
-ModelFile data_ov002_0210dd60(ASSET_HATENA_SWITCH_BMD);
-AnimFile data_ov002_0210dd68(ASSET_HATENA_SWITCH_BCA);
-ClsnFile data_ov002_0210dd58(ASSET_HATENA_SWITCH_START_KCL);
-ClsnFile data_ov002_0210dd50(ASSET_HATENA_SWITCH_END_KCL);
+ModelFile gHatenaSwitchModelFile(ASSET_HATENA_SWITCH_BMD);
+AnimFile gHatenaSwitchAnimationFile(ASSET_HATENA_SWITCH_BCA);
+ClsnFile gHatenaSwitchStartCollisionFile(ASSET_HATENA_SWITCH_START_KCL);
+ClsnFile gHatenaSwitchEndCollisionFile(ASSET_HATENA_SWITCH_END_KCL);

@@ -9,7 +9,7 @@
     "contiguous linker run: 0x20e6c40..0x20ebe5c, 77 function(s), from build/tu_map.json (tools/tu_map.py)",
     "class label(s): daStarBase_c, daStar_c",
     "module sinit corroboration: 26 sinit(s) / 26 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, NOT narrowed to this one TU -- see notes/tu-reconstruction-pilot-report.md sec 2 for the by-hand narrowing step)",
-    "the compiler-generated __sinit_d_a_star.cpp is raw-byte-identical to retail __sinit_ov002_02106e40 (0x2d8, fifty-three relocations): five model-handle constructions and destructor registrations, four animation-handle constructions and destructor registrations, then the fourteen pointer-to-member descriptor copies into the state table data_ov002_021109d8. The ctor word at 0x02108114 points at that initializer.",
+    "the compiler-generated __sinit_d_a_star.cpp is raw-byte-identical to retail __sinit_ov002_02106e40 (0x2d8, fifty-three relocations): five model-handle constructions and destructor registrations, four animation-handle constructions and destructor registrations, then the fourteen pointer-to-member descriptor copies into the state table sStarStateTable. The ctor word at 0x02108114 points at that initializer.",
     "The four actor-profile factories StarCamera_Spawn / daStarBase_c_classInit / daStar_c_classInit_SILVER_STAR / daStar_c_classInit_STAR (0x020ebe5c..0x020ebf8c) fold in: contiguous .text directly after daStar_c::InitResources, no data of their own."
   ],
   "sections": [
@@ -710,7 +710,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_02110924",
+      "symbol": "gObjStarSwimGetAnimationFile",
       "address": "0x02110924",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -724,21 +724,21 @@
       "evidence": "model resource handle constructed with file ID 0x801c"
     },
     {
-      "symbol": "data_ov002_02110934",
+      "symbol": "gObjStarOpenAnimationFile",
       "address": "0x02110934",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x8018"
     },
     {
-      "symbol": "data_ov002_0211093c",
+      "symbol": "gStarBaseModelFile",
       "address": "0x0211093c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x4a0"
     },
     {
-      "symbol": "data_ov002_02110944",
+      "symbol": "gObjStarGetAnimationFile",
       "address": "0x02110944",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -752,7 +752,7 @@
       "evidence": "model resource handle constructed with file ID 0x8015"
     },
     {
-      "symbol": "data_ov002_02110954",
+      "symbol": "gObjStarSilverModelFile",
       "address": "0x02110954",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -766,7 +766,7 @@
       "evidence": "model resource handle constructed with file ID 0x8017"
     },
     {
-      "symbol": "data_ov002_02110964",
+      "symbol": "gObjStarWaitAnimationFile",
       "address": "0x02110964",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -791,14 +791,14 @@
       "address": "0x02110984",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_02110954"
+      "evidence": "compiler-generated destructor-registration node for gObjStarSilverModelFile"
     },
     {
       "symbol": "@2226",
       "address": "0x02110990",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_0211093c"
+      "evidence": "compiler-generated destructor-registration node for gStarBaseModelFile"
     },
     {
       "symbol": "@2227",
@@ -812,31 +812,31 @@
       "address": "0x021109a8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_02110944"
+      "evidence": "compiler-generated destructor-registration node for gObjStarGetAnimationFile"
     },
     {
       "symbol": "@2229",
       "address": "0x021109b4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_02110924"
+      "evidence": "compiler-generated destructor-registration node for gObjStarSwimGetAnimationFile"
     },
     {
       "symbol": "@2230",
       "address": "0x021109c0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_02110964"
+      "evidence": "compiler-generated destructor-registration node for gObjStarWaitAnimationFile"
     },
     {
       "symbol": "@2231",
       "address": "0x021109cc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_02110934"
+      "evidence": "compiler-generated destructor-registration node for gObjStarOpenAnimationFile"
     },
     {
-      "symbol": "data_ov002_021109d8",
+      "symbol": "sStarStateTable",
       "address": "0x021109d8",
       "size": "0x70",
       "binding": "STB_GLOBAL",
@@ -971,10 +971,10 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2d8' differs between the legacy file that used to hold PickTalkState and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2f8' differs between the legacy file that used to hold OnBounceLand and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210aa0c' differs between the legacy file that used to hold InitKind8 and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_02110924' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_02110934' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_02110944' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_02110964' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gObjStarSwimGetAnimationFile' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gObjStarOpenAnimationFile' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gObjStarGetAnimationFile' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gObjStarWaitAnimationFile' differs between the legacy file that used to hold _ZN8daStar_c16CleanupResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN11dExtModel_c7SetFileEP8BMD_Fileii' differs between the legacy file that used to hold _ZN12daStarBase_c13InitResourcesEv and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no declaration of this symbol survives in the promoted TU; every use is now a real member call through the class header.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SublevelToLevel' differs between the legacy file that used to hold Collect and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold InitKind8 and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
@@ -1677,7 +1677,7 @@
       "source": "0x02107088",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110954",
+      "symbol": "gObjStarSilverModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110954"
@@ -1697,7 +1697,7 @@
       "source": "0x02107094",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0211093c",
+      "symbol": "gStarBaseModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0211093c"
@@ -1737,7 +1737,7 @@
       "source": "0x021070a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110944",
+      "symbol": "gObjStarGetAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110944"
@@ -1767,7 +1767,7 @@
       "source": "0x021070b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110924",
+      "symbol": "gObjStarSwimGetAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110924"
@@ -1787,7 +1787,7 @@
       "source": "0x021070c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110964",
+      "symbol": "gObjStarWaitAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110964"
@@ -1807,7 +1807,7 @@
       "source": "0x021070d0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_02110934",
+      "symbol": "gObjStarOpenAnimationFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x02110934"
@@ -1827,7 +1827,7 @@
       "source": "0x021070dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_021109d8",
+      "symbol": "sStarStateTable",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x021109d8"

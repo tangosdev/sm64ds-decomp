@@ -92,6 +92,6 @@
     "The header's field names (mBasePosY, mAngleXSpeed, mPhaseTimer, mSwingStage, mSwingDir, mDustParticle1, mDustParticle2) are descriptive reconstructions predating this promotion. Offsets, widths, signedness and the arithmetic relating them are ROM-proven; the English spellings are not.",
     "The `swinging platform` reading of Behavior -- easing via `10 - mSwingStage` bucketed to 1/2/4, dust at either end, a ground shake on the last frame -- is an interpretation of proven arithmetic, not a ROM fact.",
     "boundary_confidence is medium on the right edge (left is a module edge), and the module sinit corroboration is module-wide (4 sinits / 4 .ctor entries, corroborated=False), not narrowed to this TU.",
-    "data_ov025_02112c28 is the CLPS_Block passed to dBgW_KcMbg::SetFile, and data_ov025_02113a60 / data_ov025_02113a68 are the two SharedFilePtr handles. Their addresses and use are proven; SharedFilePtr's own layout is deliberately not recovered (see include/SharedFilePtr.h), so these are reached only through member calls."
+    "data_ov025_02112c28 is the CLPS_Block passed to dBgW_KcMbg::SetFile, and gDonguruCollisionFile / gDonguruModelFile are the two SharedFilePtr handles. Their addresses and use are proven; SharedFilePtr's own layout is deliberately not recovered (see include/SharedFilePtr.h), so these are reached only through member calls."
   ]
 }

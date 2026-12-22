@@ -76,16 +76,16 @@ enum d_a_jgm_AssetId {
  * __sinit_d_a_jgm.cpp from those definitions. */
 
 extern "C" {
-extern ModelFile data_ov077_02127b50;
-extern ModelFile data_ov077_02127b48;
-extern ModelFile data_ov077_02127b38;
-extern AnimFile data_ov077_02127b28;
-extern AnimFile data_ov077_02127b40;
-extern TexSeqFile data_ov077_02127b20;
-extern TexSeqFile data_ov077_02127b30;
+extern ModelFile gJugemModelFile;
+extern ModelFile gPaipoModelFile;
+extern ModelFile gTogezoModelFile;
+extern AnimFile gJugemWaitAnimationFile;
+extern AnimFile gJugemThrowAnimationFile;
+extern TexSeqFile gJugemWaitTextureSequenceFile;
+extern TexSeqFile gJugemThrowTextureSequenceFile;
 extern SharedFilePtr *const data_ov077_02127238[];
 extern TexSeqFile *const data_ov077_02127230[];
-extern DaJgmStateHandlers data_ov077_02127bc4[];
+extern DaJgmStateHandlers sJgmStateTable[];
 extern Vector3 data_ov077_02127b88;
 
 }
@@ -107,17 +107,17 @@ void daJgm_c::OnTurnIntoEgg(daPly_c &player) {
 
 s32 daJgm_c::InitResources()
 {
-    dExtSimpleModel_c::LoadFile(data_ov077_02127b38);
-    BMD_File *bodyFile = dExtSimpleModel_c::LoadFile(data_ov077_02127b50);
+    dExtSimpleModel_c::LoadFile(gTogezoModelFile);
+    BMD_File *bodyFile = dExtSimpleModel_c::LoadFile(gJugemModelFile);
     mAnmModel.SetFile(bodyFile, 1, 1);
-    BMD_File *heldFile = dExtSimpleModel_c::LoadFile(data_ov077_02127b48);
+    BMD_File *heldFile = dExtSimpleModel_c::LoadFile(gPaipoModelFile);
     mModel.SetFile(heldFile, 1, 1);
     for (int i = 0; i < 2; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov077_02127238[i]);
     for (int i = 0; i < 2; i++) {
         TexSeqFile *t = data_ov077_02127230[i];
         dExtAnmTexPat_c::LoadFile(*t);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov077_02127b50.filePtr, *(BTP_File *)t->filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gJugemModelFile.filePtr, *(BTP_File *)t->filePtr);
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
@@ -172,9 +172,9 @@ void daJgm_c::OnPendingDestroy()
 
 s32 daJgm_c::CleanupResources()
 {
-    data_ov077_02127b50.Release();
-    data_ov077_02127b48.Release();
-    data_ov077_02127b38.Release();
+    gJugemModelFile.Release();
+    gPaipoModelFile.Release();
+    gTogezoModelFile.Release();
 
     for (int i = 0; i < 2; i++)
         data_ov077_02127238[i]->Release();
@@ -187,7 +187,7 @@ s32 daJgm_c::CleanupResources()
 
 void daJgm_c::SetState(int state)
 {
-    mStateHandlers = &data_ov077_02127bc4[state];
+    mStateHandlers = &sJgmStateTable[state];
     EnterState();
 }
 
@@ -206,9 +206,9 @@ void daJgm_c::UpdateState()
 s32 daJgm_c::EnterHoverState()
 {
     mHorzSpeed = 0xc000;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127b28.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mTextureSequence.SetFile(*(BTP_File *)data_ov077_02127b20.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gJugemWaitTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mTextureSequence.speed = 0x1000;
     mTimer = 150;
     mState = 0;
@@ -252,11 +252,11 @@ s32 daJgm_c::UpdateHoverState()
 
 s32 daJgm_c::EnterThrowState()
 {
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127b40.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gJugemThrowAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.SetFlags(0x40000000);
     mAnmModel.speed = 0x1000;
     mAnmModel.currFrame = 0;
-    mTextureSequence.SetFile(*(BTP_File *)data_ov077_02127b30.filePtr, 0, 0x1000, 0);
+    mTextureSequence.SetFile(*(BTP_File *)gJugemThrowTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mTextureSequence.SetFlags(0x40000000);
     mTextureSequence.speed = 0x1000;
     mTextureSequence.currFrame = 0;
@@ -364,7 +364,7 @@ s32 daJgm_c::EnterFallState()
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)data_ov077_02127b28.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x4000;
     {
         int aimHeight = OnAimedAtWithEgg();
@@ -616,14 +616,14 @@ int daJgm_c::OnAimedAtWithEgg()
  * 0x34f/0x34d), the two texture-sequence handles (files 0x350/0x34e), then
  * the five-pair state table, whose member pointers are the .data
  * constants at 0x021277e0, then the collision-offset vector. */
-ModelFile data_ov077_02127b50(ASSET_JUGEM_BMD);
-ModelFile data_ov077_02127b48(ASSET_PAIPO_BMD);
-ModelFile data_ov077_02127b38(ASSET_TOGEZO_BMD);
-AnimFile data_ov077_02127b28(ASSET_JUGEM_WAIT_BCA);
-AnimFile data_ov077_02127b40(ASSET_JUGEM_THROW_BCA);
-TexSeqFile data_ov077_02127b20(ASSET_JUGEM_WAIT_BTP);
-TexSeqFile data_ov077_02127b30(ASSET_JUGEM_THROW_BTP);
-DaJgmStateHandlers data_ov077_02127bc4[5] = {
+ModelFile gJugemModelFile(ASSET_JUGEM_BMD);
+ModelFile gPaipoModelFile(ASSET_PAIPO_BMD);
+ModelFile gTogezoModelFile(ASSET_TOGEZO_BMD);
+AnimFile gJugemWaitAnimationFile(ASSET_JUGEM_WAIT_BCA);
+AnimFile gJugemThrowAnimationFile(ASSET_JUGEM_THROW_BCA);
+TexSeqFile gJugemWaitTextureSequenceFile(ASSET_JUGEM_WAIT_BTP);
+TexSeqFile gJugemThrowTextureSequenceFile(ASSET_JUGEM_THROW_BTP);
+DaJgmStateHandlers sJgmStateTable[5] = {
     {&daJgm_c::EnterHoverState, &daJgm_c::UpdateHoverState},
     {&daJgm_c::EnterThrowState, &daJgm_c::UpdateThrowState},
     {&daJgm_c::EnterYoshiMouthState, &daJgm_c::UpdateYoshiMouthState},
@@ -635,12 +635,12 @@ Vector3 data_ov077_02127b88(0, -0x1e000, 0);
 /* Texture-sequence handles, then animation handles. The file indexes each
  * pair; together they are the rodata run at 0x02127230. */
 extern TexSeqFile *const data_ov077_02127230[2] = {
-    &data_ov077_02127b20,
-    &data_ov077_02127b30,
+    &gJugemWaitTextureSequenceFile,
+    &gJugemThrowTextureSequenceFile,
 };
 extern SharedFilePtr *const data_ov077_02127238[2] = {
-    &data_ov077_02127b28,
-    &data_ov077_02127b40,
+    &gJugemWaitAnimationFile,
+    &gJugemThrowAnimationFile,
 };
 
 int daJgm_c::OnYoshiTryEat()

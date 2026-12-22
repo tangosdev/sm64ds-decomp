@@ -44,20 +44,20 @@ enum d_a_obj_km1_dorifu_AssetId {
 #include "SpawnInfo.h"
 #include "CLPS.h"
 
-extern ModelFile data_ov043_021126a0;
-extern ClsnFile data_ov043_02112678;
+extern ModelFile gKm1Dorifu0ModelFile;
+extern ClsnFile gKm1Dorifu0CollisionFile;
 extern CLPS_Block sKm1Dorifu0Clps;
-extern ModelFile data_ov043_02112680;
-extern ClsnFile data_ov043_02112658;
+extern ModelFile gKm1Dorifu1ModelFile;
+extern ClsnFile gKm1Dorifu1CollisionFile;
 extern CLPS_Block sKm1Dorifu1Clps;
-extern ModelFile data_ov043_02112668;
-extern ClsnFile data_ov043_02112670;
+extern ModelFile gKm1Dorifu2ModelFile;
+extern ClsnFile gKm1Dorifu2CollisionFile;
 extern CLPS_Block sKm1Dorifu2Clps;
-extern ModelFile data_ov043_02112688;
-extern ClsnFile data_ov043_02112698;
+extern ModelFile gKm1Dorifu3ModelFile;
+extern ClsnFile gKm1Dorifu3CollisionFile;
 extern CLPS_Block sKm1Dorifu3Clps;
-extern ModelFile data_ov043_02112690;
-extern ClsnFile data_ov043_02112660;
+extern ModelFile gKm1Dorifu4ModelFile;
+extern ClsnFile gKm1Dorifu4CollisionFile;
 extern CLPS_Block sKm1Dorifu4Clps;
 
 daObjKm1_Dorifu_c *daObjKm1_Dorifu_c_classInit() {
@@ -75,11 +75,11 @@ extern "C" SpawnInfo<daObjKm1_Dorifu_c> g_profile_KM1_DORIFU = {
     0};
 
 daObjDorifuResources data_ov043_02112518[5] = {
-    {&data_ov043_021126a0, &data_ov043_02112678, &sKm1Dorifu0Clps},
-    {&data_ov043_02112680, &data_ov043_02112658, &sKm1Dorifu1Clps},
-    {&data_ov043_02112668, &data_ov043_02112670, &sKm1Dorifu2Clps},
-    {&data_ov043_02112688, &data_ov043_02112698, &sKm1Dorifu3Clps},
-    {&data_ov043_02112690, &data_ov043_02112660, &sKm1Dorifu4Clps}};
+    {&gKm1Dorifu0ModelFile, &gKm1Dorifu0CollisionFile, &sKm1Dorifu0Clps},
+    {&gKm1Dorifu1ModelFile, &gKm1Dorifu1CollisionFile, &sKm1Dorifu1Clps},
+    {&gKm1Dorifu2ModelFile, &gKm1Dorifu2CollisionFile, &sKm1Dorifu2Clps},
+    {&gKm1Dorifu3ModelFile, &gKm1Dorifu3CollisionFile, &sKm1Dorifu3Clps},
+    {&gKm1Dorifu4ModelFile, &gKm1Dorifu4CollisionFile, &sKm1Dorifu4Clps}};
 
 s32 daObjKm1_Dorifu_c::InitResources() {
     return daObjDorifu_c::InitResources(data_ov043_02112518);
@@ -92,13 +92,13 @@ s32 daObjKm1_Dorifu_c::CleanupResources() {
 /* Order is the retail initializer: models 0x649/0x64b/0x64d/0x64f/0x651,
  * then collisions 0x64a/0x64c/0x64e/0x650/0x652. mwcc emits
  * __sinit_d_a_obj_km1_dorifu.cpp from these ten definitions. */
-ModelFile data_ov043_021126a0(ASSET_KM1_DORIFU0_BMD);
-ModelFile data_ov043_02112680(ASSET_KM1_DORIFU1_BMD);
-ModelFile data_ov043_02112668(ASSET_KM1_DORIFU2_BMD);
-ModelFile data_ov043_02112688(ASSET_KM1_DORIFU3_BMD);
-ModelFile data_ov043_02112690(ASSET_KM1_DORIFU4_BMD);
-ClsnFile data_ov043_02112678(ASSET_KM1_DORIFU0_KCL);
-ClsnFile data_ov043_02112658(ASSET_KM1_DORIFU1_KCL);
-ClsnFile data_ov043_02112670(ASSET_KM1_DORIFU2_KCL);
-ClsnFile data_ov043_02112698(ASSET_KM1_DORIFU3_KCL);
-ClsnFile data_ov043_02112660(ASSET_KM1_DORIFU4_KCL);
+ModelFile gKm1Dorifu0ModelFile(ASSET_KM1_DORIFU0_BMD);
+ModelFile gKm1Dorifu1ModelFile(ASSET_KM1_DORIFU1_BMD);
+ModelFile gKm1Dorifu2ModelFile(ASSET_KM1_DORIFU2_BMD);
+ModelFile gKm1Dorifu3ModelFile(ASSET_KM1_DORIFU3_BMD);
+ModelFile gKm1Dorifu4ModelFile(ASSET_KM1_DORIFU4_BMD);
+ClsnFile gKm1Dorifu0CollisionFile(ASSET_KM1_DORIFU0_KCL);
+ClsnFile gKm1Dorifu1CollisionFile(ASSET_KM1_DORIFU1_KCL);
+ClsnFile gKm1Dorifu2CollisionFile(ASSET_KM1_DORIFU2_KCL);
+ClsnFile gKm1Dorifu3CollisionFile(ASSET_KM1_DORIFU3_KCL);
+ClsnFile gKm1Dorifu4CollisionFile(ASSET_KM1_DORIFU4_KCL);

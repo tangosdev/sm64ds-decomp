@@ -100,13 +100,13 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov045_02113180",
+      "symbol": "gKm2AgaruCollisionFile",
       "address": "0x02113180",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1628; InitResources loads the KCL it wraps"
     },
     {
-      "symbol": "data_ov045_02113188",
+      "symbol": "gKm2AgaruModelFile",
       "address": "0x02113188",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1627; InitResources loads the BMD it wraps"
@@ -494,7 +494,7 @@
       "source": "0x021121f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_02113188",
+      "symbol": "gKm2AgaruModelFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02113188"
@@ -524,7 +524,7 @@
       "source": "0x02112204",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov045_02113180",
+      "symbol": "gKm2AgaruCollisionFile",
       "addend": 0,
       "target_module": "ov045",
       "target_address": "0x02113180"

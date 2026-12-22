@@ -106,7 +106,7 @@
  ],
  "bss": [
   {
-   "symbol": "data_ov026_02113ea0",
+   "symbol": "gWlPoleLiftModelFile",
    "address": "0x02113ea0",
    "size": "0x8",
    "binding": "STB_GLOBAL",
@@ -430,7 +430,7 @@
    "source": "0x02112bac",
    "type": "R_ARM_ABS32",
    "kind": "load",
-   "symbol": "data_ov026_02113ea0",
+   "symbol": "gWlPoleLiftModelFile",
    "addend": 0,
    "target_module": "ov026",
    "target_address": "0x02113ea0"

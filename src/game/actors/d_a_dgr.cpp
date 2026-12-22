@@ -52,8 +52,8 @@ enum {
     kGrindWindow = 0x320
 };
 
-extern ModelFile data_ov025_02113a68;
-extern ClsnFile data_ov025_02113a60;
+extern ModelFile gDonguruModelFile;
+extern ClsnFile gDonguruCollisionFile;
 
 extern CLPS_Block data_ov025_02112c28;
 
@@ -72,11 +72,11 @@ s32 daDgr_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnMatrix();
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(data_ov025_02113a68);
+        BMD_File *bmd = dExtSimpleModel_c::LoadFile(gDonguruModelFile);
         mModel.SetFile(bmd, 1, -1);
     }
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(data_ov025_02113a60);
+        KCL_File *kcl = dBgW_Kc::LoadFile(gDonguruCollisionFile);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov025_02112c28);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
@@ -203,8 +203,8 @@ s32 daDgr_c::Render() {
 }
 
 s32 daDgr_c::CleanupResources() {
-    data_ov025_02113a68.Release();
-    data_ov025_02113a60.Release();
+    gDonguruModelFile.Release();
+    gDonguruCollisionFile.Release();
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
     return 1;
@@ -250,5 +250,5 @@ int daDgr_c::EnableClsnNearEgg() {
 /* Source order is construction order: model file 730, collision file 731.
  * __sinit_d_a_dgr.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov025_02113a68(ASSET_DONGURU_BMD);
-ClsnFile data_ov025_02113a60(ASSET_DONGURU_KCL);
+ModelFile gDonguruModelFile(ASSET_DONGURU_BMD);
+ClsnFile gDonguruCollisionFile(ASSET_DONGURU_KCL);

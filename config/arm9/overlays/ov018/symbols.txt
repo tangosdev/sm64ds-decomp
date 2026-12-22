@@ -176,7 +176,7 @@ gPenguinWalkAnimationFile kind:bss addr:0x02113c08
 @826 kind:bss addr:0x02113c28
 @734 kind:bss addr:0x02113c34
 @830 kind:bss addr:0x02113c40
-data_ov018_02113c4c kind:bss addr:0x02113c4c
+sPgMthrStateTable kind:bss addr:0x02113c4c
 daObjIceBoard_c_ClsnFile kind:bss addr:0x02113c7c
 daObjIceBoard_c_ModelFile kind:bss addr:0x02113c84
 @165 kind:bss addr:0x02113c8c

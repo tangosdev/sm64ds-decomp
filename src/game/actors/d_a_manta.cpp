@@ -66,7 +66,7 @@ extern ModelFile data_ov002_0210d9a8;
 extern AnimFile data_ov090_0213452c;
 extern unsigned char gGameMode;
 
-extern MantaState data_ov090_0213454c;
+extern MantaState sMantaSwimState;
 
 /* Cylinder offset (0, -0x3c000, 0x50000): a POD twin, since a Vector3
  * global would carry its constructor into .bss. */
@@ -344,7 +344,7 @@ int daManta_c::InitResources() {
         }
     }
 
-    ChangeState(&data_ov090_0213454c);
+    ChangeState(&sMantaSwimState);
     return 1;
 }
 
@@ -356,7 +356,7 @@ daManta_c *daManta_c_classInit() {
  * descriptors stay anonymous. This is what emits __sinit_d_a_manta.cpp. */
 ModelFile data_ov090_02134524(MANTA_MODEL_FILE);
 AnimFile data_ov090_0213452c(MANTA_SWIM_ANIMATION_FILE);
-MantaState data_ov090_0213454c = {
+MantaState sMantaSwimState = {
     &daManta_c::EnterSwim,
     &daManta_c::ExecuteSwim,
 };

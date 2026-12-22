@@ -119,13 +119,13 @@
   "data": [],
   "bss": [
     {
-      "symbol": "data_ov029_02114324",
+      "symbol": "gWcObj04CollisionFile",
       "address": "0x02114324",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1746; InitResources loads the KCL it wraps"
     },
     {
-      "symbol": "data_ov029_0211432c",
+      "symbol": "gWcObj04ModelFile",
       "address": "0x0211432c",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1745; InitResources loads the BMD it wraps"
@@ -236,7 +236,7 @@
       "source": "0x02112e48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_0211432c",
+      "symbol": "gWcObj04ModelFile",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x0211432c"
@@ -266,7 +266,7 @@
       "source": "0x02112e58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov029_02114324",
+      "symbol": "gWcObj04CollisionFile",
       "addend": 0,
       "target_module": "ov029",
       "target_address": "0x02114324"
@@ -307,7 +307,7 @@
     "tubuild create warning: hand-assembled: raw concatenation in reverse ROM order; tubuild create refused this TU (extern \"C\"-wrapped legacy bodies)",
     "9/9 MATCH, all three checks clean. SharedFilePtr-vs-int[] views unified on the typed side with address-of at the Release sites; no other conflicts.",
     "Leftover cleanup: factory is return new daObjWc_Obj04_c(); leaf operator new(unsigned long) forwards fBase_c::operator new. The inline last destructor emits the retail D1/D0 pair in cartridge order (D1 at 0x02112630, then D0 at 0x0211267c) with no leaf D2 body. return new emits homeless _ZN10dBgActor_cD2Ev, deadstripped like daObjWc_Obj02_c.",
-    "File-scope resource handles data_ov029_0211432c (model, file ID 1745) and data_ov029_02114324 (collision, file ID 1746) are defined in this TU as local WcObj04ModelFilePtr/WcObj04CollisionFilePtr subclasses of SharedFilePtr so mwcc emits __sinit_d_a_obj_wc_obj04.cpp with the constructor calls and destructor registrations, the .ctor word, and the anonymous nodes @402 (model)/@403 (collision). The handwritten src/unnamed/ov029/__sinit_ov029_02112dfc.c is retired.",
+    "File-scope resource handles gWcObj04ModelFile (model, file ID 1745) and gWcObj04CollisionFile (collision, file ID 1746) are defined in this TU as local WcObj04ModelFilePtr/WcObj04CollisionFilePtr subclasses of SharedFilePtr so mwcc emits __sinit_d_a_obj_wc_obj04.cpp with the constructor calls and destructor registrations, the .ctor word, and the anonymous nodes @402 (model)/@403 (collision). The handwritten src/unnamed/ov029/__sinit_ov029_02112dfc.c is retired.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock control -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8 that every intact entry on main shares (S38).",
     "Collision property member calls replace local helper declarations. Reconciled 2 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (27 sections, 106 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
   ],

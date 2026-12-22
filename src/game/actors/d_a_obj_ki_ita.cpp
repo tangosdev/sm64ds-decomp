@@ -41,13 +41,13 @@ int daObjKi_Ita_c::InitResources() {
 /* Definitions stay after the last .text function so they do not insert
  * a function into the ROM-ascending run. Construction order is the model
  * handle, then the collision handle. */
-ModelFile data_ov016_02114e44(1601);
-ClsnFile data_ov016_02114e4c(1602);
+ModelFile gKiItaModelFile(1601);
+ClsnFile gKiItaCollisionFile(1602);
 
 extern struct CLPS_Block data_ov016_02113bec;
 daObjFloatBoard_c_Resources data_ov016_02114b8c = {
-    &data_ov016_02114e44,
-    &data_ov016_02114e4c,
+    &gKiItaModelFile,
+    &gKiItaCollisionFile,
     &data_ov016_02113bec,
 };
 

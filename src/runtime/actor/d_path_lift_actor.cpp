@@ -54,7 +54,7 @@ struct PathLiftState {
 struct BMD_File;
 
 /* The shared lift model file. */
-extern ModelFile data_ov002_0210d9f0;
+extern ModelFile gObjKokutenModelFile;
 
 /* ROM symbols with no header of their own. */
 extern "C" {
@@ -67,7 +67,7 @@ extern "C" {
 void func_02012694(unsigned int id, const Vector3 *camSpacePos);
 void func_ov002_020eff90(dBgW *collider, dActor_c *lift, dActor_c *rider);
 
-extern PathLiftState data_ov002_0210af2c[];
+extern PathLiftState sPathLiftActorStateTable[];
 
 /* Which lift this is. An int-returning inline: the ROM materialises the 0/1
    result before it branches on it. */
@@ -298,13 +298,13 @@ void dPathLiftActor_c::StatePathInit()
 void dPathLiftActor_c::SetState(int state) {
     mState = state;
     int next = mState;
-    (this->*data_ov002_0210af2c[next].init)();
+    (this->*sPathLiftActorStateTable[next].init)();
 }
 
 // 0x020efaa0 (0x50)
 void dPathLiftActor_c::BaseBehavior()
 {
-    PathLiftState &state = data_ov002_0210af2c[mState];
+    PathLiftState &state = sPathLiftActorStateTable[mState];
     (this->*state.behavior)();
     mAfterClsnRan = 0;
 }
@@ -313,7 +313,7 @@ void dPathLiftActor_c::BaseBehavior()
 void dPathLiftActor_c::BaseInitResources()
 {
     for (int i = 0; i < 3; i++)
-        mModels[i].SetFile((BMD_File *)data_ov002_0210d9f0.filePtr, 1, -1);
+        mModels[i].SetFile((BMD_File *)gObjKokutenModelFile.filePtr, 1, -1);
 
     mPath.FromID(param1 & 0xff);
     if (Param08ModeIs1Or2()) SetState(0);
@@ -493,7 +493,7 @@ static char s_fallName[8] = "FALL";
 /* The state table SetState and BaseBehavior index by mState. Its six
  * pointer-to-member descriptors are anonymous compiler objects; this
  * definition is what makes mwcc emit __sinit_d_path_lift_actor.cpp. */
-PathLiftState data_ov002_0210af2c[3] = {
+PathLiftState sPathLiftActorStateTable[3] = {
     { &dPathLiftActor_c::StateWaitInit, &dPathLiftActor_c::StateWait, s_waitName },
     { &dPathLiftActor_c::StatePathInit, &dPathLiftActor_c::StatePath, s_pathName },
     { &dPathLiftActor_c::StateFallInit, &dPathLiftActor_c::StateFall, s_fallName },

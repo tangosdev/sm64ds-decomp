@@ -121,8 +121,8 @@ data_ov033_0211244c kind:data(any) addr:0x0211244c ambiguous
 data_ov033_02112464 kind:data(any) addr:0x02112464 ambiguous
 data_ov033_02112494 kind:data(any) addr:0x02112494 ambiguous
 data_ov033_021124ac kind:data(any) addr:0x021124ac ambiguous
-data_ov033_021124c0 kind:bss addr:0x021124c0
-data_ov033_021124c8 kind:bss addr:0x021124c8
+gTtObjFutaCollisionFile kind:bss addr:0x021124c0
+gTtObjFutaModelFile kind:bss addr:0x021124c8
 @424 kind:bss addr:0x021124d0
 @423 kind:bss addr:0x021124dc
 data_ov033_021124e8 kind:bss addr:0x021124e8

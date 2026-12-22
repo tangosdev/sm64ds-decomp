@@ -21,7 +21,7 @@
  * first and emits no D2 body.
  *
  * What stays:
- * - data_ov032_02113afc / 02113af4 BMD / KCL handles live here; the BTA /
+ * - gTdObjWaterModelFile / 02113af4 BMD / KCL handles live here; the BTA /
  *   CLPS stage data is in d_s_map_ov032.c.
  * - S14: g_profile_TD_WATER stays outside the licensed .text.
  * - no daPly_c.h / dCamera_c.h.
@@ -42,8 +42,8 @@ enum d_a_obj_td_water_AssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WA
 
 struct KCL_File;
 
-extern ModelFile data_ov032_02113afc; /* the water model's BMD */
-extern ClsnFile data_ov032_02113af4;  /* the collision KCL */
+extern ModelFile gTdObjWaterModelFile;    /* the water model's BMD */
+extern ClsnFile gTdObjWaterCollisionFile; /* the collision KCL */
 
 /* Stage data owned by d_s_map_ov032.c: the water's texture animation and
    its collision properties. */
@@ -64,17 +64,17 @@ daObjTdWater_c *daObjTdWater_c_classInit(void) {
 }
 
 s32 daObjTdWater_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov032_02113afc), 1, 0x14);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gTdObjWaterModelFile), 1, 0x14);
 
     /* The BMD the SharedFilePtr is holding: the ROM re-reads it out of the
        descriptor rather than reusing LoadFile's return value. */
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)data_ov032_02113afc.filePtr, data_ov032_02112f64);
+    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gTdObjWaterModelFile.filePtr, data_ov032_02112f64);
     mTextureTransformer.SetFile(data_ov032_02112f64, 0, 0x1000, 0);
 
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov032_02113af4);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gTdObjWaterCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov032_02112fb8);
     mMeshCollider.Enable(this);
 
@@ -102,8 +102,8 @@ s32 daObjTdWater_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov032_02113afc.Release();
-    data_ov032_02113af4.Release();
+    gTdObjWaterModelFile.Release();
+    gTdObjWaterCollisionFile.Release();
     return 1;
 }
 
@@ -116,8 +116,8 @@ s32 daObjTdWater_c::CleanupResources() {
 
 /* File-scope objects, in __sinit_d_a_obj_td_water.cpp construction order:
  * the ModelFile, then the ClsnFile. */
-ModelFile data_ov032_02113afc(ASSET_TD_OBJ_WATER_BMD);
-ClsnFile data_ov032_02113af4(ASSET_TD_OBJ_WATER_KCL);
+ModelFile gTdObjWaterModelFile(ASSET_TD_OBJ_WATER_BMD);
+ClsnFile gTdObjWaterCollisionFile(ASSET_TD_OBJ_WATER_KCL);
 
 extern "C" {
 u32 data_ov032_02113b1c[1];

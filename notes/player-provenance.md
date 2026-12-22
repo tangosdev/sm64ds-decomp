@@ -296,7 +296,7 @@ Still `unk_` in daKpa_c, with the reason:
 
 | offset | name | evidence |
 | --- | --- | --- |
-| 0x170 | `mStateIndex` | `InitResources` zeroes it; `Behavior` uses it as [data_ov060_0211b1d8](../config/arm9/overlays/ov060/symbols.txt)`[mStateIndex * 2]` -- a stride-8 `{ptr, adj}` pointer-to-member table, dispatched with the same ARM/Itanium pmf sequence `daPly_c::ChangeState` uses. An index into a state table, not a flag. `Render` also early-outs while it is non-zero. |
+| 0x170 | `mStateIndex` | `InitResources` zeroes it; `Behavior` uses it as [sKiraiStateTable](../config/arm9/overlays/ov060/symbols.txt)`[mStateIndex * 2]` -- a stride-8 `{ptr, adj}` pointer-to-member table, dispatched with the same ARM/Itanium pmf sequence `daPly_c::ChangeState` uses. An index into a state table, not a flag. `Render` also early-outs while it is non-zero. |
 | 0x174 | `mHomePosX` | `InitResources` copies `mPosX/Y/Z` into 0x174/0x178/0x17c, then raises the Y copy by `unk_184 >> 3`. Saved-at-spawn position with a vertical offset. |
 | 0x178 | `mHomePosY` | as above; it is the one the `>> 3` term is added to. |
 | 0x17c | `mHomePosZ` | as above. |

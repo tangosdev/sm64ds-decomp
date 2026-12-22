@@ -38,7 +38,7 @@ struct daObjC1_Trap_c : dBgActor_c {
     virtual int Behavior();
     virtual int Render();
 
-    /* Behavior runs data_ov010_02112d28[mState]. */
+    /* Behavior runs sObjC1TrapStateTable[mState]. */
     void StateClosed();   /* 0 */
     void StateOpening();  /* 1 */
     void StateOpen();     /* 2 */

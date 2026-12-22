@@ -74,7 +74,7 @@ gSanboHeadModelFile kind:bss addr:0x02137b20
 gSanboBodyModelFile kind:bss addr:0x02137b28
 @1043 kind:bss addr:0x02137b30
 @1044 kind:bss addr:0x02137b3c
-data_ov096_02137b48 kind:bss addr:0x02137b48
+sSanboStateTable kind:bss addr:0x02137b48
 gSandTornadoModelFile kind:bss addr:0x02137ba8
 gSandTornadoAnimationFile kind:bss addr:0x02137bb0
 @449 kind:bss addr:0x02137bb8

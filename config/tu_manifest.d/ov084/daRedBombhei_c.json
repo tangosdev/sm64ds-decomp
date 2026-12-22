@@ -206,42 +206,42 @@
       "address": "0x021309c4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130dc4; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sRedBombheiStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_021309cc",
       "address": "0x021309cc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130dc4; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sRedBombheiStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_021309d4",
       "address": "0x021309d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130dc4; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sRedBombheiStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_021309dc",
       "address": "0x021309dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130dc4; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sRedBombheiStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_021309e4",
       "address": "0x021309e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130dc4; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sRedBombheiStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "data_ov084_021309ec",
       "address": "0x021309ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130dc4; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sRedBombheiStateTable; target matched to the retail .data relocation"
     },
     {
       "symbol": "_ZTI14daRedBombhei_c",
@@ -300,7 +300,7 @@
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130dc4",
+      "symbol": "sRedBombheiStateTable",
       "address": "0x02130dc4",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -837,7 +837,7 @@
       "source": "0x0213064c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130dc4",
+      "symbol": "sRedBombheiStateTable",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130dc4"

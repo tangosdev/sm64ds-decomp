@@ -202,14 +202,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov064_0211c728",
+      "symbol": "gFlAmiliftCollisionFile",
       "address": "0x0211c728",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 0x5f0"
     },
     {
-      "symbol": "data_ov064_0211c730",
+      "symbol": "gFlAmiliftModelFile",
       "address": "0x0211c730",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -220,17 +220,17 @@
       "address": "0x0211c738",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov064_0211c730"
+      "evidence": "compiler-generated destructor-registration node for gFlAmiliftModelFile"
     },
     {
       "symbol": "@557",
       "address": "0x0211c744",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov064_0211c728"
+      "evidence": "compiler-generated destructor-registration node for gFlAmiliftCollisionFile"
     },
     {
-      "symbol": "data_ov064_0211c750",
+      "symbol": "sObjFlAmiliftStateTable",
       "address": "0x0211c750",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -751,7 +751,7 @@
       "source": "0x0211b04c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c730",
+      "symbol": "gFlAmiliftModelFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c730"
@@ -781,7 +781,7 @@
       "source": "0x0211b05c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c728",
+      "symbol": "gFlAmiliftCollisionFile",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c728"
@@ -841,7 +841,7 @@
       "source": "0x0211b074",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov064_0211c750",
+      "symbol": "sObjFlAmiliftStateTable",
       "addend": 0,
       "target_module": "ov064",
       "target_address": "0x0211c750"

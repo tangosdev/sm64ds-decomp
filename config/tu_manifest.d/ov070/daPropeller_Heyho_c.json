@@ -298,49 +298,49 @@
   "rodata": [],
   "bss": [
     {
-      "symbol": "data_ov070_02123500",
+      "symbol": "gPropellerHeyhoFireAttackAnimationFile",
       "address": "0x02123500",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x416; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123508",
+      "symbol": "gPropellerHeyhoAttack04AnimationFile",
       "address": "0x02123508",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x415; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123510",
+      "symbol": "gPropellerHeyhoAttack02AnimationFile",
       "address": "0x02123510",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x413; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123518",
+      "symbol": "gPropellerHeyhoAttack01AnimationFile",
       "address": "0x02123518",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x412; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123520",
+      "symbol": "gPropellerHeyhoWaitAnimationFile",
       "address": "0x02123520",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x417; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123528",
+      "symbol": "gPropellerHeyhoAttack03AnimationFile",
       "address": "0x02123528",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x414; InitResources loads it and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov070_02123530",
+      "symbol": "gPropellerHeyhoModelFile",
       "address": "0x02123530",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1047,7 +1047,7 @@
       "source": "0x02122cdc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123530",
+      "symbol": "gPropellerHeyhoModelFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123530"
@@ -1077,7 +1077,7 @@
       "source": "0x02122cec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123520",
+      "symbol": "gPropellerHeyhoWaitAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123520"
@@ -1107,7 +1107,7 @@
       "source": "0x02122cfc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123518",
+      "symbol": "gPropellerHeyhoAttack01AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123518"
@@ -1127,7 +1127,7 @@
       "source": "0x02122d08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123510",
+      "symbol": "gPropellerHeyhoAttack02AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123510"
@@ -1147,7 +1147,7 @@
       "source": "0x02122d14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123528",
+      "symbol": "gPropellerHeyhoAttack03AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123528"
@@ -1167,7 +1167,7 @@
       "source": "0x02122d20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123508",
+      "symbol": "gPropellerHeyhoAttack04AnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123508"
@@ -1187,7 +1187,7 @@
       "source": "0x02122d2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov070_02123500",
+      "symbol": "gPropellerHeyhoFireAttackAnimationFile",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02123500"

@@ -149,7 +149,7 @@ data_ov085_0212fe48 kind:data(any) addr:0x0212fe48
 _ZTI11daKinopio_c kind:data(any) addr:0x0212fe50
 _ZTS11daKinopio_c kind:data(any) addr:0x0212fe5c
 g_profile_KINOPIO kind:data(any) addr:0x0212fe6c
-data_ov085_0212fe88 kind:data(any) addr:0x0212fe88
+sKinopioStateTable kind:data(any) addr:0x0212fe88
 _ZTV11daKinopio_c kind:data(any) addr:0x0212feb8
 data_ov085_0212ff34 kind:data(any) addr:0x0212ff34
 data_ov085_0212ff3c kind:data(any) addr:0x0212ff3c
@@ -245,15 +245,15 @@ data_ov085_0213052c kind:bss addr:0x0213052c
 data_ov085_02130538 kind:bss addr:0x02130538
 data_ov085_02130544 kind:bss addr:0x02130544
 data_ov085_02130550 kind:bss addr:0x02130550
-data_ov085_0213055c kind:bss addr:0x0213055c
+sPeachStateTable kind:bss addr:0x0213055c
 data_ov085_021305ac kind:bss addr:0x021305ac
-data_ov085_021305b0 kind:bss addr:0x021305b0
-data_ov085_021305b8 kind:bss addr:0x021305b8
-data_ov085_021305c0 kind:bss addr:0x021305c0
-data_ov085_021305c8 kind:bss addr:0x021305c8
+gMipRunEdAnimationFile kind:bss addr:0x021305b0
+gMipHoldAnimationFile kind:bss addr:0x021305b8
+gMipWaitAnimationFile kind:bss addr:0x021305c0
+gMipRunStAnimationFile kind:bss addr:0x021305c8
 gMipRunAnimationFile kind:bss addr:0x021305d0
-data_ov085_021305d8 kind:bss addr:0x021305d8
-data_ov085_021305e0 kind:bss addr:0x021305e0
+gMipKeyModelFile kind:bss addr:0x021305d8
+gMipModelFile kind:bss addr:0x021305e0
 @1500 kind:bss addr:0x021305e8
 @1501 kind:bss addr:0x021305f4
 @1502 kind:bss addr:0x02130600
@@ -279,9 +279,9 @@ data_ov085_02130704 kind:bss addr:0x02130704
 data_ov085_02130710 kind:bss addr:0x02130710
 data_ov085_0213071c kind:bss addr:0x0213071c
 data_ov085_0213072c kind:bss addr:0x0213072c
-data_ov085_0213073c kind:bss addr:0x0213073c
-data_ov085_02130744 kind:bss addr:0x02130744
-data_ov085_0213074c kind:bss addr:0x0213074c
+gCJugemWaitCTextureSequenceFile kind:bss addr:0x0213073c
+gCJugemWaitAnimationFile kind:bss addr:0x02130744
+gCJugemModelFile kind:bss addr:0x0213074c
 @1066 kind:bss addr:0x02130754
 @1067 kind:bss addr:0x02130760
 @1063 kind:bss addr:0x0213076c
@@ -300,6 +300,6 @@ data_ov085_02130820 kind:bss addr:0x02130820
 data_ov085_02130830 kind:bss addr:0x02130830
 data_ov085_02130840 kind:bss addr:0x02130840
 data_ov085_0213084c kind:bss addr:0x0213084c
-data_ov085_02130858 kind:bss addr:0x02130858
+gObjKanbanModelFile kind:bss addr:0x02130858
 @696 kind:bss addr:0x02130860
 data_ov085_0213086c kind:bss addr:0x0213086c ambiguous

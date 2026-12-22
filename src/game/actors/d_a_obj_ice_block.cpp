@@ -22,8 +22,7 @@
  * Notes:
  * - data_ov002_0210d8d4 is the CLPS block, in ov002 data this TU does not
  *   own.
- * - daStar_c's unk_49f (written when the star is let go) lives on another
- *   class's header, which has not named it yet.
+ * - daStar_c's mInIceBlock is cleared when the star is let go.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -45,8 +44,8 @@ struct KCL_File;
 struct CLPS_Block;
 
 /* Defined at the end of this file so the constructors do not enter .text. */
-extern ClsnFile data_ov081_02128fd0;  /* the KCL */
-extern ModelFile data_ov081_02128fd8; /* the BMD */
+extern ClsnFile gIceBlockLlCollisionFile; /* the KCL */
+extern ModelFile gIceBlockLlModelFile;    /* the BMD */
 extern CLPS_Block data_ov002_0210d8d4;
 
 extern "C" {
@@ -66,12 +65,12 @@ daObjIceBlock_c *daObjIceBlock_c_classInit() {
 }
 
 s32 daObjIceBlock_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov081_02128fd8), 1, 0x17);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, 0x17);
     mCollider.Init(this, 0xc8000, 0x12c000, 0x800002, 0x44000);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov081_02128fd0);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gIceBlockLlCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y, data_ov002_0210d8d4);
     mScale = 0x1000;
     return 1;
@@ -86,7 +85,7 @@ s32 daObjIceBlock_c::Behavior() {
         if (DecIfAbove0_Byte(&mMeltTimer) == 0) {
             dActor_c *star = mContainedActor;
             if (star != 0 && star->actorID == kStarActorID)
-                ((daStar_c *)star)->unk_49f = 0;
+                ((daStar_c *)star)->mInIceBlock = 0;
             MarkForDestruction();
         } else {
             Vector3 pos;
@@ -143,8 +142,8 @@ s32 daObjIceBlock_c::Render() {
 s32 daObjIceBlock_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    data_ov081_02128fd8.Release();
-    data_ov081_02128fd0.Release();
+    gIceBlockLlModelFile.Release();
+    gIceBlockLlCollisionFile.Release();
     return 1;
 }
 
@@ -217,8 +216,8 @@ void daObjIceBlock_c::ReleaseStar() {
 /* Source order is construction order: model file 1114, collision file 1115.
  * __sinit_d_a_obj_ice_block.cpp emits both constructions and registers the
  * destructors; the registration nodes are compiler temporaries. */
-ModelFile data_ov081_02128fd8(ASSET_ICE_BLOCK_LL_BMD);
-ClsnFile data_ov081_02128fd0(ASSET_ICE_BLOCK_LL_KCL);
+ModelFile gIceBlockLlModelFile(ASSET_ICE_BLOCK_LL_BMD);
+ClsnFile gIceBlockLlCollisionFile(ASSET_ICE_BLOCK_LL_KCL);
 
 /* Two words of section-tail storage no function reads; the ROM keeps them
  * inside this TU's .bss run. */

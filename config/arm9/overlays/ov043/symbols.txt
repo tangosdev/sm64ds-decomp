@@ -112,8 +112,8 @@ g_profile_KM1_DORIFU kind:data(any) addr:0x021124fc
 data_ov043_02112518 kind:data(any) addr:0x02112518
 _ZTV17daObjKm1_Dorifu_c kind:data(any) addr:0x0211255c
 data_ov043_021125dc kind:data(any) addr:0x021125dc ambiguous
-data_ov043_021125e0 kind:bss addr:0x021125e0
-data_ov043_021125e8 kind:bss addr:0x021125e8
+gKm1UkishimaCollisionFile kind:bss addr:0x021125e0
+gKm1UkishimaModelFile kind:bss addr:0x021125e8
 @378 kind:bss addr:0x021125f0
 @379 kind:bss addr:0x021125fc
 gKm1KurumajikuCollisionFile kind:bss addr:0x02112608
@@ -124,16 +124,16 @@ gKm1KurumaCollisionFile kind:bss addr:0x02112630
 gKm1KurumaModelFile kind:bss addr:0x02112638
 @615 kind:bss addr:0x02112640
 @614 kind:bss addr:0x0211264c
-data_ov043_02112658 kind:bss addr:0x02112658
-data_ov043_02112660 kind:bss addr:0x02112660
-data_ov043_02112668 kind:bss addr:0x02112668
-data_ov043_02112670 kind:bss addr:0x02112670
-data_ov043_02112678 kind:bss addr:0x02112678
-data_ov043_02112680 kind:bss addr:0x02112680
-data_ov043_02112688 kind:bss addr:0x02112688
-data_ov043_02112690 kind:bss addr:0x02112690
-data_ov043_02112698 kind:bss addr:0x02112698
-data_ov043_021126a0 kind:bss addr:0x021126a0
+gKm1Dorifu1CollisionFile kind:bss addr:0x02112658
+gKm1Dorifu4CollisionFile kind:bss addr:0x02112660
+gKm1Dorifu2ModelFile kind:bss addr:0x02112668
+gKm1Dorifu2CollisionFile kind:bss addr:0x02112670
+gKm1Dorifu0CollisionFile kind:bss addr:0x02112678
+gKm1Dorifu1ModelFile kind:bss addr:0x02112680
+gKm1Dorifu3ModelFile kind:bss addr:0x02112688
+gKm1Dorifu4ModelFile kind:bss addr:0x02112690
+gKm1Dorifu3CollisionFile kind:bss addr:0x02112698
+gKm1Dorifu0ModelFile kind:bss addr:0x021126a0
 @348 kind:bss addr:0x021126a8
 @349 kind:bss addr:0x021126b4
 @350 kind:bss addr:0x021126c0

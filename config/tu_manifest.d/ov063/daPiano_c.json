@@ -242,7 +242,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x40c animation handle"
     },
     {
-      "symbol": "data_ov063_0211efbc",
+      "symbol": "sPianoStateTable",
       "address": "0x0211efbc",
       "size": "0x20",
       "binding": "STB_GLOBAL",
@@ -824,7 +824,7 @@
       "source": "0x0211e6e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211efbc",
+      "symbol": "sPianoStateTable",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211efbc"

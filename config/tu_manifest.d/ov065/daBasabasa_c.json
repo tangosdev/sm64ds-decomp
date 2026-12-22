@@ -280,28 +280,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov065_0211d690",
+      "symbol": "gBasabasaFlyAnimationFile",
       "address": "0x0211d690",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x299; SharedFilePtr::LoadFile-style consumers take it by address in InitResources"
     },
     {
-      "symbol": "data_ov065_0211d698",
+      "symbol": "gBasabasaModelFile",
       "address": "0x0211d698",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with file ID 0x298 (flying body); consumed by InitResources/Render"
     },
     {
-      "symbol": "data_ov065_0211d6a0",
+      "symbol": "gBasabasaWaitAnimationFile",
       "address": "0x0211d6a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with file ID 0x29a"
     },
     {
-      "symbol": "data_ov065_0211d6a8",
+      "symbol": "gBasabasaWaitModelFile",
       "address": "0x0211d6a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -336,28 +336,28 @@
       "evidence": "compiler-generated destructor-registration node for the 0x298 model handle"
     },
     {
-      "symbol": "data_ov065_0211d6e0",
+      "symbol": "sBasabasaChaseState",
       "address": "0x0211d6e0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter,main} State record for the chase state; SetState dispatches it, initializer copies the EnterChase/ExecuteChase descriptors"
     },
     {
-      "symbol": "data_ov065_0211d6f0",
+      "symbol": "sBasabasaReturnState",
       "address": "0x0211d6f0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter,main} State record for the return state; initializer copies the EnterReturn/ExecuteReturn descriptors"
     },
     {
-      "symbol": "data_ov065_0211d700",
+      "symbol": "sBasabasaPerchState",
       "address": "0x0211d700",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "{enter,main} State record for the perch state; initializer copies the EnterPerch/ExecutePerch descriptors"
     },
     {
-      "symbol": "data_ov065_0211d710",
+      "symbol": "sBasabasaDropState",
       "address": "0x0211d710",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -968,7 +968,7 @@
       "source": "0x0211c3dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d698",
+      "symbol": "gBasabasaModelFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d698"
@@ -998,7 +998,7 @@
       "source": "0x0211c3e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6a8",
+      "symbol": "gBasabasaWaitModelFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6a8"
@@ -1018,7 +1018,7 @@
       "source": "0x0211c3f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d690",
+      "symbol": "gBasabasaFlyAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d690"
@@ -1048,7 +1048,7 @@
       "source": "0x0211c404",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6a0",
+      "symbol": "gBasabasaWaitAnimationFile",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6a0"
@@ -1068,7 +1068,7 @@
       "source": "0x0211c410",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d700",
+      "symbol": "sBasabasaPerchState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d700"
@@ -1098,7 +1098,7 @@
       "source": "0x0211c41c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d710",
+      "symbol": "sBasabasaDropState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d710"
@@ -1128,7 +1128,7 @@
       "source": "0x0211c428",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6e0",
+      "symbol": "sBasabasaChaseState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6e0"
@@ -1158,7 +1158,7 @@
       "source": "0x0211c434",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov065_0211d6f0",
+      "symbol": "sBasabasaReturnState",
       "addend": 0,
       "target_module": "ov065",
       "target_address": "0x0211d6f0"

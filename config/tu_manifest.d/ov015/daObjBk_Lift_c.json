@@ -123,14 +123,14 @@
   "production_mode": "intact-object",
   "bss": [
     {
-      "symbol": "data_ov015_02114a5c",
+      "symbol": "gBkLift01CollisionFile",
       "address": "0x02114a5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "collision resource handle constructed with file ID 1434; InitResources loads the KCL it wraps"
     },
     {
-      "symbol": "data_ov015_02114a64",
+      "symbol": "gBkLift01ModelFile",
       "address": "0x02114a64",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -253,7 +253,7 @@
       "source": "0x021132b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02114a64",
+      "symbol": "gBkLift01ModelFile",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02114a64"
@@ -283,7 +283,7 @@
       "source": "0x021132c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov015_02114a5c",
+      "symbol": "gBkLift01CollisionFile",
       "addend": 0,
       "target_module": "ov015",
       "target_address": "0x02114a5c"

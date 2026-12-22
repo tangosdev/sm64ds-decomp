@@ -288,28 +288,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov094_02136ae0",
+      "symbol": "gOwlModelFile",
       "address": "0x02136ae0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle, file ID 0x3cb, constructed by _ZN9ModelFileC1Ej"
     },
     {
-      "symbol": "data_ov094_02136ae8",
+      "symbol": "gOwlFly2AnimationFile",
       "address": "0x02136ae8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle, file ID 0x3cd"
     },
     {
-      "symbol": "data_ov094_02136af0",
+      "symbol": "gOwlFlyFreeAnimationFile",
       "address": "0x02136af0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle, file ID 0x3ce"
     },
     {
-      "symbol": "data_ov094_02136af8",
+      "symbol": "gOwlFly1AnimationFile",
       "address": "0x02136af8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1017,7 +1017,7 @@
       "source": "0x02136948",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136ae0",
+      "symbol": "gOwlModelFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136ae0"
@@ -1047,7 +1047,7 @@
       "source": "0x02136958",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136af8",
+      "symbol": "gOwlFly1AnimationFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136af8"
@@ -1077,7 +1077,7 @@
       "source": "0x02136964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136ae8",
+      "symbol": "gOwlFly2AnimationFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136ae8"
@@ -1097,7 +1097,7 @@
       "source": "0x02136970",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov094_02136af0",
+      "symbol": "gOwlFlyFreeAnimationFile",
       "addend": 0,
       "target_module": "ov094",
       "target_address": "0x02136af0"

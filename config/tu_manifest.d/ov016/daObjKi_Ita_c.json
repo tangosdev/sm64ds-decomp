@@ -81,13 +81,13 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov016_02114e44",
+      "symbol": "gKiItaModelFile",
       "address": "0x02114e44",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1601; the file table at data_ov016_02114b8c passes it to the ov002 float-board helper"
     },
     {
-      "symbol": "data_ov016_02114e4c",
+      "symbol": "gKiItaCollisionFile",
       "address": "0x02114e4c",
       "size": "0x8",
       "evidence": "collision resource handle constructed with file ID 1602; the file table at data_ov016_02114b8c passes it to the ov002 float-board helper"
@@ -532,7 +532,7 @@
       "source": "0x02114b8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114e44",
+      "symbol": "gKiItaModelFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114e44"
@@ -542,7 +542,7 @@
       "source": "0x02114b90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114e4c",
+      "symbol": "gKiItaCollisionFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114e4c"
@@ -602,7 +602,7 @@
       "source": "0x02113a30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114e44",
+      "symbol": "gKiItaModelFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114e44"
@@ -632,7 +632,7 @@
       "source": "0x02113a40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov016_02114e4c",
+      "symbol": "gKiItaCollisionFile",
       "addend": 0,
       "target_module": "ov016",
       "target_address": "0x02114e4c"

@@ -70,10 +70,10 @@ typedef enum { FALSE = 0, TRUE = 1 } BOOL;
 /* The collision-property block InitResources hands to dBgW_Kc::SetFile: the
    0x20-byte record whose header and entries dBgW_Kc reads. */
 
-extern ModelFile data_ov065_0211d720;
-extern AnimFile data_ov065_0211d768;
-extern AnimFile data_ov065_0211d748;
-extern AnimFile data_ov065_0211d770;
+extern ModelFile gDossyModelFile;
+extern AnimFile gDossyHeadDownAnimationFile;
+extern AnimFile gDossyHeadUpAnimationFile;
+extern AnimFile gDossySwimAnimationFile;
 extern ClsnFile gDossyArmLCollisionFile;
 extern ClsnFile gDossyArmRCollisionFile;
 extern ClsnFile gDossyLegLCollisionFile;
@@ -87,9 +87,9 @@ extern const u8 data_ov065_0211c078[8] = {
     0, 3, 4, 1, 2, 6, 7, 0,
 };
 extern SharedFilePtr *const data_ov065_0211c080[3] = {
-    &data_ov065_0211d768,
-    &data_ov065_0211d748,
-    &data_ov065_0211d770,
+    &gDossyHeadDownAnimationFile,
+    &gDossyHeadUpAnimationFile,
+    &gDossySwimAnimationFile,
 };
 extern SharedFilePtr *const data_ov065_0211c08c[7] = {
     &gDossyBodyCollisionFile, &gDossyNeckCollisionFile, &gDossyHeadCollisionFile,
@@ -159,12 +159,12 @@ int daDossyCap_c::InitResources() {
 int daDossy_c::InitResources() {
     int i;
     int j;
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov065_0211d720);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gDossyModelFile);
     mAnmModel.SetFile(f, 1, -1);
     dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
     for (i = 0; i < 3; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov065_0211c080[i]);
-    mAnmModel.SetAnim((BCA_File *)data_ov065_0211d770.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, 0, 0x1000, 0);
     UpdateModelMatrix();
     UpdatePlatformMatrices();
 
@@ -335,7 +335,7 @@ int daDossy_c::CleanupResources() {
     }
     for (i = 0; i < 3; i++)
         data_ov065_0211c080[i]->Release();
-    data_ov065_0211d720.Release();
+    gDossyModelFile.Release();
     return 1;
 }
 
@@ -427,7 +427,7 @@ void daDossy_c::UpdateSwim() {
         mState++;
         mHorzSpeed = 0;
         mAngVelY = 0;
-        mAnmModel.SetAnim((BCA_File *)data_ov065_0211d768.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gDossyHeadDownAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mCylClsn1.Clear();
         mCylClsn2.Clear();
         mStateTimer = 0;
@@ -497,8 +497,8 @@ void daDossy_c::UpdateHeadDown() {
                     ((daPly_c *)mClsnPlayer)->SetNoControlState(5, -1, 0) != 0) {
                     mState++;
                     mStateState = 0;
-                    mAnmModel.SetAnim((BCA_File *)data_ov065_0211d748.filePtr, 0x40000000, 0x1000,
-                                      0);
+                    mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000,
+                                      0x1000, 0);
                     mRider = mClsnPlayer;
                 }
             }
@@ -509,7 +509,7 @@ void daDossy_c::UpdateHeadDown() {
         if (mStateTimer > 150) {
             mState++;
             mStateState = 0;
-            mAnmModel.SetAnim((BCA_File *)data_ov065_0211d748.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         }
         mStateTimer++;
     }
@@ -521,7 +521,7 @@ void daDossy_c::UpdateHeadUp() {
         if (mAnmModel.Finished() == 0)
             return;
         mStateState = 1;
-        mAnmModel.SetAnim((BCA_File *)data_ov065_0211d770.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, 0, 0x1000, 0);
         if (mRider == 0)
             return;
         ((daPly_c *)mRider)->Unk_020ca150(5);
@@ -598,10 +598,10 @@ DorriePlatform::~DorriePlatform() {}
 
 /* The eleven file-scope resource handles, in retail initializer order: the
    model file, three animation files, then seven collision files. */
-ModelFile data_ov065_0211d720(ASSET_DOSSY_BMD);
-AnimFile data_ov065_0211d768(ASSET_DOSSY_HEAD_DOWN_BCA);
-AnimFile data_ov065_0211d748(ASSET_DOSSY_HEAD_UP_BCA);
-AnimFile data_ov065_0211d770(ASSET_DOSSY_SWIM_BCA);
+ModelFile gDossyModelFile(ASSET_DOSSY_BMD);
+AnimFile gDossyHeadDownAnimationFile(ASSET_DOSSY_HEAD_DOWN_BCA);
+AnimFile gDossyHeadUpAnimationFile(ASSET_DOSSY_HEAD_UP_BCA);
+AnimFile gDossySwimAnimationFile(ASSET_DOSSY_SWIM_BCA);
 ClsnFile gDossyArmLCollisionFile(ASSET_DOSSY_ARM_L_KCL);
 ClsnFile gDossyArmRCollisionFile(ASSET_DOSSY_ARM_R_KCL);
 ClsnFile gDossyLegLCollisionFile(ASSET_DOSSY_LEG_L_KCL);

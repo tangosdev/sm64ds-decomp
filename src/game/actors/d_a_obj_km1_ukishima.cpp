@@ -14,7 +14,7 @@
  * tools/rombuild.py refuses the object outright when the emitted order and the
  * ROM's disagree.
  *
- * What stays: data_ov043_021125e0 / 021125e8 are this overlay's KCL/BMD
+ * What stays: gKm1UkishimaCollisionFile / 021125e8 are this overlay's KCL/BMD
  *   handles. data_ov043_02111c00 is the CLPS block in overlay .data this
  *   TU does not own.
  * What stays: inline destructor (out-of-line emits D0 before D1).
@@ -35,8 +35,8 @@ enum d_a_obj_km1_ukishima_AssetId {
 struct KCL_File;
 struct CLPS_Block;
 
-extern ClsnFile data_ov043_021125e0;  /* the KCL  */
-extern ModelFile data_ov043_021125e8; /* the BMD  */
+extern ClsnFile gKm1UkishimaCollisionFile; /* the KCL  */
+extern ModelFile gKm1UkishimaModelFile;    /* the BMD  */
 
 /* The island's floor and wall pair. */
 extern CLPS_Block data_ov043_02111c00;
@@ -58,11 +58,11 @@ daObjKm1_Ukishima_c *daObjKm1_Ukishima_c_classInit() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov043_021125e8), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm1UkishimaModelFile), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(data_ov043_021125e0);
+    KCL_File *kcl = dBgW_Kc::LoadFile(gKm1UkishimaCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, data_ov043_02111c00);
 
     /* The mesh moves with the actor's velocity rather than its transform --
@@ -110,8 +110,8 @@ s32 daObjKm1_Ukishima_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov043_021125e8.Release();
-    data_ov043_021125e0.Release();
+    gKm1UkishimaModelFile.Release();
+    gKm1UkishimaCollisionFile.Release();
     return 1;
 }
 
@@ -125,8 +125,8 @@ s32 daObjKm1_Ukishima_c::CleanupResources() {
 
 /* Source order is construction order: model file 1625, then the collision
  * file 1626. The compiler registers each destructor beside the object. */
-ModelFile data_ov043_021125e8(ASSET_KM1_UKISHIMA_BMD);
-ClsnFile data_ov043_021125e0(ASSET_KM1_UKISHIMA_KCL);
+ModelFile gKm1UkishimaModelFile(ASSET_KM1_UKISHIMA_BMD);
+ClsnFile gKm1UkishimaCollisionFile(ASSET_KM1_UKISHIMA_KCL);
 
 extern "C" SpawnInfo<daObjKm1_Ukishima_c> g_profile_KM1_UKISHIMA = {daObjKm1_Ukishima_c_classInit,
                                                                     135,

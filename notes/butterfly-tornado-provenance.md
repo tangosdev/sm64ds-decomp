@@ -36,7 +36,7 @@ turns into a 1-Up.
 
 `mState` is a DISPATCH INDEX, and that is the key that opened the rest of the
 class. `daBtfly_c::Behavior` reads it, looks
-`data_ov100_02148628[mState]` up as a pointer-to-member-function and calls it.
+`sBtflyStateTable[mState]` up as a pointer-to-member-function and calls it.
 Every one of the eight state methods between `_ZN9daBtfly_cD0Ev`
 (0x02140dd8) and `_ZN9daBtfly_c16CleanupResourcesEv` (0x02141988) in
 [ov100](../config/arm9/overlays/ov100/symbols.txt) is therefore one of this class's own

@@ -170,14 +170,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov009_02113eb0",
+      "symbol": "gMcFlagWaitAnimationFile",
       "address": "0x02113eb0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x68e through _ZN8AnimFileC1Ej"
     },
     {
-      "symbol": "data_ov009_02113eb8",
+      "symbol": "gMcFlagModelFile",
       "address": "0x02113eb8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -188,14 +188,14 @@
       "address": "0x02113ec0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov009_02113eb8"
+      "evidence": "compiler-local destructor-registration node for gMcFlagModelFile"
     },
     {
       "symbol": "@287",
       "address": "0x02113ecc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-local destructor-registration node for data_ov009_02113eb0"
+      "evidence": "compiler-local destructor-registration node for gMcFlagWaitAnimationFile"
     },
     {
       "symbol": "data_ov009_02113ed8",
@@ -457,7 +457,7 @@
       "source": "0x02112b14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113eb8",
+      "symbol": "gMcFlagModelFile",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113eb8"
@@ -487,7 +487,7 @@
       "source": "0x02112b24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov009_02113eb0",
+      "symbol": "gMcFlagWaitAnimationFile",
       "addend": 0,
       "target_module": "ov009",
       "target_address": "0x02113eb0"

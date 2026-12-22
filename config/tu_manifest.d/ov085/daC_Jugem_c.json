@@ -319,21 +319,21 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov085_0213073c",
+      "symbol": "gCJugemWaitCTextureSequenceFile",
       "address": "0x0213073c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence file handle constructed with file ID 0x2d9; InitResources loads it with dExtAnmTexPat_c::LoadFile and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_02130744",
+      "symbol": "gCJugemWaitAnimationFile",
       "address": "0x02130744",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x2d8; InitResources loads it with dExtFrameCtrl_c::LoadFile and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_0213074c",
+      "symbol": "gCJugemModelFile",
       "address": "0x0213074c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -642,7 +642,7 @@
       "source": "0x0212fce4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213074c",
+      "symbol": "gCJugemModelFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213074c"
@@ -672,7 +672,7 @@
       "source": "0x0212fcf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130744",
+      "symbol": "gCJugemWaitAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130744"
@@ -702,7 +702,7 @@
       "source": "0x0212fd00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213073c",
+      "symbol": "gCJugemWaitCTextureSequenceFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213073c"

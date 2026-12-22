@@ -29,7 +29,7 @@ TexSeqFile gNumberTextureSequenceFile(0x800a);
 TexSeqFile gSNumberTextureSequenceFile(0x0453); /* s_number.btp, the silver digits */
 ModelFile data_ov002_0210da38(0x8004);
 ModelFile gWRingModelFile(0x04aa);
-ModelFile data_ov002_0210d9f0(0x9c0c);
+ModelFile gObjKokutenModelFile(0x9c0c);
 
 /* First function in ov002. It lives in this file so the TU has a .text section:
  * the handles' initializer is renamed from .text to .init, and a TU with no

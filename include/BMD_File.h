@@ -17,16 +17,21 @@
  *   * dExtSimpleModel_c::HideMaterial reaches materials through ModelComponents and
  *     ORs bit 31 into the word at +0x24 of a 0x30-byte record; the header's
  *     own 0x30-stride array at 0x24/0x28 is the same record type.
- *   * dExtSimpleModel_c::UpdateFileOffsets relocates every pointer above plus the ones
- *     still named unk_*, which is where the "is a pointer" evidence for
- *     each slot comes from. It is also what shapes the display-list chain at
- *     0x0c/0x10: a count, a table of {count, pointer} groups, and 0x10-byte
- *     records whose +0x04 and +0x0c are both file-relative.
+ *   * dExtSimpleModel_c::UpdateFileOffsets relocates every pointer above, which
+ *     is where the "is a pointer" evidence for each slot comes from. It is
+ *     also what shapes the display-list chain at 0x0c/0x10: a count, a table
+ *     of {count, pointer} groups, and 0x10-byte records whose +0x04 and +0x0c
+ *     are both file-relative.
+ *   * ModelComponents::func_0204488c walks a display list's transformIds
+ *     through transformBoneMap, one matrix-stack slot each.
  *   * Three names here -- BMD_Material::name / textureId / paletteId, and the
  *     matching BMD_Texture::name and BMD_Palette::name -- are Mario's four
  *     materials mat_bm_body / _eye / _head / _head_c and textures mario_body /
  *     _eye_1 / _head. That is empirical rather than read out of matched ARM,
  *     and it is flagged as such in notes/system-provenance.md.
+ *   * BMD_Bone::id and ::name are empirical the same way: in every BMD on the
+ *     cartridge each bone's word at +0x00 is its own index and +0x04 points
+ *     at its name (mario_all_root, skl_root, leg_l1, ...).
  *
  * Field NAMES are inferred from that behaviour and cannot change codegen.
  * Offsets and strides are pinned by the bytes. Records keep explicit
@@ -34,8 +39,8 @@
  */
 
 struct BMD_Bone {
-    u32 unk_00;
-    void *unk_04;          /* 0x04 - file-relative, fixed up on load */
+    u32 id;     /* 0x00 - the bone's own index in BMD_File::bones */
+    void *name; /* 0x04 - file-relative, fixed up on load */
     u8 pad_08[0x1c];
     /* 0x24 - rest-pose translation: func_020462d0 copies it into the runtime
        ModelBone (dExtModel_c.h), and RestoreBoneTranslations and
@@ -62,8 +67,11 @@ struct BMD_Bone {
    words at +0x04 and +0x0c, which is the evidence that both are file-relative
    offsets. size is the byte length of the command stream at data. */
 struct BMD_DisplayList {
-    u32 unk_00;
-    void *unk_04;          /* 0x04 - file-relative, fixed up on load */
+    /* 0x00/0x04 - one byte per matrix-stack slot the list loads, an index
+       into BMD_File::transformBoneMap (0xff: none); file-relative, fixed up
+       on load. func_0204488c stores slot j from that transform */
+    u32 numTransforms;
+    void *transformIds;
     u32 size;              /* 0x08 - bytes of packed DS commands at data */
     void *data;            /* 0x0c - file-relative, fixed up on load */
 };

@@ -86,7 +86,7 @@ enum {
 
 extern Entry data_ov064_0211c904[];
 extern SharedFilePtr *const data_ov064_0211adc8[];
-extern ClsnFile data_ov064_0211c800;
+extern ClsnFile gFl1400CollisionFile;
 extern CLPS_Block data_ov064_0211baac;
 /* Per-type step scripts, indexed by mType (ov064 .data). */
 extern const s8 *data_ov064_0211c198[];
@@ -152,7 +152,7 @@ int daObjFl_Puzzle_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov064_0211adc8[mType]), 1, -1);
     UpdateModelMatrix();
     UpdateClsnMatrix();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(data_ov064_0211c800), mClsnMat, 0x1000, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gFl1400CollisionFile), mClsnMat, 0x1000, mAngle.y,
                           data_ov064_0211baac);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     mStepScript = data_ov064_0211c198[mType];
@@ -218,7 +218,7 @@ int daObjFl_Puzzle_c::CleanupResources() {
     mMeshCollider.Disable();
     idx = mType;
     data_ov064_0211adc8[idx]->Release();
-    data_ov064_0211c800.Release();
+    gFl1400CollisionFile.Release();
     return 1;
 }
 
@@ -411,7 +411,7 @@ ModelFile gFl1410ModelFile(ASSET_FL_14_10_BMD);
 ModelFile gFl1411ModelFile(ASSET_FL_14_11_BMD);
 ModelFile gFl1412ModelFile(ASSET_FL_14_12_BMD);
 ModelFile gFl1413ModelFile(ASSET_FL_14_13_BMD);
-ClsnFile data_ov064_0211c800(ASSET_FL_14_00_KCL);
+ClsnFile gFl1400CollisionFile(ASSET_FL_14_00_KCL);
 
 extern "C" {
 extern Entry data_ov064_0211bf68;

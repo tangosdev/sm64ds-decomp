@@ -119,4 +119,4 @@ gRcRift02ModelFile kind:bss addr:0x021378c0
 @104 kind:bss addr:0x021378ec
 @105 kind:bss addr:0x021378f8
 @100 kind:bss addr:0x02137904
-data_ov095_02137910 kind:bss addr:0x02137910
+sUdliftStateTable kind:bss addr:0x02137910

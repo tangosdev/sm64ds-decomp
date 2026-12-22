@@ -55,7 +55,8 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
     if (file.bones) file.bones = (BMD_Bone *)REBASE(file.bones);
     for (i = 0; i < file.numBones; i++) {
         BMD_Bone *b = file.bones + i;
-        if (b->unk_04) b->unk_04 = REBASE(b->unk_04);
+        if (b->name)
+            b->name = REBASE(b->name);
         if (b->materialIds) b->materialIds = (u8 *)REBASE(b->materialIds);
         if (b->displayListIds)
             b->displayListIds = (u8 *)REBASE(b->displayListIds);
@@ -68,7 +69,8 @@ void dExtSimpleModel_c::UpdateFileOffsets(BMD_File &file) {
         if (g->lists) g->lists = (BMD_DisplayList *)((int)g->lists + base);
         for (k = 0; k < (int)g->numLists; k++) {
             BMD_DisplayList *d = g->lists + k;
-            if (d->unk_04) d->unk_04 = (void *)((int)d->unk_04 + base);
+            if (d->transformIds)
+                d->transformIds = (void *)((int)d->transformIds + base);
             if (d->data) d->data = (void *)((int)d->data + base);
         }
     }
@@ -140,53 +142,99 @@ extern "C" int func_02046564(void *p) {
     return t;
 }
 
-typedef struct SrcA {
-    int f0, f4, f8, fc, f10;
-    u16 f14, f16;
-    int f18, f1c, f20, f24, f28, f2c;
+/* func_020462d0's views of the file records (BMD_File.h) and of the runtime
+   records it builds from them (ModelComponents' materials and bones,
+   dExtModel_c.h and ModelComponents.cpp's MaterialState). Fields no code
+   here touches stay padding. */
+typedef struct SrcA { /* BMD_Material */
+    int pad_00;
+    int textureId;   /* 0x04 */
+    int paletteId;   /* 0x08 */
+    int texScaleS;   /* 0x0c */
+    int texScaleT;   /* 0x10 */
+    u16 texRotation; /* 0x14 */
+    u16 pad_16;
+    int texTransS;        /* 0x18 */
+    int texTransT;        /* 0x1c */
+    int texImageParam;    /* 0x20 */
+    int flags;            /* 0x24 */
+    int diffuseAmbient;   /* 0x28 */
+    int specularEmission; /* 0x2c */
 } SrcA;
 
-typedef struct ElemA {
-    int f0, f4, f8, fc;
-    u16 f10, f12;
-    int f14, f18, f1c, f20, f24, f28, f2c;
+typedef struct ElemA { /* the runtime material, MaterialState */
+    int textureId;     /* 0x00 */
+    int paletteId;     /* 0x04 */
+    int texScaleS;     /* 0x08 */
+    int texScaleT;     /* 0x0c */
+    u16 texRotation;   /* 0x10 */
+    u16 pad_12;
+    int texTransS;     /* 0x14 */
+    int texTransT;     /* 0x18 */
+    int texImageParam; /* 0x1c */
+    int texPlttBase;   /* 0x20 */
+    int polygonAttr;   /* 0x24 */
+    int difAmb;        /* 0x28 */
+    int speEmi;        /* 0x2c */
 } ElemA;
 
-typedef struct SrcB {
-    int f0, f4;
-    s16 f8, fa;
-    int fc, f10, f14, f18;
-    u16 f1c, f1e, f20, f22;
-    int f24, f28, f2c, f30, f34, f38, f3c;
+typedef struct SrcB { /* BMD_Bone */
+    int pad_00[2];
+    s16 parentOffset; /* 0x08 - in bones, 0 at the root */
+    s16 pad_0a;
+    int pad_0c;
+    int scaleX; /* 0x10 */
+    int scaleY; /* 0x14 */
+    int scaleZ; /* 0x18 */
+    u16 rotX;   /* 0x1c */
+    u16 rotY;   /* 0x1e */
+    u16 rotZ;   /* 0x20 */
+    u16 pad_22;
+    int transX; /* 0x24 */
+    int transY; /* 0x28 */
+    int transZ; /* 0x2c */
+    int pad_30[4];
 } SrcB;
 
-typedef struct ElemB {
-    int f0, f4, f8, fc, f10, f14;
-    u16 f18, f1a, f1c, f1e;
-    int f20, f24, f28, f2c;
-    u16 f30, f32;
+typedef struct ElemB { /* ModelBone */
+    int pad_00[3];
+    int scaleX;    /* 0x0c */
+    int scaleY;    /* 0x10 */
+    int scaleZ;    /* 0x14 */
+    u16 scaled;    /* 0x18 */
+    u16 rotX;      /* 0x1a */
+    u16 rotY;      /* 0x1c */
+    u16 rotZ;      /* 0x1e */
+    int transX;    /* 0x20 */
+    int transY;    /* 0x24 */
+    int transZ;    /* 0x28 */
+    int anim;      /* 0x2c */
+    u16 animFrame; /* 0x30 */
+    u16 pad_32;
 } ElemB;
 
-typedef struct T14 {
-    int f0, f4, f8, fc, f10;
+typedef struct T14 { /* BMD_Texture */
+    int pad_00[4];
+    int flags; /* 0x10 */
 } T14;
 
-typedef struct T16 {
-    int f0, f4, f8, fc;
+typedef struct T16 { /* BMD_Palette */
+    int pad_00[3];
+    int vramOffset; /* 0x0c */
 } T16;
 
-typedef struct Desc {
-    int f0;
-    u32 f4;
-    SrcB *f8;
-    int fc, f10, f14;
-    T14 *f18;
-    int f1c;
-    T16 *f20;
-    u32 f24;
-    SrcA *f28;
-    int f2c;
-    int f30;
+typedef struct Desc { /* BMD_File */
+    int pad_00;
+    u32 numBones; /* 0x04 */
+    SrcB *bones;  /* 0x08 */
+    int pad_0c[3];
+    T14 *textures; /* 0x18 */
+    int pad_1c;
+    T16 *palettes;    /* 0x20 */
+    u32 numMaterials; /* 0x24 */
+    SrcA *materials;  /* 0x28 */
+    int pad_2c;
+    int numWeightedMatrices; /* 0x30 */
 } Desc;
 
 void RuntimeModel::func_020462d0(Desc *h, ElemA *arr) {
@@ -196,72 +244,72 @@ void RuntimeModel::func_020462d0(Desc *h, ElemA *arr) {
     ElemB *e2;
 
     p = arr;
-    this->f0 = h;
-    this->f10 = 0;
-    this->fc = p;
-    p += h->f4 + h->f30;
-    this->f4 = p;
-    p += h->f24;
-    for (i = 0; i < h->f24; i++) {
+    this->modelFile = h;
+    this->blendTransforms = 0;
+    this->transforms = p;
+    p += h->numBones + h->numWeightedMatrices;
+    this->materials = p;
+    p += h->numMaterials;
+    for (i = 0; i < h->numMaterials; i++) {
         SrcA *s;
         ElemA *e;
         u32 shift;
         int idx2;
         int c1;
-        s = &h->f28[i];
-        e = &this->f4[i];
-        e->f0 = s->f4;
-        e->f4 = s->f8;
-        c1 = h->f28[i].f4;
-        e->f1c = s->f20;
+        s = &h->materials[i];
+        e = &this->materials[i];
+        e->textureId = s->textureId;
+        e->paletteId = s->paletteId;
+        c1 = h->materials[i].textureId;
+        e->texImageParam = s->texImageParam;
         if (c1 != -1) {
-            u32 v = h->f18[c1].f10;
+            u32 v = h->textures[c1].flags;
             shift = (v >> 26) & 7;
-            e->f1c |= v;
+            e->texImageParam |= v;
         }
-        idx2 = h->f28[i].f8;
+        idx2 = h->materials[i].paletteId;
         if (idx2 != -1) {
             u32 v2;
-            if (h->f20 == 0)
+            if (h->palettes == 0)
                 OS_Terminate();
-            v2 = h->f20[idx2].fc;
+            v2 = h->palettes[idx2].vramOffset;
             if (shift == 2)
-                e->f20 = v2 >> 3;
+                e->texPlttBase = v2 >> 3;
             else
-                e->f20 = v2 >> 4;
+                e->texPlttBase = v2 >> 4;
         }
-        e->f24 = s->f24;
-        e->f28 = s->f28;
-        e->f2c = s->f2c;
-        e->f8 = s->fc;
-        e->fc = s->f10;
-        e->f10 = s->f14;
-        e->f14 = s->f18;
-        e->f18 = s->f1c;
+        e->polygonAttr = s->flags;
+        e->difAmb = s->diffuseAmbient;
+        e->speEmi = s->specularEmission;
+        e->texScaleS = s->texScaleS;
+        e->texScaleT = s->texScaleT;
+        e->texRotation = s->texRotation;
+        e->texTransS = s->texTransS;
+        e->texTransT = s->texTransT;
     }
-    this->f8 = (ElemB *)p;
-    for (i = 0; i < h->f4; i++) {
-        s2 = &h->f8[i];
-        e2 = &this->f8[i];
-        e2->f18 = 0;
-        if (s2->f10 != 0x1000)
-            e2->f18 |= 1;
-        if (s2->f14 != 0x1000)
-            e2->f18 |= 1;
-        if (s2->f18 != 0x1000)
-            e2->f18 |= 1;
-        e2->f18 |= e2[s2->f8].f18;
-        e2->fc = s2->f10;
-        e2->f10 = s2->f14;
-        e2->f14 = s2->f18;
-        e2->f1a = s2->f1c << 4;
-        e2->f1c = s2->f1e << 4;
-        e2->f1e = s2->f20 << 4;
-        e2->f20 = s2->f24;
-        e2->f24 = s2->f28;
-        e2->f28 = s2->f2c;
-        e2->f2c = 0;
-        e2->f30 = 0;
+    this->bones = (ElemB *)p;
+    for (i = 0; i < h->numBones; i++) {
+        s2 = &h->bones[i];
+        e2 = &this->bones[i];
+        e2->scaled = 0;
+        if (s2->scaleX != 0x1000)
+            e2->scaled |= 1;
+        if (s2->scaleY != 0x1000)
+            e2->scaled |= 1;
+        if (s2->scaleZ != 0x1000)
+            e2->scaled |= 1;
+        e2->scaled |= e2[s2->parentOffset].scaled;
+        e2->scaleX = s2->scaleX;
+        e2->scaleY = s2->scaleY;
+        e2->scaleZ = s2->scaleZ;
+        e2->rotX = s2->rotX << 4;
+        e2->rotY = s2->rotY << 4;
+        e2->rotZ = s2->rotZ << 4;
+        e2->transX = s2->transX;
+        e2->transY = s2->transY;
+        e2->transZ = s2->transZ;
+        e2->anim = 0;
+        e2->animFrame = 0;
     }
 }
 

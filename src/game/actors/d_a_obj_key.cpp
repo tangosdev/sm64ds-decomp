@@ -164,7 +164,7 @@ extern dCamera_c *gCamera;
 extern u32 gNextActorUpdateMask;
 extern ModelFile *const data_ov089_021328b4[];
 /* The star's idle animation. d_a_star.cpp defines it. */
-extern AnimFile data_ov002_02110964;
+extern AnimFile gObjStarWaitAnimationFile;
 extern AnimFile gKoopaKeyGetAnimationFile;
 extern AnimFile gKoopaKeyGetDemoAnimationFile;
 extern AnimFile gKoopaKeyOpenAnimationFile;
@@ -689,14 +689,14 @@ void daObjKey_c::UpdateModelTransform()
     mShadowMatrix.t.y = mPos.y >> 3;
     mShadowMatrix.t.z = mPos.z >> 3;
     /* Shadow only while the idle anim (file 0x801b) is showing. */
-    if (mAnmModel.file == data_ov002_02110964.filePtr)
+    if (mAnmModel.file == gObjStarWaitAnimationFile.filePtr)
         DropShadowRadHeight(mShadowModel, mShadowMatrix, SHADOW_R, SHADOW_DEPTH, SHADOW_OPACITY);
 }
 
 int daObjKey_c::CleanupResources()
 {
     UnloadKeyModels(mState);
-    (&data_ov002_02110964)->Release();
+    (&gObjStarWaitAnimationFile)->Release();
     if (mState != KEY_KIND_STAR) {
         (&gKoopaKeyGetAnimationFile)->Release();
         (&gKoopaKeyGetDemoAnimationFile)->Release();
@@ -814,12 +814,12 @@ int daObjKey_c::InitResources()
     int kind = param1 & 7;
     mState = kind;
     LoadKeyModels(mState);
-    dExtFrameCtrl_c::LoadFile(*&data_ov002_02110964);
+    dExtFrameCtrl_c::LoadFile(*&gObjStarWaitAnimationFile);
 
     if (mState == KEY_KIND_STAR) {
         if (mAnmModel.SetFile((BMD_File *)gPowerStarModelFile.filePtr, 1, 1) == 0)
             return 0;
-        mAnmModel.SetAnim((BCA_File *)data_ov002_02110964.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
+        mAnmModel.SetAnim((BCA_File *)gObjStarWaitAnimationFile.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
         mScale.x = SCALE_STAR;
         mScale.y = SCALE_STAR;
         mScale.z = SCALE_STAR;
@@ -845,7 +845,7 @@ int daObjKey_c::InitResources()
                     return 0;
             }
         }
-        mAnmModel.SetAnim((BCA_File *)data_ov002_02110964.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
+        mAnmModel.SetAnim((BCA_File *)gObjStarWaitAnimationFile.filePtr, ANIM_FLAGS, ANIM_SPEED, 0);
         mScale.x = SCALE_KEY;
         mScale.y = SCALE_KEY;
         mScale.z = SCALE_KEY;
@@ -911,7 +911,7 @@ ObjKeyStateTable data_ov089_02132cec;
 extern "C" ModelFile data_ov002_0210da40;
 extern "C" ModelFile data_ov002_0210d9a0;
 extern "C" ModelFile data_ov002_0210d9c0;
-extern "C" ModelFile data_ov085_021305d8;
+extern "C" ModelFile gMipKeyModelFile;
 extern AnimFile *const data_ov089_02132880[5] = {
     0,
     &gKoopaKeyGetAnimationFile,
@@ -920,8 +920,8 @@ extern AnimFile *const data_ov089_02132880[5] = {
     &gKoopaKeyWGetAnimationFile,
 };
 ModelFile *gKeyModelFiles[8] = {
-    &gKoopaKeyModelFile, &gKoopaKeyModelFile,  &gMarioKeyModelFile,  &gLuigiKeyModelFile,
-    &gWarioKeyModelFile, &data_ov085_021305d8, &data_ov085_021305d8, &gPowerStarModelFile,
+    &gKoopaKeyModelFile, &gKoopaKeyModelFile, &gMarioKeyModelFile, &gLuigiKeyModelFile,
+    &gWarioKeyModelFile, &gMipKeyModelFile,   &gMipKeyModelFile,   &gPowerStarModelFile,
 };
 extern ModelFile *const data_ov089_021328b4[8] = {
     0, 0, &data_ov002_0210da40, &data_ov002_0210d9a0, &data_ov002_0210d9c0, 0, 0, 0,
