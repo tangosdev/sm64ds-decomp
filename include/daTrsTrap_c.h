@@ -49,7 +49,7 @@ struct daTrsTrap_c : dActor_c {
     u8  mTriggered;              /* 0x155 */
     u8  mVisible;                /* 0x156 -- Render skips the model while clear */
     /* Bookshelf trigger bits: low three ORed in by the book-switch callback
-       (func_ov063_0211cae8), bit 3 set once the player is behind the shelf.
+       (OnBookPushed), bit 3 set once the player is behind the shelf.
        All three switches (0x7) starts the slide. */
     u8  mBookFlags;              /* 0x157 */
     s8  mSavedAreaId;            /* 0x158 -- bookshelf parks mAreaId here while forcing -1 */
@@ -90,7 +90,7 @@ struct daTrsTrap_c : dActor_c {
        callback word; it forwards the colliding actor to LatchStandingActor. */
     static void OnMeshClsnTouch(dBgW *, dActor_c *, dActor_c *);
     void LatchStandingActor(dActor_c *);
-    void func_ov063_0211cae8(int m);
+    void OnBookPushed(int m);
 };
 
 typedef char daTrsTrap_c_size_must_be_0x354[sizeof(daTrsTrap_c) == 0x354 ? 1 : -1];

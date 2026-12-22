@@ -39,7 +39,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_Z19func_ov001_020ab2e4v",
+      "symbol": "_Z16CapIconMgr_Resetv",
       "address": "0x020ab2e4",
       "size": "0x00000090",
       "legacy_source": "src/func_ov001_020ab2e4.c",

@@ -5,9 +5,9 @@
  * (_ZTV12daBDonketu_c at 0x0211b978). Source order is the reverse of the ROM.
  * Do not reorder. The factory is `new daBDonketu_c()` (was BigBully_Spawn).
  */
-/* Notes: TurnTowardPlayer, func_ov064_0211616c and
- * UpdateModelAndShadow are daOts_c members (d_a_ots.cpp); 0211616c is
- * still named by address. InitResources leaves spawnPos.y unset when
+/* Notes: TurnTowardPlayer, daOts_c::UpdateDeathSink and
+ * UpdateModelAndShadow are daOts_c members (d_a_ots.cpp).
+ * InitResources leaves spawnPos.y unset when
  * DetectClsn misses, as the ROM does.
  */
 
@@ -141,10 +141,10 @@ int daBDonketu_c::Render() {
     return 1;
 }
 
-/* Once func_ov064_0211616c reports nonzero: poof dust, and spawn the star
+/* Once daOts_c::UpdateDeathSink reports nonzero: poof dust, and spawn the star
  * (0x40 | mStarID) 100 units above the actor. */
 void daBDonketu_c::UpdateDeathState() {
-    int result = func_ov064_0211616c();
+    int result = UpdateDeathSink();
     if (result == 0)
         return;
     TriplePoofDust();

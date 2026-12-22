@@ -17,7 +17,7 @@
  *   0x0211c7b0  UpdateMerryGoRound    merry-go-round state  (mIndex 3)
  *   0x0211c82c  UpdateOccupiedFlag    merry-go-round occupancy
  *   0x0211c89c  UpdateBookshelf       bookshelf state       (mIndex 2)
- *   0x0211cae8  func_ov063_0211cae8   book-switch callback (ORs mBookFlags)
+ *   0x0211cae8  OnBookPushed   book-switch callback (ORs mBookFlags)
  *   0x0211cb54  UpdateTiltingTrap     trapdoor state        (mIndex 1)
  *   0x0211cc18  UpdateStaircase       staircase rise state  (mIndex 0)
  *   0x0211cdec  CleanupResources, OnPendingDestroy, Render, Behavior,
@@ -292,7 +292,7 @@ void daTrsTrap_c::UpdateBookshelf() {
 
 /* Book-switch callback: ORs switch bit m into mBookFlags, then the right or
    wrong chime -- the order is 1, then 1|2, then all three. */
-void daTrsTrap_c::func_ov063_0211cae8(int m) {
+void daTrsTrap_c::OnBookPushed(int m) {
     mBookFlags |= m;
     unsigned char v = mBookFlags & 7;
     if (v != 1 && v != 3 && v != 7) {

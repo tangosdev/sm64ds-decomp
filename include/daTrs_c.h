@@ -314,10 +314,8 @@ struct daTrs_c : dCapEnemy_c {
     void OnPendingDestroy();
     int  Render();
 
-    /* The func_ov063_* methods. r0 is this Boo. The address is the name:
-       the cartridge does not spell these. func_ov063_021169c4 lives on
-       daTBasket_c; SpawnTrackedStar and DeadbandStep stay free
-       (their first parameter is not a daTrs_c). */
+    /* Methods whose r0 is this Boo. SpawnTrackedStar and DeadbandStep stay
+       free (their first parameter is not a daTrs_c). */
     void UpdateClsnOffset();
     int IsPlayerBeyondLimit();
     void SpawnStarMarker();

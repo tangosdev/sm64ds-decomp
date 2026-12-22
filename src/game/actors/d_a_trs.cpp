@@ -416,14 +416,12 @@ void daTrs_c::UpdateModelAndShadow() {
     UpdateClsnOffset();
 }
 
-
-void daTBasket_c::func_ov063_021169c4() {
+void daTBasket_c::UpdateModelAndShadow() {
 
     Matrix4x3_FromTranslation(&this->mModel.mat4x3, this->mPos.x >> 3, this->mPos.y >> 3,
                               this->mPos.z >> 3);
     DropShadowRadHeight(this->mShadowModel, this->mModel.mat4x3, 0x64000, 0x64000, 0xf);
 }
-
 
 /* Behavior handler for variant 4 (needs 15 stars): the scripted-path Boo.
    Hidden until canAppear, then waits for the player within 0x3e8000, flies
@@ -2894,7 +2892,7 @@ int daTBasket_c::Behavior()
 
     UpdatePos(0);
     UpdateWMClsn(mWithMeshClsn, 0);
-    func_ov063_021169c4();
+    UpdateModelAndShadow();
     mdCcAc_c.Clear();
     mdCcAc_c.Update();
     return 1;

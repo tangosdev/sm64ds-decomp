@@ -605,7 +605,7 @@ void dEntObj_c::SendPlayersToExits() {
 }
 
 /* Stop the selection animation and return the chosen figure to idle. */
-void dEntObj_c::func_ov075_0211505c() {
+void dEntObj_c::StopSelectAnim() {
     int localPlayer;
     if (mAnimActive == 0)
         return;
@@ -617,7 +617,7 @@ void dEntObj_c::func_ov075_0211505c() {
 /* Once every figure is idle, play the selection one-shot on player
  * playerNo's figure (if it is this console's player) and put the selection
  * model over it. Returns 0 while any figure is still moving. */
-int dEntObj_c::func_ov075_02115098(int playerNo) {
+int dEntObj_c::TryStartSelectAnim(int playerNo) {
     if (mAnimActive != 0)
         return 1;
     int i;
@@ -638,7 +638,7 @@ int dEntObj_c::func_ov075_02115098(int playerNo) {
 
 /* Walk every figure to its slot for the current player count, and play the
  * join or leave sound when the count changed. */
-void dEntObj_c::func_ov075_02115134() {
+void dEntObj_c::WalkPlayersToSlots() {
     s32 i;
     UnknownVsPlayer *player = mPlayers;
     u8 playerCount, previousCount;
@@ -880,7 +880,7 @@ int dEntObj_c::InitResources() {
 
     if (param1 == 2) {
         int localPlayer = GetLocalPlayerId();
-        func_ov075_02115098(localPlayer);
+        TryStartSelectAnim(localPlayer);
     }
 
     mCamTarget.x = 0;

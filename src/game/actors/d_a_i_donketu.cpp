@@ -14,8 +14,8 @@
  * Notes:
  * - The TU claims .text and the .data resource block data_ov027_021138f4;
  *   g_profile_ICE_DONKETU stays outside it.
- * - TurnTowardPlayer (run) and func_ov064_0211616c (death) are daOts_c
- *   workers in ov064; they keep their labels with that class.
+ * - TurnTowardPlayer (run) and daOts_c::UpdateDeathSink (death) are daOts_c
+ *   workers in ov064.
  * - D1/D0 are not written here: the inline destructor in the header
  *   emits them in cartridge order with no homeless D2. Behavior, the
  *   first declared virtual, keeps this TU the key-function TU, so it
@@ -97,7 +97,7 @@ int daIDonketu_c::Behavior() {
  * same star drop as Behavior's kill path without the invincible-character test: by
  * the time state 4 runs the death is already decided. */
 void daIDonketu_c::UpdateDeathState() {
-    int result = func_ov064_0211616c();
+    int result = UpdateDeathSink();
     if (result == 0)
         return;
     TriplePoofDust();

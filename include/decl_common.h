@@ -606,7 +606,6 @@ extern void GXS_LoadBG0Scr(const void *, int, int);
 extern void MI_CpuFill8(void *, unsigned char, unsigned int);
 extern void __cxa_vec_delete(void *, int, int, void (*)(void *));
 
-extern void func_ov002_020d2e74(void *);
 extern void func_ov002_020e3e00(void *, void *, u32);
 extern void RotateToonTable(void *);
 extern void BlendToonTable(char *, int);
@@ -795,9 +794,6 @@ extern int FloorIsSlope(u32, int);
 extern int Menu_Destroy(void);
 extern int func_ov070_0211f0a4(struct daPropeller_Heyho_c *);
 extern void func_ov092_02131a88(char *);
-extern void func_ov100_0214344c(struct daWanwan2_c *);
-extern void func_ov100_021435e8(struct daWanwan2_c *);
-extern void func_ov100_021437d4(struct daWanwan2_c *);
 #endif
 
 #endif

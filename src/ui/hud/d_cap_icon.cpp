@@ -14,9 +14,6 @@
  * flatten the split.
  *
  * deslop
- * Leftover: func_ov001_020ab2e4 stays the linker name. The image preserves
- *   no original mangled table; an existing label is not a barrier to a
- *   member -- a migration renames source and config together.
  * Leftover: CapIconMgr_SetMapIconShown and CapIconMgr_ClearDispatched are
  *   CapIconMgr's; this TU declares them locally.
  * Shared list state is declared in CapIconMgr.h and defined by the manager.
@@ -134,7 +131,7 @@ dCapIcon_c::~dCapIcon_c()
     Unlink();
 }
 
-void func_ov001_020ab2e4(void) {
+void CapIconMgr_Reset(void) {
     int i;
     for (i = 0; i < 3; i++) {
         gCapIconListHeads[i] = 0;

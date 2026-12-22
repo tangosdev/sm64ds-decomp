@@ -58,6 +58,7 @@ struct dPathLiftActor_c : dBgActor_c {
     /* Slot 32 of the ROM vtable. The compiler emits class metadata with this
        definition; that emission alone does not prove the original TU boundary. */
     virtual void AfterClsn(int clsnResult);
+    static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
 
     /* Helper names below are inferred from the matched bodies and state table;
        RTTI proves the class identity, not these original member spellings.
