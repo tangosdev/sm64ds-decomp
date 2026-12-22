@@ -990,6 +990,63 @@ class BaselineRatchetTests(unittest.TestCase):
             self.assertIsNone(err)
             self.assertEqual(len(growth), 1)
 
+    def _symbols_repo(self, tmp, initial_findings):
+        root, run = self._repo(tmp, initial_findings)
+        sym = root / "config" / "arm9" / "symbols.txt"
+        sym.parent.mkdir(parents=True, exist_ok=True)
+        sym.write_text("func_02000000 kind:function(arm,size=0x4) addr:0x02000000\n"
+                       "Other kind:function(arm,size=0x4) addr:0x02000004\n",
+                       encoding="utf-8")
+        run("add", "-A")
+        run("commit", "-qm", "symbols")
+        return root, run, sym
+
+    def _rename_row(self, sym, old, new):
+        sym.write_text(sym.read_text(encoding="utf-8").replace(old, new), encoding="utf-8")
+
+    def test_a_banked_entry_re_keyed_by_a_symbols_rename_is_not_growth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _run, sym = self._symbols_repo(tmp, [self._one(symbol="func_02000000")])
+            self._rename_row(sym, "func_02000000", "SpawnThing")
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(symbol="SpawnThing")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [])
+
+    def test_a_renamed_symbol_still_cannot_bank_a_new_disagreement(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _run, sym = self._symbols_repo(tmp, [self._one(symbol="func_02000000")])
+            self._rename_row(sym, "func_02000000", "SpawnThing")
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(symbol="SpawnThing"),
+                                self._one(symbol="SpawnThing", file="src/new.c"),
+                                self._one(symbol="SpawnThing", got="short")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(sorted(growth), [("SpawnThing", "src/new.c", "return:int"),
+                                              ("SpawnThing", "src/old.c", "return:short")])
+
+    def test_a_re_key_without_a_symbols_rename_is_growth(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _run, _sym = self._symbols_repo(tmp, [self._one(symbol="func_02000000")])
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(symbol="SpawnThing")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [("SpawnThing", "src/old.c", "return:int")])
+
+    def test_a_rename_and_a_file_move_together_relocate_one_for_one(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, run, sym = self._symbols_repo(tmp, [self._one(symbol="func_02000000")])
+            self._rename_row(sym, "func_02000000", "SpawnThing")
+            run("mv", "src/old.c", "src/SpawnThing.c")
+            bpath = root / "config" / "decl-agreement-baseline.json"
+            CDA.write_baseline([self._one(symbol="SpawnThing", file="src/SpawnThing.c")], bpath)
+            growth, err = CDA.baseline_growth("HEAD", root, bpath)
+            self.assertIsNone(err)
+            self.assertEqual(growth, [])
+
 
 class VacuousPassTests(unittest.TestCase):
     """A scan that inspected nothing must not report a clean tree."""

@@ -2682,7 +2682,8 @@ def load_baseline(path=BASELINE):
 
 def baseline_growth(base, repo=REPO, baseline_path=BASELINE):
     """Entries added to the baseline vs `base` that are not 1-for-1 relocations
-    from a file deleted or renamed in the same branch."""
+    from a file deleted or renamed in the same branch, or 1-for-1 re-keys of a
+    banked entry whose symbol the branch renamed in `config/**/symbols.txt`."""
     repo_path = pathlib.Path(repo).resolve()
     bpath = pathlib.Path(baseline_path).resolve()
     try:
@@ -2716,11 +2717,22 @@ def baseline_growth(base, repo=REPO, baseline_path=BASELINE):
     removed = base_known - head_known
     relocated = collections.Counter(
         (sym, item) for sym, f, item in removed if f in moved_from)
+    # A config/**/symbols.txt rename re-keys a banked entry under the new name.
+    # It is the disagreement the base already banked, so it is a relocation, not
+    # growth -- provided the old name's entry is gone, one for one, from the same
+    # declaring file (or from a file this branch moved).
+    renamed = renamed_config_symbols(mb, repo_path)
+    re_keyed = collections.Counter(removed)
     growth = []
     for entry in sorted(added):
-        sym, _f, item = entry
+        sym, f, item = entry
+        old = renamed.get(sym)
         if relocated[(sym, item)] > 0:
             relocated[(sym, item)] -= 1
+        elif old is not None and re_keyed[(old, f, item)] > 0:
+            re_keyed[(old, f, item)] -= 1
+        elif old is not None and relocated[(old, item)] > 0:
+            relocated[(old, item)] -= 1
         else:
             growth.append(entry)
     return growth, None
