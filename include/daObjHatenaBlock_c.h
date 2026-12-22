@@ -68,7 +68,7 @@ struct daObjHatenaBlock_c : dBgActor_c {
     void OnHitFromUnderneath(dActor_c &other); /* slot 28 */
 
     /* Helpers named from what they do (symbols/actor_renames.tsv gives the evidence tier).
-       All are ordinary members; func_ov102_02149684 is the one exception,
+       All are ordinary members; GetPrizePos is the one exception,
        staying free (the block is its second argument). */
     int IsHitBlocked();
     void SpawnCoinSpray(Vector3 *pos, int n, unsigned int speed, short baseAngle);

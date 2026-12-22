@@ -32,7 +32,7 @@
  *   handles; it and the four state records (.bss) are defined here.
  *
  * deslop leftovers:
- * - func_ov002_020ad660, func_ov002_020cc16c and func_020105cc are other
+ * - UpdateKillByInvincibleChar, func_ov002_020cc16c and func_020105cc are other
  *   TUs' helpers and stay free externs.
  * - daShl_c_classInit stays a free factory and the destructor stays
  *   inline (D1-then-D0 cartridge order).
@@ -130,7 +130,7 @@ s32 daShl_c::InitResources()
  */
 s32 daShl_c::Behavior()
 {
-    if (this->func_ov002_020ad660(&mMeshClsn, &mModel, 3) != 0)
+    if (this->UpdateKillByInvincibleChar(&mMeshClsn, &mModel, 3) != 0)
         return 1;
 
     if (UpdateYoshiEat(mMeshClsn) != 0) {

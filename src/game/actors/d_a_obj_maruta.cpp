@@ -17,7 +17,7 @@
  * Notes:
  * - daObjFlMaruta_c (ov022) and daObjHmMaruta_c (ov030) forward
  *   InitResources, Behavior and CleanupResources into InitResourcesFrom,
- *   func_ov080_0212714c and CleanupResourcesFrom.
+ *   BehaviorFrom and CleanupResourcesFrom.
  * - func_02012694 (sound 0x1e at mCamSpacePos), Matrix4x3_FromRotationXYZExt,
  *   Vec3_Sub and AngleDiff are arm9 C helpers no header declares yet.
  * - Abstract class: the leaves own classInit.
@@ -110,9 +110,9 @@ static inline int IsActorID(dActor_c *actor, int id) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 4 -- func_ov080_0212714c, 0x0212714c, size 0x360 */
+/* ROM ordinal 4 -- BehaviorFrom, 0x0212714c, size 0x360 */
 /* -------------------------------------------------------------------------- */
-int daObjMaruta_c::func_ov080_0212714c(const int *maxDist) {
+int daObjMaruta_c::BehaviorFrom(const int *maxDist) {
     Vector3 offset;
     int len;
     int ang;

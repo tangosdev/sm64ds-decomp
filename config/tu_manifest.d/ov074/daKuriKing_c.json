@@ -184,7 +184,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211fc34Ev",
+      "symbol": "_ZN12daKuriKing_c18EnterMegaKnockbackEv",
       "address": "0x0211fc34",
       "size": "0x00000004",
       "legacy_source": "src/func_ov074_0211fc34.c",
@@ -219,7 +219,7 @@
       "ordinal": 16
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211ffccEv",
+      "symbol": "_ZN12daKuriKing_c16UpdateSearchWaitEv",
       "address": "0x0211ffcc",
       "size": "0x000000b0",
       "legacy_source": "src/func_ov074_0211ffcc.c",
@@ -324,7 +324,7 @@
       "ordinal": 31
     },
     {
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0212087cEi",
+      "symbol": "_ZN12daKuriKing_c16GetMinionSlotPosEi",
       "address": "0x0212087c",
       "size": "0x000002a8",
       "legacy_source": "src/func_ov074_0212087c.c",
@@ -359,7 +359,7 @@
       "ordinal": 36
     },
     {
-      "symbol": "_Z19func_ov074_02121270P7Vector3P12daKuriKing_ci",
+      "symbol": "_Z15GetBoneWorldPosP7Vector3P12daKuriKing_ci",
       "address": "0x02121270",
       "size": "0x00000090",
       "legacy_source": "src/func_ov074_02121270.c",
@@ -2100,7 +2100,7 @@
       "source": "0x02122da4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211ffccEv",
+      "symbol": "_ZN12daKuriKing_c16UpdateSearchWaitEv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x0211ffcc"
@@ -2190,7 +2190,7 @@
       "source": "0x02122dec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN12daKuriKing_c19func_ov074_0211fc34Ev",
+      "symbol": "_ZN12daKuriKing_c18EnterMegaKnockbackEv",
       "addend": 0,
       "target_module": "ov074",
       "target_address": "0x0211fc34"

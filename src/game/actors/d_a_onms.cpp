@@ -11,7 +11,7 @@
  * constructor, so the inherited dBgActor_c ctor plus the vtable store plus
  * the member subobjects in field order (dBgCh_Actr, dCcAcPos_c, PathPtr)
  * come from the implicit default constructor with zero mangled calls.
- * func_ov092_02131578 is the wait state, a daOnms_c member: the .data
+ * StateWait is the wait state, a daOnms_c member: the .data
  * member-pointer record at 0x02132280 reaches it by address, so the free
  * spelling cannot supply that descriptor.
  *
@@ -317,8 +317,7 @@ void daOnms_c::NextMove()
 }
 
 /* State 1: sit still, take the next move after 0x14 frames, watch for a hit. */
-void daOnms_c::func_ov092_02131578()
-{
+void daOnms_c::StateWait() {
     mTumbling = 0;
     if (mStateTimer == 20)
         NextMove();
@@ -338,7 +337,7 @@ void daOnms_c::StateLand()
         func_02012694(0x46, CamPos(this));
     }
     mPos.y = mRestPos.y + 0x3000;
-    func_ov092_02131578();
+    StateWait();
 }
 
 void daOnms_c::StateRollPosX()
@@ -621,13 +620,9 @@ daOnms_c *daOnms_c_classInit() {
 ModelFile gOnimasuModelFile(ASSET_ONIMASU_BMD);
 ClsnFile gOnimasuCollisionFile(ASSET_ONIMASU_KCL);
 daOnms_cStateEntry data_ov092_02132568[9] = {
-    &daOnms_c::StateLand,
-    &daOnms_c::func_ov092_02131578,
-    &daOnms_c::StateRollPosZ,
-    &daOnms_c::StateRollNegZ,
-    &daOnms_c::StateRollNegX,
-    &daOnms_c::StateRollPosX,
-    &daOnms_c::StateKnocked,
-    reinterpret_cast<daOnms_cState>(&daOnms_c::StateBounce),
+    &daOnms_c::StateLand,     &daOnms_c::StateWait,
+    &daOnms_c::StateRollPosZ, &daOnms_c::StateRollNegZ,
+    &daOnms_c::StateRollNegX, &daOnms_c::StateRollPosX,
+    &daOnms_c::StateKnocked,  reinterpret_cast<daOnms_cState>(&daOnms_c::StateBounce),
     &daOnms_c::StateSink,
 };

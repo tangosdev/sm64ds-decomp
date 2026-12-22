@@ -13,7 +13,7 @@
  * - StateDrop: mWithMeshClsn.UpdateContinuous() is the same size (0x2b4) but
  *   the reloc target is _ZN10dBgCh_Actr16UpdateContinuousEv. The ROM calls the
  *   veneer at arm9:0x020383fc.
- * - func_ov089_02131df4: one control arm (mState != 7) size 0x110 -> 0xe8
+ * - Collect: one control arm (mState != 7) size 0x110 -> 0xe8
  *   (-0x28). The ROM has both copies.
  * - LoadKeyModels / UnloadKeyModels are C by necessity: daDoor_c, daPly_c and the
  *   bosses call them by name.
@@ -26,12 +26,12 @@
  *   cast stays.
  *
  * leftovers:
- * - func_ov089_0213115c, func_ov089_02131dcc and func_ov089_02131df4 are
- *   members under those addresses; the cartridge records no names for them.
+ * - func_ov089_0213115c is a member under its address; the cartridge
+ *   records no name for it.
  * - LoadKeyModels and UnloadKeyModels stay C. The first parameter is the
  *   kind, and daDoor_c, daPly_c and the bosses call them by name.
  * - StartEndingFly stays a call into ov002.
- * - The UpdateContinuous veneer, both control arms in func_ov089_02131df4,
+ * - The UpdateContinuous veneer, both control arms in Collect,
  *   the u16* state timer, the s32* position walks, v.y = v.y + Y_LOOK, and
  *   IsOnGround() == 0 stay as written. Each spelling was already measured;
  *   the other form moves bytes.
@@ -370,7 +370,7 @@ void daObjKey_c::StateFlyToCenter()
                 break;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 break;
-            func_ov089_02131dcc((daPly_c &)*found);
+            CollectLastStar((daPly_c &)*found);
             return;
         }
     }
@@ -521,7 +521,7 @@ void daObjKey_c::StateStarJump()
                 return;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 return;
-            func_ov089_02131df4((daPly_c &)*found);
+            Collect((daPly_c &)*found);
             mStep++;
             return;
         }
@@ -612,7 +612,7 @@ void daObjKey_c::StateDrop()
                 return;
             if ((mdCcAcPos_c.hitFlags & HIT_PLAYER) == 0)
                 return;
-            func_ov089_02131df4((daPly_c &)*found);
+            Collect((daPly_c &)*found);
             mStep++;
             return;
         }
@@ -620,13 +620,13 @@ void daObjKey_c::StateDrop()
 }
 
 /* Last-star path. Hands the collector to ov002 and removes the star. */
-void daObjKey_c::func_ov089_02131dcc(daPly_c &player) {
+void daObjKey_c::CollectLastStar(daPly_c &player) {
     (&player)->StartEndingFly();
     Event::SetBit(EVENT_KEY);
     MarkForDestruction();
 }
 
-void daObjKey_c::func_ov089_02131df4(daPly_c &p) {
+void daObjKey_c::Collect(daPly_c &p) {
     daPly_c *player = &p;
 
     /* Word 1, bit (2 << kind): already collected. 1 asks dScStage_c/dMeter/daPly_c
@@ -664,8 +664,8 @@ void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
     /* The flag keeps the ROM's moveq and movne pair. */
     unsigned isKey = (actorID == ACTOR_OBJ_KEY);
     if (isKey)
-        return func_ov089_02131df4(player);
-    return func_ov089_02131dcc(player);
+        return Collect(player);
+    return CollectLastStar(player);
 }
 
 s32 daObjKey_c::OnYoshiTryEat() {

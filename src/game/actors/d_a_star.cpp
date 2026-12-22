@@ -27,14 +27,12 @@
  * numbers; the sound calls are func_02012694 (positional, bank 3) and
  * func_02012790 (2D, bank 2).
  *
- * Leftover. The first three items were tried in their clean form and moved
+ * Leftover. The first two items were tried in their clean form and moved
  * the bytes; the rest are names or types the evidence does not give:
  * - StateCollectTalk keeps the LA label, and stores mStarFlags through a
  *   local u16 pointer; a plain mBits.answer store loses the address
  *   rematerialization.
  * - Render keeps its gotos, and mStateTimer keeps its (u16) casts.
- * - func_ov002_020e8244 stays a free function; its first parameter is the
- *   output vector, not the star.
  * - Still unnamed: the dActor_c word at +0xc8 and the halfword at
  *   data_02082714 + 0x56, which lands mid-word in an untyped arm9 table.
  * - The Kind names are numbers (KIND_n): only what the code evidences is
@@ -1257,7 +1255,7 @@ void daStar_c::StateCollectHold() {
  * match and for the silver star it counts mSeqTimer once the animation has
  * finished. At frame 1 (silver star outside VS, player's star count 4) or
  * frame 5 it gives out VS stars, spawns the score popup at the centre
- * (func_ov002_020e8244) and finishes the collection. For the Power Star
+ * (GetCenter) and finishes the collection. For the Power Star
  * outside VS, star id 0, kind 9 and the levels func_ov002_020e9630 accepts
  * read the answer to the message into mBits.answer (sound 0x57 for answer 1,
  * 0x5c for 2) and, once daPly_c::Unk_020c9e5c no longer reports the player in
@@ -1305,7 +1303,7 @@ void daStar_c::StateCollectTalk() {
             int idx = mPlayer->mPlayerNo;
             if (gNumStageStars[idx] == 4) {
                 GiveVsStars(idx, 1);
-                Vector3 t1 = this->func_ov002_020e8244();
+                Vector3 t1 = this->GetCenter();
                 SpawnNumber(t1, 5, st, 0, mPlayer);
                 FinishCollection();
             }
@@ -1314,7 +1312,7 @@ void daStar_c::StateCollectTalk() {
             if (!(gNumStageStars[idx2] == 5 && r2v == false)) {
                 if (r2v == false)
                     GiveVsStars(idx2, 1);
-                Vector3 t2 = this->func_ov002_020e8244();
+                Vector3 t2 = this->GetCenter();
                 SpawnNumber(t2, gNumStageStars[mPlayer->mPlayerNo], st, 0, mPlayer);
                 FinishCollection();
             }
@@ -1541,7 +1539,7 @@ void daStar_c::StateSpinAndEnd() {
     if (t >= 0x1e) {
         if (t == 0x1e) {
             GiveVsStars(mPlayer->mPlayerNo, 1);
-            Vector3 center = this->func_ov002_020e8244();
+            Vector3 center = this->GetCenter();
             p = (char *)mPlayer;
             SpawnNumber(center, gNumStageStars[mPlayer->mPlayerNo], 1, 0, (dActor_c *)p);
             UntrackStar(mMarkerSlot);
@@ -2257,14 +2255,14 @@ void daStar_c::DrawShadow() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 33 -- func_ov002_020e8244, 0x020e8244, size 0x154 */
+/* ROM ordinal 33 -- GetCenter, 0x020e8244, size 0x154 */
 /* -------------------------------------------------------------------------- */
 /* The star's centre, written to *out. Cached in mCenter (Behavior zeroes
  * the cache each frame). Otherwise it multiplies the first bone's matrix with
  * a translation and Y rotation of the star, scales the result about the star's
  * position (<< 3) and raises Y by 13 times a word of the bone data at +0xc. */
 
-Vector3 daStar_c::func_ov002_020e8244() {
+Vector3 daStar_c::GetCenter() {
     Vector3 result;
     Vector3 *out = &result;
     daStar_c *b = this;
@@ -2323,7 +2321,7 @@ void daStar_c::SpawnCollectEffects() {
     Vector3 vc;
     if (mAnmModel.Finished())
         return;
-    Vector3 v = this->func_ov002_020e8244();
+    Vector3 v = this->GetCenter();
     vc.x = v.x;
     vc.y = v.y;
     vc.z = v.z;
@@ -2351,14 +2349,14 @@ void daStar_c::SpawnPoseEffects() {
 
     if (!mAnmModel.Finished() && (((u32)mAnmModel.currFrame << 4) >> 0x10) >= 2 &&
         root->scaleX != 0) {
-        struct Vector3 v1 = this->func_ov002_020e8244();
+        struct Vector3 v1 = this->GetCenter();
         mParticle[0] = Particle::System::New(mParticle[0], kPtclStarPose, v1.x, v1.y, v1.z, 0, 0);
         return;
     }
 
     if (!mAnmModel.WillHitFrame(0x75))
         return;
-    struct Vector3 v2 = this->func_ov002_020e8244();
+    struct Vector3 v2 = this->GetCenter();
     Particle::System::NewSimple(kPtclStarPoseEnd, v2.x, v2.y, v2.z);
 }
 
@@ -2385,7 +2383,7 @@ void daStar_c::UpdateSparkleEffect() {
 void daStar_c::UpdateSilverTrailEffect() {
     if (!IsActorID(this, ACTOR_SILVER_STAR))
         return;
-    Vector3 v = this->func_ov002_020e8244();
+    Vector3 v = this->GetCenter();
     mParticle[3] = Particle::System::New(mParticle[3], kPtclSilverStarTrail, v.x, v.y, v.z, 0, 0);
 }
 

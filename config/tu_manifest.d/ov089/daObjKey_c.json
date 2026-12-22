@@ -119,14 +119,14 @@
       "ordinal": 8
     },
     {
-      "symbol": "_ZN10daObjKey_c19func_ov089_02131dccER7daPly_c",
+      "symbol": "_ZN10daObjKey_c15CollectLastStarER7daPly_c",
       "address": "0x02131dcc",
       "size": "0x00000028",
       "legacy_source": "src/func_ov089_02131dcc.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN10daObjKey_c19func_ov089_02131df4ER7daPly_c",
+      "symbol": "_ZN10daObjKey_c7CollectER7daPly_c",
       "address": "0x02131df4",
       "size": "0x00000110",
       "legacy_source": "src/func_ov089_02131df4.c",

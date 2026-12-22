@@ -54,7 +54,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+      "symbol": "_ZN19daPropeller_Heyho_c13KillWithCoinsEv",
       "address": "0x0211f0a4",
       "size": "0x0000005c",
       "legacy_source": "src/func_ov070_0211f0a4.cpp",
@@ -1983,7 +1983,7 @@
           },
           {
             "ordinal": 2,
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c13KillWithCoinsEv",
             "identical": true,
             "relocCount": 3,
             "differences": []
@@ -2230,7 +2230,7 @@
             "size": "0x0000005c"
           },
           {
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c13KillWithCoinsEv",
             "section": ".text",
             "size": "0x0000005c"
           },
@@ -2767,7 +2767,7 @@
           },
           {
             "ordinal": 2,
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c13KillWithCoinsEv",
             "identical": true,
             "relocCount": 3,
             "differences": []
@@ -3014,7 +3014,7 @@
             "size": "0x0000005c"
           },
           {
-            "symbol": "_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev",
+            "symbol": "_ZN19daPropeller_Heyho_c13KillWithCoinsEv",
             "section": ".text",
             "size": "0x0000005c"
           },

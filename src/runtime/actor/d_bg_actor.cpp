@@ -14,7 +14,7 @@
  * reverse source order. Do not reorder.
  *
  * deslop leftovers:
- * - func_ov002_020ee5d0 keeps its ROM label: the mega-knockback model-matrix
+ * - UpdateModelMatrixAboutPivot is the mega-knockback model-matrix
  *   helper, called only from UpdateKillByMegaChar. It is a member: the ROM
  *   places it between Kill and UpdateKillByMegaChar.
  * - daPly_c is only forward-declared here, so the closest player's position
@@ -430,13 +430,13 @@ int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, f
     UpdatePos(0);
     if (DecIfAbove0_Byte(&mMegaKnockbackTimer) == 0)
         Kill();
-    func_ov002_020ee5d0(pivotY);
+    UpdateModelMatrixAboutPivot(pivotY);
     return 1;
 }
 
 /* The mega-knockback model matrix: actor position at 1/8 scale, rotated about
  * a pivot pivotY above it (translate up, rotate, translate back). */
-void dBgActor_c::func_ov002_020ee5d0(int pivotY) {
+void dBgActor_c::UpdateModelMatrixAboutPivot(int pivotY) {
     Vector3 modelPos;
     Vec3_Asr(&modelPos, &mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, modelPos.x, modelPos.y, modelPos.z);

@@ -35,7 +35,7 @@ The first BSS table is initialized in this source order:
 | 0 | `+0x15c` | `0x021081b8` | `0x020ae9f8` ([func_ov002_020ae9f8](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 24) |
 | 1 | `+0x160` | `0x02108150` | `0x020ae954` ([func_ov002_020ae954](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 19) |
 | 2 | `+0x168` | `0x02108168` | `0x020ae890` ([func_ov002_020ae890](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 17) |
-| 3 | `+0x16c` | `0x02108160` | `0x020ae87c` ([func_ov002_020ae87c](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 16) |
+| 3 | `+0x16c` | `0x02108160` | `0x020ae87c` ([StartFireDeath](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 16) |
 | 4 | `+0x170` | `0x02108158` | `0x020ae844` ([func_ov002_020ae844](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 15) |
 | 5 | `+0x174` | `0x02108170` | `0x020ae80c` ([func_ov002_020ae80c](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 14) |
 | 6 | `+0x178` | `0x02108140` | `0x020ae73c` ([func_ov002_020ae73c](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 13) |
@@ -52,7 +52,7 @@ probe reproduces exactly:
 | 0 | `+0x180` | `0x021081b0` | `0x020ae64c` ([func_ov002_020ae64c](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 11) |
 | 1 | `+0x184` | `0x021081a8` | `0x020ae608` ([func_ov002_020ae608](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 10) |
 | 2 | `+0x188` | `0x02108148` | `0x020ae608` ([func_ov002_020ae608](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 10) |
-| 3 | `+0x1a0` | `0x02108198` | `0x020ae4cc` ([func_ov002_020ae4cc](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 8) |
+| 3 | `+0x1a0` | `0x02108198` | `0x020ae4cc` ([UpdateFireDeath](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 8) |
 | 4 | `+0x18c` | `0x02108190` | `0x020ae608` ([func_ov002_020ae608](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 10) |
 | 5 | `+0x190` | `0x02108188` | `0x020ae608` ([func_ov002_020ae608](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 10) |
 | 6 | `+0x194` | `0x02108180` | `0x020ae454` ([func_ov002_020ae454](../src/runtime/actor/d_enemy_base.cpp), ROM ordinal 7) |

@@ -51,7 +51,7 @@
       "size": "0xac"
     },
     {
-      "symbol": "func_ov002_020ee5d0",
+      "symbol": "UpdateModelMatrixAboutPivot",
       "address": "0x020ee5d0",
       "size": "0xa4",
       "note": "UNNAMED in the ROM config and reached only from UpdateKillByMegaChar (one inbound relocation, ov002 0x020ee5d0). Writes the model matrix at this+0xf0 from the actor's position and Euler angles. A file-local helper of this TU; the original English name is NOT recoverable, so the func_ spelling stands."
@@ -137,7 +137,7 @@
   ],
   "unproven": [
     "the English names of the two tail bytes at 0x31c/0x31d",
-    "the original name of func_ov002_020ee5d0",
+    "the original name of UpdateModelMatrixAboutPivot",
     "the 4-byte gap at 0x0d0 -- no load or store in this class's 11 functions touches it",
     "the parameter names of UpdateKillByMegaChar's three s16 angle deltas",
     "whether IsClsnInRange / IsClsnInRangeOnScreen are the cartridge's spellings: the mangled names in config claim `Fix12<int>` parameters BY VALUE and the bodies refuse that reading (they are consumed as plain ints), so both are still coined and both remain defined as extern \"C\" mangled free functions rather than real members"

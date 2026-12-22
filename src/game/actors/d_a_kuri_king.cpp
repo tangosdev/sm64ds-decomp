@@ -15,8 +15,8 @@
  * then KURIKING).
  *
  * Most members are named from their bodies and callers (tier B, see
- * symbols/actor_renames.tsv); the empty state 8 enter member 0211fc34 and the state 4
- * tick 0211ffcc keep func_ov074_* names, as do the free functions.
+ * symbols/actor_renames.tsv); the three empty free enter stubs keep
+ * func_ov074_* names.
  * All but six take the object as arg0 and touch only daKuriKing_c state, so
  * they are declared as ordinary out-of-line members here; member form is
  * byte-identical under 2004/b56.
@@ -47,9 +47,9 @@
  * manifest's defined_symbol_renames.
  *
  * deslop leftovers:
- * - func_ov074_0212087c and func_ov074_02121270 take the object as arg1 (out
- *   param in arg0), and func_ov074_0212007c/021201ec/021203e0 are (void)
- *   stubs whose data records don't carry `this`. Those five stay free.
+ * - GetBoneWorldPos takes the object as arg1 (out param in arg0), and
+ *   func_ov074_0212007c/021201ec/021203e0 are (void) stubs whose data
+ *   records don't carry `this`. Those four stay free.
  * - State dispatch stays a pointer-to-member on a non-virtual stand-in:
  *   daKuriKing_c has virtuals, so its own member pointers are wider than the
  *   8-byte records the sinit copies in.
@@ -194,7 +194,7 @@ extern SharedFilePtr *const sKurikingMinionAnimationFiles[7];
 extern SharedFilePtr *const sKurikingAnimationFiles[12];
 
 /* Intra-TU forward decls: calls run both ways across the file. */
-void func_ov074_02121270(Vector3 *, daKuriKing_c *, int);
+void GetBoneWorldPos(Vector3 *, daKuriKing_c *, int);
 void func_ov074_021203e0(void);
 void func_ov074_021201ec(void);
 void func_ov074_0212007c(void);
@@ -236,14 +236,14 @@ struct KuriKingStateTable {
         entries[3].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterWalk);
         entries[3].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateWalk);
         entries[4].pmf[0] = reinterpret_cast<KuriKingPMF>(data_ov074_02122d9c.pmf);
-        entries[4].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211ffcc);
+        entries[4].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateSearchWait);
         entries[5].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterKnockback);
         entries[5].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateKnockback);
         entries[6].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterScaleChange);
         entries[6].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateScaleChange);
         entries[7].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterDefeat);
         entries[7].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateDefeat);
-        entries[8].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::func_ov074_0211fc34);
+        entries[8].pmf[0] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::EnterMegaKnockback);
         entries[8].pmf[1] = reinterpret_cast<KuriKingPMF>(&daKuriKing_c::UpdateMegaKnockback);
     }
 };
@@ -574,9 +574,7 @@ void daKuriKing_c::UpdateMegaKnockback() {
         WalkAlongRing();
 }
 
-void daKuriKing_c::func_ov074_0211fc34()
-{
-}
+void daKuriKing_c::EnterMegaKnockback() {}
 
 void daKuriKing_c::UpdateKnockback() {
     if (ApproachAngle(&this->mWalkSpeed, 0, 0xa, 0x100, 1) == 0) {
@@ -634,7 +632,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
         return;
     if (DecIfAbove0_Short(&this->mTimer) != 0) return;
 
-    Vector3 pos = this->func_ov074_0212087c(this->mSpawnedCount);
+    Vector3 pos = this->GetMinionSlotPos(this->mSpawnedCount);
     Vector3 pp;
     pp.x = pos.x;
     pp.y = pos.y;
@@ -677,7 +675,7 @@ void daKuriKing_c::EnterSummonGoombas() {
     this->mTimer = 0;
 }
 
-void daKuriKing_c::func_ov074_0211ffcc() {
+void daKuriKing_c::UpdateSearchWait() {
     if (IsAnimPlaying(5) == 0) {
         if (StopWalking() == 0)
             return;
@@ -916,7 +914,7 @@ void daKuriKing_c::TurnIfPlayerBehind() {
     this->mDirection *= -1;
 }
 
-Vector3 daKuriKing_c::func_ov074_0212087c(int n_) {
+Vector3 daKuriKing_c::GetMinionSlotPos(int n_) {
     Vector3 result;
     Vector3 *out = &result;
     int n;
@@ -1209,7 +1207,7 @@ void daKuriKing_c::HandleCylinderHits() {
 /* World position of model bone `bone`: that bone's transform composed with
  * mBodyMatrix, translation row out, shifted back up from model
  * space (<< 3). */
-void func_ov074_02121270(Vector3 *out, daKuriKing_c *self, int bone) {
+void GetBoneWorldPos(Vector3 *out, daKuriKing_c *self, int bone) {
     Vector3 *v = out;
     Matrix4x3 *boneMat;
     v->x = 0;
@@ -1261,7 +1259,7 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
     hgt[0] = FX_MUL(this->mScale.y, 0x104000);
     for (i = 0; i < 3; i++) {
         int ax, ay, az;
-        func_ov074_02121270(&v[2], this, bone.v[i]);
+        GetBoneWorldPos(&v[2], this, bone.v[i]);
         this->mCylClsnPos[i].x = v[2].x;
         this->mCylClsnPos[i].y = v[2].y;
         this->mCylClsnPos[i].z = v[2].z;

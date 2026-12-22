@@ -62,28 +62,28 @@
       "ordinal": 2
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121be4Ev",
+      "symbol": "_ZN8daKpFr_c14RevertOffLedgeEv",
       "address": "0x02121be4",
       "size": "0x000000a8",
       "legacy_source": "src/func_ov070_02121be4.cpp",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121c8cEv",
+      "symbol": "_ZN8daKpFr_c4KillEv",
       "address": "0x02121c8c",
       "size": "0x00000030",
       "legacy_source": "src/func_ov070_02121c8c.c",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121cbcEv",
+      "symbol": "_ZN8daKpFr_c14CheckPlayerHitEv",
       "address": "0x02121cbc",
       "size": "0x00000094",
       "legacy_source": "src/func_ov070_02121cbc.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121d50EP10dBgCh_Actr",
+      "symbol": "_ZN8daKpFr_c15UpdateCollisionEP10dBgCh_Actr",
       "address": "0x02121d50",
       "size": "0x000000c4",
       "legacy_source": "src/func_ov070_02121d50.cpp",
@@ -97,28 +97,28 @@
       "ordinal": 7
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121eb0Ev",
+      "symbol": "_ZN8daKpFr_c12ExecuteEatenEv",
       "address": "0x02121eb0",
       "size": "0x00000048",
       "legacy_source": "src/func_ov070_02121eb0.c",
       "ordinal": 8
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121ef8Ev",
+      "symbol": "_ZN8daKpFr_c10EnterEatenEv",
       "address": "0x02121ef8",
       "size": "0x00000020",
       "legacy_source": "src/func_ov070_02121ef8.c",
       "ordinal": 9
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121f18Ev",
+      "symbol": "_ZN8daKpFr_c12ExecuteChaseEv",
       "address": "0x02121f18",
       "size": "0x00000098",
       "legacy_source": "src/func_ov070_02121f18.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121fb0Ev",
+      "symbol": "_ZN8daKpFr_c10EnterChaseEv",
       "address": "0x02121fb0",
       "size": "0x00000020",
       "legacy_source": "src/func_ov070_02121fb0.c",
@@ -647,7 +647,7 @@
       "source": "0x021233ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121fb0Ev",
+      "symbol": "_ZN8daKpFr_c10EnterChaseEv",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02121fb0"
@@ -657,7 +657,7 @@
       "source": "0x021233f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121ef8Ev",
+      "symbol": "_ZN8daKpFr_c10EnterEatenEv",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02121ef8"
@@ -667,7 +667,7 @@
       "source": "0x021233fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121f18Ev",
+      "symbol": "_ZN8daKpFr_c12ExecuteChaseEv",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02121f18"
@@ -677,7 +677,7 @@
       "source": "0x02123404",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN8daKpFr_c19func_ov070_02121eb0Ev",
+      "symbol": "_ZN8daKpFr_c12ExecuteEatenEv",
       "addend": 0,
       "target_module": "ov070",
       "target_address": "0x02121eb0"
