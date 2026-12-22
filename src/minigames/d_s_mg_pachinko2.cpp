@@ -87,7 +87,7 @@ extern void Mg_SubmitScore(int self);
 extern void Mg_SetTopScreenYOffset(int);
 extern void Mg_SetSharedState(int);
 extern void FreeGfxSlotsById(int n);
-extern void func_02012718(int, int);
+extern void Sound_PlayBank2AtScreenX(int, int);
 extern void *LoadFile(int handle);
 extern void Deallocate(void *);
 extern void DecompressLZ16(void *src, void *dst);
@@ -243,8 +243,9 @@ extern PMF sPachinko2PaddleStateTable[];
 
 } /* extern "C" */
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
-extern int func_020126e8(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_ScreenXToPan(int a);
+extern int Sound_PlayIfNotActiveWithParams(int a, int b, int c, int d, int e, int f, int g,
+                                           short h);
 
 /* Both variants come from this one definition: D1 stores this class's
    vtable and calls dScMgBase_c's D2; D0 adds dScMgBase_c::operator delete. */
@@ -786,7 +787,7 @@ void dScMgPachinko2_c::Paddle_CheckBallHits(int idx) {
                             mBalls[i].visible = 0;
                             mBalls[i].active = 0;
                             Spark_Spawn(mBalls[i].x, mBalls[i].y);
-                            func_02012718(0x19a, mBalls[i].x);
+                            Sound_PlayBank2AtScreenX(0x19a, mBalls[i].x);
                             Paddle_Hit(idx);
                         } else if (dx >= -0x20 && dx <= 0x20) {
                             if (dx < 0)
@@ -1473,8 +1474,8 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
     mPaddles[idx].ballsHeld = 0;
     mPaddles[idx].vy = 0x2000;
 
-    mPaddles[idx].sound =
-        func_02012468(mPaddles[idx].sound, 2, 0x198, 4, 0, 0, func_020126e8(mPaddles[idx].x), 0);
+    mPaddles[idx].sound = Sound_PlayIfNotActiveWithParams(mPaddles[idx].sound, 2, 0x198, 4, 0, 0,
+                                                          Sound_ScreenXToPan(mPaddles[idx].x), 0);
 }
 
 void dScMgPachinko2_c::Paddle_UpdateAll() {
@@ -1762,7 +1763,7 @@ void dScMgPachinko2_c::Ball_Bounce(int i) {
     mBalls[i].timer = 0;
     mBalls[i].animStep = 0;
     mBalls[i].y = 0xa8000;
-    func_02012718(0x19c, mBalls[i].x);
+    Sound_PlayBank2AtScreenX(0x19c, mBalls[i].x);
 }
 
 void dScMgPachinko2_c::Ball_ClearAll() {

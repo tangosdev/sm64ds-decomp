@@ -31,7 +31,7 @@
  *  - Address-named callees with a known body but no header: func_020092c4 eases
  *    a camera vector toward a target (d_camera.cpp); func_0200fa04 spawns the
  *    boss landing dust (d_actor.cpp); dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer is the
- *    UpdateContinuousExceptSlot0 veneer; func_02011d50 / func_02011cfc are the
+ *    UpdateContinuousExceptSlot0 veneer; Sound_SetRangeKpa / Sound_ResetRange are the
  *    Sound.cpp init/cleanup veneers; HitByBowserLanding is a daPly_c state
  *    transition. The unnamed arguments of daPly_c::Hurt and
  *    Sound::ChangeMusicVolume and the KOOPAFIRE spawn-parameter bits are still
@@ -271,7 +271,7 @@ extern AnimFile sKoopaFireAnimationFile;
 extern AnimFile sKoopaFireEdAnimationFile;
 extern s16 data_ov060_0211a4e0[];
 /* Sound.cpp 0xc-byte cleanup veneer. */
-extern void func_02011cfc(void);
+extern void Sound_ResetRange(void);
 /* One declaration per resource handle, typed from how InitResources and
  * CleanupResources use it:
  *
@@ -466,7 +466,7 @@ int daKpa_c::InitResources()
     this->mFootfallLatch = 0;
     this->mSoundHandle = 0;
     this->mSoundID = 0;
-    func_02011d50();
+    Sound_SetRangeKpa();
     return 1;
 }
 
@@ -575,7 +575,7 @@ int daKpaTail_c::CleanupResources()
 /* Release the whole fight. One single, then the 0x1c-entry and six-entry
  * tables walked by index, then two more singles, the last in ov089. The tables
  * hold POINTERS to handles; the singles are handles. The loops stay loops:
- * 0x1c and 6 are the counts the ROM compares against. func_02011cfc is the
+ * 0x1c and 6 are the counts the ROM compares against. Sound_ResetRange is the
  * Sound.cpp cleanup veneer. Always 1. */
 int daKpa_c::CleanupResources()
 {
@@ -587,7 +587,7 @@ int daKpa_c::CleanupResources()
         sKoopaTextureSequenceFiles[i]->Release();
     gKpaShwaveModelFile.Release();
     gKoopaKeyModelFile.Release();
-    func_02011cfc();
+    Sound_ResetRange();
     return 1;
 }
 

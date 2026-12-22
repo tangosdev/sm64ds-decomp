@@ -1089,7 +1089,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     if (u <= 0x90000 && u >= -0x90000)
         return;
 
-    func_02012718(0x1be, 0x100000);
+    Sound_PlayBank2AtScreenX(0x1be, 0x100000);
     ApproachLinear(sTrmpComboCount, 0x270f, 1);
     sTrmpMariosInPlay -= 1;
     sTrmpMariosOnLedges -= 1;
@@ -1268,7 +1268,7 @@ void dMgTrmpln3DMario_c::StateHardBounce() {
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        func_02012718(0x1b3, mPos.x + 0x80000);
+        Sound_PlayBank2AtScreenX(0x1b3, mPos.x + 0x80000);
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();
@@ -1432,7 +1432,7 @@ void dMgTrmpln3DMario_c::StateBounce() {
             Sound_PlayBank1Panned(0, mAnim, mPos.x);
         }
 
-        func_02012718(0x1b3, mPos.x + 0x80000);
+        Sound_PlayBank2AtScreenX(0x1b3, mPos.x + 0x80000);
         mVel.x *= -1;
     } else if (mContact == 3) {
         Clear();

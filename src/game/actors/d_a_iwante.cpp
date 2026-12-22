@@ -316,8 +316,8 @@ extern dCamera_c *gCamera;
 extern "C" int AngleDiff(int a, int b);
 extern "C" int ApproachAngle(s16 *angle, s16 target, int a, int b, int max);
 extern "C" int func_020092c4(void *cam, void *out, void *target);
-extern "C" void func_02011cfc(void);
-extern "C" void func_02011d2c(void);
+extern "C" void Sound_ResetRange(void);
+extern "C" void Sound_SetRangeIwante(void);
 void func_02012694(unsigned int a, const Vector3 *p);
 
 /* Unreferenced. */
@@ -2090,12 +2090,12 @@ int daIwante_c::BodyTalkExecute() {
                 Message::EndTalk();
                 if (data_ov066_0211abe0 == HANDS_BOTH) {
                     Sound::LoadAndSetMusic_Layer3(0x2d);
-                    func_02011d2c();
+                    Sound_SetRangeIwante();
                     SetState(&data_ov066_0211b0cc);
                 } else {
                     Sound::ChangeMusicVolume(0x7f, 0x15666);
                     Sound::StopLoadedMusic_Layer3();
-                    func_02011cfc();
+                    Sound_ResetRange();
                     star.x = 0;
                     star.y = -0x5dc000;
                     star.z = -0xe4c000;

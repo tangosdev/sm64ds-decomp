@@ -67,7 +67,7 @@ extern void Mg_DrawTopRightCounter(int a, int b);
 extern void Mg_DrawNumber(int a, int b, int c, int d, int e, int f, int g);
 extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
 extern void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
-extern void func_02012718(int id, int v);
+extern void Sound_PlayBank2AtScreenX(int id, int v);
 struct OamAttr;
 struct Matrix2x2;
 extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
@@ -114,9 +114,9 @@ extern PMF0 sCurling2BehaviorTable[];
 OamAttr sCurling2StoneSprite = {0x00f0, 0x81f0, 0x2000, 0x0000};
 OamAttr sCurling2TargetStoneSprite = {0x00f0, 0x81f0, 0x4000, 0x0000};
 OamAttr sCurling2StonesSprites = {0x04f0, 0x81f0, 0x3404, 0x0000};
-extern int func_020126e8(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, s16 h);
-extern void func_020126ac(int a0, int a1, int a2, int a3, int s0);
+extern int Sound_ScreenXToPan(int a);
+extern int Sound_PlayIfNotActiveWithParams(int a, int b, int c, int d, int e, int f, int g, s16 h);
+extern void Sound_PlayBank2WithParams(int a0, int a1, int a2, int a3, int s0);
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -662,7 +662,7 @@ void dScMgCurling2_c::DragUpdate() {
         }
         diff = (mDragY - mSwingReferenceY) >> 12;
         if (mSwingState == 0) {
-            func_02012718(0x1d6, mDragX);
+            Sound_PlayBank2AtScreenX(0x1d6, mDragX);
             mSwingState = 2;
             mLastSwingDeltaY = (mDragY - mSwingReferenceY) >> 12;
             mSwingReferenceY = mDragY;
@@ -742,7 +742,7 @@ void dScMgCurling2_c::DragBegin() {
     mThrowAngle = 0xc000;
 
     if (sndCooldown == 0) {
-        func_02012718(0x1d2, mDragX);
+        Sound_PlayBank2AtScreenX(0x1d2, mDragX);
         sndCooldown = 6;
     }
 
@@ -856,7 +856,7 @@ void dScMgCurling2_c::SeparateStones(int stoneIndex) {
                     nextContactSin = FX_SinIdx(nextContactAngle >> 4);
                     nextSeparationY = FX_MUL(nextContactSin, 0x1a);
                     mStone[nextIndex].y = mStone[hitIndex].y + (nextSeparationY << 12);
-                    func_02012718(0xe8, mStone[stoneIndex].x);
+                    Sound_PlayBank2AtScreenX(0xe8, mStone[stoneIndex].x);
                     SpawnValue(stoneIndex, hitIndex);
                     return;
                 }
@@ -989,7 +989,7 @@ void dScMgCurling2_c::ResolveStoneCollision(int stoneIndex) {
             } else {
                 mStone[hitIndex].fast = 0;
             }
-            func_02012718(0xe8, *pX);
+            Sound_PlayBank2AtScreenX(0xe8, *pX);
             SpawnValue(stoneIndex, hitIndex);
             return;
         }
@@ -1074,21 +1074,21 @@ void dScMgCurling2_c::StoneSlide(int stoneIndex) {
     if (xi + 0xc >= 0x100) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xf4000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        Sound_PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     } else if (xi - 0xc < 0) {
         mStone[stoneIndex].angle = 0x8000 - mStone[stoneIndex].angle;
         mStone[stoneIndex].x = 0xc000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        Sound_PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     }
 
     if (zi + 0xc > 0xc0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = 0xb4000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        Sound_PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     } else if (zi - 0xc < -0xe0) {
         mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
         mStone[stoneIndex].y = -0xd4000;
-        func_02012718(0x1d4, mStone[stoneIndex].x);
+        Sound_PlayBank2AtScreenX(0x1d4, mStone[stoneIndex].x);
     }
 
     zi = mStone[stoneIndex].speed;
@@ -1111,8 +1111,8 @@ void dScMgCurling2_c::StoneSlide(int stoneIndex) {
     p = v >> 7;
     if (p >= 0x7f)
         p = 0x7f;
-    mStone[stoneIndex].snd = func_02012468(mStone[stoneIndex].snd, 2, 0xe7, 7, p, w,
-                                           func_020126e8(mStone[stoneIndex].x), 0);
+    mStone[stoneIndex].snd = Sound_PlayIfNotActiveWithParams(
+        mStone[stoneIndex].snd, 2, 0xe7, 7, p, w, Sound_ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 
 /* Stone state 0: armed, waiting. While a drag is on (mDragState == 1) and
@@ -1163,7 +1163,7 @@ void dScMgCurling2_c::StoneWait(int idx) {
     int vol = 0x7f;
     if (mStone[idx].fast == 0)
         vol = 0x3f;
-    func_020126ac(0x1d3, 5, vol, 0, func_020126e8(mStone[idx].x));
+    Sound_PlayBank2WithParams(0x1d3, 5, vol, 0, Sound_ScreenXToPan(mStone[idx].x));
 }
 
 /* Queue and deal the next stone: while spawning is set and the timer has

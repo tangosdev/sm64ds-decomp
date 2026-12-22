@@ -27,7 +27,7 @@ StarSwitch source and intermediate rename history remain recorded in the
 | --- | --- | --- |
 | 0x320/0x324/0x328 | `mDrawScale` (`Vector3`) | `InitResources` sets all three components to Fix12 one. `Render` calls `mModel.Render(&mDrawScale)`. Helper `func_ov002_020ba01c` updates the selected x/y/z components from its axis mask. The flat C compatibility view retains `mDrawScaleX/Y/Z` at the same offsets. |
 | 0x32c | `mDisplacementY` | The scale helper computes the displacement from a `0x3c000` height; the collision-matrix helper subtracts it from `mPosY` for matrix translation. |
-| 0x330 | `mTickSoundHandle` | State executor `func_ov002_020ba1ac` resets it when the remaining timer reaches `0x2d`, then passes it to `func_02012310` with sound `0x38` or `0x39` and stores the returned integer handle. That wrapper forwards the actual `Sound_PlayIfNotActive` result. |
+| 0x330 | `mTickSoundHandle` | State executor `func_ov002_020ba1ac` resets it when the remaining timer reaches `0x2d`, then passes it to `Sound_PlayBank2IfNotActive` with sound `0x38` or `0x39` and stores the returned integer handle. That wrapper forwards the actual `Sound_PlayIfNotActive` result. |
 | 0x334 | `mMusicVolume` | State initializers choose `0x40` or `0x7f`; `Behavior` tests those values and passes the selected volume to the scalar `Sound::ChangeMusicVolume` bridge. |
 | 0x338 | `mTimer` (`u16`) | `Behavior` sets it to one when `IsAreaShowing(mHomeAreaId)` returns zero and increments it while the `0x4000000` pause bit is clear. State initializers reset it; the timed executor compares it with `mTimeLimit`. The declared unsigned halfword increment reproduces retail. |
 | 0x33a | `mTimeLimit` | The high spawn-parameter byte gives the frame budget: zero or `0xff` selects `0x190`; other values are multiplied by ten. |
@@ -335,7 +335,7 @@ real member definitions.
 | Offset | Name | Evidence |
 | --- | --- | --- |
 | 0x320 | `mStopPosY` | `InitResources` sets `mPosY - 0x64000`; `Behavior` walks `mPosY` down 0x14000 a frame and snaps to it; `Render` draws only while `mPosY > mStopPosY`. |
-| 0x324 | `mTickSound` | fed back into `func_02012310(mTickSound, 0x39 or 0x38, 0)` and overwritten with the result, and zeroed on the frame the count crosses 0x2d — a recycled sound handle whose id changes with 45 frames left. |
+| 0x324 | `mTickSound` | fed back into `Sound_PlayBank2IfNotActive(mTickSound, 0x39 or 0x38, 0)` and overwritten with the result, and zeroed on the frame the count crosses 0x2d — a recycled sound handle whose id changes with 45 frames left. |
 | 0x328 | `mCoinTimer` | armed from `mCoinTimerSeed` when the switch bottoms out, run down by `DecIfAbove0_Short`, and parked at `1` rather than `0` on expiry so it stays latched. |
 | 0x32a | `mCoinTimerSeed` | `(param1 >> 8) & 0xff`, then `* 10`, or `0xfa` when that byte is `0` or `0xff`. The spawn word carries tenths. |
 | 0x32c | `mPressed` | zeroed by `InitResources`; every branch of `Behavior` is under `mPressed == 1`. |

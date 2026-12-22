@@ -93,8 +93,8 @@ void func_ov079_02123d4c(Vector3 *out, daBtn_c *self);
 }
 
 int IsStarCollectedInCurLevel(int a);
-extern "C" void func_02011cfc(void);
-void func_02011d38(void);
+extern "C" void Sound_ResetRange(void);
+void Sound_SetRangeBtn(void);
 void func_02012694(unsigned int a, const Vector3 *p);
 extern "C" {
 /* ---- arm9 / ov002 ---- */
@@ -505,7 +505,7 @@ void daBtn_c::UpdateWaiting() {
         case 4:
             if (data_0209d660 == 0) {
                 Sound::LoadAndSetMusic_Layer3(0x2d);
-                func_02011d38();
+                Sound_SetRangeBtn();
                 Message::EndTalk();
                 mSubState++;
             }
@@ -662,7 +662,7 @@ void daBtn_c::UpdateKingWalking() {
         dExtAnmModel_c *ma;
 
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_ResetRange();
         mState = 0;
         mPos.x = mSpawnPos.x;
         mPos.y = mSpawnPos.y;
@@ -1162,7 +1162,7 @@ void daBtn_c::UpdateDefeated() {
             starPos.y += 0x64000;
             func_0201267c(0xc6, &mCamSpacePos);
             Sound::StopLoadedMusic_Layer3();
-            func_02011cfc();
+            Sound_ResetRange();
             func_ov079_02123d4c(&v, this);
             v.y += 0x50000;
             dp = v;

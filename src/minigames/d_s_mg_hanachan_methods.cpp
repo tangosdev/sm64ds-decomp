@@ -198,7 +198,8 @@ extern int Hana_PickUnused(int n, int mask);
 extern void Hana_ChooseStarWiggler(int count);
 extern int Hana_PickMoveKind(void);
 extern void Hana_LoadBackground(void);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_PlayIfNotActiveWithParams(int a, int b, int c, int d, int e, int f, int g,
+                                           short h);
 extern void StarPopup_Start(int x, int y);
 extern void HanaPopup_Spawn(int x, int y);
 
@@ -825,7 +826,7 @@ void dScMgHanachan_c::Wiggler::Move() {
         v93 = 0;
         if (busy != 0)
             v93 = 0x1f4;
-        voice = func_02012468(voice, 2, voiceId, 2, 0, v93, 0, 0);
+        voice = Sound_PlayIfNotActiveWithParams(voice, 2, voiceId, 2, 0, v93, 0, 0);
     } else {
         voice = 0;
     }

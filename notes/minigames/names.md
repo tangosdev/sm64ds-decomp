@@ -120,7 +120,7 @@ and only the lines the compiler then rejected were changed.
 | 0x0c8 | `unk_0c8` | `mMusicTrack` | high | `BeforeInitResources` copies menu-row word 10 into it; `Mg_GetMusicTrack` returns it. |
 | 0x462c | `unk_462c` | `mMenuScreenSaved` | high | `OnGraphCallback2` latches `mMenuOpen` into it after saving or restoring the screen. `BeforeBehavior` waits while it is set. |
 | 0x4630 | `unk_4630` | `mMenuDisabled` | high | `OpenMenu` does nothing while it is set. `Mg_CheckBannerButton` sets it when a quit button (1 or 2) is touched. |
-| 0x4648 | `unk_4648` | `mQuitFadeStarted` | high | The menu's quit item sets it once, after starting the fade and `func_02012dd0(0x3c)`. |
+| 0x4648 | `unk_4648` | `mQuitFadeStarted` | high | The menu's quit item sets it once, after starting the fade and `Sound_StopMinigameMusicAndEffects(0x3c)`. |
 | 0x464c | `unk_464c` | `mSubmittedScore` | high | `Mg_SubmitScore` writes it; `Mg_GetSubmittedScore` returns it. |
 | 0x4654 | `unk_4654` | `mSessionBest` | high | `Mg_SetSessionBest` and `Mg_GetSessionBest` write and read it. |
 | 0x4658 | `unk_4658` | `mRankedScore` | high | `Mg_RankSessionBest` moves the session best here before clearing it; the record table blinks it. |
@@ -706,7 +706,7 @@ The rest:
 
 - **`Trmp2Mario_Construct`** (0x020ca78c) was filed as `_ZN7daPly_c29TryExitCharacterDoorWithIntroEv`. It constructs `dMgTrmpln2Mario_c` the way `Trmp3DMario_Construct` constructs its sibling. The vptr it stores (`sTrmp2MarioOps`, 0x0213b2e0) is preceded by offset 0 and `_ZTI17dMgTrmpln2Mario_c`, and its slots are `GetPos`, `GetPrevPos`, `GetVelocity` and `IsActive` (once the free functions `Trmp2Mario_GetPos`, `GetPrevPos`, `GetVelocity` and `Reset`). `sTrmp3DMarioOps` (0x0213b2c4) is the same for `dMgTrmpln3DMario_c`.
 - **Coined classes renamed after their records:** `MgFx` (was `Ent`, the base's `sMgFxPool`), `MgBanner` (was ov004's `Elem`, `gMgBanners`), `Jump2Popup` / `Jump2PopupLink` (were Jump2's `Elem` / `Node`), and `TrmpScorePopup` (was `Desc`, on `sTrmpFxList`).
-- **From closer reading:** the Trampoline line's bounce-sound pitch at its middle and its ends (`sTrmpLine{Weak,Strong}Pitch{Mid,End}` and the `Push` pair; the third argument reaches `func_02012860`'s track-pitch call), Sound's row lengths, Amida's per-pattern modes (`GoalShuffle`, `RungSkip`, `ExtraRungs`, `SpeedUp`), Cup's swap pairs, the Slot blink positions, Teresa's spawn kinds and burst flag, Luigi's touch sounds and the wanted poster's tile offsets.
+- **From closer reading:** the Trampoline line's bounce-sound pitch at its middle and its ends (`sTrmpLine{Weak,Strong}Pitch{Mid,End}` and the `Push` pair; the third argument reaches `Sound_SetTrackParams`'s track-pitch call), Sound's row lengths, Amida's per-pattern modes (`GoalShuffle`, `RungSkip`, `ExtraRungs`, `SpeedUp`), Cup's swap pairs, the Slot blink positions, Teresa's spawn kinds and burst flag, Luigi's touch sounds and the wanted poster's tile offsets.
 
 - **`sHeyhoScorePopups`**: only Jump2's InitResources sets it, and while it is set a Shy Guy that settles spawns a score popup.
 - **`sJump3DStartVx`** (Jump3D_SetTuning scales it; StartRoundLayout multiplies it by the layout entry into each Mario's `mVel.x`) and **`sPanelFlipFrameSprites`** (the `sPanelSprites` index for a flipping panel by kind and frame).

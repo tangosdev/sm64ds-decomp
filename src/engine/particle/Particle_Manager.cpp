@@ -3,7 +3,7 @@
  * 0x02049d60..0x0204a5bc.
  *
  * Contiguous manager run, one function per legacy file until this fold.
- * Above it, func_02049cd8 (0x02049cd8..0x02049d60) is the sound-context
+ * Above it, NNS_SndCaptureStartOutputEffect (0x02049cd8..0x02049d60) is the sound-context
  * switch Sound.cpp calls, not a Manager method. Below it, SPLEmitter_Emit
  * (0x0204a5bc) is a tail veneer into SPLEmitter_EmitParticles, and the system update
  * and draw helpers continue from there. SPLList_PopFront / SPLList_PushFront /

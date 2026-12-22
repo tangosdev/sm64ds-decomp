@@ -865,7 +865,7 @@ a variable name hides a struct tag, so this surfaces as `undefined identifier
 name that actually collided. Grepping declarations alone will not find it.
 The detector does not compare against real headers at all, and a real header
 always wins. Two measured disagreements were on *return type*: `decl_common.h`
-types `func_02012718` as returning void where the shard said int, and
+types `Sound_PlayBank2AtScreenX` as returning void where the shard said int, and
 `decl_Particle.h` does the same for `SysTracker::Initialise`. Where that
 happens, drop the `return` and let the tail call forward r0.
 

@@ -137,7 +137,7 @@ extern "C" {
 int func_020092c4(void *cam, void *out, void *target);
 unsigned int func_0201277c(unsigned int a);
 extern dCamera_c *gCamera;
-extern void func_02011cfc(void);
+extern void Sound_ResetRange(void);
 extern const s16 data_ov063_0211e1c8[4] = {223, 224, 225, 226};
 extern int data_ov008_02111b6c;
 extern const s16 data_ov063_0211e1dc[4] = {219, 220, 221, 222};
@@ -151,7 +151,7 @@ extern TrsAngleTable sBooHitRotations;
 void func_02012694(unsigned int a, const Vector3 *p);
 
 #include "daLuigi_c.h"
-extern void func_02011d14(void);
+extern void Sound_SetRangeTrs(void);
 
 /* Actor ids this file spawns, finds or compares (the names are the ones in
    symbols/actor_debug_names.tsv). */
@@ -974,7 +974,7 @@ void daTrs_c::UpdateKeyBooTalk() {
         this->mState = 5;
         Sound::StopLoadedMusic_Layer3();
         Sound::ChangeMusicVolume(0x7f, 0x7222);
-        func_02011cfc();
+        Sound_ResetRange();
         this->mTrsFlags &= ~TRS_FLAG_CAM_HELD;
         {
             gCamera->mFlags &= ~8;
@@ -1178,7 +1178,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         rr = RandomIntInternal(&data_0209e650.value);
         this->mNextRelocateTimer = ((rr >> 0x10) % 150) + 300;
         Sound::LoadAndSetMusic_Layer3(0x2d);
-        func_02011d14();
+        Sound_SetRangeTrs();
         return;
     }
     }

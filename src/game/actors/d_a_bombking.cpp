@@ -143,7 +143,7 @@ extern int gLevelMinY;
 }
 
 extern void func_02012694(unsigned int a, const Vector3 *p);
-extern "C" void func_02011cfc(void);
+extern "C" void Sound_ResetRange(void);
 
 /* `defer_codegen off` flips .text emission from reversed to source order,
  * which is why this file is written ROM-ASCENDING.
@@ -216,7 +216,7 @@ int daBombking_c::TickDefeated() {
     if (this->mMusicLayer3 == 1) {
         this->mMusicLayer3 = 0;
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_ResetRange();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
     }
     this->fBase_c::MarkForDestruction();
@@ -1150,7 +1150,7 @@ int daBombking_c::TickIntroTalk() {
     this->mPrevAngle.y = this->mAngle.y;
     if (target->GetTalkState() == -1) {
         Message::EndTalk();
-        func_02011d44();
+        Sound_SetRangeBombking();
         Sound::LoadAndSetMusic_Layer3(0x2d);
         KingBobOmb_SetState(&data_ov078_0212701c);
     }
@@ -1178,7 +1178,7 @@ int daBombking_c::TickInactive() {
             this->mMusicLayer3Timer = 0;
             this->mHealth = 3;
             Sound::StopLoadedMusic_Layer3();
-            func_02011cfc();
+            Sound_ResetRange();
             this->mIntroTalked = 0;
         }
     }

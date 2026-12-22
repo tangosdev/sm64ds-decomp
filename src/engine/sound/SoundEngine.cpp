@@ -512,10 +512,10 @@ extern int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap *heap)
 extern int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap *heap);
 extern int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap *heap);
 extern int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap);
-extern struct SndHeap *func_02051a28(int playerNo, NNSSndSeqPlayer *player);
-extern void func_02051a48(void *mem, u32 size, u32 data1, u32 data2);
-extern void func_02051a68(void *mem, u32 size, u32 data1, u32 data2);
-extern void func_02051a88(void *mem, u32 size, u32 data1, u32 data2);
+extern struct SndHeap *AllocClearedPlayerHeap(int playerNo, NNSSndSeqPlayer *player);
+extern void PlayerWaveArcDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
+extern void PlayerBankDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
+extern void PlayerSeqDisposeCallback(void *mem, u32 size, u32 data1, u32 data2);
 extern int StartSeqArc(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
                        struct Elem *seq, struct ElemTable *arc, int seqArcNo, int index);
 extern int StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo, int playerPrio,
@@ -529,8 +529,8 @@ extern void FreeCommandBuffer(void *node);
 extern void FreeChannel(Obj_205212c *self);
 extern void func_0205212c(Obj_205212c *self);
 extern void func_02052208(Obj_205212c *stream);
-extern void func_02052234(void);
-extern void func_0205227c(void);
+extern void SndArcStrmEndSleep(void);
+extern void SndArcStrmBeginSleep(void);
 extern void NNSi_SndArcStrmMain(void);
 extern struct Elem *NNSi_SndSeqArcGetSeqInfo(struct ElemTable *obj, int idx);
 extern int NNSi_SndFaderIsFinished(NNSSndFader *fader);
@@ -627,7 +627,7 @@ extern "C" void NNSi_SndArcStrmMain(void) {
     }
 }
 
-extern "C" void func_0205227c(void) {
+extern "C" void SndArcStrmBeginSleep(void) {
     int i;
     for (i = 0; i < 4; i++) {
         if (((int)data_020a5bd4[i].uf0 << 30) >> 31) {
@@ -636,7 +636,7 @@ extern "C" void func_0205227c(void) {
     }
 }
 
-extern "C" void func_02052234(void) {
+extern "C" void SndArcStrmEndSleep(void) {
     int i;
     for (i = 0; i < 4; i++) {
         if (((int)data_020a5bd4[i].uf0 << 30) >> 31) {
@@ -790,12 +790,12 @@ extern "C" int StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
 
     bankData = NNS_SndArcGetFileAddress(bank->fileId);
     if (bankData == 0) {
-        heap = func_02051a28(playerNo, player);
+        heap = AllocClearedPlayerHeap(playerNo, player);
         if (heap == 0) {
             NNSi_SndPlayerFreeSeqPlayer(player);
             return 0;
         }
-        bankData = NNSi_SndArcLoadFile(bank->fileId, func_02051a68, 0, 0, heap);
+        bankData = NNSi_SndArcLoadFile(bank->fileId, PlayerBankDisposeCallback, 0, 0, heap);
         if (bankData == 0) {
             NNSi_SndPlayerFreeSeqPlayer(player);
             return 0;
@@ -814,13 +814,14 @@ extern "C" int StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
             waveArc = NNS_SndArcGetFileAddress(waveArcInfo->fileId);
             if (waveArc == 0) {
                 if (heap == 0) {
-                    heap = func_02051a28(playerNo, player);
+                    heap = AllocClearedPlayerHeap(playerNo, player);
                     if (heap == 0) {
                         NNSi_SndPlayerFreeSeqPlayer(player);
                         return 0;
                     }
                 }
-                waveArc = NNSi_SndArcLoadFile(waveArcInfo->fileId, func_02051a48, 0, 0, heap);
+                waveArc = NNSi_SndArcLoadFile(waveArcInfo->fileId, PlayerWaveArcDisposeCallback, 0,
+                                              0, heap);
                 if (waveArc == 0) {
                     NNSi_SndPlayerFreeSeqPlayer(player);
                     return 0;
@@ -833,13 +834,13 @@ extern "C" int StartSeq(NNSSndHandle *handle, int playerNo, unsigned int bankNo,
     seqData = NNS_SndArcGetFileAddress(info->fileId);
     if (seqData == 0) {
         if (heap == 0) {
-            heap = func_02051a28(playerNo, player);
+            heap = AllocClearedPlayerHeap(playerNo, player);
             if (heap == 0) {
                 NNSi_SndPlayerFreeSeqPlayer(player);
                 return 0;
             }
         }
-        seqData = NNSi_SndArcLoadFile(info->fileId, func_02051a88, 0, 0, heap);
+        seqData = NNSi_SndArcLoadFile(info->fileId, PlayerSeqDisposeCallback, 0, 0, heap);
         if (seqData == 0) {
             NNSi_SndPlayerFreeSeqPlayer(player);
             return 0;
@@ -898,21 +899,21 @@ extern "C" int StartSeqArc(NNSSndHandle *handle, int playerNo, unsigned int bank
     return 1;
 }
 
-extern "C" void func_02051a88(void *mem, u32 size, u32 data1, u32 data2) {
+extern "C" void PlayerSeqDisposeCallback(void *mem, u32 size, u32 data1, u32 data2) {
     SND_InvalidateSeqData(mem, (u8 *)mem + size);
 }
 
-extern "C" void func_02051a68(void *mem, u32 size, u32 data1, u32 data2) {
+extern "C" void PlayerBankDisposeCallback(void *mem, u32 size, u32 data1, u32 data2) {
     SND_InvalidateBankData(mem, (u8 *)mem + size);
     SND_DestroyBank((struct SNDBankData *)mem);
 }
 
-extern "C" void func_02051a48(void *mem, u32 size, u32 data1, u32 data2) {
+extern "C" void PlayerWaveArcDisposeCallback(void *mem, u32 size, u32 data1, u32 data2) {
     SND_InvalidateWaveData(mem, (u8 *)mem + size);
     SND_DestroyWaveArc((struct SNDWaveArc *)mem);
 }
 
-extern "C" struct SndHeap *func_02051a28(int playerNo, NNSSndSeqPlayer *player) {
+extern "C" struct SndHeap *AllocClearedPlayerHeap(int playerNo, NNSSndSeqPlayer *player) {
     struct SndHeap *heap = NNSi_SndPlayerAllocHeap(playerNo, player);
     if (heap) {
         NNS_SndHeapClear(heap);
@@ -2348,7 +2349,7 @@ extern "C" void NNS_SndMain(void) {
 
 extern "C" void BeginSleep(void) {
     u32 p;
-    func_0205227c();
+    SndArcStrmBeginSleep();
     NNSi_SndCaptureBeginSleep();
     SND_StopTimer(0, 0, 0, 0);
     p = SND_GetCurrentCommandTag();
@@ -2358,7 +2359,7 @@ extern "C" void BeginSleep(void) {
 
 extern "C" void EndSleep(void) {
     NNSi_SndCaptureEndSleep();
-    func_02052234();
+    SndArcStrmEndSleep();
 }
 
 extern "C" int IsValidArchiveBinary(void *p) {
