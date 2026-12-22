@@ -19,6 +19,7 @@
  */
 
 #include "daObjBlockItemTag_c.h"
+#include "SpawnInfo.h"
 #include "common.h"
 #include "decl_common.h"
 #include "SharedFilePtr.h"
@@ -209,6 +210,47 @@ daObjBlockItemTag_c *daObjBlockItemTag_c_classInit_BLK_SKINOKO_TAG() {
 daObjBlockItemTag_c *daObjBlockItemTag_c_classInit_BLK_OKINOKO_TAG() {
     return new daObjBlockItemTag_c();
 }
+
+extern "C" SpawnInfo<daObjBlockItemTag_c> g_profile_BLK_SKINOKO_TAG = {
+    daObjBlockItemTag_c_classInit_BLK_SKINOKO_TAG,
+    0x0142,
+    0x0140,
+    0x00000002,
+    0x00060000,
+    0x00200000,
+    0x01000000,
+    0,
+};
+extern "C" SpawnInfo<daObjBlockItemTag_c> g_profile_BLK_GNSHELL_TAG = {
+    daObjBlockItemTag_c_classInit_BLK_GNSHELL_TAG,
+    0x0143,
+    0x0141,
+    0x00000002,
+    0x00060000,
+    0x00200000,
+    0x01000000,
+    0,
+};
+extern "C" SpawnInfo<daObjBlockItemTag_c> g_profile_BLK_SLVSTAR_TAG = {
+    daObjBlockItemTag_c_classInit_BLK_SLVSTAR_TAG,
+    0x0144,
+    0x0142,
+    0x00000002,
+    0x00060000,
+    0x00200000,
+    0x01000000,
+    0,
+};
+extern "C" SpawnInfo<daObjBlockItemTag_c> g_profile_BLK_OKINOKO_TAG = {
+    daObjBlockItemTag_c_classInit_BLK_OKINOKO_TAG,
+    0x0141,
+    0x013f,
+    0x00000002,
+    0x00060000,
+    0x00200000,
+    0x01000000,
+    0,
+};
 
 ItemTagAction data_ov002_0210dd30[4] = {
     &daObjBlockItemTag_c::SpawnOneUpMushroom, &daObjBlockItemTag_c::SpawnMegaMushroom,

@@ -32,7 +32,7 @@
     {
       "name": ".data",
       "start": "0x0210987c",
-      "end": "0x021098cc"
+      "end": "0x021098e8"
     },
     {
       "name": ".bss",
@@ -280,6 +280,18 @@
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler temporary pointer-to-member descriptor; its first word relocates to _ZN13daObjSwitch_c18StateUnpressedMainEv"
+    },
+    {
+      "symbol": "_ZTI13daObjSwitch_c",
+      "address": "0x021098cc",
+      "size": "0xc",
+      "evidence": "compiler-emitted object at its configured address"
+    },
+    {
+      "symbol": "_ZTS13daObjSwitch_c",
+      "address": "0x021098d8",
+      "size": "0x10",
+      "evidence": "compiler-emitted object at its configured address"
     }
   ],
   "bss": [
@@ -413,8 +425,6 @@
       ],
       "data": [
         "_ZTV13daObjSwitch_c",
-        "_ZTI13daObjSwitch_c",
-        "_ZTS13daObjSwitch_c",
         "_ZTI10dBgActor_c",
         "_ZTS10dBgActor_c",
         "_ZTI8dActor_c",
@@ -426,12 +436,10 @@
       ],
       "dataExternalized": [
         "_ZTI10dBgActor_c",
-        "_ZTI13daObjSwitch_c",
         "_ZTI7dBase_c",
         "_ZTI7fBase_c",
         "_ZTI8dActor_c",
         "_ZTS10dBgActor_c",
-        "_ZTS13daObjSwitch_c",
         "_ZTS7dBase_c",
         "_ZTS7fBase_c",
         "_ZTS8dActor_c",
@@ -456,7 +464,7 @@
         "compile": true,
         "link": true,
         "checkModules": true,
-        "checkSymbols": false,
+        "checkSymbols": true,
         "rom": true
       },
       "tuRange": {
@@ -490,7 +498,7 @@
         {
           "section": ".data",
           "start": "0x0210987c",
-          "end": "0x021098cc",
+          "end": "0x021098e8",
           "differingBytes": 0,
           "firstDiff": null
         },
@@ -503,7 +511,7 @@
       ],
       "objectAudit": {
         "counts": {
-          "LICENSED": 45
+          "LICENSED": 47
         },
         "emittedTextOrderIsRomAscending": true,
         "nonLicensedSymbols": [],
@@ -541,7 +549,9 @@
               17,
               23,
               27,
-              29
+              29,
+              44,
+              47
             ],
             "desired": [
               29,
@@ -553,7 +563,9 @@
               17,
               27,
               15,
-              23
+              23,
+              44,
+              47
             ]
           },
           {
@@ -596,7 +608,9 @@
                 17,
                 23,
                 27,
-                29
+                29,
+                44,
+                47
               ],
               "desired": [
                 29,
@@ -608,7 +622,9 @@
                 17,
                 27,
                 15,
-                23
+                23,
+                44,
+                47
               ],
               "slots": [
                 5,
@@ -620,7 +636,9 @@
                 17,
                 23,
                 27,
-                29
+                29,
+                44,
+                47
               ]
             },
             {
@@ -660,9 +678,9 @@
               ]
             }
           ],
-          "symbolIndices": 19,
+          "symbolIndices": 21,
           "sectionLinks": 0,
-          "sectionInfos": 10,
+          "sectionInfos": 11,
           "error": null
         },
         "errors": null
@@ -687,20 +705,6 @@
       "canonical_module": "ov002",
       "canonical_address": "0x02109940",
       "reason": "Text-only TU: externalize to canonical public address02109940. Independent direct payload comparison must include all136 emitted bytes starting02109938 (8-byte preamble plus128 slot bytes). The standard romdata check reports only128 public bytes; it is not whole-storage proof."
-    },
-    {
-      "symbol": "_ZTI13daObjSwitch_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x021098cc",
-      "reason": "Text-only TU: externalize this exact RTTI/name symbol to its canonical retail home. Standard word-based verification may report PARTIAL for inherited names; direct emitted-byte verification, including NUL/padding, is recorded separately in notes/experiments/pr2874-source-repair-0920.json. Unemitted retail gap padding is not claimed as output."
-    },
-    {
-      "symbol": "_ZTS13daObjSwitch_c",
-      "disposition": "deadstrip-data",
-      "canonical_module": "ov002",
-      "canonical_address": "0x021098d8",
-      "reason": "Text-only TU: externalize to canonical retail name at021098d8. All16 emitted bytes hold15 characters13daObjSwitch_c plus NUL, with no extra emitted padding. Direct byte proof includes the entire payload."
     },
     {
       "symbol": "_ZTI10dBgActor_c",
@@ -1287,6 +1291,36 @@
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x020ba0f8"
+    },
+    {
+      "section": ".data",
+      "source": "0x021098cc",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTVN3abi20__si_class_type_infoE",
+      "addend": 8,
+      "target_module": "arm9",
+      "target_address": "0x0209a764"
+    },
+    {
+      "section": ".data",
+      "source": "0x021098d0",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTS13daObjSwitch_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021098d8"
+    },
+    {
+      "section": ".data",
+      "source": "0x021098d4",
+      "type": "R_ARM_ABS32",
+      "kind": "load",
+      "symbol": "_ZTI10dBgActor_c",
+      "addend": 0,
+      "target_module": "ov002",
+      "target_address": "0x021089ec"
     }
   ],
   "defined_symbol_renames": [

@@ -44,7 +44,7 @@
  *   daPly_c::IsSignAnim and daPly_c::SetSignAnim test and start.
  * - SignPost_ClsnFile / SignPost_ModelFile keep their coined BSS names
  *   (historical, like the Spawn aliases).
- * - The message/volume tables and g_profile_TATEFUDA are not this TU's data.
+ * - The message/volume tables are not this TU's data.
  */
 
 /* Includes: union of the legacy files', first-seen in ROM-ascending
@@ -57,6 +57,7 @@ enum daObjTatefuda_c_AssetId {
 };
 
 #include "daObjTatefuda_c.h"
+#include "SpawnInfo.h"
 #include "common.h"
 #include "dActor_c.h"
 #include "Sound.h"
@@ -137,6 +138,17 @@ extern void func_02012694(unsigned int a, const Vector3 *b);
 daObjTatefuda_c *daObjTatefuda_c_classInit(void) {
     return new daObjTatefuda_c;
 }
+
+extern "C" SpawnInfo<daObjTatefuda_c> g_profile_TATEFUDA = {
+    daObjTatefuda_c_classInit,
+    0x00b8,
+    0x00a7,
+    0x00000082,
+    0x00040000,
+    0x00080000,
+    0x01000000,
+    0x01000000,
+};
 
 /* recovered: named members + shared header, real C++ method, declarations from a shared header */
 /* recovered: named members + shared header, real C++ method */
