@@ -8159,27 +8159,27 @@
     },
     "arm9:0x0204eda4": {
       "author": "tangosdev",
-      "name": "func_0204eda4"
+      "name": "NNS_FndOpenArchiveFileByIndex"
     },
     "arm9:0x0204ede8": {
       "author": "tangosdev",
-      "name": "func_0204ede8"
+      "name": "NNS_FndGetArchiveFileByIndex"
     },
     "arm9:0x0204ee10": {
       "author": "tangosdev",
-      "name": "func_0204ee10"
+      "name": "NNS_FndUnmountArchive"
     },
     "arm9:0x0204ee40": {
       "author": "andrewboudreau",
-      "name": "func_0204ee40"
+      "name": "NNS_FndMountArchive"
     },
     "arm9:0x0204ef9c": {
       "author": "tangosdev",
-      "name": "func_0204ef9c"
+      "name": "IsValidArchiveBinary"
     },
     "arm9:0x0204efe0": {
       "author": "tangosdev",
-      "name": "func_0204efe0"
+      "name": "EndSleep"
     },
     "arm9:0x0204effc": {
       "author": "tangosdev",
@@ -8367,19 +8367,19 @@
     },
     "arm9:0x0204fce8": {
       "author": "andrewboudreau",
-      "name": "_ZN1C13func_0204fce8EPv"
+      "name": "StrmCallback"
     },
     "arm9:0x0204fda4": {
       "author": "tangosdev",
-      "name": "func_0204fda4"
+      "name": "ShutdownStrm"
     },
     "arm9:0x0204fde8": {
       "author": "andrewboudreau",
-      "name": "func_0204fde8"
+      "name": "ForceStopStrm"
     },
     "arm9:0x0204fe5c": {
       "author": "tangosdev",
-      "name": "func_0204fe5c"
+      "name": "NNS_SndStrmSetVolume"
     },
     "arm9:0x0204fed0": {
       "author": "tangosdev",
@@ -8391,19 +8391,19 @@
     },
     "arm9:0x0204ff9c": {
       "author": "tangosdev",
-      "name": "func_0204ff9c"
+      "name": "NNS_SndStrmStop"
     },
     "arm9:0x0204ffcc": {
       "author": "lplaat",
-      "name": "_ZN1C13func_0204ffccEv"
+      "name": "NNS_SndStrmStart"
     },
     "arm9:0x02050008": {
       "author": "tangosdev",
-      "name": "func_02050008"
+      "name": "NNS_SndStrmFreeChannel"
     },
     "arm9:0x02050038": {
       "author": "tangosdev",
-      "name": "func_02050038"
+      "name": "CaptureThread"
     },
     "arm9:0x020500a4": {
       "author": "andrewboudreau",
@@ -8427,7 +8427,7 @@
     },
     "arm9:0x020506fc": {
       "author": "tangosdev",
-      "name": "func_020506fc"
+      "name": "NNS_SndCaptureCreateThread"
     },
     "arm9:0x02050798": {
       "author": "tangosdev",
@@ -8599,23 +8599,23 @@
     },
     "arm9:0x020516d4": {
       "author": "andrewboudreau",
-      "name": "func_020516d4"
+      "name": "NNS_SndArcLoadBankEx"
     },
     "arm9:0x0205179c": {
       "author": "tangosdev",
-      "name": "func_0205179c"
+      "name": "NNS_SndArcLoadSeqEx"
     },
     "arm9:0x020518a0": {
       "author": "tangosdev",
-      "name": "func_020518a0"
+      "name": "NNS_SndArcLoadWaveArc"
     },
     "arm9:0x020518dc": {
       "author": "tangosdev",
-      "name": "func_020518dc"
+      "name": "NNS_SndArcLoadSeqArc"
     },
     "arm9:0x02051918": {
       "author": "andrewboudreau",
-      "name": "func_02051918"
+      "name": "NNS_SndArcLoadGroup"
     },
     "arm9:0x02051a28": {
       "author": "tangosdev",
@@ -8635,15 +8635,15 @@
     },
     "arm9:0x02051a98": {
       "author": "andrewboudreau",
-      "name": "func_02051a98"
+      "name": "StartSeqArc"
     },
     "arm9:0x02051bd0": {
       "author": "andrewboudreau",
-      "name": "func_02051bd0"
+      "name": "StartSeq"
     },
     "arm9:0x02051e60": {
       "author": "tangosdev",
-      "name": "func_02051e60"
+      "name": "NNS_SndArcPlayerStartSeqArcEx"
     },
     "arm9:0x02051f1c": {
       "author": "tangosdev",
@@ -8663,7 +8663,7 @@
     },
     "arm9:0x020520dc": {
       "author": "lplaat",
-      "name": "func_020520dc"
+      "name": "FreeChannel"
     },
     "arm9:0x0205212c": {
       "author": "andrewboudreau",
@@ -8683,7 +8683,7 @@
     },
     "arm9:0x020522c4": {
       "author": "andrewboudreau",
-      "name": "func_020522c4"
+      "name": "NNSi_SndArcStrmMain"
     },
     "arm9:0x020523e0": {
       "author": "tangosdev",
