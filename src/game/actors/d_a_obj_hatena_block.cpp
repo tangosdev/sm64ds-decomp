@@ -209,14 +209,14 @@ static inline int IsActorID(dActor_c *actor, int id) {
    animation to dExtFrameCtrl_c::LoadFile and the collision one to
    dBgW_Kc::LoadFile. */
 /* -------------------------------------------------------------------------- */
-ModelFile gObjHatenaYBoxModelFile(0x800e);                   /* ITEM/VS BMD */
+ModelFile gObjHatenaYBoxModelFile(0x800e);               /* ITEM/VS BMD */
 ModelFile gHatenaBoxModelFile(ASSET_HATENA_BOX_BMD);     /* HATENA_BLOCK BMD */
-ModelFile gHatenaKaraboxModelFile(ASSET_HATENA_KARABOX_BMD); /* HATENA anim BMD */
-ModelFile gObjCapBoxMModelFile(ASSET_OBJ_CAP_BOX_M_BMD);  /* CAP_BLOCK_M BMD */
-ModelFile gObjCapBoxLModelFile(ASSET_OBJ_CAP_BOX_L_BMD);  /* CAP_BLOCK_L BMD */
-ModelFile gObjCapBoxWModelFile(ASSET_OBJ_CAP_BOX_W_BMD);  /* CAP_BLOCK_W BMD */
-AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA);  /* HATENA BCA */
-ClsnFile gHatenaBoxCollisionFile(0x800d);                    /* KCL */
+ModelFile gHatenaKaraboxModelFile(ASSET_HATENA_KARABOX_BMD);    /* HATENA anim BMD */
+ModelFile gObjCapBoxMModelFile(ASSET_OBJ_CAP_BOX_M_BMD);        /* CAP_BLOCK_M BMD */
+ModelFile gObjCapBoxLModelFile(ASSET_OBJ_CAP_BOX_L_BMD);        /* CAP_BLOCK_L BMD */
+ModelFile gObjCapBoxWModelFile(ASSET_OBJ_CAP_BOX_W_BMD);        /* CAP_BLOCK_W BMD */
+AnimFile gHatenaKaraboxAnimationFile(ASSET_HATENA_KARABOX_BCA); /* HATENA BCA */
+ClsnFile gHatenaBoxCollisionFile(0x800d);                       /* KCL */
 
 /* The initializer copies native member-pointer constants into the tables
    below. Their complete .data contribution is 0x0214e258..0x0214e3a8. */
