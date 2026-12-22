@@ -39,7 +39,7 @@
  *   with `(mFlags & 8) == 0`, `mStateTimer`/`mStuckTimer` named on
  *   both sides (3 words).
  * - gKuriboModelModelFile is the BMD. 02130278 is the BCA table.
- *   02130ce0/ce8/cf0/cc0/cc8/cd0 are BCA handles (SetAnim reads [1]).
+ *   The gKuribo*AnimationFile globals are BCA handles (SetAnim reads [1]).
  *   0213089c / 0213088c are BMA. The 021302xx words are the per-type
  *   tables.
  * - GetCapState is the dCapEnemy_c.h member.
@@ -147,12 +147,14 @@ enum {
    BCAs; gKuriboRecoverAnimationFile is only loaded and released.
    gKuriboLowModelModelFile, the low-detail model, is constructed here, but
    nothing in this TU loads it. The six by role (see SetAnim calls):
-   02130ce8 is the walk animation (target speed data_ov084_02130228[type],
-   also what the Goomba returns to after a pause or tumble), 02130cf0 the
-   faster one chosen when it speeds up to data_ov084_02130268[type],
-   02130cc8 the standing one a king minion plays while its target speed is
-   0, 02130cc0 the tumble animation, 02130ce0 the one played on deaths 2, 5
-   and 7, and 02130cd0 the one played on deaths 3, 4 and 6. */
+   gKuriboWalkAnimationFile is the walk animation (target speed
+   data_ov084_02130228[type], also what the Goomba returns to after a pause
+   or tumble), gKuriboRunAnimationFile the faster one chosen when it speeds
+   up to data_ov084_02130268[type], gKuriboWaitAnimationFile the standing
+   one a king minion plays while its target speed is 0,
+   gKuriboUnbalanceAnimationFile the tumble animation,
+   gKuriboRollingAnimationFile the one played on deaths 2, 5 and 7, and
+   gKuriboStretchAnimationFile the one played on deaths 3, 4 and 6. */
 extern AnimFile gKuriboUnbalanceAnimationFile;
 extern AnimFile gKuriboWaitAnimationFile;
 extern AnimFile gKuriboStretchAnimationFile;

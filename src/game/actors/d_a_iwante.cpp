@@ -20,8 +20,8 @@
  * and runs the fight through a phase byte (data_ov066_0211ae04: PHASE_* then
  * PATTERN_4..PATTERN_9); parts 1 and 2 are the hands it spawns. Each part
  * keeps a State (two pointer-to-member pairs, enter and run) in mState and
- * switches by SetState; the descriptors are the data_ov066_0211xxxx
- * tables (listed in the .bss state descriptor comment below the includes) and
+ * switches by SetState; the descriptors are the sIwanteBody*State
+ * and sIwanteHand*State records (listed in the .bss state descriptor comment below the includes) and
  * every handler's comment names its state. The parts talk through the shared
  * byte globals declared below the includes.
  *
@@ -257,29 +257,28 @@ extern int data_ov066_0211ad18[];
  * SetState runs when it installs the state, and the run handler at
  * +8, which Behavior runs every frame. "Pattern n" means the state used while
  * data_ov066_0211ae04 is n; the handlers' own comments say what they do.
- *   address  state                  enter     run
+ *   state                            enter     run
  *   body
- *   b09c     dormant                0211944c  02119398
- *   b0ac     talk                   02119348  0211903c
- *   b0cc     decision               0211901c  02118e04
- *   b0dc     pattern 4              02118de0  02118cdc
- *   afcc     pattern 5              02118cb8  02118c00
- *   afdc     pattern 6              02118be0  02118b28
- *   affc     pattern 7              02118b08  02118a50
- *   b00c     pattern 8              02118a30  021189c0
- *   b02c     pattern 9              021189a0  02118954
- *   b03c     pattern running        02118934  021188b0
+ *   sIwanteBodyDormantState          0211944c  02119398
+ *   sIwanteBodyTalkState             02119348  0211903c
+ *   sIwanteBodyDecisionState         0211901c  02118e04
+ *   sIwanteBodyPattern4State         02118de0  02118cdc
+ *   sIwanteBodyPattern5State         02118cb8  02118c00
+ *   sIwanteBodyPattern6State         02118be0  02118b28
+ *   sIwanteBodyPattern7State         02118b08  02118a50
+ *   sIwanteBodyPattern8State         02118a30  021189c0
+ *   sIwanteBodyPattern9State         021189a0  02118954
+ *   sIwanteBodyPatternRunningState   02118934  021188b0
  *   hands
- *   b05c     rise                   021187c8  02118678
- *   b06c     waiting                02118658  02118604
- *   b07c     defeat                 02116d14  02116c6c
- *   b08c     pattern 4              021185e4  021184e0
- *   b0bc     pattern 5              021184c0  02118188
- *   b0ec     pattern 6              02118168  02117bf0
- *   afec     pattern 7              02117bd0  021175e8
- *   b01c     pattern 8              021175bc  021171b0
- *   b04c     pattern 9              02117190  02116db0
- * (the address column is the low 16 bits of data_ov066_0211xxxx) */
+ *   sIwanteHandRiseState             021187c8  02118678
+ *   sIwanteHandWaitingState          02118658  02118604
+ *   sIwanteHandDefeatState           02116d14  02116c6c
+ *   sIwanteHandPattern4State         021185e4  021184e0
+ *   sIwanteHandPattern5State         021184c0  02118188
+ *   sIwanteHandPattern6State         02118168  02117bf0
+ *   sIwanteHandPattern7State         02117bd0  021175e8
+ *   sIwanteHandPattern8State         021175bc  021171b0
+ *   sIwanteHandPattern9State         02117190  02116db0 */
 extern EyerokState sIwanteBodyPattern5State;
 extern EyerokState sIwanteBodyPattern6State;
 extern EyerokState sIwanteHandPattern7State;
@@ -616,8 +615,8 @@ int daIwante_c::WaitForHandsReady() {
  * (mVertAccel != 0). If the phase is PHASE_REST and the hand is not already in
  * its waiting state (sIwanteHandWaitingState) it is moved into it and 3 is
  * returned. From the waiting state, once the phase is a pattern number, the hand
- * enters that pattern's state (4: b08c, 5: b0bc, 6: b0ec, 7: afec, 8: b01c,
- * 9: b04c) and the phase is returned. Otherwise 0. */
+ * enters that pattern's state (sIwanteHandPattern4State to
+ * sIwanteHandPattern9State) and the phase is returned. Otherwise 0. */
 int daIwante_c::FollowPhase() {
     unsigned char m;
     if (mVertAccel != 0) return 0;
@@ -1930,14 +1929,15 @@ int daIwante_c::BodyPattern4Enter() {
  * player and for mTimer2 to be 0, then resets the completion count
  * (data_ov066_0211ae08) and the hand mask (data_ov066_0211ae0c), takes a coin flip
  * from the top bit of a random number, and chooses the next pattern:
- *   player's Z below -3154.0             -> PATTERN_4 (body state b0dc)
- *   mPickCount > data_ov066_0211abe4 + 3 -> PATTERN_8 (b00c) with both hands
- *                                           alive, otherwise PATTERN_9 (b02c);
+ *   player's Z below -3154.0             -> PATTERN_4
+ *   mPickCount > data_ov066_0211abe4 + 3 -> PATTERN_8 with both hands
+ *                                           alive, otherwise PATTERN_9;
  *                                           with both alive abe4 flips between
  *                                           1 and 0, otherwise it is set to -3
- *   player in the -2896.0 band           -> PATTERN_5 (afcc)
- *   coin flip 0 / 1                      -> PATTERN_7 (affc) / PATTERN_6 (afdc)
- * It enters the matching body state and sets data_ov066_0211ae04 to the pattern
+ *   player in the -2896.0 band           -> PATTERN_5
+ *   coin flip 0 / 1                      -> PATTERN_7 / PATTERN_6
+ * It enters the matching body state (sIwanteBodyPattern4State to
+ * sIwanteBodyPattern9State) and sets data_ov066_0211ae04 to the pattern
  * number, which is what the hands follow (FollowPhase). */
 int daIwante_c::BodyDecisionExecute() {
     daPly_c *p = ClosestPlayer();

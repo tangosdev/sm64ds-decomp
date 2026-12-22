@@ -778,8 +778,8 @@ void dMeter_c::UpdateVsTimer() {
  *   0..3    not a digit at all: OAM::VS_RED_NUMBERS[3 - ones], a separate
  *           countdown artwork set, indexed backwards
  *
- * Only the caption is drawn when any of gGamePaused / f20c / f294 is set;
- * they are OR-ed and tested as a single byte.
+ * Only the caption is drawn when any of gGamePaused / gLevelClearActive /
+ * gVsExitScreenActive is set; they are OR-ed and tested as a single byte.
  */
 void dMeter_c::RenderVsTimer() {
     int t = mVsTimer;

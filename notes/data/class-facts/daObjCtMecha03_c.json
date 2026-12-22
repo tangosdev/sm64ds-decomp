@@ -71,7 +71,7 @@
     "inherited_through": "dBgActor_c, which ends its own data at 0x31e and rounds to 0x320",
     "own_fields": [
       {"offset": "0x31e", "type": "s16", "name": "mSwingDir",   "evidence": "InitResources seeds 1; Behavior negates it whenever its sign agrees with mSwingAngle."},
-      {"offset": "0x320", "type": "s16", "name": "mSwingAccel", "evidence": "InitResources loads data_ov065_0211c0b0[gLevelSpecificSetting]; Behavior re-rolls it to 0xd or 0x2a under setting 2."},
+      {"offset": "0x320", "type": "s16", "name": "mSwingAccel", "evidence": "InitResources loads data_ov065_0211c0b0[data_0209f2c0]; Behavior re-rolls it to 0xd or 0x2a under setting 2."},
       {"offset": "0x322", "type": "s16", "name": "mSwingAngle", "evidence": "InitResources seeds 0x1964 and copies it into dActor_c::mAngleZ; Behavior accumulates mSwingSpeed into it."},
       {"offset": "0x324", "type": "s16", "name": "mSwingSpeed", "evidence": "Behavior accumulates mSwingAccel * mSwingDir into it."},
       {"offset": "0x326", "type": "s16", "name": "mSoundTimer", "evidence": "DecIfAbove0_Short target; at 0 plays bank-3 sound 0x38 at the actor's camera-space position, and is reloaded as mPauseTimer + 0xf."},

@@ -75,8 +75,9 @@
  *     SpawnPrizeBobOmb on the Bob-omb it spawns.
  *   daSCoin_c::Collect -- ov002; the bounce end calls it on a held
  *     SECRET_COIN (actorID 0x149).
- *   data_ov002_0210d9* / da40 / d954 -- ov002 BMD/CLPS handles loaded for
- *     the caps and contents.
+ *   gMarioCapModelFile, gLuigiCapModelFile, gWarioCapModelFile and the
+ *     contents' model handles -- ov002 BMDs; data_ov002_0210d954 -- the
+ *     ov002 CLPS block passed to mMeshCollider.SetFile.
  *   FX_SinCosTable_ -- NitroSDK's sin/cos table; the bounce squash indexes it
  *     by mBounceAng.
  *   gSaveBlock, gGameMode, gCurrentSublevel, gWaterHeight, gCamera,

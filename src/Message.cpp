@@ -299,7 +299,7 @@ void Message::DisplayOptionsMenuText(s16 n) {
     Message_DrawCenteredLine(0x280, 0x20);
 }
 
-/* n holds the line's character count, a u8 like gMsgLineWidth it is read from. */
+/* n holds the line's width in pixels, a u8 like gMsgLineWidth it is read from. */
 void LoadControllerModeText(int param0) {
     u8 n;
     int m, i;

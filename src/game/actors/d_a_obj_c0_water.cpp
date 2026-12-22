@@ -22,8 +22,8 @@
  *   does not prove the reference spelling -- the header's definition-side
  *   reading does.
  * - data_ov012_02111c24 / 02111c90 BTA / CLPS handles; this TU consumes
- *   them, overlay .data owns them. The 021124c8 / 021124d0 KCL / BMD
- *   handles are defined at the end of this file.
+ *   them, overlay .data owns them. The gC0WaterCollisionFile (KCL) and
+ *   gC0WaterModelFile (BMD) handles are defined at the end of this file.
  * - gSaveBlock.file.flags2 & 0x80000 is the same group flag
  *   daObjC0_Switch_c::OnGroundPounded writes; this water drains when it is
  *   set. gWaterHeight is the arm9 water-height word this TU publishes.

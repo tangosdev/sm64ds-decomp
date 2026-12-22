@@ -1906,8 +1906,8 @@ void dScMgBase_c::UpdateMenu() {
    the exact mirror of slot 29: 29 saves the screen and draws the three-item
    overlay menu over it, and this restores everything 29 saved.  POWCNT1's
    screen-swap bit comes back out of mSavedScreenSwap; both DISPCNTs get their
-   layer-enable fields back from gMainScreenWindows / gSubScreenWindows and then their
-   BG-enable fields back from mSavedMainBgBits / mSavedSubBgBits; 0x400 bytes
+   window-enable fields back from gMainScreenWindows / gSubScreenWindows and then
+   their BG-enable fields back from mSavedMainBgBits / mSavedSubBgBits; 0x400 bytes
    of BG palette come back out of the buffer at +0x4228, the second 0x200 of it
    to the sub screen; and 0x2000 bytes of sub-screen OBJ VRAM go back to
    0x06606000 from +0x2228.  dScMgBase_c::OnGraphCallback2 calls this one when
