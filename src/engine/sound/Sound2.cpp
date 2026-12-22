@@ -26,9 +26,10 @@
  * UpdateMusicTrackVolumes above starts the CP15/IRQ code. Folded from fourteen
  * shards; GetSoundDistance came from the root shard.
  *
- * SetSoundRangeKuriKing, KingDonketu and Default are Sound:: entry points the compiler mangles
- * itself; the rest have C linkage. mwccarm emits .text
- * in reverse source order, so the definitions below run ROM-descending.
+ * SetSoundRangeKuriKing, KingDonketu and Default are Sound:: entry points and
+ * SetSoundRange is a plain C++ function; the rest have C linkage. mwccarm
+ * emits .text in reverse source order, so the definitions below run
+ * ROM-descending.
  */
 
 #include "types.h"
