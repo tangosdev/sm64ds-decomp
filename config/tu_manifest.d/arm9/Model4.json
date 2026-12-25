@@ -26,7 +26,7 @@
       "ordinal": 0
     },
     {
-      "symbol": "_Z13func_02045a50PKvj",
+      "symbol": "_Z20LoadPaletteToVramEndPKvj",
       "address": "0x02045a50",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/arm9/0204/func_02045a50.c",
@@ -61,28 +61,28 @@
       "ordinal": 5
     },
     {
-      "symbol": "func_02045ce0",
+      "symbol": "GetVramPalEnd",
       "address": "0x02045ce0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045ce0.c",
       "ordinal": 6
     },
     {
-      "symbol": "func_02045cf0",
+      "symbol": "GetVramPalStart",
       "address": "0x02045cf0",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045cf0.c",
       "ordinal": 7
     },
     {
-      "symbol": "_Z13func_02045d00v",
+      "symbol": "_Z13GetVramTexEndv",
       "address": "0x02045d00",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045d00.c",
       "ordinal": 8
     },
     {
-      "symbol": "func_02045d10",
+      "symbol": "GetVramTex4x4TexelDataStart",
       "address": "0x02045d10",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0204/func_02045d10.c",
@@ -103,7 +103,7 @@
       "ordinal": 11
     },
     {
-      "symbol": "func_02045e2c",
+      "symbol": "SetBoneAnim",
       "address": "0x02045e2c",
       "size": "0x00000018",
       "legacy_source": "src/unnamed/arm9/0204/func_02045e2c.c",
@@ -194,7 +194,7 @@
       "ordinal": 24
     },
     {
-      "symbol": "_ZN15ModelComponents13func_02046208Eji",
+      "symbol": "_ZN15ModelComponents16SetMaterialAlphaEji",
       "address": "0x02046208",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0204/func_02046208.c",
@@ -236,7 +236,7 @@
       "ordinal": 30
     },
     {
-      "symbol": "func_02046564",
+      "symbol": "GetModelBufferSize",
       "address": "0x02046564",
       "size": "0x0000002c",
       "legacy_source": "src/func_02046564.c",
@@ -264,7 +264,7 @@
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the main module is unsegmentable, so there is no create candidate id.",
     "The name Model4 is the tree class dExtSimpleModel_c plus the numeric suffix, per Juan 2026-10-11. It is a second dExtSimpleModel_c translation unit, not a new class.",
     "Default deferred codegen emits .text in reverse source order. The file is written highest address first so the object comes out ROM-ascending.",
-    "func_02045a50 and LoadPaletteToVram stay extern \"C\" under their address names. Both probe C++OK."
+    "LoadPaletteToVramEnd and LoadPaletteToVram are free C++ functions with mangled symbols."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",

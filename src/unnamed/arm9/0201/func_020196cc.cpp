@@ -11,13 +11,13 @@ struct LevelRng;
 extern void func_0203b9b4(int *p, int v);
 extern void SetSoundMode(int mode);
 extern unsigned char gBacklightEnabled;
-extern struct LevelRng data_0209d4b8;
-extern unsigned char data_0209d4b4;
+extern struct LevelRng gMinigameRng;
+extern unsigned char gSoundMode;
 
-/* Boot setup (func_0201a054). If both screens' backlights read off
+/* Boot setup (InitGame). If both screens' backlights read off
    (PM_GetBackLight), the backlight setting gBacklightEnabled, which
    TurnBacklightOff clears and the pause menu's option screen shows,
-   starts off. Then seed the random state data_0209d4b8 with 1234 and
+   starts off. Then seed the random state gMinigameRng with 1234 and
    apply the sound mode again (SetSoundMode(GetSoundMode's byte)). */
 void func_020196cc(void) {
     PMBackLightSwitch top, bottom;
@@ -25,7 +25,7 @@ void func_020196cc(void) {
         if (bottom == PM_BACKLIGHT_OFF)
             gBacklightEnabled = 0;
     }
-    func_0203b9b4((int *)&data_0209d4b8, 1234);
-    SetSoundMode(data_0209d4b4);
+    func_0203b9b4((int *)&gMinigameRng, 1234);
+    SetSoundMode(gSoundMode);
 }
 }

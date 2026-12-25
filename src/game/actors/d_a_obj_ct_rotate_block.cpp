@@ -69,7 +69,7 @@ struct CtRotateBlockFiles {
 };
 extern CtRotateBlockFiles data_ov065_0211cfd0[2];
 
-extern u8 data_0209f2c0;
+extern u8 gLevelSpecificSetting;
 
 #pragma defer_codegen off
 
@@ -144,7 +144,7 @@ int daObjCtRotateBlock_c::Render() {
 }
 
 int daObjCtRotateBlock_c::Behavior() {
-    if (data_0209f2c0 != 3) {
+    if (gLevelSpecificSetting != 3) {
         switch (mState) {
         case 0:
             if (DecIfAbove0_Short(&mWaitTimer) != 0)
@@ -169,8 +169,8 @@ int daObjCtRotateBlock_c::Behavior() {
                 break;
             Sound::PlayBank3(0x40, mCamSpacePos);
             mState = 0;
-            mWaitTimer = sTTCRotatingSolidInitialDelays[data_0209f2c0];
-            if (data_0209f2c0 == 2)
+            mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelSpecificSetting];
+            if (gLevelSpecificSetting == 2)
                 mWaitTimer = (unsigned int)RandomIntInternal(&data_0209e650.value) % 7 * 20 + 5;
             mTargetAngleZ += data_ov065_0211cfa8[mVariant];
             break;
@@ -226,7 +226,7 @@ int daObjCtRotateBlock_c::InitResources() {
     {
         Vector3 va;
         Vector3 vb;
-        mWaitTimer = sTTCRotatingSolidInitialDelays[data_0209f2c0];
+        mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelSpecificSetting];
         va.x = 0;
         va.z = 0;
         vb.x = 0;

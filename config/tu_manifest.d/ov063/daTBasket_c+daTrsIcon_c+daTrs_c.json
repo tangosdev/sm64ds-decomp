@@ -144,7 +144,7 @@
       "ordinal": 13
     },
     {
-      "symbol": "_ZN11daTBasket_c19func_ov063_021169c4Ev",
+      "symbol": "_ZN11daTBasket_c20UpdateModelAndShadowEv",
       "address": "0x021169c4",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/ov063/func_ov063_021169c4.cpp",
@@ -743,49 +743,49 @@
       "evidence": "guard word of func_ov063_0211ab68's function-local static sCourtyardBooTripletPositions; the function tests and sets bit 0"
     },
     {
-      "symbol": "data_ov063_0211edc4",
+      "symbol": "gTeresaModelFile",
       "address": "0x0211edc4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x427"
     },
     {
-      "symbol": "data_ov063_0211edcc",
+      "symbol": "gBossTeresaFireStAnimationFile",
       "address": "0x0211edcc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x2ce"
     },
     {
-      "symbol": "data_ov063_0211edd4",
+      "symbol": "gBossTeresaFireAnimationFile",
       "address": "0x0211edd4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x2cd"
     },
     {
-      "symbol": "data_ov063_0211eddc",
+      "symbol": "gTeresaWaitAnimationFile",
       "address": "0x0211eddc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x428"
     },
     {
-      "symbol": "data_ov063_0211ede4",
+      "symbol": "gBossTeresaWaitAnimationFile",
       "address": "0x0211ede4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x2cf"
     },
     {
-      "symbol": "data_ov063_0211edec",
+      "symbol": "gTBasketModelFile",
       "address": "0x0211edec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x6c9"
     },
     {
-      "symbol": "data_ov063_0211edf4",
+      "symbol": "gBossTeresaModelFile",
       "address": "0x0211edf4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1605,7 +1605,7 @@
       "source": "0x0211e374",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211edc4",
+      "symbol": "gTeresaModelFile",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211edc4"
@@ -1635,7 +1635,7 @@
       "source": "0x0211e384",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211edec",
+      "symbol": "gTBasketModelFile",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211edec"
@@ -1655,7 +1655,7 @@
       "source": "0x0211e390",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211edf4",
+      "symbol": "gBossTeresaModelFile",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211edf4"
@@ -1675,7 +1675,7 @@
       "source": "0x0211e398",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211eddc",
+      "symbol": "gTeresaWaitAnimationFile",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211eddc"
@@ -1705,7 +1705,7 @@
       "source": "0x0211e3a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211ede4",
+      "symbol": "gBossTeresaWaitAnimationFile",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211ede4"
@@ -1725,7 +1725,7 @@
       "source": "0x0211e3b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211edd4",
+      "symbol": "gBossTeresaFireAnimationFile",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211edd4"
@@ -1745,7 +1745,7 @@
       "source": "0x0211e3c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov063_0211edcc",
+      "symbol": "gBossTeresaFireStAnimationFile",
       "addend": 0,
       "target_module": "ov063",
       "target_address": "0x0211edcc"

@@ -256,7 +256,7 @@ int dBgW_KcMbg::DetectClsn(dBgCh_SphCrr &sphere) {
             if (sphere.flags & 4) {
                 hit &= ~1;
             } else {
-                sphere.SetFloorResult(localSphere.mClsnResult1);
+                sphere.SetFloorResult(localSphere.mFloorResult);
             }
             sphere.flags |= 4;
             if (sphere.mFloorNormal.y < localSphere.mFloorNormal.y) {
@@ -264,11 +264,11 @@ int dBgW_KcMbg::DetectClsn(dBgCh_SphCrr &sphere) {
             }
         }
         if (localSphere.flags & 8) {
-            sphere.SetWallResult(localSphere.mClsnResult2);
+            sphere.SetWallResult(localSphere.mWallResult);
             sphere.flags |= 8;
         }
         if (localSphere.flags & 0x10) {
-            sphere.SetUnderResult(localSphere.mClsnResult3);
+            sphere.SetUnderResult(localSphere.mUnderResult);
             sphere.flags |= 0x10;
         }
     }

@@ -75,15 +75,15 @@ extern "C" void SetSubBg0Offset(int a, int b);
 extern "C" void SetSubBg2Offset(int a, int b);
 extern "C" void SetSubBg3Offset(int a, int b);
 void LoadFont3D(void);
-extern "C" int func_0203da3c(void);
+extern "C" int GetLinkMode(void);
 extern "C" void UnloadArchive(int i);
 extern "C" void func_02030aa4(int arg);
 
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginDisplayFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, func_02019100). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern u8 gMainScreenLayers;
@@ -104,7 +104,7 @@ extern dFdBrightness_c *gSceneFader;
 #include "nitro/mi/memory.h"
 #include "nitro/fx/fx_trig.h"
 
-extern "C" int func_0203d974(void);
+extern "C" int IsLinkChild(void);
 extern "C" int func_0203d890(void);
 extern "C" u32 LoadCompressedFileAt(int, void *);
 int Sound_PlayIfNotActive(int, int, int, short);
@@ -134,12 +134,12 @@ extern dScEntry_c::StepSet data_ov075_0211d8d0;
  * run in ROM order. The declarations below are the union of the six shards'
  * extern blocks, minus names this file already declares. */
 
-extern "C" int func_0203d8fc(void);
-extern "C" int func_0201a1bc(void);
-extern "C" void func_0203d930(void);
+extern "C" int IsLoadSignalRaised(void);
+extern "C" int IsAsyncJobDone(void);
+extern "C" void ClearLoadRequest(void);
 extern unsigned char EntryCourseLoadStarted;
 void PreloadLevelOverlays(int level);
-extern "C" void func_0203d918();
+extern "C" void RaiseLoadRequest();
 extern u8 data_0208a0e0;
 extern s8 data_ov075_0211c6ec[4];
 extern u8 gGameMode;
@@ -163,7 +163,7 @@ extern u8 data_0209fc58;
 /* Raw on purpose: data_0209ee90 (untyped arm9 .bss, 8 TUs) has no recovered layout. */
 extern char data_0209ee90[];
 extern u8 gBacklightEnabled;
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 extern ControllerInput data_0209f498[];
 extern int data_ov075_0211c990[];
 extern int data_ov075_0211c97c[];
@@ -209,8 +209,8 @@ void SetControllerMode(unsigned char mode);
 void DisplayControlSettingsTextVS(int a);
 extern "C" void UnloadOverlay(int id);
 extern "C" void func_02030994(void);
-void func_0202048c(OamAnimation *dst, int a, int b);
-extern "C" void func_02020768(OamAnimation *anim);
+void DrawOamAnimation(OamAnimation *dst, int a, int b);
+extern "C" void UpdateOamAnimation(OamAnimation *anim);
 void DisplayPlayerNameVS(int a, int b, int c);
 void PrepareVsMode(void);
 extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode);
@@ -470,7 +470,7 @@ s32 dScEntry_c::InitEntryResources() {
     mIconCount = 0;
 
     if (param1 == 0) {
-        if (func_0203da3c() == 0) {
+        if (GetLinkMode() == 0) {
             func_02030aa4(0);
             SetSteps(&data_ov075_0211d888);
         } else {
@@ -538,9 +538,9 @@ int dScEntry_c::ArePlayersReady() {
 int dScEntry_c::CheckMenuConfirm(int player) {
     u16 pressed;
     if (player >= 0)
-        pressed = data_020a0e58[player].pressed;
+        pressed = gButtonInputs[player].pressed;
     else
-        pressed = data_020a0e58[GetLocalPlayerId()].pressed;
+        pressed = gButtonInputs[GetLocalPlayerId()].pressed;
     if (pressed != 0) {
         if (pressed & 0xc)
             return 1;
@@ -613,7 +613,7 @@ void dScEntry_c::UpdateSoundSettings() {
     u16 flags;
 
     if (mIcons[5].TouchArea_Update(-1) != 0 || mIcons[8].TouchArea_Update(-1) != 0 ||
-        ((flags = data_020a0e58[w].pressed) & 8) != 0 || (flags & 4) != 0 ||
+        ((flags = gButtonInputs[w].pressed) & 8) != 0 || (flags & 4) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 2)) {
         mIcons[5].Select();
         mSelectedIcon = 2;
@@ -756,7 +756,7 @@ void dScEntry_c::UpdateControlSettings() {
     int w = GetLocalPlayerId();
 
     if (mIcons[3].TouchArea_Update(-1) != 0 || mIcons[4].TouchArea_Update(-1) != 0 ||
-        (data_020a0e58[w].pressed & 8) != 0 || (data_020a0e58[w].pressed & 4) != 0 ||
+        (gButtonInputs[w].pressed & 8) != 0 || (gButtonInputs[w].pressed & 4) != 0 ||
         (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 3)) {
         int i;
         for (i = 0; i <= 2; i++) {
@@ -1161,14 +1161,14 @@ void dScEntry_c::RenderResults() {
     }
 
     if (*p != 0) {
-        func_0202048c(&mOamAnimations[2], 128, 136);
-        func_0202048c(&mOamAnimations[0], 128, 136);
+        DrawOamAnimation(&mOamAnimations[2], 128, 136);
+        DrawOamAnimation(&mOamAnimations[0], 128, 136);
     } else {
-        func_0202048c(&mOamAnimations[0], 128, 136);
-        func_0202048c(&mOamAnimations[3], 108, 110);
-        func_0202048c(&mOamAnimations[2], 166, 110);
+        DrawOamAnimation(&mOamAnimations[0], 128, 136);
+        DrawOamAnimation(&mOamAnimations[3], 108, 110);
+        DrawOamAnimation(&mOamAnimations[2], 166, 110);
     }
-    func_0202048c(&mOamAnimations[1], 128, 136);
+    DrawOamAnimation(&mOamAnimations[1], 128, 136);
 }
 
 void dScEntry_c::UpdateResults() {
@@ -1191,7 +1191,7 @@ void dScEntry_c::UpdateResults() {
                 acc = 0;
                 for (i = 0; i < 4; i++) {
                     if (data_0209fc5c[i] != 0) {
-                        acc |= data_020a0e58[i].pressed & 0xc;
+                        acc |= gButtonInputs[i].pressed & 0xc;
                         acc |= gTouchInfo[i].held && gTouchInfo[i].edge;
                     }
                 }
@@ -1211,16 +1211,16 @@ void dScEntry_c::UpdateResults() {
                 mStepWork[3] = 1;
             }
         }
-        if ((data_020a0e58[GetLocalPlayerId()].pressed & ~0xc) != 0)
+        if ((gButtonInputs[GetLocalPlayerId()].pressed & ~0xc) != 0)
             func_02012790(0xe);
     }
 
-    func_02020768(&mOamAnimations[0]);
-    func_02020768(&mOamAnimations[1]);
-    func_02020768(&mOamAnimations[2]);
+    UpdateOamAnimation(&mOamAnimations[0]);
+    UpdateOamAnimation(&mOamAnimations[1]);
+    UpdateOamAnimation(&mOamAnimations[2]);
     p = data_0209b2f0 + id;
     if (*p == 0)
-        func_02020768(&mOamAnimations[3]);
+        UpdateOamAnimation(&mOamAnimations[3]);
     if (mOamAnimations[0].enabled == 0) {
         if (mOamAnimations[1].enabled == 0) {
             mOamAnimations[0].affine = 0;
@@ -1283,26 +1283,26 @@ void dScEntry_c::func_ov075_02118a78() {
 
 void dScEntry_c::UpdateMatchLoading() {
     if (mSawLoadSignal == 0) {
-        if (func_0203d8fc() != 0)
+        if (IsLoadSignalRaised() != 0)
             mSawLoadSignal = 1;
     }
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
         if (data_0209fc68 != 0) {
             if (EntryCourseLoadStarted == 0) {
-                func_0201a244(&dScEntry_c::LoadCourseResources, data_0209b2e4, 0xf, 0, 0x1000);
+                StartAsyncJob(&dScEntry_c::LoadCourseResources, data_0209b2e4, 0xf, 0, 0x1000);
                 EntryCourseLoadStarted = 1;
             }
-            if (EntryCourseLoadStarted != 0 && func_0201a1bc() != 0) {
+            if (EntryCourseLoadStarted != 0 && IsAsyncJobDone() != 0) {
                 mStepPhase = MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR;
                 EntryCourseLoadStarted = 0;
-                func_0203d930();
+                ClearLoadRequest();
             }
         } else {
             mStepPhase = MATCH_LOAD_READY;
         }
     }
     if (mStepPhase == MATCH_LOAD_WAIT_FOR_SIGNAL_CLEAR && mSawLoadSignal != 0) {
-        if (func_0203d8fc() == 0)
+        if (IsLoadSignalRaised() == 0)
             mStepPhase = MATCH_LOAD_READY;
     }
     if (mStepDelay > 0) {
@@ -1339,7 +1339,7 @@ void dScEntry_c::EnterMatchLoading() {
     mSawLoadSignal = 0;
     if (data_0209fc68 != 0)
         data_0208a0e0 = 4;
-    func_0203d918();
+    RaiseLoadRequest();
 }
 
 void dScEntry_c::RenderCourseSelectTitle() {
@@ -1347,7 +1347,7 @@ void dScEntry_c::RenderCourseSelectTitle() {
 }
 
 void dScEntry_c::UpdateCourseSelect() {
-    if (func_0203d974() && GetParentCourseIndex() != data_0209b2e4) {
+    if (IsLinkChild() && GetParentCourseIndex() != data_0209b2e4) {
         data_0209b2e4 = GetParentCourseIndex();
     }
     if (IsGoSignalRaised()) {
@@ -1397,10 +1397,10 @@ void dScEntry_c::UpdateCourseSelect() {
                 SetCourseSelectAction(0);
                 RaiseGoSignal();
             } else {
-                if (data_020a0e58[gActivePlayerSlot].pressed & 4) {
+                if (gButtonInputs[gActivePlayerSlot].pressed & 4) {
                     SetCourseSelectAction(1);
                     RaiseGoSignal();
-                } else if (data_020a0e58[gActivePlayerSlot].pressed & 8) {
+                } else if (gButtonInputs[gActivePlayerSlot].pressed & 8) {
                     SetCourseSelectAction(2);
                     RaiseGoSignal();
                 }
@@ -1409,7 +1409,7 @@ void dScEntry_c::UpdateCourseSelect() {
         }
     }
     G2_BlendNone();
-    if (data_020a0e58[GetLocalPlayerId()].pressed & ~0xc) {
+    if (gButtonInputs[GetLocalPlayerId()].pressed & ~0xc) {
         func_02012790(0xe);
     }
 }
@@ -1451,10 +1451,10 @@ void dScEntry_c::EnterCourseSelect() {
 }
 
 void dScEntry_c::UpdatePlayerSelectIntro() {
-    if (func_0203d974()) {
+    if (IsLinkChild()) {
         if (!mPlayerSelectReady) {
-            mEntObj->func_ov075_02115134();
-            if (mEntObj->func_ov075_02115098(GetLocalPlayerId()))
+            mEntObj->WalkPlayersToSlots();
+            if (mEntObj->TryStartSelectAnim(GetLocalPlayerId()))
                 mPlayerSelectReady = 1;
         }
         if (mPlayerSelectReady)
@@ -1505,7 +1505,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     gSubScreenLayers |= 4;
     mIconCount = 0;
     mStepDelay = 180;
-    if (func_0203d974()) {
+    if (IsLinkChild()) {
         mStepPhase = 0;
         mPlayerSelectReady = 0;
         mWaiting.syncTicks = 0;
@@ -1537,7 +1537,7 @@ void dScEntry_c::UpdatePlayerSync() {
             ++mStepPhase;
         break;
     case 2: {
-        int hostReady = func_0203d8fc();
+        int hostReady = IsLoadSignalRaised();
         if (hostReady) {
             func_020308b4();
             ++mStepPhase;
@@ -1566,7 +1566,7 @@ void dScEntry_c::UpdatePlayerSync() {
 
 void dScEntry_c::EnterPlayerSync() {
     // Download-play clients and non-host stations install the waiting screen.
-    if (func_0203d974()) {
+    if (IsLinkChild()) {
         gSubScreenLayers &= ~5;
         void *screen = LoadFile(0x8409);
         sEntryGraphCallback.QueueBg2Screen(screen);
@@ -1629,10 +1629,10 @@ void dScEntry_c::RenderWaitingText() {
 void dScEntry_c::UpdateSessionStart() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11d, 0);
     if (mStepPhase == 0) {
-        mEntObj->func_ov075_02115134();
-        mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
+        mEntObj->WalkPlayersToSlots();
+        mStepPhase = mEntObj->TryStartSelectAnim(GetLocalPlayerId());
     }
-    if (func_0203da3c() != 0)
+    if (GetLinkMode() != 0)
         return;
     LoadTextNarcs();
     LoadArchive(0);
@@ -1644,7 +1644,7 @@ void dScEntry_c::UpdateSessionStart() {
 /* Enter step of the session start steps: the waiting screen InitResources
    loaded (file 0x8409) goes to BG2. */
 void dScEntry_c::EnterSessionStart() {
-    mEntObj->func_ov075_02115134();
+    mEntObj->WalkPlayersToSlots();
     gSubScreenLayers &= ~5;
     sEntryGraphCallback.QueueBg2Screen(data_0209b2e8);
     data_0209b2e8 = 0;
@@ -1654,12 +1654,12 @@ void dScEntry_c::EnterSessionStart() {
     mWaiting.wavePhase = 0;
     mWaiting.waveDelay = 120;
     func_02012790(0x11e);
-    mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
+    mStepPhase = mEntObj->TryStartSelectAnim(GetLocalPlayerId());
 }
 
 /* Behavior of the solo start steps. */
 void dScEntry_c::UpdateSoloStart() {
-    int linkMode = func_0203da3c();
+    int linkMode = GetLinkMode();
     if (linkMode != 0)
         return;
     Deallocate(data_0209b2e8);
@@ -1679,7 +1679,7 @@ void dScEntry_c::EnterSoloStart() {
    quit (data_ov075_0211d8b8). */
 void dScEntry_c::UpdateSoloConfirm() {
     if (mStepPhase == 0)
-        mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId()) != 0;
+        mStepPhase = mEntObj->TryStartSelectAnim(GetLocalPlayerId()) != 0;
     if (mStepPhase == 0)
         return;
     if (mIcons[0].TouchArea_Update(-1) != 0 || (CheckMenuConfirm(-1) != 0 && mSelectedIcon == 0)) {
@@ -1699,7 +1699,7 @@ void dScEntry_c::UpdateSoloConfirm() {
     mIcons[0].mOn = 0;
     mIcons[1].Select();
     ChangeStepsAfterDelay(&data_ov075_0211d8b8, 20);
-    mEntObj->func_ov075_0211505c();
+    mEntObj->StopSelectAnim();
     func_02012790(0x119);
 }
 
@@ -1719,7 +1719,7 @@ void dScEntry_c::EnterSoloConfirm() {
     func_02030a38();
     {
         int localPlayer = GetLocalPlayerId();
-        mStepPhase = mEntObj->func_ov075_02115098(localPlayer) != 0;
+        mStepPhase = mEntObj->TryStartSelectAnim(localPlayer) != 0;
     }
 }
 
@@ -1775,7 +1775,7 @@ void dScEntry_c::UpdateRecruit() {
     for (int i = 1; i < 4; i++) {
         Message::DrawPlayerNameVS((unsigned char)i, (signed char)i, 0);
     }
-    mEntObj->func_ov075_02115134();
+    mEntObj->WalkPlayersToSlots();
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, 2, 0x11c, 0);
     if (data_0209fc5c[localPlayer] == 0)
         return;
@@ -1879,9 +1879,8 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         mEntObj->mSuspended = 1;
     } else {
         sEntryGraphCallback.SetBg2ScreenBase(6);
-        if ((func_0203d974() && data_0209fc5c[0] == 0) ||
-            (func_0203d9b4() && activePeerMask == 0)) {
-            if (func_0203d974())
+        if ((IsLinkChild() && data_0209fc5c[0] == 0) || (func_0203d9b4() && activePeerMask == 0)) {
+            if (IsLinkChild())
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1b, 0);
             else
                 Message::DisplayMessageVS(0x125, 0xb0, 0x1a, -1);
@@ -2056,7 +2055,7 @@ s32 dScEntry_c::InitResources() {
         if (IsEntryScene(this)) {
             InitEntryResources();
             if (param1 == 0) {
-                if (func_0203da3c() == 0) {
+                if (GetLinkMode() == 0) {
                     data_0209b2e8 = LoadFile(0x8409);
                     UnloadArchive(0);
                     func_02030aa4(3);

@@ -89,7 +89,7 @@ extern ModelFileA gEspHamonModelFile;
 
 extern ModelFileA gEspIrieModelFile;
 
-int func_020179b4(SharedFilePtr *r0, dExtModel_c *r1, int r2);
+int LoadIntoModel(SharedFilePtr *r0, dExtModel_c *r1, int r2);
 extern "C" {
 void Mg_SetNextBanner(int);
 }
@@ -287,7 +287,7 @@ void dMg3DEspModel_c::Render()
     if (mState == &dMg3DEspModel_c::Idle)
         return;
 
-    mAnmModel.data.func_02046208(mPolygonID, 0);
+    mAnmModel.data.SetMaterialAlpha(mPolygonID, 0);
 
     mTextureSequence.currFrame = (unsigned)((mTextureFrame) << 0x11) >> 4;
     mTextureSequence.Update(mAnmModel.data);
@@ -393,7 +393,7 @@ void dMg3DEspModel_c::Reset()
 
 int dMg3DEspModel_c::InitResources()
 {
-    if (gEspCardModelFile.func_020179b4(&mAnmModel, 1) == 0)
+    if (gEspCardModelFile.LoadIntoModel(&mAnmModel, 1) == 0)
         return 0;
     dExtAnmTexPat_c::LoadFile(gEspCardTexSeqFile);
     dExtFrameCtrl_c::LoadFile(gEspCardStartAnimFile);
@@ -1226,7 +1226,7 @@ void dScMg3DEsp_c::StartRound(int a)
 }
 
 /* Vtable slot 3. Releases the files of the two models; InitResources loads
-   mModel1 from the first handle and mModel2 from the second. */
+   mIrieModel from the first handle and mIrieBackModel from the second. */
 s32 dScMg3DEsp_c::CleanupResources()
 {
     gEspIrieModelFile.Release();
@@ -1251,10 +1251,10 @@ s32 dScMg3DEsp_c::Render()
     mCamera.mFovAngle = 0xc00;
     Camera_UpdateMatrices(&mCamera);
     /* dExtSimpleModel_c::data, at +8. Naming the member makes mwcc add the 8 in a separate instruction. */
-    mTextureTransformer.Update(mModel1.data);
-    mModel1.Render(0);
+    mTextureTransformer.Update(mIrieModel.data);
+    mIrieModel.Render(0);
     mEspModel.Render();
-    mModel2.Render(0);
+    mIrieBackModel.Render(0);
     return 1;
 }
 
@@ -1298,7 +1298,7 @@ s32 dScMg3DEsp_c::InitResources()
     mCamera.mFovAngle = 0xc00;
     Camera_UpdateMatrices(&mCamera);
 
-    if (gEspIrieModelFile.func_020179b4(&mModel1, 1) == 0)
+    if (gEspIrieModelFile.LoadIntoModel(&mIrieModel, 1) == 0)
         return 0;
 
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gEspIrieModelFile.filePtr, sEsp3DTextureAnim);
@@ -1307,12 +1307,12 @@ s32 dScMg3DEsp_c::InitResources()
     if (mEspModel.InitResources() == 0)
         return 0;
 
-    if (gIrieBackModelFile.func_020179b4(&mModel2, 1) == 0)
+    if (gIrieBackModelFile.LoadIntoModel(&mIrieBackModel, 1) == 0)
         return 0;
 
     identity = sEsp3DIdentityMtx;
-    mModel1.mat4x3 = sEsp3DIdentityMtx;
-    mModel2.mat4x3 = identity;
+    mIrieModel.mat4x3 = sEsp3DIdentityMtx;
+    mIrieBackModel.mat4x3 = identity;
 
     gSubScreenLayers |= 4;
     /* sub BG2CNT, then the sub BG2 scroll offsets */

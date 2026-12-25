@@ -11,7 +11,7 @@ extern int OVERLAY_7_ID;
 extern int OVERLAY_75_ID;
 extern unsigned char data_0209d4e0;
 extern int data_0208ee4c;
-extern int func_0203d7b8(void);
+extern int HasFileReadFailed(void);
 
 int SceneOverlayCreateHook(int actorID);
 void SceneOverlayDeleteHook(int actorID);
@@ -73,7 +73,7 @@ void UnloadSceneOverlay(int id) {
    (CallCreateHook), load its scene overlay (GetSceneOverlayID), unless it
    is the one the delete hook kept loaded, which is taken over instead.
    The overlay kept before it is unloaded. Id 6 also loads overlay 75
-   once. A failed load (func_0203d7b8) returns 3, which stops the create;
+   once. A failed load (HasFileReadFailed) returns 3, which stops the create;
    else 2. */
 int SceneOverlayCreateHook(int id) {
     int ov;
@@ -81,7 +81,7 @@ int SceneOverlayCreateHook(int id) {
 
     if ((id == 6) && (data_0209d4e0 == 0)) {
         LoadSceneOverlay((int)&OVERLAY_75_ID);
-        if (func_0203d7b8()) {
+        if (HasFileReadFailed()) {
             return 3;
         }
         data_0209d4e0 = 1;
@@ -97,7 +97,7 @@ int SceneOverlayCreateHook(int id) {
                 data_0208ee4c = -1;
             }
             LoadSceneOverlay(ov);
-            if (func_0203d7b8()) {
+            if (HasFileReadFailed()) {
                 return 3;
             }
         }
@@ -124,8 +124,9 @@ void SceneOverlayDeleteHook(int id) {
     data_0208ee4c = id;
 }
 
-/* Run both create hooks for one scene ID. */
-void func_0201a5f8(int actorID) {
+/* Load one scene ID's overlay ahead of its process: the create hook loads it,
+   then the delete hook keeps it loaded for the next create hook. */
+void PreloadSceneOverlay(int actorID) {
     SceneOverlayCreateHook(actorID);
     SceneOverlayDeleteHook(actorID);
 }

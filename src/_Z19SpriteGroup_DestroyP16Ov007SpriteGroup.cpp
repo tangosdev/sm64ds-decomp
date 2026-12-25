@@ -12,8 +12,8 @@ void SpriteGroup_Destroy(Ov007SpriteGroup *grp) {
     for (i = 0; i < *grp->layout; i++) {
         SpriteItem_Destroy(grp->items[i]);
     }
-    func_ov007_020c3d1c(grp->items);
+    MenuMem_Free(grp->items);
     OamNode_Destroy(grp->root);
     SpriteItem_Destroy(grp->extra);
-    func_ov007_020c3d1c(grp);
+    MenuMem_Free(grp);
 }

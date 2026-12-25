@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "Contiguous linker run arm9:0x0201787c..0x02017e60, 28 functions, gapless in config/arm9/delinks.txt, each a one-function file.",
     "BOTTOM EDGE: the dFader_c TU (src/runtime/graphics/fader/d_fader.cpp) ends at 0x0201787c with dFader_c's D1; LoadModelFile begins there. LoadModelFile calls SharedFilePtr::LoadFile and dExtSimpleModel_c::UpdateFileOffsets, and _ZN10ModelFileBD1Ev/_ZN10ModelFileBC1Ej chain into _ZN9ModelFileD2Ev/_ZN9ModelFileC2Ej, so the run's first three functions are this family, not the fader's.",
-    "TOP EDGE: SharedFilePtr::Init, _ZN13SharedFilePtrD2Ev and _ZN13SharedFilePtrC2Ej belong. They stamp, publish and construct the handle's own fields (+0 fileID, +2 numRefs, +4 filePtr), and inside this run they are reached only from this run's construct/destroy helpers. func_02017e60 is the first function that does not belong: it clears the 12-entry table at data_0209d3c4 that func_02017e94 (the overlay unloader) walks, and func_02018aa4 calls it. That is the overlay/FS loader run (UnloadOverlay, LoadOverlay, LoadFile, Deallocate ...), which is a different subsystem.",
+    "TOP EDGE: SharedFilePtr::Init, _ZN13SharedFilePtrD2Ev and _ZN13SharedFilePtrC2Ej belong. They stamp, publish and construct the handle's own fields (+0 fileID, +2 numRefs, +4 filePtr), and inside this run they are reached only from this run's construct/destroy helpers. ClearLoadedOverlays is the first function that does not belong: it clears the 12-entry table at data_0209d3c4 that UnloadOverlayIfLoaded (the overlay unloader) walks, and InitFileSystem calls it. That is the overlay/FS loader run (UnloadOverlay, LoadOverlay, LoadFile, Deallocate ...), which is a different subsystem.",
     "The four X::LoadFile(SharedFilePtr&) members of dExtSimpleModel_c, dExtAnmTexPat_c, dExtFrameCtrl_c and dBgW_Kc sit inside the run between SharedFilePtr's own members and helpers, so they are this file's, not their classes' TUs.",
     "No ROM RTTI names this unit. The file is named after the tree class SharedFilePtr (include/SharedFilePtr.h), and confidence stays medium because the original file name and the upper edge's ownership of SharedFilePtr::Init.._ZN13SharedFilePtrC2Ej come from call-graph evidence, not from a symbol."
   ],
@@ -84,7 +84,7 @@
       "ordinal": 8
     },
     {
-      "symbol": "_ZN13SharedFilePtr13func_020179b4EP11dExtModel_ci",
+      "symbol": "_ZN13SharedFilePtr13LoadIntoModelEP11dExtModel_ci",
       "address": "0x020179b4",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/arm9/0201/func_020179b4.c",

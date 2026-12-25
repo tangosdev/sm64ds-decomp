@@ -113,7 +113,7 @@ namespace Sound {
 void StopLoadedMusic_Layer3();
 void LoadAndSetMusic_Layer3(unsigned int musicId);
 }
-extern "C" void func_02011cfc();
+extern "C" void Sound_ResetRange();
 namespace Sound {
 void ChangeMusicVolume(u32 a, int f);
 }
@@ -169,13 +169,13 @@ BTA_File *data_ov074_02122e5c[7] = {
     &data_ov009_02112404, &data_ov009_0211244c, &data_ov010_02112494, &data_ov010_021124c4,
     &data_ov010_02112464, &data_ov009_02112434, &data_ov010_021124ac,
 };
-extern "C" int func_02037e20(int *p);
+extern "C" int SurfaceInfo_IsToxic(int *p);
 extern "C" unsigned int func_0201277c(unsigned int a);
 u8 data_ov074_02122d80[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
 extern ModelFile gKuriboModelModelFile;
 extern BMA_File data_ov084_0213089c;
-extern AnimFile data_ov084_02130cc8;
+extern AnimFile gKuriboWaitAnimationFile;
 extern ModelFile gKurikingModelModelFile;
 extern TexSeqFile gKurikingAngerTextureSequenceFile;
 extern AnimFile gKurikingWaitAnimationFile;
@@ -486,7 +486,7 @@ void daKuriKing_c::UpdateDefeat() {
         cam->mFlags &= ~8;
         Message::EndTalk();
         Sound::StopLoadedMusic_Layer3();
-        func_02011cfc();
+        Sound_ResetRange();
         Sound::ChangeMusicVolume(0x7f, 0x15666);
         this->mNoShadow = 1;
         this->mTimer = 15;
@@ -721,13 +721,13 @@ void daKuriKing_c::EnterWalk() {
     UpdateMaxWalkSpeed();
 }
 
-void func_02011d20(void);
+void Sound_SetRangeKuriKing(void);
 void daKuriKing_c::UpdateIntroTalkEnd() {
     if (this->mTalkPlayer->GetTalkState() != -1)
         return;
     gCamera->mFlags &= ~8;
     Sound::LoadAndSetMusic_Layer3(0x2d);
-    func_02011d20();
+    Sound_SetRangeKuriKing();
     Message::EndTalk();
     ChangeState(2);
 }
@@ -1742,7 +1742,7 @@ int daKuriKing_c::BehaviorVanish() {
     rg.StopDetectingOrdinary();
     rg.SetObjAndPos(pos, this);
 
-    if (rg.DetectClsn() != 0 && func_02037e20((int *)&rg.surface) != 0 &&
+    if (rg.DetectClsn() != 0 && SurfaceInfo_IsToxic((int *)&rg.surface) != 0 &&
         rg.clsnY != (int)0x80000000 && this->mPos.y < rg.clsnY) {
         this->PoofDust();
         this->MarkForDestruction();
@@ -1788,7 +1788,7 @@ int daKuriKing_c::InitVanishResources() {
 
     this->mMaterialChanger.SetFile(data_ov084_0213089c, 0x40000000, 0x1000, 0);
 
-    this->mAnmModel.SetAnim((BCA_File *)data_ov084_02130cc8.filePtr, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim((BCA_File *)gKuriboWaitAnimationFile.filePtr, 0, 0x1000, 0);
 
     this->mPrevAngle.x = this->mAngle.x;
     this->mPrevAngle.y = this->mAngle.y;
@@ -1860,13 +1860,13 @@ daKuriKing_c *daKuriKing_c_classInit_KURIKING(void) {
 extern AnimFile gKuriboWalkAnimationFile;
 extern AnimFile gKuriboRollingAnimationFile;
 extern AnimFile gKuriboStretchAnimationFile;
-extern AnimFile data_ov084_02130cc0;
+extern AnimFile gKuriboUnbalanceAnimationFile;
 extern AnimFile gKuriboRecoverAnimationFile;
 extern AnimFile gKuriboRunAnimationFile;
 
 SharedFilePtr *const sKurikingMinionAnimationFiles[7] = {
-    &gKuriboWalkAnimationFile, &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
-    &data_ov084_02130cc0,      &gKuriboRecoverAnimationFile, &data_ov084_02130cc8,
+    &gKuriboWalkAnimationFile,      &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
+    &gKuriboUnbalanceAnimationFile, &gKuriboRecoverAnimationFile, &gKuriboWaitAnimationFile,
     &gKuriboRunAnimationFile,
 };
 

@@ -144,7 +144,7 @@ data_ov071_02122e8c kind:data(any) addr:0x02122e8c
 _ZTI13daObjCasket_c kind:data(any) addr:0x02122e94
 _ZTS13daObjCasket_c kind:data(any) addr:0x02122ea0
 g_profile_CASKET kind:data(any) addr:0x02122eb0 ambiguous
-data_ov071_02122ecc kind:data(any) addr:0x02122ecc
+sCasketStateTable kind:data(any) addr:0x02122ecc
 data_ov071_02122ef4 kind:data(any) addr:0x02122ef4
 _ZTV13daObjCasket_c kind:data(any) addr:0x02122efc
 gSpiderModelFile kind:bss addr:0x02122f80

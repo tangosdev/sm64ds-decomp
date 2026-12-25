@@ -5,7 +5,7 @@
 #include "Ov007Spring.h"
 #include "nitro/fx/fx_vec.h"
 
-/* func_ov007_020c7560's spring step that holds the link's rest length: adds
+/* PointList_ApplySprings's spring step that holds the link's rest length: adds
  * -r5 times the stretch along the unit from - to direction into each end's
  * force (opposite signs), then damps each end's velocity along that
  * direction by r4. */

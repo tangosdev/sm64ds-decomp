@@ -7,19 +7,18 @@
  *
  * What the code does. The cursor is one 0x1c-byte record,
  * sCursor, that Cursor_Create (called from the init
- * dispatcher, func_ov007_020b7138) allocates with its own state machine and
- * sprite, and Cursor_Destroy (called from func_ov007_020b6f4c, which
- * tears every menu module down) frees. Cursor_Update (called from
- * Menu_Update) runs it: it reads the d-pad with key repeat into dirPressed and a fresh A or
- * START into confirm, ticks the cursor state, and runs Cursor_UpdateState,
- * which picks the next cursor state from the menu's own states[0] /
- * states[1] and the cursor's Cursor_NextState (the per-state move
- * table), or Cursor_UpdateParked while the cursor is parked in state 0xff.
- * Cursor_UpdateMode maps the cursor state to one of six sprite modes and
- * re-dresses the sprite through Cursor_SetSpriteMode;
- * Cursor_Draw places the sprite over the current item with the
- * per-mode offset Cursor_GetModeOffset and eases it back from the last
- * move's nudge; Cursor_TouchItem turns a confirm into a stylus touch on
+ * dispatcher, Ov007MenuHooks::CreateMenu) allocates with its own state machine
+ * and sprite, and Cursor_Destroy (called from Menu_Destroy, which tears every
+ * menu module down) frees. Cursor_Update (called from Menu_Update) runs it: it
+ * reads the d-pad with key repeat into dirPressed and a fresh A or START into
+ * confirm, ticks the cursor state, and runs Cursor_UpdateState, which picks
+ * the next cursor state from the menu's own states[0] / states[1] and the
+ * cursor's Cursor_NextState (the per-state move table), or Cursor_UpdateParked
+ * while the cursor is parked in state 0xff. Cursor_UpdateMode maps the cursor
+ * state to one of six sprite modes and re-dresses the sprite through
+ * Cursor_SetSpriteMode; Cursor_Draw places the sprite over the current item
+ * with the per-mode offset Cursor_GetModeOffset and eases it back from the
+ * last move's nudge; Cursor_TouchItem turns a confirm into a stylus touch on
  * the current item.
  *
  * Edges: the bss words 0x02103360 (the cursor) and 0x02103364 (a confirm
@@ -27,7 +26,7 @@
  * touches the cursor or is called only from one that does
  * (Cursor_GetModeOffset, Cursor_SetSpriteMode). The previous function,
  * FigureScene_LoadModel (bss 0x02103348 / 0x02103354), and the next one,
- * func_ov007_020b3edc (the file loader's release, bss 0x0210336c /
+ * MenuFile_Release (the file loader's release, bss 0x0210336c /
  * 0x02103370), touch none of it.
  *
  * Emission order: mwccarm 2004/b56 emits one .text section per function in
@@ -90,7 +89,7 @@ extern "C" int MessageWindow_IsActive(void);
 extern "C" int func_ov007_020bdeb0(int a);
 extern int InputLock_IsSet(int i);
 extern "C" void Pad_ClearFrameCounts(Ov007Pad *pad);
-extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
+extern "C" void MenuState_Update(Ov007MenuState *state);
 extern "C" void MenuState_Destroy(void *state);
 extern "C" void *MenuState_Create(int initialState);
 
@@ -637,7 +636,7 @@ void Cursor_Create(void) {
     Ov007Sprite *sprite;
     if (sCursor != 0)
         return;
-    sCursor = (Ov007Cursor *)func_ov007_020c3df4(0, 0x1c);
+    sCursor = (Ov007Cursor *)MenuMem_Alloc(0, 0x1c);
     sCursor->state = (Ov007MenuState *)MenuState_Create(0xff);
     sCursor->sprite = Sprite_Create(1);
     sCursor->mode = 1;
@@ -660,7 +659,7 @@ void Cursor_Destroy(void) {
         return;
     MenuState_Destroy(sCursor->state);
     Sprite_Destroy(sCursor->sprite);
-    func_ov007_020c3d1c(sCursor);
+    MenuMem_Free(sCursor);
     sCursor = 0;
 }
 
@@ -706,7 +705,7 @@ void Cursor_Update(TPData *sample) {
             accept = 1;
     }
     sCursor->confirm = accept;
-    func_ov007_020c92d0(sCursor->state);
+    MenuState_Update(sCursor->state);
 
     if (sCursor->state->currentState != 0xff) {
         Cursor_UpdateState();

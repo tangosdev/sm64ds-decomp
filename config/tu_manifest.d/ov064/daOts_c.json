@@ -54,7 +54,7 @@
       "ordinal": 4
     },
     {
-      "symbol": "_ZN7daOts_c19func_ov064_0211616cEv",
+      "symbol": "_ZN7daOts_c15UpdateDeathSinkEv",
       "address": "0x0211616c",
       "size": "0x000000b4",
       "legacy_source": "src/func_ov064_0211616c.c",

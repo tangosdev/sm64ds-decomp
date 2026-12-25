@@ -717,7 +717,7 @@
       "evidence": "animation resource handle constructed with file ID 0x801a"
     },
     {
-      "symbol": "data_ov002_0211092c",
+      "symbol": "gStarBoxModelFile",
       "address": "0x0211092c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -805,7 +805,7 @@
       "address": "0x0211099c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated destructor-registration node for data_ov002_0211092c"
+      "evidence": "compiler-generated destructor-registration node for gStarBoxModelFile"
     },
     {
       "symbol": "@2228",
@@ -876,7 +876,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold PlaceCameraOnRing and the one that held OnBounceLand; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold RelinkMarker and the one that held ReturnToHome; kept the first, the other is commented out for review -- RESOLVED: the mangled call was converted to a dActor_c member call through include/dActor_c.h, so neither spelling of this extern survives in the promoted TU.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7fBase_c18MarkForDestructionEv' differs between the legacy file that used to hold FinishCollection and the one that held ReturnToHome; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02035860' differs between the legacy file that used to hold RelinkMarker and the one that held ReturnToHome; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'dBgCh_Actr_SetActorPosAndPrevPos' differs between the legacy file that used to hold RelinkMarker and the one that held ReturnToHome; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'StopMotion' differs between the legacy file that used to hold RelinkMarker and the one that held ReturnToHome; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SetDefaultGravity' differs between the legacy file that used to hold UpdateWater and the one that held ReturnToHome; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'StopMotion' differs between the legacy file that used to hold RelinkMarker and the one that held CollectByEgg; kept the first, the other is commented out for review",
@@ -964,8 +964,8 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN17dExtSimpleModel_c8LoadFileER13SharedFilePtr' differs between the legacy file that used to hold LoadSilverStarAndNumber and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review -- RESOLVED: no declaration of this symbol survives in the promoted TU; every use is now a real member call through the class header.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'IsStarCollectedInCurLevel' differs between the legacy file that used to hold _ZN8daStar_c13AddStarMarkerEv and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7fBase_c18MarkForDestructionEv' differs between the legacy file that used to hold FinishCollection and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0210d9a8' differs between the legacy file that used to hold _ZN12daStarBase_c16CleanupResourcesEv and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov002_0211092c' differs between the legacy file that used to hold _ZN12daStarBase_c16CleanupResourcesEv and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gNumberModelFile' differs between the legacy file that used to hold _ZN12daStarBase_c16CleanupResourcesEv and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gStarBoxModelFile' differs between the legacy file that used to hold _ZN12daStarBase_c16CleanupResourcesEv and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2d8' differs between the legacy file that used to hold PickTalkState and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2f8' differs between the legacy file that used to hold OnBounceLand and the one that held _ZN12daStarBase_c13InitResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2d8' differs between the legacy file that used to hold PickTalkState and the one that held _ZN8daStar_c13InitResourcesEv; kept the first, the other is commented out for review",
@@ -1717,7 +1717,7 @@
       "source": "0x0210709c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0211092c",
+      "symbol": "gStarBoxModelFile",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0211092c"

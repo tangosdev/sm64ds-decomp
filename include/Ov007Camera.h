@@ -54,7 +54,7 @@ typedef struct Ov007Camera {
     /* 0xd4: a u16 angle; the sine table is indexed with it >> 4 */
     unsigned short fovy;
 #ifdef __cplusplus
-    void func_ov007_020bfbdc();
+    void ResetFadeModel();
 #endif
 } Ov007Camera;
 

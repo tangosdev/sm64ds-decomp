@@ -63,7 +63,7 @@ int SurfaceInfo_TestFlag0x20(int *);
 /* maths and the still-unnamed helpers */
 extern "C" int AngleDiff(int, int);
 u8 NumStars(void);
-extern "C" int func_02013890(int, int);
+extern "C" int IsMinigameKeyCollected(int, int);
 void AddGlowingRabbitFound(void);
 void func_02012694(unsigned int id, const Vector3 *pos);
 extern "C" void func_0203c178(void *, int, int, int);
@@ -97,14 +97,14 @@ extern AnimFile gMipRunEdAnimationFile;
 extern AnimFile gMipRunStAnimationFile;
 extern AnimFile gMipWaitAnimationFile;
 extern Vector3 data_ov085_021306ec[4];
-extern MipStatePair data_ov085_021306cc;
-extern MipStatePair data_ov085_0213066c;
-extern MipStatePair data_ov085_0213067c;
-extern MipStatePair data_ov085_0213069c;
-extern MipStatePair data_ov085_021306ac;
-extern MipStatePair data_ov085_021306bc;
-extern MipStatePair data_ov085_021306dc;
-extern MipStatePair data_ov085_0213068c;
+extern MipStatePair sMipIdleState;
+extern MipStatePair sMipStartleState;
+extern MipStatePair sMipFleeState;
+extern MipStatePair sMipRestState;
+extern MipStatePair sMipCaughtState;
+extern MipStatePair sMipReleasedState;
+extern MipStatePair sMipTalkState;
+extern MipStatePair sMipSaveTalkState;
 extern daMip_cStateFn data_ov085_02130074;
 extern daMip_cStateFn data_ov085_02130044;
 extern daMip_cStateFn data_ov085_02130084;
@@ -173,8 +173,8 @@ int daMip_c::TestWaterBelow()
    (mCatchState) goes to Released instead of Caught. */
 void daMip_c::UpdateGrab()
 {
-    extern MipStatePair data_ov085_021306ac;
-    extern MipStatePair data_ov085_021306bc;
+    extern MipStatePair sMipCaughtState;
+    extern MipStatePair sMipReleasedState;
 
     unsigned int id = mdCcAc_c.otherOwner;
     if (id == 0) return;
@@ -188,9 +188,9 @@ void daMip_c::UpdateGrab()
     mTalkingPlayer = o;
     mdCcAc_c.flags |= 2;
     if (mCatchState == 0) {
-        SetState(&data_ov085_021306ac);
+        SetState(&sMipCaughtState);
     } else {
-        SetState(&data_ov085_021306bc);
+        SetState(&sMipReleasedState);
     }
 }
 
@@ -199,9 +199,9 @@ void daMip_c::UpdateGrab()
    Message::DisplaySaving, then Released. */
 int daMip_c::StateSaveTalkMain()
 {
-    extern unsigned char data_0209d684;
+    extern unsigned char gMessageResult;
     extern unsigned char data_0209d660;
-    extern MipStatePair data_ov085_021306bc;
+    extern MipStatePair sMipReleasedState;
 
     daPly_c *player = mSaveTalkPlayer;
     Vector3 vec;
@@ -211,7 +211,7 @@ int daMip_c::StateSaveTalkMain()
     mTargetAngY = Vec3_HorzAngle(&mPos, &player->mPos);
     ApproachAngle(&mPrevAngle.y, mTargetAngY, 1, 0x500, 0x500);
 
-    gb = data_0209d684;
+    gb = gMessageResult;
     vec = mPos;
     vec.y += 0x3c000;
 
@@ -233,7 +233,7 @@ int daMip_c::StateSaveTalkMain()
                 func_02012790(0x98);
                 player->mStateFlags &= ~0x800;
                 Message::EndTalk();
-                SetState(&data_ov085_021306bc);
+                SetState(&sMipReleasedState);
             }
         }
         break;
@@ -241,7 +241,7 @@ int daMip_c::StateSaveTalkMain()
         if (data_0209d660 == 0) {
             player->mStateFlags &= ~0x800;
             Message::EndTalk();
-            SetState(&data_ov085_021306bc);
+            SetState(&sMipReleasedState);
         }
         break;
     }
@@ -262,7 +262,7 @@ int daMip_c::StateSaveTalkInit()
    Faces mSaveTalkPlayer, picks the line from mRabbitId, then Released. */
 int daMip_c::StateTalkMain()
 {
-    extern MipStatePair data_ov085_021306bc;
+    extern MipStatePair sMipReleasedState;
 
     daPly_c *player;
     Vector3 pos;
@@ -298,7 +298,7 @@ int daMip_c::StateTalkMain()
     default:
         if (Sound::PlaySub(0x26, 0x7f, 0, 0x7444, 0)) {
             Message::EndTalk();
-            SetState(&data_ov085_021306bc);
+            SetState(&sMipReleasedState);
         }
         break;
     }
@@ -316,7 +316,7 @@ int daMip_c::StateTalkInit()
    and re-opens the conversation through StartTalk. */
 int daMip_c::StateReleasedMain()
 {
-    extern MipStatePair data_ov085_021306dc;
+    extern MipStatePair sMipTalkState;
 
     unsigned short h;
     daPly_c *o;
@@ -363,7 +363,7 @@ int daMip_c::StateReleasedMain()
                 mSaveTalkPlayer = o;
                 o = mSaveTalkPlayer;
                 if (o->StartTalk(*this, 0) != 0) {
-                    SetState(&data_ov085_021306dc);
+                    SetState(&sMipTalkState);
                 }
             }
         }
@@ -390,9 +390,9 @@ int daMip_c::StateReleasedInit()
    branch that runs once all eight glowing rabbits are found. */
 int daMip_c::StateCaughtMain()
 {
-    extern MipStatePair data_ov085_021306cc;
-    extern MipStatePair data_ov085_021306bc;
-    extern MipStatePair data_ov085_0213068c;
+    extern MipStatePair sMipIdleState;
+    extern MipStatePair sMipReleasedState;
+    extern MipStatePair sMipSaveTalkState;
     extern u8 data_0209d660;
     extern u8 data_0209d6bc;
 
@@ -406,7 +406,7 @@ int daMip_c::StateCaughtMain()
 
     pl = mTalkingPlayer;
     if (pl == 0) {
-        SetState(&data_ov085_021306cc);
+        SetState(&sMipIdleState);
         return 1;
     }
 
@@ -428,7 +428,7 @@ int daMip_c::StateCaughtMain()
             soundId = 0;
 
             if (mRabbitId != 7) {
-                if (func_02013890(mRabbitId, pl->param1) == 0) {
+                if (IsMinigameKeyCollected(mRabbitId, pl->param1) == 0) {
                     if (pl->param1 != 3) {
                         Message::PrepareTalk();
                         Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, false);
@@ -500,7 +500,8 @@ int daMip_c::StateCaughtMain()
 
     if (pl->GetTalkState() != -1) {
         if (data_0209d660 != 0 && data_0209d6bc == 9 &&
-            (mRabbitId == 7 || func_02013890(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
+            (mRabbitId == 7 || IsMinigameKeyCollected(mRabbitId, pl->param1) == 0 ||
+             mIsGlowing != 0)) {
             Sound::PlaySub(0x27, 0x12, 0, 0x8777, false);
         }
         return 1;
@@ -521,11 +522,11 @@ int daMip_c::StateCaughtMain()
         func_02012790(0xa);
         mTalkState = 0;
         mTalkingPlayer = 0;
-        SetState(&data_ov085_021306bc);
+        SetState(&sMipReleasedState);
         return 1;
     }
 
-    if (func_02013890(mRabbitId, pl->param1) == 0 ||
+    if (IsMinigameKeyCollected(mRabbitId, pl->param1) == 0 ||
         (mIsGlowing != 0 && SaveData::NumGlowingRabbitsFound() == 7)) {
         posR = mPos;
         {
@@ -558,11 +559,11 @@ int daMip_c::StateCaughtMain()
     mTalkingPlayer = 0;
 
     if (mIsGlowing == 0 || SaveData::NumGlowingRabbitsFound() == 8) {
-        SetState(&data_ov085_021306bc);
+        SetState(&sMipReleasedState);
     } else {
         pl->mStateFlags |= 0x800;
         mSaveTalkPlayer = pl;
-        SetState(&data_ov085_0213068c);
+        SetState(&sMipSaveTalkState);
     }
     return 1;
 }
@@ -580,10 +581,10 @@ int daMip_c::StateCaughtInit()
 
 int daMip_c::StateRestMain()
 {
-    extern MipStatePair data_ov085_021306cc;
+    extern MipStatePair sMipIdleState;
 
     if (mAnmModel.Finished() != 0) {
-        SetState(&data_ov085_021306cc);
+        SetState(&sMipIdleState);
     }
     return 1;
 }
@@ -599,7 +600,7 @@ int daMip_c::StateRestInit()
 /* Runs the path away from the player. Dust or splash at a node, steps
    mPathDir, and falls back to Rest past 0x4b0000. */
 int daMip_c::StateFleeMain() {
-    extern MipStatePair data_ov085_0213069c;
+    extern MipStatePair sMipRestState;
 
     daPly_c *pl;
     s32 len;
@@ -613,7 +614,7 @@ int daMip_c::StateFleeMain() {
            `Vector3 v = pl->mPos;` grows StateFleeMain 0x2a8 -> 0x2b0. */
         VecFx32 v = pl->mPos;
         if (Vec3_Dist(&mPos, &v) > 0x4b0000) {
-            SetState(&data_ov085_0213069c);
+            SetState(&sMipRestState);
             return 1;
         }
     }
@@ -741,10 +742,10 @@ int daMip_c::StateFleeInit()
 
 int daMip_c::StateStartleMain()
 {
-    extern MipStatePair data_ov085_0213067c;
+    extern MipStatePair sMipFleeState;
 
     if (mAnmModel.Finished() != 0)
-        SetState(&data_ov085_0213067c);
+        SetState(&sMipFleeState);
     return 1;
 }
 
@@ -765,7 +766,7 @@ int daMip_c::StateIdleMain()
        that is what loads mFloorY, mPos.z, mPos.x in the ROM's order and keeps
        the three stores. Vector3's empty destructor emits no cleanup; its D1
        is already this TU's deadstrip-duplicate (Behavior's locals). */
-    extern MipStatePair data_ov085_0213066c;
+    extern MipStatePair sMipStartleState;
     extern AnimFile gMipRunAnimationFile;
     extern AnimFile gMipRunEdAnimationFile;
     extern AnimFile gMipWaitAnimationFile;
@@ -797,7 +798,7 @@ int daMip_c::StateIdleMain()
         }
         if (!cond) {
             mHorzSpeed = 0;
-            SetState(&data_ov085_0213066c);
+            SetState(&sMipStartleState);
             return 1;
         }
     }
@@ -1037,10 +1038,10 @@ int daMip_c::Behavior()
     extern s8 gCurrentAreaId;
     extern dActor_c *gCastleKeyRabbit;
     extern AnimFile gMipWaitAnimationFile;
-    extern MipStatePair data_ov085_0213068c;
-    extern MipStatePair data_ov085_021306ac;
-    extern MipStatePair data_ov085_021306bc;
-    extern MipStatePair data_ov085_021306dc;
+    extern MipStatePair sMipSaveTalkState;
+    extern MipStatePair sMipCaughtState;
+    extern MipStatePair sMipReleasedState;
+    extern MipStatePair sMipTalkState;
 
     daPly_c *player;
 
@@ -1084,7 +1085,7 @@ int daMip_c::Behavior()
                         Message::PrepareTalk();
                         t = mRabbitId;
                         if (t != 7) {
-                            if (func_02013890(t, talker->param1) == 0) {
+                            if (IsMinigameKeyCollected(t, talker->param1) == 0) {
                                 Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, 0);
                                 if (mRabbitId != 6) { soundId = 0x162; messageId = 0x11e; }
                                 else { soundId = 0x160; messageId = 0x126; }
@@ -1133,7 +1134,7 @@ int daMip_c::Behavior()
         }
         UpdateMatrixAndShadow();
         mCatchState = 2;
-        SetState(&data_ov085_021306ac);
+        SetState(&sMipCaughtState);
         mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
         if (mTalkingPlayer == 0)
             mTalkingPlayer = ClosestPlayer();
@@ -1142,9 +1143,9 @@ int daMip_c::Behavior()
 
     if (mCatchState != 0) {
         void *p = (void *)mState;
-        if (p != &data_ov085_021306ac && p != &data_ov085_0213068c && p != &data_ov085_021306bc &&
-            p != &data_ov085_021306dc) {
-            SetState(&data_ov085_021306ac);
+        if (p != &sMipCaughtState && p != &sMipSaveTalkState && p != &sMipReleasedState &&
+            p != &sMipTalkState) {
+            SetState(&sMipCaughtState);
             mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
         }
         mHorzSpeed = 0;
@@ -1169,17 +1170,17 @@ int daMip_c::Behavior()
         UpdateMirrorShadow();
 
     if (!IsFlagSet(this, 0x4000)) {
-        if ((void *)mState != &data_ov085_021306ac || mCatchState != 0)
+        if ((void *)mState != &sMipCaughtState || mCatchState != 0)
             UpdatePos(&mdCcAc_c);
         mAngle.x = mPrevAngle.x;
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;
         UpdateWMClsn(mWithMeshClsn, 0);
-        if ((void *)mState != &data_ov085_021306ac)
+        if ((void *)mState != &sMipCaughtState)
             UpdateGrab();
     }
 
-    if ((void *)mState != &data_ov085_021306ac) {
+    if ((void *)mState != &sMipCaughtState) {
         mdCcAc_c.Clear();
         mdCcAc_c.Update();
     }
@@ -1196,7 +1197,7 @@ int daMip_c::InitResources()
     extern AnimFile gMipWaitAnimationFile;
     extern ModelFile gMipKeyModelFile;
     extern ModelFile gMipModelFile;
-    extern MipStatePair data_ov085_021306cc;
+    extern MipStatePair sMipIdleState;
     extern s32 data_ov085_021305ac;
     extern s8 gCurrentSublevel;
 
@@ -1288,7 +1289,7 @@ int daMip_c::InitResources()
             v = ((daPly_c *)closest)->param1;
             if (gCurrentSublevel == 0x32)
                 v = 1;
-            if (func_02013890(mRabbitId, v) != 0 && data_ov085_021305ac < 8) {
+            if (IsMinigameKeyCollected(mRabbitId, v) != 0 && data_ov085_021305ac < 8) {
                 u32 rnd = (u32)RandomIntInternal(&data_0209e650.value) >> 8;
                 if (NumStars() >= 0x51) {
                     if (((daPly_c *)closest)->param1 == 3) {
@@ -1320,7 +1321,7 @@ int daMip_c::InitResources()
             mFlags = 0x8280;
     }
     mMaterialColor = (mColorVariant << 1) + mAnmModel.data.materials->texImageParam;
-    SetState(&data_ov085_021306cc);
+    SetState(&sMipIdleState);
     return 1;
 }
 
@@ -1358,12 +1359,12 @@ Vector3 data_ov085_021306ec[4] = {
     Vector3(0x2b000, -0x2a000, 0x18000),
     Vector3(0x30000, -0xa000, 0x32000),
 };
-MipStatePair data_ov085_021306cc = {data_ov085_02130074, data_ov085_02130044};
-MipStatePair data_ov085_0213066c = {data_ov085_02130084, data_ov085_02130094};
-MipStatePair data_ov085_0213067c = {data_ov085_021300b4, data_ov085_0213003c};
-MipStatePair data_ov085_0213069c = {data_ov085_0213005c, data_ov085_02130064};
-MipStatePair data_ov085_021306ac = {data_ov085_0213007c, data_ov085_0213008c};
-MipStatePair data_ov085_021306bc = {data_ov085_02130054, data_ov085_0213009c};
-MipStatePair data_ov085_021306dc = {data_ov085_0213006c, data_ov085_0213004c};
-MipStatePair data_ov085_0213068c = {data_ov085_021300ac, data_ov085_021300a4};
+MipStatePair sMipIdleState = {data_ov085_02130074, data_ov085_02130044};
+MipStatePair sMipStartleState = {data_ov085_02130084, data_ov085_02130094};
+MipStatePair sMipFleeState = {data_ov085_021300b4, data_ov085_0213003c};
+MipStatePair sMipRestState = {data_ov085_0213005c, data_ov085_02130064};
+MipStatePair sMipCaughtState = {data_ov085_0213007c, data_ov085_0213008c};
+MipStatePair sMipReleasedState = {data_ov085_02130054, data_ov085_0213009c};
+MipStatePair sMipTalkState = {data_ov085_0213006c, data_ov085_0213004c};
+MipStatePair sMipSaveTalkState = {data_ov085_021300ac, data_ov085_021300a4};
 int data_ov085_021305ac = SaveData::NumGlowingRabbitsFound();

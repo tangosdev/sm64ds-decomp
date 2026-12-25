@@ -18,7 +18,7 @@
  *   form.
  * - The companion Spawn passes mPos itself (a real Vector3 local changes
  *   codegen, unlike the star Spawn's).
- * - Vec3_* helpers, func_020138dc / func_02013a44,
+ * - Vec3_* helpers, func_020138dc / IsCapHeldByToad,
  *   ObjectMessageIDToActualMessageID, IsStarCollectedInCurLevel,
  *   NumStars and gCurrentSublevel / gSaveBlock keep linker names; the
  *   ov002 file handles stay address-named.
@@ -64,9 +64,9 @@ extern "C" {
 extern const u8 data_ov085_0212f27c[4] = {20, 40, 60, 0}; /* star-count requirement table */
 
 /* ov002 statics -- the three models the variant-1 Toad preloads */
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 
 /* arm9 statics */
 extern s8 gCurrentSublevel;
@@ -77,7 +77,7 @@ extern s8 gCurrentSublevel;
 s32 AngleDiff(s32 a, s32 b);
 
 /* game state */
-int func_02013a44(void);
+int IsCapHeldByToad(void);
 int ObjectMessageIDToActualMessageID(s16 id);
 }
 int func_020138dc(void);
@@ -122,7 +122,7 @@ int daKinopio_c::GetMessageID() {
         }
     }
 
-    if (mVariant == 1 && func_02013a44() != 0) {
+    if (mVariant == 1 && IsCapHeldByToad() != 0) {
         int playerParam = player->param1;
         int message = 0xb0a;
         message += playerParam;
@@ -195,7 +195,7 @@ void daKinopio_c::St_Talk_Main()
         }
     }
 
-    if (mVariant == 1 && func_02013a44() != 0) {
+    if (mVariant == 1 && IsCapHeldByToad() != 0) {
         u32 id = mCapUniqueID;
         if (id != 0) {
             dActor_c *found = dActor_c::FindWithID(id);
@@ -317,9 +317,9 @@ void daKinopio_c::UpdateModelPose()
 int daKinopio_c::CleanupResources()
 {
     if (mVariant == 1) {
-        data_ov002_0210da40.Release();
-        data_ov002_0210d9a0.Release();
-        data_ov002_0210d9c0.Release();
+        gMarioCapModelFile.Release();
+        gLuigiCapModelFile.Release();
+        gWarioCapModelFile.Release();
     }
     gKinopioModelFile.Release();
     gKinopioIdleAnimFile.Release();
@@ -473,10 +473,10 @@ int daKinopio_c::InitResources()
         mMessageID = 0;
     mCapUniqueID = 0;
     if (mVariant == 1) {
-        dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-        dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
-        if (func_02013a44() != 0) {
+        dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+        dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+        dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
+        if (IsCapHeldByToad() != 0) {
             daPly_c *player = ClosestPlayer();
             if (player != 0) {
                 u32 param = 0xd;

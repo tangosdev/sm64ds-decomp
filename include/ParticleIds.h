@@ -23,8 +23,8 @@
  *    dActor_c::HugeLandingDust spawns 0xb1 (radius 8.0, 10 per burst, larger
  *    scale, 30 frames), each through a *At helper whose decomp name is the
  *    other one's: HugeLandingDustAt spawns 0xb2.
- *  - kPtclGroundPuff: emitter on a circle rim, radius 1.0, 18 frames.  func_0200fc44 spawns it 25.0
- *    above a (raycast) ground point.  Seen at runtime on Mario's landing
+ *  - kPtclGroundPuff: emitter on a circle rim, radius 1.0, 18 frames.  GroundPuffAt
+ *    spawns it 25.0 above a (raycast) ground point.  Seen at runtime on Mario's landing
  *    (daPly_c::St_Land_Init); the non-Mega player's hurt, thrown and
  *    punch/kick states reach it through the same helper, all skipped in
  *    shallow water (Mega gets kPtclMegaGroundPuff instead).
@@ -63,7 +63,7 @@ enum ParticleId {
     kPtclBobOmbExplodeE = 0x018,        /* daBmb_c::Explode */
     kPtclBobOmbFuse = 0x019,            /* daBmb_c::UpdateAttachedPose */
     kPtclKingBobOmbDefeat = 0x01a,      /* daBombking_c::func_ov078_021238ac */
-    kPtclBossLandingDust = 0x01b,       /* func_0200fa04 */
+    kPtclBossLandingDust = 0x01b,       /* BossLandingDustAt */
     kPtclWaterBombBurstA = 0x01c,       /* daWbm_c::CheckContact */
     kPtclWaterBombBurstB = 0x01d,       /* daWbm_c::CheckContact */
     kPtclChompGateBreak = 0x01e,        /* daObjWanwanShutter_c::Break */
@@ -96,10 +96,10 @@ enum ParticleId {
     kPtclDemoDescendB = 0x03c,          /* daDemo_c::UpdateDescent */
     kPtclDemoDescendC = 0x03d,          /* daDemo_c::UpdateDescent */
     kPtclEndingStarSparkle = 0x03e,     /* StaffRoll::SpawnSparkle */
-    kPtclYoshiEggBreakA = 0x03f,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakB = 0x040,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakC = 0x041,        /* func_ov002_020edca4 */
-    kPtclYoshiEggBreakD = 0x042,        /* func_ov002_020edca4 */
+    kPtclYoshiEggBreakA = 0x03f,        /* daYegg_c::Burst */
+    kPtclYoshiEggBreakB = 0x040,        /* daYegg_c::Burst */
+    kPtclYoshiEggBreakC = 0x041,        /* daYegg_c::Burst */
+    kPtclYoshiEggBreakD = 0x042,        /* daYegg_c::Burst */
     kPtclKnockAwayA = 0x043,            /* daBrq_c::EnterDefeatedState */
     kPtclKnockAwayB = 0x044,            /* daBrq_c::EnterDefeatedState */
     kPtclMrIBeamBurst = 0x045,          /* daEyBm_c::SpawnDestroyEffect */
@@ -193,7 +193,7 @@ enum ParticleId {
     kPtclBowserDefeatB = 0x0ae,         /* daKpa_c::func_ov060_021135fc */
     kPtclHugeLandingDust = 0x0b1,       /* dActor_c::HugeLandingDust */
     kPtclLandingDust = 0x0b2,           /* dActor_c::LandingDust */
-    kPtclGroundPuff = 0x0b3,            /* dActor_c::func_0200fc44 */
+    kPtclGroundPuff = 0x0b3,            /* dActor_c::GroundPuffAt */
     kPtclKeyTrailA = 0x0b4,             /* daObjKey_c::StateFlyToCenter */
     kPtclKeyTrailB = 0x0b5,             /* daObjKey_c::StateFlyToCenter */
     kPtclKeyTrailC = 0x0b6,             /* daObjKey_c::StateFlyToCenter */

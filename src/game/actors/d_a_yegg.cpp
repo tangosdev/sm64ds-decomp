@@ -3,14 +3,14 @@
  *
  * The egg a Yoshi carries and throws. The state table at 0x02110a5c holds
  * two member-function pointers per state, enter and execute (see daYegg_State
- * in daYegg_c.h), and the state number is mState: func_ov002_020ed63c installs
+ * in daYegg_c.h), and the state number is mState: SetState installs
  * a state and runs its enter, RunState runs the current execute
  * from Behavior. An egg in state 0 trails the player (mPlayer;
  * ExecuteFollowPlayer, EnterFollowPlayer); daPly_c::St_YoshiPower_Init takes
  * one from the daPly_c's held-object queue, sets its 0x100 flag bit and enters
  * state 1, where it homes on the nearest actor not yet targeted
  * (FindTarget), and on contact or
- * after five payouts it bursts (func_ov002_020edca4), paying out coins, a
+ * after five payouts it bursts (Burst), paying out coins, a
  * blue coin or the tracked star as param1 asks (HasStarPayout /
  * 020ec628 / 020ec640 read the bits of mParamHigh, which is param1 >> 4).
  * param1 bits 0-1 are the starting state (and the egg's size), bits 4-5 the
@@ -35,10 +35,8 @@
  *
  * `#pragma defer_codegen off` keeps this file in ROM order.
  *
- * The twenty-four self-first helpers are real daYegg_c members; the two
- * called from daPly_c code (func_ov002_020ed63c by St_YoshiPower_Init,
- * func_ov002_020edca4 by d_a_ply_methods.cpp) stay free. All keep their address-based
- * names; the comments say what each does, not what the original called it.
+ * The twenty-four self-first helpers are real daYegg_c members; daPly_c
+ * calls two of them on an egg, SetState and Burst.
  *
  * Actor targeting uses dActor_c's existing virtual interfaces: slot 30 returns
  * the aim position, and slot 20 supplies the integer query used by the variant.
@@ -125,7 +123,7 @@ extern const s16 data_ov002_021000a8[];
 /* local extern: math/MtxStack.h's spellings of the Matrix4x3_ calls below
    clash with these. */
 
-extern int func_02035638(dBgCh_Actr *clsn);
+extern int dBgCh_Actr_HasUnderResult(dBgCh_Actr *clsn);
 extern ModelFile gYoshiEggModelFile;
 extern ModelFile gYoshiCubeEggModelFile;
 extern SharedFilePtr *const data_ov002_021000a0[2];
@@ -335,7 +333,7 @@ void daYegg_c::SpawnBlueCoins(const Vector3 *b, int count, int sl, short heading
 void daYegg_c::ExecuteDrop() {
     UpdatePos(&mdCcAc_c);
     if (mWithMeshClsn.IsOnGround())
-        this->func_ov002_020edca4();
+        this->Burst();
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     mdCcAc_c.Clear();
 }
@@ -435,7 +433,7 @@ void daYegg_c::SeekStraight() {
         b = ((o->mFlags & 0x10000000) != 0);
         if (b == 0) {
             PayOut();
-            this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+            this->SetState(daYegg_STATE_SEEK);
             return;
         }
     }
@@ -445,7 +443,7 @@ void daYegg_c::SeekStraight() {
     if (b == 0) {
         b = ((fb0 & daYegg_FLAG_DROPPED) != 0);
         if (b != 0) {
-            this->func_ov002_020ed63c(daYegg_STATE_DROP);
+            this->SetState(daYegg_STATE_DROP);
         } else {
             b = ((fb0 & daYegg_FLAG_FLYING) != 0);
             if (b != 0) {
@@ -461,15 +459,15 @@ void daYegg_c::SeekStraight() {
                 if (HandleCylinderHit() != 0)
                     return;
                 onwall = mWithMeshClsn.IsOnWall();
-                if ((onwall | func_02035638(&mWithMeshClsn)) != 0) {
-                    this->func_ov002_020edca4();
+                if ((onwall | dBgCh_Actr_HasUnderResult(&mWithMeshClsn)) != 0) {
+                    this->Burst();
                     return;
                 }
             }
         }
     }
     if (IsStalled() != 0) {
-        this->func_ov002_020edca4();
+        this->Burst();
         return;
     }
     mdCcAc_c.Clear();
@@ -508,12 +506,12 @@ void daYegg_c::SeekHoming() {
     if (o != 0) {
         b = ((o->mFlags & 0x10000000) != 0);
         if (b == 0) {
-            this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+            this->SetState(daYegg_STATE_SEEK);
             return;
         }
     }
     if (mTargetId != 0 && o == 0) {
-        this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+        this->SetState(daYegg_STATE_SEEK);
         return;
     }
     fb0 = mFlags;
@@ -522,13 +520,13 @@ void daYegg_c::SeekHoming() {
     if (b == 0) {
         b = ((fb0 & daYegg_FLAG_DROPPED) != 0);
         if (b != 0) {
-            this->func_ov002_020ed63c(daYegg_STATE_DROP);
+            this->SetState(daYegg_STATE_DROP);
         } else {
             b = ((fb0 & daYegg_FLAG_FLYING) != 0);
             if (b != 0) {
                 if (mWithMeshClsn.GetResultFlag1() != 0) {
                     HandleWallHit((int)&mWithMeshClsn);
-                    this->func_ov002_020edca4();
+                    this->Burst();
                     return;
                 }
                 if (o != 0) {
@@ -541,11 +539,11 @@ void daYegg_c::SeekHoming() {
                         case ACTOR_KURIBO_L:
                         case ACTOR_WANWAN:
                         case ACTOR_WANWAN2:
-                            this->func_ov002_020edca4();
+                            this->Burst();
                             return;
                         default:
                             PayOut();
-                            this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+                            this->SetState(daYegg_STATE_SEEK);
                             return;
                         }
                     }
@@ -559,7 +557,7 @@ void daYegg_c::SeekHoming() {
         }
     }
     if (IsStalled() != 0) {
-        this->func_ov002_020edca4();
+        this->Burst();
         return;
     }
     mdCcAc_c.Clear();
@@ -615,7 +613,7 @@ void daYegg_c::EnterSeek() {
     } else {
         if (mTargetedCount) {
             if (!func_ov002_020ec654())
-                this->func_ov002_020edca4();
+                this->Burst();
         }
     }
     mdCcAc_c.Init(this, 0x64000, 0xc8000, 0x202000, 0);
@@ -832,11 +830,11 @@ void daYegg_c::EnterFollowPlayer() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 19 -- func_ov002_020ed63c, 0x020ed63c, size 0x48 */
+/* ROM ordinal 19 -- SetState, 0x020ed63c, size 0x48 */
 /* -------------------------------------------------------------------------- */
 /* Switches to state `i` and runs that state's enter handler. daPly_c's
  * St_YoshiPower_Init calls it with state 1 on the egg it holds. */
-void daYegg_c::func_ov002_020ed63c(int i) {
+void daYegg_c::SetState(int i) {
     mState = i;
     int j = mState;
     (this->*data_ov002_02110a5c[j].pmf[0])();
@@ -1022,7 +1020,7 @@ int daYegg_c::FindTarget(int a1, int best) {
 
     if (mTargetedCount >= 5) {
         if (func_ov002_020ec654() == 0) {
-            this->func_ov002_020edca4();
+            this->Burst();
         }
         return 0;
     }
@@ -1067,7 +1065,7 @@ int daYegg_c::FindTarget(int a1, int best) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 26 -- func_ov002_020edca4, 0x020edca4, size 0x120 */
+/* ROM ordinal 26 -- Burst, 0x020edca4, size 0x120 */
 /* -------------------------------------------------------------------------- */
 /* recovered: shared common types, declarations from a shared header */
 /* recovered: shared common types */
@@ -1077,9 +1075,8 @@ int daYegg_c::FindTarget(int a1, int best) {
  * which SeekNewMarker then takes together with the daPly_c. It then
  * starts four particle effects (ids 0x3f to 0x42) at the egg, marks the egg
  * for destruction, plays Sound::PlayCharVoice id 0x103 at its camera-space
- * position and sets mBurstDone. d_a_ply_methods.cpp still calls the free
- * function on the held egg. */
-void daYegg_c::func_ov002_020edca4() {
+ * position and sets mBurstDone. daPly_c calls it on its eggs too. */
+void daYegg_c::Burst() {
     struct Vector3 pos;
     char* spawned;
     int xv, zv, yv, sy;
@@ -1155,7 +1152,7 @@ int daYegg_c::HandleCylinderHit() {
                 if (IsPlayerActor(actor)) {
                     flags = mdCcAc_c.hitFlags;
                     if (flags & 0x8000) {
-                        this->func_ov002_020ed63c(daYegg_STATE_DROP);
+                        this->SetState(daYegg_STATE_DROP);
                         return 1;
                     }
                     if (!(flags & 0x26fe0)) {
@@ -1176,7 +1173,7 @@ int daYegg_c::HandleCylinderHit() {
             case ACTOR_KURIBO_L:
             case ACTOR_WANWAN:
             case ACTOR_WANWAN2:
-                this->func_ov002_020edca4();
+                this->Burst();
                 return 1;
             }
 
@@ -1187,7 +1184,7 @@ int daYegg_c::HandleCylinderHit() {
             }
             if (other == actor) {
                 PayOut();
-                this->func_ov002_020ed63c(daYegg_STATE_SEEK);
+                this->SetState(daYegg_STATE_SEEK);
                 return 1;
             }
         }
@@ -1276,7 +1273,7 @@ int daYegg_c::Behavior()
     if (mPayoutDone[mPayoutIdx] != 0)
         mPayoutIdx++;
     if (mPayoutIdx >= 5) {
-        this->func_ov002_020edca4();
+        this->Burst();
     }
     return 1;
 }
@@ -1392,7 +1389,7 @@ daYegg_c *daYegg_c_classInit(void) {
     return new daYegg_c;
 }
 
-/* The state table func_ov002_020ed63c / RunState dispatch
+/* The state table SetState / RunState dispatch
    through: two member-function pointers per state, enter then execute.
    Retail stores the records as compiler temporaries in .data
    (0x0210ad38..0x0210ad78) and the live table in .bss. */

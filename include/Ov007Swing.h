@@ -14,7 +14,7 @@ struct Ov007Swing;
 typedef struct Ov007SwingParams {
     int chainLength;    /* 0x00: points in the chain */
     int chainPointMass; /* 0x04: Q12 */
-    /* 0x08/0x0c: the chain's spring, through func_ov007_020c7560 (mode 2,
+    /* 0x08/0x0c: the chain's spring, through PointList_ApplySprings (mode 2,
      * Link_ApplyOffsetSpringXY: stretch, then velocity factor) */
     s32 chainStiffness;
     s32 chainDamping;

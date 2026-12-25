@@ -34,7 +34,7 @@ namespace Event { int ClearBit(unsigned int bit); void SetBit(unsigned int bit);
 extern "C" {
 extern u32 gNextActorUpdateMask;
 extern signed char gCurrentSublevel;
-extern ModelFile data_ov002_0211092c;
+extern ModelFile gStarBoxModelFile;
 extern daObjSwitch_c::Resources data_ov002_021098e8[];
 extern daObjSwitch_c::StateEntry sObjSwitchStateTable[];
 extern ModelFile gObjBoxSwitchModelFile;
@@ -46,7 +46,7 @@ extern ClsnFile gObjStarSwitchCollisionFile;
 // committed experiment.
 extern void hold_d_a_obj_switch(void *self, void *file, const Matrix4x3 *matrix, int scale,
                                 s16 angle, void *clps);
-int func_02012310(int handle, int sound, short arg);
+int Sound_PlayBank2IfNotActive(int handle, int sound, short arg);
 }
 unsigned char IsAreaShowing(int area);
 void LoadSilverStarAndNumber();
@@ -129,7 +129,7 @@ int daObjSwitch_c::InitResources()
             mStarID = 0;
         mTimeLimit = (param1 >> 8) & 0xff;
         LoadSilverStarAndNumber();
-        dExtSimpleModel_c::LoadFile(data_ov002_0211092c);
+        dExtSimpleModel_c::LoadFile(gStarBoxModelFile);
         mResourceIdx = 1;
     } else {
         mSwitchType = param1 & 3;
@@ -251,7 +251,7 @@ int daObjSwitch_c::CleanupResources()
     data_ov002_021098e8[mResourceIdx].collision->Release();
     if (IsStarSwitch(this)) {
         UnloadSilverStarAndNumber();
-        data_ov002_0211092c.Release();
+        gStarBoxModelFile.Release();
     }
     return 1;
 }
@@ -347,9 +347,9 @@ void daObjSwitch_c::StateTickingMain() {
         if (diff == 45) {
             mTickSoundHandle = 0;
         } else if (diff < 45) {
-            mTickSoundHandle = func_02012310(mTickSoundHandle, 0x39, 0);
+            mTickSoundHandle = Sound_PlayBank2IfNotActive(mTickSoundHandle, 0x39, 0);
         } else {
-            mTickSoundHandle = func_02012310(mTickSoundHandle, 0x38, 0);
+            mTickSoundHandle = Sound_PlayBank2IfNotActive(mTickSoundHandle, 0x38, 0);
         }
     }
     if (mTimer > mTimeLimit) {

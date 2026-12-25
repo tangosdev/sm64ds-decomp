@@ -93,7 +93,7 @@ extern char data_ov098_0213c384[];
 extern void func_ov002_020b5fc4(void *collider, void *board, void *other);
 extern void func_ov066_0211a35c(void *a, void *b, void *c);
 extern char*data_ov002_02108ab8[];
-extern char*func_02023178(int);
+extern char *AllocParticleHeap(int);
 extern char *SPLManager_New(char *(*alloc)(int), int, int, int, unsigned short);
 extern int AngleDiff(int, int);
 extern int G;
@@ -113,8 +113,8 @@ extern int data_02086f38[];
 extern int data_02086f48[];
 extern int gMgGroupBase;
 extern int gMgLastSelected[];
-extern int data_0208e37c;
-extern int data_0208e380;
+extern int gFarthestPlayerDist;
+extern int gClosestPlayerDist;
 extern int gSubSoundID;
 extern int gMusicTrackModeOverride;
 extern int gLevelMaxY;
@@ -123,7 +123,7 @@ extern int gTitleListTop;
 extern int gMusicVolume;
 extern int gSubVolume;
 extern int gCurrentMusicID;
-extern struct dFdBrightness_c *data_0209d4b0;
+extern struct dFdBrightness_c *gTransitionFader;
 extern int gMessageBankBase;
 extern int sParticleTex4x4VramCursor;
 extern int data_020a4bd4;
@@ -272,12 +272,12 @@ extern int data_ov063_0211e22c[];
 extern int data_ov063_0211edc0;
 extern const s8 *data_ov064_0211c198[];
 extern int data_ov066_0211ad18[];
-extern int data_ov070_0212360c[];
+extern int gBirikyuElecStopAnimationFile[];
 extern int data_ov074_0212290c[];
 extern int data_ov075_0211d304[];
 extern int data_ov075_0211d380;
 extern int data_ov075_0211d650[];
-/* data_ov084_02130cc0, data_ov084_02130cc8 and data_ov084_02130d74 are defined
+/* gKuriboUnbalanceAnimationFile, gKuriboWaitAnimationFile and sKrbStateTable are defined
    by d_a_krb.cpp as typed handles and its pointer-to-member state table; the
    TU's own declarations carry the real types. */
 extern struct ModelFile *gKeyModelFiles[];
@@ -291,25 +291,25 @@ extern int data_ov100_0214871c;
 extern int data_ov100_02148720;
 extern void func_02007cec(void *, const struct Vector3 *, int);
 extern int GetLanguageIndex(void);
-extern int func_02013890(int, int);
-extern int func_02013a44(void);
+extern int IsMinigameKeyCollected(int, int);
+extern int IsCapHeldByToad(void);
 extern int func_02013c84(int, struct FileSaveData *, s32, struct FileSaveData *);
-extern int func_0201a1bc(void);
-extern void *func_0201a458(void);
+extern int IsAsyncJobDone(void);
+extern void *CreateOverlayGapHeap(void);
 extern int func_020308a8(void);
-extern int func_02035638(struct dBgCh_Actr *);
-extern void *func_0203564c(void *);
-extern int func_02037e20(int*);
-extern int func_0203d024(struct Vector3 *, struct Vector3 *);
-extern int func_0203d7b8(void);
-extern int func_0203d8fc(void);
-extern int func_0203da3c(void);
-extern unsigned short func_0203dae4(int);
+extern int dBgCh_Actr_HasUnderResult(struct dBgCh_Actr *);
+extern void *dBgCh_Actr_GetUnderResult(void *);
+extern int SurfaceInfo_IsToxic(int *);
+extern int Vec3_NotEqual(struct Vector3 *, struct Vector3 *);
+extern int HasFileReadFailed(void);
+extern int IsLoadSignalRaised(void);
+extern int GetLinkMode(void);
+extern unsigned short GetPlayerKeys(int);
 extern int func_0204424c(int);
-extern int func_02045ce0(void);
-extern int func_02045cf0(void);
-extern int func_02045d10(void);
-extern int func_02049018(const struct Vector3 *);
+extern int GetVramPalEnd(void);
+extern int GetVramPalStart(void);
+extern int GetVramTex4x4TexelDataStart(void);
+extern int GetSoundDistance(const struct Vector3 *);
 extern void SPLManager_Update(void *);
 extern int SPLManager_UploadPalettesEx(void *, unsigned int (*cb)(unsigned int, unsigned int));
 extern int SPLManager_UploadTexturesEx(void *, u32 (*cb)(u32, u32));
@@ -336,12 +336,12 @@ extern int Trmp3DMario_InitPool(unsigned char *, int);
 /* The former func_ov006_020f9000..020f9f40 range is owned by the real
    dScMgMCarlo2_c / dMgMCarlo2CardObj_c classes. Every caller is in that
    original TU, so none of those private members belongs in this header. */
-extern int func_ov007_020c3ba8(int);
+extern int Menu_RandomBelow(int);
 /* ov007's allocator: (name, size). The parameters stay unnamed here on
    purpose: named, they renumbered compiler @NNN labels in this header's C++
    consumers, and the intact-TU stage refused ten or more actor TUs
    ("rename source @555 has 0 symbols"). */
-extern void *func_ov007_020c3df4(const char *, int);
+extern void *MenuMem_Alloc(const char *, int);
 /* Returns nothing: ov018 0x02111d18..0x02111d24 pops straight to bx lr with no
    r0 set. Definition in src/game/actors/d_a_pg_mthr.cpp. */
 extern int func_ov080_0212714c(void *, void *);
@@ -365,7 +365,7 @@ extern s32 data_02086cc8[];
 extern s32 data_02086d50[];
 extern s32 data_ov034_021138d8[];
 extern s32 data_ov066_0211abe4;
-extern s32 func_02012310(s32, s32, s16);
+extern s32 Sound_PlayBank2IfNotActive(s32, s32, s16);
 extern s64 OS_GetTick(void);
 extern s8 data_ov003_020b1180[];
 extern s8 sStarSelectCharYStep[];
@@ -389,7 +389,7 @@ extern short sTTCPendulumInitialAccels[];
 extern short sTTCMovingBarDelays[];
 extern short data_ov075_0211b52c[];
 extern signed char SUBLEVEL_LEVEL_TABLE[];
-extern signed char data_0209b44c;
+extern signed char gSpawnAreaId;
 extern signed char gCurrentMinimapID;
 extern union Matrix4x3 data_ov006_0213c85c;
 extern struct VecFx32 data_ov002_0210a590;
@@ -416,7 +416,7 @@ extern u16 sStarSelectSubBackdropColor;
 extern u16 data_ov074_02122dfc[];
 extern u16 data_ov074_02122e04[];
 extern u16 *gMinimapTileObjs;
-extern struct TPData *func_0203dabc(int);
+extern struct TPData *GetPlayerTouch(int);
 extern const u32 data_02075238[];
 extern u32 data_02099fac;
 extern u32 gSPLRandomState;
@@ -441,13 +441,13 @@ extern u8 data_0209b2f0[];
 extern u8 data_0209b2fc;
 extern u8 gMsgBoxWinTop;
 extern u8 gMsgBoxLeft;
-extern u8 data_0209d654;
+extern u8 gIsSavingMessageDisplayed;
 extern u8 gMsgBoxWinLeft;
-extern u8 data_0209d65c;
-extern u8 data_0209d678;
-extern u8 data_0209d67c;
-extern u8 data_0209d680;
-extern u8 data_0209d6b0;
+extern u8 gMsgLineOffsetX;
+extern u8 gMsgGlyphShift;
+extern u8 gSaveMessageTimer;
+extern u8 gMsgBoxOpenStep;
+extern u8 gMsgLineWidth;
 extern u8 gMsgBoxStyle;
 extern u8 gMsgBoxCenterY;
 extern u8 gMsgBoxTop;
@@ -474,9 +474,9 @@ extern u8 sTTCRotatingSolidInitialDelays[];
 extern u8 data_ov074_02122d80[];
 extern u8 data_ov085_0212f27c[];
 extern unsigned char data_0208f668[];
-extern unsigned char data_02092114;
+extern unsigned char gNextHatCharacter;
 extern unsigned char data_0209cad2[];
-extern unsigned char data_0209d464;
+extern unsigned char gSwapBuffersRequested;
 extern unsigned char data_0209d674;
 extern unsigned char gNextStarId;
 extern unsigned char data_0209f28c;
@@ -554,17 +554,17 @@ extern void Vec3fGetDistAndAngle(const struct Vector3 *, const struct Vector3 *,
 extern void func_0200f13c(void);
 extern void func_0200f220(void);
 extern void func_0200f2cc(void);
-extern void func_02011cfc(void);
-extern void func_02011d08(void);
-extern void func_02011d2c(void);
-extern void func_02011d44();
-extern void func_02011d50(void);
-extern void func_02012718(int, int);
+extern void Sound_ResetRange(void);
+extern void Sound_SetRangeKingDonketu(void);
+extern void Sound_SetRangeIwante(void);
+extern void Sound_SetRangeBombking();
+extern void Sound_SetRangeKpa(void);
+extern void Sound_PlayBank2AtScreenX(int, int);
 extern unsigned int func_0201277c(unsigned int);
-extern void func_02012e78(void);
-extern void func_02017e94(int);
+extern void Sound_LowerMusicVolume(void);
+extern void UnloadOverlayIfLoaded(int);
 extern void Disable3dEngines(void);
-extern void func_0201a428(void);
+extern void DestroyOverlayGapHeap(void);
 /* Course/star index, 0..0x15. Matches the definition in src/Message.cpp, which
    compares it unsigned (`arg0 < 0xf`, `arg0 >= 0x15`) and uses it as an array index
    and a multiplier. Its two callers used to declare it locally and disagree -- `int
@@ -575,7 +575,7 @@ extern void Message_DrawCenteredLine(int, int);
 extern void func_02022260(int *, short *, short *, int *);
 extern void func_020233f4(void);
 extern void func_02023544(void);
-extern void func_0202a850(int, int);
+extern void SetLevelYBounds(int, int);
 extern void func_0202ae74(void);
 extern void func_0203083c(void);
 extern void func_02030aa4(int);
@@ -585,8 +585,8 @@ extern void func_0203c178(void *, int, int, int);
 extern void func_0203ce80(struct Vector3 *, struct Vector3 *);
 extern void func_0203cebc(struct Vector3 *, struct Vector3 *, struct Vector3 *, struct Vector3 *);
 extern void Vec3_Cross(struct Vector3 *, struct Vector3 *, struct Vector3 *);
-extern void func_0203d930(void);
-extern void func_0203dafc(int);
+extern void ClearLoadRequest(void);
+extern void SetLocalInputYaw(int);
 /* 0x020440e8 is NOT `func_020440e8`. config/arm9/symbols.txt:1842 exports it as
    _ZN11fLiNdBaPr_cD1Ev, and src/fListNode.cpp is its source. The row
    that used to sit here declared a name no module exports; anything that called
@@ -606,7 +606,6 @@ extern void GXS_LoadBG0Scr(const void *, int, int);
 extern void MI_CpuFill8(void *, unsigned char, unsigned int);
 extern void __cxa_vec_delete(void *, int, int, void (*)(void *));
 
-extern void func_ov002_020d2e74(void *);
 extern void func_ov002_020e3e00(void *, void *, u32);
 extern void RotateToonTable(void *);
 extern void BlendToonTable(char *, int);
@@ -667,14 +666,13 @@ extern void Trmp3DMario_ResetAll(unsigned int, int);
    now defines it, references the symbol, so the wrong declaration is
    dropped rather than corrected. */
 extern void Petal_ElemDtor();
-extern int func_ov007_020b7040(void);
-extern int func_ov007_020b7138(void *, void *);
+extern int Menu_Draw(void);
 extern int func_ov007_020bdeb0(int);
-extern void func_ov007_020c39f8(void *, int, int, int);
-extern void func_ov007_020c7560(void *, int, int);
-extern void func_ov007_020c81a0(void *, int, int);
-extern void func_ov007_020c831c(void *, int, int);
-extern void func_ov007_020c92d0(struct Ov007MenuState *);
+extern void Matrix4x3_RotateZYX(void *, int, int, int);
+extern void PointList_ApplySprings(void *, int, int);
+extern void Follower_IntegrateXY(void *, int, int);
+extern void Follower_Integrate(void *, int, int);
+extern void MenuState_Update(struct Ov007MenuState *);
 /* No longer defined (now daObjRc_Tikuwa_c::StoodOnCallback); kept because its
    three named parameters hold @NNN numbers in every includer. */
 extern void func_ov036_02111cc4(void *dBgW, void *self, void *clsn);
@@ -714,7 +712,7 @@ extern void *sD3DLanguageFile;
 extern void *sRouletteLandedRacer;
 extern struct CLPS_Block data_ov010_021122f8;
 extern void *data_ov016_021149d4[];
-extern void *data_ov023_02112088;
+extern void *gFmBattanModelFile;
 extern struct ModelFile *const data_ov065_0211c0a8[];
 extern struct CLPS_Block *data_ov065_0211cd68[];
 extern void *data_ov065_0211cfd8[];
@@ -790,15 +788,12 @@ extern void TrmpFx_DrawAll(void);
 extern void TrmpFx_UpdateAll(void);
 extern void UnloadKeyModels(int);
 extern void UnloadSilverStarAndNumber(void);
-extern unsigned int func_02045a50(const void *, unsigned int);
+extern unsigned int LoadPaletteToVramEnd(const void *, unsigned int);
 extern int GetSlideAccel(int);
 extern int FloorIsSlope(u32, int);
-extern int func_ov007_020b6f4c(void);
+extern int Menu_Destroy(void);
 extern int func_ov070_0211f0a4(struct daPropeller_Heyho_c *);
 extern void func_ov092_02131a88(char *);
-extern void func_ov100_0214344c(struct daWanwan2_c *);
-extern void func_ov100_021435e8(struct daWanwan2_c *);
-extern void func_ov100_021437d4(struct daWanwan2_c *);
 #endif
 
 #endif

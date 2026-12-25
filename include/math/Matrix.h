@@ -28,7 +28,7 @@ typedef union Matrix3x3 {
  * a[] is the twelve words flat, for code that works on them all at once, and
  * m[row][column] is an element by row, row 3 the translation. row[i] is row
  * i as a VecFx32, for code that normalizes or rebuilds whole rows
- * (ModelComponents::func_02044534, dBgW_KcMbg::SetFile). A single element
+ * (ModelComponents::RenderBillboardGroup, dBgW_KcMbg::SetFile). A single element
  * otherwise reads as r.m[row][column] or t.x, t.y, t.z.
  *
  * A union, the way the SDK's own MtxFx43 is one (named elements overlaid on

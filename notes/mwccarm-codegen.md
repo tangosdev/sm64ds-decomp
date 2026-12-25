@@ -308,7 +308,7 @@ Every id is the leading token of a `##` heading in [the log](archive/mwccarm-cod
 | 6aa | The pragma crutch ROTATES callee-saved coloring (func_02033464, div... | 4.4 |
 | 6ab | Coloring-wall fleet levers (2026-07-25/26, 24 matches from the pure... | 4.4 |
 | 6ac | Opus groups-of-5 batch (2026-07-26, 9 arm9 matches): the "s64 famil... | 0, 2.1 |
-| 6ad | Opus batch 2 (2026-07-26, 7 arm9 matches incl. func_02048234): sibl... | 0 |
+| 6ad | Opus batch 2 (2026-07-26, 7 arm9 matches incl. Matrix4x3_FromScaleRotationTranslation): sibl... | 0 |
 | 6ae | Opus batch 3 (2026-07-26, 9 arm9 matches): constructs, not registers | 4.1 |
 | 6af | Opus batch 4 (2026-07-27, 4 arm9 matches, deep-pile breakthroughs) | 0 |
 | 6ag | First-access-fold is a COMPILER-BUILD delta, not a source construct... | 2.2, 5.2 |

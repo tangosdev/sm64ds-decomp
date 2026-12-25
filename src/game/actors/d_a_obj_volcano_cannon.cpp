@@ -31,7 +31,7 @@ extern "C" {
 
 /* The state table, ov022 .bss; the definition at the end of this file
  * fills it from the two .data handler constants. One State (init + behavior). */
-extern daObj_volcanoCannon_c::State data_ov022_02114690;
+extern daObj_volcanoCannon_c::State sVolcanoCannonFlyState;
 extern daObj_volcanoCannon_c::StateFunc data_ov022_0211442c;
 extern daObj_volcanoCannon_c::StateFunc data_ov022_02114424;
 }
@@ -133,7 +133,7 @@ int daObj_volcanoCannon_c::Behavior() {
 int daObj_volcanoCannon_c::InitResources() {
     mTerminalVelocity = -0xc8000;
     mCylinderClsn.Init(this, 0x1e000, 0x1e000, 0x200002, 0);
-    ChangeState(&data_ov022_02114690);
+    ChangeState(&sVolcanoCannonFlyState);
     return 1;
 }
 
@@ -143,7 +143,7 @@ daObj_volcanoCannon_c *daObj_volcanoCannon_c_classInit(void) {
 
 /* Static-init global (was the handwritten cannon initializer). The state
  * table is plain-copied from the ROM constants in retail order. */
-daObj_volcanoCannon_c::State data_ov022_02114690 = {data_ov022_0211442c, data_ov022_02114424};
+daObj_volcanoCannon_c::State sVolcanoCannonFlyState = {data_ov022_0211442c, data_ov022_02114424};
 
 extern "C" SpawnInfo<daObj_volcanoCannon_c> g_profile_OBJ_VOLCANO_CANNON = {
     daObj_volcanoCannon_c_classInit,

@@ -535,7 +535,7 @@ confirms the field is the prism's extent along its third edge normal.
 
 **Acceptance.** Distance from the segment start, `Vec3_Dist(&hit, &s) >> 6`, must beat the
 running best (seeded from `ray.clsnDist >> 6`). Then the surface is fetched --
-`func_020396dc(this, prism)` is `(prism - file->prisms) / 16`, i.e. the triangle index, and
+`dBgW_Kc_GetTriIndex(this, prism)` is `(prism - file->prisms) / 16`, i.e. the triangle index, and
 the fetch is a **virtual** call to slot 3, `GetSurfaceInfo` -- and offered to
 `BgCh::ShouldPassThroughImpl`, whose fourth argument is `func_020397b8(normal.y)`, true when
 the normal's Y is in `(-0xccc, 0x600)`, i.e. a steep-ish surface. If it does not pass

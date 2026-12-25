@@ -1270,7 +1270,7 @@
       "canonical_symbol": "func_0203d738",
       "canonical_module": "arm9",
       "canonical_address": "0x0203d738",
-      "reason": "dScMgSnowball_c's constructor builds its two 0x80-element Vector2 arrays (mArray1, mArray2) through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. goes through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (the Vector3 constructor's policy, ov025/daDpLift_c)."
+      "reason": "dScMgSnowball_c's constructor builds its two 0x80-element Vector2 arrays (mBreakablePos, mObstaclePos) through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. goes through __cxa_vec_ctor with func_0203d738 as the element constructor, as retail does. include/Vector2.h defines the empty Vector2() inline, so this TU emits its own 4-byte vague-linkage copy; that body is the arm9 callback at 0x0203d738, so this copy is discarded (the Vector3 constructor's policy, ov025/daDpLift_c)."
     },
     {
       "symbol": "_ZN7Vector2D1Ev",

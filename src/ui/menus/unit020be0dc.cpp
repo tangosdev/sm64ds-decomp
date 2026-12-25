@@ -9,23 +9,24 @@
  *
  * What the code does. The module owns one 0x108-byte record,
  * sParticleSprites (Ov007ParticleSprites): a sprite group on the sub
- * screen, the tracking records func_0204dab4 fills for it, and sixteen OBJ
+ * screen, the tracking records ParticleTrack_UpdateAll fills for it, and sixteen OBJ
  * affine matrices. ParticleSprites_Create (called from the init dispatcher,
- * func_ov007_020b7138) builds the group and fills the matrices
+ * Ov007MenuHooks::CreateMenu) builds the group and fills the matrices
  * (ParticleSprites_InitAffine); ParticleSprites_Destroy (called from
- * func_ov007_020b6f4c, which tears every menu module down) frees it.
+ * Menu_Destroy, which tears every menu module down) frees it.
  * ParticleSprites_Update runs each frame: it pins the group's extra node to
  * the shown figure's bone 0 on screen (Figure_GetActive picks the
  * figure), looks up that figure's particle system, and moves each item onto
- * a particle (func_ov007_020be684, whose callback ParticleSprites_ProjectParticle
- * projects a particle into screen pixels). ParticleSprites_UploadAffine copies the
- * affine matrices into the sub screen's OAM buffer.
+ * a particle (ParticleSprites_TrackParticles, whose callback
+ * ParticleSprites_ProjectParticle projects a particle into screen pixels).
+ * ParticleSprites_UploadAffine copies the affine matrices into the sub
+ * screen's OAM buffer.
  *
  * The figures are the two 0x1c-byte Ov007Figure records the work block
  * holds (figure, altFigure). Figure_Create builds one around an
- * Ov007Model and Ov007Figure::Destroy frees it; func_ov007_020be9ac poses it
+ * Ov007Model and Ov007Figure::Destroy frees it; Ov007Figure::Update poses it
  * each frame and Ov007Figure::AimParticles then aims its particle system along
- * bone 0's motion; func_ov007_020be980 starts an animation on it and
+ * bone 0's motion; Ov007Figure::StartAnim starts an animation on it and
  * Ov007Figure::HoldAnim holds that animation.
  *
  * Edges: the bss word 0x02104bc0 is referenced by 0x020be0dc..0x020be964
@@ -36,7 +37,7 @@
  * (ParticleSprites_Create), and one unit's .rodata is contiguous.
  * Figure_Create alone uses the bss array 0x02104bc4..0x02104bd4,
  * right after 0x02104bc0. Ov007Figure::AimParticles references no ov007 data; its
- * one caller is func_ov007_020be9ac and it works on the same figure record.
+ * one caller is Ov007Figure::Update and it works on the same figure record.
  * The previous function, MenuSound_Play, is the last of the sound
  * module (bss 0x02104ba4..0x02104bc0); the next one, MeshScene_Poke,
  * starts unit020bed60 (bss 0x02104bd4).
@@ -86,8 +87,8 @@ typedef struct Vec3sWords {
    `prevPos = *pos;` gives Ov007Figure::AimParticles 0x1f0 and
    `sys->position = *pos;` 0x1ec (ROM 0x1e0). */
 
-/* One 0xc-byte particle tracking record of the kind func_0204dab4 fills (as
- * dPa_c's edStarKiraCallback_c::trackingRecords). func_0204dab4 claims a free
+/* One 0xc-byte particle tracking record of the kind ParticleTrack_UpdateAll fills (as
+ * dPa_c's edStarKiraCallback_c::trackingRecords). ParticleTrack_UpdateAll claims a free
  * record for each particle of the system, tagging it with its mask argument
  * (only when that is < 4), and calls the callback, here
  * ParticleSprites_ProjectParticle, which writes the particle's screen point. */
@@ -96,12 +97,12 @@ struct TrackingRecord {
     short screenX; /* 0x00: ParticleSprites_ProjectParticle's first output, in pixels */
     short screenY; /* 0x02: its second output */
     /* 0x04: the callback's 0xfff, scaled down by the particle's age over its
-   * lifetime (func_0204dab4); this file turns it into an affine index */
+   * lifetime (ParticleTrack_UpdateAll); this file turns it into an affine index */
     short lifeScale;
     /* 0x06 bits 0-1: the mask the record was claimed with; this file passes
    * an OAM priority and copies it back into the node */
     unsigned char priority : 2;
-    /* 0x06 bits 2-7: bit 2 is set while func_0204dab4 sees the particle */
+    /* 0x06 bits 2-7: bit 2 is set while ParticleTrack_UpdateAll sees the particle */
     unsigned char flags : 6;
     unsigned char pad_07;
     void *particle; /* 0x08: the tracked particle, 0 = free */
@@ -143,12 +144,12 @@ extern char data_ov007_02103234[]; /* "2DEffect" */
 extern const int data_ov007_020d7c6c[11];
 extern const u16 data_ov007_020d7c58[];
 
-extern "C" void func_0204dab4(void *sys, TrackingRecord *buf, int count, unsigned int mask,
-                              void *cb);
-extern "C" void func_0204dc84(char *self);
+extern "C" void ParticleTrack_UpdateAll(void *sys, TrackingRecord *buf, int count,
+                                        unsigned int mask, void *cb);
+extern "C" void ParticleTrack_Clear(char *self);
 extern "C" void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev,
                                      int frame);
-extern void *func_ov007_020b7690(int i);
+extern void *MenuEffect_GetSystem(int i);
 extern void Camera_ProjectPoint(struct Ov007Camera *cam, void *pos, int *outX, int *outY);
 extern void SpriteGroup_Destroy(Ov007SpriteGroup *grp);
 extern "C" void SpriteGroup_AddToList(Ov007SpriteGroup *grp, Ov007OamList *list);
@@ -158,14 +159,14 @@ extern "C" void SpriteItem_UpdateVisibility(Ov007SpriteItem *item);
 /* the figure and its files */
 extern const int data_ov007_020d7c5c[2][2]; /* [figureIndex][index]: animation file */
 extern void *data_ov007_02104bc4[2][2];
-extern "C" void func_ov007_020b3edc(int idx);
-extern "C" void *func_ov007_020b3f20(int idx);
+extern "C" void MenuFile_Release(int idx);
+extern "C" void *MenuFile_Get(int idx);
 extern "C" int func_ov007_020aebac(void);
-extern void func_ov007_020bc02c(Ov007Model *model, void *viewMatrix);
+extern void Model_Update(Ov007Model *model, void *viewMatrix);
 extern "C" void Model_StartBoneAnim(void *model, int anim, int a2);
-extern void func_ov007_020bc53c(Ov007Model *model);
-extern "C" void func_ov007_020bc6b4(Ov007Model *model, void *files, int count);
-extern "C" Ov007Model *func_ov007_020bc6d4(void *file, int flags);
+extern void Model_Destroy(Ov007Model *model);
+extern "C" void Model_BindBoneAnims(Ov007Model *model, void *files, int count);
+extern "C" Ov007Model *Model_Create(void *file, int flags);
 
 /* Points the figure's particle system along bone 0's motion: on the frames
  * the model steps, refreshes the figure's yaw and remembered position; while
@@ -191,7 +192,7 @@ void Ov007Figure::AimParticles() {
         this->yaw = yaw;
         *(Vec3Words *)&this->prevPos = *(Vec3Words *)pos;
     }
-    sys = (Particle::System *)func_ov007_020b7690(this->particleIndex);
+    sys = (Particle::System *)MenuEffect_GetSystem(this->particleIndex);
     {
         Ov007Model *m = this->model;
         if (m->visible != 0 && (unsigned)m->boneAnim->state <= 1) {
@@ -218,7 +219,7 @@ void Ov007Figure::AimParticles() {
                 vel = (short)FX_MUL(speed, 0x460);
             }
             sys->emitInterval = (((frames << 2) >> 12) + 1);
-            sys->callbackVelocity = vel;
+            sys->initVelAxisAmplifier = vel;
             sys->stopGenerate = 0;
             *(Vec3Words *)&sys->position = *(Vec3Words *)pos;
         } else {
@@ -228,7 +229,7 @@ void Ov007Figure::AimParticles() {
 }
 
 /* Builds figure `index` (0 the figure, 1 the second) for the work block's
- * figureIndex: makes the model from file 3, then hands func_ov007_020bc6b4
+ * figureIndex: makes the model from file 3, then hands Model_BindBoneAnims
  * two animation files to bind to it -- the figure's own from
  * data_ov007_020d7c5c and a shared one (0xe, or 0xf when
  * func_ov007_020aebac returns 0). */
@@ -237,22 +238,22 @@ Ov007Figure *Figure_Create(int index, int figureIndex) {
     void *file;
     int flags;
 
-    fig = (Ov007Figure *)func_ov007_020c3df4(0, sizeof(Ov007Figure));
+    fig = (Ov007Figure *)MenuMem_Alloc(0, sizeof(Ov007Figure));
     fig->index = index;
     fig->figureIndex = figureIndex;
     /* Only a pointer-typed conditional gives the ROM's arm order (moveq #0
      * before movne #1); every int spelling tried swaps the two. */
     fig->particleIndex = (int)((index == 0) ? (char *)0 : (char *)1);
 
-    file = func_ov007_020b3f20(3);
-    data_ov007_02104bc4[index][0] = func_ov007_020b3f20(data_ov007_020d7c5c[figureIndex][index]);
-    data_ov007_02104bc4[index][1] = func_ov007_020b3f20(func_ov007_020aebac() != 0 ? 0xe : 0xf);
+    file = MenuFile_Get(3);
+    data_ov007_02104bc4[index][0] = MenuFile_Get(data_ov007_020d7c5c[figureIndex][index]);
+    data_ov007_02104bc4[index][1] = MenuFile_Get(func_ov007_020aebac() != 0 ? 0xe : 0xf);
 
     flags = 2;
     if (index == 1)
         flags |= 8;
-    fig->model = func_ov007_020bc6d4(file, flags);
-    func_ov007_020bc6b4(fig->model, data_ov007_02104bc4[index], 2);
+    fig->model = Model_Create(file, flags);
+    Model_BindBoneAnims(fig->model, data_ov007_02104bc4[index], 2);
 
     fig->yaw = 0;
     fig->prevPos.z = 0;
@@ -266,21 +267,21 @@ Ov007Figure *Figure_Create(int index, int figureIndex) {
  * animation file, 0xe) and its model. It always releases 0xe, even when
  * Figure_Create loaded 0xf instead. */
 void Ov007Figure::Destroy() {
-    func_ov007_020b3edc(3);
-    func_ov007_020b3edc(data_ov007_020d7c5c[this->figureIndex][this->index]);
-    func_ov007_020b3edc(0xe);
+    MenuFile_Release(3);
+    MenuFile_Release(data_ov007_020d7c5c[this->figureIndex][this->index]);
+    MenuFile_Release(0xe);
     if (this->model != 0) {
-        func_ov007_020bc53c(this->model);
+        Model_Destroy(this->model);
         this->model = 0;
     }
-    func_ov007_020c3d1c(this);
+    MenuMem_Free(this);
 }
 
 /* Poses a figure for the frame: hides its model while the main model plays
  * animation 1 or 2, and hides the second figure while figureIndex is 0;
  * then poses the model under viewMatrix, runs the figure's hook and
  * Ov007Figure::AimParticles. */
-void Ov007Figure::func_ov007_020be9ac(Ov007Model *owner, void *viewMatrix) {
+void Ov007Figure::Update(Ov007Model *owner, void *viewMatrix) {
     switch (owner->boneAnim->anim) {
     case 0:
         break;
@@ -299,14 +300,14 @@ void Ov007Figure::func_ov007_020be9ac(Ov007Model *owner, void *viewMatrix) {
             m->visible = 0;
     }
 
-    func_ov007_020bc02c(this->model, viewMatrix);
+    Model_Update(this->model, viewMatrix);
     if (this->update != 0)
         this->update(this);
     AimParticles();
 }
 
 /* Starts animation `anim` on the figure's model and shows it. */
-void Ov007Figure::func_ov007_020be980(int anim, int a2) {
+void Ov007Figure::StartAnim(int anim, int a2) {
     Model_StartBoneAnim(this->model, anim, a2);
     this->model->visible = 1;
     this->model->animTick = 1;
@@ -365,7 +366,7 @@ Ov007Figure *Figure_GetActive(void) {
     return res;
 }
 
-/* func_0204dab4's callback: projects a particle at pos through camera 0 into
+/* ParticleTrack_UpdateAll's callback: projects a particle at pos through camera 0 into
  * screen pixels, lifted by the figure's row (or 0x14b for camera preset
  * 4), with a full life scale. */
 void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned short *outY,
@@ -386,11 +387,11 @@ void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned s
     *outScale = 0xfff;
 }
 
-/* Moves each item's node onto the particle it tracks: func_0204dab4 updates
+/* Moves each item's node onto the particle it tracks: ParticleTrack_UpdateAll updates
  * the tracking records (claiming new ones at the extra node's priority while
  * that node is visible), then every item shows while its record holds a
  * particle, at the record's screen point. */
-void func_ov007_020be684(void *system, Ov007SpriteGroup *grp) {
+void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp) {
     int i;
     int priority;
     Ov007OamNode *extra;
@@ -402,8 +403,8 @@ void func_ov007_020be684(void *system, Ov007SpriteGroup *grp) {
         priority = extra->priority;
     else
         priority = 4;
-    func_0204dab4(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
-                  (void *)&ParticleSprites_ProjectParticle);
+    ParticleTrack_UpdateAll(system, sParticleSprites->tracking, *grp->layout, (u8)priority,
+                            (void *)&ParticleSprites_ProjectParticle);
 
     for (i = 0; i < *grp->layout; i++) {
         item = grp->items[i];
@@ -429,10 +430,10 @@ void ParticleSprites_Create(void) {
 
     banks = gMenuWork->display->spriteBanks;
 
-    sParticleSprites = (Ov007ParticleSprites *)func_ov007_020c3df4(0, sizeof(Ov007ParticleSprites));
+    sParticleSprites = (Ov007ParticleSprites *)MenuMem_Alloc(0, sizeof(Ov007ParticleSprites));
     sParticleSprites->group = SpriteGroup_Create(data_ov007_020d7c6c, 2);
 
-    sParticleSprites->tracking = (TrackingRecord *)func_ov007_020c3df4(
+    sParticleSprites->tracking = (TrackingRecord *)MenuMem_Alloc(
         data_ov007_02103234, data_ov007_020d7c6c[0] * sizeof(TrackingRecord));
 
     SpriteGroup_AddToList(sParticleSprites->group, gMenuWork->display->oamListSub);
@@ -442,7 +443,7 @@ void ParticleSprites_Create(void) {
         item->node->anims[0] = &banks[2]->anims[1];
         item->margin = 8;
         OamNode_SetAnimation(item->node, 0, 1, 0, 0);
-        func_0204dc84((char *)&sParticleSprites->tracking[i]);
+        ParticleTrack_Clear((char *)&sParticleSprites->tracking[i]);
     }
 
     item = sParticleSprites->group->extra;
@@ -457,25 +458,25 @@ void ParticleSprites_Destroy(void) {
     if (sParticleSprites == 0)
         return;
     if (sParticleSprites->tracking != 0) {
-        func_ov007_020c3d1c(sParticleSprites->tracking);
+        MenuMem_Free(sParticleSprites->tracking);
         sParticleSprites->tracking = 0;
     }
     if (sParticleSprites->group != 0) {
         SpriteGroup_Destroy(sParticleSprites->group);
         sParticleSprites->group = 0;
     }
-    func_ov007_020c3d1c(sParticleSprites);
+    MenuMem_Free(sParticleSprites);
     sParticleSprites = 0;
 }
 
-/* Once func_ov007_020b7690 has particle systems 0 and 1, copies the sixteen
+/* Once MenuEffect_GetSystem has particle systems 0 and 1, copies the sixteen
  * affine matrices into the sub screen's OAM buffer, Q12 down to Q8. */
 void ParticleSprites_UploadAffine(void) {
     GXOamAttr *oam = (GXOamAttr *)gMenuWork->display->oamSub;
     int i;
-    if (func_ov007_020b7690(0) == 0)
+    if (MenuEffect_GetSystem(0) == 0)
         return;
-    if (func_ov007_020b7690(1) == 0)
+    if (MenuEffect_GetSystem(1) == 0)
         return;
     for (i = 0; i < 16; i++) {
         int *s = sParticleSprites->affine[i];
@@ -574,13 +575,13 @@ int ParticleSprites_Update(void) {
 
     data_ov007_02103230 = particleIndex;
     if (particleIndex != -1)
-        system = func_ov007_020b7690(particleIndex);
+        system = MenuEffect_GetSystem(particleIndex);
 
     if (system != 0) {
         Ov007OamNode *q = sParticleSprites->group->root;
         if (q->visible == 0)
             q->visible = 1;
-        func_ov007_020be684(system, sParticleSprites->group);
+        ParticleSprites_TrackParticles(system, sParticleSprites->group);
     } else {
         Ov007OamNode *q = sParticleSprites->group->root;
         if (q->visible != 0)

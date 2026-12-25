@@ -28,12 +28,12 @@ void StartMinigameMenu(u8 a);
 
 extern dCamera_c *gCamera;
 extern u8 data_0209d660;
-extern u8 data_0209d684;
+extern u8 gMessageResult;
 /* MIPS's model-file handle, owned and constructed by d_a_mip.cpp's static
  * init. */
 extern ModelFile gMipKeyModelFile;
-extern MipKeyState data_ov085_0213071c;
-extern MipKeyState data_ov085_0213072c;
+extern MipKeyState sMipKeyLooseState;
+extern MipKeyState sMipKeyCarriedState;
 
 /* PMF literals in unowned .data; the initializer copies them pairwise
  * into the two state records below. */
@@ -75,7 +75,7 @@ int daObj_Mip_Key_c::StateCarried() {
 
     mPos.x = v.x;
     mPos.z = v.z;
-    mode = data_0209d684;
+    mode = gMessageResult;
 
     switch (mTalkState) {
     case 0:
@@ -216,7 +216,7 @@ int daObj_Mip_Key_c::StateLoose() {
     ApproachLinear(mSpeed.z, out.z, 0x1000);
     if (pp.y + 0x64000 > mPos.y) {
         mPlayer = player;
-        ChangeState(&data_ov085_0213072c);
+        ChangeState(&sMipKeyCarriedState);
     }
     return 1;
 }
@@ -261,7 +261,7 @@ void daObj_Mip_Key_c::OnPendingDestroy() {}
 
 
 int daObj_Mip_Key_c::Render() {
-    if (mState == &data_ov085_0213072c) {
+    if (mState == &sMipKeyCarriedState) {
         mAngle.y += 0x500;
     }
     UpdateModelAndShadow();
@@ -295,7 +295,7 @@ int daObj_Mip_Key_c::InitResources() {
     mRabbitId = param1 & 0xff;
     mTerminalVelocity = -0x3c000;
     mSpawnerID = 0;
-    ChangeState(&data_ov085_0213071c);
+    ChangeState(&sMipKeyLooseState);
     return 1;
 }
 
@@ -319,5 +319,5 @@ extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_OBJ_MIP_KEY = {daObj_Mip_Key_c_c
 /* Static-init globals (was the handwritten __sinit_ov085_0212f9bc shard).
  * Each 16-byte state record takes its enter/execute PMFs from the .data
  * literals above. */
-MipKeyState data_ov085_0213071c = {data_ov085_02130184, data_ov085_0213018c};
-MipKeyState data_ov085_0213072c = {data_ov085_0213017c, data_ov085_02130174};
+MipKeyState sMipKeyLooseState = {data_ov085_02130184, data_ov085_0213018c};
+MipKeyState sMipKeyCarriedState = {data_ov085_0213017c, data_ov085_02130174};

@@ -41,10 +41,10 @@ extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 extern Matrix4x3 gInvViewMtx;
 extern s32 gWaterHeight;
-void func_0204dab4(void *system, void *records, int count, u32 mask, void *callback);
+void ParticleTrack_UpdateAll(void *system, void *records, int count, u32 mask, void *callback);
 /* This initializer's 0xc-byte layout is evidenced, but its original class
  * name is not. Keep that single unresolved ABI boundary explicit. */
-void func_0204dc84(char *record);
+void ParticleTrack_Clear(char *record);
 }
 extern "C" void SPLManager_Emit(Particle::Manager *manager, Particle::System *system);
 
@@ -91,7 +91,7 @@ dPa_c::level_c::scaleCallback_c::scaleCallback_c()
 void dPa_c::level_c::scaleCallback_c::SpawnParticles(Particle::System& system)
 {
     system.callbackScale = scale;
-    system.callbackVelocity = velocity;
+    system.initVelAxisAmplifier = velocity;
     simpleCallback_c::SpawnParticles(system);
     timer = 16;
 }
@@ -200,7 +200,7 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
     trackingRecordStorage_c *record = trackingRecords;
     int i = 0;
     do {
-        func_0204dc84((char *)record);
+        ParticleTrack_Clear((char *)record);
         ++i;
         ++record;
     } while (i < 64);
@@ -209,7 +209,7 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
     initVelPositionAmplifier = 0x200;
 }
 
-/* The projection func_0204dab4 runs for each tracked particle in place of
+/* The projection ParticleTrack_UpdateAll runs for each tracked particle in place of
  * its default DefaultTrackProjection: the record's 2D point and its 20.12 scale. */
 extern "C" void func_02022260(int *position, short *screenX, short *screenY, int *scale) {
     *screenX = position[0] >> 9;
@@ -221,14 +221,14 @@ void dPa_c::level_c::edStarKiraCallback_c::SpawnParticles(
     Particle::System& system)
 {
     system.mDefinition->data->emissionCount = emissionCount;
-    system.callbackParam = initVelPositionAmplifier;
+    system.initVelPositionAmplifier = initVelPositionAmplifier;
     simpleCallback_c::SpawnParticles(system);
 }
 
 int dPa_c::level_c::edStarKiraCallback_c::OnUpdate(Particle::System& system,
                                                     bool active)
 {
-    func_0204dab4(&system, trackingRecords, 0x40, 0, (void *)func_02022260);
+    ParticleTrack_UpdateAll(&system, trackingRecords, 0x40, 0, (void *)func_02022260);
     return simpleCallback_c::OnUpdate(system, active);
 }
 

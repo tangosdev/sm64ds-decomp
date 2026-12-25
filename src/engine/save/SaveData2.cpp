@@ -19,11 +19,11 @@
 #include "nitro/mi/memory.h"
 
 extern "C" {
-int func_0203da3c(void);
+int GetLinkMode(void);
 u32 CARD_GetBackupTotalSize(void);
-int func_02060558(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async);
-int func_02060484(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
-                  int is_async);
+int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async);
+int CARDi_ProgramAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback callback,
+                                 void *arg, int is_async);
 /* local extern: no include/ header declares the CARD backup setup. */
 void CARD_Init(void);
 void CARD_IdentifyBackup(int type);
@@ -38,16 +38,16 @@ u8 data_020a4b40[8];
  * NitroSDK CARD_Init, then CARD_IdentifyBackup(type), then keep `magic` up to
  * its NUL or 8 bytes, zero-padded, in data_020a4b40: the 8-byte magic
  * SaveDataToCart writes with each block and ReadDataFromCart checks. Nothing
- * else in arm9 or the overlays touches data_020a4b40. func_0201a054 calls
+ * else in arm9 or the overlays touches data_020a4b40. InitGame calls
  * it at boot with 0xd01 (CARD_BACKUP_TYPE_EEPROM_64KBITS: device 1, 2^13
  * bytes) and "ds mario". It returns at once in link mode 2
- * (func_0203da3c), the mode InitLink gives a download-play child, but
+ * (GetLinkMode), the mode InitLink gives a download-play child, but
  * never does at that call site: data_020a0f04 is still 0 then.
  */
 void InitCartBackup(int type, unsigned char *magic) {
     int i;
     unsigned char *d;
-    if (func_0203da3c() == 2)
+    if (GetLinkMode() == 2)
         return;
     CARD_Init();
     CARD_IdentifyBackup(type);
@@ -80,7 +80,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     u32 hdrOff2, dataOff2;
     int retry2;
 
-    if (func_0203da3c() == 2)
+    if (GetLinkMode() == 2)
         return 1;
 
     freeVal = CARD_GetBackupTotalSize() >> 1;
@@ -121,9 +121,9 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     retry = 0;
     hdrOff = need + 2;
     dataOff = need + 10;
-    while (func_02060484(need, &sum, 2, 0, 0, 0) != 1 ||
-           func_02060484(hdrOff, data_020a4b40, 8, 0, 0, 0) != 1 ||
-           func_02060484(dataOff, data, size, 0, 0, 0) != 1) {
+    while (CARDi_ProgramAndVerifyBackup(need, &sum, 2, 0, 0, 0) != 1 ||
+           CARDi_ProgramAndVerifyBackup(hdrOff, data_020a4b40, 8, 0, 0, 0) != 1 ||
+           CARDi_ProgramAndVerifyBackup(dataOff, data, size, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0) {
             CARD_UnlockBackup(lockID);
@@ -139,9 +139,9 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     newBase = freeVal + need;
     hdrOff2 = newBase + 2;
     dataOff2 = newBase + 10;
-    while (func_02060484(newBase, &sum, 2, 0, 0, 0) != 1 ||
-           func_02060484(hdrOff2, data_020a4b40, 8, 0, 0, 0) != 1 ||
-           func_02060484(dataOff2, data, size, 0, 0, 0) != 1) {
+    while (CARDi_ProgramAndVerifyBackup(newBase, &sum, 2, 0, 0, 0) != 1 ||
+           CARDi_ProgramAndVerifyBackup(hdrOff2, data_020a4b40, 8, 0, 0, 0) != 1 ||
+           CARDi_ProgramAndVerifyBackup(dataOff2, data, size, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
             CARD_UnlockBackup(lockID);
@@ -184,7 +184,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     const u8* pm;
 
     crc = 0;
-    if (func_0203da3c() == 2)
+    if (GetLinkMode() == 2)
         return 1;
     half = CARD_GetBackupTotalSize() >> 1;
     off = slot << 7;
@@ -199,8 +199,9 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     retry = 0;
     a2 = off + 2;
     a10 = off + 10;
-    while (func_02060558(off, &crc, 2, 0, 0, 0) != 1 || func_02060558(a2, magic, 8, 0, 0, 0) != 1 ||
-           func_02060558(a10, buf, len, 0, 0, 0) != 1) {
+    while (CARDi_ReadBackup(off, &crc, 2, 0, 0, 0) != 1 ||
+           CARDi_ReadBackup(a2, magic, 8, 0, 0, 0) != 1 ||
+           CARDi_ReadBackup(a10, buf, len, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0)
             break;
@@ -237,9 +238,9 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     off2 = half + off;
     b2 = off2 + 2;
     b10 = off2 + 10;
-    while (func_02060558(off2, &crc, 2, 0, 0, 0) != 1 ||
-           func_02060558(b2, magic, 8, 0, 0, 0) != 1 ||
-           func_02060558(b10, buf, len, 0, 0, 0) != 1) {
+    while (CARDi_ReadBackup(off2, &crc, 2, 0, 0, 0) != 1 ||
+           CARDi_ReadBackup(b2, magic, 8, 0, 0, 0) != 1 ||
+           CARDi_ReadBackup(b10, buf, len, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
             CARD_UnlockBackup(lock);

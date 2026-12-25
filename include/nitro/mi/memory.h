@@ -41,7 +41,7 @@ void MI_CpuCopy8(const void *, void *, unsigned int);
  *
  * The two-level shape is evidenced: mwcc gives each temporary its stack slot
  * when it expands the inline, a Clear's Fill one level after the direct
- * Fills, and the ROM's slot order agrees (func_02019440's Clear, Fill, Clear
+ * Fills, and the ROM's slot order agrees (InitDisplay's Clear, Fill, Clear
  * and MenuText_ScrollRecordBoard's four fills). */
 static inline void MI_CpuFill16(void *dest, unsigned short data, unsigned int size)
 {

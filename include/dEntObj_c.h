@@ -144,12 +144,12 @@ struct dEntObj_c : dBase_c {
        follows. */
     void SendPlayersToExits();
     /* Stop the selection animation and return the chosen figure to idle. */
-    void func_ov075_0211505c();
+    void StopSelectAnim();
     /* Once every figure is idle, play the selection one-shot on player
        playerNo's figure; returns 0 while any figure still moves. */
-    int func_ov075_02115098(int playerNo);
+    int TryStartSelectAnim(int playerNo);
     /* Walk every figure to its slot for the current player count. */
-    void func_ov075_02115134();
+    void WalkPlayersToSlots();
     /* Put the selection model over player playerNo's figure. */
     void SetMarkerPosition(int playerNo);
     /* The exit-slot x for figure playerNo. */

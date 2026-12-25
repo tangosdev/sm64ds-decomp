@@ -1,7 +1,7 @@
 #include "nitro/fx/fx.h"
 #include "Ov007Spring.h"
 
-/* func_ov007_020c7560's mode 2: a damped spring in x and y. The offset of
+/* PointList_ApplySprings's mode 2: a damped spring in x and y. The offset of
  * from - to past dir, times stiffness (Q12), pulls it back toward dir: from
  * gets -stiffness * (offset - dir) and to the opposite. Each end is damped
  * by its own velocity times damping. */

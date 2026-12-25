@@ -63,9 +63,9 @@ void Picker_BuildGroup(Ov007Picker *self, int idx) {
     }
     sb = self->pointLists[idx];
 
-    self->groupPoints[idx] = func_ov007_020c3df4(0, flag);
-    self->groupPointCopies[idx] = func_ov007_020c3df4(0, flag);
-    self->groupLinks[idx] = func_ov007_020c3df4(0, count << 2);
+    self->groupPoints[idx] = MenuMem_Alloc(0, flag);
+    self->groupPointCopies[idx] = MenuMem_Alloc(0, flag);
+    self->groupLinks[idx] = MenuMem_Alloc(0, count << 2);
 
     i = 0;
     if (count > 0) {

@@ -7,7 +7,7 @@
 #include "nitro/os/tick.h"
 
 extern "C" void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg);
-extern void func_0201a054(void);
+extern void InitGame(void);
 extern void func_020197b8(void);
 extern "C" {
 
@@ -21,7 +21,7 @@ void NitroMain(void) {
     OS_InitAlarm();
     OS_SetUserExceptionHandler(UserExceptionHandler, &OSi_LauncherThread);
     Memory::rootHeapPtr->SetNodeID(2);
-    func_0201a054();
+    InitGame();
     Memory::rootHeapPtr->SetNodeID(3);
     func_020197b8();
 }

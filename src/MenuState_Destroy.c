@@ -5,5 +5,5 @@
 #pragma long_calls on
 
 void MenuState_Destroy(void *state) {
-    func_ov007_020c3d1c(state);
+    MenuMem_Free(state);
 }

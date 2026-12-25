@@ -493,7 +493,7 @@
   "notes": [
     "Production translation unit promoted from a tools/tubuild.py shadow after all nine owned text functions, emission order, relocation addends, and relocation destinations verified from one compile.",
     "tubuild create warning (RESOLVED): the legacy func_020393c4 declarations differed only in raw pointer/integer spellings; the consolidated TU keeps the smallest void-pointer callback-install ABI used by both callers.",
-    "tubuild create warning (RESOLVED): the legacy data_0209f2c0 declarations differed only as u8 versus unsigned char; the consolidated TU keeps the equivalent u8 declaration.",
+    "tubuild create warning (RESOLVED): the legacy gLevelSpecificSetting declarations differed only as u8 versus unsigned char; the consolidated TU keeps the equivalent u8 declaration.",
     "The inline destructor in the directly included class header makes mwccarm emit exactly the retail D1 then D0 pair, without a D2. All seven hand-written member definitions carry unique @symbol markers.",
     "UpdateShadow, MoveActorOnBelt, and AfterClsnCallback are descriptive reconstruction labels, not ROM-preserved English names. For MoveActorOnBelt, the member/free form, target type, and dActor_c& spelling encoded in the symbol are inferred. For AfterClsnCallback, static/member/free form and all pointer/type spellings encoded in the symbol are inferred. The ROM proves class ownership or callback role, register-level call shape, bodies, layout, and relocation destinations.",
     "Cleanup folded the adjacent CT_MECHA04L/CT_MECHA04S factories as return new daObjCtMecha04_c(). Leaf operator new(unsigned long) forwards _ZN7fBase_cnwEj((unsigned)size).",

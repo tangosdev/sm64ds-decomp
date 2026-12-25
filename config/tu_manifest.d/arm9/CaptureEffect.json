@@ -31,63 +31,63 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_020490b0P12NNSSndHandle",
+      "symbol": "_Z23UpdateMusicTrackVolumesP12NNSSndHandle",
       "address": "0x020490b0",
       "size": "0x0000016c",
       "legacy_source": "src/unnamed/arm9/0204/func_020490b0.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "func_0204921c",
+      "symbol": "SetMusicTrackMode",
       "address": "0x0204921c",
       "size": "0x000002b0",
       "legacy_source": "src/unnamed/arm9/0204/func_0204921c.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_020494cc",
+      "symbol": "FadeMusicToTrackMode",
       "address": "0x020494cc",
       "size": "0x00000298",
       "legacy_source": "src/unnamed/arm9/0204/func_020494cc.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_02049764",
+      "symbol": "ResetMusicTrackVolumes",
       "address": "0x02049764",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0204/func_02049764.c",
       "ordinal": 3
     },
     {
-      "symbol": "func_020497a0",
+      "symbol": "HeadphoneProc",
       "address": "0x020497a0",
       "size": "0x0000021c",
       "legacy_source": "src/unnamed/arm9/0204/func_020497a0.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "func_020499bc",
+      "symbol": "SurroundProc",
       "address": "0x020499bc",
       "size": "0x000001ec",
       "legacy_source": "src/unnamed/arm9/0204/func_020499bc.cpp",
       "ordinal": 5
     },
     {
-      "symbol": "func_02049ba8",
+      "symbol": "EffectCallback",
       "address": "0x02049ba8",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/arm9/0204/func_02049ba8.c",
       "ordinal": 6
     },
     {
-      "symbol": "_Z13func_02049c48i",
+      "symbol": "NNS_SndCaptureChangeOutputEffect",
       "address": "0x02049c48",
       "size": "0x00000090",
       "legacy_source": "src/unnamed/arm9/0204/func_02049c48.cpp",
       "ordinal": 7
     },
     {
-      "symbol": "func_02049cd8",
+      "symbol": "NNS_SndCaptureStartOutputEffect",
       "address": "0x02049cd8",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/arm9/0204/func_02049cd8.c",
@@ -101,35 +101,35 @@
       "address": "0x02082200",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 0/1 volume-ramp step magnitude used signed by func_020494cc."
+      "evidence": "mode 0/1 volume-ramp step magnitude used signed by FadeMusicToTrackMode."
     },
     {
       "symbol": "data_02082204",
       "address": "0x02082204",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 2 volume-ramp step used by func_020494cc."
+      "evidence": "mode 2 volume-ramp step used by FadeMusicToTrackMode."
     },
     {
       "symbol": "data_02082208",
       "address": "0x02082208",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 5/6 volume-ramp step magnitude used signed by func_020494cc."
+      "evidence": "mode 5/6 volume-ramp step magnitude used signed by FadeMusicToTrackMode."
     },
     {
       "symbol": "data_0208220c",
       "address": "0x0208220c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 4 volume-ramp step magnitude used negated by func_020494cc."
+      "evidence": "mode 4 volume-ramp step magnitude used negated by FadeMusicToTrackMode."
     },
     {
       "symbol": "data_02082210",
       "address": "0x02082210",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 3 volume-ramp step used by func_020494cc."
+      "evidence": "mode 3 volume-ramp step used by FadeMusicToTrackMode."
     }
   ],
   "bss": [
@@ -172,7 +172,7 @@
   "compiler_only_output": [],
   "notes": [
     "Folded production TU: the former capture-effect and volume-ramp shard objects are consolidated in reverse ROM emission order.",
-    "func_020490b0 and func_02049c48 keep C++ linkage: their configured retail symbols are the mangled shard-era names, matching both these definitions and the existing Sound.cpp declarations. Mixed C/C++ linkage inside the merged TU is deliberate.",
+    "UpdateMusicTrackVolumes keeps C++ linkage: its configured symbol is the mangled shard-era spelling, matching both this definition and the Sound.cpp declaration. Mixed C/C++ linkage inside the merged TU is deliberate.",
     "data_020a4d30 remains hole-owned because PARTICLE_RNG_STATE and gSPLRandomState are aliases in the following SPL/particle bss."
   ],
   "verification": {

@@ -23,7 +23,7 @@
   "__ptmf_null": {
    "src/minigames/unit020b2c84.cpp": ["return:ElemFn"]
   },
-  "data_02092114": {
+  "gNextHatCharacter": {
    "src/game/player/d_a_ply_methods.cpp": ["return:signed char"],
    "src/ui/hud/CapIconMgr.cpp": ["return:signed char"]
   },
@@ -32,10 +32,10 @@
    "src/game/stages/d_s_entry_methods.cpp": ["return:unsigned char"]
   },
   "data_0209d5b8": {
-   "src/unnamed/arm9/0201/func_0201a1bc.cpp": ["return:OSThread"],
-   "src/unnamed/arm9/0201/func_0201a244.cpp": ["return:OSThread"]
+   "src/IsAsyncJobDone.cpp": ["return:OSThread"],
+   "src/StartAsyncJob.cpp": ["return:OSThread"]
   },
-  "data_0209d6f4": {
+  "gCurrentMsgText": {
    "src/Message2.cpp": ["return:unsigned char *"]
   },
   "data_0209ee90": {
@@ -59,7 +59,7 @@
   "data_020a0dd8": {
    "src/ReadTouchPanel.c": ["return:TPData"]
   },
-  "data_020a0ebc": {
+  "gZeroVector3": {
    "src/game/actors/d_a_ch_room.cpp": ["return:Vector3"],
    "src/game/actors/d_a_door.cpp": ["return:Vector3"],
    "src/game/actors/d_a_mugen_bgm.cpp": ["return:Vector3"],
@@ -68,30 +68,30 @@
    "src/minigames/unit020bfec0.cpp": ["return:Vector3"],
    "src/minigames/unit020cd744.cpp": ["return:Vector3"]
   },
-  "data_020a0edc": {
+  "gZeroVector3_16": {
    "src/game/actors/d_a_obj_hatena_block.cpp": ["return:char []"],
    "src/minigames/unit020bfec0.cpp": ["return:Vector3_16"]
   },
   "data_020a4bb8": {
    "src/runtime/actor/ActorBase.cpp": ["return:fBaseActorInfo * *"],
    "src/runtime/actor/d_actor.cpp": ["return:void *"],
-   "src/unnamed/arm9/0201/func_0201a054.cpp": ["return:void *"]
+   "src/_Z8InitGamev.cpp": ["return:void *"]
   },
   "data_020a94c0": {
    "src/WBT_InitChild.cpp": ["return:int"],
    "src/WBT_InitParent.cpp": ["return:int"],
    "src/unnamed/arm9/0206/func_02065af0.cpp": ["return:int"]
   },
-  "data_ov070_0212360c": {
+  "gBirikyuElecStopAnimationFile": {
    "include/decl_common.h": ["return:int []"]
   },
-  "func_02018568": {
+  "IsLZ77Tagged": {
    "src/unnamed/arm9/0201/func_0201834c.cpp": ["param:#1 void *"]
   },
-  "func_02045e2c": {
+  "SetBoneAnim": {
    "src/engine/model/d_ext_model.cpp": ["param:#4 int"]
   },
-  "func_02046e28": {
+  "UpdateMaterialAnim": {
    "src/engine/model/d_ext_model.cpp": ["param:#1 ModelComponents *", "param:#2 BMA_File *"]
   },
   "func_ov079_02123d4c": {

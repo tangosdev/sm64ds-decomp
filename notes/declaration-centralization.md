@@ -114,7 +114,7 @@ Three things fall out, and each one shapes the plan.
 
 **About 40% need individual reconciliation.** The compile failures are not the tool
 breaking — they are the disagreements finally being forced into the open. Every one is
-a real question that has to be answered by a person: does [func_ov007_020b7948](../src/ui/menus/unit020b7658.cpp) return `void` as its definition says, or `int` as its callers say?
+a real question that has to be answered by a person: does [MenuEffect_AllocTexVram](../src/ui/menus/unit020b7658.cpp) return `void` as its definition says, or `int` as its callers say?
 
 **Declaration form can change codegen.** [StaffRoll::FadeInCredit](../src/game/actors/d_a_demo.cpp) only matches with `int` as the last parameter of `_ZN3G2x13SetBlendAlphaEPVttttt`; the header's `u16`
 forces a truncation at the call site and the function grows `0x108 -> 0x110`. Rare —

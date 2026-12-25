@@ -8,7 +8,7 @@
   "boundary_evidence": [
     "TEXT: 0x0203d388..0x0203d738 is fourteen functions in ROM order: Vector2's twelve members, the free function func_0203d4d0 and Vector2's empty destructor copy at 0x0203d47c. One compile of src/Vector2.cpp reproduces all fourteen byte for byte, in this order, and emits no other function: the destructor lands between Normalize and SetNormalized because Normalize's local Vector2 is the first user of the inline destructor.",
     "INIT: __sinit_020750ec (0x020750ec..0x0207511c) stores two zero words at data_020a0ec8 and registers ~Vector2() (0x0203d47c), the destructor this TU emits. No arm9 reader names the object.",
-    "BSS: data_020a0ec8 is the 8-byte object. The registration node is 0xc at 0x020a0ed0 and the next symbol is data_020a0edc, so the claim is 0x020a0ec8..0x020a0edc.",
+    "BSS: data_020a0ec8 is the 8-byte object. The registration node is 0xc at 0x020a0ed0 and the next symbol is gZeroVector3_16, so the claim is 0x020a0ec8..0x020a0edc.",
     "EDGES: 0x0203d384 (Vector3's empty constructor copy) and 0x0203d738 (Vector2's own empty constructor copy, then the empty bodies at 0x0203d73c and 0x0203d740) are the vague-linkage copies the cartridge's linker kept from another TU: nothing in this run takes Vector2's constructor's address, so this TU emits none. cstd_sqrt begins at 0x0203d744. The lower edge is therefore where Vector3's run ends and the upper edge is where the first copy this TU does not emit begins; neither is independently proved."
   ],
   "sections": [
@@ -147,7 +147,7 @@
       "address": "0x020a0ed0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
-      "evidence": "destructor-registration node. mwcc emits @149 here, which ov017 already defines, so it is renamed to the unused @17. The next symbol is data_020a0edc."
+      "evidence": "destructor-registration node. mwcc emits @149 here, which ov017 already defines, so it is renamed to the unused @17. The next symbol is gZeroVector3_16."
     }
   ],
   "init": [

@@ -70,27 +70,27 @@ struct daC_Jugem_c : dEnemyBase_c {
     /* --- state machine --- */
     int SetState(StateFn *record);
 
-    int StateHoverInit();        /* record 0x021307d0: the ambient variant-0 state */
+    int StateHoverInit(); /* sCJugemHoverState: the ambient variant-0 state */
     int StateHoverMain();
-    int StateIntroInit();        /* record 0x021307a0: the camera sweep */
+    int StateIntroInit(); /* sCJugemIntroState: the camera sweep */
     int StateIntroMain();
-    int StateHiddenInit();       /* record 0x021307e0: hidden, waits for the player */
+    int StateHiddenInit(); /* sCJugemHiddenState: hidden, waits for the player */
     int StateHiddenMain();
-    int StateFlyToPlayerInit();  /* record 0x02130800 */
+    int StateFlyToPlayerInit(); /* sCJugemFlyToPlayerState */
     int StateFlyToPlayerMain();
-    int StateTalkInit();         /* record 0x02130810: the message 0x182 exchange */
+    int StateTalkInit(); /* sCJugemTalkState: the message 0x182 exchange */
     int StateTalkMain();
-    int StateLeaveInit();        /* record 0x02130830: flies off, destructs */
+    int StateLeaveInit(); /* sCJugemLeaveState: flies off, destructs */
     int StateLeaveMain();
-    int StateArriveInit();       /* record 0x02130790: the variant-1 entry */
+    int StateArriveInit(); /* sCJugemArriveState: the variant-1 entry */
     int StateArriveMain();
-    int StateTurnInit();         /* record 0x021307b0 */
+    int StateTurnInit(); /* sCJugemTurnState */
     int StateTurnMain();
-    int StateGuideInit();        /* record 0x021307c0 */
+    int StateGuideInit(); /* sCJugemGuideState */
     int StateGuideMain();
-    int StateBobInit();          /* record 0x021307f0 */
+    int StateBobInit(); /* sCJugemBobState */
     int StateBobMain();
-    int StateApproachInit();     /* record 0x02130820 */
+    int StateApproachInit(); /* sCJugemApproachState */
     int StateApproachMain();
 
     void UpdateShadow();         /* cutscene variant: one shadow at own position */

@@ -49,7 +49,7 @@ MAX_READ = 0x80          # longer `m` reads time out on the melonDS stub
 # EU addresses (this repo's ROM).
 # The game's loaded-overlay table: 12 slots of {s32 id (-1 = free), u32 start, u32 size}.
 # LoadOverlay (src/FileLoader.cpp) fills a slot before it calls FS_LoadOverlay;
-# UnloadOverlay (src/FileLoader.cpp), func_02017e94 and func_02017e60 free them.
+# UnloadOverlay (src/FileLoader.cpp), UnloadOverlayIfLoaded and ClearLoadedOverlays free them.
 OVERLAY_TABLE = 0x0209d3c4
 OVERLAY_SLOTS = 12
 # The live view matrix (Matrix4x3, Fix12): CopyToViewMat (src/engine/view/Graphics3D.cpp)
@@ -570,7 +570,7 @@ class Session:
         for i in range(OVERLAY_SLOTS):
             oid, start, size = (int.from_bytes(raw[12 * i + 4 * k:12 * i + 4 * k + 4], 'little', signed=(k == 0))
                                 for k in range(3))
-            if oid >= 0 and size > 0:       # free slots are -1/0/0; all-zero before func_02017e60 runs
+            if oid >= 0 and size > 0:       # free slots are -1/0/0; all-zero before ClearLoadedOverlays runs
                 out.append((oid, start, size))
         return out
 

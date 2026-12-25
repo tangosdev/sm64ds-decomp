@@ -11,7 +11,7 @@
 #include "math/ProgressRatio.h"
 
 extern "C" unsigned short BlendColor(int t, int a, int b);
-extern "C" void func_ov007_020b5f64(Ov007ItemView *view);
+extern "C" void ItemView_UpdateSlotSlide(Ov007ItemView *view);
 extern "C" int Tween_Update(struct Ov007Tween *tw);
 
 /* One frame of a menu item's look. Kind 0 items wiggle: rotZ follows a
@@ -24,7 +24,7 @@ extern "C" int Tween_Update(struct Ov007Tween *tw);
  * buttons: the one that would change the setting (item 0xc, turn on, while
  * backlightOn is clear; 0xd, turn off, while it is set) always, and item 9
  * and the button for the current setting only in state 2. Items 0xe..0x10
- * also run func_ov007_020b5f64, and the slide tween steps. */
+ * also run ItemView_UpdateSlotSlide, and the slide tween steps. */
 void ItemView_UpdateLook(Ov007ItemView *view) {
     Ov007Item *item = view->item;
     int dims = 0;
@@ -136,7 +136,7 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
     }
 
     if ((u32)(u16)(item->id + 0xfff2) <= 2u) {
-        func_ov007_020b5f64(view);
+        ItemView_UpdateSlotSlide(view);
     }
     Tween_Update(view->slideTween);
 }

@@ -14,7 +14,7 @@
  *   * dExtFrameCtrl_c::UpdateFileOffsets rebases the words at +0x08, +0x0c,
  *     +0x10 and +0x14 by the file address, which is the evidence that all
  *     four are file-relative on disk and pointers once loaded.
- *   * func_0204547c (the per-bone sampler under ModelComponents::UpdateBones)
+ *   * SampleBoneTrack (the per-bone sampler under ModelComponents::UpdateBones)
  *     reads the header as: numFrames at +0x02; a word array at +0x08 that it
  *     seeds as 0x1000 (1.0 fixed point) when a bone has no scale channel
  *     bits, so scale; a 16-bit array at +0x0c whose samples it shifts left by

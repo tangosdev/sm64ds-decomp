@@ -220,21 +220,21 @@
       "evidence": "compiler-generated destructor-registration node for the 0x331 animation handle"
     },
     {
-      "symbol": "data_ov091_021356b0",
+      "symbol": "sHyuhyuBlowState",
       "address": "0x021356b0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "daHyuhyu_c_State 'cloud: blowing' -- enter/execute member-pointer pair copied at static-init time from the ROM PMF descriptors at 0x0213534c/0x02135354"
     },
     {
-      "symbol": "data_ov091_021356c0",
+      "symbol": "sHyuhyuGustFlyState",
       "address": "0x021356c0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "daHyuhyu_c_State 'gust: flying' -- enter/execute member-pointer pair copied at static-init time from the ROM PMF descriptors at 0x02135344/0x0213533c"
     },
     {
-      "symbol": "data_ov091_021356d0",
+      "symbol": "sHyuhyuWaitState",
       "address": "0x021356d0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -774,7 +774,7 @@
       "source": "0x2134b44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_021356d0",
+      "symbol": "sHyuhyuWaitState",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x021356d0"
@@ -804,7 +804,7 @@
       "source": "0x2134b50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_021356b0",
+      "symbol": "sHyuhyuBlowState",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x021356b0"
@@ -834,7 +834,7 @@
       "source": "0x2134b5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov091_021356c0",
+      "symbol": "sHyuhyuGustFlyState",
       "addend": 0,
       "target_module": "ov091",
       "target_address": "0x021356c0"

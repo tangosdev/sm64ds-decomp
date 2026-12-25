@@ -92,10 +92,11 @@ struct dBgCh_Actr : dBgCh {
     dBgCh_SphCrr mSphereClsn;   /* 0x020 - spans [0x20,0x130) */
     Vector3_16 *mAngPtr;        /* 0x130 - Init stores its arg 5; dBgW::BeforeClsn's `ang` */
     dBgCh_Lin mRaycastLine;     /* 0x134 - spans [0x134,0x1ac) */
-    Vector3 mGroundNormal;      /* 0x1ac - func_02037318 copies mSphereClsn.mFloorNormal here
-                                   on a grounded frame. That payload is the floor normal with
+    Vector3 mGroundNormal;      /* 0x1ac - dBgCh_Actr_LatchGroundNormal copies
+                                   mSphereClsn.mFloorNormal here on a grounded
+                                   frame. That payload is the floor normal with
                                    the largest y (dBgW_Kc's sphere query hands SetFloorNormal
-                                   `&sn` when sn.y beats it); func_020371fc snaps only when .y
+                                   `&sn` when sn.y beats it); SnapToGround snaps only when .y
                                    is under 0xf20, i.e. on a slope. */
     fx32 mMaxNormalY;           /* 0x1b8 - every Update* copies it into
                                    mSphereClsn.mMaxNormalY, the face-normal Y
@@ -191,11 +192,11 @@ struct dBgCh_Actr : dBgCh {
     /* Both forward mSphereClsn's own accessor, which returns the dBgPi hit
        record, so they return it typed too. The return type is not in the
        mangled name and a pointer return is the same `bx lr` either way. */
-    dBgPi *GetFloorResult() const; /* func_02037938(&mSphereClsn) -- mClsnResult1 */
-    dBgPi *GetWallResult() const;  /* func_020378dc(&mSphereClsn) -- mClsnResult2 */
+    dBgPi *GetFloorResult() const; /* func_02037938(&mSphereClsn) -- mFloorResult */
+    dBgPi *GetWallResult() const;  /* func_020378dc(&mSphereClsn) -- mWallResult */
     s32 TouchesWater() const;      /* SurfaceInfo flag 0x20 on mSphereClsn.surface */
     /* Snap the actor onto a nearby dBgCh_Gnd surface. */
-    void func_020371fc();
+    void SnapToGround();
     /* Tail-call veneer to UpdateDiscreteNoLava_2. */
     void UpdateDiscreteNoLava_2_Veneer();
 };
@@ -210,13 +211,12 @@ typedef char dBgCh_Actr_size_must_be_0x1bc[
 extern "C" {
 void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *);       /* UpdateContinuous */
 void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *); /* UpdateContinuousNoLava */
-void func_020383e4(dBgCh_Actr *);                            /* UpdateExtraContinous */
+void dBgCh_Actr_UpdateExtraContinous_Veneer(dBgCh_Actr *);   /* UpdateExtraContinous */
 void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *);   /* UpdateDiscreteNoLava */
 }
 
-/* The ground-normal latch and the ground snap the player runs on its mesh
-   collision each frame, defined in src/engine/collision/d_bg_ch_actr.cpp;
-   their method names are not recovered. */
-void func_02037318(dBgCh_Actr *);            /* latch mGroundNormal */
+/* The ground-normal latch the player runs on its mesh collision each frame,
+   defined in src/engine/collision/d_bg_ch_actr.cpp. */
+void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *); /* latch mGroundNormal */
 
 #endif /* DBGCH_ACTR_H */

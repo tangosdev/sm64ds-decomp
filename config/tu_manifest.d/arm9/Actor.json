@@ -11,7 +11,7 @@
     "EMISSION ORDER, and this is the strongest single item. mwccarm 2004/b56 emits one .text section per function in the REVERSE of source order, so the ROM's HIGHEST licensed address is the source file's FIRST function: BeforeInitResources (0x02011268) tops the file, then the Before/After lifecycle pairs, the finders, and the leaf helpers -- the natural shape of a hand-written .cpp.",
     "DESTRUCTOR TAIL: include/dActor_c.h still declares ~dActor_c first, so it is the key function. One out-of-line definition under default codegen (defer_codegen left at its default, which is on) emits D2, D0, D1 in that order -- the cartridge order 0x020112c8, 0x02011314, 0x02011374. The same object emits _ZTV8dActor_c, _ZTI8dActor_c, _ZTS8dActor_c and the ancestor typeinfo records; each is deadstrip-data at its symbols.txt home, so the retail table stays the linked copy and the vtable is not homeless.",
     "CONSTRUCTOR TAIL: one dActor_c::dActor_c() emits C1 (0x020113c0) and C2 (0x0201150c), both byte-identical to the ROM once relocations are applied. mwcc places the class's vague-linkage member dtors between those two variants. An unreachable Vector3s[2] in the constructor body odr-uses _ZN8Vector3sD1Ev into that slot and adds no instructions (both variants stay 0x148). The four union dtors and _ZN7dBase_cD2Ev in the same slot have no ROM home and are deadstripped, leaving the kept order C1, Vector3sD1 (0x02011508), C2. Sound.cpp still begins at 0x02011654.",
-    "NEIGHBOURS ARE A DIFFERENT SUBJECT: below, Initialise3dGraphics (0x0200f558..0x0200f658) writes 0x4000060/0x4000580/0x400044c and calls G3X/G3i - 3D hardware setup, no Actor anywhere. Above, func_02011654 and func_02011698 (0x02011654..0x020116c4) are the unlink/link pair of an intrusive hash-bucket list at +0x508, a matched pair of their own.",
+    "NEIGHBOURS ARE A DIFFERENT SUBJECT: below, Initialise3dGraphics (0x0200f558..0x0200f658) writes 0x4000060/0x4000580/0x400044c and calls G3X/G3i - 3D hardware setup, no Actor anywhere. Above, SndRegTable_Remove and SndRegTable_Link (0x02011654..0x020116c4) are the unlink/link pair of an intrusive hash-bucket list at +0x508, a matched pair of their own.",
     "IT COMPILES AS ONE OBJECT: all 97 licensed members, including the folded destructor and constructor tail, reproduce the cartridge byte-for-byte from a single compile of this source file.",
     "static initializer: __sinit_02074d90 (.init 0x02074d90..0x02074da8, .ctor word 0x02086b68) is the first arm9 initializer and empties only data_0209b468, the actor list every dActor_c constructor in this TU links into. arm9 .init and .ctor follow .text TU order: the next initializer, 0x02074da8, builds Sound.cpp's data_0209b53c, and Sound.cpp (0x02011654) is the TU directly above this one. The object is the top word pair of this TU's .bss and Sound.cpp's data_0209b470 follows it."
   ],
@@ -63,7 +63,7 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200f760EP5dCc_c",
+      "symbol": "_ZN8dActor_c19MakeVanishLuigiWorkEP5dCc_c",
       "address": "0x0200f760",
       "size": "0x00000048",
       "legacy_source": "src/func_0200f760.c",
@@ -133,14 +133,14 @@
       "ordinal": 11
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fa04EP7Vector3i",
+      "symbol": "_ZN8dActor_c17BossLandingDustAtEP7Vector3i",
       "address": "0x0200fa04",
       "size": "0x00000088",
       "legacy_source": "src/func_0200fa04.c",
       "ordinal": 12
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fa8cEi",
+      "symbol": "_ZN8dActor_c15BossLandingDustEi",
       "address": "0x0200fa8c",
       "size": "0x00000038",
       "legacy_source": "src/func_0200fa8c.c",
@@ -175,14 +175,14 @@
       "ordinal": 17
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fc44EP7Vector3i",
+      "symbol": "_ZN8dActor_c12GroundPuffAtEP7Vector3i",
       "address": "0x0200fc44",
       "size": "0x00000088",
       "legacy_source": "src/func_0200fc44.c",
       "ordinal": 18
     },
     {
-      "symbol": "_ZN8dActor_c13func_0200fcccEi",
+      "symbol": "_ZN8dActor_c10GroundPuffEi",
       "address": "0x0200fccc",
       "size": "0x00000038",
       "legacy_source": "src/func_0200fccc.c",
@@ -462,7 +462,7 @@
       "ordinal": 58
     },
     {
-      "symbol": "_ZN8dActor_c13func_020105ccEj",
+      "symbol": "_ZN8dActor_c18PlayAttackHitSoundEj",
       "address": "0x020105cc",
       "size": "0x00000050",
       "legacy_source": "src/func_020105cc.c",
@@ -730,19 +730,19 @@
   ],
   "data": [
     {
-      "symbol": "data_0208e378",
+      "symbol": "gSpawnDeathTableId",
       "address": "0x0208e378",
       "size": "0x2",
       "evidence": "death-table id staged by Spawn and copied into mDeathTableID; the stored halfword is -1 and the next configured symbol is four bytes later"
     },
     {
-      "symbol": "data_0208e37c",
+      "symbol": "gFarthestPlayerDist",
       "address": "0x0208e37c",
       "size": "0x4",
       "evidence": "cached distance to the farthest player; ClosestPlayer resets it to 0x80000000"
     },
     {
-      "symbol": "data_0208e380",
+      "symbol": "gClosestPlayerDist",
       "address": "0x0208e380",
       "size": "0x4",
       "evidence": "cached distance to the closest player; ClosestPlayer resets it to 0x7fffffff"

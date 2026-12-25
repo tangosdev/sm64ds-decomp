@@ -35,7 +35,7 @@
  *
  * so 0x320 is the current orientation and 0x330 the target, both 4 x s32 = 0x10.
  * 0x320 + 0x10 = 0x330 and 0x330 + 0x10 = 0x340, and the same function writes the
- * target as exactly four words from data_02092768[0..3]. The generated body had
+ * target as exactly four words from gIdentityQuaternion[0..3]. The generated body had
  * those four words as four separate s32 at 0x330/0x334/0x338/0x33c and no 0x320 at
  * all; they are one quaternion.
  *

@@ -53,7 +53,7 @@ struct SharedFilePtr {
     /* Address-named. */
     void Init(unsigned int);
     void Unload();
-    int func_020179b4(dExtModel_c *, int);
+    int LoadIntoModel(dExtModel_c *, int);
     void *LoadModelFile();
 };
 
@@ -88,7 +88,7 @@ struct ModelFile : SharedFilePtr {
 };
 
 /* A BMD model file the minigames hand to a dExtModel_c through
-   SharedFilePtr::func_020179b4: C1 0x02017a24, D1 0x02017a0c. */
+   SharedFilePtr::LoadIntoModel: C1 0x02017a24, D1 0x02017a0c. */
 struct ModelFileA : ModelFile {
     ModelFileA(unsigned int);
     ~ModelFileA();

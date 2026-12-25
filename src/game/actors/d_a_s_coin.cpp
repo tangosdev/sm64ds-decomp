@@ -17,7 +17,7 @@
  *   only moves the pin.
  * - LinkToBlock's ID tests go through the int-returning HasActorID: a
  *   direct `actorID == id` in the for/else-if loop size-DIFFs.
- * - data_ov002_0210d9a8 (an ov002 ModelFile handle) and func_02012790
+ * - gNumberModelFile (an ov002 ModelFile handle) and func_02012790
  *   (the no-position jingle player, id 0x25 here) have no recovered names.
  */
 
@@ -32,7 +32,7 @@
 #include "Sound.h"
 #include "math/CalcLib.h"
 
-extern ModelFile data_ov002_0210d9a8;
+extern ModelFile gNumberModelFile;
 
 /* int-returning, so the ROM materializes the 0/1 of each ID test before
  * branching on it; a direct `actorID == id` does not. */
@@ -57,7 +57,7 @@ s32 daSCoin_c::InitResources()
     mLeaderUniqueID = 0;
     mCollectedCount = 0;
     mDeathTimer = 0;
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+    dExtSimpleModel_c::LoadFile(gNumberModelFile);
     return 1;
 }
 
@@ -103,7 +103,7 @@ s32 daSCoin_c::Behavior()
 
 s32 daSCoin_c::CleanupResources()
 {
-    data_ov002_0210d9a8.Release();
+    gNumberModelFile.Release();
     return 1;
 }
 

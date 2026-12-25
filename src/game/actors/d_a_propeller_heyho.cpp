@@ -156,16 +156,16 @@ extern AnimFile gPropellerHeyhoFireAttackAnimationFile;
 /* The six state records (each {init PMF, main PMF}, built by __sinit_ov070_02122afc
  * from PMF literals in .data). The role names below are read off the handler
  * bodies:
- *   data_ov070_0212359c  wander   init St_Wander_Init   main St_Wander_Main
- *   data_ov070_021235ac  chase    init St_Chase_Init   main St_Chase_Main
- *   data_ov070_021235cc  dive     init St_Dive_Init   main St_Dive_Main
- *   data_ov070_0212358c  fire     init St_Fire_Init   main St_Fire_Main
- *   data_ov070_021235dc  settle   init St_Settle_Init   main St_Settle_Main
- *   data_ov070_021235bc  knocked  init St_Knocked_Init   main St_Knocked_Main
+ *   sPropellerHeyhoWanderState  wander   init St_Wander_Init   main St_Wander_Main
+ *   sPropellerHeyhoChaseState  chase    init St_Chase_Init   main St_Chase_Main
+ *   sPropellerHeyhoDiveState  dive     init St_Dive_Init   main St_Dive_Main
+ *   sPropellerHeyhoFireState  fire     init St_Fire_Init   main St_Fire_Main
+ *   sPropellerHeyhoSettleState  settle   init St_Settle_Init   main St_Settle_Main
+ *   sPropellerHeyhoKnockedState  knocked  init St_Knocked_Init   main St_Knocked_Main
  * "dive" is the swoop at the player, "fire" the fireball spit, "settle" the
  * wind-down back to wander after a dive or when the player is lost, "knocked" a
  * short (3-frame) pop-up and tilt that ends in coins and death. */
-extern daPropeller_Heyho_c::State data_ov070_0212359c;
+extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 /* The ROM PMF constants the six state records copy from (unlicensed .data):
  * init slots return int, main slots return void. */
 extern int (daPropeller_Heyho_c::*data_ov070_021230e8)();
@@ -208,14 +208,14 @@ int daPropeller_Heyho_c::InitResources()
     mHomePosX = mPos.x;
     mHomePosY = mPos.y;
     mHomePosZ = mPos.z;
-    FlyGuy_ChangeState(this, &data_ov070_0212359c);
+    FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 
-extern daPropeller_Heyho_c::State data_ov070_021235cc;
-extern daPropeller_Heyho_c::State data_ov070_021235bc;
+extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
+extern daPropeller_Heyho_c::State sPropellerHeyhoKnockedState;
 
 /* Per-frame update. In order: Yoshi-mouth handling, then the death sequence
  * (mDeathState != 0), then the current state's main handler, gravity clamped at
@@ -245,7 +245,7 @@ int daPropeller_Heyho_c::Behavior()
         return 1;
     }
 
-    if (mCurrentState != &data_ov070_021235cc) {
+    if (mCurrentState != &sPropellerHeyhoDiveState) {
         DecIfAbove0_Short(&mStateTimer);
     }
     DecIfAbove0_Short(&mCooldown);
@@ -273,14 +273,14 @@ int daPropeller_Heyho_c::Behavior()
     UpdatePosWithOnlySpeed(&mdCcAc_c);
     UpdateWMClsn(mWithMeshClsn, 0);
 
-    if (mCurrentState != &data_ov070_021235bc) {
+    if (mCurrentState != &sPropellerHeyhoKnockedState) {
         mAngle.y = mPrevAngle.y;
         mAngle.z = mPrevAngle.z;
     }
 
     UpdateModelAndShadow();
 
-    if (mCurrentState != &data_ov070_021235bc) {
+    if (mCurrentState != &sPropellerHeyhoKnockedState) {
         this->HandleContact();
     }
 
@@ -382,8 +382,8 @@ int daPropeller_Heyho_c::St_Wander_Init() {
 typedef short s16;
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
-extern daPropeller_Heyho_c::State data_ov070_0212359c;
-extern daPropeller_Heyho_c::State data_ov070_021235ac;
+extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
+extern daPropeller_Heyho_c::State sPropellerHeyhoChaseState;
 
 /* Wander main. Heads back toward home (keeping at least 20 frames on the timer)
  * when more than 500 units from it or touching a wall. Smooths the mPrevAngle
@@ -429,7 +429,7 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     ApproachLinear(this->mSpeed.z, out.z, 0x1000);
 
     if (this->mStateTimer == 0) {
-        FlyGuy_ChangeState(this, &data_ov070_0212359c);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
         return 1;
     }
     if (this->mCooldown != 0)
@@ -444,7 +444,7 @@ int daPropeller_Heyho_c::St_Wander_Main() {
             t.y = pos[1];
             t.z = pos[2];
             if (Vec3_Dist(&this->mPos, &t) < kChaseTriggerDist)
-                FlyGuy_ChangeState(this, &data_ov070_021235ac);
+                FlyGuy_ChangeState(this, &sPropellerHeyhoChaseState);
         }
     }
     return 1;
@@ -462,10 +462,10 @@ int daPropeller_Heyho_c::St_Chase_Init() {
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
 extern signed char gCurrentSublevel;
-extern daPropeller_Heyho_c::State data_ov070_021235dc;
-extern daPropeller_Heyho_c::State data_ov070_0212359c;
-extern daPropeller_Heyho_c::State data_ov070_021235cc;
-extern daPropeller_Heyho_c::State data_ov070_0212358c;
+extern daPropeller_Heyho_c::State sPropellerHeyhoSettleState;
+extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
+extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
+extern daPropeller_Heyho_c::State sPropellerHeyhoFireState;
 
 /* Chase main. With no non-vanished player: re-anchors home to the current position
  * plus 200 units up (not when LEVEL_ID == 0x16), puts the position back to last
@@ -497,7 +497,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
         this->mPrevAngle.x = 0;
         this->mStateTimer = 0;
         this->mSpeed.y = 0;
-        FlyGuy_ChangeState(this, &data_ov070_021235dc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoSettleState);
         return 1;
     }
 
@@ -535,7 +535,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
     MTX_MultVec43(&vin, &gScratchMtx, &this->mSpeed);
 
     if (Vec3_Dist(&this->mPos, &this->mHomePos) > kHomeLeashDist) {
-        FlyGuy_ChangeState(this, &data_ov070_0212359c);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
         return 1;
     }
 
@@ -550,9 +550,9 @@ int daPropeller_Heyho_c::St_Chase_Main() {
             this->mSpeed.z = 0;
             if (this->mCanSpitFire == 0 ||
                 (((unsigned int)RandomIntInternal(&data_0209e650.value) >> 8) & 1) == 0) {
-                FlyGuy_ChangeState(this, &data_ov070_021235cc);
+                FlyGuy_ChangeState(this, &sPropellerHeyhoDiveState);
             } else {
-                FlyGuy_ChangeState(this, &data_ov070_0212358c);
+                FlyGuy_ChangeState(this, &sPropellerHeyhoFireState);
             }
         }
     }
@@ -585,8 +585,8 @@ typedef unsigned char u8;
 typedef signed char s8;
 
 extern s8 gCurrentSublevel;
-extern daPropeller_Heyho_c::State data_ov070_0212359c;
-extern daPropeller_Heyho_c::State data_ov070_021235dc;
+extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
+extern daPropeller_Heyho_c::State sPropellerHeyhoSettleState;
 extern s32 gWaterHeight;
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 /* Dive main. Turns toward mTargetAngY and levels the Z bank. When the animation
@@ -628,7 +628,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
                 mHomePosY += kHomeLiftRecover;
             mStateStep = 0;
             mCooldown = kAttackCooldown;
-            FlyGuy_ChangeState(this, &data_ov070_0212359c);
+            FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
             return 1;
         }
     }
@@ -640,7 +640,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
             mHomePosZ = mPos.z;
         }
         mPrevAngle.x = 0;
-        FlyGuy_ChangeState(this, &data_ov070_021235dc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoSettleState);
         return 1;
     }
 
@@ -652,7 +652,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
             mHomePosZ = mPos.z;
         }
         mPrevAngle.x = 0;
-        FlyGuy_ChangeState(this, &data_ov070_021235dc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoSettleState);
         return 1;
     }
 
@@ -669,7 +669,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
         mPrevAngle.x = 0;
         mStateTimer = 0;
         mSpeed.y = 0;
-        FlyGuy_ChangeState(this, &data_ov070_021235dc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoSettleState);
         return 1;
     }
 
@@ -729,7 +729,7 @@ int daPropeller_Heyho_c::St_Settle_Init() {
 
 extern signed char gCurrentSublevel;
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
-extern daPropeller_Heyho_c::State data_ov070_0212359c;
+extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 
 /* Settle main: once the animation has finished, raises home by 300 units (not
  * when LEVEL_ID == 0x16), clears mStateStep, starts the 90-frame cooldown and
@@ -740,7 +740,7 @@ int daPropeller_Heyho_c::St_Settle_Main() {
             mHomePosY += kHomeLiftRecover;
         mStateStep = 0;
         mCooldown = kAttackCooldown;
-        FlyGuy_ChangeState(this, &data_ov070_0212359c);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
     }
     return 1;
 }
@@ -760,7 +760,7 @@ int daPropeller_Heyho_c::St_Fire_Init() {
 /* -------------------------------------------------------------------------- */
 void func_02012694(unsigned int a, const Vector3 *p);
 int FlyGuy_ChangeState(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
-extern daPropeller_Heyho_c::State data_ov070_0212359c;
+extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 
 /* Fire main. While the animation frame (integer part of the 20.12 counter) is
  * below 13 it steers mPrevAngle.y toward mTargetAngY, which is refreshed from the
@@ -803,7 +803,7 @@ int daPropeller_Heyho_c::St_Fire_Main() {
     if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
         mAnmModel.currFrame = 0;
         mCooldown = kAttackCooldown;
-        FlyGuy_ChangeState(this, &data_ov070_0212359c);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);
     }
     return 1;
 }
@@ -863,8 +863,8 @@ typedef unsigned char u8;
 
 struct BCA_File;
 
-extern daPropeller_Heyho_c::State data_ov070_021235bc;
-extern daPropeller_Heyho_c::State data_ov070_021235cc;
+extern daPropeller_Heyho_c::State sPropellerHeyhoKnockedState;
+extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
 
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 extern void func_02012694(unsigned int a, const Vector3 *b);
@@ -893,7 +893,7 @@ void daPropeller_Heyho_c::HandleContact() {
     hitFlags = this->mdCcAc_c.hitFlags;
     if (hitFlags & kHitFire) {
         this->mStateStep = 1;
-        FlyGuy_ChangeState(this, &data_ov070_021235bc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoKnockedState);
         return;
     }
     if (hitFlags & kHitSpinPound) {
@@ -903,7 +903,7 @@ void daPropeller_Heyho_c::HandleContact() {
     }
     if (hitFlags & kHitAttackMask) {
         this->mStateStep = 0;
-        FlyGuy_ChangeState(this, &data_ov070_021235bc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoKnockedState);
         return;
     }
 
@@ -923,13 +923,13 @@ void daPropeller_Heyho_c::HandleContact() {
         this->SpawnMegaCharParticles(*hitPlayer, (char *)0);
         hitPlayer->IncMegaKillCount();
         func_02012694(kSndMegaKill, &this->mCamSpacePos);
-        FlyGuy_ChangeState(this, &data_ov070_021235bc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoKnockedState);
         return;
     }
 
     if (hitPlayer->mIsMetal == 1 || hitPlayer->IsOnShell() == 1) {
         this->mStateStep = 0;
-        FlyGuy_ChangeState(this, &data_ov070_021235bc);
+        FlyGuy_ChangeState(this, &sPropellerHeyhoKnockedState);
         return;
     }
 
@@ -942,7 +942,7 @@ void daPropeller_Heyho_c::HandleContact() {
     }
     if (this->mHitDuringAttack != 0)
         return;
-    if (this->mCurrentState != &data_ov070_021235cc)
+    if (this->mCurrentState != &sPropellerHeyhoDiveState)
         return;
 
     this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack03AnimationFile.filePtr, 0x40000000,
@@ -981,9 +981,9 @@ AnimFile gPropellerHeyhoAttack02AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK02_BCA
 AnimFile gPropellerHeyhoAttack03AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK03_BCA);
 AnimFile gPropellerHeyhoAttack04AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK04_BCA);
 AnimFile gPropellerHeyhoFireAttackAnimationFile(ASSET_PROPELLER_HEYHO_FIRE_ATTACK_BCA);
-daPropeller_Heyho_c::State data_ov070_0212359c = {data_ov070_021230e8, data_ov070_021230c8};
-daPropeller_Heyho_c::State data_ov070_021235ac = {data_ov070_021230d8, data_ov070_021230f0};
-daPropeller_Heyho_c::State data_ov070_021235cc = {data_ov070_021230c0, data_ov070_02123118};
-daPropeller_Heyho_c::State data_ov070_021235dc = {data_ov070_02123108, data_ov070_021230d0};
-daPropeller_Heyho_c::State data_ov070_0212358c = {data_ov070_02123110, data_ov070_021230e0};
-daPropeller_Heyho_c::State data_ov070_021235bc = {data_ov070_021230f8, data_ov070_02123100};
+daPropeller_Heyho_c::State sPropellerHeyhoWanderState = {data_ov070_021230e8, data_ov070_021230c8};
+daPropeller_Heyho_c::State sPropellerHeyhoChaseState = {data_ov070_021230d8, data_ov070_021230f0};
+daPropeller_Heyho_c::State sPropellerHeyhoDiveState = {data_ov070_021230c0, data_ov070_02123118};
+daPropeller_Heyho_c::State sPropellerHeyhoSettleState = {data_ov070_02123108, data_ov070_021230d0};
+daPropeller_Heyho_c::State sPropellerHeyhoFireState = {data_ov070_02123110, data_ov070_021230e0};
+daPropeller_Heyho_c::State sPropellerHeyhoKnockedState = {data_ov070_021230f8, data_ov070_02123100};

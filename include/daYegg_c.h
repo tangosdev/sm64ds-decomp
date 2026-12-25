@@ -123,7 +123,7 @@ struct daYegg_c : dEnemyBase_c {
     u8  mPayoutIdx;                             /* 0x420 */
     u8  mPayoutDone[5];                         /* 0x421 */
     u8  mBurstDone;                             /* 0x426 -- set at the end of
-                                                   func_ov002_020edca4, which returns at
+                                                   Burst, which returns at
                                                    once if it is already set */
     s8 mStarSlot;                               /* 0x427 -- dActor_c::TrackStar's answer,
                                                    the same shape as daIDonketu_c's */
@@ -157,8 +157,8 @@ struct daYegg_c : dEnemyBase_c {
     void ExecuteFollowPlayer();
     void EnterFollowPlayer();
     void RunState();
-    void func_ov002_020ed63c(int i);
-    void func_ov002_020edca4();
+    void SetState(int i);
+    void Burst();
     int IsStalled();
     void UpdateTilt();
     void UpdateShadow();

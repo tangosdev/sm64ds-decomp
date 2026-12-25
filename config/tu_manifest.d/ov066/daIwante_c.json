@@ -814,133 +814,133 @@
       "evidence": "compiler-generated destructor-registration node for the 0x345 collision handle"
     },
     {
-      "symbol": "data_ov066_0211afcc",
+      "symbol": "sIwanteBodyPattern5State",
       "address": "0x0211afcc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ad08 (enter) and data_ov066_0211acd8 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211afdc",
+      "symbol": "sIwanteBodyPattern6State",
       "address": "0x0211afdc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211acc8 (enter) and data_ov066_0211ac58 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211afec",
+      "symbol": "sIwanteHandPattern7State",
       "address": "0x0211afec",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211acd0 (enter) and data_ov066_0211acc0 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211affc",
+      "symbol": "sIwanteBodyPattern7State",
       "address": "0x0211affc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac88 (enter) and data_ov066_0211ac70 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b00c",
+      "symbol": "sIwanteBodyPattern8State",
       "address": "0x0211b00c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211acb8 (enter) and data_ov066_0211ac28 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b01c",
+      "symbol": "sIwanteHandPattern8State",
       "address": "0x0211b01c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac20 (enter) and data_ov066_0211ac18 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b02c",
+      "symbol": "sIwanteBodyPattern9State",
       "address": "0x0211b02c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211aca8 (enter) and data_ov066_0211aca0 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b03c",
+      "symbol": "sIwanteBodyPatternRunningState",
       "address": "0x0211b03c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac38 (enter) and data_ov066_0211abf8 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b04c",
+      "symbol": "sIwanteHandPattern9State",
       "address": "0x0211b04c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac98 (enter) and data_ov066_0211ac00 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b05c",
+      "symbol": "sIwanteHandRiseState",
       "address": "0x0211b05c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac40 (enter) and data_ov066_0211ac08 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b06c",
+      "symbol": "sIwanteHandWaitingState",
       "address": "0x0211b06c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac80 (enter) and data_ov066_0211abf0 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b07c",
+      "symbol": "sIwanteHandDefeatState",
       "address": "0x0211b07c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac10 (enter) and data_ov066_0211ac78 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b08c",
+      "symbol": "sIwanteHandPattern4State",
       "address": "0x0211b08c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac30 (enter) and data_ov066_0211abe8 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b09c",
+      "symbol": "sIwanteBodyDormantState",
       "address": "0x0211b09c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac50 (enter) and data_ov066_0211ac48 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b0ac",
+      "symbol": "sIwanteBodyTalkState",
       "address": "0x0211b0ac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ad10 (enter) and data_ov066_0211ac68 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b0bc",
+      "symbol": "sIwanteHandPattern5State",
       "address": "0x0211b0bc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211ac60 (enter) and data_ov066_0211ac90 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b0cc",
+      "symbol": "sIwanteBodyDecisionState",
       "address": "0x0211b0cc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211acb0 (enter) and data_ov066_0211ace0 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b0dc",
+      "symbol": "sIwanteBodyPattern4State",
       "address": "0x0211b0dc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state descriptor copied from data_ov066_0211acf0 (enter) and data_ov066_0211acf8 (run) by the initializer"
     },
     {
-      "symbol": "data_ov066_0211b0ec",
+      "symbol": "sIwanteHandPattern6State",
       "address": "0x0211b0ec",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -970,14 +970,14 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_020393c4' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern9Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_020398fc' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern9Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae08' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern9Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211b06c' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern9Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sIwanteHandWaitingState' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern9Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov066_0211a35c' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern9Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold GetPlayerDepthBand and the one that held HandPattern8Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern8Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_ApproachHorz' differs between the legacy file that used to hold HandPattern9Execute and the one that held HandPattern8Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzDist' differs between the legacy file that used to hold HandPattern9Execute and the one that held HandPattern8Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae08' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern8Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211b06c' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern8Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sIwanteHandWaitingState' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern8Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae00' differs between the legacy file that used to hold HandPattern8Execute and the one that held HandPattern8Enter; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold GetPlayerDepthBand and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_Z14ApproachLinearR7Vector3RKS_5Fix12IiE' differs between the legacy file that used to hold HandPattern8Execute and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
@@ -989,7 +989,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_020398fc' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae08' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211abe0' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211b06c' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sIwanteHandWaitingState' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov066_0211a35c' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern7Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold GetPlayerDepthBand and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold HandDefeatExecute and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
@@ -999,7 +999,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_020398fc' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae08' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211abe0' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211b06c' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sIwanteHandWaitingState' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov066_0211a35c' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern6Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'PoundGround' differs between the legacy file that used to hold HandPattern8Execute and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'EndVulnerable' differs between the legacy file that used to hold HandPattern9Execute and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
@@ -1019,7 +1019,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SetState' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae08' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211abe0' differs between the legacy file that used to hold CheckAttacked and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211b06c' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sIwanteHandWaitingState' differs between the legacy file that used to hold FollowPhase and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov066_0211a35c' differs between the legacy file that used to hold SetLoweredPose and the one that held HandPattern5Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'SetRestHitVolume' differs between the legacy file that used to hold HandPattern9Execute and the one that held HandPattern4Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'PoundGround' differs between the legacy file that used to hold HandPattern8Execute and the one that held HandPattern4Execute; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
@@ -1062,7 +1062,7 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Matrix4x3_FromRotationY' differs between the legacy file that used to hold HandPattern9Execute and the one that held _ZN10daIwante_c8BehaviorEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'MulVec3Mat4x3' differs between the legacy file that used to hold HandPattern9Execute and the one that held _ZN10daIwante_c8BehaviorEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN4dBgW9IsEnabledEv' differs between the legacy file that used to hold HandPattern9Execute and the one that held _ZN10daIwante_c8BehaviorEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211b07c' differs between the legacy file that used to hold CheckAttacked and the one that held _ZN10daIwante_c8BehaviorEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sIwanteHandDefeatState' differs between the legacy file that used to hold CheckAttacked and the one that held _ZN10daIwante_c8BehaviorEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211abe0' differs between the legacy file that used to hold CheckAttacked and the one that held _ZN10daIwante_c13InitResourcesEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae04' differs between the legacy file that used to hold FollowPhase and the one that held _ZN10daIwante_c13InitResourcesEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov066_0211ae0c' differs between the legacy file that used to hold HandPattern8Execute and the one that held _ZN10daIwante_c13InitResourcesEv; kept the first, the other is commented out for review Resolved: the generated preamble was discarded and hand-curated instead (writer.md, 'discard the generated preamble above roughly 30 members'): every external symbol is now declared exactly once in one extern \"C\" block, with void* parameters so that every caller's spelling converts implicitly, and the member bodies carry casts where a unified spelling needed one. The marker comment was deleted from the source at the same time.",
@@ -2745,7 +2745,7 @@
       "source": "0x0211aadc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b09c",
+      "symbol": "sIwanteBodyDormantState",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b09c"
@@ -2775,7 +2775,7 @@
       "source": "0x0211aae8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b0ac",
+      "symbol": "sIwanteBodyTalkState",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b0ac"
@@ -2805,7 +2805,7 @@
       "source": "0x0211aaf4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b0cc",
+      "symbol": "sIwanteBodyDecisionState",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b0cc"
@@ -2835,7 +2835,7 @@
       "source": "0x0211ab00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b0dc",
+      "symbol": "sIwanteBodyPattern4State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b0dc"
@@ -2865,7 +2865,7 @@
       "source": "0x0211ab0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211afcc",
+      "symbol": "sIwanteBodyPattern5State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211afcc"
@@ -2895,7 +2895,7 @@
       "source": "0x0211ab18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211afdc",
+      "symbol": "sIwanteBodyPattern6State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211afdc"
@@ -2925,7 +2925,7 @@
       "source": "0x0211ab24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211affc",
+      "symbol": "sIwanteBodyPattern7State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211affc"
@@ -2955,7 +2955,7 @@
       "source": "0x0211ab30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b00c",
+      "symbol": "sIwanteBodyPattern8State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b00c"
@@ -2985,7 +2985,7 @@
       "source": "0x0211ab3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b02c",
+      "symbol": "sIwanteBodyPattern9State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b02c"
@@ -3015,7 +3015,7 @@
       "source": "0x0211ab48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b03c",
+      "symbol": "sIwanteBodyPatternRunningState",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b03c"
@@ -3045,7 +3045,7 @@
       "source": "0x0211ab54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b05c",
+      "symbol": "sIwanteHandRiseState",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b05c"
@@ -3075,7 +3075,7 @@
       "source": "0x0211ab60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b06c",
+      "symbol": "sIwanteHandWaitingState",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b06c"
@@ -3105,7 +3105,7 @@
       "source": "0x0211ab6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b08c",
+      "symbol": "sIwanteHandPattern4State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b08c"
@@ -3135,7 +3135,7 @@
       "source": "0x0211ab78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b0bc",
+      "symbol": "sIwanteHandPattern5State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b0bc"
@@ -3165,7 +3165,7 @@
       "source": "0x0211ab84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b0ec",
+      "symbol": "sIwanteHandPattern6State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b0ec"
@@ -3195,7 +3195,7 @@
       "source": "0x0211ab90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211afec",
+      "symbol": "sIwanteHandPattern7State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211afec"
@@ -3225,7 +3225,7 @@
       "source": "0x0211ab9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b01c",
+      "symbol": "sIwanteHandPattern8State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b01c"
@@ -3255,7 +3255,7 @@
       "source": "0x0211aba8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b04c",
+      "symbol": "sIwanteHandPattern9State",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b04c"
@@ -3285,7 +3285,7 @@
       "source": "0x0211abb4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov066_0211b07c",
+      "symbol": "sIwanteHandDefeatState",
       "addend": 0,
       "target_module": "ov066",
       "target_address": "0x0211b07c"

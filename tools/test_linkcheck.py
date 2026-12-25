@@ -18,7 +18,7 @@ Two distinct shapes, two fixes, both in this file:
     compiled candidate; linkcheck() now substitutes the sized twin's real length
     (bytegate.alias_target_size) before comparing, and still reports the row under
     the requested (alias) name.
-  * func_01ff98f4, func_01ff99a4, _deq, func_01ff9d40, func_01ff9e2c -- nested entry
+  * _fls, _fgr, _deq, func_01ff9d40, func_01ff9e2c -- nested entry
     points: func_01ff97d8.c is a hand-asm block that packs six ROM functions into
     ONE compiled ELF symbol ("func_01ff97d8", 0xb6c bytes); the other five have no
     symbol of their own in the object at all. RA.winning_object now recognizes when
@@ -95,12 +95,12 @@ class RealCompileFixtures(unittest.TestCase):
     def test_nested_entry_point_extracted_from_the_containing_object(self):
         """src/unnamed/arm9/01ff/func_01ff97d8.c compiles to ONE ELF symbol, "func_01ff97d8", 0xb6c
         bytes -- confirmed directly: the object this source produces defines no
-        symbol named func_01ff98f4 at all. That symbol's own config row (0x01ff98f4,
+        symbol named _fls at all. That symbol's own config row (0x01ff98f4,
         size 0xb0) sits 0x11c bytes inside func_01ff97d8's compiled span. Asking
         linkcheck for it directly must slice that span rather than reporting NO-SYM
         for a symbol the object never defines under that name."""
         name_index = RA.build_name_index()
-        r = LC.linkcheck("func_01ff98f4", 0x01ff98f4, 0xb0, "itcm", name_index)
+        r = LC.linkcheck("_fls", 0x01ff98f4, 0xb0, "itcm", name_index)
         self.assertEqual(r["verdict"], "VERIFIED")
 
 
@@ -150,7 +150,7 @@ class NestedOffsetRebaseUnit(unittest.TestCase):
     one is caught as WRONG rather than silently accepted."""
 
     # A 0x14-byte containing symbol: 0x10 bytes of unrelated prefix (the nested
-    # function starts partway through, as func_01ff98f4 does inside func_01ff97d8),
+    # function starts partway through, as _fls does inside func_01ff97d8),
     # then the 4-byte nested function body itself -- one R_ARM_ABS32 pool slot, zero
     # until the linker fills it. Addresses are chosen well outside every real module
     # image (0x02000000-ish arm9/overlay/itcm space) so is_benign's real-ROM veneer
@@ -174,7 +174,7 @@ class NestedOffsetRebaseUnit(unittest.TestCase):
             # is_benign / is_interwork read the real module images to excuse a
             # mismatch (veneers, twins). A mocked-arithmetic test must not touch
             # extracted/ (absent on the CI runner) and must not be excused.
-            return LC.linkcheck("func_01ff98f4", self.NESTED_ADDR, 4, "itcm", {})
+            return LC.linkcheck("_fls", self.NESTED_ADDR, 4, "itcm", {})
 
     def test_slices_code_and_rebases_the_reloc_into_the_nested_window(self):
         """The reloc at container-relative offset 0x10 must land at rebased offset 0

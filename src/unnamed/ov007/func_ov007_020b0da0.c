@@ -81,7 +81,7 @@ void func_ov007_020b0da0(Ov007Figure *figure) {
                 int swing = FX_SinIdx((u16)(((rock * 2 + 0x800) * 0xffff) >> 12) >> 4);
                 int reach = FX_SinIdx((u16)((rock * 0xffff) >> 12) >> 4);
                 int tilt = FX_MUL((reach + 0x2000) / 2, FX_MUL(swing, 0x82));
-                func_ov007_020c39f8(mat, 0, 0, (u16)(short)(0x3fff + ((tilt * 0x7fff) >> 12)));
+                Matrix4x3_RotateZYX(mat, 0, 0, (u16)(short)(0x3fff + ((tilt * 0x7fff) >> 12)));
             }
 
             if ((st->stateWork & OV007_FIGURE_TOUCHED) && (bob == 0 || bob == 0x800)) {

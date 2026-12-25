@@ -54,7 +54,7 @@
    "address": "0x0209f1e8",
    "size": "0x4",
    "binding": "STB_GLOBAL",
-   "evidence": "The boot job func_0201a244 starts; dScBoot_c::Behavior polls it."
+   "evidence": "The boot job StartAsyncJob starts; dScBoot_c::Behavior polls it."
   }
  ],
  "compiler_only_output": [

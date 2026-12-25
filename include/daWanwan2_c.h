@@ -52,7 +52,7 @@ struct daWanwan2_c : dEnemyBase_c {
        see ChompState in src/game/actors/d_a_wanwan2.cpp. */
     ChompState *mStatePair; /* 0x668 */
     u8  pad_66c[0x34];
-    /* Counts how many times func_ov100_021437d4 has stepped the chain; the
+    /* Counts how many times UpdateChain has stepped the chain; the
        links bob on a sine of it. Neither InitResources nor the factory
        sets it, so it starts at 0 (fBase_c::operator new clears the
        allocation). */
@@ -61,23 +61,23 @@ struct daWanwan2_c : dEnemyBase_c {
        (Vec3_HorzAngle) on each frame it is not halted and eases mPrevAngle.y
        toward it, and InitResources seeds it with the placed angle. */
     s16 mTargetAngle;                       /* 0x6a4 */
-    /* Set to 90 by func_ov100_0214344c on a hit. While Behavior's count-down
+    /* Set to 90 by HandleContact on a hit. While Behavior's count-down
        leaves it nonzero (89 frames) the chomp is halted: no horizontal speed,
        and the state's execute member (walk animation, chain step, contact
        check) is not run. */
     u16 mHaltTimer;                         /* 0x6a6 */
     /* Counted down in Behavior, and the two sounds there play only while it is
        zero. Nothing in d_a_wanwan2.cpp sets it. */
-    u16 unk_6a8;                            /* 0x6a8 */
+    u16 mSoundMuteTimer; /* 0x6a8 */
     u8  pad_6aa[0x2];
     s32 mPathID;                            /* 0x6ac -- param1's low byte (0xff reads as 0) */
     s32 mNumPathNodes;                      /* 0x6b0 -- PathPtr::NumNodes() of that path */
     s32 mPathNodeIndex;                     /* 0x6b4 -- the node it is walking to; starts at 1 */
     /* param1 bits 8..11. The only reader ORs 0x30 into it and hands it to the
-       STAR and the STARBASE that func_ov100_021435e8 spawns in game mode 1. */
+       STAR and the STARBASE that UpdateChainEndActor spawns in game mode 1. */
     s32 mSpawnParam;                        /* 0x6b8 */
     u8  pad_6bc[0xc];
-    /* Latched by func_ov100_021435e8 once the actor it spawned at the last link
+    /* Latched by UpdateChainEndActor once the actor it spawned at the last link
        is gone or has reached its state 5; after that it does nothing. */
     u8  mChainEndDone;                      /* 0x6c8 */
     u8  unk_6c9;                            /* 0x6c9 -- InitResources sets 0x1f; not read in d_a_wanwan2.cpp */
@@ -85,19 +85,19 @@ struct daWanwan2_c : dEnemyBase_c {
        and Behavior set it to 200. */
     u16 mCoinTimer;                         /* 0x6ca */
     s32 unk_6cc;                            /* 0x6cc -- InitResources sets 3; not read in d_a_wanwan2.cpp */
-    /* uniqueID of the actor func_ov100_021435e8 spawned at the last link
+    /* uniqueID of the actor UpdateChainEndActor spawned at the last link
        (0 = none: not spawned yet, or finished). */
     s32 mChainEndActorID;                   /* 0x6d0 */
     s32 unk_6d4;                            /* 0x6d4 -- zeroed by InitResources; not read in d_a_wanwan2.cpp */
-    /* The six chain links, by func_ov100_021437d4: the link positions, then each
+    /* The six chain links, by UpdateChain: the link positions, then each
        link's velocity: its movement in the latest chain step scaled by
        3000/4096 (for link 0, the movement from the anchor 250 units behind the
-       chomp, not from its old position). Link 5 is the last; func_ov100_021435e8
+       chomp, not from its old position). Link 5 is the last; UpdateChainEndActor
        keeps its actor there. */
     Vector3             mLinkPos[6];                          /* 0x6d8 */
     Vector3             mLinkVel[6];                          /* 0x720 */
     Vector3s            mUnk_768[6];                          /* 0x768 -- constructed and destroyed, never read in this class's source */
-    /* A lower bound on the Y that func_ov100_021437d4 drifts link i toward (the
+    /* A lower bound on the Y that UpdateChain drifts link i toward (the
        link, placed 50 units from the one before it, can still end below it).
        Each is rewritten every step as the chomp's Y minus 200 units, or the
        link's own Y when that bound would be more than 200 units above it.
@@ -114,14 +114,14 @@ struct daWanwan2_c : dEnemyBase_c {
     int InitResources();
     void OnPendingDestroy();
     int Render();
-    int func_ov100_02143370();
-    void func_ov100_02143b68();
-    void func_ov100_0214344c();
-    void func_ov100_021435e8();
-    void func_ov100_021437d4();
+    int ProbeFloor();
+    void UpdateModelAndShadow();
+    void HandleContact();
+    void UpdateChainEndActor();
+    void UpdateChain();
     int SetState(ChompState *p);
-    int func_ov100_02143aa4();
-    int func_ov100_02143ae0();
+    int StateWalkExecute();
+    int StateWalkEnter();
 };
 
 typedef char daWanwan2_c_size_must_be_0x7a4[sizeof(daWanwan2_c) == 0x7a4 ? 1 : -1];

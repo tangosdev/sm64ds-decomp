@@ -6,23 +6,24 @@
 /* Reconstructed names and layout, not an original class identity.
  *
  * ov007's work block: Work_Create allocates it,
- * func_ov007_020c3df4(data_ov007_02102dc4, 0x188), data_ov007_02102dc4 being
+ * MenuMem_Alloc(data_ov007_02102dc4, 0x188), data_ov007_02102dc4 being
  * the heap-name string "global data", and stores it in
- * gMenuWork; Work_Destroy frees it with func_ov007_020c3d1c.
+ * gMenuWork; Work_Destroy frees it with MenuMem_Free.
  * Each field below was named by the files that use it; where they agreed on
  * a name but not a type, the typed pointer is the one kept. Words no file
  * names stay padding. */
 typedef struct Ov007Work {
-    /* func_ov007_020b7040 adds one per drawn frame */
+    /* Menu_Draw adds one per drawn frame */
     int frameCount; /* 0x000 */
     /* MenuState_Create; Work_Destroy frees them with MenuState_Destroy */
     struct Ov007MenuState *states[3]; /* 0x004 */
-    /* the choice Work_MakeChoice was last given; func_ov007_020b0834
+    /* the choice Work_MakeChoice was last given; Work_UpdateDataLossDialog
      * replays it once the state-9 window closes */
     int pendingChoice; /* 0x010 */
     /* func_ov007_020b0548 sets it in main state 7, func_ov007_020b1604 and
      * Work_Reset clear it; while it is set Menu_Update
-     * returns pendingChoice and func_ov007_020b6f4c fades out to white */
+     * returns pendingChoice and Menu_Destroy turns both screens white at once,
+     * except for choices 0xa and 0xb */
     int choiceReady; /* 0x014 */
     /* Menu_UpdateDisplay starts a display capture (MenuGfx_StartCapture
      * writes DISPCAPCNT) while it is set, and clears it */
@@ -31,11 +32,11 @@ typedef struct Ov007Work {
     int pendingBgMode; /* 0x01c */
     /* func_ov007_020b1718 runs mode 1 after a stylus tap, mode 0 after a button */
     int transitionMode; /* 0x020 */
-    /* medium confidence: the preset func_ov007_020b1fa4 last applied */
+    /* medium confidence: the preset Work_SetCameraPreset last applied */
     int cameraPreset; /* 0x024 */
     /* the 0x3c-byte record func_ov007_020b6a84 allocates */
     struct Ov007Settings *settings; /* 0x028 */
-    /* func_ov007_020b7138 takes it from its caller's argument record:
+    /* Ov007MenuHooks::CreateMenu takes it from its caller's argument record:
      * dScDSMT_c's command dispatcher func_ov007_020cc600. Commands 1-3 set
      * the sound mode, 4/5 the backlight, 8-10 erase a save file, 11-16 copy
      * one, 17-19 change or stop the music, 0x14/0x15 read the save files /
@@ -59,22 +60,22 @@ typedef struct Ov007Work {
     struct Ov007Touch *touch; /* 0x050 */
     struct Ov007Pad *pad;     /* 0x054 */
     /* medium confidence: the tapped slot and its target, -1 = none;
-     * func_ov007_020af84c indexes data_ov007_020ccc20[selectedSlot][targetSlot] */
+     * FileSelect_UpdateCopy indexes data_ov007_020ccc20[selectedSlot][targetSlot] */
     int selectedSlot; /* 0x058 */
     int targetSlot;   /* 0x05c */
-    /* func_ov007_020afc44 passes it as func_ov007_020b8188's `alt`: the
-     * record board's second heading is 0x1f62 when it is set, else 0x1f58.
-     * func_ov007_020b0244 zeroes it; no ov007 writer sets it. */
+    /* FileSelect_UpdateRecords passes it as MenuText_DrawRecordBoard's `alt`:
+     * the record board's second heading is 0x1f62 when it is set, else 0x1f58.
+     * FileSelect_ResetChoice zeroes it; no ov007 writer sets it. */
     int recordBoardAlt; /* 0x060 */
     /* bound as tweens[i]->out (func_ov007_020b6a84) */
     int tweenOut[2];              /* 0x064 */
     struct Ov007Tween *tweens[2]; /* 0x06c: Tween_Create */
-    struct Ov007Display *display; /* 0x074: func_ov007_020b7594's record */
+    struct Ov007Display *display; /* 0x074: Display_Create's record */
     /* Work_CreateTextures builds them from the BMD textures */
     void *textures[11]; /* 0x078 */
-    /* func_ov007_020b6d40, one per ItemNode_Create */
+    /* Work_CreateDisplay, one per ItemNode_Create */
     struct Ov007ItemNode *itemNodes[9]; /* 0x0a4 */
-    /* func_ov007_020b6d40 stores LayerSlot_Create(i, ...) for i = 0..7 */
+    /* Work_CreateDisplay stores LayerSlot_Create(i, ...) for i = 0..7 */
     struct Ov007LayerSlot *layerSlots[8]; /* 0x0c8 */
     /* func_ov007_020b6a84 clears it and FigureScene_Create sets it once the
      * model and screen sprites are built; Figure_GetActive picks no
@@ -83,7 +84,7 @@ typedef struct Ov007Work {
     /* 0 or 1: which of figure / altFigure is shown (Figure_GetActive
      * returns altFigure when it is 1); copied from nextFigureIndex */
     int figureIndex; /* 0x0ec */
-    /* seeded by func_ov007_020b7138 from its flags' bit 0, toggled by
+    /* seeded by Ov007MenuHooks::CreateMenu from its flags' bit 0, toggled by
      * func_ov007_020b066c */
     int nextFigureIndex;      /* 0x0f0 */
     struct Ov007Model *model; /* 0x0f4: FigureScene_Create stores FigureScene_LoadModel's */
@@ -91,7 +92,7 @@ typedef struct Ov007Work {
      * 0x1000; func_ov007_020b1b74 drives it past 0x1000 */
     int modelGrowth; /* 0x0f8 */
     /* per figureIndex: which of three portrait drawings PickerScene_LoadPortrait
-     * strokes next (it steps 0, 1, 2, 0); seeded by func_ov007_020b7138 */
+     * strokes next (it steps 0, 1, 2, 0); seeded by Ov007MenuHooks::CreateMenu */
     u8 strokeStage[2]; /* 0x0fc */
     u8 pad_0fe[2];
     struct Ov007Figure *figure;    /* 0x100: Figure_Create */

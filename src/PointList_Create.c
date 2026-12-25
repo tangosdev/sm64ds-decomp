@@ -13,12 +13,12 @@ Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int f
     int i;
     Ov007PointList *list;
 
-    list = func_ov007_020c3df4(0, sizeof(Ov007PointList));
+    list = MenuMem_Alloc(0, sizeof(Ov007PointList));
     PointList_Init(list);
     list->springMode = springMode;
     list->count = count;
     list->flags = flags;
-    list->items = func_ov007_020c3df4(0, list->count * 4);
+    list->items = MenuMem_Alloc(0, list->count * 4);
     if (list->flags & 1) {
         for (i = 0; i < list->count; i++)
             list->items[i] = Follower_Create(0, pointMass);
@@ -29,7 +29,7 @@ Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int f
             n = 0;
         else
             n = list->count - ((list->flags & 2) ? 0 : 1);
-        list->links = func_ov007_020c3df4(0, n * 4);
+        list->links = MenuMem_Alloc(0, n * 4);
         for (i = 0; i < n; i++)
             list->links[i] = Link_Create();
     }

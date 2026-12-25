@@ -6,10 +6,10 @@
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
-    "Seven functions, .text 0x0201aa18..0x0201ab04, gapless in config/arm9/delinks.txt between func_0201a9fc.c (0x0201a9fc..0x0201aa18) and Message2.cpp (Message::EndTalk at 0x0201ab04, a different class).",
+    "Seven functions, .text 0x0201aa18..0x0201ab04, gapless in config/arm9/delinks.txt between WatchdogAlarm_Reset.c (0x0201a9fc..0x0201aa18) and Message2.cpp (Message::EndTalk at 0x0201ab04, a different class).",
     "TOP and BOTTOM EDGE: the watchdog's own constructor (0x0201aa18) and destructor (0x0201aaec) enclose the Alarm members, and each calls the Alarm structor beside it (0x0201aad4, 0x0201aab0); __sinit_func_0201a96c.cpp calls the first and registers the last.",
     "Every one of the seven is one out-of-line member of WatchdogAlarm or its Alarm, in reverse source order, each a complete-object structor or a plain member; the base-object twins mwcc also emits have no cartridge copy (compiler_only_output).",
-    "Confidence medium: the class names are coined and no ROM RTTI or file name ties the run; func_0201a9fc (0x0201a9fc..0x0201aa18, a plain C function over the same object) may belong to the same original file."
+    "Confidence medium: the class names are coined and no ROM RTTI or file name ties the run; WatchdogAlarm_Reset (0x0201a9fc..0x0201aa18, a plain C function over the same object) may belong to the same original file."
   ],
   "sections": [
     {

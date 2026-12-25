@@ -99,7 +99,7 @@ struct daStar_c : dEnemyBase_c {
         FLAG_SWITCH_ON = 0x0100, /* set/cleared by SetSwitchState (daObjSwitch calls it) */
         /* STATE_IDLE kind 6: marker added and the appear sound already played */
         FLAG_APPEARED = 0x0200,
-        /* bits 10..11: the answer to the message, from data_0209d684 & 3 (1 and 2 are acted on) */
+        /* bits 10..11: the answer to the message, from gMessageResult & 3 (1 and 2 are acted on) */
         FLAG_ANSWER_MASK = 0x0c00,
         /* spawned as the reward for the red/silver coin set (SpawnRedCoinStarIfNecessary, daCoin_c); Collect then records the marker in the death table */
         FLAG_COIN_REWARD = 0x1000

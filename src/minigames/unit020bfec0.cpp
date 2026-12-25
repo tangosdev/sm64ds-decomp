@@ -75,7 +75,7 @@ struct WalkPath {
 
 /* local extern: address-named arm9 routines, no owning header. */
 
-unsigned int func_02012174(unsigned int, unsigned int);
+unsigned int Sound_PlayCharVoice2D(unsigned int, unsigned int);
 extern "C" {
 void func_0203cebc(void *, void *, void *, void *);
 }
@@ -84,8 +84,8 @@ void func_0203cebc(void *, void *, void *, void *);
 Matrix4x3 data_ov006_0213aee8 = {0x1000, 0x0, 0x0,    0x0, 0x1000, 0x0,
                                  0x0,    0x0, 0x1000, 0x0, 0x0,    0x0};
 /* The scene-shared start position and rotation of the dealer and the walker. */
-extern Vector3 data_020a0ebc;
-extern Vector3_16 data_020a0edc;
+extern Vector3 gZeroVector3;
+extern Vector3_16 gZeroVector3_16;
 /* Per-record constants and tables in arm9. */
 extern Vector3 sPetalUpAxis;
 /* 20.12 point the paused walker aims at. */
@@ -130,7 +130,7 @@ VecFx32 data_ov006_0213ace0[3] = {
     {0xc000, 0, -0x11000},
     {0x27000, 0, -0x11000},
 };
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 extern dClipper gClipper;
 extern dFdBrightness_c *gSceneFader;
 /* The presenter's BTA images: each name starts a file the face plays. */
@@ -205,13 +205,13 @@ void FlowerFace::Draw() {
     light.x = 0;
     light.y = 0;
     light.z = -0xff8;
-    func_0203cd80(&light, 0);
+    Vec3_RotateX(&light, 0);
     Vec3_RotateY(&light, 0x600);
 
     G3_LightVector(GX_LIGHTID_0, light.x, light.y, light.z);
 
-    mModel.func_02016a14(0x2bff);
-    mModel.func_02016a04(0x1211);
+    mModel.SetDiffuse(0x2bff);
+    mModel.SetAmbient(0x1211);
 
     mModel.mat4x3 = data_ov006_0213aee8;
 
@@ -338,11 +338,11 @@ void FallingPetal::Spawn(const VecFx32 *pos, const VecFx32 *vel) {
     mAxis.x = sAxis.x;
     mAxis.y = sAxis.y;
     mAxis.z = sAxis.z;
-    func_0203cd80(&mAxis, RandomIntInternal(&data_0209e650.value));
-    mRot[0] = data_02092768.x;
-    mRot[1] = data_02092768.y;
-    mRot[2] = data_02092768.z;
-    mRot[3] = data_02092768.w;
+    Vec3_RotateX(&mAxis, RandomIntInternal(&data_0209e650.value));
+    mRot[0] = gIdentityQuaternion.x;
+    mRot[1] = gIdentityQuaternion.y;
+    mRot[2] = gIdentityQuaternion.z;
+    mRot[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mRot, &sAxis, &mAxis);
     mActive = 1;
 }
@@ -380,7 +380,7 @@ void FallingPetal::Update() {
     dir.z = flow.z;
     if (NormalizeVec3IfNonZero(&dir) == 0)
         return;
-    Quaternion turn = data_02092768;
+    Quaternion turn = gIdentityQuaternion;
     Quaternion_FromVector3(&target, &mAxis, &dir);
     Quaternion_SLerp((int *)&turn, (int *)&target, 0x200, (int *)&turn);
     Quaternion_Normalize((int *)&turn);
@@ -583,10 +583,10 @@ void Presenter::Draw() {
     fillLight.x = 0;
     fillLight.y = 0;
     fillLight.z = -0xff8;
-    mFace.func_02016a04(0x3d6d);
-    func_0203cd80(&keyLight, -0x2000);
+    mFace.SetAmbient(0x3d6d);
+    Vec3_RotateX(&keyLight, -0x2000);
     Vec3_RotateY(&keyLight, 0x2000);
-    func_0203cd80(&fillLight, 0x4200);
+    Vec3_RotateX(&fillLight, 0x4200);
     Vec3_RotateY(&fillLight, 0x7000);
 
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
@@ -656,7 +656,7 @@ void Presenter::StateIdle() {
 
 void Presenter::PlayMatch() {
     if (mQuiet == 0) {
-        func_02012174(0, 0x1c);
+        Sound_PlayCharVoice2D(0, 0x1c);
     }
     mFace.SetAnim(*(BCA_File *)mWinAnim.filePtr, 4, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mWinTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -687,7 +687,7 @@ void Presenter::StateMistake() {
 
 void Presenter::PlayCheer() {
     if ((mQuiet) == 0) {
-        func_02012174(0, 3);
+        Sound_PlayCharVoice2D(0, 3);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -728,7 +728,7 @@ void Presenter::StateLoseStart() {
 
 void Presenter::PlayCheerLoop() {
     if (mQuiet == 0) {
-        func_02012174(0, 3);
+        Sound_PlayCharVoice2D(0, 3);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, 8, 0x40000000, 0x800, 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, 0x40000000, 0x800, 0);
@@ -938,12 +938,12 @@ int Dealer::Load() {
     dExtFrameCtrl_c::LoadFile(mLoseAnim);
     mModel.SetAnim(*(BCA_File *)mWaitAnim.filePtr, 0, 0, 0x800, 0);
     ResetMatrices();
-    mPos.x = data_020a0ebc.x;
-    mPos.y = data_020a0ebc.y;
-    mPos.z = data_020a0ebc.z;
-    mRot[0] = data_020a0edc.x;
-    mRot[1] = data_020a0edc.y;
-    mRot[2] = data_020a0edc.z;
+    mPos.x = gZeroVector3.x;
+    mPos.y = gZeroVector3.y;
+    mPos.z = gZeroVector3.z;
+    mRot[0] = gZeroVector3_16.x;
+    mRot[1] = gZeroVector3_16.y;
+    mRot[2] = gZeroVector3_16.z;
     mDealCounter = 0;
     mModel.HideMaterial(1, 0);
     PlayIdle();
@@ -988,7 +988,7 @@ void Dealer::Draw() {
     spinLight.x = 0;
     spinLight.y = 0;
     spinLight.z = -0xff8;
-    func_0203cd80(&keyLight, -0x1000);
+    Vec3_RotateX(&keyLight, -0x1000);
     Vec3_RotateY(&keyLight, 0x1000);
 
     angle = mLightAngle;
@@ -997,8 +997,8 @@ void Dealer::Draw() {
     G3_LightVector(GX_LIGHTID_0, keyLight.x, keyLight.y, keyLight.z);
     G3_LightVector(GX_LIGHTID_1, spinLight.x, spinLight.y, spinLight.z);
 
-    mModel.func_02016a14(0x7fff);
-    mModel.func_02016a04(0x4210);
+    mModel.SetDiffuse(0x7fff);
+    mModel.SetAmbient(0x4210);
 
     {
         short pattern = mLampPattern;
@@ -1346,12 +1346,12 @@ void MascotWalker::Load() {
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
-    mPos.x = data_020a0ebc.x;
-    mPos.y = data_020a0ebc.y;
-    mPos.z = data_020a0ebc.z;
-    mAngleX = data_020a0edc.x;
-    mAngleY = data_020a0edc.y;
-    mAngleZ = data_020a0edc.z;
+    mPos.x = gZeroVector3.x;
+    mPos.y = gZeroVector3.y;
+    mPos.z = gZeroVector3.z;
+    mAngleX = gZeroVector3_16.x;
+    mAngleY = gZeroVector3_16.y;
+    mAngleZ = gZeroVector3_16.z;
     StartNextPath();
 }
 

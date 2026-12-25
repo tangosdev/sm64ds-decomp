@@ -39,7 +39,7 @@
  *   with `(mFlags & 8) == 0`, `mStateTimer`/`mStuckTimer` named on
  *   both sides (3 words).
  * - gKuriboModelModelFile is the BMD. 02130278 is the BCA table.
- *   02130ce0/ce8/cf0/cc0/cc8/cd0 are BCA handles (SetAnim reads [1]).
+ *   The gKuribo*AnimationFile globals are BCA handles (SetAnim reads [1]).
  *   0213089c / 0213088c are BMA. The 021302xx words are the per-type
  *   tables.
  * - GetCapState is the dCapEnemy_c.h member.
@@ -91,7 +91,7 @@ typedef struct {
     unsigned char flag : 1;
 } Flags;
 
-/* A state handler: data_ov084_02130d74 holds one pointer-to-member per
+/* A state handler: sKrbStateTable holds one pointer-to-member per
    daKrb_c::State. */
 typedef void (daKrb_c::*StateHandler)();
 
@@ -147,14 +147,16 @@ enum {
    BCAs; gKuriboRecoverAnimationFile is only loaded and released.
    gKuriboLowModelModelFile, the low-detail model, is constructed here, but
    nothing in this TU loads it. The six by role (see SetAnim calls):
-   02130ce8 is the walk animation (target speed data_ov084_02130228[type],
-   also what the Goomba returns to after a pause or tumble), 02130cf0 the
-   faster one chosen when it speeds up to data_ov084_02130268[type],
-   02130cc8 the standing one a king minion plays while its target speed is
-   0, 02130cc0 the tumble animation, 02130ce0 the one played on deaths 2, 5
-   and 7, and 02130cd0 the one played on deaths 3, 4 and 6. */
-extern AnimFile data_ov084_02130cc0;
-extern AnimFile data_ov084_02130cc8;
+   gKuriboWalkAnimationFile is the walk animation (target speed
+   data_ov084_02130228[type], also what the Goomba returns to after a pause
+   or tumble), gKuriboRunAnimationFile the faster one chosen when it speeds
+   up to data_ov084_02130268[type], gKuriboWaitAnimationFile the standing
+   one a king minion plays while its target speed is 0,
+   gKuriboUnbalanceAnimationFile the tumble animation,
+   gKuriboRollingAnimationFile the one played on deaths 2, 5 and 7, and
+   gKuriboStretchAnimationFile the one played on deaths 3, 4 and 6. */
+extern AnimFile gKuriboUnbalanceAnimationFile;
+extern AnimFile gKuriboWaitAnimationFile;
 extern AnimFile gKuriboStretchAnimationFile;
 extern AnimFile gKuriboRecoverAnimationFile;
 extern AnimFile gKuriboRollingAnimationFile;
@@ -162,8 +164,8 @@ extern AnimFile gKuriboWalkAnimationFile;
 extern AnimFile gKuriboRunAnimationFile;
 extern ModelFile gKuriboModelModelFile;
 extern ModelFile gKuriboLowModelModelFile;
-extern StateHandler data_ov084_02130d74[];
-extern "C" int func_02037e20(int *p);
+extern StateHandler sKrbStateTable[];
+extern "C" int SurfaceInfo_IsToxic(int *p);
 void func_02012694(unsigned int id, const Vector3 *pos);
 int SurfaceInfo_TestFlag0x20(int *p);
 extern u8 gNumVsStarsCollected;
@@ -260,7 +262,7 @@ void daKrb_c::EnterTumble(dActor_c *actor) {
     mHorzSpeed = Vec3_HorzLen(&mSpeed) * -1;
     if (actor != 0)
         mPrevAngle.y = Vec3_HorzAngle(&mPos, &actor->mPos);
-    mAnmModel.SetAnim((BCA_File *)data_ov084_02130cc0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gKuriboUnbalanceAnimationFile.filePtr, 0, 0x1000, 0);
     mState = daKrb_c::STATE_TUMBLE;
     mEatenByYoshi = 0;
     mWithMeshClsn.SetLimMovFlag();
@@ -274,7 +276,7 @@ void daKrb_c::EnterTumble(dActor_c *actor) {
 /* Water / toxic-floor check, run every frame while the Goomba is off the
  * ground. A probe is cast from 400.0 units above it that looks only for water
  * and toxic surfaces (ordinary ground is switched off). If it finds a surface
- * for which func_02037e20 (CLPS bit 0x2000000, see CLPS.h) is nonzero, and
+ * for which SurfaceInfo_IsToxic (CLPS bit 0x2000000, see CLPS.h) is nonzero, and
  * the Goomba is below the height of the hit, the Goomba is lost: it drops its
  * coin, poofs, is removed (RemoveSelf), has its cap released and is
  * put back at mHomePos (RespawnIfHasCap). */
@@ -298,7 +300,7 @@ void daKrb_c::CheckHazardBelow() {
         rg.StopDetectingOrdinary();
         rg.SetObjAndPos(pos, this);
         if (rg.DetectClsn() != 0) {
-            if (func_02037e20((int *)&rg.surface) != 0) {
+            if (SurfaceInfo_IsToxic((int *)&rg.surface) != 0) {
                 if (rg.clsnY != 0x80000000) {
                     if (mPos.y < rg.clsnY) {
                         SpawnCoin();
@@ -1261,7 +1263,7 @@ void daKrb_c::UpdateWalk() {
  * (mTargetUniqueID). If the king is gone it becomes an ordinary KURIBO
  * (mGoombaType = GOOMBA_NORMAL).
  *
- * The standing animation (data_ov084_02130cc8) plays while mTargetHorzSpeed
+ * The standing animation (gKuriboWaitAnimationFile) plays while mTargetHorzSpeed
  * is 0, the walk animation otherwise. GetMinionSlotPos turns the king and
  * mMinionIndex into the spot (targetPos) this minion should stand at. When
  * ApproachAngle (mPrevAngle.y toward mInitAngleY) returns 0 and the Goomba is
@@ -1302,7 +1304,7 @@ void daKrb_c::UpdateMinionWalk() {
     }
 
     if (mTargetHorzSpeed == 0) {
-        mAnmModel.SetAnim((BCA_File *)data_ov084_02130cc8.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gKuriboWaitAnimationFile.filePtr, 0, 0x1000, 0);
     } else {
         mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, 0, 0x1000, 0);
     }
@@ -1516,7 +1518,7 @@ int daKrb_c::Render()
  * frame. The animation speed is 1.0 in STATE_TUMBLE and STATE_PAUSE and for a
  * standing king minion, else horizontal speed / (2 * scale) capped at 3.0.
  * Footstep sound and animation advance run except when airborne. The state
- * handler is taken from data_ov084_02130d74[mState]; mStateTimer counts up and
+ * handler is taken from sKrbStateTable[mState]; mStateTimer counts up and
  * is zeroed when the state changes. Then the hit reaction
  * (ReactToCollision), UpdatePos, the ledge check (a step that would carry
  * it off a ledge is undone by restoring mSafePos), UpdateWMClsn (mode 0 for
@@ -1578,7 +1580,7 @@ int daKrb_c::Behavior() {
         return 1;
 
     if (mState >= STATE_TUMBLE || (mGoombaType == GOOMBA_KING_MINION &&
-                                   (int)mAnmModel.file == (int)data_ov084_02130cc8.filePtr)) {
+                                   (int)mAnmModel.file == (int)gKuriboWaitAnimationFile.filePtr)) {
         mAnmModel.speed = 0x1000;
     } else {
         int v = FX_Div(mHorzSpeed, mScale.x * 2);
@@ -1595,7 +1597,7 @@ int daKrb_c::Behavior() {
     }
 
     st = mState;
-    (this->*data_ov084_02130d74[st])();
+    (this->*sKrbStateTable[st])();
 
     {
         u16 *hp = (&mStateTimer);
@@ -1853,15 +1855,15 @@ ModelFile gKuriboLowModelModelFile(ASSET_KURIBO_LOW_MODEL_BMD);
 AnimFile gKuriboWalkAnimationFile(ASSET_KURIBO_WALK_BCA);
 AnimFile gKuriboRollingAnimationFile(ASSET_KURIBO_ROLLING_BCA);
 AnimFile gKuriboStretchAnimationFile(ASSET_KURIBO_STRETCH_BCA);
-AnimFile data_ov084_02130cc0(ASSET_KURIBO_UNBALANCE_BCA);
+AnimFile gKuriboUnbalanceAnimationFile(ASSET_KURIBO_UNBALANCE_BCA);
 AnimFile gKuriboRecoverAnimationFile(ASSET_KURIBO_RECOVER_BCA);
-AnimFile data_ov084_02130cc8(ASSET_KURIBO_WAIT_BCA);
+AnimFile gKuriboWaitAnimationFile(ASSET_KURIBO_WAIT_BCA);
 AnimFile gKuriboRunAnimationFile(ASSET_KURIBO_RUN_BCA);
 
 /* One pointer-to-member per State, in state-index order. Each &daKrb_c::
    expression is an 8-byte {code address, 0} constant in .data, and
    __sinit_d_a_krb.cpp copies the five into this .bss table. */
-StateHandler data_ov084_02130d74[5] = {
+StateHandler sKrbStateTable[5] = {
     &daKrb_c::ActWalk,          /* STATE_WALK */
     &daKrb_c::ActAttackedMario, /* STATE_ATTACKED_MARIO */
     &daKrb_c::ActJump,          /* STATE_JUMP */
@@ -1870,8 +1872,8 @@ StateHandler data_ov084_02130d74[5] = {
 };
 
 SharedFilePtr *const sKuriboAnimationFiles[7] = {
-    &gKuriboWalkAnimationFile, &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
-    &data_ov084_02130cc0,      &gKuriboRecoverAnimationFile, &data_ov084_02130cc8,
+    &gKuriboWalkAnimationFile,      &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile,
+    &gKuriboUnbalanceAnimationFile, &gKuriboRecoverAnimationFile, &gKuriboWaitAnimationFile,
     &gKuriboRunAnimationFile,
 };
 

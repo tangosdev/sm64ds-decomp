@@ -9,7 +9,7 @@
 
 extern "C" int SetOamAnimationFrame(OamAnimation *anim, int idx);
 
-extern "C" int func_0202043c(OamAnimation *anim) {
+extern "C" int RestartOamAnimation(OamAnimation *anim) {
     return SetOamAnimationFrame(anim, 0);
 }
 

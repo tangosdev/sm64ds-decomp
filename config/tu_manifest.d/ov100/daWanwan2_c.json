@@ -55,42 +55,42 @@
       "ordinal": 1
     },
     {
-      "symbol": "_ZN11daWanwan2_c19func_ov100_02143370Ev",
+      "symbol": "_ZN11daWanwan2_c10ProbeFloorEv",
       "address": "0x02143370",
       "size": "0x000000dc",
       "legacy_source": "src/func_ov100_02143370.cpp",
       "ordinal": 2
     },
     {
-      "symbol": "_ZN11daWanwan2_c19func_ov100_0214344cEv",
+      "symbol": "_ZN11daWanwan2_c13HandleContactEv",
       "address": "0x0214344c",
       "size": "0x0000019c",
       "legacy_source": "src/func_ov100_0214344c.c",
       "ordinal": 3
     },
     {
-      "symbol": "_ZN11daWanwan2_c19func_ov100_021435e8Ev",
+      "symbol": "_ZN11daWanwan2_c19UpdateChainEndActorEv",
       "address": "0x021435e8",
       "size": "0x000001ec",
       "legacy_source": "src/func_ov100_021435e8.cpp",
       "ordinal": 4
     },
     {
-      "symbol": "_ZN11daWanwan2_c19func_ov100_021437d4Ev",
+      "symbol": "_ZN11daWanwan2_c11UpdateChainEv",
       "address": "0x021437d4",
       "size": "0x000002d0",
       "legacy_source": "src/func_ov100_021437d4.c",
       "ordinal": 5
     },
     {
-      "symbol": "_ZN11daWanwan2_c19func_ov100_02143aa4Ev",
+      "symbol": "_ZN11daWanwan2_c16StateWalkExecuteEv",
       "address": "0x02143aa4",
       "size": "0x0000003c",
       "legacy_source": "src/func_ov100_02143aa4.c",
       "ordinal": 6
     },
     {
-      "symbol": "_ZN11daWanwan2_c19func_ov100_02143ae0Ev",
+      "symbol": "_ZN11daWanwan2_c14StateWalkEnterEv",
       "address": "0x02143ae0",
       "size": "0x00000038",
       "legacy_source": "src/func_ov100_02143ae0.c",
@@ -104,7 +104,7 @@
       "ordinal": 8
     },
     {
-      "symbol": "_ZN11daWanwan2_c19func_ov100_02143b68Ev",
+      "symbol": "_ZN11daWanwan2_c20UpdateModelAndShadowEv",
       "address": "0x02143b68",
       "size": "0x00000148",
       "legacy_source": "src/func_ov100_02143b68.cpp",
@@ -166,14 +166,14 @@
       "address": "0x02147ff8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "member-pointer constant for daWanwan2_c::func_ov100_02143aa4, the state's execute; __sinit copies it into data_ov100_021486f4. The adjustment word is zero"
+      "evidence": "member-pointer constant for daWanwan2_c::StateWalkExecute, the state's execute; __sinit copies it into data_ov100_021486f4. The adjustment word is zero"
     },
     {
       "symbol": "data_ov100_02148000",
       "address": "0x02148000",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "member-pointer constant for daWanwan2_c::func_ov100_02143ae0, the state's enter; __sinit copies it into data_ov100_021486f4. The adjustment word is zero"
+      "evidence": "member-pointer constant for daWanwan2_c::StateWalkEnter, the state's enter; __sinit copies it into data_ov100_021486f4. The adjustment word is zero"
     },
     {
       "symbol": "data_ov100_02148008",
@@ -211,28 +211,28 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov100_021486a4",
+      "symbol": "gOV100ChainModelFile",
       "address": "0x021486a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x9c01"
     },
     {
-      "symbol": "data_ov100_021486ac",
+      "symbol": "gOV100WanwanWaitAnimationFile",
       "address": "0x021486ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x9c04"
     },
     {
-      "symbol": "data_ov100_021486b4",
+      "symbol": "gOV100WanwanAttackAnimationFile",
       "address": "0x021486b4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x9c03"
     },
     {
-      "symbol": "data_ov100_021486bc",
+      "symbol": "gOV100WanwanModelFile",
       "address": "0x021486bc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -275,13 +275,13 @@
     }
   ],
   "notes": [
-    "HISTORY: Sixteen-function unit 0x021431c4..0x021442dc: D1 and D0 from the out-of-line destructor, the eight helpers func_ov100_02143370..func_ov100_02143b68, CleanupResources, OnPendingDestroy, Render, Behavior, InitResources and OnAimedAtWithEgg.",
+    "HISTORY: Sixteen-function unit 0x021431c4..0x021442dc: D1 and D0 from the out-of-line destructor, the eight helpers daWanwan2_c::ProbeFloor..daWanwan2_c::UpdateModelAndShadow, CleanupResources, OnPendingDestroy, Render, Behavior, InitResources and OnAimedAtWithEgg.",
     "Written in ROM order under `#pragma defer_codegen off`, which keeps D1 ahead of D0. None of the legacy shards carried a pragma.",
-    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed on a callee's shape (dActor_c::Spawn's position by reference or pointer, data_ov100_02148008 as a Vector3 or three words, data_ov100_021486ac as a SharedFilePtr or an int array, the void/int return of func_02012694 and dCc_c::Update) the TU keeps one spelling; every caller reproduces with it.",
-    "func_ov100_0214344c, func_ov100_021437d4, func_ov100_02143aa4 and func_ov100_02143ae0 were C shards; they compile as C++ here, and their stack vectors are a plain three-word struct so they carry no destructor.",
-    "func_ov100_02143b68 copies the identity matrix through a twelve-word array struct; the C++ Matrix4x3 copy is the struct-copy DIFF described in notes/cpp-class-form.md (0x184 bytes for 0x148 inside this TU).",
+    "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed on a callee's shape (dActor_c::Spawn's position by reference or pointer, data_ov100_02148008 as a Vector3 or three words, gOV100WanwanWaitAnimationFile as a SharedFilePtr or an int array, the void/int return of func_02012694 and dCc_c::Update) the TU keeps one spelling; every caller reproduces with it.",
+    "daWanwan2_c::HandleContact, daWanwan2_c::UpdateChain, daWanwan2_c::StateWalkExecute and daWanwan2_c::StateWalkEnter were C shards; they compile as C++ here, and their stack vectors are a plain three-word struct so they carry no destructor.",
+    "daWanwan2_c::UpdateModelAndShadow copies the identity matrix through a twelve-word array struct; the C++ Matrix4x3 copy is the struct-copy DIFF described in notes/cpp-class-form.md (0x184 bytes for 0x148 inside this TU).",
     "func_ov100_02143b18 and Behavior share one pointer-to-member pair type (ChompState: enter, execute) over a non-polymorphic stand-in class; the two legacy shards each spelled their own.",
-    "func_ov100_02143aa4 is the execute member of the only state (pointer-to-member constant data_ov100_02147ff8, copied by the module's static initializer into data_ov100_021486f4), with func_ov100_02143ae0 as its enter (data_ov100_02148000). Those constants follow daIbl_c's 31-slot vtable directly, which is where tu_map's daIbl_c tag and the old 'RollingIronBall_Kill' label came from.",
+    "daWanwan2_c::StateWalkExecute is the execute member of the only state (pointer-to-member constant data_ov100_02147ff8, copied by the module's static initializer into data_ov100_021486f4), with daWanwan2_c::StateWalkEnter as its enter (data_ov100_02148000). Those constants follow daIbl_c's 31-slot vtable directly, which is where tu_map's daIbl_c tag and the old 'RollingIronBall_Kill' label came from.",
     "HISTORY before the classInit tail fold: an older default-new probe emitted 0xa4 without the three array construction calls. The factory is now folded and its pre-lifecycle probe emitted 0xec with two Vector3 array calls and one omitted Vector3s array call; see the lifecycle continuation below. The old no-Vector3-constructor explanation is superseded.",
     "Static initializer folded: the two Wanwan2ModelFilePtr handles (files 0x9c02/0x9c01), the two Wanwan2AnimFileHandle handles (files 0x9c04/0x9c03), their destructor-registration nodes, and the ChompState walking record move out of the handwritten src/unnamed shard into src/game/actors/d_a_wanwan2.cpp. The emitted .init, .ctor and .bss are byte-identical to retail __sinit_ov100_021475a4 with the same instruction sequence, literal pool order and relocation sites; the handwritten shard is retired. Unlike the stale fold/ov100-wanwan2-sinit attempt, the two state functions stay free functions and the record plain-copies the ROM PMF constants (curling precedent). @962/@963/@964/@965 all clashed with the fleet and are renamed (@962->@169, @963->@170, @964->@171, @965->@172). The .bss claim 0x021486a4..0x02148704 ends exactly at the next symbol; no bound row is needed. The retired shard converted-baseline row is dropped per the c62c3266 precedent.",
     "LOCAL WORKER NOTE: this machine's EU stock dump builds sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 (per #3691); the recorded rom.sha256 is the fleet-canonical d1506e90...c478e8 that every intact entry shares.",
@@ -289,7 +289,7 @@
     "Collision property member calls replace local helper declarations. Reconciled 4 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (44 sections, 243 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
     "Static initializer folded: the two Wanwan2ModelFilePtr handles (files 0x9c02/0x9c01), the two Wanwan2AnimFileHandle handles (files 0x9c04/0x9c03), their destructor-registration nodes, and the ChompState walking record move out of the handwritten src/unnamed shard into src/game/actors/d_a_wanwan2.cpp. The emitted .init, .ctor and .bss are byte-identical to retail __sinit_ov100_021475a4 with the same instruction sequence, literal pool order and relocation sites; the handwritten shard is retired. Unlike the stale fold/ov100-wanwan2-sinit attempt, the two state functions stay free functions and the record plain-copies the ROM PMF constants (curling precedent). @962/@963/@964/@965 all clashed with the fleet and are renamed (@962->@947, @963->@948, @964->@949, @965->@950). The .bss claim 0x021486a4..0x02148704 ends exactly at the next symbol; no bound row is needed. The retired shard converted-baseline row is dropped per the c62c3266 precedent.",
     "Native factory continuation after the Vector3s lifecycle dependency: return new daWanwan2_c() retains the retail 0x118-byte factory and all five array-construction calls. The actual Vector3[6] arrays at +0x6d8/+0x720 use func_0203d384 with Vector3 D1; Vector3s[6] at+0x768 uses func_0203d73c with Vector3s D1. Existing canonical duplicate policy forms verify both complete emitted constructor bodies. Four raw destructor-registration node inputs are measured at @1007..@1010 instead of @1006..@1009; initializer offsets and canonical @947..@950 remain unchanged. Earlier factory measurements in this manifest are historical.",
-    "State record as source (2026-12-19): data_ov100_021486f4 is initialized with &daWanwan2_c::func_ov100_02143ae0 and &daWanwan2_c::func_ov100_02143aa4, which are members now, instead of copies of two hand-written {(int)&fn, 0} globals read through the ChompPmfSelf stand-in. mwcc emits the two .data constants (@1000, @1002) and the same 0xf4 __sinit; the earlier note that a real constant makes the initializer 0x12c no longer holds. SetState and Behavior dispatch through int (daWanwan2_c::*)() and still match."
+    "State record as source (2026-12-19): data_ov100_021486f4 is initialized with &daWanwan2_c::StateWalkEnter and &daWanwan2_c::StateWalkExecute, which are members now, instead of copies of two hand-written {(int)&fn, 0} globals read through the ChompPmfSelf stand-in. mwcc emits the two .data constants (@1000, @1002) and the same 0xf4 __sinit; the earlier note that a real constant makes the initializer 0x12c no longer holds. SetState and Behavior dispatch through int (daWanwan2_c::*)() and still match."
   ],
   "compiler_only_output": [
     {
@@ -722,12 +722,12 @@
     {
       "from": "@1000",
       "to": "data_ov100_02148000",
-      "evidence": "compiler temp for the daWanwan2_c::func_ov100_02143ae0 member pointer (the state record's enter); retail names that .data constant data_ov100_02148000. Paired by the handler its .rela.data word targets and by its __sinit edge at +0xec, which retail points at data_ov100_02148000."
+      "evidence": "compiler temp for the daWanwan2_c::StateWalkEnter member pointer (the state record's enter); retail names that .data constant data_ov100_02148000. Paired by the handler its .rela.data word targets and by its __sinit edge at +0xec, which retail points at data_ov100_02148000."
     },
     {
       "from": "@1002",
       "to": "data_ov100_02147ff8",
-      "evidence": "compiler temp for the daWanwan2_c::func_ov100_02143aa4 member pointer (the state record's execute); retail names that .data constant data_ov100_02147ff8. Paired by the handler its .rela.data word targets and by its __sinit edge at +0xf0, which retail points at data_ov100_02147ff8."
+      "evidence": "compiler temp for the daWanwan2_c::StateWalkExecute member pointer (the state record's execute); retail names that .data constant data_ov100_02147ff8. Paired by the handler its .rela.data word targets and by its __sinit edge at +0xf0, which retail points at data_ov100_02147ff8."
     }
   ],
   "symbol_binding_rewrites": [
@@ -771,13 +771,13 @@
       "symbol": "data_ov100_02148000",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "mwcc emits the daWanwan2_c::func_ov100_02143ae0 member-pointer constant local; the configured symbol is the global relocation destination"
+      "evidence": "mwcc emits the daWanwan2_c::StateWalkEnter member-pointer constant local; the configured symbol is the global relocation destination"
     },
     {
       "symbol": "data_ov100_02147ff8",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
-      "evidence": "mwcc emits the daWanwan2_c::func_ov100_02143aa4 member-pointer constant local; the configured symbol is the global relocation destination"
+      "evidence": "mwcc emits the daWanwan2_c::StateWalkExecute member-pointer constant local; the configured symbol is the global relocation destination"
     }
   ],
   "relocations": [
@@ -876,7 +876,7 @@
       "source": "0x02147654",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486bc",
+      "symbol": "gOV100WanwanModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486bc"
@@ -906,7 +906,7 @@
       "source": "0x02147664",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486a4",
+      "symbol": "gOV100ChainModelFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486a4"
@@ -926,7 +926,7 @@
       "source": "0x02147670",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486ac",
+      "symbol": "gOV100WanwanWaitAnimationFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486ac"
@@ -956,7 +956,7 @@
       "source": "0x02147680",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021486b4",
+      "symbol": "gOV100WanwanAttackAnimationFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021486b4"
@@ -1006,7 +1006,7 @@
       "source": "0x02147ff8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daWanwan2_c19func_ov100_02143aa4Ev",
+      "symbol": "_ZN11daWanwan2_c16StateWalkExecuteEv",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02143aa4"
@@ -1016,7 +1016,7 @@
       "source": "0x02148000",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "_ZN11daWanwan2_c19func_ov100_02143ae0Ev",
+      "symbol": "_ZN11daWanwan2_c14StateWalkEnterEv",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02143ae0"

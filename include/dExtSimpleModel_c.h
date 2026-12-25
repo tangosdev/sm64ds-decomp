@@ -42,7 +42,7 @@ struct SharedFilePtr;
 struct dExtSimpleModel_c : dExtModel_c {
     ModelComponents data;      /* 0x08 - embedded, unlike its pointer-holding siblings */
     Matrix4x3 mat4x3;          /* 0x1c */
-    void *transformsBuf;       /* 0x4c - owned; sized by func_02046564(file) */
+    void *transformsBuf;       /* 0x4c - owned; sized by GetModelBufferSize(file) */
 
     /* DECLARED, NEVER DEFINED HERE, and that is the point. Left undeclared, the
        compiler synthesises a constructor and INLINES it into every class that
@@ -69,9 +69,9 @@ struct dExtSimpleModel_c : dExtModel_c {
     void SetPolygonMode(int mode);
     void LoadAndSetFile(u16 ov0ID, int a, int b);
     void SetMaterialPolygonID(int, int);
-    void func_02016a14(int);
-    void func_02016a04(int);
-    void func_020169f4(int);
+    void SetDiffuse(int);
+    void SetAmbient(int);
+    void SetEmission(int);
     void SetMaterialEmission(int, unsigned int);
 
     /* --- static --- */

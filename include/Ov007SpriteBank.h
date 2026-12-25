@@ -5,7 +5,7 @@
 
 /* Reconstructed layouts and names, not recovered class identity: the ov007
  * menu's OBJ sprite banks. SpriteBank_CreateFromFile builds one from a sprite
- * file, SpriteBank_Destroy frees one, and func_ov007_020b6d40 keeps six
+ * file, SpriteBank_Destroy frees one, and Work_CreateDisplay keeps six
  * in the display record. */
 
 /* One OAM entry of a cell: its three attribute halfwords, packed by

@@ -348,7 +348,7 @@ python tools/particle_lab.py quizscore r1 answers.json
 python tools/particle_lab.py catalog && python tools/particle_lab.py gallery   # index.html: filter, search, name, export labels.json
 ```
 
-`shoot` spawns through the landing helper `func_0200fc44` (patches its `mov r0,#0xb3` and
+`shoot` spawns through the landing helper `dActor_c::GroundPuffAt` (0x0200fc44) (patches its `mov r0,#0xb3` and
 moves the spawn point), then reloads the savestate and refuses to finish unless the original
 instruction is back. Effects that need an actor handle or callback draw nothing through
 `NewSimple` (0xa6); `visible_pixels` = 0 means "nothing here", not "nothing ever". `watch`

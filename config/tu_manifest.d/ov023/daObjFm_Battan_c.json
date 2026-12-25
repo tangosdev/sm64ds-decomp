@@ -159,7 +159,7 @@
       "evidence": "collision resource handle constructed with file ID 1559"
     },
     {
-      "symbol": "data_ov023_02112088",
+      "symbol": "gFmBattanModelFile",
       "address": "0x02112088",
       "size": "0x8",
       "evidence": "model resource handle constructed with file ID 1558"
@@ -251,7 +251,7 @@
       "source": "0x02111af4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov023_02112088",
+      "symbol": "gFmBattanModelFile",
       "addend": 0,
       "target_module": "ov023",
       "target_address": "0x02112088"

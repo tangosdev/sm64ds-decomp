@@ -5,14 +5,14 @@
  *   0x0208eb9c "myFS_ReadFile"          0x0208ecc4 "myFS_OpenFileDirect"
  *   0x0208ecd8 "myFS_ConvertPathToFileID"
  * HaltOnFileError records the string in data_0209d3c0 and sleeps the thread
- * when func_0203d7d4(0) is nonzero. myFS_ReadFile treats a short read as a
+ * when CheckFileResult(0) is nonzero. myFS_ReadFile treats a short read as a
  * failure. */
 #include "types.h"
 #include "nitro/fs/file.h"
 #include "nitro/os/thread.h"
 #include "nitro/os/system.h"
 
-extern int func_0203d7d4(int);
+extern int CheckFileResult(int);
 extern void *data_0209d3c0;
 char data_0208ecc4[20] = "myFS_OpenFileDirect";
 char data_0208ecd8[28] = "myFS_ConvertPathToFileID";
@@ -21,7 +21,7 @@ extern int data_0208eb8c[];
 extern char data_0208eb9c;
 
 void HaltOnFileError(void *c) {
-    if (func_0203d7d4(0) == 0)
+    if (CheckFileResult(0) == 0)
         return;
     data_0209d3c0 = c;
     OS_SleepThread(0);
@@ -30,7 +30,7 @@ void HaltOnFileError(void *c) {
 /* recovered: the ROM reaches FS_ConvertPathToFileID with r0 and r1 still holding this
  * function's own two arguments (push {r4, lr} / bl FS_ConvertPathToFileID / movs r4, r0),
  * so both parameters are real and are forwarded. Every caller in the image
- * already passes two: func_020182bc, func_02018434, func_020189f0. */
+ * already passes two: LoadFileByPath, ReadFileByPath, GetFileIDByPath. */
 int myFS_ConvertPathToFileID(FSFileID *p_file_id, const char *path) {
     int r = FS_ConvertPathToFileID(p_file_id, path);
     if (!r) {
@@ -61,7 +61,7 @@ int myFS_OpenFileFast(FSFile *p_file, FSFileID id) {
 
 /* recovered: both arguments ride through. The body is push {r4, lr} / bl
  * FS_OpenFile / movs r4, r0, so r0 (the FSFile) and r1 (the path) reach the
- * callee untouched. func_02018934 already calls this with two. */
+ * callee untouched. LoadAndMountArchive already calls this with two. */
 int myFS_OpenFile(FSFile *p_file, const char *path) {
     int r = FS_OpenFile(p_file, path);
     if (!r) {

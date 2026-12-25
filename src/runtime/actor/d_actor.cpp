@@ -59,16 +59,16 @@ s16 atan2(s32, s32);
 
 /* The spawn arguments func_02010e78 stages for the constructor. */
 
-extern Vector3 *data_0209b460;
-extern const Vector3_16 *data_0209b45c;
+extern Vector3 *gSpawnPos;
+extern const Vector3_16 *gSpawnRot;
 extern "C" {
 /* local extern: no header declares it. */
 int func_0203b244(void *list, void *node);
 /* Death-table id staged for the constructor, then the cached farthest and
    closest player distances. The halfword is followed by two zero pad bytes. */
-s16 data_0208e378 = -1;
-int data_0208e37c = (int)0x80000000;
-int data_0208e380 = 0x7fffffff;
+s16 gSpawnDeathTableId = -1;
+int gFarthestPlayerDist = (int)0x80000000;
+int gClosestPlayerDist = 0x7fffffff;
 }
 
 /* local extern: no header declares it. The actor registry, indexed by actorID. */
@@ -100,7 +100,7 @@ static inline int IsGameMode(int mode) {
 dActor_c::dActor_c() : mActorListNode(this) {
     func_0203b244(&sActorList, &mActorListNode);
     {
-        Vector3 *spawnPos = data_0209b460;
+        Vector3 *spawnPos = gSpawnPos;
         if (spawnPos) {
             mPos.x = spawnPos->x;
             mPos.y = spawnPos->y;
@@ -108,20 +108,20 @@ dActor_c::dActor_c() : mActorListNode(this) {
         }
     }
     {
-        const Vector3_16 *spawnRot = data_0209b45c;
+        const Vector3_16 *spawnRot = gSpawnRot;
         if (spawnRot) {
             mAngle.x = spawnRot->x;
             mAngle.y = spawnRot->y;
             mAngle.z = spawnRot->z;
             /* The ROM reloads the global. Folding the two reads drops an ldr. */
-            spawnRot = data_0209b45c;
+            spawnRot = gSpawnRot;
             mPrevAngle.x = spawnRot->x;
             mPrevAngle.y = spawnRot->y;
             mPrevAngle.z = spawnRot->z;
         }
     }
-    mAreaId = data_0209b44c;
-    mDeathTableID = data_0208e378;
+    mAreaId = gSpawnAreaId;
+    mDeathTableID = gSpawnDeathTableId;
     {
         void **table = (void **)data_020a4bb8;
         int actorID = this->actorID;
@@ -196,14 +196,14 @@ extern dClipper gClipper;
 extern u8 data_0209f274;
 /* doubles the clip distance when set */
 extern u8 gGamePaused;
-extern u8 data_0209f20c;
+extern u8 gLevelClearActive;
 extern u8 gVsExitScreenActive;
 /* This frame's actor update mask, copied from gNextActorUpdateMask; see
    ACTOR_UPDATE_MASK_STAGE_ENDING in dActor_c.h. */
 extern u32 gActorUpdateMask;
-extern daPly_c *data_0209b458;
+extern daPly_c *gClosestPlayer;
 /* the cached closest player; null makes ClosestPlayer search again */
-extern daPly_c *data_0209b450;
+extern daPly_c *gFarthestPlayer;
 /* the cached farthest player */
 
 /* Culls the actor for this frame: flags 0x38 plus a far-away camera position
@@ -214,7 +214,7 @@ int dActor_c::BeforeBehavior()
     if (!fBase_c::BeforeBehavior())
         return 0;
 
-    data_0209b458 = 0;
+    gClosestPlayer = 0;
 
     signed char areaId = mAreaId;
     if (areaId >= 0 && !IsAreaShowing(areaId)) {
@@ -251,7 +251,7 @@ int dActor_c::BeforeBehavior()
         }
     }
 
-    if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) != 0 ||
+    if (((gGamePaused | gLevelClearActive | gVsExitScreenActive) & 0xff) != 0 ||
         (((mFlags & 9) == 9 || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
          data_0209fc68 == 0))
         return 0;
@@ -326,11 +326,11 @@ struct SpawnArg {
 };
 
 void SpawnArg::func_02010e78(const Vector3_16 *rot, s8 areaID, s16 deathTableID) {
-    data_0209b460 = (Vector3 *)this;
-    data_0209b45c = rot;
-    data_0209b44c = areaID;
-    data_0208e378 = deathTableID;
-    data_0209b458 = 0;
+    gSpawnPos = (Vector3 *)this;
+    gSpawnRot = rot;
+    gSpawnAreaId = areaID;
+    gSpawnDeathTableId = deathTableID;
+    gClosestPlayer = 0;
 }
 
 extern fBase_c *gCurrentScene;
@@ -446,32 +446,32 @@ extern daPly_c *gPlayers[];
 /* the player table */
 
 daPly_c *dActor_c::ClosestPlayer() {
-    if (!data_0209b458) {
-        data_0208e380 = 0x7fffffff;
-        data_0208e37c = 0x80000000;
+    if (!gClosestPlayer) {
+        gClosestPlayerDist = 0x7fffffff;
+        gFarthestPlayerDist = 0x80000000;
         int i;
         for (i = 0; i < gNumPlayers; i++) {
             daPly_c *player = gPlayers[i];
             if (!player)
                 continue;
             int dist = Vec3_Dist(&mPos, &player->mPos);
-            if (dist < data_0208e380) {
-                data_0208e380 = dist;
-                data_0209b458 = player;
+            if (dist < gClosestPlayerDist) {
+                gClosestPlayerDist = dist;
+                gClosestPlayer = player;
             }
-            if (dist > data_0208e37c) {
-                data_0208e37c = dist;
-                data_0209b450 = player;
+            if (dist > gFarthestPlayerDist) {
+                gFarthestPlayerDist = dist;
+                gFarthestPlayer = player;
             }
         }
     }
-    return data_0209b458;
+    return gClosestPlayer;
 }
 
 daPly_c *dActor_c::ClosestNonVanishPlayer() {
-    if (!data_0209b458) {
-        data_0208e380 = 0x7fffffff;
-        data_0208e37c = 0x80000000;
+    if (!gClosestPlayer) {
+        gClosestPlayerDist = 0x7fffffff;
+        gFarthestPlayerDist = 0x80000000;
         int i;
         for (i = 0; i < gNumPlayers; i++) {
             daPly_c *player = gPlayers[i];
@@ -480,29 +480,29 @@ daPly_c *dActor_c::ClosestNonVanishPlayer() {
             if (player->mIsVanish)
                 continue;
             int dist = Vec3_Dist(&mPos, &player->mPos);
-            if (dist < data_0208e380) {
-                data_0208e380 = dist;
-                data_0209b458 = player;
+            if (dist < gClosestPlayerDist) {
+                gClosestPlayerDist = dist;
+                gClosestPlayer = player;
             }
-            if (dist > data_0208e37c) {
-                data_0208e37c = dist;
-                data_0209b450 = player;
+            if (dist > gFarthestPlayerDist) {
+                gFarthestPlayerDist = dist;
+                gFarthestPlayer = player;
             }
         }
     }
-    return data_0209b458;
+    return gClosestPlayer;
 }
 
 s32 dActor_c::DistToCPlayer()
 {
     ClosestPlayer();
-    return data_0208e380;
+    return gClosestPlayerDist;
 }
 
 s16 dActor_c::HorzAngleToCPlayer()
 {
     ClosestPlayer();
-    return Vec3_HorzAngle(&mPos, &data_0209b458->mPos);
+    return Vec3_HorzAngle(&mPos, &gClosestPlayer->mPos);
 }
 
 s16 dActor_c::HorzAngleToCPlayerOrAng()
@@ -510,7 +510,7 @@ s16 dActor_c::HorzAngleToCPlayerOrAng()
     dActor_c *player;
 
     ClosestPlayer();
-    player = data_0209b458;
+    player = gClosestPlayer;
     if (player == 0)
         return mAngle.y;
 
@@ -519,13 +519,13 @@ s16 dActor_c::HorzAngleToCPlayerOrAng()
 
 daPly_c *dActor_c::FarthestPlayer() {
     ClosestPlayer();
-    return data_0209b450;
+    return gFarthestPlayer;
 }
 
 s16 dActor_c::HorzAngleToFPlayer()
 {
     ClosestPlayer();
-    return Vec3_HorzAngle(&mPos, &data_0209b450->mPos);
+    return Vec3_HorzAngle(&mPos, &gFarthestPlayer->mPos);
 }
 
 dActor_c *dActor_c::ClosestWithActorID(u32 actorID)
@@ -654,8 +654,8 @@ void dActor_c::GivePlayerCoins(daPly_c &player, u8 count, u32 coinKind) {
         coin->mFollowTarget = &player;
 }
 
-/* The landing thump's sound: 0xa for 0x380, 9 for 0x40. */
-void dActor_c::func_020105cc(u32 flags) {
+/* The sound of an attack that landed: 0xa for hitFlags 0x380, 9 for 0x40. */
+void dActor_c::PlayAttackHitSound(u32 flags) {
     if (flags & 0x380) {
         Sound::PlayBank0(0xa, mCamSpacePos);
         return;
@@ -943,7 +943,7 @@ dActor_c *dActor_c::UntrackAndSpawnStar(s8 &trackStarID, u32 starID,
                  mAreaId, -1);
 }
 
-extern unsigned char data_0209f2c0;
+extern unsigned char gLevelSpecificSetting;
 /* WDW's water level, 0..2 */
 /* WDW's water heights by level, in 20.12; GetWaterHeightWDW indexes it by
    the level. */
@@ -960,7 +960,7 @@ s32 dActor_c::GetWaterHeightWDW()
 {
     s32 height = mPos.y;
     if (gCurrentSublevel == 0x15 && mAreaId == 0) {
-        unsigned int level = data_0209f2c0;
+        unsigned int level = gLevelSpecificSetting;
         if (level >= 3)
             level = 2;
         height = data_02075244[level];
@@ -1028,18 +1028,18 @@ void dActor_c::DisappearPoofDustAt(const Vector3 &pos)
     Particle::System::NewSimple(kPtclDisappearPoofB, pos.x, pos.y, pos.z);
 }
 
-/* func_0200fc44 at this actor's position. */
-int dActor_c::func_0200fccc(int doRaycast) {
+/* GroundPuffAt at this actor's position. */
+int dActor_c::GroundPuff(int doRaycast) {
     Vector3 pos;
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    return func_0200fc44(&pos, doRaycast);
+    return GroundPuffAt(&pos, doRaycast);
 }
 
 /* Particle 0xb3 25.0 above pos, optionally first dropping pos onto the
    ground below it; pos is moved. The actor is only the member receiver. */
-int dActor_c::func_0200fc44(Vector3 *pos, int doRaycast) {
+int dActor_c::GroundPuffAt(Vector3 *pos, int doRaycast) {
     if (doRaycast) {
         dBgCh_Gnd rc;
         pos->y += 0x32000;
@@ -1098,17 +1098,17 @@ void dActor_c::LandingDustAt(Vector3 &pos, bool doRaycast) {
     Particle::System::NewSimple(kPtclHugeLandingDust, pos.x, pos.y, pos.z);
 }
 
-/* func_0200fa04 at this actor's position; its void * result is ignored here. */
-void dActor_c::func_0200fa8c(int doRaycast) {
+/* BossLandingDustAt at this actor's position; its void * result is ignored here. */
+void dActor_c::BossLandingDust(int doRaycast) {
     Vector3 pos;
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    func_0200fa04(&pos, doRaycast);
+    BossLandingDustAt(&pos, doRaycast);
 }
 
-/* As func_0200fc44, with particle 0x1b raised 120.0 instead of 25.0. */
-void *dActor_c::func_0200fa04(Vector3 *pos, int doRaycast) {
+/* As GroundPuffAt, with particle 0x1b raised 120.0 instead of 25.0. */
+void *dActor_c::BossLandingDustAt(Vector3 *pos, int doRaycast) {
     if (doRaycast) {
         dBgCh_Gnd rc;
         pos->y += 0x32000;
@@ -1198,9 +1198,8 @@ void dActor_c::MakeVanishLuigiWork(dCc_c &clsn)
         clsn.flags |= 2;
 }
 
-/* MakeVanishLuigiWork again, taking the cylinder by pointer; the ROM keeps
-   both copies. */
-void dActor_c::func_0200f760(dCc_c *clsn) {
+/* The same body taking the cylinder by pointer; the ROM keeps both copies. */
+void dActor_c::MakeVanishLuigiWork(dCc_c *clsn) {
     daPly_c *player;
 
     clsn->flags &= ~2;
@@ -1224,9 +1223,9 @@ int dActor_c::IsTooFarAwayFromPlayer(fx32 threshold) {
     return 0;
 }
 
-/* func_02037dc4 returns the hit surface's normal. The definition takes the
+/* SurfaceInfo_GetNormal returns the hit surface's normal. The definition takes the
    surface address as an int. */
-int func_02037dc4(int surface);
+int SurfaceInfo_GetNormal(int surface);
 
 bool dActor_c::DetectRaycastClsn(Vector3 &start, Vector3 &end, bool storeHitPos)
 {
@@ -1235,7 +1234,7 @@ bool dActor_c::DetectRaycastClsn(Vector3 &start, Vector3 &end, bool storeHitPos)
     if (ray.DetectClsn()) {
         if (storeHitPos) {
             Vector3 *hitPos = &ray.lineEnd;
-            Vector3 *normal = (Vector3 *)func_02037dc4((int)&ray.surface);
+            Vector3 *normal = (Vector3 *)SurfaceInfo_GetNormal((int)&ray.surface);
             int x = hitPos->x + normal->x;
             int z = hitPos->z + normal->z;
             int y = hitPos->y + normal->y;

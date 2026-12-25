@@ -9,7 +9,7 @@ extern "C" void Light_Destroy(void *p);
 extern "C" void Touch_Destroy(void *p);
 extern "C" void Pad_Destroy(void *p);
 extern "C" void Tween_Destroy(void *p);
-extern "C" void func_ov007_020b3edc(int a);
+extern "C" void MenuFile_Release(int a);
 extern "C" void PaletteBuf_Destroy(void *p);
 extern "C" void ItemView_Destroy(struct Ov007ItemView *view);
 extern "C" void Work_DestroyDisplay(void);
@@ -66,7 +66,7 @@ extern "C" void Work_Destroy(void) {
         gMenuWork->tweens[1] = 0;
     }
     if (gMenuWork->settings != 0) {
-        func_ov007_020c3d1c(gMenuWork->settings);
+        MenuMem_Free(gMenuWork->settings);
         gMenuWork->settings = 0;
     }
 
@@ -77,7 +77,7 @@ extern "C" void Work_Destroy(void) {
         }
     }
 
-    func_ov007_020b3edc(0x16);
+    MenuFile_Release(0x16);
 
     if (gMenuWork->paletteState != 0) {
         MenuState_Destroy(gMenuWork->paletteState);
@@ -107,6 +107,6 @@ extern "C" void Work_Destroy(void) {
         return;
     }
 
-    func_ov007_020c3d1c(gMenuWork);
+    MenuMem_Free(gMenuWork);
     gMenuWork = 0;
 }

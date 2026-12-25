@@ -26,11 +26,11 @@ mwccarm emits deferred C bodies in reverse definition order. The SM64DS ROM orde
 | `Particle_Behavior.cpp` | `SPLBehavior_ApplyConvergence`, `SPLBehavior_ApplyCollisionPlane`, `SPLBehavior_ApplySpin`, `SPLBehavior_ApplyMagnet`, `SPLBehavior_ApplyRandom`, `SPLBehavior_ApplyGravity` |
 | `spl_list.c` | `SPLList_Erase`, `SPLList_PopFront`, `SPLList_PushFront` |
 | `spl_random.c` | `SPLRandom_VecFx32_XY`, `SPLRandom_VecFx32` |
-| `Particle_Tracker.c` | `func_0204dab4`, `func_0204dc84`, `DefaultTrackProjection` |
+| `Particle_Tracker.c` | `ParticleTrack_UpdateAll`, `ParticleTrack_Clear`, `DefaultTrackProjection` |
 
 `SPLUtil_SetTexture` and its stub are deliberately in `spl_emitter.c`, not `spl_draw.c`: current pokeplatinum places them in `spl_emitter.c`, and SM64DS adjacency agrees (they precede the first `SPLDraw_*` body). The directional-polygon draw routines, list back operations, and other newer APIs are absent from this image.
 
-The tracker triple is not in pokeplatinum libspl. It is separated as game code because `func_0204dc84` and `func_0204dab4` share the 0xc-byte tracking-record layout and `DefaultTrackProjection` is the default projection callback. That is positive internal-cohesion evidence, but the original file name is unknown; `Particle_Tracker.c` is a coined home.
+The tracker triple is not in pokeplatinum libspl. It is separated as game code because `ParticleTrack_Clear` and `ParticleTrack_UpdateAll` share the 0xc-byte tracking-record layout and `DefaultTrackProjection` is the default projection callback. That is positive internal-cohesion evidence, but the original file name is unknown; `Particle_Tracker.c` is a coined home.
 
 ## `spl_manager.c` residual question
 
@@ -61,7 +61,7 @@ No split was made.
 
 `FileLoader.cpp` does have a plausible conceptual division into overlay slots, file/heap loaders, archive mounting and asset-handle translation. Against a split, the archive/file half shares the same statics (`data_0209d3b4`, `data_0209d3b8`, `data_0209d3c0`, `gLastUsedFileID`, and archive state through `data_0208eb54`), while the overlay half is small and shares only external FS overlay helpers. The statics do not provide a clean positive seam: several loader layers call both archive-mounting and asset-handle translation helpers, and the byte order is equally consistent with one game file-management TU. Without a reference or an ownership seam, splitting would be speculation.
 
-`Display.cpp` likewise has no positive seam. The BG offset setters write the same shadow state committed by `func_02019144`; the power-switch helpers share `data_0208ee00`/`data_0209d464` with the display commit path; and the bringup/callback functions share `gGraphCallback` and the fader pointers. `SetSoundMode`/`GetSoundMode` share only the terminal sound-mode byte and are the weakest part of the fold, but two small functions at the end are not enough evidence to posit a separate original TU. They are documented rather than split.
+`Display.cpp` likewise has no positive seam. The BG offset setters write the same shadow state committed by `CommitDisplayState`; the power-switch helpers share `data_0208ee00`/`gSwapBuffersRequested` with the display commit path; and the bringup/callback functions share `gGraphCallback` and the fader pointers. `SetSoundMode`/`GetSoundMode` share only the terminal sound-mode byte and are the weakest part of the fold, but two small functions at the end are not enough evidence to posit a separate original TU. They are documented rather than split.
 
 ## `fx_cp.c`
 

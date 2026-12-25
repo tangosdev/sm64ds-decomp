@@ -20,7 +20,7 @@
  *   Vector3 assignment there sized it 0x50 against 0x48.
  * - data_ov013_021116ac (per-hand speeds) and data_ov013_021116b0 (model
  *   handles) keep linker names: this TU reads them; it does not own that
- *   .data. gNextSublevel (the pending level, -1 when none) and data_0209f2c0
+ *   .data. gNextSublevel (the pending level, -1 when none) and gLevelSpecificSetting
  *   (the clock setting) are arm9's. The two factories stay CLOCK_SHORT / CLOCK_LONG, because one
  *   C name cannot cover both.
  * - Matrix4x3_FromRotationZXYExt and IsAreaShowing stay local externs;
@@ -35,7 +35,7 @@
 u8 IsAreaShowing(int areaId);
 
 extern s8 gNextSublevel; /* hands advance while it is not positive */
-extern u8 data_0209f2c0; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
+extern u8 gLevelSpecificSetting; /* clock setting: 0 slow, 1 fast, 2 random, 3 stopped */
 extern ModelFile gC2HariShortModelFile;
 extern ModelFile gC2HariLongModelFile;
 
@@ -118,15 +118,15 @@ int daObjClock_c::Behavior() {
     } else if (IsAreaShowing(mAreaId) && mHandIndex == 0) {
         u16 angle = -mAngle.z;
         if (angle < 0x2000)
-            data_0209f2c0 = CLOCK_SETTING_STOPPED;
+            gLevelSpecificSetting = CLOCK_SETTING_STOPPED;
         else if (angle < 0x6000 && angle >= 0x2000)
-            data_0209f2c0 = CLOCK_SETTING_SLOW;
+            gLevelSpecificSetting = CLOCK_SETTING_SLOW;
         else if (angle < 0xa000 && angle >= 0x6000)
-            data_0209f2c0 = CLOCK_SETTING_RANDOM;
+            gLevelSpecificSetting = CLOCK_SETTING_RANDOM;
         else if (angle < 0xe000 && angle >= 0xa000)
-            data_0209f2c0 = CLOCK_SETTING_FAST;
+            gLevelSpecificSetting = CLOCK_SETTING_FAST;
         else if (angle >= 0xe000)
-            data_0209f2c0 = CLOCK_SETTING_STOPPED;
+            gLevelSpecificSetting = CLOCK_SETTING_STOPPED;
     }
     UpdateModelTransform();
     return 1;

@@ -14,14 +14,14 @@
    ]
   },
   "arm9:0x0201a2f8": {
-   "name": "func_0201a2f8",
+   "name": "LoadBootResources",
    "missing": [
     "overlay_0",
     "overlay_1"
    ]
   },
   "arm9:0x0201a458": {
-   "name": "func_0201a458",
+   "name": "CreateOverlayGapHeap",
    "missing": [
     "func_02140d80"
    ]
@@ -63,7 +63,7 @@
    ]
   },
   "arm9:0x02029408": {
-   "name": "func_02029408",
+   "name": "CanLocalPlayerPause",
    "missing": [
     "func_020bd828"
    ]
@@ -84,7 +84,7 @@
    ]
   },
   "arm9:0x02044b30": {
-   "name": "_ZN15ModelComponents13func_02044b30Ei",
+   "name": "_ZN15ModelComponents12BindMaterialEi",
    "missing": [
     "@30"
    ]

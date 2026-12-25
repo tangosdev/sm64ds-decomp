@@ -6,7 +6,7 @@
 /* The per-player input records, four of each (gActivePlayerSlot indexes
  * them; see PlayerInput.h). Plain C types: some consumers are C.
  *
- * PadData is the 4-byte key word pair at data_020a0e58 (pressed is the
+ * PadData is the 4-byte key word pair at gButtonInputs (pressed is the
  * data_020a0e5a lane). dScStage_c::CheckInput reads both into the
  * controller record below.
  *

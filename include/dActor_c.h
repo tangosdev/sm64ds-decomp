@@ -135,11 +135,11 @@ struct dActor_c : dBase_c {
        unnaming one, renumbers them all, so a change here must be paid for
        elsewhere in this header.
 
-       Still unnamed although d_actor.cpp names them: func_0200fccc's
+       Still unnamed although d_actor.cpp names them: GroundPuff's
        `doRaycast`, the dExtShadowModel_c & `shadow` of DropShadowScaleXYZ and
        DropShadowRadHeight, and the parameters of SetRanges,
-       IsTooFarAwayFromPlayer, Earthquake, func_02010844, func_020105cc,
-       func_0200fa04, func_0200fa8c and func_0200fc44. Naming them would put
+       IsTooFarAwayFromPlayer, Earthquake, func_02010844, PlayAttackHitSound,
+       BossLandingDustAt, BossLandingDust and GroundPuffAt. Naming them would put
        every consumer's @NNN above the ROM's; what the original header did
        differently is not known. */
 
@@ -230,13 +230,12 @@ struct dActor_c : dBase_c {
     dActor_c *FindExplosionActor(dCc_c &clsn); /* hitFlags 0x4000 */
     void MakeVanishLuigiWork(dCc_c &clsn);
     int JumpedOnByPlayer(dCc_c &clsn, daPly_c &player);
-    /* The landing thump's sound: 0xa for 0x380, 9 for 0x40. */
-    void func_020105cc(u32);
+    /* The sound of an attack that landed: 0xa for hitFlags 0x380, 9 for 0x40. */
+    void PlayAttackHitSound(u32);
     void UpdatePos(dCc_c *clsn);
     void UpdatePosWithOnlySpeed(dCc_c *clsn);
-    /* MakeVanishLuigiWork again, taking the cylinder by pointer; the ROM keeps
-       both copies. */
-    void func_0200f760(dCc_c *clsn);
+    /* The same body taking the cylinder by pointer; the ROM keeps both copies. */
+    void MakeVanishLuigiWork(dCc_c *clsn);
     /* The player behind the cylinder's last hit, if that hit carried hitFlags
        0x1000 and the player then grabbed this actor; otherwise null. */
     daPly_c *func_02010304(dCc_c *clsn);
@@ -263,14 +262,14 @@ struct dActor_c : dBase_c {
     void HugeLandingDustAt(Vector3 &pos, bool doRaycast);  /* particle 0xb2 */
     void LandingDustAt(Vector3 &pos, bool doRaycast);      /* particle 0xb1 */
     /* The boss landing-dust worker and its no-argument wrapper. */
-    void *func_0200fa04(Vector3 *, int);
-    void func_0200fa8c(int);
-    /* func_0200fc44 (particle 0xb3) at this actor's position. The flag stays
+    void *BossLandingDustAt(Vector3 *, int);
+    void BossLandingDust(int);
+    /* GroundPuffAt (particle 0xb3) at this actor's position. The flag stays
        int: every caller passes a constant and the body forwards it unmasked. */
-    int func_0200fccc(int);
-    /* The worker behind func_0200fccc; pos is moved onto the ground and raised
+    int GroundPuff(int);
+    /* The worker behind GroundPuff; pos is moved onto the ground and raised
        25.0. The flag stays int for the same reason. */
-    int func_0200fc44(Vector3 *, int);
+    int GroundPuffAt(Vector3 *, int);
 
     /* The death table: actors already killed, so they do not respawn. All three
        key off mDeathTableID. */

@@ -3,10 +3,10 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
 
-extern void func_ov007_020c7560(Ov007PointList *list, int stiffness, int damping);
+extern void PointList_ApplySprings(Ov007PointList *list, int stiffness, int damping);
 extern void Link_ApplyOffsetSpringXY(struct Ov007Link *link, int stiffness, int damping);
-extern void func_ov007_020c81a0(Ov007Follower *f, int damping, int shift);
-extern void func_ov007_020c831c(Ov007Follower *f, int damping, int shift);
+extern void Follower_IntegrateXY(Ov007Follower *f, int damping, int shift);
+extern void Follower_Integrate(Ov007Follower *f, int damping, int shift);
 
 #define DIVR(x) FX_MUL(x, -1000)
 
@@ -47,7 +47,7 @@ void Picker_StepSprings(char *sb, int shift) {
             if (self->groupCount > 0) {
                 do {
                     Ov007PointList *r5 = self->pointLists[fp];
-                    func_ov007_020c7560(r5, self->springConstants[0], self->springConstants[1]);
+                    PointList_ApplySprings(r5, self->springConstants[0], self->springConstants[1]);
                     if (fp >= 1) {
                         Link_ApplyOffsetSpringXY(self->headLinks[fp], self->springConstants[4],
                                                  self->springConstants[5]);
@@ -61,7 +61,7 @@ void Picker_StepSprings(char *sb, int shift) {
                             Link_ApplyOffsetSpringXY(self->groupLinks[fp][r8],
                                                      self->springConstants[2],
                                                      self->springConstants[3]);
-                            func_ov007_020c81a0(node, damping, p);
+                            Follower_IntegrateXY(node, damping, p);
                             {
                                 VecFx32 *pt = node->target;
                                 if (min->x > pt->x) {
@@ -93,7 +93,7 @@ void Picker_StepSprings(char *sb, int shift) {
                 self->posPoint->force.y = self->posPoint->force.z;
                 self->posPoint->force.x = self->posPoint->force.y;
                 Link_ApplyOffsetSpringXY(self->link, 0xbb8, v1c);
-                func_ov007_020c831c(self->posPoint, v20, p);
+                Follower_Integrate(self->posPoint, v20, p);
             }
             oc++;
         } while (oc < count);

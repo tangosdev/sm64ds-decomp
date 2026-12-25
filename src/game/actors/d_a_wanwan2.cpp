@@ -4,12 +4,12 @@
 /* daWanwan2_c -- the unchained Chain Chomp (registry profile WANWAN2).
  *
  * The chomp walks a path (param1's low byte is the path ID, mPathID) and
- * drags a six-link chain behind it: func_ov100_021437d4 steps the links
- * (mLinkPos), func_ov100_02143b68 builds the per-frame model and shadow
- * matrices, func_ov100_0214344c handles contact (some hits start the
+ * drags a six-link chain behind it: UpdateChain steps the links
+ * (mLinkPos), UpdateModelAndShadow builds the per-frame model and shadow
+ * matrices, HandleContact handles contact (some hits start the
  * mHaltTimer and double the chomp's scale, a player it touches gets hurt) and
- * func_ov100_021435e8 keeps the actor it spawned at the chain's last link
- * in step. func_ov100_02143370 is the floor probe. Behavior runs a state
+ * UpdateChainEndActor keeps the actor it spawned at the chain's last link
+ * in step. ProbeFloor is the floor probe. Behavior runs a state
  * through the pointer-to-member pair mStatePair (+0x668): SetState
  * enters a state and calls its first member, Behavior calls the second each
  * frame.
@@ -18,22 +18,22 @@
  * point (0x1000 = 1 unit, or 1.0 for a scale; a speed of 0x1000 is 1 unit per
  * frame); angles are 16 bit (0x10000 = a full turn, 0x4000 = a quarter turn);
  * model and shadow matrices take a position >> 3.
- * The only state, data_ov100_021486f4, is {&func_ov100_02143ae0 (the
- * enter), &func_ov100_02143aa4 (the execute)}. As a namespace-scope
- * aggregate of member pointers it is .bss, filled by this file's static
+ * The only state, data_ov100_021486f4, is {&StateWalkEnter,
+ * &StateWalkExecute}. As a namespace-scope aggregate of member pointers it
+ * is .bss, filled by this file's static
  * initializer from the compiler's two .data constants, data_ov100_02148000
  * and data_ov100_02147ff8.
  *
  * Those two constants sit straight after daIbl_c's 31-slot vtable
  * (0x02147f7c..0x02147ff8), which is why a vtable scan read three extra
- * slots into daIbl_c and once labelled func_ov100_02143aa4 a daIbl_c
+ * slots into daIbl_c and once labelled StateWalkExecute a daIbl_c
  * "Kill". Neither is a virtual function of either class: both run on this
  * class's fields.
  *
  * This file is the whole linker unit 0x021431c4..0x021443f4, 17 functions:
  * D1 and D0 (daIbl_c_classInit, the last function of src/game/actors/d_a_ibl.cpp,
  * ends exactly at 0x021431c4 below them), the eight helpers
- * func_ov100_02143370 through func_ov100_02143b68, CleanupResources,
+ * ProbeFloor through UpdateModelAndShadow, CleanupResources,
  * OnPendingDestroy, Render, Behavior, InitResources, OnAimedAtWithEgg and
  * the registry factory daWanwan2_c_classInit (native construction; see its note at
  * the end of this file). daDoor_c's D1 starts at 0x021443f4 above it. The out-of-line destructor is the key
@@ -42,10 +42,7 @@
  * `#pragma defer_codegen off` keeps this file in ROM order.
  *
  * leftovers:
- * - The eight helpers keep their placeholder names (their original method
- *   names are not recovered). func_ov100_02143aa4 and func_ov100_02143ae0
- *   are the state pair's members.
- * - func_ov100_02143b68 reaches the link positions and the link models'
+ * - UpdateModelAndShadow reaches the link positions and the link models'
  *   translations through two raw char pointers that start at the chomp,
  *   and InitResources' link seeding loop does the same. Written as
  *   Vector3 * / dExtSimpleModel_c * walking the member arrays, both forms measure
@@ -53,14 +50,14 @@
  *   commented.
  * - gGameMode is the game-mode byte (CURRENT_GAMEMODE in
  *   symbols/verified.tsv); this class tests it for 1 in two places
- *   (func_ov100_021435e8 and Behavior) and no name for that mode is
+ *   (UpdateChainEndActor and Behavior) and no name for that mode is
  *   recovered here. The sound IDs 0x39 and 0x3a are named by when they
  *   play, not by what they sound like.
- * - unk_6a8 is counted down and tested by Behavior but nothing in this
+ * - mSoundMuteTimer is counted down and tested by Behavior but nothing in this
  *   class's source sets it; unk_6c9, unk_6cc and unk_6d4 are set by
  *   InitResources and never read here; mUnk_768 is only constructed and
  *   destroyed. The only state in the state table is the walking one, and
- *   the word at +0x440 of the star func_ov100_021435e8 spawns is only
+ *   the word at +0x440 of the star UpdateChainEndActor spawns is only
  *   known to be tested for 5.
  */
 
@@ -122,10 +119,10 @@ struct ChompState {
     ChompPmf execute;   /* Behavior calls it every frame */
 };
 
-extern ModelFile data_ov100_021486bc;
-extern ModelFile data_ov100_021486a4;
-extern AnimFile data_ov100_021486ac;
-extern AnimFile data_ov100_021486b4;
+extern ModelFile gOV100WanwanModelFile;
+extern ModelFile gOV100ChainModelFile;
+extern AnimFile gOV100WanwanWaitAnimationFile;
+extern AnimFile gOV100WanwanAttackAnimationFile;
 
 struct Vector3_16;
 struct dCc_c;
@@ -134,7 +131,7 @@ void func_02012694(unsigned int, const Vector3 *);
 void LoadSilverStarAndNumber();
 void UnloadSilverStarAndNumber();
 
-extern ModelFile data_ov002_0211092c;
+extern ModelFile gStarBoxModelFile;
 extern ChompState data_ov100_021486f4;
 s32 data_ov100_02148008[3] = {0, -0xa0000, 0};
 extern unsigned char gGameMode;
@@ -156,7 +153,7 @@ daWanwan2_c::~daWanwan2_c()
 /* -------------------------------------------------------------------------- */
 /* The floor probe: a vertical line from 10 units above the chomp (0xa000) to
    184 units below it (0xb8000). Returns 1 on a hit. */
-int daWanwan2_c::func_ov100_02143370() {
+int daWanwan2_c::ProbeFloor() {
     Vector3 va;
     Vector3 vb;
     int ya, yb;
@@ -192,7 +189,7 @@ int daWanwan2_c::func_ov100_02143370() {
    source; its `enum Bool` comparison temporaries are kept. */
 enum Bool { FALSE, TRUE };
 
-void daWanwan2_c::func_ov100_0214344c() {
+void daWanwan2_c::HandleContact() {
     Vector3 v;
     daPly_c *other;
 
@@ -261,7 +258,7 @@ static inline int IsVsMode(void) {
    frame until it is gone or its +0x440 word (daStar_c's mState) reads 5;
    either latches mChainEndDone, clears mChainEndActorID and stops the
    updates. */
-void daWanwan2_c::func_ov100_021435e8() {
+void daWanwan2_c::UpdateChainEndActor() {
     if (this->mChainEndDone != 0)
         return;
 
@@ -335,7 +332,7 @@ void daWanwan2_c::func_ov100_021435e8() {
    bound ended up more than 200 units above it. Was a C source; the
    materialised mChainTimer address and the `added` copy are the shapes the ROM
    carries. */
-void daWanwan2_c::func_ov100_021437d4() {
+void daWanwan2_c::UpdateChain() {
     Vector3 in, out, cur, delta, added, v48, v54, v60;
     Vector3 *pos, *vel, *src;
     int *heights;
@@ -420,20 +417,20 @@ void daWanwan2_c::func_ov100_021437d4() {
    recovered as "RollingIronBall_Kill" / "daIbl_c::Kill, from vtable slot
    identity": the pointer-to-member constant that holds it follows daIbl_c's
    vtable directly, and that is the whole of the old claim. Was a C source. */
-int daWanwan2_c::func_ov100_02143aa4() {
+int daWanwan2_c::StateWalkExecute() {
     mAnmModel.speed = 0x1000; /* 1.0 */
     mAnmModel.Advance();
-    func_ov100_021437d4();
-    func_ov100_0214344c();
-    func_ov100_021435e8();
+    UpdateChain();
+    HandleContact();
+    UpdateChainEndActor();
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 /* The walking state's enter member (data_ov100_02148000): start the walk
-   animation from data_ov100_021486ac. Was a C source. */
-int daWanwan2_c::func_ov100_02143ae0() {
-    mAnmModel.SetAnim((BCA_File *)data_ov100_021486ac.filePtr, 0, 0x1000, 0);
+   animation from gOV100WanwanWaitAnimationFile. Was a C source. */
+int daWanwan2_c::StateWalkEnter() {
+    mAnmModel.SetAnim((BCA_File *)gOV100WanwanWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -453,7 +450,7 @@ int daWanwan2_c::SetState(ChompState *p) {
    opacity 0xf), then for each of the six links an identity matrix at the
    link's position (mLinkPos >> 3) and a smaller drop shadow (radius 120
    units, depth 500 units). */
-void daWanwan2_c::func_ov100_02143b68() {
+void daWanwan2_c::UpdateModelAndShadow() {
     Matrix4x3 identity;
     int i;
     dExtSimpleModel_c *mdst;
@@ -480,11 +477,11 @@ void daWanwan2_c::func_ov100_02143b68() {
    star and number resources. */
 int daWanwan2_c::CleanupResources()
 {
-    data_ov002_0211092c.Release();
-    data_ov100_021486bc.Release();
-    data_ov100_021486a4.Release();
-    data_ov100_021486ac.Release();
-    data_ov100_021486b4.Release();
+    gStarBoxModelFile.Release();
+    gOV100WanwanModelFile.Release();
+    gOV100ChainModelFile.Release();
+    gOV100WanwanWaitAnimationFile.Release();
+    gOV100WanwanAttackAnimationFile.Release();
     UnloadSilverStarAndNumber();
     return 1;
 }
@@ -513,14 +510,14 @@ int daWanwan2_c::Render()
    body is cleared and updated. Otherwise it sets the fall limit to
    -60 units/frame (-0x3c000), runs the current state's execute member, moves
    at 23 units/frame (0x17000), and when the floor probe hits plays
-   SND_FLOOR_HIT (unless unk_6a8 is nonzero), sets its vertical speed to 20
+   SND_FLOOR_HIT (unless mSoundMuteTimer is nonzero), sets its vertical speed to 20
    units/frame (0x14000) and kicks up landing dust. Every 200 frames
    (mCoinTimer) in game mode 1 (gGameMode is 1) it spawns a COIN at its
    position, its mPrevAngle.y set to 0x10000 / mPathNodeIndex (truncated to 16
    bits; this divides by zero if the index has wrapped to 0), its mSpeed.y to
    4 units/frame and its mSpeed.x and mSpeed.z to 0, playing SND_COIN_SPAWN
-   (unless unk_6a8 is nonzero; played even if Spawn returned no actor). It then turns
-   toward the path node mPathNodeIndex: when it is closer than 400 units
+   (unless mSoundMuteTimer is nonzero; played even if Spawn returned no actor).
+   It then turns toward the path node mPathNodeIndex: when it is closer than 400 units
    (0x190000) the index advances (back to 0 at mNumPathNodes) and the next
    node is fetched; mTargetAngle is the horizontal angle to the node,
    mPrevAngle.y eases toward it and mAngle.y copies mPrevAngle.y. The model
@@ -529,15 +526,15 @@ int daWanwan2_c::Render()
 int daWanwan2_c::Behavior()
 {
     DecIfAbove0_Short(&mCoinTimer);
-    DecIfAbove0_Short(&unk_6a8);
+    DecIfAbove0_Short(&mSoundMuteTimer);
     if (DecIfAbove0_Short(&mHaltTimer) != 0) {
         ApproachLinear(mScale.x, 0x1000, 0x500);
         mScale.z = mScale.x;
         mScale.y = mScale.z;
-        func_ov100_02143b68();
+        UpdateModelAndShadow();
         mHorzSpeed = 0;
         UpdatePos(&mdCcAcPos_c);
-        if (func_ov100_02143370() != 0) {
+        if (ProbeFloor() != 0) {
             mTerminalVelocity = 0;
         }
         mdCcAcPos_c.Clear();
@@ -557,8 +554,8 @@ int daWanwan2_c::Behavior()
     mHorzSpeed = 0x17000;
     UpdatePos(&mdCcAcPos_c);
 
-    if (func_ov100_02143370() != 0) {
-        if (unk_6a8 == 0) {
+    if (ProbeFloor() != 0) {
+        if (mSoundMuteTimer == 0) {
             func_02012694(daWanwan2_SND_FLOOR_HIT, &mCamSpacePos);
         }
         mSpeed.y = 0x14000;
@@ -574,7 +571,7 @@ int daWanwan2_c::Behavior()
 
         dActor_c *sp =
             dActor_c::Spawn(daWanwan2_ACTOR_COIN, 2, mPos, (const Vector3_16 *)0, mAreaId, -1);
-        if (unk_6a8 == 0) {
+        if (mSoundMuteTimer == 0) {
             func_02012694(daWanwan2_SND_COIN_SPAWN, &mCamSpacePos);
         }
         if (sp != 0) {
@@ -614,7 +611,7 @@ int daWanwan2_c::Behavior()
 
         mAngle.y = mPrevAngle.y;
 
-        func_ov100_02143b68();
+        UpdateModelAndShadow();
         mdCcAcPos_c.Clear();
 
         daPly_c *p = ClosestPlayer();
@@ -626,25 +623,25 @@ int daWanwan2_c::Behavior()
 }
 
 /* -------------------------------------------------------------------------- */
-/* Loads the files (data_ov100_021486bc is the body model, loaded into
-   mAnmModel; data_ov100_021486a4 the link model, set on each mModels[i];
-   data_ov100_021486ac the walk animation the enter member plays;
-   data_ov100_021486b4 is loaded and released here and used nowhere else in
-   this source; data_ov002_0211092c is not identified), sets up the shadows,
+/* Loads the files (gOV100WanwanModelFile is the body model, loaded into
+   mAnmModel; gOV100ChainModelFile the link model, set on each mModels[i];
+   gOV100WanwanWaitAnimationFile the walk animation the enter member plays;
+   gOV100WanwanAttackAnimationFile is loaded and released here and used nowhere else in
+   this source; gStarBoxModelFile is not identified), sets up the shadows,
    reads the path ID and spawn parameter out of param1, sets gravity and the
    collision cylinder, seeds the links, the coin timer and the path, and
    enters the walking state. */
 int daWanwan2_c::InitResources()
 {
-    dExtSimpleModel_c::LoadFile(data_ov002_0211092c);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov100_021486bc), 1, -1);
-    dExtSimpleModel_c::LoadFile(data_ov100_021486a4);
-    dExtFrameCtrl_c::LoadFile(data_ov100_021486ac);
-    dExtFrameCtrl_c::LoadFile(data_ov100_021486b4);
+    dExtSimpleModel_c::LoadFile(gStarBoxModelFile);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gOV100WanwanModelFile), 1, -1);
+    dExtSimpleModel_c::LoadFile(gOV100ChainModelFile);
+    dExtFrameCtrl_c::LoadFile(gOV100WanwanWaitAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gOV100WanwanAttackAnimationFile);
     LoadSilverStarAndNumber();
 
     for (int i = 0; i < daWanwan2_NUM_LINKS; i++)
-        mModels[i].SetFile((BMD_File *)data_ov100_021486a4.filePtr, 1, -1);
+        mModels[i].SetFile((BMD_File *)gOV100ChainModelFile.filePtr, 1, -1);
 
     /* The body's drop shadow, then one per link. */
     mShadowModel.InitCylinder();
@@ -753,11 +750,11 @@ extern "C" SpawnInfo<daWanwan2_c> g_profile_WANWAN2 = {
 /* Static-init globals (was the handwritten __sinit_ov100_021475a4 shard).
  * Handles first, in construction order, then the state record. That is
  * what emits __sinit_d_a_wanwan2.cpp. */
-ModelFile data_ov100_021486bc(0x9c02);
-ModelFile data_ov100_021486a4(0x9c01);
-AnimFile data_ov100_021486ac(0x9c04);
-AnimFile data_ov100_021486b4(0x9c03);
+ModelFile gOV100WanwanModelFile(0x9c02);
+ModelFile gOV100ChainModelFile(0x9c01);
+AnimFile gOV100WanwanWaitAnimationFile(0x9c04);
+AnimFile gOV100WanwanAttackAnimationFile(0x9c03);
 ChompState data_ov100_021486f4 = {
-    &daWanwan2_c::func_ov100_02143ae0,
-    &daWanwan2_c::func_ov100_02143aa4,
+    &daWanwan2_c::StateWalkEnter,
+    &daWanwan2_c::StateWalkExecute,
 };

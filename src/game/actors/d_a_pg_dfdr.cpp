@@ -64,15 +64,15 @@ typedef daPgDfdr_c::StateFunc DfdrStateFunc;
 typedef daPgDfdr_c::State DfdrStateTable;
 
 extern ClsnFile gPenguinCollisionFile;
-extern ModelFile data_ov027_02113c7c;
-extern TexSeqFile data_ov027_02113c94;
-extern AnimFile data_ov027_02113c84;
+extern ModelFile gOV027PenguinModelFile;
+extern TexSeqFile gOV027PenguinWait1TextureSequenceFile;
+extern AnimFile gOV027PenguinWait1AnimationFile;
 extern AnimFile gPenguinWalk2AnimationFile;
 extern AnimFile gPenguinBackAnimationFile;
 /* The three animation handles InitResources loads, in order; const, so the
    table lands in .rodata as the cartridge has it. */
 extern SharedFilePtr *const data_ov027_02112ca4[3] = {
-    &data_ov027_02113c84,
+    &gOV027PenguinWait1AnimationFile,
     &gPenguinWalk2AnimationFile,
     &gPenguinBackAnimationFile,
 };
@@ -94,7 +94,7 @@ s32 daPgDfdr_c::InitResources() {
     void *file;
     Vector3 pos;
 
-    file = dExtSimpleModel_c::LoadFile(data_ov027_02113c7c);
+    file = dExtSimpleModel_c::LoadFile(gOV027PenguinModelFile);
     mAnmModel.SetFile((BMD_File *)file, 1, -1);
 
     for (i = 0; i < 3; i++) {
@@ -102,10 +102,11 @@ s32 daPgDfdr_c::InitResources() {
         dExtFrameCtrl_c::LoadFile(*anim);
     }
 
-    dExtAnmTexPat_c::LoadFile(data_ov027_02113c94);
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov027_02113c7c.filePtr,
-                             *(BTP_File *)data_ov027_02113c94.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)data_ov027_02113c94.filePtr, 0, 0x1000, 0);
+    dExtAnmTexPat_c::LoadFile(gOV027PenguinWait1TextureSequenceFile);
+    dExtAnmTexPat_c::Prepare(*(BMD_File *)gOV027PenguinModelFile.filePtr,
+                             *(BTP_File *)gOV027PenguinWait1TextureSequenceFile.filePtr);
+    mTextureSequence.SetFile(*(BTP_File *)gOV027PenguinWait1TextureSequenceFile.filePtr, 0, 0x1000,
+                             0);
 
     mAngle.y = 0xdd30;
     mPrevAngle.y = mAngle.y;
@@ -165,11 +166,11 @@ void daPgDfdr_c::OnPendingDestroy() {}
 
 s32 daPgDfdr_c::CleanupResources() {
     int i;
-    data_ov027_02113c7c.Release();
+    gOV027PenguinModelFile.Release();
     for (i = 0; i < 3; i++) {
         data_ov027_02112ca4[i]->Release();
     }
-    data_ov027_02113c94.Release();
+    gOV027PenguinWait1TextureSequenceFile.Release();
     if (mMeshCollider.IsEnabled()) {
         mMeshCollider.Disable();
     }
@@ -195,7 +196,7 @@ void daPgDfdr_c::CallStateBehavior() {
 
 /* State 0 enter: pause-and-turn clip, 20 frames, mIsWalking = 0. */
 int daPgDfdr_c::InitStateTurn() {
-    mAnmModel.SetAnim((BCA_File *)data_ov027_02113c84.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOV027PenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mTimer = 20;
     mIsWalking = 0;
@@ -302,11 +303,11 @@ void daPgDfdr_c::UpdateModelMatrix() {
  * handle (file 0x3fb), the three animation handles (files 0x406, 0x409,
  * 0x3fe), the texture-sequence handle (file 0x407), the collision handle
  * (file 0x3fc), then the four state words copied into the state table. */
-ModelFile data_ov027_02113c7c(ASSET_PENGUIN_BMD);
-AnimFile data_ov027_02113c84(ASSET_PENGUIN_WAIT1_BCA);
+ModelFile gOV027PenguinModelFile(ASSET_PENGUIN_BMD);
+AnimFile gOV027PenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA);
 AnimFile gPenguinWalk2AnimationFile(ASSET_PENGUIN_WALK2_BCA);
 AnimFile gPenguinBackAnimationFile(ASSET_PENGUIN_BACK_BCA);
-TexSeqFile data_ov027_02113c94(ASSET_PENGUIN_WAIT1_BTP);
+TexSeqFile gOV027PenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP);
 ClsnFile gPenguinCollisionFile(ASSET_PENGUIN_KCL);
 /* turn-enter, turn, walk-enter, walk; mwcc writes the four member images
    this initializer copies as the .data words at 0x021139c4..0x021139dc. */

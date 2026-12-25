@@ -244,11 +244,11 @@ src/FileLoader.cpp:
     .data start:0x0208eb54 end:0x0208eb58
     .bss start:0x0209d3b0 end:0x0209d454
 
-src/unnamed/arm9/0201/func_02018aa4.c:
+src/InitFileSystem.c:
     complete
     .text start:0x02018aa4 end:0x02018ac4
 
-src/unnamed/arm9/0201/func_02018ac4.c:
+src/GetLZDecompressedSize.c:
     complete
     .text start:0x02018ac4 end:0x02018ad0
 
@@ -319,20 +319,20 @@ src/UserExceptionHandler.cpp:
     complete
     .text start:0x0201a03c end:0x0201a054
 
-src/unnamed/arm9/0201/func_0201a054.cpp:
+src/_Z8InitGamev.cpp:
     complete
     .text start:0x0201a054 end:0x0201a1bc
     .data start:0x0208ee50 end:0x0208ee5c
 
-src/unnamed/arm9/0201/func_0201a1bc.cpp:
+src/IsAsyncJobDone.cpp:
     complete
     .text start:0x0201a1bc end:0x0201a244
 
-src/unnamed/arm9/0201/func_0201a244.cpp:
+src/StartAsyncJob.cpp:
     complete
     .text start:0x0201a244 end:0x0201a2f8
 
-src/func_0201a2f8.cpp:
+src/LoadBootResources.cpp:
     complete
     .text start:0x0201a2f8 end:0x0201a3e4
 
@@ -366,11 +366,11 @@ src/unnamed/arm9/0201/func_0201a96c.cpp:
     .ctor start:0x02086b7c end:0x02086b80
     .bss start:0x0209d528 end:0x0209d64c
 
-src/unnamed/arm9/0201/func_0201a9ec.c:
+src/WatchdogAlarm_Suspend.c:
     complete
     .text start:0x0201a9ec end:0x0201a9fc
 
-src/unnamed/arm9/0201/func_0201a9fc.c:
+src/WatchdogAlarm_Reset.c:
     complete
     .text start:0x0201a9fc end:0x0201aa18
 
@@ -411,11 +411,11 @@ src/SetOamAnimationFrame.c:
     complete
     .text start:0x0202044c end:0x0202048c
 
-src/unnamed/arm9/0202/func_0202048c.cpp:
+src/_Z16DrawOamAnimationP12OamAnimationii.cpp:
     complete
     .text start:0x0202048c end:0x02020768
 
-src/unnamed/arm9/0202/func_02020768.c:
+src/UpdateOamAnimation.c:
     complete
     .text start:0x02020768 end:0x02020820
 
@@ -652,7 +652,7 @@ src/cstd_atan2.cpp:
     complete
     .text start:0x0203b4dc end:0x0203b684
 
-src/unnamed/arm9/0203/func_0203b684.c:
+src/ResetGlobalTimer.c:
     complete
     .text start:0x0203b684 end:0x0203b6a4
 
@@ -732,7 +732,7 @@ src/engine/heap/Heap.cpp:
     .data start:0x02099d28 end:0x02099e18
     .bss start:0x020a0e98 end:0x020a0ec8
 
-src/unnamed/arm9/0203/func_0203cc28.c:
+src/Vec3_RotateZ.c:
     complete
     .text start:0x0203cc28 end:0x0203ce2c
 src/NormalizeVec3IfNonZero.c:
@@ -758,7 +758,7 @@ src/Vec3_Dist.cpp:
     complete
     .text start:0x0203cfdc end:0x0203d024
 
-src/unnamed/arm9/0203/func_0203d024.c:
+src/Vec3_NotEqual.c:
     complete
     .text start:0x0203d024 end:0x0203d064
 
@@ -863,7 +863,7 @@ src/engine/model/ModelComponents.cpp:
     .rodata start:0x02082190 end:0x020821c0
     .data start:0x02099f88 end:0x02099fa4
 
-src/func_0204547c.cpp:
+src/SampleBoneTrack.cpp:
     complete
     .text start:0x0204547c end:0x020458a8
 src/Matrix3x3_NormalizeRows.cpp:
@@ -882,7 +882,7 @@ src/engine/animation/dExtFrameCtrl_c_UpdateFileOffsets.cpp:
     complete
     .text start:0x020469ac end:0x020469e0
 
-src/unnamed/arm9/0204/func_020469e0.c:
+src/GetTrimmedModelFileSize.c:
     complete
     .text start:0x020469e0 end:0x020469e8
 
@@ -902,7 +902,7 @@ src/PrepareTexPatAnim.c:
     complete
     .text start:0x02046d50 end:0x02046e28
 
-src/unnamed/arm9/0204/func_02046e28.c:
+src/UpdateMaterialAnim.c:
     complete
     .text start:0x02046e28 end:0x020470e8
 
@@ -918,7 +918,7 @@ src/FindTextureIndex.cpp:
     complete
     .text start:0x020471ac end:0x02047218
 
-src/unnamed/arm9/0204/func_02047218.c:
+src/Matrix4x3_AddScaledProduct.c:
     complete
     .text start:0x02047218 end:0x02047910
 
@@ -926,7 +926,7 @@ src/Matrix4x3_Blend.cpp:
     complete
     .text start:0x02047910 end:0x02048234
 
-src/func_02048234.c:
+src/Matrix4x3_FromScaleRotationTranslation.c:
     complete
     .text start:0x02048234 end:0x02048528
 

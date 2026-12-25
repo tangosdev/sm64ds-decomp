@@ -19,14 +19,14 @@
   ],
   "functions": [
     {
-      "symbol": "func_0204dab4",
+      "symbol": "ParticleTrack_UpdateAll",
       "address": "0x0204dab4",
       "size": "0x1d0",
       "legacy_source": "src/unnamed/arm9/0204/func_0204dab4.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "func_0204dc84",
+      "symbol": "ParticleTrack_Clear",
       "address": "0x0204dc84",
       "size": "0x3c",
       "legacy_source": "src/unnamed/arm9/0204/func_0204dc84.c",

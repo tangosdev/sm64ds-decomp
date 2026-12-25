@@ -1208,7 +1208,7 @@ s32 dScMgSlot1_c::Behavior() {
                                 mBetIcon.mReady = 0;
                                 Mg_SaveRecordPair(mCredits, mHudScore);
                             }
-                            func_02012718(0x162, sSlot1ReelPos[i][0] << 12);
+                            Sound_PlayBank2AtScreenX(0x162, sSlot1ReelPos[i][0] << 12);
                             break;
                         }
                     }
@@ -1303,7 +1303,7 @@ s32 dScMgSlot1_c::Behavior() {
             mReelScroll[idx] = 0;
             mStateTimer = 10;
             mState++;
-            func_02012718(0x164, sSlot1ReelPos[idx][0] << 12);
+            Sound_PlayBank2AtScreenX(0x164, sSlot1ReelPos[idx][0] << 12);
             if (idx == 0) {
                 Mg_PlayJingle((void *)2);
             }
@@ -1316,7 +1316,7 @@ s32 dScMgSlot1_c::Behavior() {
             mReelScroll[2] = 0;
             mStateTimer = 60;
             mState = 8;
-            func_02012718(0x164, sSlot1ReelPos[2][0] << 12);
+            Sound_PlayBank2AtScreenX(0x164, sSlot1ReelPos[2][0] << 12);
         }
         break;
     case 8:

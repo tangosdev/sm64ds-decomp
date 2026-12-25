@@ -245,12 +245,12 @@ gNokonokoWait1AnimationFile kind:bss addr:0x0211df78
 @1282 kind:bss addr:0x0211dfe0
 @1283 kind:bss addr:0x0211dfec
 @1291 kind:bss addr:0x0211dff8
-data_ov062_0211e004 kind:bss addr:0x0211e004
+gdaRNkNokonokoJumpEdAnimationFile kind:bss addr:0x0211e004
 gdaRNkNokonokoModelFile kind:bss addr:0x0211e00c
-data_ov062_0211e014 kind:bss addr:0x0211e014
+gdaRNkNokonokoWalkStAnimationFile kind:bss addr:0x0211e014
 gdaRNkNokonokoWalkEdAnimationFile kind:bss addr:0x0211e01c
-data_ov062_0211e024 kind:bss addr:0x0211e024
-data_ov062_0211e02c kind:bss addr:0x0211e02c
+gdaRNkNokonokoWalkAnimationFile kind:bss addr:0x0211e024
+gdaRNkNokonokoJumpStAnimationFile kind:bss addr:0x0211e02c
 gdaRNkNokonokoWait1AnimationFile kind:bss addr:0x0211e034
 gdaRNkNokonokoWait2AnimationFile kind:bss addr:0x0211e03c
 @914 kind:bss addr:0x0211e044

@@ -17,8 +17,8 @@
 // - GetClsnPos keeps the free (res, self) spelling: the real member returns
 //   Vector3 by value. GetWallResult and GetFloorResult have no header member.
 //   dBgCh_Lin and dBgPi C1/D1 run on raw char buffers.
-// - func_ov002_020b18f0 stays a free extern "C": GiveCoins passes a daPly_c,
-//   not a coin.
+// - SpawnHundredCoinStar is a free function: GiveCoins passes a daPly_c, not
+//   a coin.
 // - DiscreteNoLava_veneer keeps a local extern. Its definition drops the r0
 //   it forwards.
 // - Several bodies keep `(int)ptr + off` casts. PMF records
@@ -411,7 +411,7 @@ void daCoin_c::CollectYellowCoin(daPly_c *player) {
  * below 0xf and the player's coin total has reached 100, spawns a STAR (0xb2,
  * param 0x20) 300 units above the player, sets the event bit and gives the
  * star a marker. */
-void func_ov002_020b18f0(char *raw) {
+void SpawnHundredCoinStar(char *raw) {
     extern signed char gCurrentSublevel;
     extern short gNumCoins[];
 
@@ -710,13 +710,13 @@ s32 daCoin_c::CleanupResources()
      * star-tracking slot, decrements the live-coin count on the FL_COIN puzzle
      * manager that spawned it and, unless it is disappearing on a timer, puts up
      * the collection sparkle a little above itself. */
-    extern ModelFile data_ov002_0210d9a8;
+    extern ModelFile gNumberModelFile;
     extern SharedFilePtr *const sCoinPoly32ModelFiles[];
     extern SharedFilePtr *const sCoinPoly4ModelFiles[];
 
     dActor_c *manager;
     if (IsActorID(this, 0x121))
-        data_ov002_0210d9a8.Release();
+        gNumberModelFile.Release();
     if (mCoinType == COIN_BLUE) {
         sCoinPoly32ModelFiles[mCoinType]->Release();
         sCoinPoly4ModelFiles[mCoinType]->Release();
@@ -826,7 +826,7 @@ s32 daCoin_c::InitResources()
     extern u8 gGameMode;
     extern SharedFilePtr *const sCoinPoly32ModelFiles[];
     extern SharedFilePtr *const sCoinPoly4ModelFiles[];
-    extern ModelFile data_ov002_0210d9a8;
+    extern ModelFile gNumberModelFile;
 
     s32 ccRadius;
     s32 ccHeight;
@@ -887,7 +887,7 @@ s32 daCoin_c::InitResources()
         isRed = (isRed == 0x121);
         if (isRed) {
             mSpawnFilter = ((param1 >> 4) & 7);
-            dExtSimpleModel_c::LoadFile(data_ov002_0210d9a8);
+            dExtSimpleModel_c::LoadFile(gNumberModelFile);
             mCoinType = COIN_RED;
             if (SublevelToLevel(gCurrentSublevel) == 0x13 || mSpawnFilter == gCurrentStarId) {
                 if (GetBitInDeathTable() == 0) {

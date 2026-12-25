@@ -100,12 +100,12 @@ int daKpFr_c::CleanupResources()
     return 1;
 }
 
-extern daKpFrState data_ov070_021236ec[];
+extern daKpFrState sKpFrStateTable[];
 /* The ROM PMF constants the state table copies from (unlicensed .data):
  * the init/behavior halves of the two states, in retail copy order. */
 
 void daKpFr_c::SetState(int idx) {
-    mStateMethods = &data_ov070_021236ec[idx];
+    mStateMethods = &sKpFrStateTable[idx];
     CallStateInit();
 }
 
@@ -269,7 +269,7 @@ int daKpFr_c::OnYoshiTryEat()
 /* Static-init globals (was the handwritten __sinit_ov070_02123030 shard).
  * The two-entry state table plain-copied from the ROM PMF constants, in
  * retail copy order: state 0's init/behavior halves, then state 1's. */
-daKpFrState data_ov070_021236ec[2] = {
+daKpFrState sKpFrStateTable[2] = {
     {&daKpFr_c::EnterChase, &daKpFr_c::ExecuteChase},
     {&daKpFr_c::EnterEaten, &daKpFr_c::ExecuteEaten},
 };

@@ -81,7 +81,7 @@ struct OamAttr;
 #define SHOT_OFF(member) (SHOT_BASE + (int)&((dScMgPachinko_shot *)0)->member)
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
-#define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define PACHINKO_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -129,7 +129,7 @@ extern void Mg_RenderSpriteBothPalMtx(OamAttr *sprite, int x, int y, int a3, Mat
 extern int Mg_RenderSpriteBothScaled(OamAttr *a, int b, int c, int d, int e, int f, int g);
 extern void Mg_SetSharedState(int a);
 extern void Mg_SetTopScreenYOffset(int a);
-extern void func_02012718(int a, int b);
+extern void Sound_PlayBank2AtScreenX(int a, int b);
 extern void FreeGfxSlotsById(int arg);
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
@@ -172,9 +172,10 @@ extern PMF sPachinkoFlyerStateTable[];
 extern PMF sPachinkoBallStateTable[];
 
 } /* extern "C" */
-extern int func_020126e8(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
-extern void func_020126ac(int a0, int a1, int a2, int a3, int s0);
+extern int Sound_ScreenXToPan(int a);
+extern int Sound_PlayIfNotActiveWithParams(int a, int b, int c, int d, int e, int f, int g,
+                                           short h);
+extern void Sound_PlayBank2WithParams(int a0, int a1, int a2, int a3, int s0);
 extern int Sound_PlayIfNotActive(int handle, int player, int id, short unused);
 
 /* Both D1 and D0 come from this one definition. */
@@ -416,8 +417,8 @@ void dScMgPachinko_c::Flyer_CheckHits(int idx) {
 }
 
 void dScMgPachinko_c::Flyer_StateLeave(int i) {
-    mFlyer[i].sound =
-        func_02012468(mFlyer[i].sound, 2, 0x189, 4, 0, 0, func_020126e8(mFlyer[i].x), 0);
+    mFlyer[i].sound = Sound_PlayIfNotActiveWithParams(mFlyer[i].sound, 2, 0x189, 4, 0, 0,
+                                                      Sound_ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     if ((mFlyer[i].x >> 12) >= 0x110 || (mFlyer[i].x >> 12) <= -0x10) {
         mFlyer[i].active = 0;
@@ -440,8 +441,8 @@ void dScMgPachinko_c::Flyer_StatePause(int i) {
 void dScMgPachinko_c::Flyer_StateCross(int i) {
     int x;
     u8 flag;
-    mFlyer[i].sound =
-        func_02012468(mFlyer[i].sound, 2, 0x189, 4, 0, 0, func_020126e8(mFlyer[i].x), 0);
+    mFlyer[i].sound = Sound_PlayIfNotActiveWithParams(mFlyer[i].sound, 2, 0x189, 4, 0, 0,
+                                                      Sound_ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     flag = mFlyer[i].facing;
     x = mFlyer[i].x >> 12;
@@ -1007,7 +1008,7 @@ void dScMgPachinko_c::Pipe_StateRise(int i) {
 /* Rolls a random kind for pipe n from sPachinkoPipeKinds and resets it to
    rise (or, for kind 2, sink). */
 void dScMgPachinko_c::Pipe_StatePick(int n) {
-    u32 rnd = RandomIntInternal(&data_0209d4b8.value);
+    u32 rnd = RandomIntInternal(&gMinigameRng.value);
     int kind = sPachinkoPipeKinds[(((rnd >> 16) & 0x7fff) * 2) >> 15];
     mPipe[n].state = kind;
     mPipe[n].phase = 0;
@@ -1137,7 +1138,7 @@ void dScMgPachinko_c::Ball_CheckPipes(int idx) {
         mBall[idx].visible = 0;
         Fx_Spawn(mTarget[i].x, mTarget[i].y, 2, 0, i + 1);
         Pipe_SetAll(0);
-        func_02012718(0x18c, mBall[idx].x);
+        Sound_PlayBank2AtScreenX(0x18c, mBall[idx].x);
         return;
     }
 }
@@ -1230,8 +1231,8 @@ void dScMgPachinko_c::Ball_AimAtTarget(int i) {
         }
         int fieldByte = ((dScMgPachinko_ball *)((char *)mBall + n))->level;
         int div40 = (fieldByte * 0x180) / 40;
-        int e8ret = func_020126e8(*xBase);
-        func_020126ac(0x186, 6, 0, div40 - 0x80, e8ret);
+        int e8ret = Sound_ScreenXToPan(*xBase);
+        Sound_PlayBank2WithParams(0x186, 6, 0, div40 - 0x80, e8ret);
         ((dScMgPachinko_ball *)((char *)mBall + n))->state = 4;
         ((dScMgPachinko_ball *)((char *)mBall + n))->target = (u8)idx;
     }
@@ -1244,7 +1245,7 @@ void dScMgPachinko_c::Ball_CheckFall(int idx) {
     if ((mBall[idx].y >> 0xc) < -0xf2)
         return;
     mBall[idx].fallPlayed++;
-    func_02012718(0x184, mBall[idx].x);
+    Sound_PlayBank2AtScreenX(0x184, mBall[idx].x);
 }
 
 void dScMgPachinko_c::Ball_StatePop(int i) {
@@ -1253,7 +1254,7 @@ void dScMgPachinko_c::Ball_StatePop(int i) {
         if (mBall[i].timer != 0)
             return;
         Fx_Spawn(mBall[i].x, mBall[i].y, 2, sPachinkoPopScores[0], 0);
-        func_02012718(0x18b, mBall[i].x);
+        Sound_PlayBank2AtScreenX(0x18b, mBall[i].x);
         return;
     }
     mBall[i].active = 0;
@@ -1324,7 +1325,7 @@ void dScMgPachinko_c::Ball_StateDive(int i) {
     if (mBall[i].timer != 0) {
         (mBall[i].timer)--;
         if (mBall[i].timer == 0) {
-            func_02012718(0x185, mBall[i].x);
+            Sound_PlayBank2AtScreenX(0x185, mBall[i].x);
         }
     }
 
@@ -1552,7 +1553,7 @@ void dScMgPachinko_c::Ball_CheckHitByBobOmb(int i) {
             cc = mShot[j].combo;
             if (cc >= 5)
                 cc = 5;
-            func_02012718(sPachinkoPopSfx[cc], mBall[i].x);
+            Sound_PlayBank2AtScreenX(sPachinkoPopSfx[cc], mBall[i].x);
             Fx_Spawn(mBall[i].x, mBall[i].y, 2, sPachinkoPopScores[cc], 0);
             mShot[j].combo++;
             return;
@@ -1578,8 +1579,8 @@ void dScMgPachinko_c::SpawnWave() {
         if (mBall[i].active != 0)
             continue;
         mBall[i].active = 1;
-        ra = RandomIntInternal(&data_0209d4b8.value);
-        rb = RandomIntInternal(&data_0209d4b8.value);
+        ra = RandomIntInternal(&gMinigameRng.value);
+        rb = RandomIntInternal(&gMinigameRng.value);
         mBall[i].x = (sPachinkoWaveColumnX[((rb >> 16) & 0x7fff) * 5 >> 15] +
                       (((ra >> 16) & 0x7fff) * 4 >> 15) * 8)
                      << 12;
@@ -1588,7 +1589,7 @@ void dScMgPachinko_c::SpawnWave() {
         mBall[i].velY = 0;
         mBall[i].state = 0;
         mBall[i].started = 0;
-        ra = RandomIntInternal(&data_0209d4b8.value);
+        ra = RandomIntInternal(&gMinigameRng.value);
         mBall[i].timer = (((ra >> 16) & 0x7fff) * 8 >> 15) << 4;
         mBall[i].rotation = 0;
         mBall[i].sound = 0;

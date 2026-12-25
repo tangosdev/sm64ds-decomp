@@ -131,7 +131,7 @@ extern "C" int FindMaterialIndex(const void *tbl, const char *name) {
     return -1;
 }
 
-extern "C" int func_02046564(void *p) {
+extern "C" int GetModelBufferSize(void *p) {
     BMD_File *s = (BMD_File *)p;
     int a = s->numBones;
     int b = s->numWeightedMatrices;
@@ -335,7 +335,7 @@ void ModelComponents::SetPolygonMode(int mode) {
         SetMaterialPolygonMode(mode, i);
 }
 
-void ModelComponents::func_02046208(unsigned int value, int index) {
+void ModelComponents::SetMaterialAlpha(unsigned int value, int index) {
     BMD_Material *e = &materials[index];
     e->flags &= ~0x1f0000;
     e->flags |= value << 16;
@@ -345,7 +345,7 @@ void ModelComponents::SetAlpha(unsigned int alpha) {
     int i;
     int count = modelFile->numMaterials;
     for (i = 0; i < count; i++)
-        func_02046208(alpha, i);
+        SetMaterialAlpha(alpha, i);
 }
 
 /* The two passes dExtShadowModel_c::RenderAll draws each shadow volume with.
@@ -441,7 +441,7 @@ void ModelComponents::SetMaterialTexGen(unsigned int value, int index) {
     *flags |= value << 30;
 }
 
-extern "C" void func_02045e2c(int obj, int i, BCA_File *a, short b) {
+extern "C" void SetBoneAnim(int obj, int i, BCA_File *a, short b) {
     ModelBone *e = &((ModelComponents *)obj)->bones[i];
     e->anim = a;
     e->animFrame = b;
@@ -472,19 +472,19 @@ extern "C" void InitialiseVramGlobals(void) {
     sVramPalStart = 0;
 }
 
-extern "C" int func_02045d10(void) {
+extern "C" int GetVramTex4x4TexelDataStart(void) {
     return sVramTex4x4TexelDataStart;
 }
 
-int func_02045d00(void) {
+int GetVramTexEnd(void) {
     return sVramTexEnd;
 }
 
-extern "C" int func_02045cf0(void) {
+extern "C" int GetVramPalStart(void) {
     return sVramPalStart;
 }
 
-extern "C" int func_02045ce0(void) {
+extern "C" int GetVramPalEnd(void) {
     return sVramPalEnd;
 }
 
@@ -551,7 +551,7 @@ u32 LoadPaletteToVram(const void *src, u32 size) {
 }
 
 // 0x02045a50 (0x88)
-u32 func_02045a50(const void *src, u32 size) {
+u32 LoadPaletteToVramEnd(const void *src, u32 size) {
     u32 slot;
     u32 end;
 

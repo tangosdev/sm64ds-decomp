@@ -11,7 +11,7 @@ void Grid_Destroy(Ov007Grid *grid) {
         PointList_Destroy(grid->rowLists[i]);
     for (i = 0; i < grid->columns; i++)
         PointList_Destroy(grid->columnLists[i]);
-    func_ov007_020c3d1c(grid->rowLists);
-    func_ov007_020c3d1c(grid->columnLists);
-    func_ov007_020c3d1c(grid);
+    MenuMem_Free(grid->rowLists);
+    MenuMem_Free(grid->columnLists);
+    MenuMem_Free(grid);
 }

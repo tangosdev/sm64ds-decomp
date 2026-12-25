@@ -12,7 +12,7 @@ extern void func_ov007_020b155c(void);
 extern void func_ov007_020b11bc(void);
 extern void func_ov007_020b10dc(void);
 extern void func_ov007_020b0a20(void);
-extern void func_ov007_020b0834(void);
+extern void Work_UpdateDataLossDialog(void);
 
 /* Runs the handler for states[1]'s current state; state 7 just marks the
  * choice ready. */
@@ -55,7 +55,7 @@ void func_ov007_020b0548(void) {
         func_ov007_020b0a20();
         break;
     case 9:
-        func_ov007_020b0834();
+        Work_UpdateDataLossDialog();
         break;
     default:
         break;

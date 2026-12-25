@@ -110,7 +110,7 @@ extern const int sVsPlayerExitX[16] = {0,       1843200, 1843200, 1843200, -2048
                                        1843200, 1843200, -368640, 0,       368640,  1843200,
                                        -491520, -163840, 163840,  491520};
 }
-unsigned int func_02012174(unsigned int a, unsigned int b);
+unsigned int Sound_PlayCharVoice2D(unsigned int a, unsigned int b);
 
 /* A pointer-to-member row: the two per-figure state tables are arrays of
  * these. __sinit_ov075_0211b5e0 fills them, which fixes each index:
@@ -161,7 +161,7 @@ void UnknownVsPlayer::AnimFastGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtSpeed(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 4, the slow gait: the mirror of state 5, switching up to
@@ -178,7 +178,7 @@ void UnknownVsPlayer::AnimSlowGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtSpeed(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 3: once the current animation finishes, switch to the
@@ -207,7 +207,7 @@ void UnknownVsPlayer::AnimWalkSounds() {
             return;
     }
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtSpeed(0, 0x20, &screenPos, mSpeed);
 }
 
 void UnknownVsPlayer::AnimNone() {}
@@ -239,7 +239,7 @@ void UnknownVsPlayer::MoveWaitForPoseSound() {
         mInAir = 1;
         return;
     }
-    func_02012174(mPlayerNo, 0x1c);
+    Sound_PlayCharVoice2D(mPlayerNo, 0x1c);
     mMoveState = MOVE_IDLE;
 }
 
@@ -481,9 +481,9 @@ void UnknownVsPlayer::Render() {
     BMD_File *file;
     BMD_Material *mat;
 
-    mModel.func_020167a4();
+    mModel.UpdateBones();
     RestoreBoneTranslations();
-    mModel.data.func_0204531c(mModel.blendWeight);
+    mModel.data.BlendBoneTransforms(mModel.blendWeight);
 
     {
         ModelComponents *components = &mModel.data;
@@ -605,7 +605,7 @@ void dEntObj_c::SendPlayersToExits() {
 }
 
 /* Stop the selection animation and return the chosen figure to idle. */
-void dEntObj_c::func_ov075_0211505c() {
+void dEntObj_c::StopSelectAnim() {
     int localPlayer;
     if (mAnimActive == 0)
         return;
@@ -617,7 +617,7 @@ void dEntObj_c::func_ov075_0211505c() {
 /* Once every figure is idle, play the selection one-shot on player
  * playerNo's figure (if it is this console's player) and put the selection
  * model over it. Returns 0 while any figure is still moving. */
-int dEntObj_c::func_ov075_02115098(int playerNo) {
+int dEntObj_c::TryStartSelectAnim(int playerNo) {
     if (mAnimActive != 0)
         return 1;
     int i;
@@ -638,7 +638,7 @@ int dEntObj_c::func_ov075_02115098(int playerNo) {
 
 /* Walk every figure to its slot for the current player count, and play the
  * join or leave sound when the count changed. */
-void dEntObj_c::func_ov075_02115134() {
+void dEntObj_c::WalkPlayersToSlots() {
     s32 i;
     UnknownVsPlayer *player = mPlayers;
     u8 playerCount, previousCount;
@@ -880,7 +880,7 @@ int dEntObj_c::InitResources() {
 
     if (param1 == 2) {
         int localPlayer = GetLocalPlayerId();
-        func_ov075_02115098(localPlayer);
+        TryStartSelectAnim(localPlayer);
     }
 
     mCamTarget.x = 0;

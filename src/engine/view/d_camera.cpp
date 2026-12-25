@@ -73,10 +73,10 @@ extern dCamera_c::State data_0209b088;
 extern dCamera_c::State data_0209b098;
 extern dCamera_c::State data_0209b0a8;
 extern dCamera_c::State data_0209b0b8;
-extern dCamera_c::State data_0209b0c8;
-extern dCamera_c::State data_0209b0d8;
-extern dCamera_c::State data_0209b0e8;
-extern dCamera_c::State data_0209b0f8;
+extern dCamera_c::State sCameraInsideCannonState;
+extern dCamera_c::State sCameraLookTargetState;
+extern dCamera_c::State sCameraGoBehindPlayerState;
+extern dCamera_c::State sCameraLookAtExitState;
 extern dCamera_c::State data_0209b108;
 extern dCamera_c::State data_0209b118;
 extern dCamera_c::State data_0209b128;
@@ -109,7 +109,7 @@ extern u8 data_0208738c;
 extern s8 gNextSublevel;
 extern s32 data_0209ee90[];
 extern u8 gNumViewObjs;
-extern u8 data_0209f20c;
+extern u8 gLevelClearActive;
 extern u8 gLocalPlayerId;
 extern u8 gVsExitScreenActive;
 extern u8 gGamePaused;
@@ -429,7 +429,7 @@ int dCamera_c::Behavior()
         UpdateTargetPos();
     }
 
-    if ((u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) == 0 &&
+    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearActive)) == 0 &&
         !(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAGE_ENDING)) {
         if (!IsKuppaScriptRunning()) {
             if (mFlags & CAM_FLAG_FOV_BLEND)
@@ -499,7 +499,7 @@ int dCamera_c::Behavior()
         mFlags |= CAM_FLAG_SNAP_POS;
     }
     mFramedActor = 0;
-    func_0203dafc((short)(mAngleY + mInputYawLag));
+    SetLocalInputYaw((short)(mAngleY + mInputYawLag));
     ApproachLinear2(mInputYawLag, 0, 0x400);
     return 1;
 }
@@ -556,8 +556,8 @@ int dCamera_c::Render()
             if (blend != 0x1000) {
                 fov += (s16)FX_MUL(0xaaa - fov, blend);
             }
-            if (data_0209f20c == 0 && gVsExitScreenActive == 0 &&
-                (u8)(gVsExitScreenActive | (gGamePaused | data_0209f20c)) != 0) {
+            if (gLevelClearActive == 0 && gVsExitScreenActive == 0 &&
+                (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearActive)) != 0) {
                 CalcPauseView(&target, &eye, &fov);
             }
         }
@@ -820,10 +820,10 @@ void dCamera_c::SetEnterCannonState(unsigned char playerID) {
 void dCamera_c::SetInsideCannonState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
-    ChangeState(&data_0209b0c8);
+    ChangeState(&sCameraInsideCannonState);
 }
 
-/* Stores the look target and enters data_0209b0d8, the follow state whose main aims at
+/* Stores the look target and enters sCameraLookTargetState, the follow state whose main aims at
  * the midpoint to mLookTarget. Callers are daPly_c::St_Talk_Main (variant 0, target
  * mStateTarget) and, with target 0 for the plain follow, daPly_c::UpdateEvent,
  * daPly_c::St_Owl_Main and daPly_c::func_ov002_020c92fc. */
@@ -832,7 +832,7 @@ void dCamera_c::SetLookTargetState(unsigned char playerID, Vector3 *target) {
     if (playerID != localID)
         return;
     mLookTarget = target;
-    ChangeState(&data_0209b0d8);
+    ChangeState(&sCameraLookTargetState);
 }
 
 void dCamera_c::GoBehindPlayer(unsigned int j)
@@ -855,7 +855,7 @@ void dCamera_c::GoBehindPlayer(unsigned int j)
         return;
     if (slot4 == (int)&data_0208742c)
         return;
-    ChangeState(&data_0209b0e8);
+    ChangeState(&sCameraGoBehindPlayerState);
 }
 
 /* Put the camera behind the target player at once: lookAt ahead of the
@@ -904,12 +904,12 @@ void dCamera_c::LookAtExit(dActor_c &actor)
     mLookTarget = &actor.mPos;
     mLookTargetPos = *mLookTarget;
     mTargetAngleY = -actor.mAngle.y;
-    ChangeState(&data_0209b0f8);
+    ChangeState(&sCameraLookAtExitState);
     mFlags |= CAM_FLAG_STATE_LOCKED;
 }
 
 /* Enters data_0209b118, whose main sets mFocusActor to the target player; sole caller
- * is the daPly_c no-control step that stands the player still (func_ov002_020c98a4). */
+ * is daPly_c::StartExitWhiteDoor. */
 void dCamera_c::SetFocusPlayerState(unsigned char playerID) {
     if (playerID != gLocalPlayerId)
         return;
@@ -1095,14 +1095,14 @@ void dCamera_c::RestoreCameraStateAfterTalk() {
 
 /* Swaps the state object; the PNS_5StateE mangling is the evidence for the
  * nested State. Flag 0x10 vetoes; a genuine change tears down the outgoing
- * state only when it is the one at data_0209b0c8; the tail dispatch runs
+ * state only when it is the one at sCameraInsideCannonState; the tail dispatch runs
  * regardless. */
 int dCamera_c::ChangeState(State * state)
 {
     if ((mFlags & CAM_FLAG_STATE_LOCKED) != 0)
         return 0;
     if (state != mState) {
-        if (mState == &data_0209b0c8) {
+        if (mState == &sCameraInsideCannonState) {
             FUN_02029a68();
             UpdateTargetPos();
         }
@@ -2735,7 +2735,7 @@ int dCamera_c::EnterCannonState_Init() {
     return 1;
 }
 
-/* Entry to the first-person cannon-aim state (data_0209b0c8): mode 0x18, pos
+/* Entry to the first-person cannon-aim state (sCameraInsideCannonState): mode 0x18, pos
    at the player, facing its way. */
 int dCamera_c::InsideCannonState_Init() {
     this->SetMode(0x18);
@@ -2800,7 +2800,7 @@ int dCamera_c::InsideCannonState_Main() {
     return 1;
 }
 
-/* Entry of the state LookAtExit enters (data_0209b0f8). */
+/* Entry of the state LookAtExit enters (sCameraLookAtExitState). */
 int dCamera_c::LookAtExitState_Init() {
     this->SetMode(0x1d);
     return 1;
@@ -3786,10 +3786,10 @@ dCamera_c::State data_0209b088 = {data_02086c10, data_02086d90};
 dCamera_c::State data_0209b098 = {data_02086be8, data_02086be0};
 dCamera_c::State data_0209b0a8 = {data_02086d10, data_02086c00};
 dCamera_c::State data_0209b0b8 = {data_02086c08, data_02086bc8};
-dCamera_c::State data_0209b0c8 = {data_02086c18, data_02086db0};
-dCamera_c::State data_0209b0d8 = {data_02086bd0, data_02086e40};
-dCamera_c::State data_0209b0e8 = {data_02086ce0, data_02086e28};
-dCamera_c::State data_0209b0f8 = {data_02086e18, data_02086e10};
+dCamera_c::State sCameraInsideCannonState = {data_02086c18, data_02086db0};
+dCamera_c::State sCameraLookTargetState = {data_02086bd0, data_02086e40};
+dCamera_c::State sCameraGoBehindPlayerState = {data_02086ce0, data_02086e28};
+dCamera_c::State sCameraLookAtExitState = {data_02086e18, data_02086e10};
 dCamera_c::State data_0209b108 = {data_02086e00, data_02086df8};
 dCamera_c::State data_0209b118 = {data_02086de8, data_02086de0};
 dCamera_c::State data_0209b128 = {data_02086dd0, data_02086dc8};

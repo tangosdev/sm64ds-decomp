@@ -11,7 +11,7 @@
  * - The seven helpers carry coined names (GetCharacterSlot through
  *   UpdateCharacterSelect). Every caller is in this class, and the
  *   bodies only touch this object's fields.
- * - data_020a0e58 is PadData[], so the 4-byte record stride is in the
+ * - gButtonInputs is PadData[], so the 4-byte record stride is in the
  *   type. A flat u16[i*2] form costs UpdateCharacterSelect seventeen words.
  *
  * dScStarSel_c, the star-select screen. ov003 .text
@@ -55,11 +55,11 @@ extern unsigned char sStarSelectCharacterOrder[];
 extern unsigned short sStarSelectDecimalDivisors[];
 
 extern int gFrameStep;
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 void OamRender10_d_s_star_sel_methods(int, void *, int, int, int, int, int, int, int, int);
 extern s8 gNextSublevel;
 extern s32 gGlobalTimer;
-extern u8 data_02092128[];
+extern u8 gPlayerHatCharacters[];
 extern signed char gNumLives;
 extern OamAttr data_ov001_020ab938;
 extern OamAttr data_ov001_020ab940;
@@ -247,10 +247,10 @@ void dScStarSel_c::RenderLifeCount() {
 // Failing that (and only with mStripMode above 1 and gSaveBlock.file.mCharacter == 3),
 // the three characters are scanned in order: for each unlocked i, x and y
 // of the same record are tested against mCharX/mCharY, and a hit sets
-// mCursorTarget 1, mCharCursor to its strip slot, and mPickedChar, data_02092128
-// and data_02092114 to the character, mAnimMode 2, and plays the same sound.
+// mCursorTarget 1, mCharCursor to its strip slot, and mPickedChar, gPlayerHatCharacters
+// and gNextHatCharacter to the character, mAnimMode 2, and plays the same sound.
 //
-// With no record active, the d-pad bits of data_020a0e58[0].held move the
+// With no record active, the d-pad bits of gButtonInputs[0].held move the
 // selection: mCharRepeatTimer counts down, and while it is zero a held left/right
 // steps mCharCursor within [0, mStripMode - 2] and reloads the timer with 0x10
 // or 8 depending on the active player's pressed word.
@@ -295,8 +295,8 @@ void dScStarSel_c::UpdateCharacterSelect() {
                     if (((unsigned short)((gTouchInfo[ri].y - mCharY[i]) + 24)) < 43) {
                         mCursorTarget = 1;
                         mCharCursor = GetCharacterSlot(i);
-                        data_02092128[0] = i;
-                        data_02092114 = i;
+                        gPlayerHatCharacters[0] = i;
+                        gNextHatCharacter = i;
                         mPickedChar = i;
                         mPickPressTimer = (gFrameStep * 3);
                         mAnimMode = 2;
@@ -311,7 +311,7 @@ void dScStarSel_c::UpdateCharacterSelect() {
         return;
     }
     if (gSaveBlock.file.controllerMode == 0) {
-        unsigned short ctrl = data_020a0e58[0].held;
+        unsigned short ctrl = gButtonInputs[0].held;
         if ((ctrl & 0x30) != 0) {
             unsigned short timer = mCharRepeatTimer;
             unsigned char next;
@@ -330,15 +330,15 @@ void dScStarSel_c::UpdateCharacterSelect() {
             }
             next = mCharCursor;
             if (ctrl & 0x20) {
-                if (((data_020a0e58[0].pressed & 0x20) != 0) || (timer == 0)) {
-                    mCharRepeatTimer = (data_020a0e58[idx].pressed & 0x20) ? (16) : (8);
+                if (((gButtonInputs[0].pressed & 0x20) != 0) || (timer == 0)) {
+                    mCharRepeatTimer = (gButtonInputs[idx].pressed & 0x20) ? (16) : (8);
                     if (mCharCursor != 0) {
                         next = next - 1;
                     }
                 }
             } else if (ctrl & 0x10) {
-                if (((data_020a0e58[0].pressed & 0x10) != 0) || (timer == 0)) {
-                    mCharRepeatTimer = (data_020a0e58[idx].pressed & 0x10) ? (16) : (8);
+                if (((gButtonInputs[0].pressed & 0x10) != 0) || (timer == 0)) {
+                    mCharRepeatTimer = (gButtonInputs[idx].pressed & 0x10) ? (16) : (8);
                     if (mCharCursor != (mStripMode - 2)) {
                         next = next + 1;
                     }
@@ -605,8 +605,8 @@ s32 dScStarSel_c::Behavior() {
             } else if (mAnimMode == 0) {
                 if (val == 1) {
                     num = GetCursorCharacter();
-                    data_02092128[0] = num;
-                    data_02092114 = num;
+                    gPlayerHatCharacters[0] = num;
+                    gNextHatCharacter = num;
                     mPickedChar = num;
                     mPickPressTimer = gFrameStep * 3;
                     mAnimMode = 2;
@@ -651,8 +651,8 @@ s32 dScStarSel_c::Behavior() {
             }
             if (found == 0 && mCursorShown == 2 && mCursorTarget == 0 &&
                 gSaveBlock.file.controllerMode == 0) {
-                if (data_020a0e58[0].held & 0x20) {
-                    pressed = data_020a0e58[0].pressed & 0x20;
+                if (gButtonInputs[0].held & 0x20) {
+                    pressed = gButtonInputs[0].pressed & 0x20;
                     if (pressed != 0 || mPlateRepeatTimer == 0) {
                         mPlateRepeatTimer = pressed ? 16 : 8;
                         if (cur != 0) {
@@ -664,8 +664,8 @@ s32 dScStarSel_c::Behavior() {
                             func_02012790(0x12e);
                         }
                     }
-                } else if (data_020a0e58[0].held & 0x10) {
-                    pressed = data_020a0e58[0].pressed & 0x10;
+                } else if (gButtonInputs[0].held & 0x10) {
+                    pressed = gButtonInputs[0].pressed & 0x10;
                     if (pressed != 0 || mPlateRepeatTimer == 0) {
                         mPlateRepeatTimer = pressed ? 16 : 8;
                         if (cur < mPlateCount - 1) {
@@ -693,9 +693,9 @@ s32 dScStarSel_c::Behavior() {
             if (mCursorShown == 0) {
                 if (IsButtonInputValid() != 0 ||
                     (gSaveBlock.file.controllerMode == 0 &&
-                     (data_020a0e58[gActivePlayerSlot].pressed & 0xf0))) {
+                     (gButtonInputs[gActivePlayerSlot].pressed & 0xf0))) {
                     func_02012790(0x12e);
-                    if (gSaveBlock.file.controllerMode == 0 && (data_020a0e58[0].pressed & 0x30)) {
+                    if (gSaveBlock.file.controllerMode == 0 && (gButtonInputs[0].pressed & 0x30)) {
                         mCursorShown = 1;
                     } else {
                         mCursorShown = 2;
@@ -714,11 +714,11 @@ s32 dScStarSel_c::Behavior() {
                     }
                 }
             } else if (mCursorShown == 1) {
-                if (data_020a0e58[0].pressed != 0) {
+                if (gButtonInputs[0].pressed != 0) {
                     mCursorShown = 2;
                 }
-            } else if (gSaveBlock.file.controllerMode == 0 && (data_020a0e58[0].held & 0xc0)) {
-                u16 keys = data_020a0e58[0].pressed;
+            } else if (gSaveBlock.file.controllerMode == 0 && (gButtonInputs[0].held & 0xc0)) {
+                u16 keys = gButtonInputs[0].pressed;
                 if (keys & 0x40) {
                     if (mCursorTarget != 0) {
                         mCursorTarget -= 1;
@@ -1019,7 +1019,7 @@ s32 dScStarSel_c::InitResources() {
     file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_NCL_BIN);
     GXS_LoadOBJPltt(file, 0, 0x200);
     Deallocate(file);
-    data_02092128[0] = gSaveBlock.file.mCharacter;
+    gPlayerHatCharacters[0] = gSaveBlock.file.mCharacter;
     switch (gSaveBlock.file.mCharacter) {
     case 0:
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCG_BIN);

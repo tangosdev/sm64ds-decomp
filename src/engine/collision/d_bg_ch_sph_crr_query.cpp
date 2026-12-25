@@ -1,6 +1,6 @@
 //cpp
 /* Collision middle run, arm9 0x02037dc4..0x02039140.
- * func_02037dc4 opens it and dBgCh_Gnd::DetectClsn closes it.
+ * SurfaceInfo_GetNormal opens it and dBgCh_Gnd::DetectClsn closes it.
  * dBgW::Disable at 0x02039140 starts the next file.
  * d_bg_ch_lin.cpp and d_bg_ch_sph_crr.cpp stay separate: their this-adjustment
  * thunks are anchored at the end of those files, and this stretch has none.
@@ -414,9 +414,10 @@ extern "C" void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuousNoLava();
 }
 
-/* func_020383e4 @ 0x20383e4 (arm9) -- tail-call veneer to dBgCh_Actr::UpdateExtraContinous (0x20358ac).
+/* dBgCh_Actr_UpdateExtraContinous_Veneer @ 0x20383e4 (arm9) -- tail-call
+ * veneer to dBgCh_Actr::UpdateExtraContinous (0x20358ac).
  * r0 (the dBgCh_Actr) passes straight through to the member. */
-extern "C" void func_020383e4(dBgCh_Actr *self) {
+extern "C" void dBgCh_Actr_UpdateExtraContinous_Veneer(dBgCh_Actr *self) {
     self->UpdateExtraContinous();
 }
 
@@ -668,7 +669,7 @@ int CLPS::IsCameraPassThrough() const {
     return w0 & 0x1000000;
 }
 
-extern "C" int func_02037e20(int *p) {
+extern "C" int SurfaceInfo_IsToxic(int *p) {
     return p[0] & 0x2000000;
 }
 
@@ -698,6 +699,6 @@ void SurfaceInfo::CopyNormalTo(Vector3 &out) const
     out.z = normal.z;
 }
 
-int func_02037dc4(int p) {
+int SurfaceInfo_GetNormal(int p) {
     return p + 8;
 }

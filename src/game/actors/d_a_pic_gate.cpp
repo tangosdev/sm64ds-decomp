@@ -65,7 +65,7 @@
 
 void func_02012694(u32 id, const Vector3 *pos);
 u32 LoadPaletteToVram(const void *src, u32 size);
-unsigned int func_02045a50(const void *src, unsigned int size);
+unsigned int LoadPaletteToVramEnd(const void *src, unsigned int size);
 
 extern Matrix4x3 gViewMtx;
 extern const daPicGate_c::WaveParams data_ov080_021277a8[7];
@@ -139,7 +139,7 @@ u8 *daPicGate_c::LoadTexture(s32 i) {
         if (sz <= 8)
             e->pltAddr = LoadPaletteToVram(c->data, sz);
         else
-            e->pltAddr = func_02045a50(c->data, sz);
+            e->pltAddr = LoadPaletteToVramEnd(c->data, sz);
         e->difAmb = b->diffuseAmbient;
         e->speEmi = b->specularEmission;
         e->param = a->flags;

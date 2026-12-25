@@ -2,7 +2,7 @@
 #include "Ov007MenuMem.h"
 
 /* Follower_Destroy and Link_Destroy are long-branch veneers to
- * func_ov007_020c3d1c, the free hook. */
+ * MenuMem_Free, the free hook. */
 extern void Follower_Destroy(void *p);
 extern void Link_Destroy(void *p);
 
@@ -14,7 +14,7 @@ void PointList_Destroy(Ov007PointList *c) {
         for (i = 0; i < c->count; i++)
             Follower_Destroy(c->items[i]);
     }
-    func_ov007_020c3d1c(c->items);
+    MenuMem_Free(c->items);
     if (c->count > 1) {
         int m;
         if (c->count <= 1)
@@ -23,7 +23,7 @@ void PointList_Destroy(Ov007PointList *c) {
             m = c->count - ((c->flags & 2) ? 0 : 1);
         for (i = 0; i < m; i++)
             Link_Destroy(c->links[i]);
-        func_ov007_020c3d1c(c->links);
+        MenuMem_Free(c->links);
     }
-    func_ov007_020c3d1c(c);
+    MenuMem_Free(c);
 }

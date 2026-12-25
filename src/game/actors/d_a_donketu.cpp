@@ -13,9 +13,8 @@
 //   locals. `pos.y = mPos.y + 0x136000` costs 9 words of Behavior.
 // - The four Play*Sound methods call Sound.h's func_0201267c, the
 //   position-relative sound veneer, with mCamSpacePos.
-// - TurnTowardPlayer and func_ov064_0211616c are daOts_c's shared steppers
-//   and keep their labels with that class. g_profile_DONKETU is not in this
-//   TU.
+// - TurnTowardPlayer and daOts_c::UpdateDeathSink are daOts_c's shared steppers.
+//   g_profile_DONKETU is not in this TU.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDonketu_c_AssetId {
@@ -83,11 +82,11 @@ int daDonketu_c::Behavior() {
 }
 
 /* The state-4 half of the same drop Behavior does for the invincible-char kill.
- * func_ov064_0211616c is the shared daOts_c death-animation step: it returns 0
+ * daOts_c::UpdateDeathSink is the shared daOts_c death-animation step: it returns 0
  * while the bully is still falling apart, and the coin goes out on the frame it
  * finally returns non-zero. */
 void daDonketu_c::UpdateDeathState() {
-    if (func_ov064_0211616c() == 0)
+    if (UpdateDeathSink() == 0)
         return;
     int pz = mPos.z;
     int py = mPos.y + 0x136000;

@@ -7,16 +7,16 @@
  * name.
  *
  * What the code does. The menu does not call a heap directly: the init
- * dispatcher, func_ov007_020b7138, installs three hooks through
+ * dispatcher, Ov007MenuHooks::CreateMenu, installs three hooks through
  * MenuMem_SetMaxAllocSizeHook, MenuMem_SetFreeHook and
  * MenuMem_SetAllocHook, and every module allocates through
- * func_ov007_020c3df4 (the alloc hook, sAllocHook), frees through
- * func_ov007_020c3d1c (the free hook, sFreeHook) and asks
+ * MenuMem_Alloc (the alloc hook, sAllocHook), frees through
+ * MenuMem_Free (the free hook, sFreeHook) and asks
  * MenuMem_GetMaxAllocSize for the largest block the caller's heap can give
  * (the third hook, sMaxAllocSizeHook; 0 while it is unset).
  * MenuMem_AllocClear allocates and zero-fills, picking the store routine by
- * the size's low bits. func_ov007_020c3df4's
- * first argument (the callers pass a heap-name string) is not forwarded.
+ * the size's low bits. MenuMem_Alloc's first argument (the callers pass a
+ * heap-name string) is not forwarded.
  * The two .data hook words start out pointing at this unit's own defaults,
  * MenuMem_DefaultFree and MenuMem_DefaultAlloc, which go to the OS heap:
  * arena 0, the current heap.
@@ -25,7 +25,7 @@
  * 0x02104c14 are referenced only by these functions, and the two defaults
  * are referenced only by those .data words (no code calls or loads them).
  * The next function, SpriteGroup_Destroy, frees a sprite group and only
- * calls in through func_ov007_020c3d1c. The left edge is medium:
+ * calls in through MenuMem_Free. The left edge is medium:
  * func_ov007_020c3bc8 stores a magic word into the neighbouring .data word
  * 0x02103250 and may belong here, but the colour blend BlendColor
  * between them references no data at all.
@@ -35,9 +35,7 @@
  * first here and the functions come out in ROM order.
  *
  * The MenuMem_* names are coined from the bodies and their callers; ov007
- * records no names. func_ov007_020c3df4 (alloc) and
- * func_ov007_020c3d1c (free) keep address names while files another
- * branch holds call them. The third hook is word 2 of dScDSMT_c's hook
+ * records no names. The third hook is word 2 of dScDSMT_c's hook
  * table data_ov007_02103290 (0x020cca80 in the ROM image), whose body is
  * Heap::MaxAllocationUnitSize on the game heap; that names
  * MenuMem_SetMaxAllocSizeHook and MenuMem_GetMaxAllocSize.
@@ -79,12 +77,12 @@ void MenuMem_SetMaxAllocSizeHook(int v) {
  * the block. name tags the allocation ("global data", "pad",
  * "touch_panel", ...; most callers pass 0) and is dropped. */
 /* Callers, including the .c files, declare this with C linkage. */
-extern "C" void *func_ov007_020c3df4(const char *name, int size) {
+extern "C" void *MenuMem_Alloc(const char *name, int size) {
     return sAllocHook(size);
 }
 
 extern "C" void *MenuMem_AllocClear(const char *name, int n) {
-    int *r = (int *)func_ov007_020c3df4(name, n);
+    int *r = (int *)MenuMem_Alloc(name, n);
     switch (n - (n & ~3)) {
     case 0:
         if (n - (n & ~0x1f) != 0) {
@@ -105,7 +103,7 @@ extern "C" void *MenuMem_AllocClear(const char *name, int n) {
 }
 
 /* NOT a daPly_c method: it reads no fields, it only calls the free hook. */
-extern "C" void func_ov007_020c3d1c(void *self) {
+extern "C" void MenuMem_Free(void *self) {
     sFreeHook(self);
 }
 

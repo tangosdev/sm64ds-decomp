@@ -17,13 +17,13 @@ struct LevelRng {
 /* The actors' state, defined in func_0201fec8.cpp. */
 extern LevelRng data_0209e650;
 /* The minigames' state, defined in Timer.cpp. */
-extern LevelRng data_0209d4b8;
+extern LevelRng gMinigameRng;
 
 /* A random integer in [0, n) from the minigames' state: the generator's
    top 15 bits, scaled by n. A macro, not an inline, because the minigames
    expand it in place: at several sites only the expanded form reproduces
    their code. The user includes math/CalcLib.h for RandomIntInternal. */
-#define MG_RAND(n) ((((unsigned int)RandomIntInternal(&data_0209d4b8.value) >> 16) & 0x7fff) * (n) >> 15)
+#define MG_RAND(n) ((((unsigned int)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n) >> 15)
 
 /* A random fx32 in [0, 1.0) from the actors' state: the 12 bits below its
    sign bit. RAND_FX_SCALE(n) is that fraction times the fx32 n, a random

@@ -119,9 +119,9 @@ struct BCA_File;
 
 extern signed char gCurrentSublevel;
 void func_02012694(unsigned int, const Vector3 *);
-extern ModelFile data_ov002_0210da40;
-extern ModelFile data_ov002_0210d9a0;
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gMarioCapModelFile;
+extern ModelFile gLuigiCapModelFile;
+extern ModelFile gWarioCapModelFile;
 extern daPly_c *gPlayers[];
 
 /* Actor ids (symbols/actor_debug_names.tsv). */
@@ -209,9 +209,9 @@ int daJango_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gJangoAttackAnimationFile); /* jango_attack.bca */
     dExtFrameCtrl_c::LoadFile(gJangoDamageAnimationFile); /* jango_damage.bca */
     dExtFrameCtrl_c::LoadFile(gJangoFlyAnimationFile);    /* jango_fly.bca */
-    dExtSimpleModel_c::LoadFile(data_ov002_0210da40);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9a0);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
+    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
 
     mPathId = param1 & 0xff;
     mCarriedItem = (param1 >> 8) & 0xf;
@@ -411,9 +411,9 @@ void daJango_c::OnPendingDestroy()
  */
 int daJango_c::CleanupResources()
 {
-    data_ov002_0210da40.Release();
-    data_ov002_0210d9a0.Release();
-    data_ov002_0210d9c0.Release();
+    gMarioCapModelFile.Release();
+    gLuigiCapModelFile.Release();
+    gWarioCapModelFile.Release();
     gJangoModelFile.Release();
     gJangoAttackAnimationFile.Release();
     gJangoDamageAnimationFile.Release();

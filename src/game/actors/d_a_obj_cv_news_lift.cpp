@@ -20,7 +20,7 @@
  *   by 20 words.
  * - OnMainMeshRide: copying mTargetRotation in a loop is 0x100 against
  *   0x104.
- * - Behavior: the reset assigns both quaternions from data_02092768 by
+ * - Behavior: the reset assigns both quaternions from gIdentityQuaternion by
  *   value, and each struct copy reloads its four words. A const
  *   Quaternion source lets the second copy reuse the first one's loads:
  *   0x594 against 0x5a4. Dropping (u16)(s16) on mWobblePhase is 0x59c, and so
@@ -34,7 +34,6 @@
  * - MainMeshCallback and Platform0Callback: testing actorID == 0xbf
  *   inline is 0x34 against 0x40. The int temporary stays on all five
  *   callbacks.
- * - data_02092768 stays an address name.
  */
 
 #include "daObjCvNewsLift_c.h"
@@ -81,7 +80,7 @@ extern struct CLPS_Block data_ov021_02113a60;
 extern struct CLPS_Block data_ov021_02113a80;
 
 /* The identity quaternion. */
-extern Quaternion data_02092768;
+extern Quaternion gIdentityQuaternion;
 /* Yaw for the +Z, -Z, +X and -X platforms, in the transform loops' order. */
 u16 sNewsLiftPlatformYaws[4] = {0, 0x8000, 0x4000, 0xc000};
 
@@ -105,7 +104,7 @@ void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
     mPlayerOnMesh = 1;
     mResetTimer = 300;
     if (mBumped) {
-        mTargetRotation = data_02092768;
+        mTargetRotation = gIdentityQuaternion;
     } else {
         gScratchMtx = mClsnMat;
         MTX_Inverse43(&gScratchMtx, &gScratchMtx);
@@ -360,7 +359,7 @@ s32 daObjCvNewsLift_c::Behavior() {
             }
         }
         if (!DecIfAbove0_Byte(&mTiltHoldTimer)) {
-            mTargetRotation = data_02092768;
+            mTargetRotation = gIdentityQuaternion;
         }
     }
     Quaternion_SLerp((int *)&mRotation, (int *)&mTargetRotation, 0x199, (int *)&mRotation);
@@ -368,8 +367,8 @@ s32 daObjCvNewsLift_c::Behavior() {
         mResetTimer = 300;
     if (!DecIfAbove0_Short(&mResetTimer)) {
         mPos = mHomePos;
-        mRotation = data_02092768;
-        mTargetRotation = data_02092768;
+        mRotation = gIdentityQuaternion;
+        mTargetRotation = gIdentityQuaternion;
         mLoweredPlatform = -1;
         mWobblePhase = 0;
         mBumped = 0;

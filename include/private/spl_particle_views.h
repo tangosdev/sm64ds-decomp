@@ -123,8 +123,8 @@ typedef struct ParticleList {
 } ParticleList;
 
 /* Particle::System (include/Particle__System.h), whose names this reuses,
- * except at 0x48..0x50: pret's SPLEmitter names, which Particle::System
- * still spells callbackParam / callbackVelocity / callbackScale. */
+ * except at 0x50: pret's SPLEmitter name, which Particle::System still
+ * spells callbackScale. */
 typedef struct ParticleSystem {
     void *next;              /* 0x00 */
     void *previous;          /* 0x04 */

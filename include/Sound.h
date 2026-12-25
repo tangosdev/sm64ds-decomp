@@ -34,14 +34,14 @@ unsigned int func_02012790(unsigned int);
 }
 
 /* Positioned sounds, defined in src/engine/sound/Sound.cpp. The position is
-   the sound's camera-space Vector3 (dActor_c::mCamSpacePos). func_0201251c
-   plays a one-shot; func_0201226c and func_02012194 keep a looping sound
+   the sound's camera-space Vector3 (dActor_c::mCamSpacePos). Sound_PlayAtSpeed
+   plays a one-shot; Sound_PlayLongAtSpeed and Sound_PlayLongWithPitch keep a looping sound
    going, taking the registry id it was given last time (0 for none) and
    returning the id now playing. */
 extern "C" {
-void func_0201251c(int, int, const Vector3 *, int);
-int func_0201226c(int, int, int, const Vector3 *, int, short);
-int func_02012194(int, int, int, int, int, const Vector3 *, short);
+void Sound_PlayAtSpeed(int, int, const Vector3 *, int);
+int Sound_PlayLongAtSpeed(int, int, int, const Vector3 *, int, short);
+int Sound_PlayLongWithPitch(int, int, int, int, int, const Vector3 *, short);
 }
 
 namespace Sound {
@@ -134,10 +134,10 @@ void StopLoadedMusic_Layer2();
 void LoadAndSetMusic_Layer3(u32);
 void StopLoadedMusic_Layer3();
 
-/* func_02048fd4 wrappers, defined in src/engine/sound/Sound2.cpp. */
-void Func_02048eb4();
-void Func_02048ec4();
-void Func_02048ee4();
+/* SetSoundRange wrappers, defined in src/engine/sound/Sound2.cpp. */
+void SetSoundRangeDefault();
+void SetSoundRangeKingDonketu();
+void SetSoundRangeKuriKing();
 
 /* The override layer daPly_c drives: SetMusic(playerNo, music) installs a track
    (Sound.cpp ignores any player but the local one), and Sound::EndMusic takes

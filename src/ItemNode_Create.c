@@ -16,13 +16,13 @@ extern void OamNode_SetAnimation(Ov007OamNode *node, int animIndex, int mode, in
  * the same table's animCount byte, read by its own symbol. */
 extern const Ov007NodeSprites data_ov007_020ccb7c[];
 
-/* Builds item node `index` (func_ov007_020b6d40 builds nine): the item, with
+/* Builds item node `index` (Work_CreateDisplay builds nine): the item, with
  * its layout row from data_ov007_020ccbc4 and no hit box, and its OAM node
  * with its animations. By item id the node goes on the display's sub OAM
  * list (0, 1, 3-5; item 0 also gets a child node) or its main list (7, 8);
  * the nodes of items 2 and 6 go on neither list. */
 Ov007ItemNode *ItemNode_Create(int index) {
-    Ov007ItemNode *s = func_ov007_020c3df4(0, 8);
+    Ov007ItemNode *s = MenuMem_Alloc(0, 8);
     Ov007Display *r6 = gMenuWork->display;
     Ov007OamNode *r4;
     Ov007SpriteBank **sl;

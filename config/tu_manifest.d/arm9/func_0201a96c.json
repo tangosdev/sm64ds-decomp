@@ -7,7 +7,7 @@
   "production_mode": "intact-object",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "ONE FUNCTION. func_0201a96c is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: WatchdogAlarmHandler ends at 0x0201a96c. BOTTOM EDGE: func_0201a9ec begins there.",
+    "ONE FUNCTION. WatchdogAlarm_SetSuspended is the whole .text run 0x0201a96c..0x0201a9ec. TOP EDGE: WatchdogAlarmHandler ends at 0x0201a96c. BOTTOM EDGE: WatchdogAlarm_Suspend begins there.",
     "static initializer: __sinit_02074e0c (.init 0x02074e0c..0x02074e44, .ctor word 0x02086b7c) calls WatchdogAlarm::WatchdogAlarm on data_0209d574 and registers WatchdogAlarm::~WatchdogAlarm on node data_0209d528. The 32-entry ring data_0209d534 sits between the node and the alarm, so the one .bss run is 0x0209d528..0x0209d5b8. data_0209d5b8 follows it."
   ],
   "sections": [
@@ -34,7 +34,7 @@
   ],
   "functions": [
     {
-      "symbol": "func_0201a96c",
+      "symbol": "WatchdogAlarm_SetSuspended",
       "address": "0x0201a96c",
       "size": "0x80",
       "legacy_source": "src/unnamed/arm9/0201/func_0201a96c.cpp",
@@ -69,12 +69,12 @@
       "address": "0x0209d5b8",
       "size": "0x94",
       "binding": "STB_GLOBAL",
-      "evidence": "The OSThread func_0201a1bc runs the card/IRQ work on, after this TU's watchdog state (data_0209d528..data_0209d5b8)."
+      "evidence": "The OSThread IsAsyncJobDone runs the card/IRQ work on, after this TU's watchdog state (data_0209d528..data_0209d5b8)."
     }
   ],
   "compiler_only_output": [],
   "notes": [
-    "Folded __sinit_02074e0c into this TU. mwcc emits __sinit_func_0201a96c.cpp. It calls WatchdogAlarm::WatchdogAlarm and registers WatchdogAlarm::~WatchdogAlarm, both defined in src/WatchdogAlarm.cpp (arm9/WatchdogAlarm) under their configured names. func_0201a96c stays the global definition it already was.",
+    "Folded __sinit_02074e0c into this TU. mwcc emits __sinit_func_0201a96c.cpp. It calls WatchdogAlarm::WatchdogAlarm and registers WatchdogAlarm::~WatchdogAlarm, both defined in src/WatchdogAlarm.cpp (arm9/WatchdogAlarm) under their configured names. WatchdogAlarm_SetSuspended stays the global definition it already was.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image, so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 while the recorded rom.sha256 is the fleet-canonical stock SHA-256. The divergent bytes are NDS container fields outside every module range. moduleSetSha256 matches the other intact entries."
   ],
   "init": [

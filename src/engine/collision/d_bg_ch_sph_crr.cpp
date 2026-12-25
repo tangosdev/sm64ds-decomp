@@ -1,7 +1,7 @@
 //cpp
 // Sphere collision query: a dM3dGSph probe sphere (secondary base) swept
 // against the KCL collider registry, with a dBgPi base record for the best
-// hit and mClsnResult1/2/3 holding the floor / wall / underneath hits.
+// hit and mFloorResult / mWallResult / mUnderResult holding the rest.
 // DetectClsn and the two registry scans live in d_bg_ch_sph_crr_query.cpp.
 #include "dBgCh_SphCrr.h"
 
@@ -32,9 +32,9 @@ void dBgCh_SphCrr::ResetQuery() {
     flags &= ~0x20;
     flags &= ~0x40;
     dBgPi::Reset();
-    mClsnResult1.Reset();
-    mClsnResult2.Reset();
-    mClsnResult3.Reset();
+    mFloorResult.Reset();
+    mWallResult.Reset();
+    mUnderResult.Reset();
     mFloorNormal.x = 0;
     mFloorNormal.y = -0x1000;
     mFloorNormal.z = 0;
@@ -95,27 +95,27 @@ void dBgCh_SphCrr::GetPushOutBounds(Vector3 *outMin, Vector3 *outMax) {
 /* Hit-record forwarders for the three result slots (1 = floor, 2 = wall,
    3 = underneath): one copies the surface hit, one the collider identity. */
 void dBgCh_SphCrr::RecordFloorHit(int triID, SurfaceInfo *src) {
-    mClsnResult1.RecordHit(triID, src);
+    mFloorResult.RecordHit(triID, src);
 }
 
 void dBgCh_SphCrr::SetFloorCollider(int i, int clsnID, dActor_c *owner, dBgW *collider) {
-    mClsnResult1.SetCollider(i, clsnID, owner, collider);
+    mFloorResult.SetCollider(i, clsnID, owner, collider);
 }
 
 void dBgCh_SphCrr::RecordWallHit(int triID, SurfaceInfo *src) {
-    mClsnResult2.RecordHit(triID, src);
+    mWallResult.RecordHit(triID, src);
 }
 
 void dBgCh_SphCrr::SetWallCollider(int i, int clsnID, dActor_c *owner, dBgW *collider) {
-    mClsnResult2.SetCollider(i, clsnID, owner, collider);
+    mWallResult.SetCollider(i, clsnID, owner, collider);
 }
 
 void dBgCh_SphCrr::RecordUnderHit(int triID, SurfaceInfo *src) {
-    mClsnResult3.RecordHit(triID, src);
+    mUnderResult.RecordHit(triID, src);
 }
 
 void dBgCh_SphCrr::SetUnderCollider(int i, int clsnID, dActor_c *owner, dBgW *collider) {
-    mClsnResult3.SetCollider(i, clsnID, owner, collider);
+    mUnderResult.SetCollider(i, clsnID, owner, collider);
 }
 
 /* Save the selected floor normal; the collision scan compares Y first. */
@@ -132,57 +132,57 @@ void dBgCh_SphCrr::SetQueryFlags(u8 flags_) {
 
 dBgPi *dBgCh_SphCrr::GetFloorResult()
 {
-    return &mClsnResult1;
+    return &mFloorResult;
 }
 
 /* Copy a whole hit record into one result slot. The CLPS is copied through
    a u64 view: a plain struct assignment interleaves its two words with the
    stores, the ROM loads both first. */
 void dBgCh_SphCrr::SetFloorResult(const dBgPi &result) {
-    *reinterpret_cast<u64 *>(&mClsnResult1.surface.clps) =
+    *reinterpret_cast<u64 *>(&mFloorResult.surface.clps) =
         *reinterpret_cast<const u64 *>(&result.surface.clps);
-    mClsnResult1.surface.normal.x = result.surface.normal.x;
-    mClsnResult1.surface.normal.y = result.surface.normal.y;
-    mClsnResult1.surface.normal.z = result.surface.normal.z;
-    mClsnResult1.triangleID = result.triangleID;
-    mClsnResult1.colliderIdx = result.colliderIdx;
-    mClsnResult1.clsnID = result.clsnID;
-    mClsnResult1.owner = result.owner;
-    mClsnResult1.collider = result.collider;
+    mFloorResult.surface.normal.x = result.surface.normal.x;
+    mFloorResult.surface.normal.y = result.surface.normal.y;
+    mFloorResult.surface.normal.z = result.surface.normal.z;
+    mFloorResult.triangleID = result.triangleID;
+    mFloorResult.colliderIdx = result.colliderIdx;
+    mFloorResult.clsnID = result.clsnID;
+    mFloorResult.owner = result.owner;
+    mFloorResult.collider = result.collider;
 }
 
 dBgPi *dBgCh_SphCrr::GetWallResult()
 {
-    return &mClsnResult2;
+    return &mWallResult;
 }
 
 void dBgCh_SphCrr::SetWallResult(const dBgPi &result) {
-    *reinterpret_cast<u64 *>(&mClsnResult2.surface.clps) =
+    *reinterpret_cast<u64 *>(&mWallResult.surface.clps) =
         *reinterpret_cast<const u64 *>(&result.surface.clps);
-    mClsnResult2.surface.normal.x = result.surface.normal.x;
-    mClsnResult2.surface.normal.y = result.surface.normal.y;
-    mClsnResult2.surface.normal.z = result.surface.normal.z;
-    mClsnResult2.triangleID = result.triangleID;
-    mClsnResult2.colliderIdx = result.colliderIdx;
-    mClsnResult2.clsnID = result.clsnID;
-    mClsnResult2.owner = result.owner;
-    mClsnResult2.collider = result.collider;
+    mWallResult.surface.normal.x = result.surface.normal.x;
+    mWallResult.surface.normal.y = result.surface.normal.y;
+    mWallResult.surface.normal.z = result.surface.normal.z;
+    mWallResult.triangleID = result.triangleID;
+    mWallResult.colliderIdx = result.colliderIdx;
+    mWallResult.clsnID = result.clsnID;
+    mWallResult.owner = result.owner;
+    mWallResult.collider = result.collider;
 }
 
 dBgPi *dBgCh_SphCrr::GetUnderResult()
 {
-    return &mClsnResult3;
+    return &mUnderResult;
 }
 
 void dBgCh_SphCrr::SetUnderResult(const dBgPi &result) {
-    *reinterpret_cast<u64 *>(&mClsnResult3.surface.clps) =
+    *reinterpret_cast<u64 *>(&mUnderResult.surface.clps) =
         *reinterpret_cast<const u64 *>(&result.surface.clps);
-    mClsnResult3.surface.normal.x = result.surface.normal.x;
-    mClsnResult3.surface.normal.y = result.surface.normal.y;
-    mClsnResult3.surface.normal.z = result.surface.normal.z;
-    mClsnResult3.triangleID = result.triangleID;
-    mClsnResult3.colliderIdx = result.colliderIdx;
-    mClsnResult3.clsnID = result.clsnID;
-    mClsnResult3.owner = result.owner;
-    mClsnResult3.collider = result.collider;
+    mUnderResult.surface.normal.x = result.surface.normal.x;
+    mUnderResult.surface.normal.y = result.surface.normal.y;
+    mUnderResult.surface.normal.z = result.surface.normal.z;
+    mUnderResult.triangleID = result.triangleID;
+    mUnderResult.colliderIdx = result.colliderIdx;
+    mUnderResult.clsnID = result.clsnID;
+    mUnderResult.owner = result.owner;
+    mUnderResult.collider = result.collider;
 }

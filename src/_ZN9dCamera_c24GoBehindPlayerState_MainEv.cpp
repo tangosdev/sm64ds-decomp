@@ -2,7 +2,7 @@
 #include "dCamera_c.h"
 #include "daPly_c.h"
 
-/* Main of the state GoBehindPlayer enters (data_0209b0e8): frame the target
+/* Main of the state GoBehindPlayer enters (sCameraGoBehindPlayerState): frame the target
  * player's position and ground height in the current mode (UpdateFollowLookAt,
  * with its mFlags 0x20000 argument), then pull the eye to distance 0x80000
  * (ApproachDist). */

@@ -40,9 +40,9 @@ which declares no virtual, so a slot number means nothing between them.
 | 19 | `OnTurnIntoEgg(int)` | `CanEndState(int)` | high | Every `dMgState_c` behaviour handler polls it with `mState` and waits for nonzero. The overrides return 0 while their own reaction animation plays. |
 | 20 | `Virtual50` | `OnNewRecord` | high, seen | Its one caller is state 17's behaviour, the results path taken when the new-record flag is set, 120 frames in. Seen in play: a record-beating Teresa run and a Snowball finish both ran it, with banner 5 and jingle 1 (runtime-checks.md). Cup and Sound play a win animation; 3DEsp and Teresa free banner slot 8. |
 | 21 | `OnGroundPounded` | `OnDealDone` | high (seen) | Seen in Memory and Card: it fires as Luigi's opening shuffle-and-deal plays, from `Dealer_StateShuffle`. Memory's override goes straight to `MgCoins_PlaceBet(3)`. Its one caller is `Dealer_StateShuffle` (unit020bfec0, was `Dealer_StateDeal`): the shuffle loop calls it when its repeat count reaches the mark set at the start (`+0x1d8 == +0x1da`). Memory and Memory2 then place their bet coins (`MgCoins_PlaceBet(mMaxMisses)`); BSC raises its bet from the score tier. |
-| 22 | `OnAttacked1` | `OnGraphCallback1` | high (mapping) | `graphCallback_c::GraphCallback1` forwards to it. Runs in the main loop after the scene step, before the frame wait (`func_02019404`). |
-| 23 | `OnAttacked2` | `OnGraphCallback0` | high (mapping) | `GraphCallback0` forwards to it. Runs at the main loop's frame start; the arm9 caller `func_02019390` skips its OAM reset and 3D flush when the callback returns 0. |
-| 24 | `OnKicked` | `OnGraphCallback2` | high (mapping) | `GraphCallback2` returns its result. Runs in the VBlank IRQ before the OAM flush and display-register commit (`func_02019144`), which a 0 return skips. The base body saves or restores the screen on an edge of `mMenuOpen`. |
+| 22 | `OnAttacked1` | `OnGraphCallback1` | high (mapping) | `graphCallback_c::GraphCallback1` forwards to it. Runs in the main loop after the scene step, before the frame wait (`RunGraphCallback1`). |
+| 23 | `OnAttacked2` | `OnGraphCallback0` | high (mapping) | `GraphCallback0` forwards to it. Runs at the main loop's frame start; the arm9 caller `BeginDisplayFrame` skips its OAM reset and 3D flush when the callback returns 0. |
+| 24 | `OnKicked` | `OnGraphCallback2` | high (mapping) | `GraphCallback2` returns its result. Runs in the VBlank IRQ before the OAM flush and display-register commit (`CommitDisplayState`), which a 0 return skips. The base body saves or restores the screen on an edge of `mMenuOpen`. |
 | 25 | `OnPushed` | `OnGraphCallback3` | high (mapping) | `GraphCallback3` forwards to it. Runs at the end of the VBlank IRQ (`func_02019100`). The base returns `mMenuOpen == 0`. |
 | 26 | `OnHitByCannonBlastedChar` | `GetDisplayMode` | high | It returns 0, 1 or 2 from Base, Single3DBase and D3DBase. `BeforeInitResources` enables the 3D engines for any nonzero value, and the sprite wrappers choose a screen on 2. |
 | 27 | `OnHitByMegaChar` | `OpenMenu` | high | It sets the three menu items to their slide-in positions and sets `mMenuOpen = 1`. `BeforeBehavior` calls it on A, B, Select or Start with the stylus up. |
@@ -56,10 +56,10 @@ which declares no virtual, so a slot number means nothing between them.
 | 35 | `Virtual8C` | `IsAltVariant` | high, seen | It returns `(param1 & 0xff) != 0`, and Amida asks `== 1`. Coin, Panel, Sound and Snowball branch on it to pick their second variant's assets. The menu passes `MgEntry::sceneParam` as param1, the menu row's second word: its low byte is 1 on each duplicated game's second row (2 on Amida's), so the name holds. The second entries of Amida, Snowball, Smartball, Coin, Panel and Slot1 set the byte, and the two Snowballs were seen starting with 0x0a00 and 0x2201 (pass 4). Seen on Panel's row 35 (runtime-checks.md). Sound has only one row, so its branch never runs from the menu, and no Amida row is variant 1; Amida's own slot 36, `IsVariant2` (was `Unk36`, pass 6), asks `== 2`: that is its second-row test, which its second Rec Room entry (row 24) passes. |
 
 The graph callbacks' frame phases are seen (runtime-checks.md, 2026-10-15). Each
-frame runs 0 at the start, before the scene update (`func_02019390`), then the
-scene's `BeforeBehavior`, then 1 after the scene update (`func_02019404`). In the
+frame runs 0 at the start, before the scene update (`BeginDisplayFrame`), then the
+scene's `BeforeBehavior`, then 1 after the scene update (`RunGraphCallback1`). In the
 VBlank IRQ, 2 runs before the OAM flush and display-register writes, which it
-can veto (`func_02019144`), and 3 runs at the end (`func_02019100`). The callback
+can veto (`CommitDisplayState`), and 3 runs at the end (`func_02019100`). The callback
 names stay as they are until the arm9 dispatchers are renamed to match, which
 needs the usual gates.
 
@@ -120,7 +120,7 @@ and only the lines the compiler then rejected were changed.
 | 0x0c8 | `unk_0c8` | `mMusicTrack` | high | `BeforeInitResources` copies menu-row word 10 into it; `Mg_GetMusicTrack` returns it. |
 | 0x462c | `unk_462c` | `mMenuScreenSaved` | high | `OnGraphCallback2` latches `mMenuOpen` into it after saving or restoring the screen. `BeforeBehavior` waits while it is set. |
 | 0x4630 | `unk_4630` | `mMenuDisabled` | high | `OpenMenu` does nothing while it is set. `Mg_CheckBannerButton` sets it when a quit button (1 or 2) is touched. |
-| 0x4648 | `unk_4648` | `mQuitFadeStarted` | high | The menu's quit item sets it once, after starting the fade and `func_02012dd0(0x3c)`. |
+| 0x4648 | `unk_4648` | `mQuitFadeStarted` | high | The menu's quit item sets it once, after starting the fade and `Sound_StopMinigameMusicAndEffects(0x3c)`. |
 | 0x464c | `unk_464c` | `mSubmittedScore` | high | `Mg_SubmitScore` writes it; `Mg_GetSubmittedScore` returns it. |
 | 0x4654 | `unk_4654` | `mSessionBest` | high | `Mg_SetSessionBest` and `Mg_GetSessionBest` write and read it. |
 | 0x4658 | `unk_4658` | `mRankedScore` | high | `Mg_RankSessionBest` moves the session best here before clearing it; the record table blinks it. |
@@ -706,11 +706,11 @@ The rest:
 
 - **`Trmp2Mario_Construct`** (0x020ca78c) was filed as `_ZN7daPly_c29TryExitCharacterDoorWithIntroEv`. It constructs `dMgTrmpln2Mario_c` the way `Trmp3DMario_Construct` constructs its sibling. The vptr it stores (`sTrmp2MarioOps`, 0x0213b2e0) is preceded by offset 0 and `_ZTI17dMgTrmpln2Mario_c`, and its slots are `GetPos`, `GetPrevPos`, `GetVelocity` and `IsActive` (once the free functions `Trmp2Mario_GetPos`, `GetPrevPos`, `GetVelocity` and `Reset`). `sTrmp3DMarioOps` (0x0213b2c4) is the same for `dMgTrmpln3DMario_c`.
 - **Coined classes renamed after their records:** `MgFx` (was `Ent`, the base's `sMgFxPool`), `MgBanner` (was ov004's `Elem`, `gMgBanners`), `Jump2Popup` / `Jump2PopupLink` (were Jump2's `Elem` / `Node`), and `TrmpScorePopup` (was `Desc`, on `sTrmpFxList`).
-- **From closer reading:** the Trampoline line's bounce-sound pitch at its middle and its ends (`sTrmpLine{Weak,Strong}Pitch{Mid,End}` and the `Push` pair; the third argument reaches `func_02012860`'s track-pitch call), Sound's row lengths, Amida's per-pattern modes (`GoalShuffle`, `RungSkip`, `ExtraRungs`, `SpeedUp`), Cup's swap pairs, the Slot blink positions, Teresa's spawn kinds and burst flag, Luigi's touch sounds and the wanted poster's tile offsets.
+- **From closer reading:** the Trampoline line's bounce-sound pitch at its middle and its ends (`sTrmpLine{Weak,Strong}Pitch{Mid,End}` and the `Push` pair; the third argument reaches `Sound_SetTrackParams`'s track-pitch call), Sound's row lengths, Amida's per-pattern modes (`GoalShuffle`, `RungSkip`, `ExtraRungs`, `SpeedUp`), Cup's swap pairs, the Slot blink positions, Teresa's spawn kinds and burst flag, Luigi's touch sounds and the wanted poster's tile offsets.
 
 - **`sHeyhoScorePopups`**: only Jump2's InitResources sets it, and while it is set a Shy Guy that settles spawns a score popup.
 - **`sJump3DStartVx`** (Jump3D_SetTuning scales it; StartRoundLayout multiplies it by the layout entry into each Mario's `mVel.x`) and **`sPanelFlipFrameSprites`** (the `sPanelSprites` index for a flipping panel by kind and frame).
-- **Sprites read off their draw code:** Snowball's breakable (animated and static), obstacle, side-obstacle, ball and course-meter sprites (`mArray1` is the breakables, `HitsBreakable`); the life icons Trampoline and both Jump games draw for each Mario left (a lost one is drawn from the language set); Trampoline's door signs; Smartball's sparks (`Alt` again by `param1`); and the three menu items' sprites by language (`mMenuItem0..2`).
+- **Sprites read off their draw code:** Snowball's breakable (animated and static), obstacle, side-obstacle, ball and course-meter sprites (`mBreakablePos` is the breakables, `HitsBreakable`); the life icons Trampoline and both Jump games draw for each Mario left (a lost one is drawn from the language set); Trampoline's door signs; Smartball's sparks (`Alt` again by `param1`); and the three menu items' sprites by language (`mMenuItem0..2`).
 
 About 73 data and 11 BSS symbols keep their address names. Their one use doesn't say what they hold: lerp endpoints, flags written once, or tables read through an offset into a stride.
 

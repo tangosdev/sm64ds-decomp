@@ -5,13 +5,13 @@
 
 /* Reconstructed names and layout, not an original class identity. */
 
-/* func_ov007_020b7138's second argument: dScDSMT_c's byte-packed
+/* Ov007MenuHooks::CreateMenu's second argument: dScDSMT_c's byte-packed
  * download-play table (data_0209b340). dScDSMT_c fills it before the menu
  * starts (func_ov007_020cc168, one save slot at a time) and reads bootFlags
  * back when it ends. */
 typedef struct Ov007BootArgs {
     /* 0x00: bit 0 picks the first figure, bits 1-2 and 3-4 the two stroke
-     * stages (func_ov007_020b7138); func_ov007_020b6f4c's on the way out */
+     * stages (Ov007MenuHooks::CreateMenu); Menu_Destroy's on the way out */
     int bootFlags;
     /* 0x04: dScDSMT_c::InitResources stores 1 here (when gSoftResetPending is
      * set), CleanupResources 2 */
@@ -52,7 +52,7 @@ typedef char Ov007BootArgs_size_must_be_0xa0[sizeof(Ov007BootArgs) == 0xa0 ? 1 :
 /* The 0x3c-byte record func_ov007_020b6a84 allocates (Ov007Work's
  * settings). */
 typedef struct Ov007Settings {
-    Ov007BootArgs *bootArgs; /* 0x00: func_ov007_020b7138's second argument */
+    Ov007BootArgs *bootArgs; /* 0x00: Ov007MenuHooks::CreateMenu's second argument */
     /* 0x04: per save file, its star total, -1 for an unused file
      * (Settings_CountStars) */
     s16 starCounts[3];
@@ -63,7 +63,7 @@ typedef struct Ov007Settings {
     u8 filesFailed;
     u8 minigamesFailed;
     /* 0x39: MessageWindow_Open's kind, the window menu state 9 opens before
-     * the choice goes through (func_ov007_020b0834); 0 = none */
+     * the choice goes through (Work_UpdateDataLossDialog); 0 = none */
     u8 dialogKind;
     u8 language; /* 0x3a: func_ov007_020b6a84 seeds it from the owner-info language */
     char pad_3b;
@@ -71,8 +71,8 @@ typedef struct Ov007Settings {
 
 typedef char Ov007Settings_size_must_be_0x3c[sizeof(Ov007Settings) == 0x3c ? 1 : -1];
 
-/* func_ov007_020b7138's first argument: the hooks dScDSMT_c hands the menu
- * (data_ov007_02103290). */
+/* Ov007MenuHooks::CreateMenu's first argument: the hooks dScDSMT_c hands the
+ * menu (data_ov007_02103290). */
 struct Ov007MenuHooks {
     int alloc;               /* 0x00: installed by MenuMem_SetAllocHook */
     int free;                /* 0x04: MenuMem_SetFreeHook */
@@ -81,7 +81,7 @@ struct Ov007MenuHooks {
     int fileRelease;         /* 0x10: MenuFile_Init */
     int (*callback)(int id); /* 0x14: becomes the work block's callback */
 #ifdef __cplusplus
-    int func_ov007_020b7138(Ov007BootArgs *bootArgs);
+    int CreateMenu(Ov007BootArgs *bootArgs);
 #endif
 };
 

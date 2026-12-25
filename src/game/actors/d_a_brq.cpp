@@ -47,7 +47,7 @@ extern signed char gCurrentSublevel;
 ModelFile gBirikyuModelFile(0x02b1);        // BIRIKYU_BMD
 ModelFile gBirikyuElecModelFile(0x02b3);    // BIRIKYU_ELEC_BMD
 AnimFile gBirikyuElecAnimationFile(0x02b2); // BIRIKYU_ELEC_BCA
-AnimFile data_ov070_0212360c(0x02b5);   // BIRIKYU_ELEC_STOP_BCA
+AnimFile gBirikyuElecStopAnimationFile(0x02b5);     // BIRIKYU_ELEC_STOP_BCA
 TexSeqFile gBirikyuElecTextureSequenceFile(0x02b4); // BIRIKYU_ELEC_BTP
 
 /* Retail stores the six member-pointer constants in .data.brqPmf.
@@ -92,7 +92,7 @@ extern const u16 data_ov070_02122268[60] = {
 
 extern SharedFilePtr *const data_ov070_021222e0[2] = {
     &gBirikyuElecAnimationFile,
-    &data_ov070_0212360c,
+    &gBirikyuElecStopAnimationFile,
 };
 extern char data_ov070_021231e4[16] = "mat_bilikyu2";
 /* The BTA template Prepare rebases and resolves against the model. */
@@ -202,7 +202,7 @@ void daBrq_c::UpdateState() {
 }
 
 s32 daBrq_c::EnterCooldownState() {
-    mAnmModel.SetAnim((BCA_File *)data_ov070_0212360c.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     mStateTimer = 60;
     mState = 0;
     return 1;
@@ -285,7 +285,7 @@ s32 daBrq_c::EnterDefeatedState() {
     mHorzSpeed = 0xa000;
     mSpeed.y = 0x28000;
     mStateTimer = 45;
-    mAnmModel.SetAnim((BCA_File *)data_ov070_0212360c.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y, mPos.z);
     mState = 2;

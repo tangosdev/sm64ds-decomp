@@ -168,7 +168,7 @@ struct daPly_c : dActor_c {
         dExtAnmModel_c mAnmModel2; /* 0x174 */
         /* InitModels news a 0x50-byte dExtSimpleModel_c here (_ZN17dExtSimpleModel_cC1Ev) and SetFiles it
            from data_ov002_0210da38 (file 0x8004, the bubble d_a_pkn also sleeps
-           with); func_ov002_020e444c places it in front of the face, Render draws
+           with); UpdateModelAndShadow places it in front of the face, Render draws
            it at mSleepBubbleScale while HasSleepBubble (Yoshi, sleep stage 2)
            holds, and CleanupResources deletes it. */
         dExtSimpleModel_c *mSleepBubbleModel; /* 0x1d8 */
@@ -265,28 +265,28 @@ struct daPly_c : dActor_c {
        they enter sleep stage 2; UpdateSleepBubble (Yoshi only) shrinks it by 0x180
        over breath frames 6..0x1c and grows it over 0x24..0x3a, clamped to
        0x400..0x4000. St_Wait_Main wakes the player once X reaches 0x3000, and
-       func_ov002_020e444c pushes the bubble out by Z * 0x2400. */
+       UpdateModelAndShadow pushes the bubble out by Z * 0x2400. */
     Vector3 mSleepBubbleScale; /* 0x56c */
     /* A 50-entry trail buffer, built by InitResources (new Vector3[50], new
        u8[50]). func_ov002_020bf13c writes entry 0 for Yoshi only: a point 0x78
        behind him, and speed/airborne/moving flags. No other reader in the ROM. */
     Vector3 *mTrailPos; /* 0x578 */
     u8 *mTrailFlags;    /* 0x57c */
-    /* Body bone 15's (face_1) final rotation, copied out by func_ov002_020e640c
+    /* Body bone 15's (face_1) final rotation, copied out by UpdateBones
        after mHeadRotMode is applied; d_a_bmb.cpp's UpdateAttachedPose reads it
        back from the player eating the bomb. Every access is an unsigned halfword. */
     u16 mHeadBoneRot[3]; /* 0x580 */
     u8 pad_586[0x2];
     dActor_c **mHeldObjQueue; /* 0x588 */
-    /* Where a held object rides: func_ov002_020e4768 stores body matrix times
+    /* Where a held object rides: UpdateBoneMatrices stores body matrix times
        bone 14's transform here while mHeldObj is set, and points mCarryMatrix
        at it. */
     union Matrix4x3 mHeldObjMatrix; /* 0x58c */
-    /* The shadow's matrix: func_ov002_020e444c builds it from mPos (plus
+    /* The shadow's matrix: UpdateModelAndShadow builds it from mPos (plus
        mModelOffsetY) and passes it to DropShadowRadHeight; while grabbed, the
        grab path stores the full body matrix here as well. */
     union Matrix4x3 mShadowMatrix; /* 0x5bc */
-    /* Body matrix times bone 15 (face_1), stored by func_ov002_020e4768;
+    /* Body matrix times bone 15 (face_1), stored by UpdateBoneMatrices;
        d_a_bmb.cpp's UpdateAttachedPose copies it out for the eating player. */
     union Matrix4x3 mHeadMatrix; /* 0x5ec */
     /* Yoshi's per-player material word for VS mode. InitModels sets it
@@ -369,7 +369,7 @@ struct daPly_c : dActor_c {
     s32 mPeakY;            /* 0x684 */
     s32 mAttachOffsetY;            /* 0x688 */
     s32 mSinkDepth;            /* 0x68c */
-    /* Body model offset from mPos. func_ov002_020e444c builds the model
+    /* Body model offset from mPos. UpdateModelAndShadow builds the model
        matrix from (0, mModelOffsetY - mSinkDepth, mModelOffsetZ) rotated by
        mAngle.y, and GetShadowSize adds mModelOffsetY to the shadow
        height. States set them (balloon 0x64000, swim from mAngle.x, the
@@ -603,8 +603,8 @@ struct daPly_c : dActor_c {
        (JumboStarCutsceneFalling, StartUnlockKeyDoor and its siblings) set it;
        ChangeState and St_Respawn_Init clear it. */
     u8 mSkipGroundUpdate; /* 0x716 */
-    /* func_ov002_020e444c skips DropShadowRadHeight while it is set. The
-       Headstand, Climb and Grabbed inits set it, 020e444c itself sets it
+    /* UpdateModelAndShadow skips DropShadowRadHeight while it is set. The
+       Headstand, Climb and Grabbed inits set it, UpdateModelAndShadow itself sets it
        when the player is fully transparent, and ChangeState and the balloon
        blink in UpdateModels clear it. */
     u8 mHideShadow;                      /* 0x717 */
@@ -687,11 +687,11 @@ struct daPly_c : dActor_c {
        lowered in phase 6, and passed every frame to BlendToonTable,
        which runs Color_Interp over 0x20 palette entries with it. */
     u16 mCapPaletteBlend; /* 0x740 */
-    /* How func_ov002_020e640c applies mHeadRot to body bone 15 (face_1):
+    /* How UpdateBones applies mHeadRot to body bone 15 (face_1):
        0 off, 1 add, 2 set, 3 set swizzled (and mSpineRot to bone 8),
        4 ease back to the animated pose. ResetHeadAndSpineRot zeroes it. */
     u8 mHeadRotMode; /* 0x742 */
-    /* Root motion for body bone 1, run by func_ov002_020e640c: 0 off; an odd
+    /* Root motion for body bone 1, run by UpdateBones: 0 off; an odd
        value (1 horizontal, 3 with Y) latches the bone's translation into
        mStateTarget and mStateAnchor and steps to the even value, which then
        moves mPos by the bone's per-frame delta rotated by mAngle.y and zeroes
@@ -704,13 +704,13 @@ struct daPly_c : dActor_c {
        TurnTowardStateTarget, St_Talk_Main's camera focus, daC_Jugem's position),
        the walk-to point (UpdateWalkIntoStarDoor, TryEnterStarDoor), and the
        cage JumpIntoBooCage records. mRootMotionMode reuses it as last frame's
-       bone translation and func_ov002_020e3f90 as an eased carry offset. */
+       bone translation and UpdateCarriedModel as an eased carry offset. */
     Vector3 mStateTarget; /* 0x744 */
     /* The fixed point mStateTarget is derived from: the door position
        TryEnterStarDoor records (the approach point is rotated off it), or
        the bone translation mRootMotionMode latches on its first frame. */
     Vector3 mStateAnchor; /* 0x750 */
-    /* Extra rotation for body bone 8 ("spin", the spine): func_ov002_020e640c
+    /* Extra rotation for body bone 8 ("spin", the spine): UpdateBones
        adds [1]/[2] every frame and sets all three in mHeadRotMode 3. */
     s16 mSpineRot[3]; /* 0x75c */
     /* Extra rotation for body bone 15 (face_1, the head), applied per
@@ -1236,7 +1236,7 @@ struct daPly_c : dActor_c {
     int JumboStarCutsceneTakingOff();
     void JumboStarCutsceneFalling();
     void AdvanceCutsceneStep();
-    int func_ov002_020c3ea0();
+    int StartOpeningStandUp();
     int UpdateEvent();
     void StartEvent(const u32);
     int TryStartLevelEntryEvent();
@@ -1247,14 +1247,14 @@ struct daPly_c : dActor_c {
     int Die(const int);
     int func_ov002_020c607c(const int, const int, int *);
     int TryEnterSquishState();
-    int func_ov002_020c647c(const int);
+    int GetSquishHeight(const int);
     int TrySnapToGround();
-    int func_ov002_020c6908();
+    int CheckSquishGround();
     int TryEnterTeleportState();
-    void func_ov002_020c6fe4();
+    void UpdateLevelEnterKeyGet();
 
-    void func_ov002_020c70ac();
-    void func_ov002_020c7194();
+    void UpdateLevelEnterLaunch();
+    void UpdateLevelEnterFly();
     void FinishLevelEnter();
     void UpdateLevelEnterLanding();
     void UpdateLevelEnterFall();
@@ -1263,8 +1263,8 @@ struct daPly_c : dActor_c {
     int func_ov002_020c7f10();
     void StartNoControlCamera();
     u8 UpdateHeadTrackTarget();
-    int func_ov002_020c8540();
-    int func_ov002_020c8714();
+    int UpdateFirstChange();
+    int UpdateExitWhiteDoor();
     int UpdateUnlockKeyDoor();
     int UpdateWalkIntoStarDoor();
     int UpdateWaitBeforeWalk();
@@ -1278,15 +1278,15 @@ struct daPly_c : dActor_c {
     int WaitNoControlMessage();
 
     int OpenNoControlMessage();
-    int func_ov002_020c9288();
+    int WaitNoControlCapChange();
     int func_ov002_020c92fc();
     int func_ov002_020c94a4();
     int WaitForNoControlLanding();
-    void func_ov002_020c9718();
+    void FloatInWater();
     void StartWaitForBigDoor();
     void StartHeadTrackTarget();
-    void func_ov002_020c9840();
-    void func_ov002_020c98a4();
+    void StartExitWhiteDoorWithStar();
+    void StartExitWhiteDoor();
     void StartPutOnCap();
     void StartUnlockStarDoor();
     void StartMegaGrow();
@@ -1296,12 +1296,12 @@ struct daPly_c : dActor_c {
     void StartBooCageJump();
     void func_ov002_020c9c00();
     void StartEnterDoor();
-    void func_ov002_020c9cc0();
+    void StartSceneChange();
     void func_ov002_020c9d1c();
     void StartNoControlFacingCamera();
     void ClearNoControl();
     void FinishDoorSequence();
-    int func_ov002_020cede0();
+    int CheckInWater();
     void PlayBalloonBounceSound();
     int ReleaseOwl();
     int GrabOwl(dActor_c *, Vector3 *);
@@ -1342,10 +1342,10 @@ struct daPly_c : dActor_c {
     void AddTreeLeafParticles();
     int func_ov002_020cbea8();
     int func_ov002_020cc01c();
-    void func_ov002_020cc05c(const u16);
+    void UpdateClimbYawSpeed(const u16);
     void TiltBodyGroundShell(const int);
     void SplitSpeedByPitch(const int, int *, int *);
-    void func_ov002_020cd364();
+    void StartSwimGrab();
     void func_ov002_020cd448();
     void UpdateSwimPitch();
     void UpdateSwimmingYaw();
@@ -1441,7 +1441,7 @@ struct daPly_c : dActor_c {
     int CheckVerticalWind();
     void EndWings();
     int IsFlying();
-    void func_ov002_020e04a4();
+    void UpdateLandDust();
     int GetLandingAnim();
     int TryEnterCrazedCrateState(dActor_c *);
     void StartCrazedCrateBounce(const int);
@@ -1456,16 +1456,16 @@ struct daPly_c : dActor_c {
     int CheckFallDamage();
     void ShakeCameraOnWarioLanding();
     int WasState(void *);
-    int func_ov002_020e3f90();
+    int UpdateCarriedModel();
     void GetShadowSize(int *, int *);
-    void func_ov002_020e444c();
-    void func_ov002_020e4768();
+    void UpdateModelAndShadow();
+    void UpdateBoneMatrices();
     int func_ov002_020e4990();
     void UpdateModels();
     void InitModels();
     void LoadCharacterBgmGroup();
     void InitBodyClsn();
-    void func_ov002_020e640c();
+    void UpdateBones();
     void ResetHeadAndSpineRot();
 
     void UpdateAnimScript();
@@ -1476,12 +1476,12 @@ struct daPly_c : dActor_c {
     int SetTalkLookTarget(Vector3 *);
     int HitByBowserLanding(unsigned char);
     int IsStateNoControl();
-    int func_ov002_020ca78c();
+    int TryExitWhiteDoor();
     int StartShellRide(daShl_c *);
     void UpdateMegaWaterSurfaceEffect();
-    int func_ov002_020cd28c();
+    int StartSwimCarry();
     int IsHangingFromCeiling();
-    void func_ov002_020d2e74();
+    void PopSleepBubble();
     int TurnIntoYoshiEgg();
     int BeSpitOut();
     int IsHiddenInYoshiMouth();

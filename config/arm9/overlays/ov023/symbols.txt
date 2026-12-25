@@ -59,7 +59,7 @@ g_profile_FM_BATTAN kind:data(any) addr:0x02111fc0 ambiguous
 _ZTV16daObjFm_Battan_c kind:data(any) addr:0x02111fe4
 data_ov023_02112064 kind:data(any) addr:0x02112064
 gFmBattanCollisionFile kind:bss addr:0x02112080
-data_ov023_02112088 kind:bss addr:0x02112088
+gFmBattanModelFile kind:bss addr:0x02112088
 @360 kind:bss addr:0x02112090
 @359 kind:bss addr:0x0211209c
 data_ov023_021120a8 kind:bss addr:0x021120a8

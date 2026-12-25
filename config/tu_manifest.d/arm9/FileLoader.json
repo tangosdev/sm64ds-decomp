@@ -6,10 +6,10 @@
   "status": "promoted",
   "boundary_confidence": "high",
   "boundary_evidence": [
-    "One contiguous run 0x02017e60..0x02018aa4, gapless in config/arm9/delinks.txt between SharedFilePtr and func_02018aa4: the loaded-overlay slots, the LZ-tagged file loaders, and the thirteen-NARC archive table machinery.",
+    "One contiguous run 0x02017e60..0x02018aa4, gapless in config/arm9/delinks.txt between SharedFilePtr and InitFileSystem: the loaded-overlay slots, the LZ-tagged file loaders, and the thirteen-NARC archive table machinery.",
     "The run shares one bss block 0x0209d3b0..0x0209d454: the asset-handle table count/table, the ROM archive a path last resolved in, the last file id any load touched, the myFS_ReadFile scratch word, and the 12 loaded-overlay slots, ending exactly at Display's bss.",
     "The archive-half bss sorts before the loader-half bss while the archive text sorts after the loader text, so the run cannot be two TUs under retail bss/text monotonicity; one TU is the byte-neutral reading either way.",
-    "func_02018598's return-slot struct copy is the one place mwccarm keeps a fieldwise copy it otherwise optimizes away; the by-value return spelling pins it, and all 33 functions match from the single merged compile.",
+    "MakeFSFileID's return-slot struct copy is the one place mwccarm keeps a fieldwise copy it otherwise optimizes away; the by-value return spelling pins it, and all 33 functions match from the single merged compile.",
     "mwccarm emits deferred bodies in reverse source order, so the asset-handle table allocator is first in source and the overlay-slot reset last."
   ],
   "sections": [
@@ -35,14 +35,14 @@
   ],
   "functions": [
     {
-      "symbol": "func_02017e60",
+      "symbol": "ClearLoadedOverlays",
       "address": "0x02017e60",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0201/func_02017e60.c",
       "ordinal": 0
     },
     {
-      "symbol": "func_02017e94",
+      "symbol": "UnloadOverlayIfLoaded",
       "address": "0x02017e94",
       "size": "0x000000a0",
       "legacy_source": "src/unnamed/arm9/0201/func_02017e94.c",
@@ -56,7 +56,7 @@
       "ordinal": 2
     },
     {
-      "symbol": "func_02017fd0",
+      "symbol": "PoisonOverlayMemory",
       "address": "0x02017fd0",
       "size": "0x00000058",
       "legacy_source": "src/unnamed/arm9/0201/func_02017fd0.cpp",
@@ -91,7 +91,7 @@
       "ordinal": 7
     },
     {
-      "symbol": "func_0201817c",
+      "symbol": "LoadFileNoFlush",
       "address": "0x0201817c",
       "size": "0x00000010",
       "legacy_source": "src/unnamed/arm9/0201/func_0201817c.c",
@@ -105,7 +105,7 @@
       "ordinal": 9
     },
     {
-      "symbol": "func_02018270",
+      "symbol": "ReadFileByHandle",
       "address": "0x02018270",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0201/func_02018270.c",
@@ -119,77 +119,77 @@
       "ordinal": 11
     },
     {
-      "symbol": "func_020182bc",
+      "symbol": "LoadFileByPath",
       "address": "0x020182bc",
       "size": "0x00000030",
       "legacy_source": "src/unnamed/arm9/0201/func_020182bc.c",
       "ordinal": 12
     },
     {
-      "symbol": "func_020182ec",
+      "symbol": "LoadFileByFSFileID",
       "address": "0x020182ec",
       "size": "0x00000060",
       "legacy_source": "src/unnamed/arm9/0201/func_020182bc.c",
       "ordinal": 13
     },
     {
-      "symbol": "func_0201834c",
+      "symbol": "LoadOpenFile",
       "address": "0x0201834c",
       "size": "0x000000e8",
       "legacy_source": "src/unnamed/arm9/0201/func_0201834c.cpp",
       "ordinal": 14
     },
     {
-      "symbol": "func_02018434",
+      "symbol": "ReadFileByPath",
       "address": "0x02018434",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/arm9/0201/func_02018434.c",
       "ordinal": 15
     },
     {
-      "symbol": "func_02018474",
+      "symbol": "ReadFileByFSFileID",
       "address": "0x02018474",
       "size": "0x0000006c",
       "legacy_source": "src/unnamed/arm9/0201/func_02018474.c",
       "ordinal": 16
     },
     {
-      "symbol": "func_020184e0",
+      "symbol": "ReadFileAndClose",
       "address": "0x020184e0",
       "size": "0x00000088",
       "legacy_source": "src/unnamed/arm9/0201/func_020184e0.cpp",
       "ordinal": 17
     },
     {
-      "symbol": "func_02018568",
+      "symbol": "IsLZ77Tagged",
       "address": "0x02018568",
       "size": "0x00000030",
       "legacy_source": "src/unnamed/arm9/0201/func_02018568.c",
       "ordinal": 18
     },
     {
-      "symbol": "func_02018598",
+      "symbol": "MakeFSFileID",
       "address": "0x02018598",
       "size": "0x00000028",
       "legacy_source": "src/unnamed/arm9/0201/func_02018598.c",
       "ordinal": 19
     },
     {
-      "symbol": "func_020185c0",
+      "symbol": "OpenFileByID",
       "address": "0x020185c0",
       "size": "0x00000100",
       "legacy_source": "src/unnamed/arm9/0201/func_020185c0.c",
       "ordinal": 20
     },
     {
-      "symbol": "func_020186c0",
+      "symbol": "GetArchivedFileData",
       "address": "0x020186c0",
       "size": "0x000000b0",
       "legacy_source": "src/unnamed/arm9/0201/func_020186c0.c",
       "ordinal": 21
     },
     {
-      "symbol": "func_02018770",
+      "symbol": "UnloadAutoMountedArchive",
       "address": "0x02018770",
       "size": "0x00000040",
       "legacy_source": "src/unnamed/arm9/0201/func_02018770.c",
@@ -224,28 +224,28 @@
       "ordinal": 26
     },
     {
-      "symbol": "func_02018908",
+      "symbol": "UnmountAndFreeArchive",
       "address": "0x02018908",
       "size": "0x0000002c",
       "legacy_source": "src/unnamed/arm9/0201/func_02018908.cpp",
       "ordinal": 27
     },
     {
-      "symbol": "func_02018934",
+      "symbol": "LoadAndMountArchive",
       "address": "0x02018934",
       "size": "0x000000bc",
       "legacy_source": "src/unnamed/arm9/0201/func_02018934.cpp",
       "ordinal": 28
     },
     {
-      "symbol": "func_020189f0",
+      "symbol": "GetFileIDByPath",
       "address": "0x020189f0",
       "size": "0x00000034",
       "legacy_source": "src/unnamed/arm9/0201/func_020189f0.c",
       "ordinal": 29
     },
     {
-      "symbol": "func_02018a24",
+      "symbol": "GetAssetHandleFileID",
       "address": "0x02018a24",
       "size": "0x0000001c",
       "legacy_source": "src/unnamed/arm9/0201/func_02018a24.c",
@@ -272,7 +272,7 @@
       "address": "0x0208eb54",
       "size": "0x1",
       "binding": "STB_GLOBAL",
-      "evidence": "signed char index of the archive a path lookup mounted for itself, -1 when none. func_020185c0, func_020186c0 and func_02018770 are the only readers."
+      "evidence": "signed char index of the archive a path lookup mounted for itself, -1 when none. OpenFileByID, GetArchivedFileData and UnloadAutoMountedArchive are the only readers."
     }
   ],
   "rodata": [],
@@ -289,14 +289,14 @@
       "address": "0x0209d3b4",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "the ROM archive func_020189f0 last resolved a path in, read when func_02018598 builds an FSFileID."
+      "evidence": "the ROM archive GetFileIDByPath last resolved a path in, read when MakeFSFileID builds an FSFileID."
     },
     {
       "symbol": "data_0209d3b8",
       "address": "0x0209d3b8",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "the asset handle table itself, u16 file ids written by SetAssetHandleFileID and read by func_02018a24."
+      "evidence": "the asset handle table itself, u16 file ids written by SetAssetHandleFileID and read by GetAssetHandleFileID."
     },
     {
       "symbol": "gLastUsedFileID",
@@ -323,7 +323,7 @@
   "compiler_only_output": [],
   "notes": [
     "Folded production TU: the former loader/archive shard objects are consolidated in reverse ROM emission order.",
-    "func_02018598 returns its FSFileID by value: the return-slot copy is the one place in the run where mwccarm keeps a fieldwise struct copy it would otherwise optimise away, which is how the ROM's shape pins the spelling.",
+    "MakeFSFileID returns its FSFileID by value: the return-slot copy is the one place in the run where mwccarm keeps a fieldwise struct copy it would otherwise optimise away, which is how the ROM's shape pins the spelling.",
     "gLoadedOverlays carries an explicit zero initializer: without one mwccarm emits an empty __sinit_FileLoader.cpp/.ctor pair for the class-type array, while the retail .init/.ctor tables have no FileLoader slot.",
     "data_0208eb54 is the signed char defined in this file. gArchiveTable stays gap-owned: the following object is smaller, so the two are not one size-sorted cluster.",
     "data_0209d3ac stays hole-owned: only the fader references it, so it is not this TU's to claim."

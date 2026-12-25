@@ -18,9 +18,6 @@
  * The helpers are members with coined names: icon_c::Place, the three
  *   graphCallback_c setters, RenderIcons, SetSlotBorderPalette and
  *   RenderPlayerScores. The cartridge keeps none of their spellings.
- * Leftover: func_0203d974 is still the arm9 vs/region gate
- *   (MB_IsMultiBootChild, else data_020a0f10). This TU's icon_c::Render
- *   case 13. Naming belongs in arm9.
  * Leftover: ApproachLinear2 stays mangled. No header. This TU's
  *   icon_c::Behavior.
  * Leftover: data_ov075_0211cb64 / 0211c720 / 0211c730 / 0211c954 are
@@ -71,7 +68,7 @@ void Deallocate(void *);
 
 extern unsigned char data_0209b2e4;
 
-extern int func_0203d974(void);
+extern int IsLinkChild(void);
 
 int GetLanguageIndex(void);
 
@@ -190,7 +187,7 @@ void dScEntry_c::icon_c::Render() {
         break;
 
     case 13:
-        if (func_0203d974() != 0 && unk_020 >= 4)
+        if (IsLinkChild() != 0 && unk_020 >= 4)
             return;
         sprite = data_ov075_0211c954[unk_020];
         break;

@@ -29,7 +29,7 @@ void Alarm::Cancel() {
 }
 
 /* OS_SetAlarm, but only once the alarm system is up. The watchdog
-   (WatchdogAlarmHandler, func_0201a96c) arms its alarm through it. */
+   (WatchdogAlarmHandler, WatchdogAlarm_SetSuspended) arms its alarm through it. */
 void Alarm::Set(long long tick, OSAlarmHandler handler, void *arg) {
     if (OS_IsAlarmAvailable() == 0)
         return;

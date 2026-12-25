@@ -97,7 +97,7 @@ extern SharedFilePtr *const data_ov065_0211c08c[7] = {
     &gDossyLegRCollisionFile,
 };
 extern CLPS_Block *data_ov065_0211cd68[7];
-extern ModelFile data_ov002_0210d9c0;
+extern ModelFile gWarioCapModelFile;
 
 int *Vec3_LslInPlace(Vector3 *v, s32 sh);
 extern int AngleDiff(int a, int b);
@@ -149,7 +149,7 @@ void daDossy_c::OnHeadStoodOn(dActor_c *other) {
 }
 
 int daDossyCap_c::InitResources() {
-    mModel.SetFile((BMD_File *)data_ov002_0210d9c0.filePtr, 1, -1);
+    mModel.SetFile((BMD_File *)gWarioCapModelFile.filePtr, 1, -1);
     mCapIcon.Link(this, 2, 2, 0);
     mdCcAc_c.Init(this, 0x96000, 0x96000, 0x100002, 0x8000);
     mCarrier = 0;
@@ -161,7 +161,7 @@ int daDossy_c::InitResources() {
     int j;
     BMD_File *f = dExtSimpleModel_c::LoadFile(gDossyModelFile);
     mAnmModel.SetFile(f, 1, -1);
-    dExtSimpleModel_c::LoadFile(data_ov002_0210d9c0);
+    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     for (i = 0; i < 3; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov065_0211c080[i]);
     mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, 0, 0x1000, 0);
@@ -328,7 +328,7 @@ int daDossy_c::Render() {
 
 int daDossy_c::CleanupResources() {
     int i;
-    data_ov002_0210d9c0.Release();
+    gWarioCapModelFile.Release();
     for (i = 0; i < 7; i++) {
         mPlatforms[i].mClsn.Disable();
         data_ov065_0211c08c[i]->Release();

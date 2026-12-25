@@ -18,7 +18,7 @@
  * advances the counter and fades the target through FigureScene_SetScreenBlend.
  *
  * Left raw: the manager's +0xec (0 or 1; picks the sound and, in
- * func_ov007_020b1fa4, the camera preset), with no role to name.
+ * Work_SetCameraPreset, the camera preset), with no role to name.
  *
  * Codegen note: `r7val = v - 2; divisor = 0x28;` must be assigned BEFORE the
  * fx32 store block (the compiler sinks both defs to the block exit, ahead of

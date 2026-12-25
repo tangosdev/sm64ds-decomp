@@ -217,7 +217,7 @@ struct dCamera_c : dView_c {
     /* The yaw ApproachLookAtAndAngles and UpdateDefaultCamera turn mAngleY toward while
        mTurningToTarget is set. */
     s16 mTargetAngleY; /* 0x186 */
-    /* Behavior hands mAngleY + mInputYawLag to func_0203dafc, which stores it
+    /* Behavior hands mAngleY + mInputYawLag to SetLocalInputYaw, which stores it
        at +0x10 of the pad-input record data_020a1040, then eases the lag to 0
        by 0x400 a frame. UpdateDefaultCamera subtracts each orbit swing of mAngleY
        from it, so the yaw the input sees catches up instead of jumping. */

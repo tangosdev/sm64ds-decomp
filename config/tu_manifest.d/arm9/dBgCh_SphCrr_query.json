@@ -21,7 +21,7 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_02037dc4i",
+      "symbol": "_Z21SurfaceInfo_GetNormali",
       "address": "0x02037dc4",
       "size": "0x00000008",
       "legacy_source": "src/unnamed/arm9/0203/func_02037dc4.c",
@@ -49,7 +49,7 @@
       "ordinal": 3
     },
     {
-      "symbol": "func_02037e20",
+      "symbol": "SurfaceInfo_IsToxic",
       "address": "0x02037e20",
       "size": "0x0000000c",
       "legacy_source": "src/func_02037e20.c",
@@ -322,7 +322,7 @@
       "ordinal": 42
     },
     {
-      "symbol": "func_020383e4",
+      "symbol": "dBgCh_Actr_UpdateExtraContinous_Veneer",
       "address": "0x020383e4",
       "size": "0x0000000c",
       "legacy_source": "src/unnamed/arm9/0203/func_020383e4.c",

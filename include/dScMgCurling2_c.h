@@ -16,7 +16,7 @@ struct dScMgCurling2_stone {
     s32 prevY;     /* 0x10 */
     s32 grabX;     /* 0x14, stone position minus stylus position, in fx32 */
     s32 grabY;     /* 0x18 */
-    s32 snd;       /* 0x1c, rolling-sound slot for func_02012468 */
+    s32 snd;       /* 0x1c, rolling-sound slot for Sound_PlayIfNotActiveWithParams */
     u16 timer;     /* 0x20, counts down while the stone is active */
     u16 spinVel;   /* 0x22, sprite spin rate, written from speed and angle */
     u16 spinAngle; /* 0x24, accumulates spinVel */

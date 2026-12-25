@@ -69,7 +69,7 @@ void FS_AttachOverlayTable(MIProcessor target, const void *ptr, u32 len);
    entry for target (0 ARM9, 1 ARM7); 0 if id is past the table. */
 int func_02018c00(FSOverlayInfo *info, int target, int id);
 /* Poison an unloaded overlay's code and bss with an undefined instruction. */
-void func_02017fd0(FSOverlayInfo *info);
+void PoisonOverlayMemory(FSOverlayInfo *info);
 /* The game's copy of FS_LoadOverlay (src/FS_LoadOverlay.c): load overlay
    id for target and start it; 0 if its entry or image could not be read.
    Parameters unnamed: a named parameter here renumbers every C++

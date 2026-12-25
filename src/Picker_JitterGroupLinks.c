@@ -1,9 +1,9 @@
 #include "Ov007Picker.h"
 
-extern int func_ov007_020c3ba8(int n);
+extern int Menu_RandomBelow(int n);
 
 /* Jitters the rest offsets (dir x/y) of the groups' per-point links. Each
- * link is picked with chance percent / 100 (func_ov007_020c3ba8(1000) <
+ * link is picked with chance percent / 100 (Menu_RandomBelow(1000) <
  * percent * 10) and given an offset in [-rangeX, rangeX) x [-rangeY,
  * rangeY), times scale. mode 0 sets dir to it, 1 adds it to dir, 2 sets dir
  * to it plus restPos minus the point's rest copy (groupPointCopies). The
@@ -33,10 +33,10 @@ void Picker_JitterGroupLinks(char *sl, int mode, int percent, int rangeX, int ra
             do {
                 int dy;
 
-                if (func_ov007_020c3ba8(1000) <= threshold) {
+                if (Menu_RandomBelow(1000) <= threshold) {
                     dir = &self->groupLinks[i][j]->dir;
-                    dx = scale * (minX + func_ov007_020c3ba8(spanX));
-                    dy = scale * (minY + func_ov007_020c3ba8(spanY));
+                    dx = scale * (minX + Menu_RandomBelow(spanX));
+                    dy = scale * (minY + Menu_RandomBelow(spanY));
 
                     switch (mode) {
                     case 0:

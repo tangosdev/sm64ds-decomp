@@ -186,9 +186,9 @@ int sTrmpLineStrongPitchMid = 0x118;
 int sTrmpLinePushStrongPitchEnd = 0xfffffeca;
 int sTrmpLinePushWeakPitchMid = 0x118;
 int sTrmpLinePushWeakPitchEnd = 0xfffffeca;
-extern Vector3 data_020a0ebc;
+extern Vector3 gZeroVector3;
 extern Matrix4x3 gViewMtx;       /* the view matrix, Graphics3D.cpp */
-extern Quaternion data_02092768; /* identity */
+extern Quaternion gIdentityQuaternion; /* identity */
 extern int gGlobalTimer;
 
 void TrmpItem::GrowScale() {
@@ -221,7 +221,7 @@ void TrmpItem::MotionSpinHover() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -245,7 +245,7 @@ void TrmpItem::MotionSpinDrift() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -268,7 +268,7 @@ void TrmpItem::MotionSpinSway() {
     struct Vector3 normalCopy;
     struct Vector3 tangent;
     struct Vector3 tangentCopy;
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -328,7 +328,7 @@ void TrmpItem::MotionSpin() {
 
     struct Vector3 normalCopy, tangent, tangentCopy;
 
-    func_0203cc28(&mForward, 0x100);
+    Vec3_RotateZ(&mForward, 0x100);
     func_0203ce80(&normalCopy, &mForward);
     Vec3_Cross(&tangent, &mForward, &sUnitZ);
     mSide.x = tangent.x;
@@ -457,7 +457,7 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
     position = jumper->GetPos();
     velocity = jumper->GetVelocity();
 
-    pushSum = data_020a0ebc;
+    pushSum = gZeroVector3;
     Vec3_Sub(&relativePosition, position, &mPos);
     positiveEndOffset = relativePosition;
     negativeEndOffset = relativePosition;
@@ -720,7 +720,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mSide.y = normalComponents->y;
         mSide.z = normalComponents->z;
     }
-    func_0203cc28(&mSide, -0x4000);
+    Vec3_RotateZ(&mSide, -0x4000);
     mPrevPos.x = mPos.x;
     mPrevPos.y = mPos.y;
     mPrevPos.z = mPos.z;
@@ -736,10 +736,10 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
     mPrevSide.x = mSide.x;
     mPrevSide.y = mSide.y;
     mPrevSide.z = mSide.z;
-    mRotation[0] = data_02092768.x;
-    mRotation[1] = data_02092768.y;
-    mRotation[2] = data_02092768.z;
-    mRotation[3] = data_02092768.w;
+    mRotation[0] = gIdentityQuaternion.x;
+    mRotation[1] = gIdentityQuaternion.y;
+    mRotation[2] = gIdentityQuaternion.z;
+    mRotation[3] = gIdentityQuaternion.w;
     Quaternion_FromVector3(mRotation, &sUnitY, &mForward);
     mSizeIdx = itemType;
     mMotionKind = motion;
@@ -756,9 +756,9 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
         mModel = &mRingC;
         break;
     }
-    mScale.x = data_020a0ebc.x;
-    mScale.y = data_020a0ebc.y;
-    mScale.z = data_020a0ebc.z;
+    mScale.x = gZeroVector3.x;
+    mScale.y = gZeroVector3.y;
+    mScale.z = gZeroVector3.z;
     mAppearScale = 0;
     mUnusedInit = 0x5a;
     StartAppear();
@@ -1627,7 +1627,7 @@ void TrmpLine::DrawAll() {
     light.x = 0;
     light.y = 0;
     light.z = -0xff8;
-    func_0203cd80(&light, -0x2000);
+    Vec3_RotateX(&light, -0x2000);
     G3_LightVector(GX_LIGHTID_1, light.x, light.y, light.z);
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
     int i;
@@ -1655,7 +1655,7 @@ void TrmpLine::ClearAll(u32) {
 
 void TrmpLine::LoadTextures() {
     sTrmpLineTexAddr = (void *)dExtSimpleModel_c::LoadTextureToVram(sTrmpLineTex, 0x400);
-    sTrmpLinePlttAddr = (void *)func_02045a50(sTrmpLinePltt, 0x20);
+    sTrmpLinePlttAddr = (void *)LoadPaletteToVramEnd(sTrmpLinePltt, 0x20);
 }
 
 /* The start line always takes the fourth slot, which TrmpLine::Create never hands out. */

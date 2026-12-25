@@ -11,10 +11,10 @@ Ov007Grid *Grid_Create(int springMode, int columns, int rows, int pointMass) {
     int i;
     int j;
     Ov007Grid *grid;
-    grid = func_ov007_020c3df4(0, sizeof(Ov007Grid));
+    grid = MenuMem_Alloc(0, sizeof(Ov007Grid));
     Grid_Init(grid);
-    grid->rowLists = func_ov007_020c3df4(0, rows * 4);
-    grid->columnLists = func_ov007_020c3df4(0, columns * 4);
+    grid->rowLists = MenuMem_Alloc(0, rows * 4);
+    grid->columnLists = MenuMem_Alloc(0, columns * 4);
     grid->columns = columns;
     grid->rows = rows;
     for (j = 0; j < rows; j++) {

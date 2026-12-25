@@ -88,9 +88,12 @@ struct System {
     /* SPLEmitter_Init copies it from the definition and SPLEmitter_EmitParticles scales
        the spawn offset of every emitter shape by it. */
     s32 emitRadius; /* 0x44 */
-    /* Descriptive names for callback-owned, body-proven fields. */
-    s32 callbackParam;             /* 0x48 */
-    s32 callbackVelocity;          /* 0x4c */
+    /* SPLEmitter_Init copies all three from the definition and
+       SPLEmitter_EmitParticles applies them to each new particle: its
+       speed away from the emitter's center, its speed along the emitter's
+       axis, and its base scale. */
+    s32 initVelPositionAmplifier;  /* 0x48 */
+    s32 initVelAxisAmplifier;      /* 0x4c */
     s32 callbackScale;             /* 0x50 */
     /* SPLEmitter_Init copies it from the definition; SPLEmitter_EmitParticles seeds each
        particle's lifetime from it. */

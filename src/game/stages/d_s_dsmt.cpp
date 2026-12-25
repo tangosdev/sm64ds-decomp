@@ -63,9 +63,9 @@ extern MinigameSaveData data_0209cae4;
 extern u8 gSoftResetPending;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
-   the frame start (func_02019390), GraphCallback1 before the frame wait
-   (func_02019404), GraphCallback2 and GraphCallback3 in the VBlank IRQ
-   (func_02019144, func_02019100). dGraph_c::callback_c is the ROM-proven base
+   the frame start (BeginDisplayFrame), GraphCallback1 before the frame wait
+   (RunGraphCallback1), GraphCallback2 and GraphCallback3 in the VBlank IRQ
+   (CommitDisplayState, func_02019100). dGraph_c::callback_c is the ROM-proven base
    of every scene's nested graphCallback_c (include/dGraph_c.h). */
 extern dGraph_c::callback_c *gGraphCallback;
 extern int gFrameStep;
@@ -97,7 +97,7 @@ dScDSMT_c *dScDSMT_c_classInit(void) {
     return new dScDSMT_c;
 }
 
-/* The menu hooks. InitResources hands func_ov007_020b7138 the table at
+/* The menu hooks. InitResources hands Ov007MenuHooks::CreateMenu the table at
  * data_ov007_02103290, which holds them in Ov007MenuHooks order: alloc,
  * free, query, fileLoad, fileRelease, callback.
  *
@@ -218,11 +218,11 @@ s32 dScDSMT_c::InitResources() {
 
     func_02023544();
     UnloadArchives();
-    func_02017e94((int)&OVERLAY_100_ID);
-    func_02017e94((int)&OVERLAY_102_ID);
+    UnloadOverlayIfLoaded((int)&OVERLAY_100_ID);
+    UnloadOverlayIfLoaded((int)&OVERLAY_102_ID);
 
     if (data_0209d524 != 0)
-        func_0201a428();
+        DestroyOverlayGapHeap();
 
     data_0209b340.messages = (void *)gMessageBankBase;
     GX_SetPower(GX_POWER_ALL);
@@ -235,7 +235,7 @@ s32 dScDSMT_c::InitResources() {
     gFrameStep = 1;
     GX::DisableAllBanks();
     data_ov007_02103260 = -1;
-    data_ov007_02103290.func_ov007_020b7138(&data_0209b340);
+    data_ov007_02103290.CreateMenu(&data_0209b340);
     Menu_Update(0, 0, 0, 0, 0);
     Sound::LoadInitialGroup(2);
     return 1;
@@ -245,7 +245,7 @@ s32 dScDSMT_c::InitResources() {
 s32 dScDSMT_c::CleanupResources() {
     gGraphCallback = 0;
     dScene_c::SetAndStopColorFader();
-    data_0209b340.bootFlags = func_ov007_020b6f4c();
+    data_0209b340.bootFlags = Menu_Destroy();
     data_0209b340.status = 2;
     Sound::UnsetPlayerVoiceGroup();
     ::operator delete[](data_0209b33c);
@@ -263,9 +263,9 @@ s32 dScDSMT_c::Behavior() {
     }
 
     {
-        TPData *tp = func_0203dabc(GetLocalPlayerId());
+        TPData *tp = GetPlayerTouch(GetLocalPlayerId());
         result =
-            Menu_Update(tp->x, tp->y, tp->touch, tp->validity, func_0203dae4(GetLocalPlayerId()));
+            Menu_Update(tp->x, tp->y, tp->touch, tp->validity, GetPlayerKeys(GetLocalPlayerId()));
     }
 
     if ((unsigned int)(result - 3) <= 2) {
@@ -279,7 +279,7 @@ s32 dScDSMT_c::Behavior() {
         StartFile(1, 0);
     } else if (result == 6) {
         if (data_0209d524 == 0) {
-            Heap *archiveHeap = (Heap *)func_0201a458();
+            Heap *archiveHeap = (Heap *)CreateOverlayGapHeap();
             Heap *previousHeap = archiveHeap->SetDefault();
             LoadArchive(1);
             LoadTextNarcs();
@@ -301,7 +301,7 @@ s32 dScDSMT_c::Behavior() {
 
 /* Render: forward to the overlay's draw routine. */
 s32 dScDSMT_c::Render() {
-    func_ov007_020b7040();
+    Menu_Draw();
     return 1;
 }
 
@@ -385,7 +385,7 @@ BaseSpawnInfo<dScDSMT_c> g_profile_DSMT = {dScDSMT_c_classInit, 1, 3};
 
 /* The menu's memory and file hooks plus its command callback, in
  * Ov007MenuHooks order. InitResources hands the record to
- * func_ov007_020b7138, which installs the six entries. */
+ * Ov007MenuHooks::CreateMenu, which installs the six entries. */
 Ov007MenuHooks data_ov007_02103290 = {
     (int)DSMT_MenuAlloc,    (int)DSMT_MenuFree,        (int)DSMT_MenuMaxAllocSize,
     (int)DSMT_MenuLoadFile, (int)DSMT_MenuReleaseFile, (int (*)(int))DSMT_MenuCallback,

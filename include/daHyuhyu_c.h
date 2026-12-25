@@ -17,8 +17,8 @@
  *
  * mState points at one of three two-member-pointer records (enter, execute) of
  * pointer-to-members that ov091's static initializer fills in .bss:
- * data_ov091_021356d0 (cloud waiting), data_ov091_021356b0 (cloud
- * blowing) and data_ov091_021356c0 (gust flying).
+ * sHyuhyuWaitState (cloud waiting), sHyuhyuBlowState (cloud
+ * blowing) and sHyuhyuGustFlyState (gust flying).
  *
  * The vtable at ov091:0x021353ac is 31 slots, the same as dEnemyBase_c's,
  * and differs from it only in the slots declared below.

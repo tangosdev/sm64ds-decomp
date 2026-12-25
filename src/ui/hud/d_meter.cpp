@@ -118,12 +118,12 @@ extern signed char gNumRedCoins[];
 extern signed char gCurrentSublevel;
 extern int SublevelToLevel(int i);
 extern unsigned char gGamePaused;
-extern unsigned char data_0209f20c;
+extern unsigned char gLevelClearActive;
 extern unsigned char gVsExitScreenActive;
-extern unsigned char data_0209f204;
+extern unsigned char gVsTimeUp;
 extern int GetOwnerLanguage(void);
 
-extern unsigned char data_0209f2bc;
+extern unsigned char gVsCountdown;
 extern unsigned short gVsTimerTickTimer;
 extern unsigned char gSubScreenLayers;
 extern unsigned char gMeterShownHealth;
@@ -522,19 +522,19 @@ int dMeter_c::Behavior() {
 int dMeter_c::Render() {
     if (IsVsMode()) {
         if (data_0209fc9c == 0) {
-            if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) == 0) {
+            if (((gGamePaused | gLevelClearActive | gVsExitScreenActive) & 0xff) == 0) {
                 RenderVsTimer();
                 RenderStarCount();
                 RenderCoinCount();
                 RenderCameraButtons();
             } else {
-                if (data_0209f204 != 0) {
+                if (gVsTimeUp != 0) {
                     RenderVsTimer();
                 }
             }
         }
     } else if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) != 0) {
-        unsigned char v = data_0209f20c;
+        unsigned char v = gLevelClearActive;
         if (((gGamePaused | v | gVsExitScreenActive) & 0xff) == 0) {
             RenderHealthMeter();
             if (Event::GetBit(EVENT_COLLECTING_STAR) == 0) {
@@ -552,7 +552,7 @@ int dMeter_c::Render() {
                 RenderStarCount();
             }
         }
-        unsigned char v2 = data_0209f20c;
+        unsigned char v2 = gLevelClearActive;
         if (((gGamePaused | v2 | gVsExitScreenActive) & 0xff) == 0 ||
             (v2 != 0 && gLevelClearStep < 3)) {
             RenderStarCount();
@@ -583,7 +583,7 @@ void dMeter_c::UpdateHealthMeter() {
     int chr = gLocalPlayerId;
     daPly_c *player = gPlayers[chr];
     unsigned int health = (gPlayerHealth[chr] >> 8) & 0xff;
-    if ((unsigned char)(gGamePaused | data_0209f20c | gVsExitScreenActive) != 0)
+    if ((unsigned char)(gGamePaused | gLevelClearActive | gVsExitScreenActive) != 0)
         return;
     if (mHealthMeterHoldTimer != 0)
         mHealthMeterHoldTimer -= gFrameStep;
@@ -727,15 +727,15 @@ void dMeter_c::RenderHealthMeter() {
 void dMeter_c::UpdateVsTimer() {
     unsigned int v;
 
-    if (data_0209f2bc != 0)
+    if (gVsCountdown != 0)
         return;
-    if (((gGamePaused | data_0209f20c | gVsExitScreenActive) & 0xff) != 0)
+    if (((gGamePaused | gLevelClearActive | gVsExitScreenActive) & 0xff) != 0)
         return;
 
     if (gVsTimerTickTimer != 0)
         gVsTimerTickTimer = gVsTimerTickTimer - gFrameStep;
 
-    if (data_0209f204 != 0)
+    if (gVsTimeUp != 0)
         return;
 
     if (gVsTimerTickTimer == 0) {
@@ -745,7 +745,7 @@ void dMeter_c::UpdateVsTimer() {
         if (v <= 3 && v != 0)
             func_02012790(0x28);
         if (mVsTimer == 0) {
-            data_0209f204 = 1;
+            gVsTimeUp = 1;
             gVsTimerTickTimer = 60;
             func_02012790(0x29);
             gSubScreenLayers &= ~4;
@@ -778,13 +778,13 @@ void dMeter_c::UpdateVsTimer() {
  *   0..3    not a digit at all: OAM::VS_RED_NUMBERS[3 - ones], a separate
  *           countdown artwork set, indexed backwards
  *
- * Only the caption is drawn when any of gGamePaused / f20c / f294 is set;
- * they are OR-ed and tested as a single byte.
+ * Only the caption is drawn when any of gGamePaused / gLevelClearActive /
+ * gVsExitScreenActive is set; they are OR-ed and tested as a single byte.
  */
 void dMeter_c::RenderVsTimer() {
     int t = mVsTimer;
 
-    if ((unsigned char)(gGamePaused | data_0209f20c | gVsExitScreenActive) == 0) {
+    if ((unsigned char)(gGamePaused | gLevelClearActive | gVsExitScreenActive) == 0) {
         if (GetOwnerLanguage() == 5) {
             OAM::Render(0, &OAM::VS_TIME_ES, 0x84, 9, -1, -1, 0x1000, 0x1000, 0, -1);
         } else if (GetOwnerLanguage() == 4) {
@@ -798,7 +798,7 @@ void dMeter_c::RenderVsTimer() {
         }
     }
 
-    if (data_0209f204 == 0) {
+    if (gVsTimeUp == 0) {
         int pal = (mVsTimer <= 5) ? 0xb : -1;
         unsigned short tens = t / 10;
         if (tens != 0) {

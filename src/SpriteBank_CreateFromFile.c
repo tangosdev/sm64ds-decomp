@@ -1,6 +1,6 @@
 /* SpriteBank_CreateFromFile -- ov007 0x020c9688, 0x300 bytes.
  *
- * Builds a sprite bank from a sprite file (func_ov007_020b6d40 builds six
+ * Builds a sprite bank from a sprite file (Work_CreateDisplay builds six
  * into the display record's spriteBanks). The block index
  * BinFile_Init fills carries two counted lists, list A in
  * blockData[0] and list B in blockData[3] (index offsets 0x44 and 0x50),
@@ -96,7 +96,7 @@ Ov007SpriteBank *SpriteBank_CreateFromFile(void *arg) {
         cnt = *p;
         p = p + 4;
         cell = &s->cells[i];
-        cell->oam = func_ov007_020c3df4(name, cnt * 6);
+        cell->oam = MenuMem_Alloc(name, cnt * 6);
         cell->count = cnt;
         for (j = 0; j < cnt; j++) {
             s16 x;

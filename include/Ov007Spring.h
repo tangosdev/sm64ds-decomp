@@ -11,7 +11,7 @@
 
 /* The 0x24-byte point mass that Follower_Create allocates and
  * Follower_Init resets. Its steppers read every slot:
- * func_ov007_020c81a0 (x/y), Follower_IntegrateZ (z) and func_ov007_020c831c
+ * Follower_IntegrateXY (x/y), Follower_IntegrateZ (z) and Follower_Integrate
  * (3D). The vectors are the SDK's VecFx32 because the link steps hand
  * velocity and force to VEC_Add, VEC_Subtract, VEC_DotProduct and VEC_MultAdd
  * (out = b + s * a, per component). */
@@ -50,7 +50,7 @@ typedef struct Ov007PointList {
     int count;         /* 0x04 */
     Ov007Link **links; /* 0x08: count - 1, or count when closed */
     int flags;         /* 0x0c: bit 0 makes its own points, bit 1 is closed */
-    int springMode;    /* 0x10: which spring step func_ov007_020c7560 runs */
+    int springMode;    /* 0x10: which spring step PointList_ApplySprings runs */
 } Ov007PointList;
 
 /* The 0x10-byte grid Grid_Create builds. */

@@ -12,7 +12,7 @@
  *
  * Parameters stay unnamed on purpose: named ones renumber compiler @NNN
  * labels in this header's C++ consumers (the same effect decl_common.h
- * documents for func_ov007_020c3df4, where it refused ten actor TUs). */
+ * documents for MenuMem_Alloc, where it refused ten actor TUs). */
 #ifndef DMGTRMPLNSHARED_H
 #define DMGTRMPLNSHARED_H
 

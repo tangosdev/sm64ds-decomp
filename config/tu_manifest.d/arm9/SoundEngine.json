@@ -828,28 +828,28 @@
       "ordinal": 114
     },
     {
-      "symbol": "func_02051a28",
+      "symbol": "AllocClearedPlayerHeap",
       "address": "0x02051a28",
       "legacy_source": "src/func_02051a28.c",
       "size": "0x00000020",
       "ordinal": 115
     },
     {
-      "symbol": "func_02051a48",
+      "symbol": "PlayerWaveArcDisposeCallback",
       "address": "0x02051a48",
       "legacy_source": "src/func_02051a48.c",
       "size": "0x00000020",
       "ordinal": 116
     },
     {
-      "symbol": "func_02051a68",
+      "symbol": "PlayerBankDisposeCallback",
       "address": "0x02051a68",
       "legacy_source": "src/func_02051a68.c",
       "size": "0x00000020",
       "ordinal": 117
     },
     {
-      "symbol": "func_02051a88",
+      "symbol": "PlayerSeqDisposeCallback",
       "address": "0x02051a88",
       "legacy_source": "src/func_02051a88.c",
       "size": "0x00000010",
@@ -926,14 +926,14 @@
       "ordinal": 128
     },
     {
-      "symbol": "func_02052234",
+      "symbol": "SndArcStrmEndSleep",
       "address": "0x02052234",
       "legacy_source": "src/func_02052234.c",
       "size": "0x00000048",
       "ordinal": 129
     },
     {
-      "symbol": "func_0205227c",
+      "symbol": "SndArcStrmBeginSleep",
       "address": "0x0205227c",
       "legacy_source": "src/func_0205227c.c",
       "size": "0x00000048",

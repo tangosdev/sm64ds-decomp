@@ -121,8 +121,8 @@ sMenboIdleState kind:bss addr:0x021344e4
 sMenboWaterChaseState kind:bss addr:0x021344f4
 sMenboWaterRestState kind:bss addr:0x02134504
 sMenboPatrolState kind:bss addr:0x02134514
-data_ov090_02134524 kind:bss addr:0x02134524
-data_ov090_0213452c kind:bss addr:0x0213452c
+gMantaModelFile kind:bss addr:0x02134524
+gMantaSwimAnimationFile kind:bss addr:0x0213452c
 @766 kind:bss addr:0x02134534
 @767 kind:bss addr:0x02134540
 sMantaSwimState kind:bss addr:0x0213454c

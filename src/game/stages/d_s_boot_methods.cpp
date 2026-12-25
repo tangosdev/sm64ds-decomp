@@ -38,7 +38,7 @@ extern dFdBrightness_c *gSceneFader;
 /* Whether the boot job InitResources starts has finished. d_s_boot's own
    .bss; only InitResources and Behavior read it. */
 extern u8 sBootJobDone;
-extern PadData data_020a0e58[];
+extern PadData gButtonInputs[];
 extern int gFrameStep;
 extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
@@ -68,9 +68,9 @@ enum BootMenuState {
  * BG/OBJ on both screens, brings up a text-mode main BG and three sub BGs,
  * decompresses the same 0x020918c4 tile set into both screens' character
  * memory with the 0x020914e0 palette, starts the boot countdown at 0x3c
- * frames, and starts the background job func_0201a244(func_0201a2f8, ...).
+ * frames, and starts the background job StartAsyncJob(LoadBootResources, ...).
  * Its return value, 1 when the job already ran synchronously, seeds
- * sBootJobDone; Behavior polls func_0201a1bc until the job has finished and
+ * sBootJobDone; Behavior polls IsAsyncJobDone until the job has finished and
  * then loads the message text.
  *
  * The register writes use include/nitro/hw/registers.h's names (DISPCNT,
@@ -145,7 +145,7 @@ s32 dScBoot_c::InitResources() {
 
     gSceneColorFader.color = 0x7fff;
     Sound::Play2D(4, 0);
-    sBootJobDone = func_0201a244(func_0201a2f8, 0, 0xf, 0, 0x1000);
+    sBootJobDone = StartAsyncJob(LoadBootResources, 0, 0xf, 0, 0x1000);
     return 1;
 }
 
@@ -161,11 +161,11 @@ s32 dScBoot_c::Behavior() {
     int frameStep;
 
     frameStep = gFrameStep;
-    keysHeld = data_020a0e58[gActivePlayerSlot].held;
-    keysPressed = data_020a0e58[gActivePlayerSlot].pressed;
+    keysHeld = gButtonInputs[gActivePlayerSlot].held;
+    keysPressed = gButtonInputs[gActivePlayerSlot].pressed;
 
     if (sBootJobDone == 0) {
-        sBootJobDone = func_0201a1bc();
+        sBootJobDone = IsAsyncJobDone();
         if (sBootJobDone == 0) {
             if (mFadeTimer > frameStep * 2) {
                 mFadeTimer -= frameStep;
@@ -193,7 +193,7 @@ s32 dScBoot_c::Behavior() {
             if (mFadeTimer != 0) {
                 mFadeTimer -= frameStep;
                 if (mFadeTimer == 0) {
-                    StartSceneFade(func_0203da3c() != 0 ? 6 : 1, 0, 0);
+                    StartSceneFade(GetLinkMode() != 0 ? 6 : 1, 0, 0);
                 } else if (mState == STATE_BOOT_WAIT &&
                            keysHeld == (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_X | PAD_BUTTON_Y |
                                         PAD_BUTTON_L | PAD_BUTTON_R)) {
@@ -376,7 +376,7 @@ void dScBoot_c::UpdateButtonPalettes() {
 }
 
 /* Absorbed from the retired arm9 helper at 0x02005324..0x02005348: the
- * Init of the camera state SetLookTargetState enters (data_0209b0d8, whose
+ * Init of the camera state SetLookTargetState enters (sCameraLookTargetState, whose
  * Main is LookTargetState_Main): back the camera up as for a talk and
  * switch to mode 0x19. Defined last because this file emits .text in
  * reverse source order, so the lead body lands at the run's left edge. */

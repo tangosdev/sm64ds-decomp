@@ -8,10 +8,10 @@
  *
  * WatchdogAlarmHandler, the alarm handler, re-arms the alarm for what is left of
  * limit since base, and once it is used up enters the fatal-error spin
- * (FatalSpin::Enter) unless input bit 0x2000 is held. func_0201a9fc resets base
- * to the current tick; long jobs call it between steps. func_0201a96c sets
+ * (FatalSpin::Enter) unless input bit 0x2000 is held. WatchdogAlarm_Reset resets base
+ * to the current tick; long jobs call it between steps. WatchdogAlarm_SetSuspended sets
  * suspended and answers the old value, cancelling the alarm while it is set
- * and re-arming it for limit when it is cleared; func_0201a9ec suspends.
+ * and re-arming it for limit when it is cleared; WatchdogAlarm_Suspend suspends.
  *
  * The alarm itself is an Alarm, a thin class over the SDK calls: its
  * constructor creates it (OS_CreateAlarm), its destructor cancels it
@@ -58,9 +58,9 @@ extern "C" {
 extern WatchdogAlarm gWatchdog;
 
 void WatchdogAlarmHandler(void *);
-u8 func_0201a96c(WatchdogAlarm *, int);
-u8 func_0201a9ec(WatchdogAlarm *);
-void func_0201a9fc(WatchdogAlarm *);
+u8 WatchdogAlarm_SetSuspended(WatchdogAlarm *, int);
+u8 WatchdogAlarm_Suspend(WatchdogAlarm *);
+void WatchdogAlarm_Reset(WatchdogAlarm *);
 
 #ifdef __cplusplus
 }

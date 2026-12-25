@@ -41,14 +41,14 @@ void SpriteItem_UpdateVisibility(Ov007SpriteItem *item) {
  * reads), an invisible root at priority 4 with an extra record of
  * `extraAnims` animations and one record per item under it. */
 Ov007SpriteGroup *SpriteGroup_Create(const int *layout, int extraAnims) {
-    Ov007SpriteGroup *grp = func_ov007_020c3df4(0, sizeof(Ov007SpriteGroup));
+    Ov007SpriteGroup *grp = MenuMem_Alloc(0, sizeof(Ov007SpriteGroup));
     grp->layout = layout;
     grp->root = OamNode_Create(0);
     grp->root->priority = 4;
     grp->root->visible = 0;
     grp->extra = SpriteItem_Create(extraAnims);
     OamNode_AddChild(grp->root, grp->extra->node);
-    grp->items = func_ov007_020c3df4(0, *layout << 2);
+    grp->items = MenuMem_Alloc(0, *layout << 2);
     int i = 0;
     while (i < *layout) {
         grp->items[i] = SpriteItem_Create(layout[2]);

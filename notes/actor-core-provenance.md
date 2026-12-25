@@ -212,7 +212,7 @@ Named from matched bodies only. See `include/dActor_c.h` for the short form.
 | `0x0bc` | `mClipDistance` | `BeforeBehavior` sets flags `0x18` (off screen + far away) when the clipper's answer exceeds it; `data_0209f274` doubles the threshold. |
 | `0x0c0` | `mFarDistance` | the shorter of the two thresholds: exceeding it sets only flag `0x10`, "far away". |
 | `0x0c4` | `mClipResult` | the `u8 *` out-parameter `BeforeBehavior` hands to `Clipper::Func_020150E8`. |
-| `0x0ce` | `mDeathTableID` | `GetBitInDeathTable`, `TrackInDeathTable` and `UntrackInDeathTable` pass it straight to `DeathTable_GetBit`/`SetBit`/`ClearBit`; `dActor_c::Spawn`'s last parameter is `s16 deathTableID` and the constructor seeds it from `data_0208e378`. |
+| `0x0ce` | `mDeathTableID` | `GetBitInDeathTable`, `TrackInDeathTable` and `UntrackInDeathTable` pass it straight to `DeathTable_GetBit`/`SetBit`/`ClearBit`; `dActor_c::Spawn`'s last parameter is `s16 deathTableID` and the constructor seeds it from `gSpawnDeathTableId`. |
 
 `0x0a4` and `0x0ac` are deliberately still `unk_`: `dEnemyBase_c` and `daDoor_c` prove
 they exist and are four bytes, and nothing in the tree shows what they mean.
@@ -285,14 +285,14 @@ onwards, leaving no register for a `this`.
 
 `ClosestPlayer` does the work: it walks the player table at `0x0209f394`
 measuring against THIS actor's position (`Vec3_Dist(&mPosX, ...)`), and caches
-both ends in globals -- nearest in `0x0209b458`, farthest in `0x0209b450`, their
-distances in `0x0208e380` and `0x0208e37c`.
+both ends in globals -- nearest in `gClosestPlayer`, farthest in `gFarthestPlayer`,
+their distances in `gClosestPlayerDist` and `gFarthestPlayerDist`.
 
 `ClosestNonVanishPlayer`, `FarthestPlayer`, `DistToCPlayer` and the five readers
 at `0x0201045c..0x020109e4` are readers of that cache, which is why each calls
 `ClosestPlayer` first and then returns a global. That is why each looks like it
 throws a return value away: the call is made for its side effect, not its result.
-`dActor_c::BeforeBehavior` clears `0x0209b458` at the top of every frame, which is
+`dActor_c::BeforeBehavior` clears `gClosestPlayer` at the top of every frame, which is
 what makes it a per-frame cache.
 
 The angle readers return `s16`: `HorzAngleToCPlayerOrAng`'s null path is an

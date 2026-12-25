@@ -264,7 +264,7 @@ subclass needs the object to extend further, so the assertion holds to it.
 VRAM banks to BG/OBJ on both screens, brings up a text-mode main BG and three sub BGs,
 decompresses the same 0x020918c4 tile set into both screens' character memory with the
 0x020914e0 palette, starts the boot countdown at 0x3c frames, and kicks off a fade
-through `func_0201a244`. The register writes stay as literal `volatile` stores to the
+through `StartAsyncJob`. The register writes stay as literal `volatile` stores to the
 ARM7/9 I/O block: this tree has no register header, and the read-modify-write masks are
 the ROM's own.
 
@@ -301,7 +301,7 @@ The typed header now represents it as `icon_c mIcons[9]`, and the compiler emits
 reverse array teardown in dScEntry_c's destructor.
 
 The second range is four non-polymorphic 0x2c-byte OAM animation players. Its
-constructor and destructor are both no-ops, while `func_02020820`, `func_02020768`,
+constructor and destructor are both no-ops, while `func_02020820`, `UpdateOamAnimation`,
 and the OAM rendering callers use the fields through 0x28. `OamAnimation` and its
 member names are descriptive inferences, not ROM-authenticated source spellings.
 

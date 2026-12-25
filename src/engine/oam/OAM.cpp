@@ -4,7 +4,7 @@
  * OAM is not polymorphic (no RTTI, no vtable, no ctor/dtor -- include/OAM.h):
  * every member is static, the two OAM staging buffers and their counters
  * included, so the key-function/vtable partition rules never engage. The run is
- * contiguous and exhaustive: bounded below by func_02020768 and above by
+ * contiguous and exhaustive: bounded below by UpdateOamAnimation and above by
  * dPa_c::level_c::cutTable. OamAnimation::Init, which arms an animation
  * player from a {frames, count} pair, opens the run.
  *
@@ -65,7 +65,7 @@ const unsigned char OAM::objHeight[12] = {
 };
 
 extern "C" {
-int func_0202043c(OamAnimation *anim);
+int RestartOamAnimation(OamAnimation *anim);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -73,7 +73,7 @@ int func_0202043c(OamAnimation *anim);
 void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) {
     this->frames = (const OamAnimFrame *)src[0];
     this->frameCount = src[1];
-    func_0202043c(this);
+    RestartOamAnimation(this);
     this->palette = -1;
     this->priority = -1;
     this->scaleX = 0x1000;

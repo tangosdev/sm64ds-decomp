@@ -12,7 +12,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-extern "C" void func_ov007_020c92d0(Ov007MenuState *state);
+extern "C" void MenuState_Update(Ov007MenuState *state);
 extern "C" void BgLayer_ScrollTo(Ov007BgLayer *layer, int x, int y, u16 tile);
 extern "C" void BgScreen_Fill(void *a, int b, u16 c);
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
@@ -32,7 +32,7 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
         return;
     }
 
-    func_ov007_020c92d0(slot->state);
+    MenuState_Update(slot->state);
 
     ticks = slot->state->stateTicks;
 

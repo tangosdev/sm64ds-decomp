@@ -68,9 +68,8 @@ struct daObjKey_c : dEnemyBase_c {
     void StateDrop();                   /* 0x02131b18, the other six kinds */
     void UpdateModelTransform();        /* 0x02131f54 */
 
-    /* The address is the method name. The actor was the first parameter. */
     void AimArcTo(Vector3 *target, int height);            /* 0x02130fb4 */
-    void func_ov089_0213115c(int anim);                    /* 0x0213115c */
+    void PlayAnim(int anim);                               /* 0x0213115c */
     void CollectLastStar(daPly_c &player);                 /* 0x02131dcc */
     void Collect(daPly_c &player);                         /* 0x02131df4 */
 };

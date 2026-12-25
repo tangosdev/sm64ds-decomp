@@ -68,7 +68,7 @@ dPa_c::~dPa_c() {
     gParticleControl = 0;
 }
 
-extern "C" char *func_02023178(int size) {
+extern "C" char *AllocParticleHeap(int size) {
     char *block = (char *)sParticleHeapCursor;
     sParticleHeapCursor = block + size;
     return block;
@@ -124,11 +124,11 @@ void dPa_c::Initialise() {
         sParticleHeapEnd = end;
     }
 
-    sParticleTex4x4VramCursor = func_02045d10();
-    sParticlePalVramLowCursor = func_02045cf0();
-    sParticlePalVramHighCursor = func_02045ce0();
+    sParticleTex4x4VramCursor = GetVramTex4x4TexelDataStart();
+    sParticlePalVramLowCursor = GetVramPalStart();
+    sParticlePalVramHighCursor = GetVramPalEnd();
 
-    mManager = (Particle::Manager *)SPLManager_New(func_02023178, countA, countB, 0x1a, 0x3e);
+    mManager = (Particle::Manager *)SPLManager_New(AllocParticleHeap, countA, countB, 0x1a, 0x3e);
     mManager->mPolygonAttr = 0x8000;
 
     if (memcmp((u8 *)data_02075f14, data_0208f668, 4) != 0) {

@@ -257,7 +257,7 @@ struct dScMgTeresa_c : dScMgBase_c {
     s32 pad_4bfc;
     s32 pad_4c00;
     u8 pad_4c04[0x4];
-    s32 mRubSound; /* 0x4c08 -- the rub sound's handle; func_02012468 takes it back */
+    s32 mRubSound; /* 0x4c08 -- the rub sound's handle; Sound_PlayIfNotActiveWithParams takes it back */
     /* Scene_StateRoundEnd's and Scene_StateResult's delay: CheckRoundEnd and
        Scene_StateRoundEnd load 0x60 on entering scene states 3 and 4, and each
        state counts it down before it moves on. */
