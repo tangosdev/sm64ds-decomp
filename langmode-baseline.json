@@ -54,14 +54,14 @@
       },
       "method": {
         "draft": 0,
-        "migrated": 8045,
+        "migrated": 8044,
         "unmigrated": 0
       }
     },
     "cpp_still_handspelled": 0,
     "mangled_c": 0,
-    "mangled_cpp": 9036,
-    "mangled_total": 9036,
+    "mangled_cpp": 9035,
+    "mangled_total": 9035,
     "nonmatching_drafts": 0,
     "unmigrated_total": 0
   },
